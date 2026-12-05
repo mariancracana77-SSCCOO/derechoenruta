@@ -62,7 +62,11 @@
   const conduciendo = () => { const u = window.RegistroPantalla && window.RegistroPantalla.actual(); return !!(u && u.k === "c"); };
   // Lorena (3/12/2026): con el «Modo automático» encendido (auto.js, «ccoo-registro-auto»), la ruta se apunta toda la jornada
   const autoOn = () => { try { const g = JSON.parse(localStorage.getItem("ccoo-registro-auto") || "null"); return !!(g && g.on === true && g.pausa !== true); } catch (_) { return false; } }; // en «Descanso» (v267) no se graba
-  const graba = () => conduciendo() || manual || autoOn();
+  // v274 (el padre, 5/12/2026: «solo manual… yo activo el mapa a mano, y ya»): en «Modo sencillo» no hay nada automático:
+  // solo se usa la ubicación (y se apunta la ruta) después de pulsar «Activar el mapa y mi ubicación», hasta «Apagar el mapa».
+  // Lo automático (modo automático, ruta al pulsar Conducción) sigue en «Ver todo» como estaba; no se borra nada.
+  const sencillo = () => { const v = $("v-registro"); return !!(v && v.classList.contains("rg-sencillo")); };
+  const graba = () => sencillo() ? manual : (conduciendo() || manual || autoOn());
   async function candado() { try { if (VIGIA != null && !document.hidden && "wakeLock" in navigator && !CANDADO) { CANDADO = await navigator.wakeLock.request("screen"); CANDADO.addEventListener("release", () => { CANDADO = null; }); } } catch (_) { CANDADO = null; } }
   function suelta() { try { CANDADO && CANDADO.release(); } catch (_) { /* nada */ } CANDADO = null; }
   // Latido (v264, Lorena): mientras graba, cada 30 s se apunta «sigo grabando». Si al volver el último latido es viejo,
@@ -75,8 +79,9 @@
   function revisa() {
     const g = leeGraba(), ahora = Date.now();
     if (!g || !g.on || ahora - g.ult <= RC.HUECO) return;
+    if (sencillo() && !manual) { latido(false); return; } // v274: en sencillo no hay grabación que seguir: sin avisos
     const sigue = AJ.on === true && graba();
-    if (window.RegistroCopia) window.RegistroCopia.alerta("parada", T("La ruta dejó de apuntarse de {a} a {b} ({d}): se cerró la web, se apagó la pantalla o se reinició el móvil. Ese rato sale como hueco en el día, el mapa y el PDF.", { a: cuando(g.ult), b: hora(ahora), d: dur(ahora - g.ult) }) + " " + (sigue ? T("Ya se vuelve a apuntar.") : T("Para seguir, pulsa Conducción o «Empezar la jornada».")));
+    if (window.RegistroCopia) window.RegistroCopia.alerta("parada", T("La ruta dejó de apuntarse de {a} a {b} ({d}): se cerró la web, se apagó la pantalla o se reinició el móvil. Ese rato sale como hueco en el día, el mapa y el PDF.", { a: cuando(g.ult), b: hora(ahora), d: dur(ahora - g.ult) }) + " " + (sigue ? T("Ya se vuelve a apuntar.") : sencillo() ? T("Para seguir, pulsa «Ver mi ubicación en el mapa».") : T("Para seguir, pulsa Conducción o «Empezar la jornada».")));
     latido(sigue);
   }
   function empieza() {
@@ -96,7 +101,7 @@
     const c = pos.coords, t = Date.now();
     FIX = { la: c.latitude, lo: c.longitude, ac: c.accuracy, t };
     // Para el modo automático (auto.js): cada posición con su velocidad, antes de filtrar
-    try { dispatchEvent(new CustomEvent("rg-pos", { detail: { t, la: c.latitude, lo: c.longitude, ac: c.accuracy, v: c.speed } })); } catch (_) { /* nada */ }
+    if (!sencillo()) try { dispatchEvent(new CustomEvent("rg-pos", { detail: { t, la: c.latitude, lo: c.longitude, ac: c.accuracy, v: c.speed } })); } catch (_) { /* nada */ }
     if (mapa.abierto) mapa.yo();
     if (!(c.accuracy <= 500)) { estado = T("Ubicación muy poco precisa ({m} m): no se apunta hasta que mejore.", { m: Math.round(c.accuracy) }); pinta(); return; }
     const p = { t, la: +c.latitude.toFixed(6), lo: +c.longitude.toFixed(6), ac: Math.round(c.accuracy) };
@@ -113,13 +118,14 @@
   }
   // Un punto suelto al cambiar de actividad (dónde fue el descanso, la carga…). Vale el último si es reciente.
   function puntoSuelto() {
-    if (AJ.on !== true || !("geolocation" in navigator)) return;
+    if (AJ.on !== true || (sencillo() && !manual) || !("geolocation" in navigator)) return;
     const guarda = (la, lo, ac) => { if (!(ac <= 500)) return; const t = Date.now(), p = { t, la: +la.toFixed(6), lo: +lo.toFixed(6), ac: Math.round(ac), n: 1, s: 1 }; guardaPunto(p).then(() => { hay++; mapa.nuevo(p); if (window.RegistroPantalla) window.RegistroPantalla.refresca(); pinta(); }, () => {}); };
     if (FIX && Date.now() - FIX.t < 2 * M) guarda(FIX.la, FIX.lo, FIX.ac);
     else try { navigator.geolocation.getCurrentPosition(p => guarda(p.coords.latitude, p.coords.longitude, p.coords.accuracy), () => {}, { enableHighAccuracy: true, maximumAge: 60000, timeout: 20000 }); } catch (_) { /* nada */ }
   }
   // Lo llama registro.js al pulsar una actividad
   function actividad(k) {
+    if (sencillo()) { if (manual) puntoSuelto(); pinta(); return; } // v274: en sencillo, el mapa solo con su botón
     if (k === "c") {
       if (AJ.on === true) { empieza(); puntoSuelto(); }
       else if (AJ.on === null) { $("rg-ruta-pide").hidden = false; $("rg-ruta-pide").scrollIntoView({ block: "nearest" }); }
@@ -145,7 +151,9 @@
     else if (!on) t = AJ.on === null ? T("La ruta no se apunta todavía. Se pregunta al pulsar Conducción.") : T("Apagado: la ruta no se apunta.");
     else if (VIGIA != null) { t = estado || T("Grabando la ruta"); cl = "rg-ok"; if (!CANDADO && "wakeLock" in navigator && !document.hidden) t += " · " + T("ojo: el móvil no deja mantener la pantalla encendida; súbele el tiempo de apagado"); }
     else t = conduciendo() ? T("Lista para grabar.") : T("En pausa: se apunta solo mientras conduces.");
-    e.textContent = t; e.className = "rg-ruta-estado " + cl;
+    e.textContent = t; e.className = "rg-ruta-estado rg-sin-sencillo " + cl;
+    const v = $("v-registro"), yo = $("rg-mapa-yo"); if (v) v.classList.toggle("rg-mapa-on", manual);
+    if (yo) yo.setAttribute("aria-pressed", String(manual));
     $("rg-ruta-borra").hidden = !hay;
   }
   $("rg-ruta-si").addEventListener("click", () => { AJ.on = true; guardaAj(); $("rg-ruta-pide").hidden = true; if (graba()) { empieza(); puntoSuelto(); } pinta(); });
@@ -154,6 +162,12 @@
     AJ.on = AJ.on !== true; guardaAj(); fallo = ""; $("rg-ruta-pide").hidden = true;
     if (AJ.on && conduciendo()) { empieza(); puntoSuelto(); } else if (!AJ.on) para();
     pinta();
+  });
+  // v274: el único botón del mapa en «Modo sencillo». El mapa sale en su propia pantalla (grande); al cerrarla con la X
+  // se deja de usar la ubicación (ver mapa.cierra)
+  $("rg-mapa-yo").addEventListener("click", () => {
+    if (!manual) { manual = true; if (AJ.on !== true) { AJ.on = true; guardaAj(); } fallo = ""; $("rg-ruta-pide").hidden = true; empieza(); puntoSuelto(); }
+    pinta(); mapa.abre(inicioDia(Date.now())).then(() => {}, () => {}); mapa.grande(true);
   });
   $("rg-ruta-borra").addEventListener("click", () => { $("rg-ruta-pide-borra").hidden = false; });
   $("rg-ruta-no-borra").addEventListener("click", () => { $("rg-ruta-pide-borra").hidden = true; });
@@ -239,7 +253,7 @@
         this.m.attributionControl.setPrefix(false);
         const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(this.m);
         let avisado = false;
-        t.on("tileerror", () => { if (!avisado) { avisado = true; this.msg(T("Sin internet no se ve el fondo del mapa, pero la ruta sí, y se sigue guardando.")); } });
+        t.on("tileerror", () => { if (!avisado) { avisado = true; this.msg(sencillo() ? T("Sin internet no se ve el fondo del mapa.") : T("Sin internet no se ve el fondo del mapa, pero la ruta sí, y se sigue guardando.")); } });
         this.m.on("dragstart", () => { this.seguir = false; });
         this.m.on("click", (e) => { if (TOCA) ponPunto(TOCA, e.latlng.lat, e.latlng.lng, T("tocado en el mapa")); });
         this.capa.classList.toggle("rg-tocando", !!TOCA);
@@ -251,7 +265,10 @@
       if (!FIX || Date.now() - FIX.t > 5 * M) try { if (navigator.permissions && "geolocation" in navigator) navigator.permissions.query({ name: "geolocation" }).then(q => { if (q.state === "granted") navigator.geolocation.getCurrentPosition((p) => { FIX = { la: p.coords.latitude, lo: p.coords.longitude, ac: p.coords.accuracy, t: Date.now() }; this.yo(); if (this.vivos && !this.vivos.p.length && !hayViaje()) this.encuadra(); }, () => {}, { enableHighAccuracy: true, maximumAge: 60000, timeout: 20000 }); }, () => {}); } catch (_) { /* nada */ }
     },
     // «Cerrar» solo sale de la pantalla completa: el mapa se queda en la página.
-    cierra() { if (this.capa && this.capa.classList.contains("rg-mapa-grande")) this.grande(false); },
+    cierra() {
+      if (this.capa && this.capa.classList.contains("rg-mapa-grande")) this.grande(false);
+      if (sencillo() && manual) { manual = false; para(); pinta(); $("rg-mapa-yo").focus(); } // v274: en sencillo, cerrar el mapa apaga la ubicación
+    },
     grande(on) {
       const c = this.capa; c.classList.toggle("rg-mapa-grande", on); document.body.classList.toggle("rg-mapa-abierto", on);
       if (on) { c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); } else { c.removeAttribute("role"); c.removeAttribute("aria-modal"); }
@@ -304,7 +321,7 @@
     async pinta(encuadrar) {
       if (!this.abierto) return;
       const hoy = inicioDia(Date.now()), d = new Date(this.dia).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
-      this.capa.querySelector(".rg-mapa-tit").textContent = this.dia === hoy ? T("Hoy") : d.charAt(0).toUpperCase() + d.slice(1);
+      this.capa.querySelector(".rg-mapa-tit").textContent = sencillo() ? T("Mi ubicación") : this.dia === hoy ? T("Hoy") : d.charAt(0).toUpperCase() + d.slice(1);
       this.capa.querySelector("[data-m=sig]").disabled = this.dia >= hoy;
       const [a, b] = this.tramo();
       let p = [];
@@ -543,10 +560,10 @@
     cuantos().then(n => { hay = n; pinta(); }, () => {});
     pintaPais(); sincroniza(); if (window.RegistroPantalla) window.RegistroPantalla.refresca();
   }
-  window.RegistroRuta = { actividad, sincroniza, enciende: () => { if (AJ.on !== true) { AJ.on = true; guardaAj(); } $("rg-ruta-pide").hidden = true; sincroniza(); pinta(); }, ultimo: () => FIX, puntos, marcas, bd, relee, abreMapa: (dia) => mapa.abre(dia, true) };
+  window.RegistroRuta = { actividad, sincroniza, pinta, enciende: () => { if (AJ.on !== true) { AJ.on = true; guardaAj(); } $("rg-ruta-pide").hidden = true; sincroniza(); pinta(); }, ultimo: () => FIX, puntos, marcas, bd, relee, abreMapa: (dia) => mapa.abre(dia, true) };
   // Al abrir la web: si se estaba grabando (conduciendo o jornada empezada a mano), se avisa del hueco y sigue grabando sola
   cuantos().then(n => { hay = n; pinta(); }, () => { fallo = T("Este navegador no deja guardar la ruta (¿modo privado?). El registro de actividades funciona igual."); pinta(); });
-  { const g = leeGraba(); if (g && g.on && g.manual) manual = true; }
+  { const g = leeGraba(); if (g && g.on && g.manual && !sencillo()) manual = true; } // v274: en sencillo, al abrir la web el mapa empieza cerrado
   revisa();
   if (AJ.on === true && graba()) empieza();
   try { if (AJ.on === true && navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "denied" && window.RegistroCopia) window.RegistroCopia.alerta("permiso", T("La ruta no se puede apuntar: falta el permiso de ubicación.") + " " + T("Dale permiso en Ajustes del móvil > Aplicaciones > el navegador (o esta app) > Permisos > Ubicación.")); }, () => {}); } catch (_) { /* nada */ }

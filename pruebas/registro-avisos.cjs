@@ -31,7 +31,7 @@ const H = 3600000, M = 60000;
     let { ctx, p } = await abre(nom, vp, oscuro);
     const vis = (s) => p.isVisible(s);
     ok(await p.evaluate(() => document.getElementById("v-registro").classList.contains("rg-sencillo")), nom + ": abre en modo sencillo");
-    ok(await vis("#rg-botones") && await vis("#rg-avisa") && await vis("#rg-cifras") && await vis("#rg-resumen") && await vis("#rg-auto-btn"), nom + ": en sencillo se ven botones, avisos, cuentas, resumen y mapa");
+    ok(await vis("#rg-botones") && await vis("#rg-avisa") && await vis("#rg-cifras") && await vis("#rg-mapa-yo") && !(await vis("#rg-auto-btn")), nom + ": en sencillo se ven botones, avisos, cuentas y el botón del mapa (v274: nada automático)");
     ok(!(await vis("#rg-marcas")) && !(await vis("#rg-apuntado")) && !(await vis("#rg-dias")) && !(await vis("#rg-pdfc")) && !(await vis("#rg-guarda")), nom + ": en sencillo no se ven país, lo apuntado, día a día, PDF ni copias");
     await p.screenshot({ path: OUT + "avisos-" + nom + "-sencillo.png", fullPage: true });
     await p.click('#rg-modo [data-modo="todo"]');

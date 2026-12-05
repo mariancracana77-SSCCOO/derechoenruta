@@ -836,6 +836,7 @@
     $("v-registro").classList.toggle("rg-sencillo", sencillo);
     document.querySelectorAll("#rg-modo [data-modo]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.modo === "todo") !== sencillo)));
     if (guardar) try { localStorage.setItem(KEY_MODO, sencillo ? "sencillo" : "todo"); } catch (_) { /* nada */ }
+    if (guardar && window.RegistroRuta) { window.RegistroRuta.sincroniza(); window.RegistroRuta.pinta(); } // v274: en sencillo, nada automático
   }
   let modo0 = "sencillo"; try { modo0 = localStorage.getItem(KEY_MODO) || "sencillo"; } catch (_) { /* nada */ }
   ponModo(modo0, false);

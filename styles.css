@@ -4116,6 +4116,15 @@ body.pr-visor-abierto { overflow: hidden; }
 .rg-modo-b { flex: 1 1 0; min-height: 48px; border: 0; background: transparent; color: var(--cond-azul-ic); font: inherit; font-weight: 800; cursor: pointer; padding: 8px 10px; }
 .rg-modo-b[aria-pressed="true"] { background: var(--cond-azul); color: #fff; }
 #v-registro.rg-sencillo .rg-solo-todo { display: none !important; }
+/* v274 (el padre: «solo manual… yo activo el mapa a mano»): en sencillo, nada de lo automático; el mapa solo tras su botón */
+#v-registro.rg-sencillo .rg-sin-sencillo { display: none !important; }
+#v-registro:not(.rg-sencillo) .rg-solo-sencillo { display: none !important; }
+#v-registro.rg-sencillo:not(.rg-mapa-on) #rg-mapa-sitio { display: none !important; }
+.rg-mapa-yo { margin-bottom: 4px; }
+.rg-mapa-yo-t { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 1.45rem; color: var(--cond-azul); }
+.rg-mapa-yo .btn { width: 100%; min-height: 60px; font-size: 1.15rem; }
+#v-registro.rg-sencillo .rg-mapa-capa :is(.rg-mapa-horas, .rg-mapa-res, [data-m=ant], [data-m=sig], [data-m=grande], [data-m=oscuro], [data-m=toda]) { display: none !important; }
+#v-registro.rg-sencillo .aviso-oficial span { font-weight: 400; font-size: 0.98rem; }
 .rg-avisa { padding: 12px 14px; }
 .rg-avisa .btn { margin: 6px 0; }
 .rg-avisa .zc-pista { margin: 6px 0 0; }
