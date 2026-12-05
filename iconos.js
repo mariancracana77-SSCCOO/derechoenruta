@@ -84,6 +84,7 @@
     cama: '<path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/>',
     diana: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
     menos: '<path d="M5 12h14"/>',
+    parar: '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>',
     luna: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
   };
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' +

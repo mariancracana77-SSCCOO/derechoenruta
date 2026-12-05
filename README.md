@@ -77,6 +77,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 275: botón «Parar» en el Registro del conductor
+- Lorena: «un botón de interrumpir actividad… mi padre está librando y le cuenta como descanso». Junto a la actividad en marcha (también en «Modo sencillo») sale «Parar: no estoy trabajando»; pregunta «¿Paras ahora?» en la página y, al decir que sí, la actividad acaba a esa hora y queda «Parado (sin apuntar)», con «Deshacer: no he parado» y «Paré antes: poner la hora» al lado. Debajo dice «Para seguir, pulsa lo que haces: Conducción, Carga…».
+- Lo parado no suma conducción, trabajo, disponibilidad ni descanso (en el día y en el PDF es un hueco). Si dura 9 h o más cierra la jornada, sin contar como descanso ni como reducido; si dura 24 h o más, ya no avisa del próximo descanso semanal. Mientras está parado no salen los avisos de «mucho rato» ni de «15 h». No se borra nada de lo apuntado. Prueba `pruebas/registro-parar.cjs`.
+
 ## Versión 274: Registro del conductor solo manual en «Modo sencillo»
 - El padre: «solo manual… yo activo el mapa a mano, activas el mapa y ya; hay demasiadas cosas». En «Modo sencillo» ya no se ve nada automático (salida y destino, «Empezar la jornada», registro que se llena solo, la pregunta de la ruta al pulsar Conducción, «Corregir hora de inicio», explicaciones largas). Queda: «Apunta lo que haces», los botones de actividad, el reloj, Hoy/Semana/Mes, los avisos y los tiempos, y un único botón «Ver mi ubicación en el mapa», que abre el mapa en pantalla aparte; se cierra con la X y deja de usar la ubicación.
 - Sin pulsar ese botón no se usa la ubicación ni se apunta nada. En «Ver todo» sigue todo como estaba, y no se borra nada de lo guardado. Prueba `pruebas/registro-sencillo.cjs`.

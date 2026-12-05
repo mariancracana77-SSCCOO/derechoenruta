@@ -110,7 +110,7 @@
   $("rg-auto-parado").addEventListener("change", (e) => {
     if (!PARADO.includes(e.target.value)) return;
     st.parado = e.target.value;
-    const u = ult(); if (st.on && !st.pausa && u && u.k !== "c") { u.k = st.parado; } // lo de ahora mismo también cambia (en descanso, no)
+    const u = ult(); if (st.on && !st.pausa && u && u.k !== "c" && u.k !== "x") { u.k = st.parado; } // lo de ahora mismo también cambia (en descanso, no)
     guarda(); pinta();
   });
   $("rg-auto-pasa").addEventListener("click", () => {

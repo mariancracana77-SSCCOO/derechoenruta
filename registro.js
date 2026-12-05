@@ -24,6 +24,8 @@
     o: { n: "Otros trabajos", ic: "martillos", t: "o" },
     d: { n: "Disponibilidad", ic: "dispon", t: "d" },
     r: { n: "Descanso", ic: "cama", t: "r" },
+    // v275 (Lorena: «un botón de interrumpir actividad»): parado, sin apuntar. No es botón de ORDEN: sale con «Parar»
+    x: { n: "Parado (sin apuntar)", ic: "parar", t: "x" },
   };
   const TIPO = { c: "Conducción", o: "Otros trabajos", d: "Disponibilidad", r: "Pausa o descanso" };
   /* fin textos */
@@ -58,7 +60,7 @@
   function calcula(log, now) {
     const sem = lunes(now), semAnt = semanaAntes(sem);
     let cont = 0, parte15 = false, jd = 0, jw = 0, jdisp = 0, jIni = log.length ? log[0].s : now, jIniSeguro = false, wk = 0, pw = 0;
-    let parte3 = false, reducidos = 0, semanal = null;
+    let parte3 = false, reducidos = 0, semanal = null, semDudoso = false;
     const jornadas = [], descansos = []; // descansos: {s, e, tipo, abierta}
     bloques(log, now).forEach((g) => {
       const d = g.e - g.s;
@@ -70,6 +72,14 @@
         jw += d;
       } else if (g.t === "d") {
         jdisp += d; // la disponibilidad no es pausa ni descanso: no cambia la conducción seguida
+      } else if (g.t === "x") {
+        // v275: parado sin apuntar. No suma nada ni es descanso. Si dura 9 h o más cierra la jornada (sin contarlo como
+        // descanso); si dura 24 h o más, ya no se sabe cuándo toca el descanso semanal y no se avisa de él.
+        if (d >= 9 * H) {
+          if (jd > 0 || jw > 0) jornadas.push({ ini: jIni, fin: g.s, cond: jd, trab: jw });
+          jd = 0; jw = 0; jdisp = 0; cont = 0; parte15 = false; parte3 = false; jIni = g.e; jIniSeguro = true;
+        }
+        if (d >= 24 * H) semDudoso = true;
       } else if (g.t === "r") {
         let tipo;
         if (d >= 24 * H) tipo = d >= 45 * H ? "semanal" : "semanal-reducido";
@@ -82,7 +92,7 @@
         if (tipo.startsWith("semanal") || tipo.startsWith("diario")) {
           if (jd > 0 || jw > 0) jornadas.push({ ini: jIni, fin: g.s, cond: jd, trab: jw });
           jd = 0; jw = 0; jdisp = 0; cont = 0; parte15 = false; parte3 = false; jIni = g.e; jIniSeguro = true;
-          if (tipo.startsWith("semanal")) { semanal = { s: g.s, e: g.e, reducido: tipo === "semanal-reducido", abierta: g.abierta }; reducidos = 0; }
+          if (tipo.startsWith("semanal")) { semanal = { s: g.s, e: g.e, reducido: tipo === "semanal-reducido", abierta: g.abierta }; reducidos = 0; semDudoso = false; }
           else if (tipo === "diario-reducido") reducidos++;
         } else if (tipo === "parte3" || tipo === "pausa" || tipo === "pausa30") { cont = 0; parte15 = false; if (tipo === "parte3") parte3 = true; }
         else if (tipo === "pausa15") parte15 = true;
@@ -90,17 +100,17 @@
       }
     });
     const ampliadas = jornadas.filter(j => j.ini >= sem && j.cond > 9 * H).length;
-    const ult = log[log.length - 1], enDescanso = !!ult && (K[ult.k] || K.o).t === "r";
+    const ult = log[log.length - 1], enDescanso = !!ult && (K[ult.k] || K.o).t === "r", parado = !!ult && ult.k === "x";
     const tope = ampliadas >= 2 ? 9 * H : jd > 9 * H ? 10 * H : 9 * H;
     // Descanso diario: tiene que acabar dentro de las 24 h desde jIni → empezarlo como tarde a jIni + 24 h − 11 h (o − 9 h)
     const diario = { limite: jIni + DIA, normalAntes: jIni + DIA - 11 * H, reducidoAntes: reducidos < 3 ? jIni + DIA - 9 * H : null, seguro: jIniSeguro };
     // Descanso semanal: empezarlo como tarde al acabar seis periodos de 24 h desde el final del anterior
-    const semanalProx = semanal && !semanal.abierta ? { antes: semanal.e + 6 * DIA } : null;
+    const semanalProx = semanal && !semanal.abierta && !semDudoso ? { antes: semanal.e + 6 * DIA } : null;
     return {
       cont, parte15, jd, jw, jdisp, wk, pw, dos: wk + pw, ampliadas, jIni, jIniSeguro, jornadas, descansos, reducidos, semanal, semanalProx, diario, tope,
       quedaSeguida: Math.max(0, 4.5 * H - cont), quedaDia: Math.max(0, tope - jd),
       quedaSemana: Math.max(0, Math.min(56 * H - wk, 90 * H - wk - pw)),
-      abierta: ult ? Math.max(0, now - ult.s) : 0, enDescanso,
+      abierta: ult ? Math.max(0, now - ult.s) : 0, enDescanso, parado,
     };
   }
   // Nombre corto de cada tipo de descanso (para la lista, la vista por días y el PDF)
@@ -121,14 +131,14 @@
     else if (c.jd > tope - 15 * M) a.push({ n: "wa", x: "Te quedan menos de 15 minutos de conducción para el máximo de la jornada." });
     if (c.wk > 56 * H) a.push({ n: "er", x: "Más de 56 h de conducción esta semana." });
     if (c.dos > 90 * H) a.push({ n: "er", x: "Más de 90 h de conducción entre esta semana y la anterior." });
-    if (!c.enDescanso) {
+    if (!c.enDescanso && !c.parado) {
       const desde = now - c.jIni;
       if (desde > 15 * H) a.push({ n: "er", x: "Llevas más de 15 h desde tu último descanso diario. El descanso diario (11 h, o 9 h reducido) tiene que caber dentro de las 24 h." });
       else if (desde > 13 * H) a.push({ n: "wa", x: "Llevas más de 13 h desde tu último descanso diario. Empieza pronto el descanso: 11 h (o 9 h reducido, como mucho tres veces entre descansos semanales)." });
       const lim = ult.k === "c" ? 6 * H : 8 * H;
       if (c.abierta > lim) a.push({ n: "wa", x: "Llevas mucho rato en la misma actividad. Si se te olvidó cambiarla, pulsa la que toca y luego «Corregir hora de inicio»." });
     }
-    if (c.semanalProx && !c.enDescanso) {
+    if (c.semanalProx && !c.enDescanso && !c.parado) {
       if (now > c.semanalProx.antes) a.push({ n: "er", x: "Ya han pasado seis periodos de 24 h desde el último descanso semanal: tenías que haber empezado otro." });
       else if (c.semanalProx.antes - now < 12 * H) a.push({ n: "wa", x: "Quedan menos de 12 h para tener que empezar el descanso semanal." });
     }
@@ -140,6 +150,7 @@
   function tramo(log, a, b, now) {
     const tot = { c: 0, o: 0, d: 0, r: 0 }, acts = [];
     tramos(log, now).forEach(g => {
+      if (g.t === "x") return; // v275: lo parado es un hueco: no sale ni suma
       const s = Math.max(g.s, a), e = Math.min(g.e, b);
       if (e <= s && !(g.abierta && g.s >= a && g.s < b)) return;
       tot[g.t] += Math.max(0, e - s);
@@ -261,6 +272,7 @@
   const copia = (k, texto) => { if (window.RegistroCopia) window.RegistroCopia.guarda(k, texto); }; // v264: segunda copia (registro-copia.js)
   let pide = null; // pregunta abierta en la página: {que: "uno", i} | {que: "todo"}
   let fallo = "";
+  let pidePara = false; // v275: «¿Paras ahora?» abierta en la página
   // seq: cuántas veces se ha guardado (la segunda copia lo usa para saber cuál de las dos está más al día)
   const desde = (g) => (g && Array.isArray(g.log) ? { v: 1, log: g.log.filter(x => x && K[x.k] && isFinite(x.s)).sort((a, b) => a.s - b.s), deshacer: g.deshacer && Array.isArray(g.deshacer.log) ? g.deshacer : null, copia: g.copia && Array.isArray(g.copia.log) ? g.copia : null, seq: +g.seq || 0 } : null);
   try { const g = desde(JSON.parse(localStorage.getItem(KEY) || "null")); if (g) st = g; } catch (e) { /* sin datos o dañados: se empieza vacío, pero no se escribe encima hasta el primer cambio (la segunda copia lo recupera al abrir) */ }
@@ -312,6 +324,12 @@
       $("rg-tiempo").textContent = "0:00:00";
     }
     $("rg-antes").hidden = !(u && now - u.s < 10 * M); // recién pulsada: se puede poner la hora real (p. ej. a mitad de trayecto)
+    const parado = !!(u && u.k === "x");
+    $("rg-antes").textContent = T(parado ? "Paré antes: poner la hora" : "¿Empezaste antes? Pon la hora real");
+    $("rg-parar-sigue").hidden = !parado;
+    $("rg-parar-caja").hidden = !u || parado; // v275: «Parar» junto a la actividad en marcha
+    $("rg-parar-pide").hidden = !pidePara || !u || parado;
+    $("rg-parar-deshacer").hidden = !(parado && st.deshacer && now - u.s < 10 * M); // recién parado: deshacer a la vista
     $("rg-ahora").className = "rg-ahora" + (u ? " rg-" + K[u.k].t : "");
     const a = avisos(st.log, now);
     if (fallo) a.unshift({ n: "er", x: fallo });
@@ -339,6 +357,9 @@
       const ya = d >= 45 * H ? "ya vale como descanso semanal normal" : d >= 24 * H ? "ya vale como descanso semanal reducido (24 h)" : d >= 11 * H ? "ya vale como descanso diario normal (11 h)"
         : d >= 9 * H ? "ya vale como descanso diario reducido (9 h)" : d >= 45 * M ? "ya vale como pausa (45 min)" : "aún no llega a pausa (45 min)";
       h += fila(T("Descansando desde las {h}", { h: hora(u.s) }), dur(d), "", T(ya));
+    } else if (c.parado) {
+      const u = log[log.length - 1];
+      h += fila(T("Parado desde las {h}", { h: hora(u.s) }), dur(now - u.s), "", T("no cuenta como descanso"));
     } else {
       h += fila(T("Desde el último descanso diario"), dur(now - c.jIni), "", dd.seguro ? T("desde {c}", { c: cuando(c.jIni, now) }) : T("dato dudoso: no hay ningún descanso diario apuntado antes; se cuenta desde el primer apunte"), !dd.seguro ? false : now - c.jIni > 15 * H)
         + fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(dd.normalAntes, now) }), "", T("para hacer 11 h") + (dd.reducidoAntes ? " · " + T("o antes de {c} si es reducido de 9 h", { c: cuando(dd.reducidoAntes, now) }) : " · " + T("ya has hecho 3 reducidos: tiene que ser de 11 h")), now > (dd.reducidoAntes || dd.normalAntes));
@@ -359,7 +380,8 @@
       + fila(T("Conducción hoy"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope), c.jd > c.tope)
       + fila(T("Conducción esta semana"), dur(c.wk), "56:00", queda(Math.max(0, 56 * H - c.wk), c.wk, 56 * H), c.wk > 56 * H)
       // Petición n.º 97 (el padre: «cálculos para todas las actividades»): también el descanso, sin abrir nada
-      + (c.enDescanso && log.length ? fila(T("Descansando"), dur(now - log[log.length - 1].s), "", T("desde las {h}", { h: hora(log[log.length - 1].s) }))
+      + (c.parado ? fila(T("Parado"), dur(now - log[log.length - 1].s), "", T("no cuenta como descanso"))
+        : c.enDescanso && log.length ? fila(T("Descansando"), dur(now - log[log.length - 1].s), "", T("desde las {h}", { h: hora(log[log.length - 1].s) }))
         : log.length ? fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(c.diario.normalAntes, now) }), "", T("para hacer 11 h"), c.diario.seguro && now > (c.diario.reducidoAntes || c.diario.normalAntes)) : "")
       + `</div>`;
     return corto + `<details class="rg-todo"${abierto ? " open" : ""}><summary>${esc(T("Ver todos los tiempos y descansos"))}</summary><div class="rg-todo-dentro">${h}</div></details>`;
@@ -423,6 +445,11 @@
     } else if (b) { pide = { que: "uno", i: +b.dataset.borra }; lista(); }
     else if (e.target.closest("[data-no]")) { pide = null; lista(); }
   });
+  // v275: «Parar» con una pregunta corta en la página; queda «Deshacer» a la vista
+  $("rg-parar").addEventListener("click", () => { pidePara = true; reloj(); $("rg-parar-si").focus(); });
+  $("rg-parar-no").addEventListener("click", () => { pidePara = false; reloj(); $("rg-parar").focus(); });
+  $("rg-parar-si").addEventListener("click", () => { pidePara = false; empieza("x"); $("rg-ahora").scrollIntoView({ block: "nearest" }); const d = $("rg-parar-deshacer"); if (!d.hidden) d.focus(); });
+  $("rg-parar-deshacer").addEventListener("click", () => $("rg-deshacer").click());
   $("rg-deshacer").addEventListener("click", () => {
     if (!st.deshacer) return;
     st.log = st.deshacer.log; st.deshacer = null; pide = null;
@@ -443,7 +470,7 @@
     if (!u) return;
     $("rg-fix").hidden = false;
     $("rg-fix-msg").textContent = "";
-    $("rg-fix-que").textContent = T("Hora real en que empezaste: {a}", { a: T(K[u.k].n) });
+    $("rg-fix-que").textContent = u.k === "x" ? T("Hora real en que paraste") : T("Hora real en que empezaste: {a}", { a: T(K[u.k].n) });
     $("rg-fix-h").value = hora(u.s);
     $("rg-fix-h").focus();
     $("rg-fix").scrollIntoView({ block: "center" });

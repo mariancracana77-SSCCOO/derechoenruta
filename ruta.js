@@ -196,7 +196,7 @@
   // La hora que se guarda (para el PDF): el inicio, la primera actividad de trabajo de hoy; el fin, el descanso de ahora
   function horaMarca(que) {
     const now = Date.now(), a = inicioDia(now), log = window.RegistroPantalla ? window.RegistroPantalla.log() : [];
-    if (que === "inicio") { const x = log.find(y => y.s >= a && y.k !== "r"); return x ? x.s : now; }
+    if (que === "inicio") { const x = log.find(y => y.s >= a && y.k !== "r" && y.k !== "x"); return x ? x.s : now; }
     const u = log[log.length - 1]; return u && u.k === "r" && u.s >= a ? u.s : now;
   }
   const limpiaZona = (z) => String(z || "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);

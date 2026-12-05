@@ -4154,3 +4154,14 @@ body.pr-visor-abierto { overflow: hidden; }
 @media (max-width: 639px) { .modal.lectura .lectura-pie { margin-top: 8px; } }
 @media (max-width: 370px) { .modal.lectura { padding-left: 14px; padding-right: 14px; } .modal.lectura .lectura-pie { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
   .modal.lectura .opciones-lectura { gap: 4px; } .modal.lectura .opciones-lectura button { font-size: .78em; } .modal.lectura .opciones-lectura.letra4 button { font-size: .7em; } }
+
+/* v275: «Parar» del Registro (lo parado no cuenta: gris) */
+.rg-ahora.rg-x { border-color: var(--suave); border-style: dashed; }
+#v-registro .rg-ahora.rg-x :is(.rg-que, .rg-tiempo) { color: var(--suave); }
+.rg-parar-caja { margin-top: 12px; }
+.rg-parar-caja .zc-pista { margin: 6px 0 0; font-size: 1rem; color: var(--tinta); }
+#v-registro .rg-parar-sigue { margin: 10px 0 0 !important; font-size: 1.05rem; font-weight: 700; color: var(--tinta); }
+#v-registro .rg-parar { width: 100%; min-height: 60px; font-size: 1.2rem; font-weight: 800; background: var(--tarjeta); border: 3px solid var(--tinta); color: var(--tinta); }
+#v-registro .rg-parar .icono { width: 1.3em; height: 1.3em; }
+#rg-parar-pide { margin-top: 10px; text-align: left; }
+#rg-parar-pide .btn { min-height: 52px; font-size: 1.1rem; }
