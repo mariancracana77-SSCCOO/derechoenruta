@@ -108,6 +108,31 @@ const ir = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); a
     await ctx.close();
   }
 
+
+  // ---- 4) Una fila por herramienta: TODOS sus botones, campos, listas y ajustes siguen (por id, nombre o atributos data-*) ----
+  // Se recoge dentro de #v-<herramienta> en la vieja y en la nueva, tras abrirla; lo que estaba y ya no está es FALTA.
+  const inventario = async (base, hash) => {
+    const { p, ctx } = await abre(nav, base, { gan: true }); await ir(p, hash); await p.waitForTimeout(900);
+    const r = await p.evaluate(h => {
+      const v = document.getElementById("v-" + h); if (!v) return null;
+      const firma = (e) => { const t = e.tagName.toLowerCase(); if (e.id) return t + "#" + e.id;
+        const d = [...e.attributes].filter(a => /^data-/.test(a.name)).map(a => a.name).sort().join(",");
+        if (e.name) return t + "[name=" + e.name + "]" + d; if (d) return t + "[" + d + "]";
+        return t + (e.type ? ":" + e.type : "") + ":" + (e.textContent || e.value || e.placeholder || "").replace(/\s+/g, " ").trim().slice(0, 30); };
+      const sel = "button, input, select, textarea, summary, a[href], [data-act], [data-accion], [role=button], [role=tab], canvas, svg[id]";
+      return [...new Set([...v.querySelectorAll(sel)].map(firma))];
+    }, hash);
+    await ctx.close(); return r;
+  };
+  for (const [h, n] of antes.tarj) {
+    if (h === "utilidades") continue;
+    const a = await inventario(V, h), b = await inventario(N, h);
+    if (!a) { fila(`${n}: funciones`, "(no abre)", "(no abre)", true); continue; }
+    if (!b) { fila(`${n}: funciones`, a.length + " controles", "NO ABRE", false); continue; }
+    const faltan = a.filter(x => !b.includes(x));
+    fila(`${n}: botones, campos y ajustes`, a.length + " controles", faltan.length ? "FALTAN " + faltan.length + ": " + faltan.slice(0, 6).join("; ") : "los " + a.length + " siguen (la nueva tiene " + b.length + ")", !faltan.length);
+  }
+
   await nav.close(); sv.close(); sn.close();
   const md = `| Qué | Antes (v276) | Después (Acción rápida) | Resultado |\n|---|---|---|---|\n${filas.map(f => `| ${f.map(x => String(x).replace(/\|/g, "/")).join(" | ")} |`).join("\n")}\n`;
   if (INFORME) fs.writeFileSync(INFORME, md);
