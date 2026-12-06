@@ -82,7 +82,8 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   // 2) Dirección nueva vacía: sin aviso, «Traer mis datos» sin preguntar
   const n = await abrir(ctx, NUEVA, "dark");
   bien(await n.$("#banda-dominio") === null, "en derechoenruta.app NO sale el aviso");
-  await n.click("[data-aa]"); await n.waitForSelector(".lectura-mudanza");
+  // Acción rápida (7/12/2026): «Letra y colores» está en «Más» (la cabecera con «Aa» ya no se ve)
+  await n.evaluate(() => document.querySelector("#v-mas [data-aa]").click()); await n.waitForSelector(".lectura-mudanza");
   await cap(n, "4-aa-nueva", ".modal.lectura");
   await n.click(".lectura-mudanza"); await n.waitForSelector(".modal.mudanza");
   await cap(n, "5-ventana-nueva-oscuro", ".modal.mudanza");
@@ -179,7 +180,8 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   for (const w of [320, 360, 412, 768, 1280]) {
     const pg = await abrir(ctx, VIEJA, "light", w);
     const r = await pg.evaluate(() => { const b = document.getElementById("cab-app"), q = b?.getBoundingClientRect();
-      return { ok: !!b && q.width > 30 && q.left >= 0 && q.right <= innerWidth && getComputedStyle(b).display !== "none", junto: b?.nextElementSibling?.hasAttribute("data-aa"), lat: document.documentElement.scrollWidth > innerWidth }; });
+      return { ok: !!b && q.width > 30 && q.left >= 0 && q.right <= innerWidth && getComputedStyle(b).display !== "none", junto: b?.nextElementSibling?.hasAttribute("data-aa") || !!b?.closest(".ar-marca"), // Acción rápida: en la fila de arriba del Inicio
+       lat: document.documentElement.scrollWidth > innerWidth }; });
     bien(r.ok && r.junto && !r.lat, `github.io ${w} px: botón «App nueva» a la vista junto a «Aa», sin scroll lateral`);
     if (w === 320) { await pg.click("#cab-app"); bien(await pg.waitForSelector(".modal.mudanza a.mud-ir[href='https://derechoenruta.app/']").then(() => true, () => false), "«App nueva» abre «Pasar mis datos» con el enlace a la nueva"); }
     await pg.close();
@@ -207,7 +209,7 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   bien(await v.$("#banda-nueva") === null, "en github.io NO sale la bienvenida de la nueva");
   const nb = await abrir(ctx, NUEVA, "light", 390);
   bien(await nb.$("#banda-nueva") !== null, "en derechoenruta.app sale la bienvenida (instalar y traer datos)");
-  bien(await nb.evaluate(() => { const b = document.getElementById("banda-nueva"); return b && (b.nextElementSibling?.classList.contains("portada") || b.parentElement?.classList.contains("cb-col")) && b.getBoundingClientRect().top < 700; }), "la bienvenida está arriba del inicio");
+  bien(await nb.evaluate(() => { const b = document.getElementById("banda-nueva"); return b && (b.nextElementSibling?.classList.contains("portada") || b.parentElement?.classList.contains("ar-inicio")) && b.getBoundingClientRect().top < 700; }), "la bienvenida está arriba del inicio");
   await cap(nb, "13-bienvenida-nueva-claro", "#banda-nueva");
   await nb.click("#banda-nueva [data-bn='instalar']"); await nb.waitForSelector("#ins-tit");
   bien(await nb.$$eval(".modal ol li", l => l.length) === 3, "sin instalación del navegador: salen los 3 pasos para instalar");

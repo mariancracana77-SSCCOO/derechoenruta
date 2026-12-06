@@ -302,8 +302,6 @@
     $("rg-fix").hidden = true;
     if (window.RegistroRuta) window.RegistroRuta.actividad(k); // v264: la ruta empieza sola con Conducción y para con lo demás
   }
-  // Cabina (7/12/2026): los botones de «Ahora» en Hoy usan esto mismo (mismo guardado, deshacer y segunda copia)
-  window.RegistroApp = { empieza };
 
   const ico = (n) => `<svg class="icono" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   function botones() {

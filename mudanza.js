@@ -392,9 +392,10 @@
   /* ---------- v237: botón pequeño en el encabezado, junto a «Aa», siempre a la vista ---------- */
   function botonCab() {
     if (!(ES_VIEJA || ES_NUEVA) || window.WEB_SINDICATO) return;
-    const aa = document.querySelector(".cab-acciones [data-aa]"); if (!aa) return;
+    // Acción rápida (7/12/2026): sin la cabecera de antes, el botón va en la fila de arriba del Inicio
+    const marca = document.querySelector(".ar-marca"), aa = document.querySelector(".cab-acciones [data-aa]"); if (!aa && !marca) return;
     let bt = document.getElementById("cab-app");
-    if (!bt) { bt = document.createElement("button"); bt.type = "button"; bt.id = "cab-app"; bt.className = "btn-tab cab-app"; aa.before(bt); }
+    if (!bt) { bt = document.createElement("button"); bt.type = "button"; bt.id = "cab-app"; bt.className = "btn-tab cab-app"; if (marca) marca.append(bt); else aa.before(bt); }
     const inst = ES_NUEVA && INSTALADA();
     const txt = ES_VIEJA ? t("cab_v") : inst ? t("cab_d") : t("cab_n");
     const tit = ES_VIEJA ? t("cab_tv") : inst ? t("traer") : t("cab_tn");
@@ -456,8 +457,8 @@
       <p class="bn-sub bn-nota">${ec(t("nantes", { l: t("llevar") }))}</p>`;
     const bi = b.querySelector("[data-bn='instalar']"); if (bi) bi.onclick = instalarApp;
     b.querySelector(".bd-cerrar").onclick = () => { try { localStorage.setItem("ccoo-aviso-nueva", "cerrado"); } catch (_) {} b.remove(); };
-    const col = vi.querySelector(".cb-col"); // Cabina (7/12/2026): debajo de «Ahora», lo primero que se ve
-    if (col) col.prepend(b); else vi.insertBefore(b, vi.querySelector(".portada"));
+    const paso = vi.querySelector(".ar-paso"); // Acción rápida (7/12/2026): debajo de «Siguiente paso», lo primero que se ve
+    if (paso) paso.after(b); else vi.insertBefore(b, vi.querySelector(".portada"));
   }
   window.addEventListener("appinstalled", quitaInstalar);
 
