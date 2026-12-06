@@ -21,23 +21,27 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121417; --card: #1c2025; --card2: #171a1e; --ink: #f2f6fb; --ink2: #a8b0ba; --line: #2b3037; --pri: #1a6fc4; --hi: #00c6ff; --tint: #1b2a3c;
-    --hero: linear-gradient(155deg, #0e5fae 0%, #12305a 100%);
+    --bg: #111418; --card: #1d2228; --card2: #171a1e; --ink: #f2f6fb; --ink2: #a8b0ba; --line: #2e353d; --pri: #1a6fc4; --hi: #00c6ff; --tint: #1b2a3c;
+    --hero: radial-gradient(120% 90% at 85% 0%, rgba(255, 255, 255, .14) 0, transparent 55%), linear-gradient(155deg, #1470c8 0%, #12305a 100%);
     --ok: #63d990; --okbg: #12301f; --warn: #ffb067; --warnbg: #3a2a1c; --bad: #ff8b80; --badbg: #3d2024; --sh: 0 10px 24px -12px rgba(0, 0, 0, .75);
-    --z-ruta: #4c9be0; --z-trabajo: #35c48d; --z-carga: #d9a066; --z-aprender: #a58bf5; --z-convenio: #3fc4d8; --z-companeros: #ee7fb0; --z-sindicato: #c3cad3;
+    --z-ruta: #4c9be0; --z-trabajo: #35c48d; --z-carga: #e8a04a; --z-aprender: #a58bf5; --z-convenio: #3fc4d8; --z-companeros: #ee7fb0; --z-sindicato: #c3cad3;
+    --paso: #1d3550; --tinte-base: #1a1f25; --herr: #262c34; --herr-borde: #3a424d;
     --fondo: var(--bg); --tarjeta: var(--card); --tinta: var(--ink); --suave: var(--ink2); --linea: var(--line);
-    --rojo: #1a6fc4; --rojo-ic: #4c9be0; --rojo-suave: var(--tint); --azul: #4c9be0; --azul-suave: var(--tint);
-    --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg);
+    --rojo: #1a6fc4; --rojo-ic: #4c9be0; --rojo-suave: #262c34; --azul: #4c9be0; --azul-suave: #262c34; --cond-azul-ic: #4c9be0;
+    --asfalto: #1d2228; --rotulo: #111418; --rotulo-borde: #2e353d; --rojo-osc: #1d2228; --rojo-luz: #4c9be0;
+    --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg); --sombra: none;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121417; --card: #1c2025; --card2: #171a1e; --ink: #f2f6fb; --ink2: #a8b0ba; --line: #2b3037; --pri: #1a6fc4; --hi: #00c6ff; --tint: #1b2a3c;
-    --hero: linear-gradient(155deg, #0e5fae 0%, #12305a 100%);
+  --bg: #111418; --card: #1d2228; --card2: #171a1e; --ink: #f2f6fb; --ink2: #a8b0ba; --line: #2e353d; --pri: #1a6fc4; --hi: #00c6ff; --tint: #1b2a3c;
+    --hero: radial-gradient(120% 90% at 85% 0%, rgba(255, 255, 255, .14) 0, transparent 55%), linear-gradient(155deg, #1470c8 0%, #12305a 100%);
     --ok: #63d990; --okbg: #12301f; --warn: #ffb067; --warnbg: #3a2a1c; --bad: #ff8b80; --badbg: #3d2024; --sh: 0 10px 24px -12px rgba(0, 0, 0, .75);
-    --z-ruta: #4c9be0; --z-trabajo: #35c48d; --z-carga: #d9a066; --z-aprender: #a58bf5; --z-convenio: #3fc4d8; --z-companeros: #ee7fb0; --z-sindicato: #c3cad3;
+    --z-ruta: #4c9be0; --z-trabajo: #35c48d; --z-carga: #e8a04a; --z-aprender: #a58bf5; --z-convenio: #3fc4d8; --z-companeros: #ee7fb0; --z-sindicato: #c3cad3;
+    --paso: #1d3550; --tinte-base: #1a1f25; --herr: #262c34; --herr-borde: #3a424d;
     --fondo: var(--bg); --tarjeta: var(--card); --tinta: var(--ink); --suave: var(--ink2); --linea: var(--line);
-    --rojo: #1a6fc4; --rojo-ic: #4c9be0; --rojo-suave: var(--tint); --azul: #4c9be0; --azul-suave: var(--tint);
-    --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg);
+    --rojo: #1a6fc4; --rojo-ic: #4c9be0; --rojo-suave: #262c34; --azul: #4c9be0; --azul-suave: #262c34; --cond-azul-ic: #4c9be0;
+    --asfalto: #1d2228; --rotulo: #111418; --rotulo-borde: #2e353d; --rojo-osc: #1d2228; --rojo-luz: #4c9be0;
+    --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg); --sombra: none;
 }
 body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
   padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -158,6 +162,27 @@ body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); c
 .ar-grupo[class*="z-"] { border-left: 4px solid var(--z); }
 .ar-grande.z-trabajo .ar-gic, .ar-grande.z-aprender .ar-gic { background: color-mix(in srgb, var(--z) 18%, transparent); color: var(--z); }
 .ar-grande.z-trabajo, .ar-grande.z-aprender { border-top: 4px solid var(--z); }
+
+
+/* ---------- Oscuro, Plan 2 de Lorena (7/12/2026): tarjetas teñidas por zona ---------- */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar { --oscuro: 1; } }
+:root[data-theme="dark"] body.ar { --oscuro: 1; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .ar-grande[class*="z-"], :root:not([data-theme="light"]) .ar-grupo[class*="z-"] { background: linear-gradient(155deg, color-mix(in srgb, var(--z) 33%, var(--tinte-base)), color-mix(in srgb, var(--z) 9%, var(--tinte-base)));
+  border: 1px solid color-mix(in srgb, var(--z) 40%, transparent); border-top-width: 1px; border-left-width: 1px; box-shadow: none; }
+:root:not([data-theme="light"]) .ar-grande[class*="z-"] .ar-gic { background: color-mix(in srgb, var(--z) 22%, transparent); color: var(--z); }
+:root:not([data-theme="light"]) .ar-grande[class*="z-"] .ar-cifra2 { color: #fff; }
+:root:not([data-theme="light"]) .ar-paso:not(.sin-red) { background: var(--paso); }
+:root:not([data-theme="light"]) .ar-gl a { background: var(--herr); border: 1px solid var(--herr-borde); }
+:root:not([data-theme="light"]) .ar-grupo[class*="z-"] { border-left-width: 1px; }
+}
+:root[data-theme="dark"] .ar-grande[class*="z-"], :root[data-theme="dark"] .ar-grupo[class*="z-"] { background: linear-gradient(155deg, color-mix(in srgb, var(--z) 33%, var(--tinte-base)), color-mix(in srgb, var(--z) 9%, var(--tinte-base)));
+  border: 1px solid color-mix(in srgb, var(--z) 40%, transparent); border-top-width: 1px; border-left-width: 1px; box-shadow: none; }
+:root[data-theme="dark"] .ar-grande[class*="z-"] .ar-gic { background: color-mix(in srgb, var(--z) 22%, transparent); color: var(--z); }
+:root[data-theme="dark"] .ar-grande[class*="z-"] .ar-cifra2 { color: #fff; }
+:root[data-theme="dark"] .ar-paso:not(.sin-red) { background: var(--paso); }
+:root[data-theme="dark"] .ar-gl a { background: var(--herr); border: 1px solid var(--herr-borde); }
+:root[data-theme="dark"] .ar-grupo[class*="z-"] { border-left-width: 1px; }
 
 /* Los enlaces de la app van en azul por regla general (styles.css); los de este diseño llevan su propio color */
 body.ar .ar-grande, body.ar .ar-paso, body.ar .ar-atajos a, body.ar .ar-gl a, body.ar .ar-nav-pc a { color: var(--ink); }
