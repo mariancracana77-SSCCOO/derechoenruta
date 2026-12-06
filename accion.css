@@ -8,6 +8,8 @@
   --hero: linear-gradient(155deg, #0e5fae 0%, #12305a 100%);
   --ok: #17703a; --okbg: #dcf2e3; --warn: #9e4700; --warnbg: #fce8d5; --bad: #b42318; --badbg: #fbe0dc;
   --sh: 0 1px 0 rgba(11, 30, 60, .05), 0 8px 18px -10px rgba(11, 30, 60, .35);
+  /* Un color por zona (Plan 3 de Lorena, 7/12/2026): en claro, tonos más oscuros para que se vean sobre blanco */
+  --z-ruta: #1f6fb8; --z-trabajo: #19805a; --z-carga: #9a5a14; --z-aprender: #6a4fc4; --z-convenio: #13808f; --z-companeros: #b0427a; --z-sindicato: #55606e;
   --r-g: 30px 8px 30px 30px; --r-t: 20px 6px 20px 20px; --r-f: 18px 5px 18px 18px; --r-b: 18px 6px 18px 18px; --r-i: 14px 4px 14px 14px;
   --fa: "Archivo", "Atkinson Hyperlegible", system-ui, sans-serif;
   --fb: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -19,21 +21,23 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b1e3c; --card: #12305a; --card2: #0f2749; --ink: #f2f6fb; --ink2: #b4c5dd; --line: #2a4c7e; --pri: #1a6fc4; --hi: #00c6ff; --tint: #173b6b;
-    --hero: linear-gradient(155deg, #12305a 0%, #0e5fae 130%);
-    --ok: #63d990; --okbg: #113c33; --warn: #ffb067; --warnbg: #3e2c1f; --bad: #ff8b80; --badbg: #43222b; --sh: 0 10px 24px -12px rgba(0, 0, 0, .7);
+    --bg: #121417; --card: #1c2025; --card2: #171a1e; --ink: #f2f6fb; --ink2: #a8b0ba; --line: #2b3037; --pri: #1a6fc4; --hi: #00c6ff; --tint: #1b2a3c;
+    --hero: linear-gradient(155deg, #0e5fae 0%, #12305a 100%);
+    --ok: #63d990; --okbg: #12301f; --warn: #ffb067; --warnbg: #3a2a1c; --bad: #ff8b80; --badbg: #3d2024; --sh: 0 10px 24px -12px rgba(0, 0, 0, .75);
+    --z-ruta: #4c9be0; --z-trabajo: #35c48d; --z-carga: #d9a066; --z-aprender: #a58bf5; --z-convenio: #3fc4d8; --z-companeros: #ee7fb0; --z-sindicato: #c3cad3;
     --fondo: var(--bg); --tarjeta: var(--card); --tinta: var(--ink); --suave: var(--ink2); --linea: var(--line);
-    --rojo: #1a6fc4; --rojo-ic: #00c6ff; --rojo-suave: var(--tint); --azul: #00c6ff; --azul-suave: var(--tint);
+    --rojo: #1a6fc4; --rojo-ic: #4c9be0; --rojo-suave: var(--tint); --azul: #4c9be0; --azul-suave: var(--tint);
     --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0b1e3c; --card: #12305a; --card2: #0f2749; --ink: #f2f6fb; --ink2: #b4c5dd; --line: #2a4c7e; --pri: #1a6fc4; --hi: #00c6ff; --tint: #173b6b;
-  --hero: linear-gradient(155deg, #12305a 0%, #0e5fae 130%);
-  --ok: #63d990; --okbg: #113c33; --warn: #ffb067; --warnbg: #3e2c1f; --bad: #ff8b80; --badbg: #43222b; --sh: 0 10px 24px -12px rgba(0, 0, 0, .7);
-  --fondo: var(--bg); --tarjeta: var(--card); --tinta: var(--ink); --suave: var(--ink2); --linea: var(--line);
-  --rojo: #1a6fc4; --rojo-ic: #00c6ff; --rojo-suave: var(--tint); --azul: #00c6ff; --azul-suave: var(--tint);
-  --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg);
+  --bg: #121417; --card: #1c2025; --card2: #171a1e; --ink: #f2f6fb; --ink2: #a8b0ba; --line: #2b3037; --pri: #1a6fc4; --hi: #00c6ff; --tint: #1b2a3c;
+    --hero: linear-gradient(155deg, #0e5fae 0%, #12305a 100%);
+    --ok: #63d990; --okbg: #12301f; --warn: #ffb067; --warnbg: #3a2a1c; --bad: #ff8b80; --badbg: #3d2024; --sh: 0 10px 24px -12px rgba(0, 0, 0, .75);
+    --z-ruta: #4c9be0; --z-trabajo: #35c48d; --z-carga: #d9a066; --z-aprender: #a58bf5; --z-convenio: #3fc4d8; --z-companeros: #ee7fb0; --z-sindicato: #c3cad3;
+    --fondo: var(--bg); --tarjeta: var(--card); --tinta: var(--ink); --suave: var(--ink2); --linea: var(--line);
+    --rojo: #1a6fc4; --rojo-ic: #4c9be0; --rojo-suave: var(--tint); --azul: #4c9be0; --azul-suave: var(--tint);
+    --peligro: #b42318; --peligro-ic: var(--bad); --peligro-suave: var(--badbg);
 }
 body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
   padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -147,11 +151,36 @@ body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); c
 .ar .aviso-privacidad { bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
 .ar .arriba-btn { bottom: calc(96px + env(safe-area-inset-bottom) + var(--alto-aviso-on, 0px)); }
 
+/* ---------- Un color por zona ---------- */
+.z-enruta { --z: var(--z-ruta); } .z-trabajo { --z: var(--z-trabajo); } .z-carga { --z: var(--z-carga); } .z-aprender { --z: var(--z-aprender); }
+.z-convenio { --z: var(--z-convenio); } .z-companeros { --z: var(--z-companeros); } .z-sindicato { --z: var(--z-sindicato); }
+.ar-grupo[class*="z-"] h2 button > .icono:first-child, .ar-grupo[class*="z-"] .ar-gl a .icono, .ar-nav-pc a[class*="z-"] .icono { color: var(--z); }
+.ar-grupo[class*="z-"] { border-left: 4px solid var(--z); }
+.ar-grande.z-trabajo .ar-gic, .ar-grande.z-aprender .ar-gic { background: color-mix(in srgb, var(--z) 18%, transparent); color: var(--z); }
+.ar-grande.z-trabajo, .ar-grande.z-aprender { border-top: 4px solid var(--z); }
+
 /* Los enlaces de la app van en azul por regla general (styles.css); los de este diseño llevan su propio color */
 body.ar .ar-grande, body.ar .ar-paso, body.ar .ar-atajos a, body.ar .ar-gl a, body.ar .ar-nav-pc a { color: var(--ink); }
 body.ar .ar-grande.ar-hero { color: #fff; }
 body.ar .ar-nav > a, body.ar .ar-otras > a, body.ar .ar-otras p a, body.ar .ar-nav-pie a { color: var(--ink2); }
 body.ar .ar-nav > a.on, body.ar .ar-volver, body.ar .ar-nada a { color: var(--hi); }
+
+/* ---------- Todas las herramientas con las mismas piezas del diseño ----------
+   (solo aspecto: no cambia ningún texto, dato ni cuenta de las herramientas) */
+.ar .panel { border-radius: var(--r-t); border-color: var(--line); box-shadow: var(--sh); }
+.ar .btn { border-radius: var(--r-b); min-height: 48px; font-family: var(--fa); font-weight: 700; }
+.ar .btn.sec { border: 2px solid var(--line); background: transparent; }
+.ar input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(#ar-busca), .ar select:not(#ar-idioma), .ar textarea {
+  border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.ar input:not(#ar-busca):focus-visible, .ar select:focus-visible, .ar textarea:focus-visible { border-color: var(--pri); outline: 2px solid var(--pri); outline-offset: 0; }
+.ar .intro-vista { color: var(--ink2); }
+/* Pestañas: subrayadas, no botones rellenos (regla del diseño) */
+.ar .desc-tabs, .ar .zc-tabs { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; gap: 0; }
+.ar .desc-tabs button, .ar .zc-tabs button { border-radius: 0; min-height: 48px; background: none; color: var(--ink2); font-family: var(--fa); font-weight: 600; border-bottom: 3px solid transparent; }
+.ar .desc-tabs button.activa, .ar .zc-tabs button.activa { background: none; color: var(--hi); font-weight: 800; border-bottom-color: var(--hi); }
+.ar .desc-tabs button:not(.activa) { color: var(--ink2); }
+/* Tarjetas grandes de las herramientas (promos, guías): esquina de ruta */
+.ar .desc-promo, .ar details.desc-mini, .ar .zc-caja { border-radius: var(--r-t); }
 
 @media (prefers-reduced-motion: reduce) { .ar .vista.activa { animation: none; } }
 

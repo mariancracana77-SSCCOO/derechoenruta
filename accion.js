@@ -29,24 +29,34 @@
     ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
     ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "Web del sindicato"],
   ];
+  // Lo del sindicato que la app enseñaba hasta ahora (pestañas de arriba): sigue a mano en «Más» hasta la fase B, que solo
+  // se hace cuando todo esté vivo en la web del sindicato (orden de Lorena, 6/12/2026: «que no falte NADA»).
+  const SINDICATO = ["avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info"];
+  const IC_SIND = { avisos: "avisos", calendario: "calendario", convenio: "convenio", calcula: "calcu", actas: "actas", documentos: "archivo", preguntas: "pregunta", info: "info" };
+  const EXTRA = {}; // «ap-<slug>» → [nombre, icono] de los apartados del panel
+  function grupos() {
+    const ap = (typeof D === "object" && Array.isArray(D.apartados) ? D.apartados : []).filter(a => a.slug !== "zona-conductores" || (D.publicaciones || []).some(p => p.apartado_id === a.id));
+    ap.forEach(a => { EXTRA["ap-" + a.slug] = [a.slug === "zona-conductores" ? "Publicaciones para conductores" : a.titulo, /^[\w-]+$/.test(a.icono || "") ? a.icono : "carpeta"]; });
+    return GRUPOS.concat([["sindicato", "avisos", "Del sindicato (CCOO)", SINDICATO.concat(ap.map(a => "ap-" + a.slug))]]);
+  }
   const TARJ = {}; (typeof TARJETAS_COND !== "undefined" ? TARJETAS_COND : []).forEach(t => { TARJ[t[0]] = t; });
-  const nombre = (h) => (TARJ[h] && TARJ[h][2]) || NOMBRE_FIJO[h] || h;
-  const ic = (h) => (TARJ[h] && TARJ[h][1]) || "der";
+  const nombre = (h) => (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
+  const ic = (h) => (TARJ[h] && TARJ[h][1]) || (EXTRA[h] && EXTRA[h][1]) || IC_SIND[h] || "der";
   const GRUPO_DE = {}; GRUPOS.forEach(g => g[3].forEach(h => { GRUPO_DE[h] = g[0]; }));
   const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
 
   // Grupos abiertos (se recuerda en el móvil; por defecto, «En ruta»)
-  let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos"); return Array.isArray(g) ? g.filter(x => GRUPOS.some(y => y[0] === x)) : ["enruta"]; })();
+  let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : ["enruta", "trabajo"]; })(); // «Trabajo diario» también abierto: Registro del conductor a 2 toques
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
 
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
     let hay = 0;
-    $("ar-grupos").innerHTML = GRUPOS.map(([id, gi, tit, l]) => {
+    $("ar-grupos").innerHTML = grupos().map(([id, gi, tit, l]) => {
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
       const open = q ? true : abiertos.includes(id);
-      return `<section class="ar-grupo${open ? " abierto" : ""}" id="ar-g-${id}">
+      return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
         <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span><small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span>${esc(nombre(h))}</span></a>`).join("")}</div></section>`;
     }).join("");
@@ -71,7 +81,7 @@
   pintaMas();
 
   // Ordenador: grupos en el menú lateral (llevan a «Más» con ese grupo abierto) y, al fondo, idioma, mis datos y otras apps
-  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${GRUPOS.map(([id, gi, tit]) => `<a href="#mas" data-ar-grupo="${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
+  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${GRUPOS.concat([["sindicato", "avisos", "Del sindicato (CCOO)"]]).map(([id, gi, tit]) => `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
     <div class="ar-nav-pie"><a href="#mas" data-ar-grupo="">${icono("idioma", "p")}<span>Idioma · Mis datos</span></a>${otras}</div>`;
   $("ar-nav-pc").addEventListener("click", (e) => {
     const a = e.target.closest("[data-ar-grupo]"); if (!a) return;
@@ -86,12 +96,13 @@
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
     const clave = BARRA.includes(v) ? v : "mas";
     document.querySelectorAll("#ar-nav [data-ar]").forEach(a => { const on = a.dataset.ar === clave; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
-    document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && GRUPO_DE[v] === a.dataset.arGrupo));
+    const g = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "");
+    document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && g === a.dataset.arGrupo));
     const vol = $("ar-volver"), dentro = !BARRA.includes(v);
     vol.hidden = !dentro;
     if (dentro) vol.innerHTML = icono("izq", "p") + "Más";
     if (v === "inicio") pintaInicio();
-    if (v === "mas") idiomaSel();
+    if (v === "mas") { idiomaSel(); pintaMas(); }
   }
   addEventListener("hashchange", () => setTimeout(marca, 0));
 
