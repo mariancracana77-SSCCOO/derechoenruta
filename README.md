@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 277: Derecho en Ruta, diseño «Acción rápida»
+- Inicio con 3 tarjetas grandes (Mis descansos, Aparcamientos, Mis incentivos) y atajos, barra de 5 botones y «Más» por grupos; un color por zona; oscuro con tarjetas teñidas; fuentes Archivo y Atkinson Hyperlegible Next alojadas.
+- Nada se pierde: `pruebas/nada-se-pierde.cjs` compara las 26 herramientas con la v276 (enlaces, botones, campos y ajustes; Mis incentivos al céntimo).
+- Pantallas internas (Mis descansos, Apuntar jornada, Mis incentivos, Aparcamientos): con el diseño anterior por dentro, pendientes de rediseñar.
+
 ## Versión 276: Derecho en Ruta (nombre, azul y mudanza completa)
 - Lorena (6/12/2026): la app de conductores pasa a llamarse **Derecho en Ruta**, en el azul de Calsina Carré (#0E5FAE / #0B1E3C / #E6EEF7). El rojo queda solo para avisos (caducado, urgente, cortes graves, prohibiciones). Mismo icono hasta que llegue el nuevo.
 - Mudanza completa: «Traer mis datos» recibe las 6 bases (misdocs, carpeta de pruebas, registro, ruta, incentivos y muelles) del archivo llevado desde la web del sindicato (mismo `mudanza.js` que SSCCOO v276).
