@@ -32,9 +32,9 @@
 <script src="lectura.js?v=276"></script>
 <link rel="stylesheet" href="styles.css?v=276">
 <link rel="stylesheet" href="social.css?v=276">
-<link rel="stylesheet" href="web-pc.css?v=276" media="(min-width: 1000px) and (display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=276">
 </head>
-<body class="publica">
+<body class="publica cabina">
 
 <!-- Pantalla de bienvenida: el camión del logo (sin su borde) llega por la carretera con el camionero saludando, frena,
      encoge hasta su sitio y el logo aparece desde él. Se quita en app.js al terminar de cargar; si algo falla, el CSS la quita a los 8 s; tocarla la salta. -->
@@ -93,7 +93,7 @@
     <img class="cab-logo" id="cab-logo" src="logo.png" alt="Derecho en Ruta">
     <div class="cab-titulo">
       <span class="nombre">Derecho en Ruta</span>
-      <span class="sub">Calsina Carré</span>
+      <span class="sub">Conductores de Calsina Carré</span>
     </div>
     <div class="cab-acciones">
       <button class="btn-tab oculto" id="cab-instalar" aria-label="Instalar la app" title="Instalar la app"><span data-i="descargar"></span></button>
@@ -126,10 +126,44 @@
 
 <main class="contenedor" id="principal" tabindex="-1">
   <nav class="miga" id="miga" aria-label="Estás en" hidden></nav>
+  <a class="cb-volver" id="cb-volver" href="#inicio" hidden></a>
 
   <!-- TODO (tablón) -->
   <section class="vista" id="v-inicio">
-    <h1 class="sr-only">Tablón: lo último de la Sección Sindical</h1>
+    <h1 class="sr-only">Derecho en Ruta: hoy</h1>
+    <!-- Cabina (7/12/2026, la eligió Lorena): Registro «Ahora», lo de cada día y mis papeles. Lo rellena cabina.js -->
+    <div class="cb-hoy">
+      <div class="cb-hero"><p class="cb-saludo"><span id="cb-saludo">Hola, buen viaje</span><small id="cb-fecha"></small></p></div>
+      <div class="cb-cont">
+        <section class="cb-ahora" id="cb-ahora" aria-labelledby="cb-ahora-tit">
+          <h2 class="cb-eti" id="cb-ahora-tit">Ahora · Registro del conductor</h2>
+          <p class="cb-t"><b id="cb-tiempo">0:00</b> <span id="cb-que">Sin actividad</span></p>
+          <p class="cb-queda" id="cb-queda">Pulsa «Conducir» cuando empieces a conducir.</p>
+          <div class="cb-barra" id="cb-barra" hidden><i id="cb-barra-i"></i></div>
+          <p class="cb-alerta" id="cb-alerta" hidden></p>
+          <div class="cb-botones" id="cb-botones">
+            <button type="button" data-cb-k="c" aria-pressed="false"><span data-i="volante"></span>Conducir</button>
+            <button type="button" data-cb-k="r" aria-pressed="false"><span data-i="cama"></span>Descanso</button>
+            <a href="#registro"><span data-i="reloj"></span>Registro</a>
+          </div>
+        </section>
+        <div class="cb-col">
+          <h2 class="cb-h">Lo de cada día</h2>
+          <div class="cb-rejilla">
+            <a class="cb-mosaico" href="#descansos"><span class="cb-ic"><span data-i="cama"></span></span><span><b>Mis descansos</b><small>Diario y semanal</small></span></a>
+            <a class="cb-mosaico" href="#ganancias"><span class="cb-ic"><span data-i="euro"></span></span><span><b>Mis incentivos</b><small>Día, semana y mes</small></span></a>
+            <a class="cb-mosaico" href="#aparcar"><span class="cb-ic"><span data-i="lugar"></span></span><span><b>Aparcar en mi ruta</b><small>Lo que tienes por delante</small></span></a>
+            <a class="cb-mosaico" href="#restricciones"><span class="cb-ic"><span data-i="alerta"></span></span><span><b>Restricciones</b><small>Prohibiciones y cortes</small></span></a>
+          </div>
+          <h2 class="cb-h">Mis papeles <small>· solo en este móvil</small></h2>
+          <div class="cb-lista">
+            <a href="#misdocs"><span data-i="carpeta"></span><span><b>Mis documentos <span class="cb-pill" id="cb-md-pill" hidden></span></b><small id="cb-md-txt">Carnet, CAP, tarjeta y reconocimiento</small></span><span data-i="der"></span></a>
+            <a href="#pruebas"><span data-i="camara"></span><span><b>Mi carpeta de pruebas</b><small>Fotos, papeles y notas del trabajo</small></span><span data-i="der"></span></a>
+            <a href="#registro"><span data-i="actas"></span><span><b>Lo que he registrado</b><small>Por días y en PDF</small></span><span data-i="der"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="portada">
       <div class="zona-rotulo"><div id="inicio-rotulo"><div class="esq esq-rotulo" aria-hidden="true"></div><span class="sr-only">Cargando…</span></div><div id="cuenta-atras"></div><div id="inicio-novedades"></div><a class="buscar-portada" href="#buscar"><span data-i="buscar"></span><span>Buscar avisos, actas, documentos…</span></a><div id="inicio-encuesta"></div></div>
       <aside class="portada-lateral" aria-label="Próximas fechas y accesos">
@@ -145,6 +179,23 @@
   </section>
 
   <!-- AVISOS -->
+  <!-- Cabina: las otras cuatro pestañas del menú de abajo (las listas las pinta cabina.js) -->
+  <section class="vista cb-hub" id="v-ruta">
+    <div class="cb-hero"><h1 class="cb-saludo">Ruta<small>Registro, descansos, aparcar y la carretera</small></h1></div>
+    <div class="cb-cont" id="cb-l-ruta"></div>
+  </section>
+  <section class="vista cb-hub" id="v-dinero">
+    <div class="cb-hero"><h1 class="cb-saludo">Dinero<small>Lo que ganas y lo que te toca</small></h1></div>
+    <div class="cb-cont" id="cb-l-dinero"></div>
+  </section>
+  <section class="vista cb-hub" id="v-papeles">
+    <div class="cb-hero"><h1 class="cb-saludo">Papeles<small>Tus documentos y pruebas, solo en este móvil</small></h1></div>
+    <div class="cb-cont" id="cb-l-papeles"></div>
+  </section>
+  <section class="vista cb-hub" id="v-mas">
+    <div class="cb-hero"><h1 class="cb-saludo">Más<small>Herramientas, compañeros y ajustes</small></h1></div>
+    <div class="cb-cont" id="cb-l-mas"></div>
+  </section>
   <section class="vista" id="v-avisos">
     <h1 class="titulo-vista">Avisos</h1>
     <p class="intro-vista">Comunicados de la Sección Sindical, del más reciente al más antiguo.</p>
@@ -1754,6 +1805,14 @@
   <button class="btn" type="button" id="aviso-privacidad-ok">Entendido</button>
 </div>
 <div class="barra-acciones" id="barra-acciones"></div>
+<nav class="cb-nav" id="cb-nav" aria-label="Menú">
+  <p class="cb-nav-marca" aria-hidden="true"><img src="logo.png" alt="" width="36" height="36"><span>Derecho en Ruta</span></p>
+  <a href="#inicio" data-cb="inicio"><span data-i="inicio"></span><span>Hoy</span></a>
+  <a href="#ruta" data-cb="ruta"><span data-i="ruta"></span><span>Ruta</span></a>
+  <a href="#dinero" data-cb="dinero"><span data-i="euro"></span><span>Dinero</span></a>
+  <a href="#papeles" data-cb="papeles"><span data-i="carpeta"></span><span>Papeles</span></a>
+  <a href="#mas" data-cb="mas"><span data-i="puntos"></span><span>Más</span></a>
+</nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
 <script src="lib/supabase.js?v=276"></script>
@@ -1796,6 +1855,7 @@
 <script src="companeros.js?v=276"></script>
 <script src="mercadillo.js?v=276"></script>
 <script src="mudanza.js?v=276"></script>
+<script src="cabina.js?v=276"></script>
 <script src="web-pc.js?v=276"></script>
 </body>
 </html>
