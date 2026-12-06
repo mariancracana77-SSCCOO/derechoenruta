@@ -39,7 +39,7 @@
     const red = RED.has(h) ? `<span class="cb-red">${icono("sinred", "p")}con internet</span>` : "";
     return `<a href="#${esc(h)}">${icono(ic || t[1])}<span><b>${esc(nombre || t[2])}</b>${corta ? "" : `<small>${esc(texto || t[3])}</small>`}</span>${red}${icono("der", "p cb-der")}</a>`;
   };
-  Object.keys(PEST).forEach(p => { const c = $("cb-l-" + p); if (c) c.innerHTML = `<div class="cb-lista cb-larga">${PEST[p].map(fila).join("")}</div>`; });
+  Object.keys(PEST).forEach(p => { const c = $("cb-l-" + p); if (c) c.innerHTML = `<div class="cb-lista cb-larga">${PEST[p].map(x => fila(x)).join("")}</div>`; });
   if ($("cb-l-mas")) {
     const g = (tit, cuerpo, cls = "") => `<section class="cb-grupo"><h2 class="cb-h">${esc(tit)}</h2><div class="cb-lista${cls}">${cuerpo}</div></section>`;
     $("cb-l-mas").innerHTML = `<div class="cb-dos"><div>${MAS.map(([tit, l]) => g(tit, l.map(h => fila([h], true)).join(""))).join("")}</div><div>`
