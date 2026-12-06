@@ -207,7 +207,7 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   bien(await v.$("#banda-nueva") === null, "en github.io NO sale la bienvenida de la nueva");
   const nb = await abrir(ctx, NUEVA, "light", 390);
   bien(await nb.$("#banda-nueva") !== null, "en derechoenruta.app sale la bienvenida (instalar y traer datos)");
-  bien(await nb.evaluate(() => { const b = document.getElementById("banda-nueva"); return b && b.nextElementSibling?.classList.contains("portada") && b.getBoundingClientRect().top < 200; }), "la bienvenida está arriba del inicio");
+  bien(await nb.evaluate(() => { const b = document.getElementById("banda-nueva"); return b && (b.nextElementSibling?.classList.contains("portada") || b.parentElement?.classList.contains("cb-col")) && b.getBoundingClientRect().top < 700; }), "la bienvenida está arriba del inicio");
   await cap(nb, "13-bienvenida-nueva-claro", "#banda-nueva");
   await nb.click("#banda-nueva [data-bn='instalar']"); await nb.waitForSelector("#ins-tit");
   bien(await nb.$$eval(".modal ol li", l => l.length) === 3, "sin instalación del navegador: salen los 3 pasos para instalar");

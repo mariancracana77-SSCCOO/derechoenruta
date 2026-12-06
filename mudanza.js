@@ -456,7 +456,8 @@
       <p class="bn-sub bn-nota">${ec(t("nantes", { l: t("llevar") }))}</p>`;
     const bi = b.querySelector("[data-bn='instalar']"); if (bi) bi.onclick = instalarApp;
     b.querySelector(".bd-cerrar").onclick = () => { try { localStorage.setItem("ccoo-aviso-nueva", "cerrado"); } catch (_) {} b.remove(); };
-    vi.insertBefore(b, vi.querySelector(".portada"));
+    const col = vi.querySelector(".cb-col"); // Cabina (7/12/2026): debajo de «Ahora», lo primero que se ve
+    if (col) col.prepend(b); else vi.insertBefore(b, vi.querySelector(".portada"));
   }
   window.addEventListener("appinstalled", quitaInstalar);
 
