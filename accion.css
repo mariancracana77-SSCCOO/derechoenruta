@@ -240,3 +240,18 @@ body.ar .ar-nav > a.on, body.ar .ar-volver, body.ar .ar-nada a { color: var(--hi
   .ar-atajos a { flex-direction: row; justify-content: center; gap: 10px; font-size: 1rem; }
   #v-mas { max-width: 900px; }
 }
+
+/* ---------- Mis descansos (diseño del zip, 7/12/2026): lo importante arriba; aviso, ayuda e introducción al final (no se quita nada) ---------- */
+.ar .ar-pie-vista { margin-top: 18px; display: grid; gap: 10px; }
+.ar .ar-pie-vista .intro-vista { margin: 0; color: var(--ink2); }
+/* «Te quedan»: tarjeta grande con la cifra enorme (Archivo 800). Verde = bien, naranja = solo reducido, rojo = te has pasado */
+.ar .desc-cuenta { background: var(--hero); color: #fff; border: 0; border-radius: var(--r-g); padding: 16px 18px; margin: 4px 0 12px; display: grid; gap: 2px; box-shadow: var(--sh); }
+.ar .desc-cuenta .desc-cuenta-et { font-family: var(--fb); font-weight: 700; font-size: 1.0625rem; color: rgba(255, 255, 255, .85); }
+.ar .desc-cuenta .desc-cuenta-num { font-family: var(--fa); font-weight: 800; font-size: 2.75rem; line-height: 1.05; color: #fff; letter-spacing: -1px; }
+.ar .desc-cuenta .desc-cuenta-sub { font-size: 1.0625rem; color: rgba(255, 255, 255, .9); }
+.ar .desc-cuenta.pronto { background: var(--warnbg); color: var(--warn); border: 2px solid var(--warn); }
+.ar .desc-cuenta.pronto .desc-cuenta-et, .ar .desc-cuenta.pronto .desc-cuenta-num, .ar .desc-cuenta.pronto .desc-cuenta-sub { color: var(--warn); }
+.ar .desc-cuenta.tarde { background: var(--badbg); color: var(--bad); border: 2px solid var(--bad); }
+.ar .desc-cuenta.tarde .desc-cuenta-et, .ar .desc-cuenta.tarde .desc-cuenta-num, .ar .desc-cuenta.tarde .desc-cuenta-sub { color: var(--bad); }
+/* Lo apuntado: cada jornada o descanso como fila-tarjeta con la esquina de ruta */
+.ar .desc-lista li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-f); padding: 10px 14px; min-height: 60px; box-shadow: var(--sh); }
