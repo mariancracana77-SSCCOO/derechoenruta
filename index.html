@@ -28,13 +28,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=276">
-<script src="lectura.js?v=276"></script>
-<link rel="stylesheet" href="styles.css?v=276">
-<link rel="stylesheet" href="social.css?v=276">
-<link rel="stylesheet" href="web-pc.css?v=276" media="(min-width: 1000px) and (display-mode: browser)">
+<link rel="stylesheet" href="fuentes.css?v=277">
+<script src="lectura.js?v=277"></script>
+<link rel="stylesheet" href="styles.css?v=277">
+<link rel="stylesheet" href="social.css?v=277">
+<link rel="stylesheet" href="accion.css?v=277">
 </head>
-<body class="publica">
+<body class="publica ar">
 
 <!-- Pantalla de bienvenida: el camión del logo (sin su borde) llega por la carretera con el camionero saludando, frena,
      encoge hasta su sitio y el logo aparece desde él. Se quita en app.js al terminar de cargar; si algo falla, el CSS la quita a los 8 s; tocarla la salta. -->
@@ -93,7 +93,7 @@
     <img class="cab-logo" id="cab-logo" src="logo.png" alt="Derecho en Ruta">
     <div class="cab-titulo">
       <span class="nombre">Derecho en Ruta</span>
-      <span class="sub">Calsina Carré</span>
+      <span class="sub">Conductores de Calsina Carré</span>
     </div>
     <div class="cab-acciones">
       <button class="btn-tab oculto" id="cab-instalar" aria-label="Instalar la app" title="Instalar la app"><span data-i="descargar"></span></button>
@@ -126,10 +126,27 @@
 
 <main class="contenedor" id="principal" tabindex="-1">
   <nav class="miga" id="miga" aria-label="Estás en" hidden></nav>
+  <a class="ar-volver" id="ar-volver" href="#mas" hidden></a>
 
   <!-- TODO (tablón) -->
   <section class="vista" id="v-inicio">
-    <h1 class="sr-only">Tablón: lo último de la Sección Sindical</h1>
+    <h1 class="sr-only">Derecho en Ruta: inicio</h1>
+    <!-- Acción rápida (7/12/2026, diseño de Claude Design que eligió Lorena): tres tarjetas enormes con el dato dentro y tres
+         atajos. Lo rellena accion.js; aquí va lo que se ve si aún no ha cargado (y sin conexión). -->
+    <div class="ar-inicio">
+      <div class="ar-marca"><img src="logo.png" alt="" width="36" height="36"><b>Derecho en Ruta</b><span id="ar-fecha"></span></div>
+      <a class="ar-paso" id="ar-paso" href="#descansos"><span data-i="siguiente"></span><span id="ar-paso-txt">Siguiente paso: apunta cuándo empiezas la jornada</span></a>
+      <div class="ar-grandes">
+        <a class="ar-grande ar-hero" href="#descansos"><span class="ar-gcab"><span class="ar-gic"><span data-i="luna"></span></span><b>Mis descansos</b><span data-i="flecha"></span></span><span class="ar-gdato" id="ar-desc"><span class="ar-gtxt">Apunta cuándo empiezas y te decimos cuándo descansar.</span></span></a>
+        <a class="ar-grande z-trabajo" id="ar-apc-card" href="#aparcar"><span class="ar-gcab"><span class="ar-gic" id="ar-apc-ic"><span data-i="aparca"></span></span><b>Aparcamientos en mi ruta</b><span data-i="flecha"></span></span><span class="ar-gdato" id="ar-apc"><span class="ar-gtxt">Pon tu ruta y mira dónde parar.</span></span></a>
+        <a class="ar-grande z-aprender" href="#ganancias"><span class="ar-gcab"><span class="ar-gic"><span data-i="euro"></span></span><b>Mis incentivos</b><span data-i="flecha"></span></span><span class="ar-gdato" id="ar-gan"><span class="ar-gtxt">Lo que ganas cada día, semana y mes.</span></span></a>
+      </div>
+      <div class="ar-atajos" aria-label="Atajos">
+        <a href="#restricciones" id="ar-at-restr"><span data-i="prohibido"></span><span>Restricciones</span></a>
+        <a href="#carga"><span data-i="cubo"></span><span>Simulador de carga</span></a>
+        <a href="#ejes"><span data-i="balanza"></span><span>Peso por ejes</span></a>
+      </div>
+    </div>
     <div class="portada">
       <div class="zona-rotulo"><div id="inicio-rotulo"><div class="esq esq-rotulo" aria-hidden="true"></div><span class="sr-only">Cargando…</span></div><div id="cuenta-atras"></div><div id="inicio-novedades"></div><a class="buscar-portada" href="#buscar"><span data-i="buscar"></span><span>Buscar avisos, actas, documentos…</span></a><div id="inicio-encuesta"></div></div>
       <aside class="portada-lateral" aria-label="Próximas fechas y accesos">
@@ -145,6 +162,15 @@
   </section>
 
   <!-- AVISOS -->
+  <!-- Acción rápida: «Más» (todas las demás herramientas por grupos, idioma, mis datos y otras apps). Lo pinta accion.js -->
+  <section class="vista" id="v-mas">
+    <h1 class="ar-tit">Más</h1>
+    <label class="ar-busca"><span data-i="buscar"></span><input type="search" id="ar-busca" placeholder="Buscar herramienta" aria-label="Buscar herramienta" autocomplete="off"></label>
+    <div id="ar-grupos"></div>
+    <p class="ar-nada" id="ar-nada" hidden>No hay ninguna herramienta con ese nombre. <a href="#buscar">Buscar en toda la app</a></p>
+    <div class="ar-ajustes" id="ar-ajustes"></div>
+    <div class="ar-otras" id="ar-otras"></div>
+  </section>
   <section class="vista" id="v-avisos">
     <h1 class="titulo-vista">Avisos</h1>
     <p class="intro-vista">Comunicados de la Sección Sindical, del más reciente al más antiguo.</p>
@@ -1754,48 +1780,58 @@
   <button class="btn" type="button" id="aviso-privacidad-ok">Entendido</button>
 </div>
 <div class="barra-acciones" id="barra-acciones"></div>
+<nav class="ar-nav" id="ar-nav" aria-label="Menú">
+  <p class="ar-nav-marca"><img src="logo.png" alt="" width="40" height="40"><span>Derecho en Ruta</span></p>
+  <a href="#inicio" data-ar="inicio"><span data-i="inicio"></span><span>Inicio</span></a>
+  <a href="#descansos" data-ar="descansos"><span data-i="luna"></span><span>Mis descansos</span></a>
+  <a href="#aparcar" data-ar="aparcar"><span data-i="aparca"></span><span>Aparcamientos</span></a>
+  <a href="#ganancias" data-ar="ganancias"><span data-i="euro"></span><span>Mis incentivos</span></a>
+  <a href="#mas" data-ar="mas" class="ar-nav-mas"><span data-i="apps"></span><span>Más</span></a>
+  <div class="ar-nav-pc" id="ar-nav-pc"></div>
+</nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=276"></script>
-<script src="iconos.js?v=276"></script>
-<script src="config.js?v=276"></script>
-<script src="render.js?v=276"></script>
-<script src="app.js?v=276"></script>
-<script src="descansos.js?v=276"></script>
-<script src="ganancias.js?v=276"></script>
-<script src="ciudades.js?v=276"></script>
-<script src="aparcar.js?v=276"></script>
-<script src="zona-idioma.js?v=276"></script>
-<script src="convenio-girona.js?v=276"></script>
-<script src="finiquito.js?v=276"></script>
-<script src="adr.js?v=276"></script>
-<script src="hora.js?v=276"></script>
-<script src="nomina-lector.js?v=276"></script>
-<script src="jubilacion.js?v=276"></script>
-<script src="baja.js?v=276"></script>
-<script src="nomina.js?v=276"></script>
-<script src="tapar.js?v=276"></script>
-<script src="diccionario.js?v=276"></script>
-<script src="carga.js?v=276"></script>
-<script src="ejes.js?v=276"></script>
-<script src="multas.js?v=276"></script>
-<script src="sobresale.js?v=276"></script>
-<script src="conversor.js?v=276"></script>
-<script src="registro.js?v=276"></script>
-<script src="registro-copia.js?v=276"></script>
-<script src="pruebas.js?v=276"></script>
-<script src="ruta.js?v=276"></script>
-<script src="auto.js?v=276"></script>
-<script src="muelles.js?v=276"></script>
-<script src="misdocs.js?v=276"></script>
-<script src="ferry.js?v=276"></script>
-<script src="testigos-iconos.js?v=276"></script>
-<script src="testigos.js?v=276"></script>
-<script src="galibos-datos.js?v=276"></script>
-<script src="galibos.js?v=276"></script>
-<script src="companeros.js?v=276"></script>
-<script src="mercadillo.js?v=276"></script>
-<script src="mudanza.js?v=276"></script>
-<script src="web-pc.js?v=276"></script>
+<script src="lib/supabase.js?v=277"></script>
+<script src="iconos.js?v=277"></script>
+<script src="config.js?v=277"></script>
+<script src="render.js?v=277"></script>
+<script src="app.js?v=277"></script>
+<script src="descansos.js?v=277"></script>
+<script src="ganancias.js?v=277"></script>
+<script src="ciudades.js?v=277"></script>
+<script src="aparcar.js?v=277"></script>
+<script src="zona-idioma.js?v=277"></script>
+<script src="convenio-girona.js?v=277"></script>
+<script src="finiquito.js?v=277"></script>
+<script src="adr.js?v=277"></script>
+<script src="hora.js?v=277"></script>
+<script src="nomina-lector.js?v=277"></script>
+<script src="jubilacion.js?v=277"></script>
+<script src="baja.js?v=277"></script>
+<script src="nomina.js?v=277"></script>
+<script src="tapar.js?v=277"></script>
+<script src="diccionario.js?v=277"></script>
+<script src="carga.js?v=277"></script>
+<script src="ejes.js?v=277"></script>
+<script src="multas.js?v=277"></script>
+<script src="sobresale.js?v=277"></script>
+<script src="conversor.js?v=277"></script>
+<script src="registro.js?v=277"></script>
+<script src="registro-copia.js?v=277"></script>
+<script src="pruebas.js?v=277"></script>
+<script src="ruta.js?v=277"></script>
+<script src="auto.js?v=277"></script>
+<script src="muelles.js?v=277"></script>
+<script src="misdocs.js?v=277"></script>
+<script src="ferry.js?v=277"></script>
+<script src="testigos-iconos.js?v=277"></script>
+<script src="testigos.js?v=277"></script>
+<script src="galibos-datos.js?v=277"></script>
+<script src="galibos.js?v=277"></script>
+<script src="companeros.js?v=277"></script>
+<script src="mercadillo.js?v=277"></script>
+<script src="mudanza.js?v=277"></script>
+<script src="accion.js?v=277"></script>
+<script src="web-pc.js?v=277"></script>
 </body>
 </html>

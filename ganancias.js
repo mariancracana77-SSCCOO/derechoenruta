@@ -1005,4 +1005,8 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
     setTimeout(() => { if (TAR_ESTADO === "cargando") { TAR_ESTADO = "sinred"; pinta(); } }, 8000);
   }
   prepara();
+  // Acción rápida (7/12/2026): la tarjeta «Mis incentivos» del Inicio lee el total de esta semana con estas mismas cuentas
+  // (solo lee; no guarda nada). total = lo de la semana con los kilómetros, como «Total con kilómetros».
+  window.GananciasSemana = () => { const c = calcula(), ds = diasDe(lunesDe(hoy())), r = resumen(c, ds), km = kmEur(ds);
+    return { total: Math.round((r.semanal + km) * 100) / 100, apuntados: r.apuntados, eur: eur(Math.round((r.semanal + km) * 100) / 100) }; };
 })();
