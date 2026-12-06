@@ -1,13 +1,13 @@
 {
-  "name": "Sección Sindical CCOO Calsina Carré",
-  "short_name": "CCOO Calsina",
-  "description": "Comunicados, convenio y calendario de la Sección Sindical CCOO Calsina Carré",
+  "name": "Derecho en Ruta",
+  "short_name": "Derecho en Ruta",
+  "description": "Herramientas para los conductores de Calsina Carré: descansos, incentivos, registro, documentos y más",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#15191E",
-  "theme_color": "#15191E",
+  "background_color": "#0B1E3C",
+  "theme_color": "#0B1E3C",
   "lang": "es",
   "icons": [
     {

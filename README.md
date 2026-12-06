@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 276: Derecho en Ruta (nombre, azul y mudanza completa)
+- Lorena (6/12/2026): la app de conductores pasa a llamarse **Derecho en Ruta**, en el azul de Calsina Carré (#0E5FAE / #0B1E3C / #E6EEF7). El rojo queda solo para avisos (caducado, urgente, cortes graves, prohibiciones). Mismo icono hasta que llegue el nuevo.
+- Mudanza completa: «Traer mis datos» recibe las 6 bases (misdocs, carpeta de pruebas, registro, ruta, incentivos y muelles) del archivo llevado desde la web del sindicato (mismo `mudanza.js` que SSCCOO v276).
+- No cambian las claves `ccoo-*`, las bases ni la caché `ccoo-v`. Pruebas nuevas: `pruebas/actualizar-sin-red.cjs` y `pruebas/separacion.cjs`.
+
 ## Versión 275: botón «Parar» en el Registro del conductor
 - Lorena: «un botón de interrumpir actividad… mi padre está librando y le cuenta como descanso». Junto a la actividad en marcha (también en «Modo sencillo») sale «Parar: no estoy trabajando»; pregunta «¿Paras ahora?» en la página y, al decir que sí, la actividad acaba a esa hora y queda «Parado (sin apuntar)», con «Deshacer: no he parado» y «Paré antes: poner la hora» al lado. Debajo dice «Para seguir, pulsa lo que haces: Conducción, Carga…».
 - Lo parado no suma conducción, trabajo, disponibilidad ni descanso (en el día y en el PDF es un hueco). Si dura 9 h o más cierra la jornada, sin contar como descanso ni como reducido; si dura 24 h o más, ya no avisa del próximo descanso semanal. Mientras está parado no salen los avisos de «mucho rato» ni de «15 h». No se borra nada de lo apuntado. Prueba `pruebas/registro-parar.cjs`.

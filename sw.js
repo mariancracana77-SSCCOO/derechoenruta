@@ -1,6 +1,6 @@
 // Service worker: permite instalar la web como app, abrirla sin conexión
 // y recibir notificaciones aunque la app esté cerrada.
-const VERSION = "275"; // súbelo en cada actualización
+const VERSION = "276"; // súbelo en cada actualización
 const CACHE = "ccoo-v" + VERSION;
 // v248 (urgente, lo pidió Lorena: en los móviles no iba sin internet). Antes se guardaba todo de golpe (unos 5,5 MB) y, si
 // la primera visita era corta o con poca cobertura, no se guardaba nada y en la siguiente visita se empezaba otra vez de cero.
@@ -110,15 +110,15 @@ function sinCopia(panel, portada) {
     : "Esta página necesita internet y no está guardada en el móvil.";
   const html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin conexión</title>
 <body style="margin:0;font-family:system-ui,sans-serif;font-size:1.2rem;line-height:1.5;background:#f5f3ee;color:#15191e;padding:24px 16px">
-<h1 style="font-size:1.5rem;color:#ab1012;margin:0 0 12px">Sin conexión</h1><p>${t}</p><p>${portada ? '<a href="./" style="color:#ab1012;font-weight:700">Volver a probar</a>' : '<a href="./" style="color:#ab1012;font-weight:700">Ir a la portada</a> (funciona sin internet).'}</p></body></html>`;
+<h1 style="font-size:1.5rem;color:#0e5fae;margin:0 0 12px">Sin conexión</h1><p>${t}</p><p>${portada ? '<a href="./" style="color:#0e5fae;font-weight:700">Volver a probar</a>' : '<a href="./" style="color:#0e5fae;font-weight:700">Ir a la portada</a> (funciona sin internet).'}</p></body></html>`;
   return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
 // Notificación recibida
 self.addEventListener("push", e => {
   let d = {};
-  try { d = e.data.json(); } catch (_) { d = { titulo: "Sección Sindical CCOO", cuerpo: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.titulo || "Sección Sindical CCOO", {
+  try { d = e.data.json(); } catch (_) { d = { titulo: "Derecho en Ruta", cuerpo: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.titulo || "Derecho en Ruta", {
     body: d.cuerpo || "", icon: "icon-192.png", badge: "badge-96.png", tag: d.etiqueta || undefined,
     data: { url: d.url || "./" }, vibrate: [120, 60, 120],
   }));

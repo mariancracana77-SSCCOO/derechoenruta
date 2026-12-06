@@ -1407,8 +1407,8 @@ html[data-contraste="alto"] .cita-panel b { color: #ffc233; text-shadow: none; }
 /* v58: los subapartados en el rojo del logo con letra blanca; el que se está viendo, en blanco con letra roja */
 .subpestanas a { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 6px 15px; border-radius: 999px; border: 2px solid var(--rojo); background: var(--rojo); color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
 .subpestanas a:hover { border-color: #fff; color: #fff; }
-.subpestanas a.activa { background: #fff; border-color: #fff; color: #ab1012; }
-.subpestanas a .cuenta-pestana { background: #fff; color: #ab1012; }
+.subpestanas a.activa { background: #fff; border-color: #fff; color: var(--rojo); }
+.subpestanas a .cuenta-pestana { background: #fff; color: var(--rojo); }
 .pest-flecha.sub { border: 2px solid #fff; }
 .subpestanas a.activa .cuenta-pestana { display: none; }
 html:is([data-letra="grande"], [data-letra="muy-grande"]) .subpestanas a { font-size: .92rem; }
@@ -1460,7 +1460,7 @@ html:is([data-letra="grande"], [data-letra="muy-grande"]) .subpestanas a { font-
 
 /* v52: el TIPO vuelve a tener su color (Convocatoria rojo, Sindicato verde…), solo en la etiqueta de tipo.
    Todo lo demás sigue en el rojo del logo. Fondo de color con letra blanca: se lee igual en claro y en oscuro. */
-.c-rojo { --tc: #ab1012; } .c-azul { --tc: #1e4f9c; } .c-ambar { --tc: #8a5a00; } .c-verde { --tc: #1f6b3a; }
+.c-rojo { --tc: var(--peligro, #c62828); } .c-azul { --tc: #1e4f9c; } .c-ambar { --tc: #8a5a00; } .c-verde { --tc: #1f6b3a; }
 .c-morado { --tc: #6a3d9a; } .c-turquesa { --tc: #0b6e6e; } .c-rosa { --tc: #a3226f; } .c-gris { --tc: #59636f; }
 :root .etq.tipo, :root:root .etq.tipo { background: var(--tc, var(--rojo)); color: #fff; }
 :root .etq.tipo::before, :root:root .etq.tipo::before { background: #fff; }
@@ -1973,7 +1973,7 @@ b.gan-fecha { cursor: default; }
 #apc-cortes-viaje:not(:empty) { margin-bottom: 12px; }
 .apc-pin-corte { display: grid; place-items: center; }
 .apc-pin-corte span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); background: #6b7078; color: #fff; font: 700 1rem/1 sans-serif; }
-.apc-pin-corte.grave span { background: #AB1012; }
+.apc-pin-corte.grave span { background: var(--peligro, #c62828); }
 /* v90: «Llevarme aquí» abre el navegador del conductor */
 .apc-llevar { justify-content: center; text-align: center; text-decoration: none; min-height: 48px; margin-top: 4px; font-size: 1.05rem; }
 .apc-llevar .icono { width: 20px; height: 20px; }
@@ -2014,7 +2014,7 @@ b.gan-fecha { cursor: default; }
 .apc-yo-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 2px solid rgba(0,0,0,.25); border-radius: 8px; background: #fff; color: #15191E; font: 700 .95rem/1 var(--cond, sans-serif); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .apc-yo-btn .icono { width: 20px; height: 20px; }
 .apc-yo-btn.buscando { opacity: .6; }
-.apc-pin-sitio span { display: block; width: 22px; height: 22px; border-radius: 50%; background: #AB1012; border: 4px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+.apc-pin-sitio span { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--rojo); border: 4px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
 .apc-mapa-libre { display: grid; gap: 8px; margin: 14px 0; }
 .apc-mapa-libre h2 { font-family: var(--cond); text-transform: uppercase; font-size: 1.3rem; margin: 0; }
 .apc-mapa-libre .apc-nota { margin: 0; }
@@ -2038,7 +2038,7 @@ html.mapa-completo, html.mapa-completo body { overflow: hidden; }
 .apc-dos-dedos { position: absolute; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; text-align: center; background: rgba(21,25,30,.6); color: #fff; font-weight: 700; font-size: 1.15rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .apc-dos-dedos.ver { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .apc-dos-dedos { transition: none; } }
-.apc-mapa.completa .apc-grande-btn { background: #AB1012; color: #fff; border-color: #fff; font-size: 1.1rem; min-height: 52px; padding: 8px 18px; }
+.apc-mapa.completa .apc-grande-btn { background: var(--rojo); color: #fff; border-color: #fff; font-size: 1.1rem; min-height: 52px; padding: 8px 18px; }
 .apc-mapa.completa .leaflet-top { top: env(safe-area-inset-top, 0px); }
 /* v93: comodidad para todos (lo pidió Lorena: hay compañeros mayores). Ninguna letra por debajo de ~13,5 px en el móvil
    y botones y enlaces sueltos con al menos 44 px para el dedo. */
@@ -2184,7 +2184,7 @@ html[data-theme="dark"] .gan-fila.fila-z-int { --zc: #5B7FD6; }
 
 /* v106: aparcamientos que añade el conductor (pin azul) y formulario «Añadir aparcamiento» */
 .apc-pin.mio span { background: #1E4F9C; }
-.apc-pin.mio.nuevo span { background: #AB1012; font-size: 1.3rem; }
+.apc-pin.mio.nuevo span { background: var(--rojo); font-size: 1.3rem; }
 .apc-anade-btn .icono { width: 20px; height: 20px; }
 .apc-mapa.apc-anadiendo { outline: 3px solid #1E4F9C; outline-offset: 2px; cursor: crosshair; }
 .apc-anade-aviso { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1000; max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 8px; background: #1E4F9C; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 1px 6px rgba(0,0,0,.4); pointer-events: none; }
@@ -2256,7 +2256,7 @@ html[data-theme="dark"] .gan-fila.fila-z-int { --zc: #5B7FD6; }
 .apc-serv-ops { display: flex; flex-wrap: wrap; gap: 4px 16px; clear: both; }
 
 /* v111: Zona Conductores en azul (lo pidió el padre: «como lo de Calsina», el azul del camión del logo). Solo aquí: el resto sigue en rojo */
-:root { --cond-azul: #2a3f9e; --cond-azul-ic: #2a3f9e; --ej-naranja: #b45309; --ej-naranja-b: #f59e0b; --ej-rojo: #ab1012; }
+:root { --cond-azul: #2a3f9e; --cond-azul-ic: #2a3f9e; --ej-naranja: #b45309; --ej-naranja-b: #f59e0b; --ej-rojo: var(--peligro, #c62828); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cond-azul-ic: #8fb0f0; --ej-naranja: #f59e0b; --ej-naranja-b: #f59e0b; --ej-rojo: #ff7b7b; } }
 :root[data-theme="dark"] { --cond-azul-ic: #8fb0f0; --ej-naranja: #f59e0b; --ej-naranja-b: #f59e0b; --ej-rojo: #ff7b7b; }
 /* v125 (petición n.º 3 del padre): los apartados de dentro de Zona Conductores (subpestañas, tarjetas y raya del título) en morado; la pestaña camión sigue azul como el camión de Calsina */
@@ -2292,9 +2292,9 @@ html[data-theme="dark"] .gan-fila.fila-z-int { --zc: #5B7FD6; }
 .subpest-caja.cond .subpestanas a[data-v="ap-zona-conductores"], .subpest-caja.cond .subpestanas a[data-v="ap-zona-conductores"].activa { background: var(--rojo); border-color: var(--rojo); color: #fff; }
 .subpest-caja.cond .subpestanas a[data-v="ap-zona-conductores"].activa, .subpest-caja.cond .subpestanas a[data-v="ap-zona-conductores"]:hover { border-color: #fff; }
 /* v188 (lo pidió el padre por Lorena): «Utilidades en ruta» también amarilla en la segunda fila, como su tarjeta */
-.subpest-caja.cond .subpestanas a[data-v="utilidades"] { background: #ffd23f; border-color: #ffd23f; color: #1d1a10; }
-.subpest-caja.cond .subpestanas a[data-v="utilidades"]:hover { background: #ffdc66; border-color: #fff; }
-.subpest-caja.cond .subpestanas a[data-v="utilidades"].activa { background: #ffd23f; border-color: #fff; color: #1d1a10; box-shadow: 0 0 0 2px #fff; }
+.subpest-caja.cond .subpestanas a[data-v="utilidades"] { background: var(--amarillo-util); border-color: var(--amarillo-util); color: #1d1a10; }
+.subpest-caja.cond .subpestanas a[data-v="utilidades"]:hover { background: var(--amarillo-util-h); border-color: #fff; }
+.subpest-caja.cond .subpestanas a[data-v="utilidades"].activa { background: var(--amarillo-util); border-color: #fff; color: #1d1a10; box-shadow: 0 0 0 2px #fff; }
 .desc-promo.cond { border-left-color: var(--cond-morado); }
 .desc-promo.cond > .icono:first-child { color: var(--cond-morado-ic); }
 .en-cond .titulo-vista::after { background: var(--cond-morado); }
@@ -2420,7 +2420,7 @@ p.desc-tipo { margin: 6px 0 0; }
 /* v144 (petición n.º 15 del padre, propuesta A «Tarjeta con color»): «Lo apuntado» de Mis descansos.
    Cabecera de color (verde bien, naranja reducido, rojo no cumple, gris lo demás) con las horas en grande,
    «Empieza» y «Termina» en dos líneas, etiquetas y el aviso en una caja. */
-:root { --ta-v: #1a7a43; --ta-a: #9a5a00; --ta-r: #ab1012; --ta-g: #4d535b; --ta-gs: #ecebe6; }
+:root { --ta-v: #1a7a43; --ta-a: #9a5a00; --ta-r: var(--peligro, #c62828); --ta-g: #4d535b; --ta-gs: #ecebe6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ta-v: #6fd69a; --ta-a: #ffc457; --ta-r: #ff8a8a; --ta-g: #c3c8ce; --ta-gs: #252b33; } }
 :root[data-theme="dark"] { --ta-v: #6fd69a; --ta-a: #ffc457; --ta-r: #ff8a8a; --ta-g: #c3c8ce; --ta-gs: #252b33; }
 .desc-fila.desc-ta { display: block; padding: 0; border-left-width: 1px; border-left-style: solid; border-left-color: var(--linea); overflow: hidden; border-radius: 16px; }
@@ -2816,8 +2816,8 @@ body.solo-restr #apc-prohib-todas { margin-top: 20px; }
 
 .apc-pais-webs .bandera { display: none; } /* la bandera ya sale en el título del país */
 .apc-prohib-todas .aviso-oficial { margin: 0; }
-.apc-prohib-una.ahora { border-left: 4px solid var(--rojo, #AB1012); }
-.apc-ahora { display: inline-block; width: fit-content; justify-self: start; align-self: start; font-size: .8em; font-weight: 700; color: #fff; background: var(--rojo, #AB1012); border-radius: 99px; padding: 1px 8px; }
+.apc-prohib-una.ahora { border-left: 4px solid var(--peligro, #c62828); }
+.apc-ahora { display: inline-block; width: fit-content; justify-self: start; align-self: start; font-size: .8em; font-weight: 700; color: #fff; background: var(--peligro, #c62828); border-radius: 99px; padding: 1px 8px; }
 /* v170: idioma de la ficha de normas por país */
 .apc-normas-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .apc-normas-cab .tit-seccion { margin: 0; }
@@ -2825,7 +2825,7 @@ body.solo-restr #apc-prohib-todas { margin-top: 20px; }
 .apc-normas-idioma select { min-height: 44px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 600; }
 #apc-normas-trad:empty { display: none; }
 .apc-prohib-todas[dir="rtl"] .apc-norma, .apc-prohib-todas[dir="rtl"] .apc-prohib-una { border-left-width: 1px; border-right: 4px solid var(--azul); }
-.apc-prohib-todas[dir="rtl"] .apc-prohib-una.ahora { border-right-color: var(--rojo, #AB1012); }
+.apc-prohib-todas[dir="rtl"] .apc-prohib-una.ahora { border-right-color: var(--peligro, #c62828); }
 .apc-prohib-todas[dir="rtl"] .apc-prohib-pais summary::after { margin-left: 0; margin-right: auto; }
 
 /* v171 (petición n.º 36): «Km Catalunya», km a 0 € con los colores de la senyera para distinguirlos de los km pagados */
@@ -3169,10 +3169,10 @@ label.cg-huecos { margin: 0 0 12px; }
 .so-p { margin: 0; }
 
 /* v187 (petición n.º 56 del padre): tarjeta «Utilidades en ruta» de Zona Conductores, con fondo amarillo (igual en claro y oscuro) */
-.desc-promo.cond.util { background: #ffd23f; border-color: #e0b100; border-left-color: #8a6a00; color: #1d1a10; }
+.desc-promo.cond.util { background: var(--amarillo-util); border-color: #e0b100; border-left-color: #8a6a00; color: #1d1a10; }
 .desc-promo.cond.util > .icono:first-child, .desc-promo.cond.util > .icono:last-child { color: #1d1a10; }
 .desc-promo.cond.util small { color: #3d3420; }
-.desc-promo.cond.util:hover { background: #ffdc66; }
+.desc-promo.cond.util:hover { background: var(--amarillo-util-h); }
 
 /* v190 (petición n.º 58 del padre): «Accesos y muelles» (muelles.js), libreta del conductor en Utilidades en ruta. El nivel va con forma y texto, no solo con color */
 .mue-nuevo[hidden], .mue-mapa-caja .zc-btn[hidden] { display: none; }
@@ -3570,7 +3570,7 @@ label.cg-huecos { margin: 0 0 12px; }
 .nl-mano { margin: 0 0 14px; }
 .nl-mano > summary { cursor: pointer; font-weight: 700; }
 .nl-borra-todo { margin: 0 0 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.nl-bt-confirma { margin: 0; padding: 14px 16px; border-left: 5px solid var(--rojo, #AB1012); }
+.nl-bt-confirma { margin: 0; padding: 14px 16px; border-left: 5px solid var(--rojo, #0e5fae); }
 .nl-bt-confirma p { margin: 0 0 10px; }
 .nl-bt-msg { margin: 0; }
 .nl-coger { margin: 4px 0 10px; }
@@ -3582,7 +3582,7 @@ label.cg-huecos { margin: 0 0 12px; }
 .nom-concepto .nom-en { display: block; color: var(--suave); font-size: .9rem; margin-top: 2px; }
 .nom-concepto .nom-en i { font-style: normal; font-weight: 600; letter-spacing: .02em; }
 .nom-concepto .nom-fuente, .nom-concepto .nom-sin { font-size: .9rem; color: var(--suave); }
-.nom-concepto .nom-sin { border-left: 3px solid var(--rojo, #AB1012); padding-left: 8px; }
+.nom-concepto .nom-sin { border-left: 3px solid var(--peligro, #c62828); padding-left: 8px; }
 /* v227: «Línea por línea» y lo que paga la empresa en «He leído esto» */
 .nl-resumen small { color: var(--suave); font-weight: 400; font-size: .85em; }
 .nl-lineas .nl-resumen { margin-top: 8px; }
@@ -3726,7 +3726,7 @@ html.con-cab-app #cab-instalar { display: none !important; }
 }
 /* v237 (lo pidió Lorena: «pon el color en amarillo, que destaque»): el botón del encabezado y el aviso de dirección
    nueva van en amarillo, con letra oscura para que se lea bien. Excepción pedida al rojo del logo. */
-:root { --amarillo-aviso: #ffd21f; }
+:root { --amarillo-aviso: #ffd21f; --amarillo-util: #ffd23f; --amarillo-util-h: #ffdc66; }
 .btn-tab.cab-app, .cab-tablon .btn-tab.cab-app { background: var(--amarillo-aviso); border-color: var(--amarillo-aviso); color: #15191e; }
 .cab-tablon .btn-tab.cab-app:hover { border-color: #fff; filter: brightness(1.06); }
 #banda-dominio { border-left-color: var(--amarillo-aviso); }
@@ -3885,7 +3885,7 @@ body.rg-mapa-abierto { overflow: hidden; }
 .rg-km-form .zc-error:empty { display: none; }
 .rg-tramos summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .rg-lugares .rg-l-inicio b { color: #1b7f3b; }
-.rg-lugares .rg-l-fin b { color: #ab1012; }
+.rg-lugares .rg-l-fin b { color: var(--rojo-ic); }
 :root[data-theme="dark"] .rg-lugares .rg-l-inicio b { color: #5fd38a; }
 :root[data-theme="dark"] .rg-lugares .rg-l-fin b { color: #ff7a7c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rg-lugares .rg-l-inicio b { color: #5fd38a; } :root:not([data-theme="light"]) .rg-lugares .rg-l-fin b { color: #ff7a7c; } }
@@ -4060,7 +4060,7 @@ body.rg-mapa-abierto { overflow: hidden; }
 .rg-tocando .rg-mapa { cursor: crosshair; box-shadow: inset 0 0 0 4px var(--ambar); }
 .rg-vm { display: flex !important; align-items: center; justify-content: center; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); color: #fff; }
 .rg-vm .icono { width: 20px; height: 20px; }
-.rg-vm-ini { background: #1b7f3b; } .rg-vm-fin { background: #ab1012; }
+.rg-vm-ini { background: #1b7f3b; } .rg-vm-fin { background: var(--rojo); }
 @media (max-width: 340px) { .rg-mandos { grid-template-columns: 1fr; } #rg-auto-desc:not([hidden]) ~ #rg-auto-guarda { grid-column: 1 / -1; } }
 
 /* Mi carpeta de pruebas (pruebas.js; Lorena, 3/12/2026) */
@@ -4165,3 +4165,60 @@ body.pr-visor-abierto { overflow: hidden; }
 #v-registro .rg-parar .icono { width: 1.3em; height: 1.3em; }
 #rg-parar-pide { margin-top: 10px; text-align: left; }
 #rg-parar-pide .btn { min-height: 52px; font-size: 1.1rem; }
+
+/* ====== Derecho en Ruta, fase A (6/12/2026, lo pidió Lorena): el azul de Calsina Carré en toda la interfaz ======
+   Paleta en el vault, «Proyecto/Marca azul Calsina Carré»: #0E5FAE azul principal, #0B1E3C azul noche, #00C6FF celeste
+   (solo sobre fondo oscuro), #E6EEF7 hielo. Las variables «--rojo*» se quedan con su nombre (las usan 300 reglas) pero ahora
+   son la marca azul. Lo que avisa de un peligro o un fallo (urgente, error, prohibido, corte grave, borrar) sigue en rojo con
+   «--peligro»: el rojo ya no es la marca, solo el aviso. Para volver al rojo basta con quitar este bloque. */
+:root {
+  --rojo: #0e5fae; --rojo-osc: #0b1e3c; --rojo-suave: #e6eef7; --rojo-ic: #0e5fae; --rojo-luz: #0e5fae; --ambar-rotulo: #0e5fae;
+  --asfalto: #0b1e3c; --rotulo: #071426; --rotulo-borde: #1d3354; --ambar-claro: #c3d0e0;
+  --azul: #0e5fae; --azul-suave: #e6eef7; --cond-azul: #0e5fae; --cond-azul-ic: #0e5fae;
+  --tinta: #15212e; --suave: #556373; --fondo: #f3f6fa; --linea: #d8e0ea;
+  --peligro: #c62828; --peligro-ic: #c62828; --peligro-suave: #fdecec; --celeste: #00c6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tinta: #e7edf4; --suave: #9fb0c2; --fondo: #0c131c; --tarjeta: #141e2a; --linea: #263445;
+    --rojo-suave: #13263e; --rojo-ic: #ffffff; --rojo-luz: #4fb3ff; --azul: #4fb3ff; --azul-suave: #13263e; --cond-azul-ic: #4fb3ff;
+    --peligro-ic: #ff7b7b; --peligro-suave: #3a1a1d;
+  }
+  :root:not([data-theme="light"]) .cab-tablon { background: #07142a; }
+}
+:root[data-theme="dark"] {
+  --tinta: #e7edf4; --suave: #9fb0c2; --fondo: #0c131c; --tarjeta: #141e2a; --linea: #263445;
+  --rojo-suave: #13263e; --rojo-ic: #ffffff; --rojo-luz: #4fb3ff; --azul: #4fb3ff; --azul-suave: #13263e; --cond-azul-ic: #4fb3ff;
+  --peligro-ic: #ff7b7b; --peligro-suave: #3a1a1d;
+}
+:root[data-theme="dark"] .cab-tablon { background: #07142a; }
+.subpestanas a.activa, .subpestanas a .cuenta-pestana { color: #0e5fae; }
+.accesos-tablon a { --g: #00c6ff; --gs: rgba(0, 198, 255, .45); }
+.item-tablon { --t: #00c6ff; }
+:root:root .banda-instalar { border-color: #00c6ff; box-shadow: 0 0 12px -3px rgba(0, 198, 255, .55); }
+@keyframes urgente { 50% { box-shadow: 0 0 0 4px rgba(198, 40, 40, .7), 0 0 22px rgba(198, 40, 40, .6); } }
+.gan-fest-etq { box-shadow: 0 1px 3px rgba(14, 95, 174, .35); }
+.gan-fest-sello { box-shadow: 0 2px 5px rgba(14, 95, 174, .35); }
+.apc-pin-sitio span, .apc-pin.mio.nuevo span { background: #0e5fae; }
+.apc-mapa.completa .apc-grande-btn { background: #0e5fae; }
+/* Lo que avisa de peligro o de un fallo: en rojo, no en el azul de la marca */
+.etq.urgente, .rot-tipo.urgente, .tarjeta-urgente, .apc-salto.alerta, .apc-ahora, .borra-paso [data-borra="sigue"], .borra-paso [data-borra="si"] { background: var(--peligro); border-color: var(--peligro); }
+.tarjeta-urgente:hover { background: #a61f1f; }
+.aviso.urgente, .rotulo.es-urgente, .apc-corte.grave, .apc-prohib.hay, .borra-paso, .zc-opc.mal, .desc-fila.falta, .ej-eje.mal { border-color: var(--peligro); }
+.aviso.urgente { border-left-color: var(--peligro); }
+.apc-prohib-una, .apc-prohib-una.ahora, .apc-aviso-sec, .zc-mal { border-left-color: var(--peligro); }
+.apc-prohib-todas[dir="rtl"] .apc-prohib-una.ahora { border-right-color: var(--peligro); }
+.rg-cf.rg-mal { border-left-color: var(--peligro); }
+.desc-cifras > div.mal { box-shadow: inset 0 0 0 2px var(--peligro); }
+.ej-eje.mal .ej-barra i { background: var(--peligro); }
+.btn.peligro, .btn.sec.pr-borrar, .zc-error, .ej-eje.mal .ej-eje-pie b { color: var(--peligro-ic); }
+.btn.sec.pr-borrar { border-color: var(--peligro-ic); }
+.desc-alerta, .desc-mal, .desc-cifras > div.mal b, .apc-corte.grave b, .rg-peligro, .rg-cf.rg-mal b, .rg-cf.rg-mal .rg-cf-x, .gan-libre-aviso .icono, .donde li small { color: var(--peligro-ic); }
+.borra-paso, .zc-mal, .zc-opc.mal, .desc-ta .desc-mal, .desc-sem .desc-mal, .dsd-det .desc-mal { background: var(--peligro-suave); }
+.borra-paso .borra-tit .icono { color: var(--peligro-ic); }
+.msg.err, .cg-cab .cg-pasa, .md-rojo .md-cuando { color: var(--peligro-ic); }
+.desc-deudas li.vencida { color: var(--peligro-ic); }
+.fe-barra.pasa span, .md-rojo .md-punto { background: var(--peligro); }
+.btn.pr-rojo { background: var(--peligro); border-color: var(--peligro); }
+.md-doc.md-rojo { border-left-color: var(--peligro); }
+.md-resumen.md-rojo { background: var(--peligro-suave); }

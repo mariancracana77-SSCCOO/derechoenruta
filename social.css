@@ -87,7 +87,7 @@
   height: 100vh; height: 100dvh; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .cmp-zona-mapa.completa .cmp-mapa { flex: 1 1 auto; height: auto; max-height: none; min-height: 0; margin: 0; border: 0; border-radius: 0; }
 .cmp-zona-mapa.completa .cmp-barra-g { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--soc-mapa); color: #fff; }
-.cmp-salir { min-height: 52px; font-size: 1.15rem; padding: 8px 22px; background: #AB1012; border-color: #fff; color: #fff; }
+.cmp-salir { min-height: 52px; font-size: 1.15rem; padding: 8px 22px; background: #0e5fae; border-color: #fff; color: #fff; }
 .cmp-cuenta-g { flex: 1 1 8em; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .cmp-apaga-g { min-height: 48px; background: #fff; color: #1b1b1b; border-color: #fff; }
 .cmp-zona-mapa.completa .cmp-lista-g { display: block; max-height: 45vh; max-height: 45dvh; overflow: auto; background: var(--fondo); color: var(--tinta); border-top: 3px solid var(--soc-luz); }

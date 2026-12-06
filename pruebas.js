@@ -383,13 +383,13 @@
       for (const l of partes(p.g, texto, PW - 2 * M)) { await cabe(px * 1.35); p.g.font = fuente(px, negrita); p.g.fillStyle = color || "#111"; p.g.fillText(l, M, y); y += px * 1.35; }
     };
     await nueva();
-    p.g.fillStyle = "#AB1012"; p.g.font = fuente(46, true); p.g.fillText("Mi carpeta de pruebas", M, y); y += 64;
+    p.g.fillStyle = "#0E5FAE"; p.g.font = fuente(46, true); p.g.fillText("Mi carpeta de pruebas", M, y); y += 64;
     await linea(`${lista.length === 1 ? "1 cosa guardada" : lista.length + " cosas guardadas"}, de la más nueva a la más vieja. Guardado solo en el móvil del conductor.`, 24, false, "#444");
     y += 20;
     for (const n of lista) {
       await cabe(220);
-      p.g.fillStyle = "#AB1012"; p.g.fillRect(M, y, PW - 2 * M, 4); y += 18;
-      await linea(`${fechaHora(n.cuando)} · ${nomTipo(n.tipo)}`, 26, true, "#AB1012");
+      p.g.fillStyle = "#0E5FAE"; p.g.fillRect(M, y, PW - 2 * M, 4); y += 18;
+      await linea(`${fechaHora(n.cuando)} · ${nomTipo(n.tipo)}`, 26, true, "#0E5FAE");
       await linea(n.asunto, 34, true);
       if (n.lugar) await linea("Dónde: " + n.lugar, 26);
       if (n.texto) await linea(n.texto, 26);

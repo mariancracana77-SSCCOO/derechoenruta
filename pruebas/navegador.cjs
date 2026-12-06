@@ -39,7 +39,7 @@ const fallos = [];
   const antes = Date.now(); await c2.setOffline(true);
   const r = await q.goto(BASE + "index.html?fbclid=abc", { waitUntil: "load" }).catch(e => null);
   const titulo = await q.title().catch(() => "");
-  if (!/CCOO/.test(titulo)) fallos.push("sin conexión no abre la portada: " + titulo);
+  if (!/Derecho en Ruta|CCOO/.test(titulo)) fallos.push("sin conexión no abre la portada: " + titulo);
   const nodos = await q.evaluate(() => document.querySelectorAll("#v-inicio *").length).catch(() => 0);
   if (nodos < 20) fallos.push("sin conexión la portada sale casi vacía (" + nodos + " nodos)");
   console.log("Caché:", cache.urls.length, "archivos; offline ok en", Date.now() - antes, "ms");

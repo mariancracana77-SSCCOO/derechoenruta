@@ -18,7 +18,10 @@ document.querySelector(".contacto-btn").innerHTML = icono("correo", "p") + "Escr
 const VISTAS = ["inicio", "avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info", "buscar", "legal", "descansos", "ganancias", "aparcar", "restricciones", "finiquito", "adr", "hora", "jubilacion", "baja", "nomina", "tapar", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "registro", "pruebas", "muelles", "ferry", "testigos", "galibos", "utilidades", "companeros", "mercadillo", "misdocs"];
 // Título de la pestaña del navegador según la sección (se ve en el historial, al compartir y con lector de pantalla)
 const TITULO_WEB = document.title;
-const ponTitulo = (nombre) => { document.title = nombre ? nombre + " · CCOO Calsina Carré" : TITULO_WEB; };
+const NOMBRE_APP = "Derecho en Ruta"; // nombre de la app (fase A del cambio de imagen, 6/12/2026)
+// El apartado de los conductores se llama como la app aunque en el panel siga «Zona Conductores» (APARTADO_CONDUCTORES está más abajo)
+const tituloAp = (a) => a.slug === "zona-conductores" ? NOMBRE_APP : a.titulo;
+const ponTitulo = (nombre) => { document.title = nombre && nombre !== NOMBRE_APP ? nombre + " · " + NOMBRE_APP : nombre || TITULO_WEB; };
 function irA() {
   // Enlace a una publicación de un apartado (al compartirla): #pub-<id> lleva a su apartado y la enseña
   const pubDirecto = /^pub-\d+$/.test(location.hash.slice(1)) ? +location.hash.slice(5) : null;
@@ -54,7 +57,7 @@ function irA() {
   if (lado && cambia) $("v-" + vv)?.classList.add(lado);
   if (v === "inicio" && cambia) animaPortada();
   marcaPestanas(clave);
-  ponTitulo(v === "inicio" ? "" : ap ? D.apartados.find(x => x.slug === ap)?.titulo : v === "buscar" ? "Buscar" : legal ? (legal === "privacidad" ? "Privacidad" : "Aviso legal") : NOMBRE_FIJO[v]);
+  ponTitulo(v === "inicio" ? "" : ap ? (a => a && tituloAp(a))(D.apartados.find(x => x.slug === ap)) : v === "buscar" ? "Buscar" : legal ? (legal === "privacidad" ? "Privacidad" : "Aviso legal") : NOMBRE_FIJO[v]);
   if (!avisoDirecto && !legal && !aDelegados && !aBuzon && !aEncuesta) window.scrollTo(0, 0);
   // Con teclado, al cambiar de sección el foco pasa al contenido (como «Saltar al contenido»): no hay que recorrer todas las pestañas
   if (cambia && irA.teclado && v !== "buscar") $("principal").focus({ preventScroll: true });
@@ -107,7 +110,8 @@ function montaGrupos() {
   const grupoAp = (a) => {
     const fijos = Object.keys(DENTRO_DE).filter(k => DENTRO_DE[k] === a.slug), hijos = D.apartados.filter(h => h.padre_id === a.id && padreValido(h));
     const propio = D.publicaciones.some(p => p.apartado_id === a.id) || a.slug === APARTADO_CONDUCTORES || !(fijos.length + hijos.length);
-    return { clave: "ap-" + a.slug, titulo: a.titulo, miembros: [...(propio ? [{ clave: "ap-" + a.slug, titulo: a.titulo }] : []),
+    const titulo = tituloAp(a); // Derecho en Ruta (fase A)
+    return { clave: "ap-" + a.slug, titulo, miembros: [...(propio ? [{ clave: "ap-" + a.slug, titulo }] : []),
       ...fijos.map(k => ({ clave: k, titulo: NOMBRE_FIJO[k] })), ...hijos.map(h => ({ clave: "ap-" + h.slug, titulo: h.titulo }))] };
   };
   const sueltos = Object.keys(DENTRO_DE).filter(k => !DENTRO_DE[k].startsWith("@") && !principales.some(a => a.slug === DENTRO_DE[k])).map(k => ({ clave: k, titulo: NOMBRE_FIJO[k], miembros: [{ clave: k, titulo: NOMBRE_FIJO[k] }] }));
@@ -324,7 +328,7 @@ function pintaInicio() {
     ...D.eventos.filter(e => e.fecha >= hoy && !esFestivo(e)).map(e => ({ reg: "eventos:" + e.id, cs: "lugar", f: e.creado, k: "fecha", que: "Fecha · " + cuandoEvento(e), t: e.titulo, s: e.lugar || "", h: "#calendario", dia: e.fecha })),
     ...D.actas.map(a => ({ reg: "actas:" + a.id, cs: a.acuerdos ? "" : "resumen", rs: 90, f: a.creado, k: "acta", que: "Acta" + (a.fecha ? " · " + fechaDia(a.fecha).toLocaleDateString("es-ES", { day: "numeric", month: "long" }) : ""), t: a.titulo, s: a.acuerdos ? (a.acuerdos.split("\n").filter(l => l.trim()).length + " acuerdo(s)") : resumenPlano(a.resumen, 90), h: "#actas" })),
     ...D.docs.map(d => ({ reg: "documentos:" + d.id, cs: "descripcion", f: d.fecha, k: "doc", que: "Documento · " + tipoArchivo(d.tipo_archivo, d.nombre_archivo).txt, t: d.titulo, s: d.descripcion || "", url: d.url, id: d.id })),
-    ...D.publicaciones.map(x => { const ap = D.apartados.find(y => y.id === x.apartado_id); return ap && { reg: "publicaciones:" + x.id, cs: (x.adjuntos || []).length ? "" : "contenido", rs: 90, f: x.creado, k: "pub", ic: esc(ap.icono || ""), foto: (x.adjuntos || []).find(esImagen), que: ap.titulo, t: x.titulo, s: (x.adjuntos || []).length ? (x.adjuntos.length + " archivo(s)") : resumenPlano(x.contenido, 90), h: "#ap-" + ap.slug }; }).filter(Boolean),
+    ...D.publicaciones.map(x => { const ap = D.apartados.find(y => y.id === x.apartado_id); return ap && { reg: "publicaciones:" + x.id, cs: (x.adjuntos || []).length ? "" : "contenido", rs: 90, f: x.creado, k: "pub", ic: esc(ap.icono || ""), foto: (x.adjuntos || []).find(esImagen), que: tituloAp(ap), t: x.titulo, s: (x.adjuntos || []).length ? (x.adjuntos.length + " archivo(s)") : resumenPlano(x.contenido, 90), h: "#ap-" + ap.slug }; }).filter(Boolean),
     ...D.convenio.filter(c => ahora - new Date(c.actualizado) < 30 * DIA).map(c => ({ reg: "convenio_secciones:" + c.id, cs: "resumen", f: c.actualizado, k: "conv", que: "Convenio · actualizado", t: c.titulo, s: c.resumen || "", h: "#convenio" })),
     ...D.preguntas.filter(q => ahora - new Date(q.creado) < 30 * DIA).map(q => ({ reg: "preguntas:" + q.id, ct: "pregunta", f: q.creado, k: "preg", que: "Pregunta frecuente", t: q.pregunta, s: "", h: "#preguntas" })),
   ].filter(x => x.f).sort((a, b) => new Date(b.f) - new Date(a.f));
@@ -717,8 +721,8 @@ TARJETAS_COND.splice(TARJETAS_COND.findIndex(t => t[0] === "tapar") + 1, 0, ["ut
 function pintaApartado() {
   const a = D.apartados.find(x => x.slug === estado.ap);
   if (!a) { $("ap-extra").innerHTML = ""; $("ap-titulo").textContent = D.apartados.length || !cargar.listo ? "Cargando…" : "Apartado no encontrado"; $("lista-ap").innerHTML = ""; $("ap-desc").textContent = ""; $("fechas-ap").innerHTML = ""; return; }
-  $("ap-titulo").textContent = a.titulo;
-  if (location.hash === "#ap-" + a.slug) ponTitulo(a.titulo); // al entrar por enlace directo, el nombre llega al cargar
+  $("ap-titulo").textContent = tituloAp(a);
+  if (location.hash === "#ap-" + a.slug) ponTitulo(tituloAp(a)); // al entrar por enlace directo, el nombre llega al cargar
   $("ap-desc").textContent = a.descripcion || "";
   $("ap-extra").innerHTML = a.slug === APARTADO_CONDUCTORES ? tarjetasCond(TARJETAS_COND.filter(t => !UTIL.includes(t[0]))) : ""; // v165 (lo pidió el padre): los enlaces oficiales ya no salen aquí, solo en «Restricciones en mi ruta»
   const todas = D.publicaciones.filter(x => x.apartado_id === a.id);
@@ -1623,7 +1627,7 @@ const PALABRAS_VISTA = { inicio: "inicio portada principal", avisos: "avisos com
   preguntas: "dudas preguntas frecuentes", info: "nosotros delegados contacto telefono buzon sugerencias quienes somos" };
 const BUSQUEDAS_UTILES = ["Vacaciones", "Nómina", "Descansos", "Permisos", "Convenio", "Asamblea", "Delegados"];
 const estadoBusca = { abiertos: {} };
-const nomVista = (clave) => clave.startsWith("ap-") ? (D.apartados.find(a => "ap-" + a.slug === clave)?.titulo || clave) : NOMBRE_FIJO[clave] || clave;
+const nomVista = (clave) => clave.startsWith("ap-") ? ((a => a && tituloAp(a))(D.apartados.find(a => "ap-" + a.slug === clave)) || clave) : NOMBRE_FIJO[clave] || clave;
 // «Grupo › Sección» según las pestañas de arriba
 function rutaDe(clave) {
   const g = GRUPO_DE[clave]; if (!g) return nomVista(clave);

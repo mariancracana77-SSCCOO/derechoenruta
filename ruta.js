@@ -341,7 +341,7 @@
       // v264 (Lorena): dónde empieza y acaba la jornada y dónde se para o se cambia de actividad (punto guardado más cercano, hasta 5 min)
       const log = (() => { try { return JSON.parse(localStorage.getItem(RC.KEY) || "null").log || []; } catch (_) { return []; } })().filter(x => x && K[x.k] && isFinite(x.s)).sort((x, y) => x.s - y.s);
       const now = Date.now(), dd = tramo(log, a, b, now), lu = lugares(log, a, b, p, now, marcas());
-      const COL = { inicio: "#1b7f3b", fin: "#ab1012", sale: "#1e4f9c", para: "#c76b00", tres: "#ffffff", frontera: "#6b4a99" };
+      const COL = { inicio: "#1b7f3b", fin: "#0e5fae", sale: "#1e4f9c", para: "#c76b00", tres: "#ffffff", frontera: "#6b4a99" };
       lu.forEach(x => {
         if (!x.p) return;
         const grande = x.que === "inicio" || x.que === "fin";
@@ -350,7 +350,7 @@
       if (p.length) {
         L.circleMarker([p[0].la, p[0].lo], { radius: 8, color: "#fff", fillColor: "#1b7f3b", fillOpacity: 1, weight: 3 }).bindTooltip(T("Primer punto ({h})", { h: hora(p[0].t) })).addTo(g);
         const u = p[p.length - 1];
-        L.circleMarker([u.la, u.lo], { radius: 8, color: "#fff", fillColor: "#ab1012", fillOpacity: 1, weight: 3 }).bindTooltip(T("Último punto ({h})", { h: hora(u.t) })).addTo(g);
+        L.circleMarker([u.la, u.lo], { radius: 8, color: "#fff", fillColor: "#0e5fae", fillOpacity: 1, weight: 3 }).bindTooltip(T("Último punto ({h})", { h: hora(u.t) })).addTo(g);
       }
       this.grupo = g; this.vivos = { p, a, b };
       const desc = dd.descansos.filter(x => !x.tipo.startsWith("pausa15"));

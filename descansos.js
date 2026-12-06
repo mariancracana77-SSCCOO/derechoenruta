@@ -746,7 +746,7 @@
     });
     L("");
     L("Solo es una ayuda para organizarte; no es una prueba oficial ni sustituye al tacógrafo. Manda lo que registra el tacógrafo y el Reglamento (CE) 561/2006. Cálculos según el cuadernillo «Tiempos de conducción y descanso» de FENADISMER (mayo 2026) y el II Acuerdo Marco.", 8, false, 0, GRIS);
-    L("Para volver a cargar estos datos en la app: Zona Conductores > Mis descansos > Recuperar una copia, y elige este PDF.", 8, false, 0, GRIS);
+    L("Para volver a cargar estos datos en la app: Derecho en Ruta > Mis descansos > Recuperar una copia, y elige este PDF.", 8, false, 0, GRIS);
     return pdfSencillo(lineas, MARCA + btoa(JSON.stringify({ app: "ccoo-descansos", ...DATOS })), { logo: LOGO });
   }
 

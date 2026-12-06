@@ -793,7 +793,7 @@
           <p>Prohibido de ${esc(fechaHora(o.pa))} a ${esc(fechaHora(o.pb))}. Según la hora de salida, pasas por ${esc(PAIS_NOMBRE[o.tr.pais] || o.tr.pais)} entre el km ${Math.round(o.tr.kmDesde)} y el ${Math.round(o.tr.kmHasta)} (${esc(hora(new Date(o.entra)))}–${esc(hora(new Date(o.sale)))}).</p>
           ${o.x.nota ? `<p class="apc-nota">${esc(o.x.nota)}</p>` : ""}${o.x.url ? `<a href="${esc(urlSegura(o.x.url))}" target="_blank" rel="noopener">Ver la web oficial</a>` : ""}</li>`).join("")}</ul>`
         : `<p>${conReglas.length ? "Con la hora de salida que has puesto, no te pilla ninguna prohibición de las que tiene apuntadas la sección." : "La sección no tiene apuntadas prohibiciones para los países de esta ruta."}</p>`}
-      <p class="apc-nota">Orientativo: las horas dependen de las pausas y del tráfico, y puede haber festivos locales o restricciones que no están apuntados. Mira también «Restricciones para camiones» en Zona Conductores.</p></section>`;
+      <p class="apc-nota">Orientativo: las horas dependen de las pausas y del tráfico, y puede haber festivos locales o restricciones que no están apuntados. Mira también «Restricciones para camiones» en Derecho en Ruta.</p></section>`;
   }
 
   // ---------- Dónde te toca parar (v108, lo pidió el padre) ----------
@@ -1039,7 +1039,7 @@
     }
     if (conRuta && m.rutaDe !== RUTA) {
       m.ruta?.remove();
-      m.ruta = L.polyline(linea(RUTA), { color: "#AB1012", weight: 5, opacity: .85 }).addTo(m.mapa);
+      m.ruta = L.polyline(linea(RUTA), { color: "#0e5fae", weight: 5, opacity: .85 }).addTo(m.mapa);
       m.rutaDe = RUTA;
     }
     m.capa.clearLayers();
