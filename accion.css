@@ -1270,3 +1270,23 @@ body.ar #desc-estado .desc-cuenta-num { font-size: clamp(2.5rem, 12vw, 3.5rem); 
 #v-registro .rg-bs.rg-c { background: var(--act-c); } #v-registro .rg-bs.rg-o { background: var(--act-o); }
 #v-registro .rg-bs.rg-d { background: var(--act-d); } #v-registro .rg-bs.rg-r { background: var(--act-r); }
 #v-registro .rg-b.rg-o:not(.on) .icono { color: color-mix(in srgb, var(--act-o) 50%, var(--ink)); }
+/* v289 (la revisión: «raya de color a un lado» visible en casi todas las herramientas): fuera la raya. Los recuadros
+   llevan el mismo borde por los cuatro lados; los que avisan de algo (urgente, error, cuidado) llevan el borde entero de
+   su color. */
+body.ar :is(.zc-herr .zc-caja, .zc-palabra, .ej-tarjeta, .mu-multa, .nl-tarjeta, .nl-slot, .nl-bt-confirma, .pr-item,
+  .desc-promo, .sabias-tarjeta, .encuesta, .aviso.urgente, .aviso.fijado, .item-tablon.es-nuevo, .apc-norma) { border-left-width: 1px; }
+body.ar .aviso.urgente { border: 2px solid var(--peligro, #c62828); }
+body.ar .aviso.fijado:not(.urgente) { border: 2px solid var(--ambar-rotulo, #b45309); }
+body.ar .zc-herr .zc-caja.cg-rec { border: 2px solid var(--cg-col); }
+body.ar .cg-dato { border-left-width: 2px; }
+body.ar :is(.aviso-datos, .md-banda) { border: 2px solid var(--ambar-rotulo); border-left-width: 2px; }
+body.ar .zc-mal { border: 2px solid var(--rojo); }
+body.ar .rg-guarda-estado li.rg-ok { border: 2px solid var(--verde); } body.ar .rg-guarda-estado li.rg-wa { border: 2px solid var(--ambar); }
+body.ar .apc-prohib-una { border: 2px solid var(--rojo); }
+body.ar .rg-grupo { border-left: 0; padding-left: 0; }
+body.ar .mue-ayuda { border-left: 0; }
+body.ar .apc-prohib-todas .apc-prohib-una:not(.ahora) { border: 1px solid var(--line); }
+body.ar .apc-prohib-todas .apc-prohib-una.ahora, body.ar .apc-prohib-una.ahora { border: 2px solid var(--peligro, #c62828); }
+body.ar .apc-prohib-todas[dir="rtl"] :is(.apc-norma, .apc-prohib-una) { border-right-width: 1px; }
+body.ar .ga-tunel { border-left-width: 1px; } body.ar .ga-tunel.no { border: 2px solid var(--peligro, #c62828); }
+.rg-mas-li { list-style: none; padding: 10px 0; } .rg-mas-li .btn { width: 100%; }

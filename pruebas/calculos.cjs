@@ -109,6 +109,19 @@ const igual = (nombre, v, esperado) => { const ok = JSON.stringify(v) === JSON.s
   igual("placa 223: 22 es gas refrigerado, no «repetido»", /refrigerado/.test(placa) && !/repetido/.test(placa), true);
 
   igual("sin errores en la página", errores, []);
+  // ---- Mis descansos (v289): dos semanales reducidos seguidos que cruzan el cambio de hora de octubre ----
+  for (const [nombre, a, b, ahora] of [["cruzando el cambio de hora (25 oct)", [2026, 9, 20], [2026, 9, 27], [2026, 10, 5]], ["sin cambio de hora", [2026, 8, 8], [2026, 8, 15], [2026, 8, 25]]]) {
+    const c2 = await nav.newContext({ viewport: { width: 412, height: 900 }, timezoneId: "Europe/Madrid", serviceWorkers: "block" });
+    await c2.addInitScript(([a, b]) => { const H = 3600e3, t = (x) => new Date(x[0], x[1], x[2], 8).getTime(); localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-bienvenida", String(Date.now()));
+      localStorage.setItem("ccoo-descansos", JSON.stringify({ lista: [{ id: "a", ini: t(a), fin: t(a) + 30 * H }, { id: "b", ini: t(b), fin: t(b) + 30 * H }], jornadas: [], hoy: null, internacional: false, avisos: false, tab: "hoy" })); }, [a, b]);
+    await c2.route("**/lib/supabase.js*", (r) => r.fulfill({ contentType: "application/javascript", body: MOCK }));
+    const q = await c2.newPage(); q.on("pageerror", (e) => errores.push(e.message));
+    await q.clock.install({ time: new Date(ahora[0], ahora[1], ahora[2], 8).getTime() });
+    await q.goto(BASE + "index.html#descansos"); await q.waitForTimeout(1200);
+    await q.evaluate(() => { const b = document.querySelector('#desc-tabs [data-tab="lista"]'); if (b) b.click(); }); await q.waitForTimeout(300);
+    igual("dos reducidos seguidos " + nombre + ": se avisa", await q.evaluate(() => /Dos semanas seguidas sin descanso normal/.test(document.body.textContent)), true);
+    await c2.close();
+  }
   await nav.close();
   console.log(mal ? `\n${mal} MAL` : "\nTodo bien");
   process.exit(mal ? 1 : 0);

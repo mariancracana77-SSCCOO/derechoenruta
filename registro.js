@@ -268,13 +268,16 @@
   const T = typeof ZonaIdioma === "function" ? ZonaIdioma("registro", "v-registro", () => { todo(); dispatchEvent(new Event("rg-idioma")); }).T : (x, o) => o ? String(x).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m)) : x;
   window.RegistroT = T; // ruta.js, auto.js y registro-copia.js traducen con este
   const KEY = "ccoo-registro", MAX = 50000; // v264: antes 3000 (se quitaban las más viejas sin avisar); 50000 son muchos años
-  let st = { v: 1, log: [], deshacer: null, copia: null, seq: 0 };
+  // v289 (el padre: «si haces 2 errores solo puedes deshacer uno»): «Deshacer» vuelve atrás paso a paso, hasta PILA+1 cambios.
+  // st.deshacer es el último cambio (como antes, para no romper copias viejas) y st.pila los anteriores.
+  const PILA = 9;
+  let st = { v: 1, log: [], deshacer: null, pila: [], copia: null, seq: 0 };
   const copia = (k, texto) => { if (window.RegistroCopia) window.RegistroCopia.guarda(k, texto); }; // v264: segunda copia (registro-copia.js)
   let pide = null; // pregunta abierta en la página: {que: "uno", i} | {que: "todo"}
   let fallo = "";
   let pidePara = false; // v275: «¿Paras ahora?» abierta en la página
   // seq: cuántas veces se ha guardado (la segunda copia lo usa para saber cuál de las dos está más al día)
-  const desde = (g) => (g && Array.isArray(g.log) ? { v: 1, log: g.log.filter(x => x && K[x.k] && isFinite(x.s)).sort((a, b) => a.s - b.s), deshacer: g.deshacer && Array.isArray(g.deshacer.log) ? g.deshacer : null, copia: g.copia && Array.isArray(g.copia.log) ? g.copia : null, seq: +g.seq || 0 } : null);
+  const desde = (g) => (g && Array.isArray(g.log) ? { v: 1, log: g.log.filter(x => x && K[x.k] && isFinite(x.s)).sort((a, b) => a.s - b.s), deshacer: g.deshacer && Array.isArray(g.deshacer.log) ? g.deshacer : null, pila: Array.isArray(g.pila) ? g.pila.filter(x => x && Array.isArray(x.log)).slice(-PILA) : [], copia: g.copia && Array.isArray(g.copia.log) ? g.copia : null, seq: +g.seq || 0 } : null);
   try { const g = desde(JSON.parse(localStorage.getItem(KEY) || "null")); if (g) st = g; } catch (e) { /* sin datos o dañados: se empieza vacío, pero no se escribe encima hasta el primer cambio (la segunda copia lo recupera al abrir) */ }
   function guarda() {
     if (st.log.length > MAX) st.log = st.log.slice(-MAX);
@@ -289,6 +292,7 @@
   function cambia(que, fn) {
     const antes = st.log.map(x => ({ ...x }));
     fn();
+    if (st.deshacer) { st.pila = [...(st.pila || []), st.deshacer].slice(-PILA); }
     st.deshacer = { log: antes, que };
     pide = null;
     guarda(); todo();
@@ -419,10 +423,11 @@
   }
   const pintaResumen = resumen($("rg-resumen"), () => st.log);
 
+  let verLista = 40; // v289: «borrar lo que me dé la gana»: se pueden ver (y borrar) también los más antiguos, de 40 en 40
   function lista() {
     const now = Date.now(), g = tramos(st.log, now), n = st.log.length;
     let h = "";
-    for (let i = n - 1; i >= Math.max(0, n - 40); i--) {
+    for (let i = n - 1; i >= Math.max(0, n - verLista); i--) {
       const x = g[i], ultimo = i === n - 1;
       h += `<li class="rg-fila"><span class="rg-fq">${ico(K[x.k].ic)}<span><b>${esc(T(K[x.k].n))}</b><small>${esc(dia(x.s))} · ${esc(hora(x.s))} → ${esc(ultimo ? T("ahora") : hora(x.e))}${x.m ? ` · <span class="rg-dudoso">${esc(T("hora corregida a mano"))}</span>` : ""}</small></span></span><span class="rg-fd">${esc(dur(x.e - x.s))}<button type="button" class="rg-x" data-borra="${i}" aria-label="${esc(T("Borrar este registro"))}">${ico("borrar")}</button></span>`;
       if (pide && pide.que === "uno" && pide.i === i) {
@@ -430,10 +435,11 @@
       }
       h += "</li>";
     }
+    if (n > verLista) h += `<li class="rg-mas-li"><button type="button" class="btn sec" data-ver-mas>${esc(T("Ver más antiguos ({n})", { n: n - verLista }))}</button></li>`;
     $("rg-lista").innerHTML = h || `<li class="zc-pista">${esc(T("Aún no hay registros."))}</li>`;
     const d = $("rg-deshacer");
     d.hidden = !st.deshacer;
-    if (st.deshacer) d.querySelector("span").textContent = T("Deshacer el último cambio");
+    if (st.deshacer) d.querySelector("span").textContent = (st.pila && st.pila.length) ? T("Deshacer el último cambio ({n} más)", { n: st.pila.length }) : T("Deshacer el último cambio");
     $("rg-recupera").hidden = !(st.copia && !st.log.length);
     $("rg-borra-todo").hidden = !st.log.length;
     $("rg-fix-btn").disabled = !st.log.length;
@@ -452,6 +458,7 @@
       cambia("borrar un registro", () => { st.copia = { log: st.log.map(x => ({ ...x })), cuando: Date.now() }; st.log.splice(i, 1); }); sincroniza();
     } else if (b) { pide = { que: "uno", i: +b.dataset.borra }; lista(); }
     else if (e.target.closest("[data-no]")) { pide = null; lista(); }
+    else if (e.target.closest("[data-ver-mas]")) { verLista += 40; lista(); }
   });
   // v275: «Parar» con una pregunta corta en la página; queda «Deshacer» a la vista
   $("rg-parar").addEventListener("click", () => { pidePara = true; reloj(); $("rg-parar-si").focus(); });
@@ -460,7 +467,7 @@
   $("rg-parar-deshacer").addEventListener("click", () => $("rg-deshacer").click());
   $("rg-deshacer").addEventListener("click", () => {
     if (!st.deshacer) return;
-    st.log = st.deshacer.log; st.deshacer = null; pide = null;
+    st.log = st.deshacer.log; st.deshacer = (st.pila && st.pila.length) ? st.pila.pop() : null; pide = null;
     guarda(); todo(); sincroniza();
   });
   $("rg-borra-todo").addEventListener("click", () => { pide = { que: "todo" }; lista(); $("rg-pide-todo").scrollIntoView({ block: "nearest" }); });

@@ -126,6 +126,9 @@
 
   // ---------- Fechas ----------
   const lunes = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+  // v289: semanas entre dos lunes contadas por calendario, no por milisegundos (con el cambio de hora una semana dura 167 o 169 h)
+  const semanasEntre = (a, b) => Math.round((lunes(a) - lunes(b)) / (7 * DIA));
+  const masSemanas = (t, n) => { const d = new Date(lunes(t)); d.setDate(d.getDate() + 7 * n); return d.getTime(); };
   const fmt = (t) => new Date(t).toLocaleString(LOC, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const fmtDia = (t) => new Date(t).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
   const horas = (h) => { const t = Math.round(h * 60), e = Math.floor(t / 60), m = t % 60; return m ? `${e} h ${m} min` : `${e} h`; };
@@ -169,12 +172,12 @@
     // Dos semanas seguidas sin descanso normal (en internacional se permiten dos reducidos seguidos fuera de España)
     validos.forEach((x, i) => {
       const p = validos[i - 1], pp = validos[i - 2];
-      if (x.clase === "reducido" && p?.clase === "reducido" && lunes(x.ini) - lunes(p.ini) <= 7 * DIA) {
-        if (!DATOS.internacional || (pp?.clase === "reducido" && lunes(p.ini) - lunes(pp.ini) <= 7 * DIA)) x.seguidos = true;
+      if (x.clase === "reducido" && p?.clase === "reducido" && semanasEntre(x.ini, p.ini) <= 1) {
+        if (!DATOS.internacional || (pp?.clase === "reducido" && semanasEntre(p.ini, pp.ini) <= 1)) x.seguidos = true;
       }
     });
     // Deudas de los reducidos: lo que falta hasta 45 h, antes de que acabe la 3.ª semana siguiente
-    const deudas = validos.filter(x => x.clase === "reducido").map(x => ({ de: x, horas: 45 - x.h, queda: 45 - x.h, plazo: lunes(x.ini) + 4 * 7 * DIA }));
+    const deudas = validos.filter(x => x.clase === "reducido").map(x => ({ de: x, horas: 45 - x.h, queda: 45 - x.h, plazo: masSemanas(x.ini, 4) }));
     // Con qué se compensa: horas de más en un descanso semanal (por encima de 45 h) o las que se apuntan sumadas a un descanso diario
     const fuentes = [...validos.filter(x => x.h > 45).map(x => ({ t: x.ini, h: x.h - 45 })),
       ...DATOS.lista.filter(x => x.tipo === "comp").map(x => ({ t: x.fin - x.horas * H, h: +x.horas || 0 }))].sort((a, b) => a.t - b.t);
@@ -186,7 +189,7 @@
     if (ult) {
       const limite = ult.fin + 144 * H;
       let normal = false;
-      if (ult.clase === "reducido") normal = !DATOS.internacional || (prev?.clase === "reducido" && lunes(ult.ini) - lunes(prev.ini) <= 7 * DIA);
+      if (ult.clase === "reducido") normal = !DATOS.internacional || (prev?.clase === "reducido" && semanasEntre(ult.ini, prev.ini) <= 1);
       prox = { limite, normal, casa: DATOS.internacional && ult.clase === "reducido" && prev?.clase === "reducido" };
     } else if (!curso && DATOS.jornadas.length) {
       // Sin ningún descanso semanal todavía: se cuenta desde que empezó tu primera jornada apuntada (se afina en cuanto descanses 24 h seguidas)

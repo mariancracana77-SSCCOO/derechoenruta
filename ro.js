@@ -11,6 +11,8 @@
   "use strict";
   const RO = {
     // v289: Registro sencillo
+    "Deshacer el último cambio ({n} más)": "Anulează ultima modificare (încă {n})",
+    "Ver más antiguos ({n})": "Vezi mai vechi ({n})",
     "Lo apuntado: borrar o apuntar a mano": "Ce ai notat: șterge sau notează manual",
     "Apuntar algo a mano": "Notează ceva manual",
     "Qué hiciste": "Ce ai făcut",

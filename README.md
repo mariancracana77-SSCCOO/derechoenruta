@@ -81,6 +81,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - Registro del conductor: un solo modo, sin «Ver todo». A la vista: «Lo apuntado» (borrar lo que quieras), «Apuntar algo a mano» (qué hiciste, hora de inicio y de fin; se puede deshacer), «Sacar en PDF» y la copia.
 - Mapa: «Grabar mi ruta» (graba mientras el mapa está abierto) y «Ver la ruta de hoy en el mapa», juntos.
 - Mis descansos: el descanso diario en azul y el semanal en morado, cada uno con su recuadro, para que no se confundan.
+- Registro: «Deshacer» vuelve atrás paso a paso (hasta 10 cambios, también tras cerrar la app); en «Lo apuntado» se ven y se borran también los registros más antiguos («Ver más antiguos»). País, «Día a día» y ajustes de la ruta vuelven a verse.
+- Registro «color = actividad»: lo que haces ahora es un cartel del color de la actividad; las teclas, los totales, la barra del reparto y la de 24 h usan los mismos colores.
+- Fuera la raya de color a un lado de los recuadros en todas las herramientas (avisos urgentes y errores llevan el borde entero en rojo).
+- Arreglo de cálculo (Mis descansos): dos descansos semanales reducidos seguidos no se avisaban si entre ellos había un cambio de hora (octubre); el plazo para compensar también se descuadraba 1 h. Con prueba fija.
 
 ## Versión 288: descanso semanal automático, «Hoy» más simple y arreglos del Registro (petición del padre)
 
