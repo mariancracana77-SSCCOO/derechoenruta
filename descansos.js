@@ -351,7 +351,7 @@
       <div class="desc-res-top"><button type="button" class="desc-res-x" id="desc-res-x" aria-label="${esc(T("Cerrar"))}">${icono("cerrar")}</button><span class="desc-res-cap">${icono("check")}${esc(T("Jornada guardada"))}</span></div>
       <h2 class="desc-res-t" id="desc-res-t"><span>${esc(T("Te toca descansar a las"))}</span><b>${esc(hora(lim))}</b>${dia ? `<small>${esc(dia)}</small>` : ""}</h2>
       <p class="desc-res-est"><b>${esc(est === "tarde" ? T("Te has pasado") : est === "pronto" ? T("Queda poco") : T("Bien"))}</b><span>${esc(queda < 0 ? T("Desde hace {tiempo}", { tiempo: falta(-queda) }) : T("Te quedan {tiempo}", { tiempo: falta(queda) }))}</span></p>
-      <div class="desc-res-linea"><h3>${esc(T("Línea del día"))}</h3>
+      <div class="desc-res-linea"><h3>${esc(T("Línea del día"))}</h3><p class="desc-res-ini">${esc(T("Empezaste a las {hora}", { hora: hora(h.ini) }))}</p>
         <div class="desc-res-riel" role="img" aria-label="${esc(T("Empezaste a las {ini}. Ahora son las {ahora}. Tienes que empezar a descansar a las {lim}.", { ini: hora(h.ini), ahora: hora(ahora), lim: hora(lim) }))}">${tramos}</div>
         <div class="desc-res-marcas" aria-hidden="true">${marcas.map(m => `<span style="left:${m.p.toFixed(1)}%">${esc(m.txt)}</span>`).join("")}</div>
         <ul class="desc-res-ley">${leyenda.map(([c, t]) => `<li><i class="${c}"></i>${esc(t)}</li>`).join("")}</ul></div>

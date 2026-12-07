@@ -292,7 +292,8 @@ body.desc-res-abierto { overflow: hidden; }
 .desc-res-est { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-family: var(--fa); }
 .desc-res-est b { font-weight: 800; font-size: 1.375rem; }
 .desc-res-est span { font-weight: 700; font-size: 1.25rem; opacity: .95; }
-.desc-res-linea h3 { margin: 0 0 10px; font: 700 1rem var(--fa); opacity: .92; }
+.desc-res-linea h3 { margin: 0 0 2px; font: 700 1rem var(--fa); }
+.desc-res-ini { margin: 0 0 10px; font: 400 .9375rem var(--fb); }
 .desc-res-riel { position: relative; height: 30px; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, .1); }
 .desc-res-riel i, .desc-res-ley i { position: absolute; top: 0; bottom: 0; }
 .desc-res-riel .previo, .desc-res-ley .previo { background: rgba(255, 255, 255, .22); }
@@ -302,7 +303,7 @@ body.desc-res-abierto { overflow: hidden; }
 .desc-res-riel .previsto, .desc-res-ley .previsto { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .55) 0 3px, transparent 3px 7px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
 .desc-res-marcas { position: relative; height: 24px; margin-top: 6px; font: 700 .8125rem var(--fa); font-variant-numeric: tabular-nums; }
 .desc-res-marcas span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-.desc-res-ley { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font: 500 .875rem var(--fb); }
+.desc-res-ley { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 6px 12px; font: 500 .9375rem var(--fb); }
 .desc-res-ley li { display: flex; align-items: center; gap: 8px; }
 .desc-res-ley i { position: static; flex: none; width: 18px; height: 18px; border-radius: 5px; }
 .desc-res-carta { display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r-t); background: rgba(255, 255, 255, .12); }
@@ -312,15 +313,15 @@ body.desc-res-abierto { overflow: hidden; }
 .desc-res-carta small { font: 400 .9375rem var(--fb); opacity: .92; }
 .desc-res-av { display: grid; }
 .desc-res-sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 4px; font: 700 1.0625rem var(--fa); cursor: pointer; }
-.desc-res-sw input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 56px; height: 32px; margin: 0; border-radius: 999px; background: rgba(255, 255, 255, .28); cursor: pointer; transition: background .15s; }
+.desc-res-sw input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 56px; height: 32px; margin: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 2px #fff; cursor: pointer; transition: background .15s; }
 .desc-res-sw input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
-.desc-res-sw input:checked { background: #00c6ff; }
+.desc-res-sw input:checked { background: #00c6ff; box-shadow: none; }
 .desc-res-sw input:checked::after { transform: translateX(24px); background: #0b1e3c; }
 .desc-res-sw input:focus-visible, .desc-res-x:focus-visible, .desc-res-ok:focus-visible, .desc-res-act:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .desc-res-act { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 2px solid rgba(255, 255, 255, .55); border-radius: var(--r-b); background: transparent; color: #fff; font: 700 1rem var(--fa); cursor: pointer; }
 .desc-res-act .icono { width: 22px; height: 22px; }
 .desc-res-ok { margin-top: auto; min-height: 60px; border: 0; border-radius: var(--r-b); background: #fff; color: #0b1e3c; font: 800 1.1875rem var(--fa); cursor: pointer; }
-.desc-res-pie { margin: 0; text-align: center; font: 400 .8125rem/1.35 var(--fb); opacity: .85; }
+.desc-res-pie { margin: 0; text-align: center; font: 400 .875rem/1.35 var(--fb); }
 @media (prefers-reduced-motion: reduce) { .desc-res, .desc-res-sw input, .desc-res-sw input::after { animation: none; transition: none; } }
 
 /* Con «reducir movimiento»: sin camión, carretera, ondas, rayos ni chispas en la bienvenida (queda el logo, que se funde) */

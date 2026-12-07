@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 281: pulido del resultado al empezar la jornada
+- Crítica de diseño aplicada: «Empezaste a las HH:MM» siempre visible bajo «Línea del día» (la marca se quitaba cuando chocaba con «ahora»); el interruptor de avisos apagado lleva borde blanco (antes casi no se veía sobre el azul); la leyenda se reparte sola en 1 o 2 columnas (con letra muy grande ya no parte «Jornada hecha»); el texto de abajo sin transparencia. Nada de cálculos ni datos.
+
 ## Versión 280: resultado al empezar la jornada
 - Al pulsar «Empiezo la jornada» sale una pantalla completa (diseño «Resultado al guardar»): «Te toca descansar a las HH:MM» en grande, el estado («Bien», «Queda poco», «Te has pasado») con el tiempo que queda, la «Línea del día» con leyenda en palabras, la tarjeta del descanso reducido (o de doble tripulación) y «Hecho». Cierra con la X, «Hecho» o Escape y vuelve a Mis descansos; sin «reducir movimiento» entra con un fundido de 150 ms.
 - Las horas son las de siempre (11 h dentro de 13 h, 9 h dentro de 15 h, doble tripulación 9 h dentro de 21 h): no hay ninguna cuenta nueva ni se guarda nada nuevo. El interruptor «Avisarme a las HH:MM» es el de siempre (`DATOS.avisos`, avisos al móvil) y se queda como lo dejes; si el móvil aún no tiene avisos, sale el botón «Activa los avisos».
