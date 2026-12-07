@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 305
+- Registro y Mis descansos dicen lo mismo: si tocas Conducción (u otro trabajo) en el Registro, la jornada empieza sola en Mis descansos desde que empezaste a trabajar; «Termino la jornada» pone Descanso en el Registro y «Empiezo la jornada» pone «Otros trabajos» (solo si usas el Registro). El camión de Inicio, con la jornada en marcha y una pausa, sale parado en la gasolinera (no durmiendo).
+- «Avisos» con una campana arriba a la derecha (con un punto naranja hasta que se activan). Activados, se quita de arriba.
+- Pantalla de entrada sin rojo: el camión de Calsina Carré de la app en lugar del de CCOO, carretera en ámbar y el logo con aro, rayos y chispas azules y ámbar. El camión de «Sin conexión» y de «tirar para actualizar» también es ya el de Calsina Carré (camion-dr.svg).
+
 ## Versión 304
 - Mi calendario: etiquetas para ver solo una cosa (Festivos, Mis vacaciones y libres, Otros países, Sindicato, Mis recordatorios); las fiestas en las que no se trabaja, pintadas en rojo con «Fiesta»; cada conductor apunta sus vacaciones y sus días libres fijos (clave nueva «ccoo-micalendario-mio»); festivos de 10 países que elige cada uno (clave nueva «ccoo-micalendario-paises»), con la Pascua ortodoxa de Rumanía; adornos de Navidad.
 - «Acceso para publicar» abajo del todo en «Más», junto a Aviso legal y Privacidad.

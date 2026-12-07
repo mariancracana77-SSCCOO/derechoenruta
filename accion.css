@@ -2257,3 +2257,36 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
 .mc-libres-l { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 .mc-dia.sel.fiesta, .mc-dia.sel.mc-vac, .mc-dia.sel.mc-libre { background: var(--mc-azul); border-color: var(--mc-azul); }
 .mc-pfila.mc-p-mio .mc-pmarca { background: var(--mc-vac); border-radius: 3px; }
+
+/* v305: «Avisos» en la barra de arriba. Punto naranja = sin activar; verde = activados */
+body.ar .ar-bb-avisos .ar-bb-i { position: relative; }
+body.ar .ar-bb-avisos .icono { width: 20px; height: 20px; }
+body.ar .ar-avisos-pto { position: absolute; top: -3px; right: -5px; width: 10px; height: 10px; border-radius: 50%; background: #e07b00; border: 2px solid var(--k-surf, var(--card)); }
+body.ar .ar-bb-avisos.on .ar-avisos-pto { background: #2e9d57; }
+/* Activados, la campana se quita de arriba (se ven y se quitan en «Nosotros» y en la campana de abajo): así hay sitio */
+body.ar .ar-bb-avisos.on { display: none; }
+/* Con la campana, en móviles estrechos «Me he perdido» va con el dibujo arriba y el texto debajo, como con «Mis datos» */
+@media (max-width: 379px) {
+  body.ar .ar-barra-d { gap: 4px; } body.ar .ar-bb { width: 46px; } body.ar .ar-bb-t { font-size: .6875rem; }
+  body.ar .ar-perdido { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 3px 4px; border-radius: 12px; background: var(--c-inc); color: #fff; font: 800 .75rem/1.05 var(--fa); text-align: center; }
+  body.ar .ar-perdido .icono { width: 24px; height: 24px; padding: 3px; background: #fff; color: var(--c-inc); }
+}
+@media (max-width: 349px) { html.con-cab-app body.ar .ar-barra { padding-left: 8px; padding-right: 8px; } html.con-cab-app body.ar .ar-bb { width: 43px; } html.con-cab-app body.ar .ar-barra-d .btn-tab.cab-app { min-width: 44px; max-width: 46px; padding: 3px 2px; font-size: .6875rem; } }
+
+/* v305 (Lorena: «la animación del inicio no con rojo, con cosas diferentes»): bienvenida sin nada rojo.
+   El camión de Calsina Carré (el de la app, sin logo) llega por la carretera, frena, sigue su camino por la derecha y el logo
+   aparece detrás, con aro, onda, rayos y chispas en los azules de la app y el ámbar de las luces del camión. */
+body.ar .bienvenida { background: radial-gradient(120% 70% at 50% 62%, #16346e 0%, #0b1e3c 60%, #071428 100%); }
+body.ar .bv-camion { left: -40%; top: 47%; width: 180%; height: 32%; animation: bv-dr-sigue .7s 1.75s cubic-bezier(.55, 0, .8, .4) forwards; }
+body.ar .bv-escala { transform: none; animation: none; display: flex; justify-content: center; }
+body.ar .bv-mueve { width: 56%; }
+body.ar .bv-calsina { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+@keyframes bv-dr-sigue { to { transform: translateX(110vw); opacity: .2; } }
+body.ar .bv-carretera { top: 79%; background: repeating-linear-gradient(90deg, #ffb300 0 22px, transparent 22px 44px); animation: bv-carretera .4s linear 5, bv-funde .45s 2.2s forwards; }
+body.ar .bv-aro circle { stroke: #8ab4f8; }
+body.ar .bv-onda { border-color: #8ab4f8; }
+body.ar .bv-rayos { background: repeating-conic-gradient(from 0deg, rgba(138, 180, 248, .55) 0 4deg, transparent 4deg 15deg); }
+body.ar .bv-chispas i:nth-child(even) { background: #ffb300; }
+body.ar .bv-carga span { background: linear-gradient(90deg, #8ab4f8, #ffb300); }
+/* El logo ya no nace del camión: aparece desde el centro */
+body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(var(--bv-r) - 22%), transparent var(--bv-r)); mask: radial-gradient(circle at 50% 50%, #000 calc(var(--bv-r) - 22%), transparent var(--bv-r)); }

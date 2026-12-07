@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=304">
-<script src="lectura.js?v=304"></script>
-<link rel="stylesheet" href="styles.css?v=304">
-<link rel="stylesheet" href="social.css?v=304">
-<link rel="stylesheet" href="accion.css?v=304">
+<link rel="stylesheet" href="fuentes.css?v=305">
+<script src="lectura.js?v=305"></script>
+<link rel="stylesheet" href="styles.css?v=305">
+<link rel="stylesheet" href="social.css?v=305">
+<link rel="stylesheet" href="accion.css?v=305">
 </head>
 <body class="publica ar">
 
-<!-- Pantalla de bienvenida: el camión del logo (sin su borde) llega por la carretera con el camionero saludando, frena,
-     encoge hasta su sitio y el logo aparece desde él. Se quita en app.js al terminar de cargar; si algo falla, el CSS la quita a los 8 s; tocarla la salta. -->
+<!-- Pantalla de bienvenida: el camión de Calsina Carré llega por la carretera, frena, sigue su camino y el logo aparece
+     detrás (v305: sin rojo). Se quita en app.js al terminar de cargar; si algo falla, el CSS la quita a los 8 s; tocarla la salta. -->
 <div class="bienvenida" id="bienvenida" aria-hidden="true">
   <div class="bv-logo-caja">
     <div class="bv-carretera"></div>
@@ -49,33 +49,11 @@
     <div class="bv-sello">
     <img class="bv-logo" src="icon-512.png" alt="" width="512" height="512">
     <div class="bv-brillo"></div>
+    <!-- v305 (Lorena: «la animación del inicio sin rojo»): el camión de Calsina Carré de la app (sin logo) en lugar del de CCOO -->
     <div class="bv-camion"><div class="bv-escala"><div class="bv-mueve">
       <span class="bv-viento"><i></i><i></i><i></i></span>
       <span class="bv-humo"><i></i><i></i><i></i></span>
-      <div class="bv-bote">
-        <img src="camion.webp" alt="" width="700" height="358">
-        <svg class="bv-extras" viewBox="0 0 1025 524">
-          <defs>
-            <radialGradient id="bv-g-neum" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2C68AB"/><stop offset=".75" stop-color="#1B4C86"/><stop offset="1" stop-color="#123A6B"/></radialGradient>
-            <radialGradient id="bv-g-buje" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#F4F7FA"/><stop offset="1" stop-color="#A9B5C2"/></radialGradient>
-            <linearGradient id="bv-g-vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <clipPath id="bv-ventana"><polygon points="771,176 864,176 912,266 767,266"/></clipPath>
-          </defs>
-          <g class="bv-conductor" clip-path="url(#bv-ventana)">
-            <rect x="760" y="170" width="160" height="100" fill="#7F96B0"/>
-            <path d="M812 300c0-34 14-50 36-50s36 16 36 50z" fill="#C4122F"/>
-            <rect x="841" y="236" width="14" height="18" rx="4" fill="#D99C74"/>
-            <circle cx="848" cy="219" r="21" fill="#F2C29C"/>
-            <path d="M827 214c1-17 13-24 24-24s20 6 21 18c-8-6-18-7-27-6-8 1-13 5-18 12z" fill="#3B2A22"/>
-            <circle cx="861" cy="217" r="2.6" fill="#2A1C16"/>
-            <path d="M856 229q6 4 11 0" stroke="#9A4B37" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M822 262l-12-22" stroke="#C4122F" stroke-width="13" stroke-linecap="round"/>
-            <g class="bv-brazo"><path d="M810 240l-6-34" stroke="#F2C29C" stroke-width="10" stroke-linecap="round"/><circle cx="803" cy="200" r="8.5" fill="#F2C29C"/></g>
-            <polygon points="771,176 864,176 912,266 767,266" fill="url(#bv-g-vidrio)"/>
-          </g>
-          <g class="bv-ruedas"><g class="bv-rueda"><circle cx="180" cy="448" r="64" class="bv-neum"/><circle cx="180" cy="448" r="29" class="bv-buje"/><circle cx="196.0" cy="448.0" r="4" class="bv-tuerca"/><circle cx="184.9" cy="463.2" r="4" class="bv-tuerca"/><circle cx="167.1" cy="457.4" r="4" class="bv-tuerca"/><circle cx="167.1" cy="438.6" r="4" class="bv-tuerca"/><circle cx="184.9" cy="432.8" r="4" class="bv-tuerca"/><circle cx="180" cy="448" r="6" class="bv-eje"/></g><g class="bv-rueda"><circle cx="410" cy="450" r="64" class="bv-neum"/><circle cx="410" cy="450" r="29" class="bv-buje"/><circle cx="426.0" cy="450.0" r="4" class="bv-tuerca"/><circle cx="414.9" cy="465.2" r="4" class="bv-tuerca"/><circle cx="397.1" cy="459.4" r="4" class="bv-tuerca"/><circle cx="397.1" cy="440.6" r="4" class="bv-tuerca"/><circle cx="414.9" cy="434.8" r="4" class="bv-tuerca"/><circle cx="410" cy="450" r="6" class="bv-eje"/></g><g class="bv-rueda"><circle cx="857" cy="451" r="64" class="bv-neum"/><circle cx="857" cy="451" r="29" class="bv-buje"/><circle cx="873.0" cy="451.0" r="4" class="bv-tuerca"/><circle cx="861.9" cy="466.2" r="4" class="bv-tuerca"/><circle cx="844.1" cy="460.4" r="4" class="bv-tuerca"/><circle cx="844.1" cy="441.6" r="4" class="bv-tuerca"/><circle cx="861.9" cy="435.8" r="4" class="bv-tuerca"/><circle cx="857" cy="451" r="6" class="bv-eje"/></g></g>
-        </svg>
-      </div>
+      <div class="bv-bote"><svg class='bv-calsina' xmlns='http://www.w3.org/2000/svg' viewBox='-84 0 176 72' aria-hidden='true' focusable='false'><defs><linearGradient id='bvcc' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fbfcfe'/><stop offset='1' stop-color='#d3dbe7'/></linearGradient><linearGradient id='bvcb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3148ad'/><stop offset='1' stop-color='#1f3484'/></linearGradient><linearGradient id='bvcv' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4d5e76'/><stop offset='.55' stop-color='#232b37'/><stop offset='1' stop-color='#161b24'/></linearGradient><radialGradient id='bvcr'><stop offset='0' stop-color='#f1f3f5'/><stop offset='.55' stop-color='#b4bcc6'/><stop offset='1' stop-color='#707a86'/></radialGradient></defs><rect x='-80' y='8' width='122' height='40' rx='2' fill='#1F4AA5'/><path d='M-72 8v40M-56 8v40M-40 8v40M-24 8v40M-8 8v40M8 8v40M24 8v40' stroke='#17388a' stroke-width='1.3'/><rect x='-80' y='46' width='122' height='4' fill='#12306f'/><rect x='-80' y='26' width='122' height='3' fill='#e6ecf5' opacity='.9'/><rect x='-80' y='41' width='3' height='4' fill='#ffa000'/><g><circle cx='-60' cy='62' r='9.4' fill='#0d1015'/><circle cx='-60' cy='62' r='5.4' fill='url(#bvcr)'/></g><g><circle cx='-38' cy='62' r='9.4' fill='#0d1015'/><circle cx='-38' cy='62' r='5.4' fill='url(#bvcr)'/></g><rect x='4' y='48' width='40' height='2.6' fill='#161b24'/><path d='M5 57a11 11 0 0 1 22 0' fill='none' stroke='#161b24' stroke-width='2.4'/><path d='M24 48.5h16v-2.5h50v11.5c0 1.6-1.2 2.8-2.8 2.8h-4.4a11 11 0 0 0-21.6 0H26a2 2 0 0 1-2-2z' fill='url(#bvcb)'/><path d='M27 57.5h33' stroke='#12306f' stroke-width='.9'/><rect x='29' y='51.5' width='9' height='3.5' rx='1.2' fill='#12306f' opacity='.55'/><path d='M40 46V14c0-6 3.5-10.5 10-11L78 2.4c4.5-.1 7.3 2.4 8.1 6.6L90 37v9z' fill='url(#bvcc)'/><path d='M42 10c1.5-5 5-7.6 11-8.4 9-1.1 17-1.3 24-.2 2.6.4 4 1.3 4.8 2.7L54 4.6c-6 .4-9.5 2.4-12 5.4z' fill='#bcc7d8'/><rect x='63' y='4.2' width='24.5' height='2.6' rx='1.2' fill='#262e3b'/><path d='M62 9.5h21.5c1.3 0 2.2.7 2.5 2l2.2 15.5H62z' fill='url(#bvcv)'/><path d='M65 11h6l-5 13.5h-1z' fill='#fff' opacity='.28'/><path d='M59.5 8v38' stroke='#c4b48a' stroke-width='.9'/><rect x='63' y='31' width='5' height='1.3' rx='.6' fill='#9b8c63'/><path d='M40 40h50v7H40z' fill='url(#bvcb)'/><path d='M40 40h50v1.4H40z' fill='#fff' opacity='.28'/><rect x='64' y='49' width='10' height='1.6' rx='.8' fill='#12306f'/><rect x='64' y='53' width='10' height='1.6' rx='.8' fill='#12306f'/><path d='M86 46h4.5v12.5c0 1.2-.8 2-2 2H86z' fill='#142f6a'/><rect x='86.5' y='42' width='4' height='3.2' rx='1' fill='#eef3fa'/><rect x='87' y='48.5' width='3' height='1.5' rx='.6' fill='#ffa000'/><path d='M88 13l3 1.6' stroke='#161b24' stroke-width='1.2'/><rect x='89.6' y='12.6' width='2.4' height='10' rx='1.1' fill='#161b24'/><g><circle cx='16' cy='62' r='9.4' fill='#0d1015'/><circle cx='16' cy='62' r='5.4' fill='url(#bvcr)'/><circle cx='16' cy='62' r='1.8' fill='#565f6b'/></g><g><circle cx='72' cy='62' r='9.4' fill='#0d1015'/><circle cx='72' cy='62' r='5.4' fill='url(#bvcr)'/><circle cx='72' cy='62' r='1.8' fill='#565f6b'/></g></svg></div>
     </div></div></div>
     </div>
   </div>
@@ -119,8 +97,8 @@
   <button class="pest-flecha sub der" type="button" aria-label="Ver más dentro de este apartado" hidden><span data-i="der"></span></button>
   </div>
   <div class="banda-novedad oculto" id="banda-novedad" role="status" aria-live="polite"></div>
-  <div class="sin-red oculto" id="sin-red" role="status" aria-live="polite"><span class="sr-camion" aria-hidden="true"><img src="camion.webp" alt="" width="70" height="36"><i></i></span><span class="txt"></span></div>
-  <div class="tirar" id="tirar" aria-live="polite"><span class="tirar-camion" aria-hidden="true"><img src="camion.webp" alt="" width="70" height="36"><i></i></span><span class="txt"></span></div>
+  <div class="sin-red oculto" id="sin-red" role="status" aria-live="polite"><span class="sr-camion" aria-hidden="true"><img src="camion-dr.svg" alt="" width="70" height="29"><i></i></span><span class="txt"></span></div>
+  <div class="tirar" id="tirar" aria-live="polite"><span class="tirar-camion" aria-hidden="true"><img src="camion-dr.svg" alt="" width="70" height="29"><i></i></span><span class="txt"></span></div>
 </header>
 
 <div class="toast" id="toast" role="status"></div>
@@ -130,6 +108,7 @@
   <div class="ar-barra" id="ar-barra">
     <button type="button" class="ar-perdido" id="ar-perdido" aria-haspopup="dialog"><span data-i="pregunta"></span><span>Me he perdido</span></button>
     <span class="ar-barra-d" id="ar-barra-d">
+      <button type="button" class="ar-bb ar-bb-avisos" id="ar-avisos" data-acc="activar" aria-label="Activar avisos en este móvil"><span class="ar-bb-i"><svg class="icono" aria-hidden="true"><use href="#i-campana"/></svg><i class="ar-avisos-pto" aria-hidden="true"></i></span><span class="ar-bb-t">Avisos</span></button>
       <button type="button" class="ar-bb" data-ar-letra aria-label="Tamaño de letra"><span class="ar-bb-i ar-bb-aa">Aa<small id="ar-letra-x">×1</small></span><span class="ar-bb-t">Letra</span></button>
       <button type="button" class="ar-bb" data-ar-tema aria-label="Claro u oscuro" aria-pressed="false"><span class="ar-bb-i"><span class="ar-tema-ic" aria-hidden="true"><i></i><i></i></span></span><span class="ar-bb-t" id="ar-tema-t">Oscuro</span></button>
       <button type="button" class="ar-bb" data-ar-arreglar aria-label="Arreglar la app si se ve rara o rota"><span class="ar-bb-i"><svg class="icono" aria-hidden="true"><use href="#i-recuperar"/></svg></span><span class="ar-bb-t">Arreglar</span></button>
@@ -1851,52 +1830,52 @@
 </nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=304"></script>
-<script src="iconos.js?v=304"></script>
-<script src="config.js?v=304"></script>
-<script src="render.js?v=304"></script>
-<script src="app.js?v=304"></script>
-<script src="ro-mas.js?v=304"></script>
-<script src="ro.js?v=304"></script>
-<script src="descansos.js?v=304"></script>
-<script src="ganancias.js?v=304"></script>
-<script src="ciudades.js?v=304"></script>
-<script src="aparcar.js?v=304"></script>
-<script src="zona-idioma.js?v=304"></script>
-<script src="convenio-girona.js?v=304"></script>
-<script src="finiquito.js?v=304"></script>
-<script src="adr.js?v=304"></script>
-<script src="hora.js?v=304"></script>
-<script src="nomina-lector.js?v=304"></script>
-<script src="jubilacion.js?v=304"></script>
-<script src="baja.js?v=304"></script>
-<script src="nomina.js?v=304"></script>
-<script src="tapar.js?v=304"></script>
-<script src="diccionario.js?v=304"></script>
-<script src="carga.js?v=304"></script>
-<script src="ejes.js?v=304"></script>
-<script src="multas.js?v=304"></script>
-<script src="sobresale.js?v=304"></script>
-<script src="conversor.js?v=304"></script>
-<script src="micalendario.js?v=304"></script>
-<script src="registro.js?v=304"></script>
-<script src="registro-copia.js?v=304"></script>
-<script src="pruebas.js?v=304"></script>
-<script src="ruta.js?v=304"></script>
-<script src="auto.js?v=304"></script>
-<script src="muelles.js?v=304"></script>
-<script src="misdocs.js?v=304"></script>
-<script src="ferry.js?v=304"></script>
-<script src="testigos-iconos.js?v=304"></script>
-<script src="testigos.js?v=304"></script>
-<script src="galibos-datos.js?v=304"></script>
-<script src="galibos.js?v=304"></script>
-<script src="companeros.js?v=304"></script>
-<script src="mercadillo.js?v=304"></script>
-<script src="mudanza.js?v=304"></script>
-<script src="guia.js?v=304"></script>
-<script src="perdido.js?v=304"></script>
-<script src="accion.js?v=304"></script>
-<script src="web-pc.js?v=304"></script>
+<script src="lib/supabase.js?v=305"></script>
+<script src="iconos.js?v=305"></script>
+<script src="config.js?v=305"></script>
+<script src="render.js?v=305"></script>
+<script src="app.js?v=305"></script>
+<script src="ro-mas.js?v=305"></script>
+<script src="ro.js?v=305"></script>
+<script src="descansos.js?v=305"></script>
+<script src="ganancias.js?v=305"></script>
+<script src="ciudades.js?v=305"></script>
+<script src="aparcar.js?v=305"></script>
+<script src="zona-idioma.js?v=305"></script>
+<script src="convenio-girona.js?v=305"></script>
+<script src="finiquito.js?v=305"></script>
+<script src="adr.js?v=305"></script>
+<script src="hora.js?v=305"></script>
+<script src="nomina-lector.js?v=305"></script>
+<script src="jubilacion.js?v=305"></script>
+<script src="baja.js?v=305"></script>
+<script src="nomina.js?v=305"></script>
+<script src="tapar.js?v=305"></script>
+<script src="diccionario.js?v=305"></script>
+<script src="carga.js?v=305"></script>
+<script src="ejes.js?v=305"></script>
+<script src="multas.js?v=305"></script>
+<script src="sobresale.js?v=305"></script>
+<script src="conversor.js?v=305"></script>
+<script src="micalendario.js?v=305"></script>
+<script src="registro.js?v=305"></script>
+<script src="registro-copia.js?v=305"></script>
+<script src="pruebas.js?v=305"></script>
+<script src="ruta.js?v=305"></script>
+<script src="auto.js?v=305"></script>
+<script src="muelles.js?v=305"></script>
+<script src="misdocs.js?v=305"></script>
+<script src="ferry.js?v=305"></script>
+<script src="testigos-iconos.js?v=305"></script>
+<script src="testigos.js?v=305"></script>
+<script src="galibos-datos.js?v=305"></script>
+<script src="galibos.js?v=305"></script>
+<script src="companeros.js?v=305"></script>
+<script src="mercadillo.js?v=305"></script>
+<script src="mudanza.js?v=305"></script>
+<script src="guia.js?v=305"></script>
+<script src="perdido.js?v=305"></script>
+<script src="accion.js?v=305"></script>
+<script src="web-pc.js?v=305"></script>
 </body>
 </html>

@@ -328,6 +328,7 @@
         const v = $("desc-hoy-hora").value, ini = v ? horaAMs(v) : Date.now();
         if (ini == null || Date.now() - ini > 30 * H) return avisoHoy(T("Esa hora es de hace más de 30 horas. Si fue antes, apúntala en «Apuntar» > «Una jornada»."));
         DATOS.hoy = { ini, doble: $("desc-hoy-doble").checked, partido: false }; guarda(); pinta();
+        dispatchEvent(new CustomEvent("dr-empieza-jornada", { detail: { ini } })); // v305: el Registro se pone en «Otros trabajos»
         resultadoJornada(dd);
       };
       return;
@@ -368,6 +369,7 @@
     $("desc-termina").onclick = () => {
       const t = Date.now(), corta = t - h.ini < 10 * MIN;
       if (!confirm(corta ? T("¿Terminar la jornada? Lleva menos de 10 minutos, así que no se apuntará.") : T("¿Terminar la jornada ahora? Se apuntará y empezará tu descanso diario."))) return;
+      dispatchEvent(new CustomEvent("dr-fin-jornada", { detail: { t } })); // v305: el Registro pasa a Descanso
       if (corta) { DATOS.hoy = null; guarda(); pinta(); return; }
       DATOS.jornadas.push({ id: Date.now().toString(36), ini: h.ini, fin: t, doble: !!h.doble, partido: !!h.partido, ferry: false });
       DATOS.hoy = null; guarda(); pinta();
@@ -997,4 +999,21 @@
     addEventListener("hashchange", () => { if (location.hash === "#descansos") pinta(); });
   }
   prepara();
+  // v305 (Lorena: «si le di a conducción, que no ponga "Empieza mi jornada"»): si el Registro dice que trabajas y no hay jornada
+  // en marcha, se empieza aquí desde que empezaste a trabajar (como si pulsaras «Empiezo la jornada» a esa hora). No se hace si
+  // ya terminaste una jornada después de empezar esa actividad (así no vuelve a abrir una que cerraste tú).
+  addEventListener("dr-trabajo", (e) => {
+    const t = e.detail || {}; if (!Number.isFinite(t.s)) return;
+    MOVIL.al(); DATOS = lee();
+    if (DATOS.hoy) return;
+    const finUlt = DATOS.jornadas.reduce((m, j) => Math.max(m, +j.fin || 0), 0);
+    if (finUlt >= t.s) return;
+    let ini = Number.isFinite(t.ini) ? t.ini : t.s;
+    if (ini < finUlt) ini = finUlt;
+    if (Date.now() - ini > 24 * H) ini = t.s;
+    if (Date.now() - ini > 24 * H || ini > Date.now() + MIN) return;
+    DATOS.hoy = { ini, doble: !!DATOS.doble, partido: false }; guarda();
+    if ($("v-descansos")?.classList.contains("activa")) pinta();
+    dispatchEvent(new Event("dr-sincro"));
+  });
 })();

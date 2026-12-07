@@ -1392,6 +1392,14 @@ function pintaBanda() {
   const campana = suscrito
     ? `<button class="accion-baja campana on" data-acc="estado" aria-label="Avisos activados en este móvil" title="Avisos activados">${icono("check")}<span>Avisos</span></button>`
     : `<button class="accion-baja campana" data-acc="${iosSinInstalar ? "instalar" : "activar"}" aria-label="${iosSinInstalar ? "Instalar la app para recibir avisos" : "Activar avisos en este móvil"}" title="Activar avisos">${icono("campana")}<span>Avisos</span></button>`;
+  // v305 (Lorena: «arriba a la derecha algo de activar avisos de la app»): «Avisos» en la barra de arriba, en todas las pantallas.
+  // Sin activar lleva un punto naranja; activados, una marca verde y al tocarlo dice que están activados (y deja quitarlos).
+  const ca = $("ar-avisos");
+  if (ca) {
+    ca.dataset.acc = suscrito ? "estado" : iosSinInstalar ? "instalar" : "activar";
+    ca.classList.toggle("on", suscrito);
+    ca.setAttribute("aria-label", suscrito ? "Avisos activados en este móvil" : iosSinInstalar ? "Instalar la app para recibir avisos" : "Activar avisos en este móvil");
+  }
   $("barra-acciones").innerHTML = `<a class="accion-baja principal" href="#delegados">${icono("telefono")}Hablar con un delegado</a>` + campana;
   // Sugerencia de instalar (solo si no está instalada), arriba del tablón
   const banda = inst ? "" : `<div class="banda-instalar"><span class="ic">${icono("movil", "p")}</span>

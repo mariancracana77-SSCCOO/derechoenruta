@@ -308,7 +308,46 @@
     cambia("empezar " + K[k].n, () => st.log.push({ k, s: Date.now() }));
     $("rg-fix").hidden = true;
     if (window.RegistroRuta) window.RegistroRuta.actividad(k); // v264: la ruta empieza sola con Conducción y para con lo demás
+    avisaJornada();
   }
+  // v305 (Lorena: «si activo en donde sea que estoy trabajando, que todo lo ponga y se active»): el Registro y Mis descansos
+  // dicen lo mismo. Con una actividad de trabajo abierta, Mis descansos empieza la jornada (si no la hay) desde que empezaste a
+  // trabajar; al pulsar «Termino la jornada» allí, aquí se pone Descanso; al pulsar «Empiezo la jornada» allí, aquí «Otros
+  // trabajos» (si usas el Registro). Solo se añaden actividades como al tocar un botón (con «Deshacer»); nada se borra.
+  const TRABAJO = { c: 1, ca: 1, de: 1, o: 1, d: 1 };
+  // Desde cuándo trabajas: hacia atrás mientras sean trabajos o paradas cortas (menos de 3 h; el descanso diario es más largo)
+  function inicioTrabajo() {
+    const L = st.log; let i = L.length - 1;
+    if (i < 0 || !TRABAJO[L[i].k]) return null;
+    let ini = L[i].s;
+    for (let j = i - 1; j >= 0; j--) {
+      if (TRABAJO[L[j].k]) { ini = L[j].s; continue; }
+      if (L[j + 1].s - L[j].s < 3 * H && j > 0 && TRABAJO[L[j - 1].k]) continue;
+      break;
+    }
+    return { k: L[i].k, s: L[i].s, ini };
+  }
+  function avisaJornada() {
+    const t = inicioTrabajo();
+    if (t && Date.now() - t.s < 16 * H) dispatchEvent(new CustomEvent("dr-trabajo", { detail: t }));
+    dispatchEvent(new Event("dr-sincro"));
+  }
+  addEventListener("dr-fin-jornada", (e) => {
+    const u = st.log[st.log.length - 1];
+    if (!u || !TRABAJO[u.k]) return;
+    const t = Math.max(+(e.detail && e.detail.t) || Date.now(), u.s + 1000);
+    cambia("empezar " + K.r.n, () => st.log.push({ k: "r", s: t }));
+    if (window.RegistroRuta) window.RegistroRuta.actividad("r");
+    dispatchEvent(new Event("dr-sincro"));
+  });
+  addEventListener("dr-empieza-jornada", (e) => {
+    const u = st.log[st.log.length - 1];
+    if (!u || TRABAJO[u.k]) return; // sin Registro usado, no se apunta nada; si ya trabajas, ya está
+    const ini = +(e.detail && e.detail.ini) || Date.now(), t = ini > u.s ? ini : Date.now();
+    cambia("empezar " + K.o.n, () => st.log.push({ k: "o", s: t }));
+    if (window.RegistroRuta) window.RegistroRuta.actividad("o");
+    dispatchEvent(new Event("dr-sincro"));
+  });
 
   const ico = (n) => `<svg class="icono" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   function botones() {
@@ -1041,4 +1080,6 @@
   // Lorena (3/12/2026): el registro automático (auto.js) pinta sus cifras igual que las de arriba, con su propio log
   window.RegistroPantalla = { cifras: (log, now, abierto) => cifras(calcula(log, now), now, log, abierto), log: () => st.log.slice(), resumen, relee, mezcla, refresca: () => { const f = $("rg-km-form"); if (diaVer == null && !(f && !f.hidden)) rutaDia(inicioDia(Date.now()), diaSiguiente(Date.now())); }, actual: () => st.log[st.log.length - 1] || null };
   todo();
+  // v305: al abrir, si el Registro dice que trabajas y Mis descansos no tiene la jornada, que se pongan de acuerdo
+  setTimeout(avisaJornada, 0);
 })();

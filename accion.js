@@ -254,7 +254,9 @@
       if (u.k === "c") return "conduce";
       if (u.k === "ca" || u.k === "de" || u.k === "o") return "carga";
       if (u.k === "d") return "espera";
-      if (u.k === "r") return "duerme";
+      // v305: una pausa con la jornada en marcha (Mis descansos) no es dormir: parado en la gasolinera
+      if (u.k === "r") return descanso() ? "gasolinera" : "duerme";
+      if (u.k === "x") return descanso() ? "gasolinera" : NOCHE() ? "duerme" : "gasolinera";
     }
     return descanso() ? "conduce" : NOCHE() ? "duerme" : "gasolinera";
   }
@@ -337,6 +339,8 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && document.body.dataset.vista === "inicio") pintaInicio(); });
   addEventListener("online", pintaInicio); addEventListener("offline", pintaInicio);
   addEventListener("storage", (e) => { if (/^ccoo-(descansos|registro|misdocs|ganancias|aparcar-ruta)$/.test(e.key || "")) { pintaInicio(); pintaViva(); } });
+  // v305: el Registro y Mis descansos avisan en esta misma ventana cuando se ponen de acuerdo (empezar o terminar la jornada)
+  addEventListener("dr-sincro", () => { pintaInicio(); pintaViva(); pintaDescEscena(); });
   // Mis incentivos carga sus importes por detrás: se repinta un poco después
   setTimeout(pintaInicio, 1500);
   addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); pintaViva(); });
