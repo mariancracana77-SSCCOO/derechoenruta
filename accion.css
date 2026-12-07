@@ -2025,9 +2025,9 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 
 /* v300: «Mi calendario» (micalendario.js). Hecho a mano (Figma sin créditos hoy): cuadrícula grande, festivos en rojo,
    recordatorios con un punto azul, fechas del sindicato con el logo de CCOO */
-#v-micalendario { --mc-rojo: #b3261e; --mc-azul: #1f5fa8; }
-:root[data-theme="dark"] #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; } }
+#v-micalendario { --mc-rojo: #b3261e; --mc-azul: #1f5fa8; --mc-fuera: #0b7a68; --mc-oro: #b7860b; }
+:root[data-theme="dark"] #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; --mc-fuera: #5fd3bf; --mc-oro: #f2c94c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; --mc-fuera: #5fd3bf; --mc-oro: #f2c94c; } }
 .mc-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
 .mc-cab b { font-size: 1.35rem; text-align: center; flex: 1; }
 .mc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
@@ -2191,15 +2191,47 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
 .esc-dia .esc-zzz { color: #12306f; text-shadow: 0 0 6px rgba(255, 255, 255, .9); }
 
 /* v304: festivos de otros países en Mi calendario (código del país en el día y en el detalle; casillas para elegir países) */
-.mc-fuera { position: absolute; left: 3px; right: 18px; top: 3px; font-size: .62rem; font-weight: 700; letter-spacing: .02em; color: var(--mc-azul); line-height: 1; text-align: left; white-space: nowrap; overflow: hidden; }
+.mc-fuera { position: absolute; left: 3px; right: 18px; top: 3px; font-size: .62rem; font-weight: 700; letter-spacing: .02em; color: var(--mc-fuera); line-height: 1; text-align: left; white-space: nowrap; overflow: hidden; }
 .mc-dia.sel .mc-fuera { color: #fff; }
-.mc-pais { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 4px; border-radius: 6px; background: var(--mc-azul); color: #fff; font-size: .8rem; font-weight: 700; flex: none; }
+.mc-pais { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 4px; border-radius: 6px; background: var(--mc-fuera); color: #fff; font-size: .8rem; font-weight: 700; flex: none; }
 .mc-fest-fuera { color: var(--texto); }
-.mc-pfila.mc-p-fuera .mc-pmarca { background: var(--mc-azul); border-radius: 3px; }
+.mc-pfila.mc-p-fuera .mc-pmarca { background: var(--mc-fuera); border-radius: 3px; }
 .mc-paises { margin: 12px 0; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; background: var(--panel, transparent); }
 .mc-paises summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 1.05rem; }
 .mc-paises summary small { color: var(--suave); font-size: .92rem; }
 .mc-paises-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
 .mc-pchip { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; cursor: pointer; font-size: 1rem; }
-.mc-pchip input { width: 22px; height: 22px; accent-color: var(--mc-azul); flex: none; }
-.mc-pchip:has(input:checked) { border-color: var(--mc-azul); background: color-mix(in srgb, var(--mc-azul) 10%, transparent); }
+.mc-pchip input { width: 22px; height: 22px; accent-color: var(--mc-fuera); flex: none; }
+.mc-pchip:has(input:checked) { border-color: var(--mc-fuera); background: color-mix(in srgb, var(--mc-fuera) 10%, transparent); }
+
+/* v304: etiquetas para ver solo una cosa (como el calendario de CCOO) */
+.mc-ver { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.mc-etq { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--linea); background: var(--tarjeta, transparent); color: var(--tinta, inherit); font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer; }
+.mc-etq i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.mc-etq-fest i { background: var(--mc-rojo); }
+.mc-etq-fuera i { background: var(--mc-fuera); border-radius: 3px; }
+.mc-etq-rec i { background: var(--mc-azul); }
+.mc-etq .logo-ccoo.lc-etq { width: 20px; height: 20px; }
+.mc-etq.activo { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.mc-etq-todo.activo { background: var(--tinta, #14233a); color: var(--tarjeta, #fff); }
+.mc-etq-fest.activo { color: var(--mc-rojo); background: color-mix(in srgb, var(--mc-rojo) 10%, transparent); }
+.mc-etq-fuera.activo { color: var(--mc-fuera); background: color-mix(in srgb, var(--mc-fuera) 10%, transparent); }
+.mc-etq-rec.activo { color: var(--mc-azul); background: color-mix(in srgb, var(--mc-azul) 10%, transparent); }
+.mc-etq-sind.activo { color: var(--mc-rojo); background: color-mix(in srgb, var(--mc-rojo) 8%, transparent); }
+/* Navidad (del 1 de diciembre al 6 de enero): guirnalda de luces sobre el mes y los días señalados con borde dorado.
+   Hecho a mano con CSS (Figma sin créditos ahora); se puede cambiar por un dibujo de Figma. */
+#v-micalendario.mc-navidad .mc-cab { position: relative; padding-top: 22px; }
+#v-micalendario.mc-navidad .mc-cab::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 22px;
+  background:
+    radial-gradient(circle at 50% 70%, #d93025 0 5px, transparent 6px) 0 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, #1e8e3e 0 5px, transparent 6px) 14px 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, var(--mc-oro) 0 5px, transparent 6px) 28px 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, #1a73e8 0 5px, transparent 6px) 42px 0 / 56px 22px repeat-x,
+    radial-gradient(ellipse 52% 14px at 50% 0, transparent 9px, color-mix(in srgb, var(--tinta, #333) 45%, transparent) 10px, transparent 11px) 0 0 / 28px 22px repeat-x; }
+@media (prefers-reduced-motion: no-preference) {
+  #v-micalendario.mc-navidad .mc-cab::before { animation: mcLuces 2.4s steps(2, jump-none) infinite; }
+}
+@keyframes mcLuces { 50% { filter: brightness(1.35) saturate(1.2); } }
+#v-micalendario.mc-navidad .mc-dia-nav { box-shadow: inset 0 0 0 2px var(--mc-oro); }
+#v-micalendario.mc-navidad .mc-dia-nav::after { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; transform: translateX(-50%);
+  background: var(--mc-oro); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }

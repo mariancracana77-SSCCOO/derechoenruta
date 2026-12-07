@@ -115,15 +115,29 @@
 
   let mes = new Date(); mes = new Date(mes.getFullYear(), mes.getMonth(), 1);
   let sel = hoyISO(), borrando = null;
+  // v304: etiquetas para ver solo una cosa (como el calendario de CCOO). Solo en memoria: al volver, se ve todo.
+  let ver = "";
+  const VER = [["", "Todo", "Tot"], ["fest", "Festivos", "Sărbători"], ["fuera", "Otros países", "Alte țări"], ["sind", "Sindicato", "Sindicat"], ["rec", "Mis recordatorios", "Mementourile mele"]];
+  function pintaVer(hay) {
+    const c = $("mc-ver"); if (!c) return;
+    c.innerHTML = VER.filter(([k]) => !k || hay[k]).map(([k, es, ro]) => `<button type="button" class="mc-etq mc-etq-${k || "todo"}${ver === k ? " activo" : ""}" data-mc-ver="${k}" aria-pressed="${ver === k}">${k === "sind" ? logo("lc-etq") : k ? `<i aria-hidden="true"></i>` : ""}${ES(RO() ? ro : es)}</button>`).join("");
+  }
 
   let MESES = MESES_ES, DIAS = DIAS_ES, DSEM = DSEM_ES, DE = " de ";
   function pinta() {
     const ro = RO(); MESES = ro ? MESES_RO : MESES_ES; DIAS = ro ? DIAS_RO : DIAS_ES; DSEM = ro ? DSEM_RO : DSEM_ES; DE = ro ? " " : " de ";
     const y = mes.getFullYear(), m = mes.getMonth(), hoy = hoyISO();
-    const fest = Object.assign({}, festivos(y - 1), festivos(y), festivos(y + 1));
-    const elegidos = paisesElegidos(), fuera = Object.assign({}, ...[y - 1, y, y + 1].map(a => festivosFuera(a, elegidos)));
-    const rec = {}; lee().forEach(x => { rec[x.f] = (rec[x.f] || 0) + 1; });
-    const sin = {}; sindicato().forEach(e => { (sin[e.fecha] ||= []).push(e); });
+    let fest = Object.assign({}, festivos(y - 1), festivos(y), festivos(y + 1));
+    const elegidos = paisesElegidos();
+    let fuera = Object.assign({}, ...[y - 1, y, y + 1].map(a => festivosFuera(a, elegidos)));
+    let rec = {}; lee().forEach(x => { rec[x.f] = (rec[x.f] || 0) + 1; });
+    let sin = {}; sindicato().forEach(e => { (sin[e.fecha] ||= []).push(e); });
+    const hay = { fest: 1, fuera: elegidos.length, sind: Object.keys(sin).length, rec: Object.keys(rec).length };
+    if (ver && !hay[ver]) ver = "";
+    if (ver) { if (ver !== "fest") fest = {}; if (ver !== "fuera") fuera = {}; if (ver !== "sind") sin = {}; if (ver !== "rec") rec = {}; }
+    pintaVer(hay);
+    // Adornos de Navidad del 1 de diciembre al 6 de enero
+    V.classList.toggle("mc-navidad", m === 11 || (m === 0 && new Date().getMonth() === 0 && new Date().getDate() <= 6) || (m === 0 && new Date().getMonth() === 11));
     $("mc-mes").textContent = MESES[m].charAt(0).toUpperCase() + MESES[m].slice(1) + " " + y;
     const ini = new Date(y, m, 1), desfase = (ini.getDay() + 6) % 7;
     let h = DIAS.map(d => `<span class="mc-dsem" aria-hidden="true">${d}</span>`).join("");
@@ -132,7 +146,7 @@
       if (i >= 35 && d.getMonth() !== m) break;
       const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [];
       const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
-      h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe || dow === 0 ? " fest" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
+      h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe || (dow === 0 && !ver) ? " fest" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
         <span class="n">${d.getDate()}</span>${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => ES(x.p)).join(" ")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
     $("mc-dias").innerHTML = h;
@@ -146,9 +160,9 @@
     let h = `<h2 class="mc-dtit">${ES(DSEM[d.getDay()] + ", " + d.getDate() + DE + MESES[d.getMonth()])}</h2>`;
     if (fe) h += `<p class="mc-fest">${ic("calendario", "p")}<span><b>${ES(L("Festivo"))}</b> ${ES(L(fe))}</span></p>`;
     fx.forEach(x => { h += `<p class="mc-fest mc-fest-fuera"><span class="mc-pais" aria-hidden="true">${ES(x.p)}</span><span><b>${ES(nomPais(x.p))}</b> ${ES(nomFest(x))}</span></p>`; });
-    s.forEach(e => { h += `<div class="mc-sind">${logo("lc-ev")}<span><b>${ES(e.titulo || e.tipo)}</b><small>${ES(e.tipo)}${e.hora ? " · " + ES(String(e.hora).slice(0, 5)) : ""}${e.lugar ? " · " + ES(e.lugar) : ""}</small></span>
+    (ver && ver !== "sind" ? [] : s).forEach(e => { h += `<div class="mc-sind">${logo("lc-ev")}<span><b>${ES(e.titulo || e.tipo)}</b><small>${ES(e.tipo)}${e.hora ? " · " + ES(String(e.hora).slice(0, 5)) : ""}${e.lugar ? " · " + ES(e.lugar) : ""}</small></span>
       <a class="mc-btn mc-ccoo" href="${ES(typeof urlSegura === "function" ? urlSegura(WEB_CCOO) : WEB_CCOO)}" target="_blank" rel="noopener">${ES(L("Ver en la web de CCOO"))} ${ic("enlace", "p")}</a></div>`; });
-    if (r.length) h += `<ul class="mc-lista">${r.map(x => `<li><span class="mc-hora">${x.h ? ES(x.h) : L("Todo el día")}</span><span class="mc-txt">${ES(x.t)}</span>
+    if (r.length && (!ver || ver === "rec")) h += `<ul class="mc-lista">${r.map(x => `<li><span class="mc-hora">${x.h ? ES(x.h) : L("Todo el día")}</span><span class="mc-txt">${ES(x.t)}</span>
       ${borrando === x.id ? `<span class="mc-seguro"><b>${ES(L("¿Seguro?"))}</b><button type="button" class="mc-btn mc-rojo" data-mc-borra-si="${ES(x.id)}">${ES(L("Sí, borrar"))}</button><button type="button" class="mc-btn" data-mc-borra-no>${ES(L("No"))}</button></span>`
         : `<span class="mc-acc"><button type="button" class="mc-btn" data-mc-ics="${ES(x.id)}">${ic("calendario", "p")}${ES(L("Que me avise el móvil"))}</button><button type="button" class="mc-btn" data-mc-borra="${ES(x.id)}">${ic("borrar", "p")}${ES(L("Borrar"))}</button></span>`}</li>`).join("")}</ul>`;
     else if (!fe && !s.length && !fx.length) h += `<p class="mc-nada">${ES(L("Nada apuntado este día."))}</p>`;
@@ -169,6 +183,7 @@
     });
     sindicato().filter(e => e.fecha >= hoy && e.fecha <= lim).forEach(e => l.push({ f: e.fecha, t: e.titulo || e.tipo, k: "sind", h: e.hora ? String(e.hora).slice(0, 5) : "" }));
     lee().filter(x => x.f >= hoy).forEach(x => l.push({ f: x.f, t: x.t, k: "rec", h: x.h || "" }));
+    if (ver) { const k = ver; for (let i = l.length - 1; i >= 0; i--) if (l[i].k !== k) l.splice(i, 1); }
     l.sort((a, b) => (a.f + (a.h || "")).localeCompare(b.f + (b.h || "")));
     $("mc-prox").innerHTML = l.length ? l.slice(0, 12).map(x => { const d = deISO(x.f);
       return `<button type="button" class="mc-pfila mc-p-${x.k}" data-mc-ir="${x.f}"><span class="mc-pdia"><b>${d.getDate()}</b><small>${ES(MESES[d.getMonth()].slice(0, 3))}</small></span>
@@ -192,6 +207,7 @@
   });
   V.addEventListener("click", (e) => {
     const t = e.target.closest("button, a"); if (!t || !V.contains(t)) return;
+    if (t.dataset.mcVer != null) { ver = t.dataset.mcVer; borrando = null; pinta(); return; }
     if (t.id === "mc-ant" || t.id === "mc-sig") { mes = new Date(mes.getFullYear(), mes.getMonth() + (t.id === "mc-ant" ? -1 : 1), 1); pinta(); return; }
     if (t.id === "mc-hoy") { const h = new Date(); mes = new Date(h.getFullYear(), h.getMonth(), 1); sel = hoyISO(); borrando = null; pinta(); return; }
     if (t.dataset.mcDia || t.dataset.mcIr) {
