@@ -77,6 +77,13 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 297: encabezados con la forma de su tema y «Reparar la app»
+- «Más»: los cuadros ya no llevan dibujo dentro (el padre de Lorena: «la imagen de dentro sobra, la forma y color ya va bien»). Se quita el botón «Contraste» de arriba (sigue en «Letra»).
+- Encabezados con la forma de su objeto, sin dibujo: Registro = tique del tacógrafo, Mis incentivos = billete con el €, Mis descansos = litera con cortina, Aparcamientos = señal azul con poste, Restricciones = señal redonda, Multas = boleta, Ferry y tren = tarjeta de embarque, Gálibos = boca del túnel, Clientes = libreta con goma, Mercadillo = etiqueta de precio, Mi finiquito = sobre de la paga, Convenio = libro, Avisos = corcho, Calendario = hoja del taco, Test de ADR = placa naranja, Cargas que sobresalen = placa de rayas, Compañeros cerca = bocadillo.
+- Arreglo: al publicar, un móvil podía quedarse con la página nueva y los estilos viejos (en «Más» el título salía en vertical y el dibujo fuera de sitio). Ahora `sw.js` lleva la huella de cada archivo y no guarda uno que no coincida; `herramientas/version.py` las pone y `pruebas/estatica.cjs` avisa si se quedan viejas (`python3 herramientas/version.py --huellas`).
+- «Arreglar» arriba a la derecha (pregunta antes) y «Reparar la app» (en «Más» y en «Letra»): vuelve a bajar la app con internet. Borra solo la copia guardada de la web; los datos del conductor, la caché de letras y los avisos no se tocan.
+- Capturas nuevas en la ventana de «Instalar» (Inicio, Mis incentivos, Mis descansos, Más y ordenador).
+
 ## Versión 296: cada cuadro de «Más» tiene la forma de su tema
 - «Más»: cada grupo lleva su dibujo hecho con Figma (autopista, tablilla y tacógrafo, carga, libros y carnés, convenio, compañeros de noche) y el cuadro tiene la forma de su objeto: Carga es una caja de cartón con cinta sobre un palé, Trabajo una tablilla con pinza, Convenio un taco de papeles con la esquina doblada y un clip, Aprender un cuaderno de anillas, En ruta un cartel de autopista con postes, Compañeros un bocadillo de conversación y Avisos un tablón de corcho con chinchetas.
 - Mis documentos: la cabecera es una carpeta con los papeles asomando (silueta tomada de un diseño de 21st.dev).

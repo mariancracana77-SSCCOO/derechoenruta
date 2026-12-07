@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "296"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "297"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -241,6 +241,7 @@ window.abrirLectura = () => {
     ${/* v270 (lo pidió Lorena): «Sin internet» y «Versión» plegados, para que el panel quepa en el móvil */ ""}<details class="lectura-mas"><summary>Sin internet y versión</summary>
     <p class="fecha-txt lectura-offline" aria-live="polite">Comprobando si está guardada en este móvil…</p>
     ${"serviceWorker" in navigator ? `<p class="fecha-txt lectura-version" aria-live="polite">Esta página: versión ${esc(String(window.VERSION_WEB))}.</p><button type="button" class="btn sec" data-buscar-version>Buscar versión nueva</button>` : ""}</details>
+    ${"serviceWorker" in navigator ? `<h3>¿La app se ve rara o rota?</h3><p class="fecha-txt reparar-txt" aria-live="polite">Vuelve a bajar la app. Tus datos no se borran.</p><button type="button" class="btn sec" data-reparar>Reparar la app</button>` : ""}
     <div class="botones lectura-pie"><button class="btn" data-cerrar>Listo</button></div></div>`;
   pintaOffline(v.querySelector(".lectura-offline"));
   v.onclick = (e) => {
@@ -272,6 +273,42 @@ aplicarLectura();
 
 // Botón «Aa» (tamaño de letra y colores)
 document.addEventListener("click", (e) => { if (e.target.closest?.("[data-aa]")) abrirLectura(); });
+// v297 (lo pidió Lorena: al padre la app se le quedó «mal instalada», con los dibujos de «Más» fuera de sitio y el título en
+// vertical): «Reparar la app». Borra SOLO la copia de la web guardada en el móvil (las cachés «ccoo-v…») y vuelve a bajar
+// lo que usa esta página saltándose las copias intermedias. NO toca los datos del conductor (localStorage, IndexedDB), ni
+// la caché de fuentes y 3D (ccoo-lib-…), ni el service worker (así siguen llegando los avisos). Hace falta internet:
+// si no lo hay, no borra nada.
+window.repararApp = async (aviso) => {
+  const di = (t) => { if (aviso) aviso.textContent = t; };
+  try {
+    const r = await fetch("sw.js?reparar=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("sin red");
+  } catch (_) { di("Hace falta internet para reparar la app. Vuelve a probar cuando tengas cobertura. No se ha borrado nada."); return false; }
+  di("Reparando… No cierres la app.");
+  if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("ccoo-v")).map(k => caches.delete(k))); }
+  const usa = [...document.querySelectorAll('link[rel="stylesheet"][href*="?v="], script[src*="?v="]')].map(x => x.href || x.src);
+  await Promise.all(usa.map(u => fetch(u, { cache: "reload" }).catch(() => null)));
+  try { const reg = await navigator.serviceWorker?.getRegistration(); await reg?.update(); } catch (_) {}
+  di("Listo. Se vuelve a abrir…");
+  setTimeout(() => location.reload(), 600);
+  return true;
+};
+// v297 (Lorena: «arriba a la derecha un botón de "no sé, se rompió", que se entienda»): «Arreglar» pregunta antes en la página
+document.addEventListener("click", (e) => {
+  if (!e.target.closest?.("[data-ar-arreglar]")) return;
+  const v = document.createElement("div"); v.className = "modal-velo";
+  v.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Arreglar la app"><h2>¿Algo se ve mal o no funciona?</h2>
+    <p class="reparar-txt" aria-live="polite">La app se vuelve a bajar de internet y se abre otra vez. Tus datos no se borran.</p>
+    <div class="botones"><button type="button" class="btn" data-reparar>Arreglar ahora</button><button type="button" class="btn sec" data-cerrar>No, dejarlo</button></div></div>`;
+  v.addEventListener("click", (x) => { if (x.target === v || x.target.closest("[data-cerrar]")) v.remove(); });
+  document.body.appendChild(v); v.querySelector("[data-reparar]").focus();
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-reparar]"); if (!b || b.disabled) return;
+  b.disabled = true;
+  const t = (b.closest(".modal") || b.parentElement).querySelector(".reparar-txt") || b.querySelector("small") || b;
+  repararApp(t).then(ok => { if (!ok) b.disabled = false; });
+});
 
 // ---- PDF sencillo hecho aquí mismo (sin librerías ni servidores): copias de «Mis descansos» y «Mis incentivos» ----
 // lineas = [texto, tamaño, negrita, sangría]. «marca» va en una línea de comentario que los lectores de PDF no enseñan

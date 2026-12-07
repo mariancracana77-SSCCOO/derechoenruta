@@ -39,7 +39,7 @@
       fig: () => tel(`<div class="gd-billete"><small>${E("Este día")}</small><b>73,20 €</b></div><b class="gd-btn gd-naranja">${E("Marcar este día como libre")}</b>`, "euro") },
     { t: "Registro del conductor: como el tacógrafo", p: "En Inicio, «Registro del conductor». Toca lo que vas a hacer (Conducción, Carga, Descarga, Otros trabajos, Disponibilidad): la app te pregunta «¿Empiezas…?» y tocas «Sí, empezar». Así no se cambia sin querer. Si te equivocas, «Deshacer» vuelve atrás varias veces, y en «Lo apuntado» borras o apuntas a mano.",
       fig: () => tel(`<div class="gd-rg"><span class="c">${icono("volante")}</span><span class="o">${icono("descargar")}</span><span class="d">${icono("dispon")}</span></div><div class="gd-preg"><b>${E("¿Empiezas Carga ahora?")}</b><i>${E("Sí, empezar")}</i><u>${E("No")}</u></div>`, "inicio") },
-    { t: "Letra grande y pantalla oscura", p: "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche y «Mis datos» guarda tu copia.",
+    { t: "Letra grande y pantalla oscura", p: "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche y «Arreglar» la vuelve a bajar si algo se ve mal.",
       fig: () => tel(`<div class="gd-barra-arr"><span>Aa</span><span><i class="ar-tema-ic"><i></i><i></i></i></span><span><i class="ar-contr-ic"></i></span></div>`, "inicio") },
     { t: "¿Te has perdido? Mira el vídeo", p: "Arriba a la izquierda, «Me he perdido». Eliges qué quieres hacer y la app se mueve sola: te lleva al sitio, lo ilumina y te lo explica con voz, en tu idioma (español, rumano, portugués, francés, inglés o árabe).",
       fig: () => tel(`<div class="gd-perdido"><span>${icono("pregunta")}</span><b>${E("Me he perdido")}</b></div>`, "inicio") },
@@ -53,6 +53,8 @@
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("idioma")}</span><b>Română</b>${icono("abajo", "p")}</div>`, "apps") },
     { t: "Tus datos están solo en tu móvil", p: "No se guardan en internet. Haz una copia de vez en cuando en «Más» > «Mis datos». Si cambias de móvil, la traes de vuelta.",
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("copia")}</span><b>${E("Copia")}</b></div>`, "apps") },
+    { t: "Si la app se ve rara o rota", p: "Toca «Arreglar», arriba a la derecha (o «Reparar la app» en «Más»): se vuelve a bajar con internet. Tus datos no se borran.",
+      fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("recuperar")}</span><b>${E("Reparar la app")}</b></div>`, "apps") },
   ];
 
   function pinta() {

@@ -31,32 +31,39 @@
   ],
   "screenshots": [
     {
-      "src": "capturas/inicio.jpg",
+      "src": "capturas/app-inicio.jpg",
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Portada con lo urgente y las próximas fechas"
+      "label": "Inicio: lo que te toca hoy, paso a paso"
     },
     {
-      "src": "capturas/calendario.jpg",
+      "src": "capturas/app-incentivos.jpg",
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Calendario de la sección"
+      "label": "Mis incentivos: lo que llevas ganado"
     },
     {
-      "src": "capturas/convenio.jpg",
+      "src": "capturas/app-descansos.jpg",
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "El convenio explicado por apartados"
+      "label": "Mis descansos: cuándo te toca parar"
     },
     {
-      "src": "capturas/inicio-pc.jpg",
+      "src": "capturas/app-mas.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Más herramientas para el camión"
+    },
+    {
+      "src": "capturas/app-pc.jpg",
       "sizes": "1280x800",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "La web en el ordenador"
+      "label": "La app en el ordenador"
     }
   ],
   "shortcuts": [
