@@ -513,6 +513,23 @@
       <ul class="gan-dias gan-semanas gan-todas">${lunes.slice(0, PRIMERAS).map(fila).join("")}</ul>
       ${resto.length ? `<details class="gan-ir-caja gan-mas-sem"><summary>${icono("calendario", "p")}<span>${esc(T("Ver {n} semanas más antiguas", { n: resto.length }))}</span></summary><ul class="gan-dias gan-semanas gan-todas">${resto.map(fila).join("")}</ul></details>` : ""}`;
   }
+  // v283 (diseño «Tira de 7 días»): la semana de un vistazo, 7 casillas: día, banderita de la zona, importe (sin «€», va arriba en el total) y
+  // el festivo en azul con estrella. Cada casilla es el mismo botón de siempre (data-ir-dia): lleva al día. Solo lee lo apuntado.
+  const ESTRELLA = `<svg class="gan-est" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.3L12 16.7 6.4 20l1.3-6.3L3 9.3l6.3-.7Z" fill="currentColor"/></svg>`;
+  function tira7(c, dias) {
+    const nom = ZONA_TXT();
+    const casillas = dias.map(f => {
+      const x = c[f], lleno = !!(x && x.lineas.length), libre = !!DATOS.libres[f], d = deIso(f);
+      const zs = lleno ? [...new Set(x.lineas.map(l => zona(l.t)).filter(Boolean))].slice(0, 2) : [], fest = lleno && x.lineas.some(l => esFest(l.t));
+      const wd = d.toLocaleDateString(LOC, { weekday: "short" }).replace(".", "");
+      const aria = fDia(f, true) + ": " + (lleno ? eur(x.semanal) : libre ? T("Libre") : T("Sin apuntar")) + (zs.length ? ", " + zs.map(z => nom[z]).join(", ") : "") + (fest ? ", " + T("Festivo") : "");
+      return `<li><button type="button" data-ir-dia="${f}" class="${f === hoy() ? "hoy" : ""}${fest ? " fest" : ""}${lleno ? "" : " vacio"}" aria-label="${esc(aria)}">
+        <span class="gan-wd">${esc(wd)}</span><span class="gan-dn">${d.getDate()}</span>
+        <span class="gan-marcas">${fest ? ESTRELLA : ""}${zs.map(z => `<i class="gan-zb z-${z}">${z === "gb" ? "GB" : ""}</i>`).join("")}</span>
+        <b>${lleno ? esc(eur(x.semanal).replace(/\s*€/, "")) : libre ? `<small>${esc(T("Libre"))}</small>` : ""}</b></button></li>`; });
+    return `<ul class="gan-dias gan-tira7">${casillas.join("")}</ul>
+      <ul class="gan-ley" aria-hidden="true"><li><i class="gan-zb z-nac"></i>${esc(nom.nac)}</li><li><i class="gan-zb z-int"></i>${esc(nom.int)}</li><li><i class="gan-zb z-gb">GB</i>${esc(T("Reino Unido"))}</li><li>${ESTRELLA}${esc(T("Festivo"))}</li></ul>`;
+  }
   function pintaSemana(c) {
     const l = DATOS.semana || lunesDe(DATOS.dia || hoy()), dias = diasDe(l), r = resumen(c, dias), w = semDe(l), esta = lunesDe(hoy());
     const pasada = resumen(c, diasDe(suma(l, -7))), wp = semDe(suma(l, -7));
@@ -520,8 +537,7 @@
         <b class="gan-fecha"><span>${esc(T("Semana {n}", { n: w.n }))}${l === esta ? ` · ${esc(T("esta semana"))}` : ""}</span><small>${esc(T("Del {a} al {b}", { a: fDia(dias[0]), b: fDia(dias[6]) }))}${w.a !== +l.slice(0, 4) ? " · " + w.a : ""}</small></b>
         <button type="button" class="btn-ic" data-sem="7" aria-label="${esc(T("Semana siguiente"))}">${icono("der")}</button></div>
       ${totalYKm(T("Esta semana"), r.semanal, dias)}${(() => { const km = kmCaja(dias, T("Kilómetros de esta semana"), T("Km en total esta semana")); return km ? `<div class="desc-cifras gan-cifras gan-km-arriba">${km}</div>` : ""; })()}${nominaAparte(r)}
-      <ul class="gan-dias">${(() => dias.map(f => { const x = c[f]; // v102: sin los km de cada día (cargaba mucho la lista); el total de la semana va arriba
-        return `<li><button type="button" data-ir-dia="${f}" class="${f === hoy() ? "hoy" : ""}"><span>${esc(fDia(f))}</span><b>${x && x.lineas.length ? esc(eur(x.semanal)) : `${DATOS.libres[f] ? `<small class="gan-libre-etq">${esc(T("Libre"))}</small>` : `<small>${esc(T("Sin apuntar"))}</small>`}`}</b>${icono("der", "p")}</button></li>`; }).join(""))()}</ul>
+      ${tira7(c, dias)}
       <details class="gan-ir-caja"><summary>${icono("calendario", "p")}<span>${esc(T("Ir a otra semana"))}</span></summary>
         <form class="gan-ir-sem" id="gan-ir-sem"><label><span>${esc(T("Semana número"))}</span><input type="number" id="gan-sem-n" min="1" max="53" inputmode="numeric" value="${w.n}" aria-label="${esc(T("Número de semana"))}"></label>
         <label><span>${esc(T("del año"))}</span><input type="number" id="gan-sem-a" min="2020" max="2100" inputmode="numeric" value="${w.a}" aria-label="${esc(T("Año"))}"></label>

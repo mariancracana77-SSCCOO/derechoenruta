@@ -102,6 +102,10 @@
     vol.hidden = !dentro;
     if (dentro) vol.innerHTML = icono("izq", "p") + "Más";
     if (v === "inicio") pintaInicio();
+    // v283: la cabecera de cada pantalla de dentro lleva el color de su zona y el icono de la herramienta
+    document.body.dataset.zona = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "enruta");
+    const h1 = v === "inicio" || v === "mas" ? null : document.querySelector("#v-" + v + " h1.titulo-vista, #v-" + v + " h1.ar-tit");
+    if (h1 && !h1.querySelector(".ar-hic")) h1.insertAdjacentHTML("afterbegin", `<span class="ar-hic" aria-hidden="true">${icono(v === "guia" ? "pregunta" : ic(v))}</span>`);
     if (v === "mas") { idiomaSel(); pintaMas(); }
   }
   addEventListener("hashchange", () => setTimeout(marca, 0));
