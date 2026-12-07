@@ -1,6 +1,7 @@
 <svg width="480" height="192" viewBox="0 0 480 192" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_2_117)">
 <path d="M0 0H480V192H0V0Z" fill="url(#paint0_linear_2_117)"/>
+<ellipse cx="395.0" cy="150.0" rx="95.0" ry="30.0" fill="url(#rt-companeros-g0)" filter="url(#rt-companeros-b0)"/>
 <path d="M166 140C222 130 262 138 308 132C354 126 413 128 480 134V192H166V140Z" fill="#1B2937"/>
 <path d="M193 162H480" stroke-width="2" stroke="#35485A"/>
 <path d="M293 174L280 188M414 172L428 188" stroke-width="2" stroke="#405369"/>
@@ -93,8 +94,34 @@
 <path d="M282 127L291 129M281 132L290 134M281 137L289 139" stroke-width="2" stroke-linecap="round" stroke="#8CB7C5"/>
 <path d="M283 143L287 144L286 146L282 145L283 143Z" fill="#5BE0ED"/>
 <path d="M239 117C243 119.667 245 123 245 127M237 107C248.333 111 254 118 254 128M235 97C254.333 102.333 264 112.667 264 128" stroke-width="2.5" stroke-linecap="round" stroke="#65DBE9"/>
+<ellipse cx="440.0" cy="55.0" rx="35.0" ry="25.0" fill="url(#rt-companeros-g1)" filter="url(#rt-companeros-b1)"/>
+<ellipse cx="224.0" cy="146.0" rx="28.0" ry="14.0" fill="url(#rt-companeros-g2)" filter="url(#rt-companeros-b2)"/>
+<ellipse cx="259.0" cy="151.0" rx="11.0" ry="6.0" fill="url(#rt-companeros-g3)" filter="url(#rt-companeros-b3)"/>
+<ellipse cx="319.0" cy="151.0" rx="11.0" ry="6.0" fill="url(#rt-companeros-g4)" filter="url(#rt-companeros-b4)"/>
+<ellipse cx="388.0" cy="152.0" rx="11.0" ry="6.0" fill="url(#rt-companeros-g5)" filter="url(#rt-companeros-b5)"/>
+<ellipse cx="448.0" cy="152.0" rx="11.0" ry="6.0" fill="url(#rt-companeros-g6)" filter="url(#rt-companeros-b6)"/>
+<circle cx="215.0" cy="23.0" r="1.0" fill="#FFF7E6" fill-opacity="0.7"/>
+<circle cx="262.75" cy="40.75" r="0.75" fill="#FFF7E6" fill-opacity="0.7"/>
+<circle cx="306.0" cy="15.0" r="1.0" fill="#FFF7E6" fill-opacity="0.7"/>
+<circle cx="352.75" cy="30.75" r="0.75" fill="#FFF7E6" fill-opacity="0.7"/>
+<circle cx="230.75" cy="60.75" r="0.75" fill="#FFF7E6" fill-opacity="0.7"/>
+<circle cx="470.75" cy="24.75" r="0.75" fill="#FFF7E6" fill-opacity="0.7"/>
 </g>
 <defs>
+<radialGradient id="rt-companeros-g0" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#BFF2FF" stop-opacity="0.22"/><stop offset="1" stop-color="#BFF2FF" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.0"/></filter>
+<radialGradient id="rt-companeros-g1" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#BFF2FF" stop-opacity="0.45"/><stop offset="1" stop-color="#BFF2FF" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.0"/></filter>
+<radialGradient id="rt-companeros-g2" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#73F2FF" stop-opacity="0.35"/><stop offset="1" stop-color="#73F2FF" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.0"/></filter>
+<radialGradient id="rt-companeros-g3" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFF7E6" stop-opacity="0.7"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
+<radialGradient id="rt-companeros-g4" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFF7E6" stop-opacity="0.7"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b4" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
+<radialGradient id="rt-companeros-g5" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFF7E6" stop-opacity="0.7"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b5" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
+<radialGradient id="rt-companeros-g6" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFF7E6" stop-opacity="0.7"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></radialGradient>
+<filter id="rt-companeros-b6" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
 <linearGradient id="paint0_linear_2_117" x1="0" y1="0" x2="0" y2="192" gradientUnits="userSpaceOnUse">
 <stop stop-color="#101C2B"/>
 <stop offset="1" stop-color="#20354A"/>

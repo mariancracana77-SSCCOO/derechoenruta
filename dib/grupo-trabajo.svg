@@ -1,6 +1,9 @@
 <svg width="480" height="192" viewBox="0 0 480 192" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_1_50)">
 <path d="M480 0H0V192H480V0Z" fill="#26394B"/>
+<ellipse cx="300.0" cy="80.0" rx="150.0" ry="110.0" fill="url(#rt-trabajo-g0)" filter="url(#rt-trabajo-b0)"/>
+<ellipse cx="330.0" cy="158.0" rx="145.0" ry="23.0" fill="url(#rt-trabajo-g1)" filter="url(#rt-trabajo-b1)"/>
+<ellipse cx="425.0" cy="50.0" rx="55.0" ry="40.0" fill="url(#rt-trabajo-g2)" filter="url(#rt-trabajo-b2)"/>
 <path d="M170 192C238 144 359 140 480 154V192H170Z" fill="#2D4255"/>
 <path d="M277 177C319.526 177 354 171.627 354 165C354 158.373 319.526 153 277 153C234.474 153 200 158.373 200 165C200 171.627 234.474 177 277 177Z" fill="#1C2D3D"/>
 <path d="M337 175C363.51 175 385 170.075 385 164C385 157.925 363.51 153 337 153C310.49 153 289 157.925 289 164C289 170.075 310.49 175 337 175Z" fill="#1C2D3D"/>
@@ -42,8 +45,18 @@
 <path d="M399 78C406 71 433 72 442 78C438 86 405 86 399 78Z" fill="#483C35"/>
 <path d="M405 77C412 74 426 74 433 77" stroke-width="1.5" stroke-linecap="round" stroke="#B99069"/>
 <path d="M414 58C406 50 423 46 416 36M428 57C422 50 435 45 430 38" stroke-width="2.5" stroke-linecap="round" stroke="#78909B"/>
+<circle cx="181.0" cy="41.0" r="1.0" fill="#FFF7E6" fill-opacity="0.5"/>
+<circle cx="331.0" cy="23.0" r="1.0" fill="#FFF7E6" fill-opacity="0.45"/>
+<circle cx="372.75" cy="60.75" r="0.75" fill="#FFF7E6" fill-opacity="0.5"/>
+<circle cx="466.0" cy="91.0" r="1.0" fill="#FFF7E6" fill-opacity="0.4"/>
 </g>
 <defs>
+<radialGradient id="rt-trabajo-g0" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.3"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-trabajo-b0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9.0"/></filter>
+<radialGradient id="rt-trabajo-g1" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.2"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-trabajo-b1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.0"/></filter>
+<radialGradient id="rt-trabajo-g2" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.22"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-trabajo-b2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.0"/></filter>
 <clipPath id="clip0_1_50">
 <rect width="480" height="192" fill="white"/>
 </clipPath>

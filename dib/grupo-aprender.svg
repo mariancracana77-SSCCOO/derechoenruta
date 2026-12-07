@@ -1,6 +1,7 @@
 <svg width="480" height="192" viewBox="0 0 480 192" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_2_2)">
 <path d="M480 0H0V192H480V0Z" fill="url(#paint0_linear_2_2)"/>
+<ellipse cx="335.0" cy="95.0" rx="135.0" ry="85.0" fill="url(#rt-aprender-g0)" filter="url(#rt-aprender-b0)"/>
 <path opacity="0.13" d="M213 30H244M426 169H453M369 22H396M189 149H204" stroke-linecap="round" stroke="#719B80"/>
 <path opacity="0.22" d="M226 55L230 50M229 68H222M367 157L371 162M444 40L448 37" stroke-width="1.5" stroke-linecap="round" stroke="#86AC91"/>
 <path opacity="0.4" d="M332 176C397.722 176 451 170.627 451 164C451 157.373 397.722 152 332 152C266.278 152 213 157.373 213 164C213 170.627 266.278 176 332 176Z" fill="#0E322C"/>
@@ -44,8 +45,18 @@
 <path d="M432.625 150.684C433.281 150.592 433.738 149.985 433.646 149.329C433.554 148.673 432.947 148.216 432.291 148.308C431.635 148.4 431.177 149.007 431.27 149.663C431.362 150.319 431.969 150.777 432.625 150.684Z" fill="#E8EBD9"/>
 <path d="M443.518 149.154C444.174 149.061 444.631 148.454 444.539 147.798C444.447 147.142 443.84 146.685 443.184 146.777C442.527 146.869 442.07 147.476 442.162 148.132C442.255 148.789 442.861 149.246 443.518 149.154Z" fill="#E8EBD9"/>
 <path d="M402.324 154.236L415.198 152.427" stroke-width="2" stroke-linecap="round" stroke="#C5CFBA"/>
+<ellipse cx="305.0" cy="130.0" rx="80.0" ry="30.0" fill="url(#rt-aprender-g1)" filter="url(#rt-aprender-b1)"/>
+<circle cx="237.5" cy="27.5" r="1.5" fill="#FFF7E6" fill-opacity="0.8"/>
+<circle cx="373.25" cy="23.25" r="1.25" fill="#FFF7E6" fill-opacity="0.8"/>
+<circle cx="456.0" cy="31.0" r="1.0" fill="#FFF7E6" fill-opacity="0.8"/>
+<circle cx="227.0" cy="79.0" r="1.0" fill="#FFF7E6" fill-opacity="0.8"/>
+<circle cx="347.0" cy="25.0" r="1.0" fill="#FFF7E6" fill-opacity="0.8"/>
 </g>
 <defs>
+<radialGradient id="rt-aprender-g0" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFF2C7" stop-opacity="0.22"/><stop offset="1" stop-color="#FFF2C7" stop-opacity="0"/></radialGradient>
+<filter id="rt-aprender-b0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10.0"/></filter>
+<radialGradient id="rt-aprender-g1" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.18"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-aprender-b1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.0"/></filter>
 <linearGradient id="paint0_linear_2_2" x1="0" y1="0" x2="132.414" y2="331.034" gradientUnits="userSpaceOnUse">
 <stop stop-color="#153E36"/>
 <stop offset="1" stop-color="#23584A"/>

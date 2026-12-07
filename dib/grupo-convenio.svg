@@ -1,6 +1,7 @@
 <svg width="480" height="192" viewBox="0 0 480 192" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_2_54)">
 <path d="M480 0H0V192H480V0Z" fill="#142B48"/>
+<ellipse cx="335.0" cy="95.0" rx="120.0" ry="95.0" fill="url(#rt-convenio-g0)" filter="url(#rt-convenio-b0)"/>
 <path d="M339 179C409.692 179 467 148.108 467 110C467 71.8924 409.692 41 339 41C268.308 41 211 71.8924 211 110C211 148.108 268.308 179 339 179Z" fill="#1A3555"/>
 <path d="M332 178C400.483 178 456 173.971 456 169C456 164.029 400.483 160 332 160C263.517 160 208 164.029 208 169C208 173.971 263.517 178 332 178Z" fill="#10243E"/>
 <path opacity="0.45" d="M260.466 35.8217L355.75 24.1223L375.81 39.7944L390.312 157.907L277.162 171.801L260.466 35.8217Z" fill="#0E223C"/>
@@ -54,8 +55,16 @@
 <path d="M434 168C440.627 168 446 161.284 446 153C446 144.716 440.627 138 434 138C427.373 138 422 144.716 422 153C422 161.284 427.373 168 434 168Z" fill="#F2C783"/>
 <path d="M442.5 153C442.5 159.075 438.694 164 434 164C429.306 164 425.5 159.075 425.5 153C425.5 146.925 429.306 142 434 142C438.694 142 442.5 146.925 442.5 153Z" stroke-width="1.5" stroke="#D89F56"/>
 <path d="M434 147V159" stroke-width="2" stroke-linecap="round" stroke="#D1974F"/>
+<ellipse cx="350.0" cy="163.0" rx="50.0" ry="13.0" fill="url(#rt-convenio-g1)" filter="url(#rt-convenio-b1)"/>
+<circle cx="430.5" cy="143.5" r="1.5" fill="#FFF7E6" fill-opacity="0.9"/>
+<circle cx="398.25" cy="150.25" r="1.25" fill="#FFF7E6" fill-opacity="0.85"/>
+<circle cx="265.0" cy="37.0" r="1.0" fill="#FFF7E6" fill-opacity="0.6"/>
 </g>
 <defs>
+<radialGradient id="rt-convenio-g0" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#D9EDFF" stop-opacity="0.18"/><stop offset="1" stop-color="#D9EDFF" stop-opacity="0"/></radialGradient>
+<filter id="rt-convenio-b0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10.0"/></filter>
+<radialGradient id="rt-convenio-g1" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#8CBFFF" stop-opacity="0.25"/><stop offset="1" stop-color="#8CBFFF" stop-opacity="0"/></radialGradient>
+<filter id="rt-convenio-b1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.0"/></filter>
 <clipPath id="clip0_2_54">
 <rect width="480" height="192" fill="white"/>
 </clipPath>

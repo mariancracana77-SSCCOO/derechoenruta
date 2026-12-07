@@ -1,6 +1,7 @@
 <svg width="480" height="192" viewBox="0 0 480 192" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_1_2)">
 <path d="M0 0H480V192H0V0Z" fill="url(#paint0_linear_1_2)"/>
+<ellipse cx="342.0" cy="93.0" rx="60.0" ry="35.0" fill="url(#rt-enruta-g0)" filter="url(#rt-enruta-b0)"/>
 <path opacity="0.18" d="M243 85C286 76 324 77 359 80C403 83 444 72 480 72V116H243V85Z" fill="#E7AC86"/>
 <path d="M321 106C321 100.43 323.212 95.089 327.151 91.1508C331.089 87.2125 336.43 85 342 85C347.57 85 352.911 87.2125 356.849 91.1508C360.788 95.089 363 100.43 363 106H321Z" fill="url(#paint1_linear_1_2)"/>
 <path d="M158 114C197 109 217 94 244 95C270 96 291 111 320 109C349 108 362 96 389 99C423 101 448 85 480 88V149H158V114Z" fill="#42646A"/>
@@ -39,8 +40,31 @@
 <path d="M349 143H375V147H349V143Z" fill="#536E7B"/>
 <path d="M350 143H354V145H350V143ZM370 143H374V145H370V143Z" fill="#EB8B69"/>
 <path d="M359 144H365V146H359V144Z" fill="#F2D59D"/>
+<ellipse cx="362.0" cy="153.0" rx="23.0" ry="7.0" fill="url(#rt-enruta-g1)" filter="url(#rt-enruta-b1)"/>
+<ellipse cx="352.0" cy="144.5" rx="4.0" ry="2.5" fill="url(#rt-enruta-g2)" filter="url(#rt-enruta-b2)"/>
+<ellipse cx="372.0" cy="144.5" rx="4.0" ry="2.5" fill="url(#rt-enruta-g3)" filter="url(#rt-enruta-b3)"/>
+<circle cx="423.5" cy="21.5" r="0.5" fill="#FFF7E6" fill-opacity="0.72"/>
+<circle cx="350.0" cy="40.0" r="1.0" fill="#FFF7E6" fill-opacity="0.75"/>
+<circle cx="285.5" cy="51.5" r="0.5" fill="#FFF7E6" fill-opacity="0.72"/>
+<circle cx="452.0" cy="52.0" r="1.0" fill="#FFF7E6" fill-opacity="0.77"/>
+<circle cx="388.0" cy="46.0" r="1.0" fill="#FFF7E6" fill-opacity="0.75"/>
+<circle cx="468.0" cy="16.0" r="1.0" fill="#FFF7E6" fill-opacity="0.77"/>
+<circle cx="441.5" cy="30.5" r="1.5" fill="#FFF7E6" fill-opacity="0.87"/>
+<circle cx="409.0" cy="9.0" r="1.0" fill="#FFF7E6" fill-opacity="0.82"/>
+<circle cx="372.0" cy="26.0" r="1.0" fill="#FFF7E6" fill-opacity="0.8"/>
+<circle cx="331.5" cy="12.5" r="1.5" fill="#FFF7E6" fill-opacity="0.9"/>
+<circle cx="298.0" cy="34.0" r="1.0" fill="#FFF7E6" fill-opacity="0.77"/>
+<circle cx="262.0" cy="18.0" r="1.0" fill="#FFF7E6" fill-opacity="0.85"/>
 </g>
 <defs>
+<radialGradient id="rt-enruta-g0" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFC78C" stop-opacity="0.55"/><stop offset="1" stop-color="#FFC78C" stop-opacity="0"/></radialGradient>
+<filter id="rt-enruta-b0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.0"/></filter>
+<radialGradient id="rt-enruta-g1" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#F27352" stop-opacity="0.6"/><stop offset="1" stop-color="#F27352" stop-opacity="0"/></radialGradient>
+<filter id="rt-enruta-b1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
+<radialGradient id="rt-enruta-g2" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FF8C66" stop-opacity="0.55"/><stop offset="1" stop-color="#FF8C66" stop-opacity="0"/></radialGradient>
+<filter id="rt-enruta-b2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.25"/></filter>
+<radialGradient id="rt-enruta-g3" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FF8C66" stop-opacity="0.55"/><stop offset="1" stop-color="#FF8C66" stop-opacity="0"/></radialGradient>
+<filter id="rt-enruta-b3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.25"/></filter>
 <linearGradient id="paint0_linear_1_2" x1="0" y1="0" x2="100.793" y2="296.45" gradientUnits="userSpaceOnUse">
 <stop stop-color="#102D43"/>
 <stop offset="0.56" stop-color="#245064"/>

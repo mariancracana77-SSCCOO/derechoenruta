@@ -1,6 +1,7 @@
 <svg width="480" height="192" viewBox="0 0 480 192" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_1_98)">
 <path d="M0 0H480V192H0V0Z" fill="#302522"/>
+<ellipse cx="365.0" cy="90.0" rx="115.0" ry="80.0" fill="url(#rt-carga-g0)" filter="url(#rt-carga-b0)"/>
 <path d="M177 166C220 148 285 143 342 147C397 149 446 152 480 160V192H177V166Z" fill="#392B25"/>
 <path d="M201 172C201 164 255 158 326 158C396 158 460 162 473 170C486 179 411 184 335 182C257 183 201 180 201 172Z" fill="#281F1C"/>
 <path d="M349 28L480 37V137L423 148L341 136L349 28Z" fill="#8D6B50"/>
@@ -80,8 +81,19 @@
 <path d="M230 149L217 121" stroke-width="4" stroke-linecap="round" stroke="#B6A080"/>
 <path d="M217 121L209 109C206 105 207 102 211 101L221 98C225 97 227 99 227 103L226 117L217 121Z" stroke-width="4" stroke-linejoin="round" stroke="#D2B994"/>
 <path d="M212 101L221 98" stroke-width="4" stroke-linecap="round" stroke="#806B53"/>
+<ellipse cx="390.0" cy="92.5" rx="45.0" ry="47.5" fill="url(#rt-carga-g1)" filter="url(#rt-carga-b1)"/>
+<ellipse cx="330.0" cy="167.0" rx="115.0" ry="17.0" fill="url(#rt-carga-g2)" filter="url(#rt-carga-b2)"/>
+<circle cx="300.75" cy="40.75" r="0.75" fill="#FFF7E6" fill-opacity="0.35"/>
+<circle cx="331.0" cy="23.0" r="1.0" fill="#FFF7E6" fill-opacity="0.3"/>
+<circle cx="268.75" cy="58.75" r="0.75" fill="#FFF7E6" fill-opacity="0.35"/>
 </g>
 <defs>
+<radialGradient id="rt-carga-g0" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.12"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-carga-b0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10.0"/></filter>
+<radialGradient id="rt-carga-g1" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.3"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-carga-b1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.0"/></filter>
+<radialGradient id="rt-carga-g2" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#FFDB9E" stop-opacity="0.22"/><stop offset="1" stop-color="#FFDB9E" stop-opacity="0"/></radialGradient>
+<filter id="rt-carga-b2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.0"/></filter>
 <clipPath id="clip0_1_98">
 <rect width="480" height="192" fill="white"/>
 </clipPath>

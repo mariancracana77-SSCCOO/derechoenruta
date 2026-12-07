@@ -1767,3 +1767,68 @@ body.ar #desc-hoy > .desc-tit { box-shadow: none; background:
 body.ar #desc-estado > .desc-tit { position: relative; margin-top: 10px; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .12); background: var(--c-sem); }
 body.ar #desc-estado > .desc-tit::before, body.ar #desc-estado > .desc-tit::after { content: ""; position: absolute; top: -9px; width: 9px; height: 18px; border-radius: 6px; background: #d9dde3; box-shadow: inset 0 0 0 2px #8f97a3; }
 body.ar #desc-estado > .desc-tit::before { left: 28%; } body.ar #desc-estado > .desc-tit::after { right: 28%; }
+/* v296 (Lorena: «en vez de un recuadro, que tenga la forma de su tema: una carpeta en Mis documentos»):
+   la cabecera de Mis documentos es una carpeta. Silueta tomada de la tarjeta «Folder Card» de 21st.dev (uvain),
+   pasada a SVG de máscara: parte de atrás con pestaña (dib/carpeta-trasera.svg), papeles asomando y parte de delante
+   con su escalón (dib/carpeta-frente.svg). Solo aspecto. */
+body.ar #v-misdocs > h1.titulo-vista { background: none; box-shadow: none; border-radius: 0; margin: 8px 0 18px; min-height: 138px; padding: 64px 18px 18px; overflow: visible; }
+body.ar #v-misdocs > h1.titulo-vista::before { display: block; content: ""; position: absolute; z-index: -2; inset: 0; width: auto; height: auto; opacity: 1; right: 0; top: 0;
+  background: url(dib/carpeta-papeles.svg) right 22px top 22px / 150px auto no-repeat, color-mix(in srgb, var(--zb) 68%, #000);
+  -webkit-mask: url(dib/carpeta-trasera.svg) 0 0 / 100% 100% no-repeat; mask: url(dib/carpeta-trasera.svg) 0 0 / 100% 100% no-repeat; }
+body.ar #v-misdocs > h1.titulo-vista::after { content: ""; position: absolute; z-index: -1; inset: 0; height: auto; top: 0; border-radius: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 40%), var(--zb);
+  -webkit-mask: url(dib/carpeta-frente.svg) 0 0 / 100% 100% no-repeat; mask: url(dib/carpeta-frente.svg) 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 -2px 0 rgba(0, 0, 0, .25)); }
+/* v296 (Lorena: «la forma de FUERA de la caja, no solo el dibujo de dentro… que la caja de carga sea una caja y por fuera
+   lo que aguanta las cajas: un juego visual y de palabras»). Cada cuadro de «Más» tiene la forma de su objeto:
+   Carga = caja de cartón con cinta sobre un palé · Trabajo = tablilla con pinza · Convenio = papel con la esquina doblada ·
+   Aprender = cuaderno de anillas · En ruta = cartel de autopista con sus postes · Compañeros = bocadillo de conversación ·
+   Avisos = tablón de corcho con chincheta. Solo aspecto: el botón y lo que hace no cambian.
+   button::after = el borde del objeto (encima del dibujo) · h2::before = lo que sobresale arriba · h2::after = lo de abajo. */
+body.ar #ar-grupos .ar-grupo h2 { position: relative; }
+body.ar #ar-grupos .ar-grupo h2::before, body.ar #ar-grupos .ar-grupo h2::after, body.ar #ar-grupos .ar-grupo h2 button::after { content: none; position: absolute; pointer-events: none; }
+body.ar #ar-grupos .ar-grupo h2 button::after { inset: 0; z-index: 2; border-radius: inherit; }
+body.ar #ar-grupos .ar-grupo h2::before { z-index: 3; }
+body.ar #ar-grupos .ar-grupo.abierto h2::after { content: none !important; }
+/* Carga: caja de cartón, cinta de embalar y palé debajo */
+body.ar #ar-grupos .ar-grupo.z-carga h2 button { border-radius: 4px !important; }
+body.ar #ar-grupos .ar-grupo.z-carga h2 button::after { content: ""; box-shadow: inset 0 0 0 6px #c08a52, inset 0 0 0 8px rgba(0, 0, 0, .25); }
+body.ar #ar-grupos .ar-grupo.z-carga h2::before { content: ""; left: 50%; top: -3px; width: 46px; height: 30px; transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px calc(100% - 2px), rgba(0, 0, 0, .12) 0), #e3c48f; opacity: .92; border-radius: 1px; }
+body.ar #ar-grupos .ar-grupo.z-carga:not(.abierto) { margin-bottom: 16px; }
+body.ar #ar-grupos .ar-grupo.z-carga h2::after { content: ""; left: -6px; right: -6px; bottom: -15px; height: 15px;
+  background: linear-gradient(#a8743f, #a8743f) 0 0 / 100% 4px no-repeat,
+    linear-gradient(#8a5c30, #8a5c30) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 5px no-repeat, linear-gradient(#000, #000) 4% 100% / 16% 10px no-repeat, linear-gradient(#000, #000) 50% 100% / 16% 10px no-repeat, linear-gradient(#000, #000) 96% 100% / 16% 10px no-repeat;
+  mask: linear-gradient(#000, #000) 0 0 / 100% 5px no-repeat, linear-gradient(#000, #000) 4% 100% / 16% 10px no-repeat, linear-gradient(#000, #000) 50% 100% / 16% 10px no-repeat, linear-gradient(#000, #000) 96% 100% / 16% 10px no-repeat; }
+/* Trabajo: tablilla de madera con pinza metálica */
+body.ar #ar-grupos .ar-grupo.z-trabajo h2 button { border-radius: 12px !important; }
+body.ar #ar-grupos .ar-grupo.z-trabajo h2 button::after { content: ""; box-shadow: inset 0 0 0 7px #b07a45, inset 0 0 0 9px rgba(0, 0, 0, .3); }
+body.ar #ar-grupos .ar-grupo.z-trabajo h2::before { content: ""; left: 50%; top: -9px; width: 70px; height: 22px; transform: translateX(-50%); border-radius: 8px 8px 5px 5px;
+  background: radial-gradient(circle at 50% 7px, #26394b 0 4px, transparent 4.5px), linear-gradient(180deg, #e3e8ee, #9aa5b1); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+/* Convenio: hoja de papel con la esquina doblada */
+body.ar #ar-grupos .ar-grupo.z-convenio h2 button { border-radius: 6px !important; -webkit-mask: linear-gradient(225deg, transparent 0 24px, #000 24px); mask: linear-gradient(225deg, transparent 0 24px, #000 24px); }
+body.ar #ar-grupos .ar-grupo.z-convenio h2::before { content: ""; right: 0; top: 0; width: 34px; height: 34px; border-radius: 0 0 0 6px;
+  background: linear-gradient(225deg, transparent 0 50%, #dfe7f1 50% 100%); filter: drop-shadow(-2px 2px 2px rgba(0, 0, 0, .35)); }
+body.ar #ar-grupos .ar-grupo.z-convenio:not(.abierto) h2 small { right: 40px; }
+/* Aprender: cuaderno de anillas con las hojas asomando */
+body.ar #ar-grupos .ar-grupo.z-aprender h2 button { border-radius: 4px 12px 12px 4px !important; box-shadow: 3px 3px 0 #efe6cf, 6px 6px 0 #c9bd9c, 0 2px 6px rgba(0, 0, 0, .25) !important; }
+body.ar #ar-grupos .ar-grupo.z-aprender h2::before { content: ""; left: 14px; right: 14px; top: -7px; height: 14px;
+  background: radial-gradient(circle at 7px 7px, transparent 0 3px, #c9d2d8 3px 6px, transparent 6.5px) 0 0 / 22px 14px repeat-x; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
+/* En ruta: cartel de autopista con su borde blanco y sus postes */
+body.ar #ar-grupos .ar-grupo.z-enruta h2 button { border-radius: 10px !important; }
+body.ar #ar-grupos .ar-grupo.z-enruta h2 button::after { content: ""; inset: 5px; border-radius: 6px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .9); }
+body.ar #ar-grupos .ar-grupo.z-enruta:not(.abierto) { margin-bottom: 16px; }
+body.ar #ar-grupos .ar-grupo.z-enruta h2::after { content: ""; left: 18%; right: 18%; bottom: -16px; height: 16px; z-index: -1;
+  background: linear-gradient(90deg, #8d99a6, #c3ccd5 50%, #8d99a6) 0 0 / 9px 100% no-repeat, linear-gradient(90deg, #8d99a6, #c3ccd5 50%, #8d99a6) 100% 0 / 9px 100% no-repeat; }
+/* Compañeros: bocadillo de conversación (lo que se habla por la emisora) */
+body.ar #ar-grupos .ar-grupo.z-companeros h2 button { border-radius: 22px !important; }
+body.ar #ar-grupos .ar-grupo.z-companeros:not(.abierto) { margin-bottom: 16px; }
+body.ar #ar-grupos .ar-grupo.z-companeros h2::after { content: ""; left: 22px; bottom: -15px; width: 26px; height: 18px; background: #1a2b3d;
+  clip-path: polygon(0 0, 100% 0, 8% 100%); }
+/* Avisos: tablón de corcho con marco de madera y chincheta roja */
+body.ar #ar-grupos .ar-grupo.z-sindicato h2 button { border-radius: 8px !important; }
+body.ar #ar-grupos .ar-grupo.z-sindicato h2 button::after { content: ""; box-shadow: inset 0 0 0 6px #7b5130, inset 0 0 0 8px rgba(0, 0, 0, .3); }
+body.ar #ar-grupos .ar-grupo.z-sindicato h2::before { content: ""; left: 50%; top: -6px; width: 18px; height: 18px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a7a 0 2px, #e0332b 3px, #a5180f 100%); box-shadow: 1px 3px 3px rgba(0, 0, 0, .45); }
+@media (prefers-reduced-motion: no-preference) { body.ar #ar-grupos .ar-grupo h2::before, body.ar #ar-grupos .ar-grupo h2::after { transition: opacity .16s; } }
