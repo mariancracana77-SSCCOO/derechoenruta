@@ -81,9 +81,14 @@ window.tarjetaAviso = (a, { corto = false, nuevo = false, resaltar = "" } = {}) 
 // Hora de un evento en texto: "Todo el día" si va de 00:00 a 23:59 (festivos)
 window.esTodoElDia = (e) => !!e.hora && e.hora.slice(0, 5) === "00:00" && (!e.hora_fin || e.hora_fin.slice(0, 5) >= "23:59");
 window.horaEvento = (e) => !e.hora ? "" : esTodoElDia(e) ? "Todo el día" : e.hora.slice(0, 5) + (e.hora_fin ? "–" + e.hora_fin.slice(0, 5) : "");
+// v300 (Lorena: «el logo de sindicato en el calendario para cosas de sindicato»): asambleas, reuniones, negociaciones y
+// elecciones llevan el logo original de la Sección Sindical CCOO (logo-ccoo.png, copia de icon-192 de su web, sin redibujar).
+window.TIPOS_SINDICATO = ["Asamblea", "Reunión", "Negociación", "Elecciones"];
+window.esSindical = (e) => !!e && TIPOS_SINDICATO.includes(e.tipo);
+window.logoCCOO = (cl) => `<img class="logo-ccoo ${cl || ""}" src="logo-ccoo.png" alt="CCOO" width="96" height="96" decoding="async">`;
 window.eventoHTML = (e, conCartel) => `<div class="evento" data-reg="eventos:${e.id}">
   ${conCartel ? cartel(e.fecha, e.tipo, "evento") : ""}
-  <div><span class="etq tipo ${claseTipo(e.tipo, "evento")}">${esc(e.tipo)}</span>${bandera(e, "b-etq")}
+  <div>${esSindical(e) ? logoCCOO("lc-ev") : ""}<span class="etq tipo ${claseTipo(e.tipo, "evento")}">${esc(e.tipo)}</span>${bandera(e, "b-etq")}
     <h4 data-campo="titulo" data-plano>${esc(e.titulo || "Sin título")}</h4>
     <div class="info">
       ${e.hora ? `<span>${icono("reloj", "p")}${esc(horaEvento(e))}</span>` : ""}

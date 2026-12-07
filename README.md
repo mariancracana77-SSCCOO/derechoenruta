@@ -77,6 +77,13 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 300: logo de CCOO en el calendario y nombre e icono de la app al día
+
+- En el calendario, las asambleas, reuniones, negociaciones y elecciones llevan el logo original de la Sección Sindical CCOO (`logo-ccoo.png`, copia de `icon-192.png` de su web, sin redibujar): en la casilla del día, en la ficha y en «Próximas fechas».
+- «Ver el vídeo» en el calendario y recorrido «Ver las fechas del sindicato» en «Me he perdido», con voz en los 6 idiomas (rumano incluido). Guía: «El logo de CCOO en el calendario».
+- La app instalada pasa a llamarse «Derecho en Ruta» con su icono: el manifest apunta a iconos con nombre nuevo (`dr-*.png`) para que el móvil note el cambio al actualizarse.
+- Incluye lo de la 299 (GitHub Pages se quedó atascado en cola y no llegó a publicarla).
+
 ## Versión 299: «Más» con dibujos y bordes limpios
 
 - Vuelven los dibujos en las tarjetas de «Más», con bordes lisos y redondeados (sin marcos de madera, cartón ni corcho).

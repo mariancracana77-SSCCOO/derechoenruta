@@ -547,7 +547,7 @@ function pintaCalendario() {
     html += `<button class="dia ${d.getMonth() !== m.getMonth() ? "fuera" : ""} ${iso === hoy ? "hoy" : ""} ${iso === estado.diaSel ? "sel" : ""} ${dow === 0 || dow === 6 ? "finde" : ""} ${evs.length ? "con-ev " + claseTipo(evs[0].tipo, "evento") : ""}"
       data-d="${iso}" aria-pressed="${iso === estado.diaSel}"${iso === hoy ? ' aria-current="date"' : ""} aria-label="${d.toLocaleDateString("es-ES", { day: "numeric", month: "long" })}${evs.length ? ", " + evs.length + " evento(s)" : ""}">
       <span class="n">${d.getDate()}</span>
-      <span class="puntos">${evs.slice(0, 4).map(e => banderaDe(e) ? `<span class="punto bandera b-${banderaDe(e)}"></span>` : `<span class="punto ${claseTipo(e.tipo, "evento")}"></span>`).join("")}</span></button>`;
+      ${evs.some(esSindical) ? logoCCOO("lc-dia") : ""}<span class="puntos">${evs.slice(0, 4).map(e => banderaDe(e) ? `<span class="punto bandera b-${banderaDe(e)}"></span>` : `<span class="punto ${claseTipo(e.tipo, "evento")}"></span>`).join("")}</span></button>`;
   }
   $("cal-dias").innerHTML = html;
   if (verAno) pintaAno(ini.getFullYear(), porDia, hoy);
@@ -572,7 +572,7 @@ function pintaCalendario() {
     const dia = dias === 0 ? "Hoy" : dias === 1 ? "Mañana" : may(DIA_CORTO[d.getDay()]) + " " + d.getDate();
     const sub = (dias <= 1 ? d.getDate() + " " + MES_CORTO[d.getMonth()] : MES_CORTO[d.getMonth()]) + (e.hora ? " · " + (esTodoElDia(e) ? "todo el día" : e.hora.slice(0, 5)) : "");
     return `<button class="fila-tablero ${claseTipo(e.tipo, "evento")}" data-dia="${e.fecha}"><span class="t-dia">${esc(dia)}<small>${esc(sub)}</small></span>
-      <span class="t-que"><span class="t-tipo">${esc(e.tipo)}${bandera(e, "b-etq")}</span><b>${esc(e.titulo || "Sin título")}</b>${e.lugar ? `<span class="t-lugar">${esc(e.lugar)}</span>` : ""}</span></button>`;
+      <span class="t-que"><span class="t-tipo">${esSindical(e) ? logoCCOO("lc-prox") : ""}${esc(e.tipo)}${bandera(e, "b-etq")}</span><b>${esc(e.titulo || "Sin título")}</b>${e.lugar ? `<span class="t-lugar">${esc(e.lugar)}</span>` : ""}</span></button>`;
   }).join("") : `<p class="fecha-txt" style="margin:0;padding:16px">${estado.tipoCal ? "No hay fechas próximas de este tipo." : "No hay fechas próximas."}</p>`;
   $("cal-proximas").querySelectorAll("[data-dia]").forEach(b => b.onclick = () => { irADia(b.dataset.dia); $("cal-detalle").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
 }

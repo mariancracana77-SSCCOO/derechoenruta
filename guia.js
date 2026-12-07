@@ -37,6 +37,9 @@
     // v290: lo nuevo, explicado igual (Lorena: «una guía muy detallada»)
     { t: "Lo verde es lo que has ganado", p: "En Incentivos, el verde siempre es dinero: el total del día, de la semana y del mes (como un billete) y lo que has marcado. Si un día no has trabajado, toca el botón naranja «Marcar este día como libre».",
       fig: () => tel(`<div class="gd-billete"><small>${E("Este día")}</small><b>73,20 €</b></div><b class="gd-btn gd-naranja">${E("Marcar este día como libre")}</b>`, "euro") },
+    // v300: el logo de CCOO en el calendario
+    { t: "El logo de CCOO en el calendario", p: "En «Más» > «Avisos y publicaciones» > «Calendario», los días con el logo redondo de CCOO son cosas del sindicato: asambleas, reuniones, negociaciones y elecciones. Toca el día para ver la hora y el sitio.",
+      fig: () => tel(`<div class="gd-calccoo"><span>11</span><span class="on"><img src="logo-ccoo.png" alt="" width="96" height="96">12</span><span>13</span></div>`, "apps") },
     // v298: cada color dice qué es (Lorena: «que se sepa que se ha pagado»)
     { t: "Cada color dice qué es", p: "En Incentivos, el billete verde con un «+» son los kilómetros que te han pagado: es un plus. El marco oscuro, como un cuentakilómetros, es el total de kilómetros de la semana o del mes (no es dinero). El billete azul es todo lo que cobras en nómina. La caja amarilla son los kilómetros de Catalunya.",
       fig: () => tel(`<div class="gd-billete gd-col"><small>${E("Pagados")}</small><b>+ 192 km</b></div><div class="gd-cuentakm gd-col"><small>${E("Semana")}</small><b>1.913 km</b></div><div class="gd-billete gd-billete-azul gd-col"><small>${E("Nómina")}</small><b>412 €</b></div>`, "euro") },

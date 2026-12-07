@@ -2006,3 +2006,11 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 small { top: 12px; rig
 body.ar #ar-grupos .ar-grupo h2 button > span { overflow-wrap: normal; word-break: normal; hyphens: none; padding-right: 44px; }
 body.ar #ar-grupos .ar-grupo.abierto h2 button > span { padding-right: 0; }
 body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-bottom: 18px !important; }
+/* v300: logo de CCOO en lo del sindicato del calendario */
+.logo-ccoo { display: inline-block; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.logo-ccoo.lc-ev { width: 40px; height: 40px; vertical-align: middle; margin-right: 8px; }
+#cal-dias .dia { position: relative; }
+.logo-ccoo.lc-dia { position: absolute; top: -6px; right: -4px; z-index: 2; width: 22px; height: 22px; pointer-events: none; }
+.gd-calccoo { display: flex; gap: 8px; } .gd-calccoo span { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: var(--sup, #fff); font: 800 1.125rem var(--fa); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .12); }
+.gd-calccoo span.on { box-shadow: inset 0 0 0 3px #1d4f9c; } .gd-calccoo img { position: absolute; top: -10px; right: -10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
+.logo-ccoo.lc-prox { width: 26px; height: 26px; vertical-align: middle; margin-right: 6px; }
