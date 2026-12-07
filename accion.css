@@ -1488,3 +1488,69 @@ body.ar details.info-pleg:focus-within > summary:focus-visible { outline: 3px so
   :root:not([data-theme="light"]) body.ar details.info-pleg > summary > .icono:last-child { color: #8ab4f8; }
 }
 @media (prefers-reduced-motion: reduce) { body.ar details.info-pleg > summary > .icono:last-child { transition: none; } }
+
+/* v291: en «Más» se lee la explicación entera de cada herramienta (antes se cortaba a dos líneas con «…»),
+   y los botones de «Ir a:» de Mis incentivos son de 44 px de alto para el dedo. */
+body.ar .ar-fn small { display: block; -webkit-line-clamp: unset; overflow: visible; hyphens: none; -webkit-hyphens: none; }
+body.ar .gan-indice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.ar .gan-indice button { min-height: 44px; padding: 6px 14px; }
+
+/* v291: tarjeta de aparcamiento con su estado (lo pidió Lorena). El estado a la hora de llegar manda: borde completo y
+   pastilla en su color (verde abierto, naranja oscuro cierra pronto, rojo cerrado, gris sin horario), km grandes,
+   «Llevarme aquí» en azul (moverse) y lo de opinar plegado para que cada aparcamiento ocupe menos. */
+body.ar .apc { --est: #5f6b7a; gap: 8px; padding: 14px; border: 2px solid var(--est); border-radius: 14px; }
+body.ar .apc.est-si { --est: #1f7a46; } body.ar .apc.est-pronto { --est: #b45309; } body.ar .apc.est-no { --est: #b3261e; }
+body.ar .apc.cerrado { border-style: solid; opacity: .82; }
+body.ar .apc-cab { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; }
+body.ar .apc-est { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px 4px 8px; border-radius: 999px; background: var(--est); color: #fff; font: 800 1rem/1.1 var(--fa); }
+body.ar .apc-est .icono { width: 20px; height: 20px; }
+body.ar .apc-dist { flex: none; font: 700 1rem/1 var(--fa); color: var(--ink); white-space: nowrap; }
+body.ar .apc-dist b { font: 700 2rem/1 var(--fc); letter-spacing: .01em; }
+body.ar .apc-nom { font: 800 1.1875rem/1.25 var(--fa); color: var(--ink); }
+body.ar .apc-llega { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); }
+body.ar .apc-llega .icono { width: 18px; height: 18px; color: var(--c-inc); }
+body.ar .apc-hor small { font-size: .9375rem; color: var(--p-ink2, var(--suave)); }
+body.ar .apc-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+body.ar .apc-extra > span:not(.apc-plazas) { padding: 4px 10px; border-radius: 8px; font-size: .875rem; }
+body.ar .apc-extra .apc-plazas { padding: 2px 10px; font-size: .9375rem; }
+body.ar .apc-extra .apc-plazas b { font-size: 1.375rem; }
+body.ar .apc .apc-llevar { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 56px; margin: 2px 0 0; border: 0; border-radius: 12px; background: var(--c-inc); color: #fff; font: 800 1.0625rem/1.2 var(--fa); text-decoration: none; }
+body.ar .apc .apc-llevar .icono { color: #fff; }
+body.ar .apc-mas-acc { border-top: 1px solid var(--line); margin: 2px -2px 0; }
+body.ar .apc-mas-acc > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 2px; list-style: none; cursor: pointer; font-weight: 700; color: var(--ink); }
+body.ar .apc-mas-acc > summary::-webkit-details-marker { display: none; }
+body.ar .apc-mas-acc > summary > span { flex: 1; }
+body.ar .apc-mas-acc > summary .icono { color: var(--c-inc); }
+body.ar .apc-mas-acc > summary .icono:last-child { transition: transform .2s ease-out; }
+body.ar .apc-mas-acc[open] > summary .icono:last-child { transform: rotate(90deg); }
+body.ar .apc-mas-acc .apc-opina { margin: 4px 0 6px; }
+:root[data-theme="dark"] body.ar .apc.est-si { --est: #3fa76c; } :root[data-theme="dark"] body.ar .apc.est-pronto { --est: #e07b2a; } :root[data-theme="dark"] body.ar .apc.est-no { --est: #e0574d; }
+:root[data-theme="dark"] body.ar .apc-est { color: #0d1117; }
+:root[data-theme="dark"] body.ar .apc.est-nose { --est: #8793a3; }
+:root[data-theme="dark"] body.ar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar .apc .apc-llevar .icono { color: #0b1e3c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .apc.est-si { --est: #3fa76c; } :root:not([data-theme="light"]) body.ar .apc.est-pronto { --est: #e07b2a; } :root:not([data-theme="light"]) body.ar .apc.est-no { --est: #e0574d; } :root:not([data-theme="light"]) body.ar .apc.est-nose { --est: #8793a3; }
+  :root:not([data-theme="light"]) body.ar .apc-est { color: #0d1117; }
+  :root:not([data-theme="light"]) body.ar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar .apc .apc-llevar .icono { color: #0b1e3c; }
+}
+@media (prefers-reduced-motion: reduce) { body.ar .apc-mas-acc > summary .icono:last-child { transition: none; } }
+body.ar #v-aparcar .apc .apc-llevar, body.ar .apc-popup .apc .apc-llevar { background: var(--c-inc); color: #fff; border: 0; box-shadow: none; }
+body.ar #v-aparcar .apc .apc-llevar .icono { color: #fff; }
+:root[data-theme="dark"] body.ar #v-aparcar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar #v-aparcar .apc .apc-llevar .icono { color: #0b1e3c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-aparcar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar #v-aparcar .apc .apc-llevar .icono { color: #0b1e3c; } }
+body.ar .apc-extra > .apc-plazas { background: var(--ink); color: var(--card); border: 0; }
+body.ar .apc-extra > .apc-plazas.nose { background: transparent; color: var(--ink); border: 1px dashed var(--line); }
+body.ar .apc-hor small { color: var(--ink); opacity: .82; }
+body.ar .apc-aviso-sec { border: 2px solid var(--rojo); border-radius: 10px; padding: 8px 12px; }
+body.ar .apc-aviso-sec { border-color: var(--peligro, #c62828); }
+/* Las tres cifras de arriba con el mismo color que el estado de cada tarjeta */
+body.ar .apc-cifra.cerr { --est: #b3261e; } body.ar .apc-cifra.abie { --est: #1f7a46; } body.ar .apc-cifra.nose { --est: #5f6b7a; }
+body.ar .apc-cifra { border: 2px solid var(--est); }
+body.ar .apc-cifra b { color: var(--est); }
+body.ar .apc-cifra.activa { background: var(--est); color: #fff; box-shadow: none; } body.ar .apc-cifra.activa b { color: #fff; }
+:root[data-theme="dark"] body.ar .apc-cifra.cerr { --est: #e0574d; } :root[data-theme="dark"] body.ar .apc-cifra.abie { --est: #3fa76c; } :root[data-theme="dark"] body.ar .apc-cifra.nose { --est: #8793a3; }
+:root[data-theme="dark"] body.ar .apc-cifra.activa, :root[data-theme="dark"] body.ar .apc-cifra.activa b { color: #0d1117; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .apc-cifra.cerr { --est: #e0574d; } :root:not([data-theme="light"]) body.ar .apc-cifra.abie { --est: #3fa76c; } :root:not([data-theme="light"]) body.ar .apc-cifra.nose { --est: #8793a3; }
+  :root:not([data-theme="light"]) body.ar .apc-cifra.activa, :root:not([data-theme="light"]) body.ar .apc-cifra.activa b { color: #0d1117; }
+}

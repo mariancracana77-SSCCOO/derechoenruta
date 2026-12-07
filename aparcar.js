@@ -278,16 +278,6 @@
 
   // Plazas para camiones: lo más importante para el padre (capacity:hgv de OpenStreetMap)
   const plazasHTML = (x) => x.plazas ? `<span class="apc-plazas"${x.plazasCompas ? ` title="Según ${x.plazasCompas === 1 ? "1 compañero" : x.plazasCompas + " compañeros"}"` : ""}>${x.plazasCompas ? "unas " : ""}<b>${x.plazas}</b> ${x.plazas === 1 ? "plaza" : "plazas"} camión</span>` : `<span class="apc-plazas nose">Plazas sin apuntar</span>`;
-  function abreHTML(x, cuando) {
-    const av = avisoDe(x);
-    if (av?.tipo === "cerrado") return `<span class="apc-abre no">Cerrado</span> <span class="apc-aviso-comp">avisado por un compañero ${haceTxt(av.t)}</span>`;
-    if (av?.tipo === "abierto") return `<span class="apc-abre si">Abierto</span> <span class="apc-aviso-comp">avisado por un compañero ${haceTxt(av.t)}</span>`;
-    const e = estadoA(x, cuando);
-    if (e === "si") return `<span class="apc-abre si">Abierto cuando llegues</span>`;
-    if (e === "no") return `<span class="apc-abre no">Cerrado cuando llegues</span>${x.horario ? ` <small>${esc(x.horario)}</small>` : ""}`;
-    if (e === "siempre") return `<span class="apc-abre si">Área de autopista: abierta siempre</span>`;
-    return `<small>Horario sin apuntar</small>`;
-  }
   // «Llevarme aquí» (lo pidió el padre): abre SU navegador del móvil (iGO u otro) con el aparcamiento de destino.
   // Android: enlace geo: (el móvil pregunta con qué aplicación); iPhone: el mapa de Apple. Sin Google. Se monta solo con números y el nombre codificado.
   const ES_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -296,20 +286,39 @@
     if (!Number.isFinite(+la) || !Number.isFinite(+lo)) return "";
     return ES_IOS ? `https://maps.apple.com/?daddr=${la},${lo}&dirflg=d` : `geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(nombre(x))})`;
   }
+  // v291 (lo pidió Lorena: «lista con estados»): arriba el estado a la hora de llegar en su color (borde completo, sin raya),
+  // los km bien grandes y el nombre; luego plazas y servicios, «Llevarme aquí» y, plegado, opinar o avisar de un error.
+  // Estados: Abierto / Abierto siempre (área) / Cierra pronto (abierto al llegar pero cierra antes de 1 h) / Cerrado / Sin horario.
+  const EST_TXT = { si: ["si", "Abierto", "check"], siempre: ["si", "Abierto siempre", "check"], pronto: ["pronto", "Cierra pronto", "reloj"], no: ["no", "Cerrado", "cerrar"], nose: ["nose", "Sin horario", "pregunta"] };
+  function estadoTarjeta(x, cuando) {
+    const e = estadoA(x, cuando);
+    if (e === "si" && x.horario && !avisoDe(x) && abierto(x.horario, new Date(+cuando + 36e5)) === false) return "pronto";
+    return e;
+  }
+  function horaTxt(x, e) {
+    const av = avisoDe(x);
+    if (av?.tipo === "cerrado" || av?.tipo === "abierto") return `<small class="apc-aviso-comp">Avisado por un compañero ${haceTxt(av.t)}</small>`;
+    if (x.horario) return `<small>${e === "pronto" ? "Cierra antes de una hora después de llegar. " : ""}Horario: ${esc(x.horario)}</small>`;
+    if (e === "siempre") return `<small>Área de autopista, sin horario de cierre</small>`;
+    return `<small>No se sabe si estará abierto</small>`;
+  }
   function tarjeta(x, faltaKm, llegada) {
+    const cuando = llegada || new Date();
+    const e = estadoTarjeta(x, cuando), [ec, et, ei] = EST_TXT[e] || EST_TXT.nose;
     const extras = [x.soloAparc ? "Solo aparcamiento" : "", x.camion ? "Para camiones" : "", x.vigilado ? "Vigilado" : "", x.duchas ? "Duchas" : "", x.aseos ? "Aseos" : "", x.comida ? "Bar o restaurante" : "", x.desvio > 0.6 ? `A ${kmTxt(x.desvio)} km de la ruta` : ""].filter(Boolean);
-    return `<li class="apc${estadoA(x, llegada) === "no" ? " cerrado" : ""}">
-      <div class="apc-cab"><span class="apc-dist">a ${kmTxt(faltaKm)} km${llegada ? ` · llegas ${hora(llegada)}` : ""}</span>${plazasHTML(x)}</div>
+    return `<li class="apc est-${ec}${e === "no" ? " cerrado" : ""}">
+      <div class="apc-cab"><span class="apc-est">${icono(ei, "p")}${esc(et)}</span><span class="apc-dist"><b>${kmTxt(faltaKm)}</b> km</span></div>
       <b class="apc-nom">${esc(nombre(x))}</b>
+      ${llegada ? `<span class="apc-llega">${icono("reloj", "p")}Llegas a las ${hora(llegada)}</span>` : ""}
+      <div class="apc-hor">${horaTxt(x, e)}</div>
       ${x.mio ? `<div class="apc-mio-etq">${esc(MIO_TXT[MIOS.find(m => m.id === x.osm)?.propuesto] || MIO_TXT[""])}</div>` : x.compa ? `<div class="apc-mio-etq compa">Lo añadió un compañero</div>` : ""}
-      <div class="apc-hor">${abreHTML(x, llegada || new Date())}</div>
       ${x.nota ? `<p class="apc-nota-c">${esc(x.nota)}</p>` : ""}
       ${x.avisoSec ? `<p class="apc-aviso-sec"><b>Aviso de la sección:</b> ${esc(x.avisoSec)}</p>` : ""}
       ${avisoDe(x)?.tipo === "lleno" ? `<div class="apc-lleno">Lleno · avisado por un compañero ${haceTxt(avisoDe(x).t)}</div>` : ""}
-      ${extras.length ? `<div class="apc-extra">${extras.map(e => `<span>${esc(e)}</span>`).join("")}</div>` : ""}
+      <div class="apc-extra">${plazasHTML(x)}${extras.map(t => `<span>${esc(t)}</span>`).join("")}</div>
       ${confirmaTxt(x) ? `<div class="apc-confirma">${icono("check", "p")}${esc(confirmaTxt(x))}</div>` : ""}
-      ${llevarHref(x) ? `<a class="btn sec apc-llevar" href="${esc(llevarHref(x))}">${icono("lugar", "p")}Llevarme aquí</a>` : ""}
-      ${x.mio ? accionesMio(x.osm) : (VISTOS.set(x.osm, x), `<div class="apc-opina"><button type="button" class="btn sec${yaConfirmado(x.osm) ? " apc-conf-ya" : ""}" data-confirma="${esc(x.osm)}">${yaConfirmado(x.osm) ? `${icono("check", "p")}Lo has confirmado · quitar` : "Lo confirmo: está bien"}</button><button type="button" class="btn sec" data-servicios="${esc(x.osm)}">Decir qué tiene</button></div><button type="button" class="btn-txt apc-mal" data-mal="${esc(x.osm)}">¿Algo está mal en este aparcamiento?</button>`)}
+      ${llevarHref(x) ? `<a class="btn apc-llevar" href="${esc(llevarHref(x))}">${icono("lugar", "p")}Llevarme aquí</a>` : ""}
+      ${x.mio ? accionesMio(x.osm) : (VISTOS.set(x.osm, x), `<details class="apc-mas-acc"><summary>${icono("editar", "p")}<span>Opinar o avisar de un error</span>${icono("der", "p")}</summary><div class="apc-opina"><button type="button" class="btn sec${yaConfirmado(x.osm) ? " apc-conf-ya" : ""}" data-confirma="${esc(x.osm)}">${yaConfirmado(x.osm) ? `${icono("check", "p")}Lo has confirmado · quitar` : "Lo confirmo: está bien"}</button><button type="button" class="btn sec" data-servicios="${esc(x.osm)}">Decir qué tiene</button></div><button type="button" class="btn-txt apc-mal" data-mal="${esc(x.osm)}">¿Algo está mal en este aparcamiento?</button></details>`)}
     </li>`;
   }
 
@@ -1555,10 +1564,11 @@
     [T("Lista o mapa"), T("Cambia entre la lista y el mapa. En el móvil, el mapa se mueve con dos dedos; con «Pantalla completa» se maneja con uno."), visible("[data-apc-vista]", "#apc-abre-mapa")],
     [T("Cortes y peajes"), T("Debajo salen los cortes oficiales de la carretera (los graves, en rojo) y el precio aproximado de los peajes."), visible("#apc-sec-cortes", "#apc-buscar")],
     [T("Durante el viaje"), T("Pulsa «Empezar viaje»: la pantalla no se apaga y te enseño los aparcamientos que tienes delante. Si quieres, te los digo en voz alta."), visible("#apc-empezar", "#apc-voz", "#apc-buscar")],
+    [T("Abierto o cerrado al llegar"), T("Cada aparcamiento lleva arriba cómo estará a la hora a la que llegas: verde abierto, naranja cierra pronto, rojo cerrado y gris sin horario. A la derecha, los kilómetros que faltan."), visible(".apc-est", "#apc-buscar")],
     [T("Llevarme aquí"), T("En cada aparcamiento, «Llevarme aquí» lo abre en el navegador que uses en el móvil (iGO, Google Maps…)."), visible(".apc-llevar", "#apc-buscar")],
     [T("Sin cobertura"), T("La última ruta que calculas se guarda en el móvil. Si te quedas sin internet, toca «Abrir la última ruta»: verás la ruta, los aparcamientos y dónde te toca parar."), visible("#apc-ultima", "#apc-buscar", "#apc-cambiar")],
     [T("Mapa sin ruta"), T("Para mirar una zona sin calcular ruta, abre el mapa y toca «Dónde estoy» o busca un sitio."), visible("#apc-abre-mapa", "#apc-cambiar")],
-    [T("Confirmar y decir qué tiene"), T("En cada aparcamiento, «Lo confirmo: está bien» avisa a los compañeros de que existe y se puede aparcar con camión. «Decir qué tiene» sirve para poner si tiene aseos, duchas, vigilancia o bar. Sale enseguida para todos; si hay opiniones distintas, manda la mayoría."), visible(".apc-opina", "#apc-abre-mapa", "#apc-cambiar")],
+    [T("Confirmar y decir qué tiene"), T("En cada aparcamiento, abre «Opinar o avisar de un error»: «Lo confirmo: está bien» avisa a los compañeros de que existe y se puede aparcar con camión. «Decir qué tiene» sirve para poner si tiene aseos, duchas, vigilancia o bar. Sale enseguida para todos; si hay opiniones distintas, manda la mayoría."), visible(".apc-opina", "#apc-abre-mapa", "#apc-cambiar")],
     [T("Añadir un aparcamiento"), T("¿Has encontrado uno que no sale? En el mapa toca «Añadir aparcamiento», toca el sitio (o usa tu posición), ponle nombre y guárdalo. Se queda en tu móvil, en «Mis aparcamientos». Si marcas «Proponerlo también a los compañeros», sale enseguida a todos."), visible(".apc-anade-btn", "#apc-abre-mapa", "#apc-cambiar")],
   ];
   // La guía se traduce como «Mis descansos» (función traducir, modo textos, grupo «aparcar»: solo los T("…") de este archivo)

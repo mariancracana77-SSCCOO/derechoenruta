@@ -38,5 +38,6 @@ Léelo antes de tocar el aspecto. Son sus palabras resumidas, no inventos.
 - **Las acciones importantes se destacan con su color** (grandes, rellenas, con su dibujo en un círculo), no como un botón blanco más.
 - **La información que explica cada herramienta («Cómo se usa») va arriba y bien visible**: recuadro azul de información con borde completo, no escondida abajo.
 - **Las explicaciones que se despliegan se distinguen** (clase `info-pleg` en `accion.css`: «Cuándo se cobra cada parte de la dieta internacional», «¿Y el descanso partido?», «De dónde salen estos precios»): el mismo azul de información, borde completo de 2 px, icono en círculo azul y flecha azul. Así no se confunden con un botón ni con una tarjeta de datos. Toda explicación nueva que se pliegue lleva `info-pleg`.
+- **Estados en color** (v291, Aparcamientos): pastilla y borde completo con el estado (verde abierto, naranja oscuro cierra pronto, rojo cerrado, gris sin horario); la acción de ir a un sitio («Llevarme aquí») en azul; lo secundario (opinar, avisar) plegado.
 - Siempre arriba, en todas las pantallas: «Me he perdido» (tutorial que mueve la app, con voz e idioma) y, a la derecha, Letra, Claro/Oscuro, Contraste y «Mis datos».
 - Al tocar una actividad del tacógrafo se pregunta antes («¿Empiezas Carga ahora?»): nada cambia sin querer.

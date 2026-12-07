@@ -55,8 +55,8 @@
   let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos2"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : GRUPOS.map(y => y[0]).concat("sindicato"); })();
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos2", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
   const en_es = () => { try { return !localStorage.getItem("ccoo-mi-idioma"); } catch (_) { return true; } };
-  const FRASE_FIJA = { avisos: "Lo que publica la Sección Sindical, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre." };
-  const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,140}[.]/); return m ? m[0] : t.slice(0, 120); };
+  const FRASE_FIJA = { avisos: "Lo que publica la Sección Sindical, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
+  const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,200}[.]/); if (m) return m[0]; if (t.length <= 200) return t; const c = t.slice(0, 200); return c.slice(0, Math.max(c.lastIndexOf(", "), c.lastIndexOf(" "))) + "…"; };
 
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();

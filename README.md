@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 291: aparcamientos con su estado y «Más» sin cortar
+- Aparcamientos en mi ruta: cada aparcamiento lleva arriba su estado a la hora de llegar, en su color y con borde completo (Abierto, Abierto siempre, Cierra pronto si cierra antes de una hora después de llegar, Cerrado, Sin horario), los km grandes, «Llegas a las…», plazas y servicios, «Llevarme aquí» en azul y, plegado, «Opinar o avisar de un error» (confirmar, decir qué tiene, algo está mal). Ocupa la mitad que antes. Las tres cifras de arriba van en los mismos colores.
+- «Aviso de la sección» en la tarjeta: borde completo en lugar de raya.
+- Más: la explicación de cada herramienta sale entera (antes se cortaba con «…»).
+- Mis incentivos: los botones de «Ir a:» miden 44 px de alto.
+
 ## Versión 290: «Me he perdido», billete en Incentivos y tacógrafo sin pulsar sin querer
 - «Me he perdido» siempre arriba: eliges qué quieres hacer y la app se mueve sola (va al sitio, lo ilumina, un dedo lo toca y una voz lo explica), en español, rumano, portugués, francés, inglés o árabe. Se puede pausar, ir atrás o adelante y quitar la voz (`perdido.js`).
 - Arriba a la derecha, en todas las pantallas: Letra, Oscuro/Claro, Contraste y «Mis datos».
