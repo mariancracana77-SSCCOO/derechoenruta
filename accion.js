@@ -26,7 +26,8 @@
   const BARRA = ["inicio", "descansos", "aparcar", "ganancias", "mas"];
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar"]);
   const ENLACES = [
-    ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
+    // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
+    // ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
     ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "Web del sindicato"],
   ];
   // Lo del sindicato que la app enseñaba hasta ahora (pestañas de arriba): sigue a mano en «Más» hasta la fase B, que solo
