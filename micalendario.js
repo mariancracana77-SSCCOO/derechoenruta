@@ -1,4 +1,4 @@
-// Mi calendario (v301, lo pidió Lorena el 7/12/2026: «un calendario propio de Derecho en Ruta, con sus fiestas, poder
+// Mi calendario (v300, lo pidió Lorena el 7/12/2026: «un calendario propio de Derecho en Ruta, con sus fiestas, poder
 // apuntar tus recordatorios, y que tenga conexión con el sindicato que te lleve a la otra app (solo CCOO; el Comité, nada)»).
 //  - Festivos de España y de Catalunya, calculados en el móvil (sin internet). Los locales de cada pueblo no salen.
 //  - Fechas del sindicato (asambleas, reuniones, negociaciones, elecciones) de lo que publica el padre (D.eventos), con el
