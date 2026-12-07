@@ -270,6 +270,7 @@
         const v = $("desc-hoy-hora").value, ini = v ? horaAMs(v) : Date.now();
         if (ini == null || Date.now() - ini > 30 * H) return avisoHoy(T("Esa hora es de hace más de 30 horas. Si fue antes, apúntala en «Apuntar» > «Una jornada»."));
         DATOS.hoy = { ini, doble: $("desc-hoy-doble").checked, partido: false }; guarda(); pinta();
+        resultadoJornada(dd);
       };
       return;
     }
@@ -316,6 +317,64 @@
     };
     if ($("desc-hoy-partido")) $("desc-hoy-partido").onchange = () => { h.partido = $("desc-hoy-partido").checked; guarda(); };
     $("desc-cancela").onclick = () => { if (!confirm(T("¿Anular la jornada de hoy? No se apuntará."))) return; DATOS.hoy = null; guarda(); pinta(); };
+  }
+  // v280 (diseño «Resultado al guardar»): al empezar la jornada, una pantalla con lo que importa: a qué hora te toca descansar,
+  // cuánto te queda y la línea del día. Solo enseña lo que ya se calcula (mismas horas que «Descanso diario»): no guarda nada nuevo.
+  // El interruptor de avisos es el de siempre (DATOS.avisos): se queda como lo dejes.
+  function resultadoJornada(dd) {
+    const h = DATOS.hoy; if (!h) return;
+    const ahora = Date.now(), quedanRed = Math.max(0, 3 - dd.reducidosAhora);
+    const l11 = h.ini + 13 * H, l9 = h.ini + 15 * H, l30 = h.ini + 21 * H, conRed = !h.doble && quedanRed > 0;
+    const lim = h.doble ? l30 : conRed && ahora > l11 && ahora <= l9 ? l9 : l11, queda = lim - ahora;
+    const est = queda < 0 ? "tarde" : queda < H ? "pronto" : "bien";
+    const dia = dia0(lim) === dia0(ahora) ? "" : dia0(lim) > dia0(ahora) ? T("mañana") : T("ayer");
+    // Ventana de 24 h: desde las 00:00 del día en que empezaste; si el límite cae casi al final, desde una hora antes de empezar
+    let s = dia0(h.ini); if (lim + H > s + 24 * H) s = h.ini - H;
+    const e = s + 24 * H, pc = (t) => Math.min(100, Math.max(0, (t - s) / (e - s) * 100)), tr = (a, b, c) => b > a ? `<i class="${c}" style="left:${pc(a).toFixed(2)}%;width:${(pc(b) - pc(a)).toFixed(2)}%"></i>` : "";
+    const tramos = tr(s, h.ini, "previo") + tr(h.ini, Math.min(ahora, lim), "hecho") + tr(Math.max(ahora, h.ini), lim, "queda") + tr(lim, ahora, "tarde") + tr(Math.max(lim, ahora), Math.min(e, lim + (h.doble ? 9 : 11) * H), "previsto");
+    const marcas = []; [[ahora, T("{hora} ahora", { hora: hora(ahora) })], [lim, hora(lim)], [h.ini, hora(h.ini)], [s, hora(s)]].forEach(([t, txt]) => {
+      const p = Math.min(85, Math.max(15, pc(t))); if (marcas.every(m => Math.abs(m.p - p) >= 26)) marcas.push({ p, txt }); });
+    const leyenda = [["previo", T("Descanso")], ["hecho", T("Jornada hecha")], [queda < 0 ? "tarde" : "queda", queda < 0 ? T("Te has pasado") : T("Te queda")], ["previsto", T("Descanso previsto")]];
+    const carta = queda < 0 ? [T("Te has pasado de hora"), T("Para y descansa en cuanto puedas."), T("Cuando termines, apunta la jornada para ver cómo queda.")]
+      : h.doble ? [T("Con doble tripulación"), T("Descanso de 9 h: empieza antes de las {hora}", { hora: hora(l30) }), T("Con dos conductores valen 9 h dentro de las 30 h.")]
+      : conRed ? [T("Reducido, si lo necesitas"), T("Empieza antes de las {hora}", { hora: hora(l9) }), quedanRed === 1 ? T("Te queda 1 reducido hasta el próximo descanso semanal.") : T("Te quedan {n} reducidos hasta el próximo descanso semanal.", { n: quedanRed })]
+      : [T("Sin reducidos"), T("Ya has usado los 3."), T("Hasta el próximo descanso semanal, el descanso tiene que ser de 11 h.")];
+    const A = DATOS.aviso, avisoHora = +A.diario > 0 && DATOS.ver.diario ? hora(lim - A.diario * H) : "";
+    const previo = document.activeElement;
+    document.getElementById("desc-res")?.remove();
+    const el = document.createElement("div");
+    el.id = "desc-res"; el.className = "desc-res " + est; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "desc-res-t"); el.tabIndex = -1;
+    const pintaAvisos = () => avisosPosibles()
+      ? (avisoHora ? `<label class="desc-res-sw"><span>${esc(T("Avisarme a las {hora}", { hora: avisoHora }))}</span><input type="checkbox" role="switch" id="desc-res-avisar" ${DATOS.avisos !== false ? "checked" : ""}></label>` : "")
+      : `<button type="button" class="desc-res-act" id="desc-res-activa">${icono("campana", "p")}<span>${esc(T("Activa los avisos"))}</span></button>`;
+    el.innerHTML = `<div class="desc-res-in">
+      <div class="desc-res-top"><button type="button" class="desc-res-x" id="desc-res-x" aria-label="${esc(T("Cerrar"))}">${icono("cerrar")}</button><span class="desc-res-cap">${icono("check")}${esc(T("Jornada guardada"))}</span></div>
+      <h2 class="desc-res-t" id="desc-res-t"><span>${esc(T("Te toca descansar a las"))}</span><b>${esc(hora(lim))}</b>${dia ? `<small>${esc(dia)}</small>` : ""}</h2>
+      <p class="desc-res-est"><b>${esc(est === "tarde" ? T("Te has pasado") : est === "pronto" ? T("Queda poco") : T("Bien"))}</b><span>${esc(queda < 0 ? T("Desde hace {tiempo}", { tiempo: falta(-queda) }) : T("Te quedan {tiempo}", { tiempo: falta(queda) }))}</span></p>
+      <div class="desc-res-linea"><h3>${esc(T("Línea del día"))}</h3>
+        <div class="desc-res-riel" role="img" aria-label="${esc(T("Empezaste a las {ini}. Ahora son las {ahora}. Tienes que empezar a descansar a las {lim}.", { ini: hora(h.ini), ahora: hora(ahora), lim: hora(lim) }))}">${tramos}</div>
+        <div class="desc-res-marcas" aria-hidden="true">${marcas.map(m => `<span style="left:${m.p.toFixed(1)}%">${esc(m.txt)}</span>`).join("")}</div>
+        <ul class="desc-res-ley">${leyenda.map(([c, t]) => `<li><i class="${c}"></i>${esc(t)}</li>`).join("")}</ul></div>
+      <div class="desc-res-carta"><b>${esc(carta[0])}</b><span>${esc(carta[1])}</span><small>${esc(carta[2])}</small></div>
+      <div class="desc-res-av" id="desc-res-av">${pintaAvisos()}</div>
+      <button type="button" class="desc-res-ok" id="desc-res-ok">${esc(T("Hecho"))}</button>
+      <p class="desc-res-pie">${esc(T("Es una ayuda para organizarte, no una prueba oficial."))}</p></div>`;
+    document.body.appendChild(el); document.body.classList.add("desc-res-abierto");
+    const cierra = () => { el.remove(); document.body.classList.remove("desc-res-abierto"); document.removeEventListener("keydown", tecla, true);
+      const sig = $("desc-termina") || previo; if (sig && sig.focus && document.contains(sig)) sig.focus(); };
+    const tecla = (ev) => {
+      if (ev.key === "Escape") { ev.preventDefault(); cierra(); return; }
+      if (ev.key !== "Tab") return;
+      const fs = [...el.querySelectorAll("button, input")].filter(x => !x.disabled), a = fs[0], z = fs[fs.length - 1];
+      if (ev.shiftKey && (document.activeElement === a || document.activeElement === el)) { ev.preventDefault(); z.focus(); }
+      else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+    };
+    document.addEventListener("keydown", tecla, true);
+    $("desc-res-x").addEventListener("click", cierra); $("desc-res-ok").addEventListener("click", cierra);
+    const av = $("desc-res-avisar"); if (av) av.addEventListener("change", () => { DATOS.avisos = av.checked; guarda(); pinta(); });
+    const ac = $("desc-res-activa"); if (ac) ac.addEventListener("click", async () => { await activarAvisos(); pinta(); $("desc-res-av").innerHTML = pintaAvisos();
+      const a2 = $("desc-res-avisar"); if (a2) a2.addEventListener("change", () => { DATOS.avisos = a2.checked; guarda(); pinta(); }); });
+    el.focus();
   }
   function pintaPersonaliza() {
     const c = $("desc-personaliza-cuerpo"), firma = (miIdioma() || "es") + JSON.stringify(DATOS.ver) + JSON.stringify(DATOS.aviso);

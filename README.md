@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 280: resultado al empezar la jornada
+- Al pulsar «Empiezo la jornada» sale una pantalla completa (diseño «Resultado al guardar»): «Te toca descansar a las HH:MM» en grande, el estado («Bien», «Queda poco», «Te has pasado») con el tiempo que queda, la «Línea del día» con leyenda en palabras, la tarjeta del descanso reducido (o de doble tripulación) y «Hecho». Cierra con la X, «Hecho» o Escape y vuelve a Mis descansos; sin «reducir movimiento» entra con un fundido de 150 ms.
+- Las horas son las de siempre (11 h dentro de 13 h, 9 h dentro de 15 h, doble tripulación 9 h dentro de 21 h): no hay ninguna cuenta nueva ni se guarda nada nuevo. El interruptor «Avisarme a las HH:MM» es el de siempre (`DATOS.avisos`, avisos al móvil) y se queda como lo dejes; si el móvil aún no tiene avisos, sale el botón «Activa los avisos».
+- Sigue visible «Es una ayuda para organizarte, no una prueba oficial». Los textos van con T(), así que se traducen con los demás.
+- Pendiente: «Apuntar» como hoja que sube; tira de 7 días con festivo en Incentivos; lista de aparcamientos con estados y tarjeta con servicios.
+
 ## Versión 279: pantallas internas con las piezas del diseño
 - Mis descansos: la cuenta atrás («Te quedan 6 h 30 min») es la tarjeta principal con el degradado azul; «Te has pasado» ahora sale en rojo (con --rojo en azul, antes salía azul). Campos de hora de 56 px, tipo de apunte en chips con borde, aviso plegado más compacto.
 - Mis incentivos: el total es la tarjeta principal (sin mayúsculas, cifra de 2,5 rem), tiras de arriba con la esquina de ruta. Los importes no cambian (prueba «nada se pierde» al céntimo).
