@@ -77,9 +77,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
-## Versión 285: Inicio con «Mis incentivos» de protagonista (en preparación)
+## Versión 285: Inicio con «Mis incentivos» de protagonista y pantallas de dentro en el mismo idioma
 - Inicio: primero Mis incentivos (cifra de la semana que sube al entrar, barras de los 7 días, lo que la compone y un botón grande «Apuntar mi día»; sin nada apuntado, un paso a paso 1-2-3), después Mis descansos (barra de jornada) y Aparcamientos en mi ruta. Cabecera con tres botones: tamaño de letra (×1, ×1,3, ×1,6), más contraste y claro/oscuro.
 - Barra de abajo con el euro en el centro y elevado. «Más»: cada zona es una pieza con forma y color propios; la que abres ocupa todo el ancho.
+- Diseño (7/12/2026): franjas de color con nota de papel fría (sin amarillo ni rayas laterales), tres familias de color (azul, noche, petróleo) y el naranja como único color de acción; camión en carretera (de día o de noche) y en la gasolinera sin jornada; descansos en horas con anillo; cabeceras y «Más» en las mismas tres familias; «Mis incentivos > Día» con buscador, índice de grupos y cada grupo en su bloque con cabecera. Los diseños descartados están en `docs/claude/disenos-guardados/` y las preferencias de Lorena en `docs/claude/diseno-preferencias.md`.
 - Solo aspecto y lectura: ninguna cuenta ni dato guardado cambia (GananciasSemana solo devuelve más datos de lo que ya calculaba).
 
 ## Versión 284: «Apuntar» sube desde abajo como una hoja

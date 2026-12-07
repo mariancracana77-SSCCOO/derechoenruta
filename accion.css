@@ -490,7 +490,7 @@ body.ar.ar-con-viva { padding-bottom: calc(160px + env(safe-area-inset-bottom));
    Solo aspecto: ninguna cuenta ni dato cambia. Los tres aspectos (data-skin en <html>) se están comparando.
    ===================================================================================================== */
 :root {
-  --amar: #ffc800; --amar-tx: #0b1e3c; --e: cubic-bezier(.23, 1, .32, 1);
+  --amar: #ff7a1f; --amar-tx: #1a0f00; --e: cubic-bezier(.23, 1, .32, 1);
   --fc: "Barlow Condensed", "Archivo", "Atkinson Hyperlegible", sans-serif;
   --k-bg: #e8edf3; --k-surf: #fbfcfe; --k-ink: #1c1b19; --k-ink2: #4f4c45; --k-line: #cdd5e0;
   --k-inc: #0e5fae; --k-des: #5b4bc4; --k-apc: #0a5f7e; --k-carga: #0c6b59;
@@ -1057,17 +1057,41 @@ body.ar .ar-grupo .ar-gl { background: var(--papel); color: var(--p-ink); border
 body.ar .ar-grupo .ar-gl a, body.ar .ar-grupo .ar-gl a span { color: var(--p-ink); }
 body.ar .ar-grupo[class*="z-"] .ar-gl a .icono:first-child { color: var(--zc) !important; }
 body.ar .ar-guia { background: var(--papel); color: var(--p-ink); border: 2px solid var(--c-des); border-radius: 14px; }
-/* Del sindicato: lo que se había quedado escondido en Inicio (aviso destacado, cuenta atrás, encuesta, próximas paradas, lo último) */
-body.ar #v-inicio .portada { display: block !important; margin-top: 18px; }
-body.ar .ar-nov-tit { display: block; margin: 0 0 10px; font: 800 1.35rem/1.2 var(--fa); color: var(--ink); }
-body.ar #v-inicio .portada .buscar-portada, body.ar #v-inicio .portada .sabias, body.ar #v-inicio .portada .ir-a, body.ar #v-inicio .portada .web-mapa, body.ar #v-inicio .portada .banda-app, body.ar #v-inicio .portada .intro-tablon { display: none !important; }
-body.ar #v-inicio .portada .zona-rotulo { margin: 0 0 12px; padding: 12px; border-radius: 16px; background: var(--c-des); }
-body.ar #v-inicio .portada-lateral { display: block; margin: 0 0 12px; }
-body.ar #v-inicio .portada .paradas, body.ar #v-inicio .portada .lo-ultimo { margin-bottom: 12px; }
-@media (min-width: 900px) { body.ar #v-inicio .portada { grid-column: 1 / -1; } }
 /* v285g: nada de amarillo; el naranja de acción es el único color vivo */
 :root, body.ar { --amar: var(--acc, #ff7a1f); --amar-tx: #1a0f00; }
 body.ar .recupera-caja { background: var(--papel); color: var(--p-ink); border: 0; border-radius: 14px; }
 body.ar .recupera-caja h2, body.ar .recupera-caja p, body.ar .recupera-caja li { color: var(--p-ink); }
 body.ar .recupera-caja a { color: var(--zb); }
 body.ar .recupera-caja h2 .icono, body.ar .recupera-caja summary .icono { color: var(--zb); }
+
+/* v285h: arreglos de tamaños (320 a 1920, letra muy grande) del probador */
+body.ar .ar-ctl { min-width: 0; flex-wrap: wrap; }
+body.ar .ar-btn, body.ar .ar-btn-aa { flex: 1 1 auto; min-width: 44px; padding: 0 10px; }
+@media (max-width: 340px) { body.ar .ar-btn-t { display: none; } }
+@media (max-width: 380px) { :root[data-letra="muy-grande"] body.ar .ar-btn-t { display: none; } }
+body.ar .ar-nav > a { min-width: 0; }
+body.ar .ar-nav > a > span:last-child { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 380px) { body.ar .ar-nav > a { font-size: .75rem; } :root[data-letra="muy-grande"] body.ar .ar-nav > a { font-size: .6875rem; } }
+.gan-nav, .gan-km-bloque, .gan-km-cuenta, .gan-total-km, .gan-mini-mes { min-width: 0; max-width: 100%; }
+.gan-km-cuenta b, .gan-total-km b { white-space: nowrap; }
+body.ar #v-descansos > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .titulo-vista { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 380px) { body.ar #v-descansos > .desc-cab .desc-idioma select, body.ar #v-ganancias > .desc-cab .desc-idioma select { width: 84px; } body.ar #v-descansos > .desc-cab .desc-idioma .icono, body.ar #v-ganancias > .desc-cab .desc-idioma .icono { display: none; } }
+body.ar:has(#ar-viva:not([hidden])) { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+@media (min-width: 1000px) { body.ar:has(#ar-viva:not([hidden])) { padding-bottom: 130px; } }
+.arriba-btn { width: 44px; height: 44px; }
+body.ar summary, body.ar .gan-mini-mes { min-height: 44px; }
+.apc-guia-idioma { max-width: 100%; min-width: 0; } .apc-guia-idioma select { max-width: 100%; min-width: 0; }
+body.ar .ar-nav > a > span:last-child { text-overflow: clip; }
+@media (max-width: 380px) { :root[data-letra="muy-grande"] body.ar .ar-nav > a { font-size: .5938rem; letter-spacing: -.01em; } }
+body.ar .ar-apc b, body.ar .ar-apc .ar-gtxt b { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; }
+/* v285i: arreglos del juez (modo oscuro legible, sello, barra, pastilla, avisos) */
+body.ar .ar-viva, body.ar .ar-viva b, body.ar .ar-viva small, body.ar .ar-viva .icono { color: var(--amar-tx) !important; }
+:root[data-theme="dark"] body.ar .gan-indice button { color: #9cc4f5; border-color: #9cc4f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .gan-indice button { color: #9cc4f5; border-color: #9cc4f5; } }
+.ar-sello b { font-size: 15px; white-space: nowrap; }
+body.ar .ar-nav > a > span:last-child { font-size: .78rem; letter-spacing: -.01em; }
+body.ar .desc-chip.red, body.ar .desc-chip.reducido { background: var(--c-inc); color: #fff; }
+body.ar .aviso-oficial > span { font-size: .9rem; }
+body.ar .recupera-caja .btn { background: transparent; color: var(--p-ink); border: 2px solid var(--acc); }
+:root[data-theme="dark"] body.ar .desc-guia > summary .icono, :root[data-theme="dark"] body.ar .aviso-oficial .icono { color: #9cc4f5; }
+:root[data-theme="dark"] body.ar .aviso-oficial .icono { color: var(--zb); }
