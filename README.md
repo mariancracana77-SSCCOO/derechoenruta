@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 295: «Mis aparcamientos» se ve que se puede abrir
+- Aparcar: «Mis aparcamientos» era un título suelto que no parecía un botón; ahora es una fila con su icono y su flecha, como las demás listas.
+
 ## Versión 294: índice de Mis incentivos y Registro más claros
 - Mis incentivos: «Ir a» ya no es un montón de pastillas; es una lista, un apartado por fila, con flecha, y un punto verde en los que tienen algo marcado.
 - Registro del conductor: los iconos de los apartados plegables salen alineados con su título.

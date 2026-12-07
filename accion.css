@@ -1646,3 +1646,23 @@ body.ar .desc-minis > .desc-mini > summary:focus-visible, body.ar .desc-minis > 
   :root:not([data-theme="light"]) body.ar .desc-minis :is(.icono) { color: var(--hi); }
   :root:not([data-theme="light"]) body.ar .desc-minis > .desc-mini > summary::after, :root:not([data-theme="light"]) body.ar .desc-minis > button.desc-mini::after { border-color: #9cc4f5; }
 }
+/* v295 (Lorena: «cosas genéricas»): en Aparcar, «Mis aparcamientos» ya no es un título suelto que no parece
+   que se pueda tocar: fila con su icono y su flecha, como las demás listas */
+body.ar .apc-mios { margin: 16px 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+body.ar .apc-mios > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; color: var(--ink); font-weight: 800; font-size: 1.0625rem; list-style: none; cursor: pointer; }
+body.ar .apc-mios > summary::-webkit-details-marker { display: none; }
+body.ar .apc-mios > summary > span { flex: 1; min-width: 0; }
+body.ar .apc-mios > summary > .icono { flex: none; width: 24px; height: 24px; color: var(--c-inc); }
+body.ar .apc-mios > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 4px 5px auto; border-right: 3px solid var(--c-inc); border-bottom: 3px solid var(--c-inc); transform: rotate(45deg); }
+body.ar .apc-mios[open] > summary::after { margin: 5px 4px 0 auto; transform: rotate(-135deg); }
+body.ar .apc-mios[open] > summary { border-bottom: 1px solid var(--line); }
+body.ar .apc-mios > :not(summary) { margin-left: 14px; margin-right: 14px; }
+body.ar .apc-mios > :last-child { margin-bottom: 14px; }
+body.ar .apc-mios > summary:active { background: rgba(127, 140, 160, .14); }
+body.ar .apc-mios > summary:focus-visible { outline: 3px solid var(--c-inc); outline-offset: -3px; }
+:root[data-theme="dark"] body.ar .apc-mios > summary > .icono { color: var(--hi); }
+:root[data-theme="dark"] body.ar .apc-mios > summary::after { border-color: #9cc4f5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .apc-mios > summary > .icono { color: var(--hi); }
+  :root:not([data-theme="light"]) body.ar .apc-mios > summary::after { border-color: #9cc4f5; }
+}
