@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 299: «Más» con dibujos y bordes limpios
+
+- Vuelven los dibujos en las tarjetas de «Más», con bordes lisos y redondeados (sin marcos de madera, cartón ni corcho).
+- Los títulos salen enteros y el número no los pisa.
+- Quitado de momento el enlace a la app del Comité.
+
 ## Versión 298: colores con significado en Mis incentivos
 
 - Km pagados en billete verde con «+» (es un plus que te han pagado).
