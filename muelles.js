@@ -1151,7 +1151,7 @@
     let arch = null;
     try { arch = new File([t], nombre, { type: "text/plain" }); } catch (e) { /* navegador viejo */ }
     if (!(arch && navigator.canShare && navigator.canShare({ files: [arch] }))) { aviso(T("Este móvil no deja compartir archivos desde aquí. Usa «Descargar archivo» y mándalo desde la carpeta Descargas."), true); return; }
-    try { await navigator.share({ files: [arch], title: T("Mi libreta de Accesos y muelles") }); aviso(T("Listo. Tu compañero lo guarda en el móvil y pulsa «Cargar archivo de libreta».")); }
+    try { await navigator.share({ files: [arch], title: T("Mi libreta de Clientes") }); aviso(T("Listo. Tu compañero lo guarda en el móvil y pulsa «Cargar archivo de libreta».")); }
     catch (e) { if (!e || e.name !== "AbortError") aviso(T("No se ha podido compartir. Usa «Descargar archivo» y mándalo desde la carpeta Descargas."), true); }
   });
   // ---------- Recibir (v202, arreglo urgente) ----------
@@ -1159,7 +1159,7 @@
   // mira por dentro. Se lee como bytes: UTF-16 con BOM o UTF-8. Fotos, PDF y ZIP se reconocen y se dice qué pasa.
   const MAL_ARCHIVO = {
     vacio: "Ese archivo está vacío. Pide a tu compañero que te lo mande otra vez.",
-    codigo: "Ese archivo no es una libreta de Accesos y muelles. Elige el archivo que se llama «libreta-muelles-…».",
+    codigo: "Ese archivo no es una libreta de Clientes. Elige el archivo que se llama «libreta-muelles-…».",
     cortado: "El archivo llegó cortado y no se ha podido leer ninguna ficha. Pide a tu compañero que pulse «Descargar archivo» y te lo mande como documento (con el clip, «Documento»).",
     nada: "En ese archivo no hay ninguna ficha que se pueda leer.",
     foto: "Has elegido una foto, no la libreta. Elige el archivo que se llama «libreta-muelles-…».",
@@ -1173,7 +1173,7 @@
   };
   const MAL_TEXTO = {
     vacio: "No has pegado nada. Mantén pulsado el cuadro y elige «Pegar».",
-    codigo: "Ese texto no es una libreta ni una ficha de Accesos y muelles.",
+    codigo: "Ese texto no es una libreta ni una ficha de Clientes.",
     cortado: "El texto llegó cortado y no se ha podido leer ninguna ficha. Pide a tu compañero que pulse «Descargar archivo» y te lo mande como documento.",
     nada: "En ese texto no hay ninguna ficha que se pueda leer.",
   };

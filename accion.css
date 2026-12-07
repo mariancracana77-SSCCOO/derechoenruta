@@ -1125,3 +1125,45 @@ body.ar .ar-grupo[class*="z-"] .ar-gl a .icono:first-child { color: #fff !import
 .ar #v-descansos > .ar-desc-escena { order: 2; margin: 0 0 12px; }
 .ar-desc-escena .ar-ruta { display: block; width: 100%; }
 .ar #v-descansos > .aviso-oficial.plegado > span { -webkit-line-clamp: 2; }
+
+/* ---------- v287: arreglos de lo que se vio en el móvil ---------- */
+/* «Mis datos» / «Instalar»: botón de la fila de arriba del Inicio. Antes heredaba del encabezado viejo (columna, 76 px de ancho
+   máximo, letra de 10 px) y el texto se salía y se leía mal. Ahora, una pastilla con icono y texto en una línea. */
+body.ar .ar-marca .btn-tab.cab-app { flex: 0 0 auto; flex-direction: row; width: auto; max-width: none; min-width: 44px; min-height: 44px; padding: 0 14px; gap: 8px;
+  border: 0; border-radius: var(--r-b); background: var(--pri); color: #fff; font: 700 .9375rem/1.1 var(--fa); white-space: nowrap; }
+body.ar .ar-marca .btn-tab.cab-app .cab-app-txt { max-width: none; overflow-wrap: normal; hyphens: none; color: inherit; }
+body.ar .ar-marca .btn-tab.cab-app .icono { width: 20px; height: 20px; color: #fff; }
+/* Selector de idioma de la cabecera: se ajusta a «Español» (u otro idioma) en vez de un ancho fijo que lo cortaba */
+body.ar #v-descansos > .desc-cab .desc-idioma select, body.ar #v-ganancias > .desc-cab .desc-idioma select {
+  width: auto; min-width: 116px; max-width: 46vw; field-sizing: content; padding-inline: 12px 8px; }
+body.ar #v-descansos > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .titulo-vista { flex: 1 1 0; min-width: 0; }
+/* Botones «secundarios» (con borde y sin relleno): en modo oscuro salían con letra casi negra sobre el fondo oscuro.
+   Toman el color del texto de donde están. */
+body.ar .btn.sec { color: inherit; }
+body.ar .btn.sec .icono { color: inherit; }
+/* «Te quedan 12 h 58 min»: la cifra se ajusta al ancho para no partirse en dos líneas ni pisar el texto de debajo */
+.ar .desc-cuenta-num { font-size: clamp(2.125rem, 10.4vw, 3.25rem); line-height: 1.12; overflow-wrap: break-word; }
+
+/* ---------- v287: guía en imágenes al día con el diseño actual ---------- */
+/* la barra del dibujo, como la de la app: el botón de Incentivos, redondo y más grande en el centro */
+.gd-barra span:nth-child(3) { align-self: start; justify-self: center; width: 32px; height: 32px; margin-top: -9px; border-radius: 50%; background: var(--c-inc); color: #fff; }
+/* Inicio: franja azul (incentivos), azul noche (descansos), verde azulado (aparcar) y los 4 atajos */
+.gd-ini { width: 100%; display: grid; gap: 4px; }
+.gd-ini > span { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; color: #fff; font: 800 .75rem var(--fa); }
+.gd-ini > span .icono { width: 16px; height: 16px; }
+.gd-ini .a { background: var(--c-inc); } .gd-ini .b { background: var(--c-des); } .gd-ini .c { background: var(--c-apc); }
+.gd-ata { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.gd-ata i { display: grid; place-items: center; height: 26px; border-radius: 8px; background: var(--tint); color: var(--pri); }
+.gd-ata .icono { width: 15px; height: 15px; }
+/* «Más»: filas con su emblema de color */
+.gd-masf { display: grid; gap: 5px; width: 100%; }
+.gd-masf span { display: flex; align-items: center; gap: 6px; }
+.gd-masf i { flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--c-inc); }
+.gd-masf .b i { background: var(--c-des); } .gd-masf .c i { background: var(--c-apc); } .gd-masf .d i { background: var(--pri); }
+.gd-masf u { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+/* PDF: una hoja con la cabecera azul */
+.gd-pdf { position: relative; width: 78px; display: grid; gap: 6px; padding: 30px 10px 12px; border: 2px solid var(--line); border-radius: 8px; background: var(--card); }
+.gd-pdf i { position: absolute; left: 0; right: 0; top: 0; height: 22px; border-radius: 6px 6px 0 0; background: var(--c-inc); }
+.gd-pdf b { position: absolute; top: 3px; left: 0; right: 0; text-align: center; color: #fff; font: 800 .75rem/1 var(--fa); }
+.gd-pdf u { height: 6px; border-radius: 3px; background: var(--line); }
+.gd-hero b { font-size: 1.875rem; white-space: nowrap; }

@@ -77,6 +77,16 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 287: arreglos vistos en el móvil
+- La cabina del camión se veía vacía en Descansos e Incentivos: los degradados del dibujo repetían el mismo identificador en varias pantallas y el navegador usaba el de una pantalla oculta. Ahora cada copia tiene los suyos.
+- Selector de idioma de las cabeceras: se ajusta al texto («Español») en vez de cortarlo.
+- «Marcar este día como libre» y demás botones con borde: en modo oscuro la letra era casi negra; ahora toman el color del texto.
+- «Mis datos» / «Instalar» en la fila de arriba del Inicio: una sola línea, letra blanca sobre azul.
+- «Te quedan 12 h 58 min»: la cifra se ajusta al ancho y ya no pisa el texto de debajo.
+- Guía en imágenes al día con el diseño actual: barra con el botón redondo de Incentivos en el centro, un paso nuevo de Inicio, otro de PDF, y el de «Más» y el de idioma con lo de ahora. Rumano al día.
+- Atajos del Inicio (lo pidió Lorena): Registro del conductor, Clientes, Mercadillo de compañeros y Compañeros cerca. Restricciones, Mis documentos y Peso por ejes siguen en «Más».
+- «Accesos y muelles» pasa a llamarse «Clientes» (pantalla, tarjeta, buscador de la tarjeta y textos al compartir la libreta).
+
 ## Versión 286: atajos de Inicio
 - «Más»: todas las herramientas a la vista, agrupadas en franjas de color y con una línea que dice para qué sirve cada una (en español); los grupos se pueden cerrar y se recuerda.
 - «Más»: lo del sindicato ya no está dentro; quedan «Avisos y publicaciones» (Avisos, Buzón anónimo y lo que el padre publica desde el panel) y, abajo, dos tarjetas con los enlaces a la app del Comité y a la web del sindicato. Cada herramienta lleva su emblema (dibujo propio en una pieza del color de su zona).

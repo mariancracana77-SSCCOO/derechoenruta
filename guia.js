@@ -7,7 +7,8 @@
   const v = document.getElementById("v-guia"); if (!v) return;
   const L = (s, vars) => (typeof window.trRO === "function" ? window.trRO(s, vars) : s);
   const E = (s) => esc(L(s));
-  const BARRA = ["inicio", "luna", "aparca", "euro", "apps"];
+  // el mismo orden que la barra de la app: Inicio, Descansos, Incentivos (el redondo del centro), Aparcar y Más
+  const BARRA = ["inicio", "luna", "euro", "aparca", "apps"];
 
   // Un móvil dibujado: arriba lo que se ve en la pantalla y abajo la barra de 5 botones con el que hay que pulsar marcado
   const tel = (pantalla, on) => `<div class="gd-tel" aria-hidden="true"><div class="gd-pant">${pantalla}</div>
@@ -22,19 +23,24 @@
   const PASOS = [
     { t: "Instala la app en tu móvil", p: "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.",
       fig: () => `<div class="gd-dos">${nav("android")}${nav("iphone")}</div>`, extra: ["Toca los tres puntos de arriba y elige «Instalar aplicación».", "Toca el botón Compartir y elige «Añadir a pantalla de inicio»."] },
-    { t: "Al empezar a trabajar, apunta la jornada", p: "Toca «Mis descansos» y luego «Empiezo la jornada». Si empezaste antes, pon la hora real.",
+    { t: "Inicio: lo importante, de un vistazo", p: "Al abrir la app ves lo que llevas ganado, lo que te queda de descanso y los aparcamientos. Debajo, los atajos: Registro del conductor, Clientes, Mercadillo de compañeros y Compañeros cerca. Cada zona tiene su color: azul para los incentivos, azul noche para los descansos y verde azulado para aparcar.",
+      fig: () => tel(`<div class="gd-ini"><span class="a">${icono("euro")}<b>67,48 €</b></span><span class="b">${icono("luna")}<b>12 h 58</b></span><span class="c">${icono("aparca")}<b>Girona</b></span>
+        <div class="gd-ata">${["volante", "muelle", "carro", "grupo"].map(i => `<i>${icono(i)}</i>`).join("")}</div></div>`, "inicio") },
+    { t: "Al empezar a trabajar, apunta la jornada", p: "Toca «Descansos» (la luna) y luego «Empiezo la jornada». Si empezaste antes, pon la hora real.",
       fig: () => tel(`<div class="gd-hoja"><span class="gd-ic">${icono("reloj")}</span><b class="gd-btn on">${E("Empiezo la jornada")}</b></div>`, "luna") },
-    { t: "Te dice a qué hora tienes que parar", p: "Sale la hora en grande y cuánto te queda. Azul: todo bien. Naranja: queda poco. Rojo: te has pasado.",
-      fig: () => tel(`<div class="gd-hero"><small>${E("Te toca descansar a las")}</small><b>21:40</b><span>${icono("check", "p")}${E("Bien")}</span></div>`, "luna") },
-    { t: "Mira dónde aparcar", p: "Toca «Aparcamientos», pon de dónde sales y adónde vas, y verás dónde parar por el camino.",
+    { t: "Te dice cuánto te queda", p: "Sale cuánto te queda, en horas, y a qué hora tienes que parar. Azul noche: todo bien. Naranja: queda poco. Rojo: te has pasado. En el dibujo de arriba, el camión va por la carretera mientras trabajas y se para en la gasolinera cuando toca descansar.",
+      fig: () => tel(`<div class="gd-hero"><small>${E("Te quedan")}</small><b>12 h 58</b><span>${icono("check", "p")}${E("Bien")}</span></div>`, "luna") },
+    { t: "Mira dónde aparcar", p: "Toca «Aparcar», pon de dónde sales y adónde vas, y verás dónde parar por el camino.",
       fig: () => tel(`<div class="gd-ruta"><span>Girona</span><i>${icono("flecha", "p")}</i><span>Lyon</span></div><div class="gd-par"><span>${icono("aparca")}</span><span>${icono("aparca")}</span><span>${icono("aparca")}</span></div>`, "aparca") },
-    { t: "Apunta lo que ganas", p: "Toca «Mis incentivos» y apunta cada día lo que has hecho. Te dice lo que llevas en la semana.",
+    { t: "Apunta lo que ganas", p: "Toca el botón redondo del centro, «Incentivos», y apunta cada día lo que has hecho. En «Semana» y «Mes» ves lo que llevas.",
       fig: () => tel(`<div class="gd-euro"><b>+ 25,00 €</b><small>${E("esta semana")}</small></div>`, "euro") },
+    { t: "Guarda un PDF de lo apuntado", p: "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF. Sirve para enseñarlo o para recuperar tus datos en otro móvil.",
+      fig: () => tel(`<div class="gd-pdf"><i></i><b>PDF</b><u></u><u></u><u></u></div>`, "euro") },
     { t: "Activa los avisos", p: "Así el móvil te avisa antes de la hora de parar. Solo te llegan los avisos que tú quieras y puedes quitarlos cuando quieras.",
       fig: () => tel(`<div class="gd-aviso-fig"><span class="gd-ic">${icono("campana")}</span><b>${E("Activa los avisos")}</b><i class="gd-sw"><u></u></i></div>`, "luna") },
-    { t: "Todo lo demás está en «Más»", p: "Registro, documentos, multas, gálibos, calculadoras… Escribe en el buscador lo que necesitas.",
-      fig: () => tel(`<div class="gd-busca">${icono("buscar", "p")}<span>${E("Buscar")}</span></div><div class="gd-rej">${["alerta", "carpeta", "balanza", "tunel", "calcu", "grupo"].map(i => `<span>${icono(i)}</span>`).join("")}</div>`, "apps") },
-    { t: "Cámbialo al rumano (o a otro idioma)", p: "En «Más», en «Idioma · Language», elige Română. Los textos largos tardan unos segundos la primera vez.",
+    { t: "Todo lo demás está en «Más»", p: "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves. Abajo, los enlaces al Comité y al sindicato.",
+      fig: () => tel(`<div class="gd-busca">${icono("buscar", "p")}<span>${E("Buscar")}</span></div><div class="gd-masf">${["a", "b", "c", "d"].map(c => `<span class="${c}"><i></i><u></u></span>`).join("")}</div>`, "apps") },
+    { t: "Cámbialo al rumano (o a otro idioma)", p: "Arriba, en Descansos e Incentivos, y en «Más» > «Idioma · Language» puedes elegir Română. Los textos largos tardan unos segundos la primera vez.",
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("idioma")}</span><b>Română</b>${icono("abajo", "p")}</div>`, "apps") },
     { t: "Tus datos están solo en tu móvil", p: "No se guardan en internet. Haz una copia de vez en cuando en «Más» > «Mis datos». Si cambias de móvil, la traes de vuelta.",
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("copia")}</span><b>${E("Copia")}</b></div>`, "apps") },
