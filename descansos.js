@@ -635,8 +635,7 @@
         if (fin <= ini) return mal(T("El final tiene que ser después del principio."));
         if (fin > Date.now() + MIN) return mal(T("El final no puede ser en el futuro."));
         if (j ? fin - ini > 30 * H : fin - ini > 14 * DIA) return mal(j ? T("Una jornada no puede pasar de 30 horas. Revisa las fechas.") : T("Un descanso de más de 14 días no parece un descanso semanal (¿vacaciones?). Revisa las fechas."));
-        if (DATOS.jornadas.some(y => y.id !== id && ini < y.fin && fin > y.ini) && j) return mal(T("Se solapa con otra jornada que ya tienes apuntada."));
-        if (DATOS.lista.some(y => y.id !== id && y.tipo !== "comp" && ini < y.fin && fin > y.ini)) return mal(T("Se solapa con otro descanso que ya tienes apuntado."));
+        const ch = choque(ini, fin, id, j ? "js" : "s"); if (ch) return muestraChoque(m, ch, () => $("ed-ok").onclick());
         x.ini = ini; x.fin = fin; guarda(); pinta();
       };
     });
@@ -662,6 +661,21 @@
   const enDia = (d, v) => { if (!/^\d{1,2}:\d{2}$/.test(v || "")) return null; const [a, b] = v.split(":").map(Number); const x = new Date(d); x.setHours(a, b, 0, 0); return x.getTime(); };
   const leeHoras = (v) => { const n = parseFloat(String(v || "").replace(",", ".")); return Number.isFinite(n) ? n : NaN; };
 
+  // v288 (el padre: «borré algo, y al apuntar pone que se solapa»): el aviso dice CON QUÉ se solapa y deja arreglarlo ahí mismo.
+  // Los descansos semanales apuntados a mano no se ven en «Por día», y por eso parecía que se solapaba con algo borrado.
+  const fCorto = (t) => new Date(t).toLocaleString(LOC, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function choque(ini, fin, id, que) { // que: «j» mira las jornadas, «s» los descansos semanales apuntados a mano
+    if (que.includes("j")) { const y = DATOS.jornadas.find(o => o.id !== id && ini < o.fin && fin > o.ini); if (y) return { t: "j", y, txt: T("Se solapa con la jornada del {a} al {b}.", { a: fCorto(y.ini), b: fCorto(y.fin) }) }; }
+    if (que.includes("s")) { const y = DATOS.lista.find(o => o.id !== id && o.tipo !== "comp" && ini < o.fin && fin > o.ini); if (y) return { t: "s", y, txt: T("Se solapa con un descanso semanal que apuntaste a mano, del {a} al {b}. Los descansos semanales ya se calculan solos con tus jornadas.", { a: fCorto(y.ini), b: fCorto(y.fin) }) }; }
+    return null;
+  }
+  function muestraChoque(m, ch, reintenta) {
+    m.className = "msg err"; m.textContent = ch.txt + " ";
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn sec desc-choque-b";
+    if (ch.t === "s") { b.textContent = T("Quitar ese descanso y guardar"); b.onclick = () => { DATOS.lista = DATOS.lista.filter(x => x.id !== ch.y.id); guarda(); reintenta(); }; }
+    else { b.textContent = T("Ver esa jornada"); b.onclick = () => { VISTA = "dia"; SEL = dia0(ch.y.ini); MODO = "e:" + ch.y.id; DATOS.tab = "lista"; guarda(); pinta(); }; }
+    m.appendChild(b);
+  }
   function pintaDia(dd) {
     const vis = $("desc-vistas"), caja = $("desc-dia"); if (!vis || !caja) return;
     const VISTAS = [["dia", T("Por día")], ["semana", T("Semana en lista")], ["todo", T("Todo lo apuntado")]];
@@ -693,10 +707,11 @@
       const js = deDia(SEL);
       const tit = `<p class="dsd-fecha">${esc(corto(SEL, { weekday: "long", day: "numeric", month: "long" }))}${SEL === hoy ? " · " + esc(T("hoy")) : ""}</p>`;
       let det = tit;
-      const campos = (j) => `<div class="dsd-campos"><label>${esc(T("Entrada"))}<input type="time" id="dsd-ini" value="${j ? horaInput(j.ini) : ""}"></label>
-          <label>${esc(T("Salida"))}<input type="time" id="dsd-fin" value="${j ? horaInput(j.fin) : ""}"></label></div>
+      const campos = (j) => `<div class="dsd-campos"><label>${esc(T("Hora de inicio"))}<input type="time" id="dsd-ini" value="${j ? horaInput(j.ini) : ""}"></label>
+          <label>${esc(T("Hora de fin"))}<input type="time" id="dsd-fin" value="${j ? horaInput(j.fin) : ""}"></label></div>
         ${j && j.manual ? `<label class="dsd-una">${esc(T("Descanso después (horas, si ya lo sabes)"))}<input type="text" inputmode="decimal" id="dsd-desc" value="${esc(String(j.desc_h).replace(".", ","))}" placeholder="11"></label>` : ""}
-        <p class="ayuda">${esc(T("Si la salida es antes que la entrada, se apunta que acabaste al día siguiente."))}</p>
+        <p class="ayuda dsd-sig" id="dsd-sig" hidden>${esc(T("Acaba al día siguiente."))}</p>
+        <p class="ayuda">${esc(T("Si el fin es antes que el inicio, se apunta que acabaste al día siguiente."))}</p>
         <p class="msg" id="dsd-msg" role="alert"></p>`;
       if (MODO === "nueva" || (!js.length && SEL <= hoy)) {
         det += `<h3 class="dsd-sub">${esc(js.length ? T("Otra jornada este día") : T("Sin apuntar"))}</h3>${campos(null)}
@@ -760,6 +775,8 @@
     caja.querySelectorAll("[data-dsd-nueva]").forEach(b => b.onclick = () => { MODO = "nueva"; pinta(); });
     caja.querySelectorAll("[data-dsd-edita]").forEach(b => b.onclick = () => { MODO = "e:" + b.dataset.dsdEdita; pinta(); });
     caja.querySelectorAll("[data-dsd-borra]").forEach(b => b.onclick = () => { MODO = "b:" + b.dataset.dsdBorra; pinta(); });
+    { const sig = $("dsd-sig"), ii = $("dsd-ini"), ff = $("dsd-fin"); // «Acaba al día siguiente» en cuanto el fin es antes que el inicio
+      if (sig && ii && ff) { const act = () => { sig.hidden = !(ii.value && ff.value && ff.value <= ii.value); }; ii.oninput = ff.oninput = act; act(); } }
     const mal = (t) => { const m = $("dsd-msg"); if (m) { m.textContent = t; m.className = "msg err"; } };
     const descOk = (v) => { if (String(v || "").trim() === "") return null; const n = leeHoras(v); return Number.isFinite(n) && n > 0 && n <= 24 * 14 ? Math.round(n * 60) / 60 : NaN; };
     if ($("dsd-borra-si")) $("dsd-borra-si").onclick = () => {
@@ -776,15 +793,14 @@
     if ($("dsd-guarda")) $("dsd-guarda").onclick = () => {
       const id = $("dsd-guarda").dataset.id, x = id ? DATOS.jornadas.find(y => y.id === id) : null;
       const ini = enDia(SEL, $("dsd-ini").value); let fin = enDia(SEL, $("dsd-fin").value);
-      if (ini == null || fin == null) return mal(T("Pon la hora de entrada y la de salida."));
+      if (ini == null || fin == null) return mal(T("Pon la hora de inicio y la de fin."));
       if (fin <= ini) fin = enDia(masDias(SEL, 1), $("dsd-fin").value);
       // Al cambiar una jornada de más de 24 h (doble tripulación), la salida puede ser un día más tarde: la más cercana a la que tenía
       const otra = enDia(masDias(dia0(fin), 1), $("dsd-fin").value);
       if (x && x.fin - x.ini > 24 * H && Math.abs(otra - x.fin) < Math.abs(fin - x.fin)) fin = otra;
       if (fin - ini > 30 * H) return mal(T("Una jornada no puede pasar de 30 horas. Revisa las fechas."));
       if (fin > Date.now() + MIN) return mal(T("El final no puede ser en el futuro."));
-      if (DATOS.jornadas.some(y => y.id !== id && ini < y.fin && fin > y.ini)) return mal(T("Se solapa con otra jornada que ya tienes apuntada."));
-      if (DATOS.lista.some(y => y.tipo !== "comp" && ini < y.fin && fin > y.ini)) return mal(T("Se solapa con un descanso semanal apuntado."));
+      { const ch = choque(ini, fin, id, "js"), m = $("dsd-msg"); if (ch && m) return muestraChoque(m, ch, () => $("dsd-guarda").onclick()); }
       const dc = $("dsd-desc") ? descOk($("dsd-desc").value) : undefined;
       if (Number.isNaN(dc)) return mal(T("Escribe las horas de descanso (por ejemplo 11 o 9,5)."));
       if (dc && fin + dc * H > Date.now() + MIN) return mal(T("Ese descanso todavía no ha terminado. Apúntalo cuando acabe."));
@@ -893,7 +909,7 @@
       if (!ini || !fin) return aviso(T("Pon cuándo empezó y cuándo acabó el descanso."));
       if (fin <= ini) return aviso(T("El final tiene que ser después del principio."));
       if (fin - ini > 14 * DIA) return aviso(T("Un descanso de más de 14 días no parece un descanso semanal (¿vacaciones?). Revisa las fechas."));
-      if (DATOS.lista.some(x => x.tipo !== "comp" && ini < x.fin && fin > x.ini)) return aviso(T("Se solapa con otro descanso que ya tienes apuntado."));
+      { const ch = choque(ini, fin, null, "s"); if (ch) return muestraChoque(m, ch, () => $("desc-guardar").onclick()); }
       DATOS.lista.push({ id: Date.now().toString(36), ini, fin, casa: $("desc-casa").checked, cabina: $("desc-cabina").checked });
       guarda(); ok(T("Descanso guardado en este móvil."));
       $("desc-casa").checked = $("desc-cabina").checked = false; pinta();
@@ -915,8 +931,7 @@
       if (!ini || !fin) return mal(T("Pon cuándo empezaste y cuándo terminaste."));
       if (fin <= ini) return mal(T("El final tiene que ser después del principio."));
       if (fin - ini > 30 * H) return mal(T("Una jornada no puede pasar de 30 horas. Revisa las fechas."));
-      if (DATOS.jornadas.some(x => ini < x.fin && fin > x.ini)) return mal(T("Se solapa con otra jornada que ya tienes apuntada."));
-      if (DATOS.lista.some(x => x.tipo !== "comp" && ini < x.fin && fin > x.ini)) return mal(T("Se solapa con un descanso semanal apuntado."));
+      { const ch = choque(ini, fin, null, "js"); if (ch) return muestraChoque(m, ch, () => $("desc-j-guardar").onclick()); }
       DATOS.jornadas.push({ id: Date.now().toString(36), ini, fin, partido: $("desc-j-partido").checked, doble: $("desc-j-doble").checked, ferry: $("desc-j-ferry").checked });
       guarda(); m.textContent = T("Jornada guardada en este móvil."); m.className = "msg ok";
       $("desc-j-partido").checked = $("desc-j-ferry").checked = false; pinta();

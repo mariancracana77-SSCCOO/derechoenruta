@@ -10,6 +10,15 @@
 (function () {
   "use strict";
   const RO = {
+    "Hora de inicio": "Ora de început",
+    "Hora de fin": "Ora de sfârșit",
+    "Acaba al día siguiente.": "Se termină a doua zi.",
+    "Si el fin es antes que el inicio, se apunta que acabaste al día siguiente.": "Dacă sfârșitul e înaintea începutului, se notează că ai terminat a doua zi.",
+    "Pon la hora de inicio y la de fin.": "Pune ora de început și ora de sfârșit.",
+    "Se solapa con la jornada del {a} al {b}.": "Se suprapune cu ziua de lucru de la {a} până la {b}.",
+    "Se solapa con un descanso semanal que apuntaste a mano, del {a} al {b}. Los descansos semanales ya se calculan solos con tus jornadas.": "Se suprapune cu o odihnă săptămânală notată manual, de la {a} până la {b}. Odihnele săptămânale se calculează acum automat din zilele tale de lucru.",
+    "Quitar ese descanso y guardar": "Șterge acea odihnă și salvează",
+    "Ver esa jornada": "Vezi acea zi de lucru",
     // v288: descanso semanal automático, «Hoy» más simple y PDF de un día
     "Descansando: llevas {h}": "Te odihnești: ai {h}",
     "Se calcula solo. Con 9 h cuenta como reducido, con 11 h como normal y a las 24 h como descanso semanal.": "Se calculează automat. La 9 ore contează ca redusă, la 11 ore ca normală, iar la 24 de ore ca odihnă săptămânală.",
