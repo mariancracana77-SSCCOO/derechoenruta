@@ -605,7 +605,7 @@
   // Hecho con pdfSencillo (config.js), como los de Mis descansos y Mis incentivos. No guarda ni cambia nada.
   let LOGO = null;
   if (typeof logoParaPDF === "function") logoParaPDF().then(l => { LOGO = l; });
-  const ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], NARANJA = [0.78, 0.42, 0], AZUL = [0.118, 0.31, 0.612],
+  const AZMARCA = [0.055, 0.373, 0.682], ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], NARANJA = [0.78, 0.42, 0], AZUL = [0.118, 0.31, 0.612],
     GRIS = [0.42, 0.42, 0.42], MORADO = [0.42, 0.29, 0.6], ASFALTO = [0.082, 0.098, 0.118], CLARO = [0.94, 0.94, 0.95], RAYA = [0.85, 0.85, 0.87];
   const COLOR = { c: AZUL, o: NARANJA, d: MORADO, r: VERDE };
   const fecha = (t, op) => new Date(t).toLocaleDateString("es-ES", op);
@@ -702,8 +702,8 @@
   function hazPDF(now, a, b, puntos, fondos, pide) {
     const L = [], X = LOGO ? 70 : 0, conAhora = b >= now - M;
     const B = (t) => L.push({ banda: t, color: ASFALTO, tam: 12 }, ["", 4]);
-    L.push({ banda: T("Registro del conductor · Sección Sindical CCOO Calsina Carré"), color: ROJO, tam: 13, x: X }, ["", 4]);
-    L.push([T("Registro del conductor"), 22, true, X, ROJO]);
+    L.push({ banda: T("Registro del conductor · Sección Sindical CCOO Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
+    L.push([T("Registro del conductor"), 22, true, X, AZMARCA]);
     L.push([T("Hecho el {f} a las {h}", { f: fecha(now, LARGA), h: hora(now) }), 9, false, X, GRIS]);
     L.push([T("Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.", { a: fecha(a, LARGA), ha: hora(a), b: fecha(b, LARGA), hb: hora(b) }), 9, true, X, ASFALTO], ["", 8]);
     const par = (x, y) => L.push({ fila: [

@@ -826,7 +826,7 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
       const c = calcula(), L = [], todos = !elegidos;
       const dias = (elegidos || Object.keys(DATOS.dias)).filter(f => c[f]?.lineas.length).sort();
       // Colores de la web: rojo del logo en la cabecera; verde = lo que ganas, azul = cobro semanal, gris = en la nómina
-      const ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], AZUL = [0.118, 0.31, 0.612], GRIS = [0.42, 0.42, 0.42], OSCURO = [0.27, 0.27, 0.27], NEGRO = [0.082, 0.098, 0.118];
+      const AZMARCA = [0.055, 0.373, 0.682], ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], AZUL = [0.118, 0.31, 0.612], GRIS = [0.42, 0.42, 0.42], OSCURO = [0.27, 0.27, 0.27], NEGRO = [0.082, 0.098, 0.118];
       const ROSA = [0.984, 0.925, 0.925], CLARO = [0.957, 0.953, 0.937], VERDE_S = [0.91, 0.961, 0.925], RAYA = [0.85, 0.84, 0.82];
       const X = LOGO ? 70 : 0;
       // Cuentas de unos días: sem = cobro semanal (sin la nómina), e = dinero de los km, km = todos los km, kp = pagados, kc = Cataluña
@@ -835,12 +835,12 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
       const T0 = op.mes ? tot(dias, cuentasMes(c, op.mes).nomina) : tot(dias);
       const corto = (f) => fDia(f), rango = (l) => fDia(l) + " – " + fDia(suma(l, 6));
       // ----- Cabecera -----
-      L.push({ banda: P("app") + " · Sección Sindical CCOO Calsina Carré", color: ROJO, tam: 13, x: X }, ["", 4]);
+      L.push({ banda: P("app") + " · Sección Sindical CCOO Calsina Carré", color: AZMARCA, tam: 13, x: X }, ["", 4]);
       const ws = [...new Set(dias.map(f => { const w = semDe(f); return w.n + "|" + w.a; }))];
-      if (op.mes) L.push([fMes(op.mes).replace(/^./, ch => ch.toUpperCase()), 22, true, X, ROJO]);
-      else if (op.titulo) L.push([op.titulo, 22, true, X, ROJO]);
-      else if (dias.length && !todos) { const [n1, a1] = ws[0].split("|"), [n2, a2] = ws[ws.length - 1].split("|"); L.push([ws.length === 1 ? P("sem", { n: n1, a: a1 }) : P("sems", { a: n1, b: n2, y: a2 }), 22, true, X, ROJO]); }
-      else L.push([todos ? P("todo") : P("elegidos"), 22, true, X, ROJO]);
+      if (op.mes) L.push([fMes(op.mes).replace(/^./, ch => ch.toUpperCase()), 22, true, X, AZMARCA]);
+      else if (op.titulo) L.push([op.titulo, 22, true, X, AZMARCA]);
+      else if (dias.length && !todos) { const [n1, a1] = ws[0].split("|"), [n2, a2] = ws[ws.length - 1].split("|"); L.push([ws.length === 1 ? P("sem", { n: n1, a: a1 }) : P("sems", { a: n1, b: n2, y: a2 }), 22, true, X, AZMARCA]); }
+      else L.push([todos ? P("todo") : P("elegidos"), 22, true, X, AZMARCA]);
       if (dias.length) L.push([P("del", { a: fDia(dias[0], true), b: fDia(dias[dias.length - 1], true) }), 11, true]);
       L.push([P("hecho", { f: new Date().toLocaleString(LOC, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) }), 9, false, 0, GRIS], ["", 8]);
       if (!dias.length) L.push([P("vacio")]);
@@ -869,8 +869,8 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
           L.push({ fila: cols.map((k, i) => ({ t: k[1], x: xs[i], tam: i === cols.length - 1 ? 15 : 12, neg: true, color: VERDE })), alto: 25, fondo: VERDE_S, linea: VERDE }); };
         // Total final: la franja roja grande
         const franja = (cols) => { const xs = xsDe(cols.length);
-          L.push({ fila: cols.map((k, i) => ({ t: k[0], x: xs[i], tam: 8.5, blanco: true })), alto: 17, fondo: ROJO });
-          L.push({ fila: cols.map((k, i) => ({ t: k[1], x: xs[i], tam: i === cols.length - 1 ? 20 : 14, neg: true, blanco: true })), alto: 32, fondo: ROJO }); };
+          L.push({ fila: cols.map((k, i) => ({ t: k[0], x: xs[i], tam: 8.5, blanco: true })), alto: 17, fondo: AZMARCA });
+          L.push({ fila: cols.map((k, i) => ({ t: k[1], x: xs[i], tam: i === cols.length - 1 ? 20 : 14, neg: true, blanco: true })), alto: 32, fondo: AZMARCA }); };
         const colsDe = (t, fin) => t.e > 0 ? [[P("extras"), eur(t.sem)], [P("km") + " (" + kmTxt(t.kp) + ")", "+" + eur(t.e)], [P("totkm"), eur(t.con)]] : [[fin ? P("extras") : P("totsem"), eur(t.sem)]];
         const nomBloque = (lista, total, txt) => { if (!(total > 0)) return;
           L.push({ fila: [{ t: P(txt), x: 10, tam: 9, neg: true, color: AZUL }, { t: eur(total), a: "r", x: XI, tam: 11, neg: true, color: AZUL }], alto: 22, fondo: AZUL_S });
@@ -916,7 +916,7 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
         });
         // Resumen de todo el periodo (si hay más de una semana, o es el mes)
         if (semanas.length > 1 || op.mes) {
-          L.push({ fila: [{ t: (op.mes ? P("mes") : P("resmes")).toUpperCase(), x: 10, tam: 11, neg: true, color: ROJO }, { t: P(T0.n === 1 && PDF_TXT[idi]?.ndias1 ? "ndias1" : "ndias", { n: T0.n }) + (T0.km ? "  ·  " + kmTxt(T0.km) : ""), a: "r", x: XI, tam: 9, color: OSCURO }], alto: 24, fondo: ROSA });
+          L.push({ fila: [{ t: (op.mes ? P("mes") : P("resmes")).toUpperCase(), x: 10, tam: 11, neg: true, color: AZMARCA }, { t: P(T0.n === 1 && PDF_TXT[idi]?.ndias1 ? "ndias1" : "ndias", { n: T0.n }) + (T0.km ? "  ·  " + kmTxt(T0.km) : ""), a: "r", x: XI, tam: 9, color: OSCURO }], alto: 24, fondo: ROSA });
           semanas.forEach(s => L.push({ fila: [{ t: P("sem", { n: s.w.n, a: s.w.a }), x: 10, tam: 9.5 }, { t: rango(s.l), x: 160, tam: 8.5, color: GRIS }, { t: eur(s.t.e > 0 ? s.t.con : s.t.sem), a: "r", x: XI, tam: 9.5, neg: true }], alto: 18, linea: RAYA }));
           hueco(4); franja(colsDe(T0, true));
           if (T0.kc) L.push({ fila: [{ t: P("cat", { c: kmTxt(T0.kc) }), x: 10, tam: 8.5, color: GRIS }], alto: 16 });

@@ -99,7 +99,7 @@
       if (!b && !av.dataset.visto) {
         av.dataset.visto = "1";
         let visto = false; try { visto = !!localStorage.getItem("ccoo-desc-aviso"); localStorage.setItem("ccoo-desc-aviso", "1"); } catch (_) {}
-        if (visto) { av.classList.add("plegado"); b = document.createElement("button"); b.type = "button"; b.className = "aviso-mas"; b.onclick = () => { av.classList.remove("plegado"); b.remove(); }; av.appendChild(b); }
+        if (visto || true) { av.classList.add("plegado"); /* v286: siempre plegado a 2 líneas; «Leer el aviso completo» lo abre, el texto no cambia */ b = document.createElement("button"); b.type = "button"; b.className = "aviso-mas"; b.onclick = () => { av.classList.remove("plegado"); b.remove(); }; av.appendChild(b); }
       }
       if (b) b.textContent = T("Leer el aviso completo");
     }
@@ -757,12 +757,12 @@
     // v115 (lo pidió el padre: «es mucha info y mucho texto, te puede liar»): como el PDF de «Mis incentivos», con bandas y colores fijos:
     // verde = bien (normal, compensado, en casa), naranja = reducido, rojo = atención o por compensar, azul = información; gris = notas
     const c = calcula(), lineas = []; // [texto, tamaño, negrita, sangría, color] o { banda, color, tam }
-    const ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], NARANJA = [0.78, 0.42, 0], AZUL = [0.118, 0.31, 0.612], GRIS = [0.42, 0.42, 0.42], ASFALTO = [0.082, 0.098, 0.118];
+    const AZMARCA = [0.055, 0.373, 0.682], ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], NARANJA = [0.78, 0.42, 0], AZUL = [0.118, 0.31, 0.612], GRIS = [0.42, 0.42, 0.42], ASFALTO = [0.043, 0.118, 0.235];
     const L = (t, tam = 10, neg = false, x = 0, color) => lineas.push([t, tam, neg, x, color]);
     const B = (t) => lineas.push({ banda: t, color: ASFALTO, tam: 12 }, ["", 3]);
     const X = LOGO ? 70 : 0; // con el logo a la izquierda (v88)
-    lineas.push({ banda: "Mis descansos · Sección Sindical CCOO Calsina Carré", color: ROJO, tam: 13, x: X }, ["", 4]);
-    L("Mis descansos", 22, true, X, ROJO);
+    lineas.push({ banda: "Mis descansos · Sección Sindical CCOO Calsina Carré", color: AZMARCA, tam: 13, x: X }, ["", 4]);
+    L("Mis descansos", 22, true, X, AZMARCA);
     L("Copia hecha el " + new Date().toLocaleString("es-ES", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " · Transporte " + (DATOS.internacional ? "internacional" : "nacional"), 9, false, X, GRIS);
     L("Colores: azul = tiempos de descanso · verde = bien · naranja = reducido · rojo = atención o por compensar", 9, true, X, GRIS); L("", 6);
     if (c.prox) {

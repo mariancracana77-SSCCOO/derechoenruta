@@ -392,7 +392,7 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
     const n = base + paginas.length * 2 + j * 3, ap = f.w > f.h, W = ap ? 842 : 595, H = ap ? 595 : 842, M = 18, ARR = f.titulo ? 22 : 0;
     const k = Math.min((W - 2 * M) / f.w, (H - 2 * M - ARR - 14) / f.h), w = f.w * k, h = f.h * k, x = (W - w) / 2, y = 26 + (H - 26 - ARR - h) / 2;
     const cont = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im2 Do Q`
-      + (f.titulo ? `\nBT /F2 11 Tf 0.671 0.063 0.071 rg ${M} ${H - M - 10} Td (${cp(f.titulo)}) Tj ET` : "")
+      + (f.titulo ? `\nBT /F2 11 Tf 0.055 0.373 0.682 rg ${M} ${H - M - 10} Td (${cp(f.titulo)}) Tj ET` : "")
       + `\nBT /F1 8 Tf 0 0 0 rg ${M} 12 Td (${cp(numPag(paginas.length + j + 1))}) Tj ET`;
     objs[n] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im2 ${n + 2} 0 R >> >> /Contents ${n + 1} 0 R >>`;
     objs[n + 1] = `<< /Length ${cont.length} >>\nstream\n${cont}\nendstream`;

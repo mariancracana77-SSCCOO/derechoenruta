@@ -113,6 +113,7 @@
     if (dentro) vol.innerHTML = icono("izq", "p") + "Más";
     if (v === "inicio") { if (prevVista !== "inicio") { document.body.classList.add("ar-entra"); clearTimeout(entraT); entraT = setTimeout(() => document.body.classList.remove("ar-entra"), 1600); } pintaInicio(); }
     prevVista = v;
+    if (v === "descansos") pintaDescEscena();
     // v283: la cabecera de cada pantalla de dentro lleva el color de su zona y el icono de la herramienta
     document.body.dataset.zona = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "enruta");
     const h1 = v === "inicio" || v === "mas" ? null : document.querySelector("#v-" + v + " h1.titulo-vista, #v-" + v + " h1.ar-tit");
@@ -266,7 +267,10 @@
     if (!desc) return ["#descansos", "Siguiente paso: apunta cuándo empiezas la jornada"];
     return ["#restricciones", "Siguiente paso: mira si hay prohibiciones en tu ruta"];
   }
+  // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
+  function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(!descanso())}</span>`; }
   function pintaInicio() {
+    pintaDescEscena();
     try {
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);

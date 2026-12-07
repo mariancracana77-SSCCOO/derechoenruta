@@ -80,6 +80,8 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 286: atajos de Inicio
 - «Más»: todas las herramientas a la vista, agrupadas en franjas de color y con una línea que dice para qué sirve cada una (en español); los grupos se pueden cerrar y se recuerda.
 - «Más»: lo del sindicato ya no está dentro; quedan «Avisos y publicaciones» (Avisos, Buzón anónimo y lo que el padre publica desde el panel) y, abajo, dos tarjetas con los enlaces a la app del Comité y a la web del sindicato. Cada herramienta lleva su emblema (dibujo propio en una pieza del color de su zona).
+- PDF en azul de la marca (Mis descansos, Mis incentivos, Registro del conductor y Mis aparcamientos): cabecera y títulos en azul; el rojo se queda solo para avisos («atención», «por compensar»). Los PDF de antes se siguen pudiendo recuperar igual.
+- Mis descansos: arriba lleva la misma escena que Inicio (camión en carretera con jornada, en la gasolinera sin ella) y el aviso de «no es una prueba oficial» va plegado a 2 líneas con «Leer el aviso completo» (el texto no cambia).
 - Inicio: los atajos son ahora Restricciones, Registro del conductor, Mis documentos y Peso por ejes (en dos columnas). El simulador de carga sigue en «Más > Carga». Lo pidió Lorena.
 
 ## Versión 285: Inicio con «Mis incentivos» de protagonista y pantallas de dentro en el mismo idioma

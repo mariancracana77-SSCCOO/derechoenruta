@@ -1120,3 +1120,8 @@ body.ar .ar-otras > a .icono { color: var(--c-inc); width: 26px; height: 26px; }
 /* v286: cada herramienta de «Más» lleva su emblema (dibujo propio sobre una pieza del color de su zona) para reconocerla de un vistazo */
 body.ar .ar-gl a > .icono:first-child { flex: none; box-sizing: border-box; width: 46px; height: 46px; padding: 10px; margin-top: 0; border-radius: 13px; background: var(--zc); color: #fff !important; }
 body.ar .ar-grupo[class*="z-"] .ar-gl a .icono:first-child { color: #fff !important; }
+
+/* v286: Mis descansos con la escena arriba y menos texto a la vista (el aviso va plegado y se abre con «Leer el aviso completo») */
+.ar #v-descansos > .ar-desc-escena { order: 2; margin: 0 0 12px; }
+.ar-desc-escena .ar-ruta { display: block; width: 100%; }
+.ar #v-descansos > .aviso-oficial.plegado > span { -webkit-line-clamp: 2; }
