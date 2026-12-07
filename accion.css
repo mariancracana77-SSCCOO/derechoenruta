@@ -161,7 +161,8 @@ body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); c
 .ar-grupo[class*="z-"] h2 button > .icono:first-child, .ar-grupo[class*="z-"] .ar-gl a .icono, .ar-nav-pc a[class*="z-"] .icono { color: var(--z); }
 .ar-grupo[class*="z-"] { border-left: 4px solid var(--z); }
 .ar-grande.z-trabajo .ar-gic, .ar-grande.z-aprender .ar-gic { background: color-mix(in srgb, var(--z) 18%, transparent); color: var(--z); }
-.ar-grande.z-trabajo, .ar-grande.z-aprender { border-top: 4px solid var(--z); }
+/* v278: el filete va a la izquierda (como en los grupos de «Más»): arriba se recortaba con la esquina de ruta y parecía un fallo */
+.ar-grande.z-trabajo, .ar-grande.z-aprender { border-left: 6px solid var(--z); }
 
 
 /* ---------- Oscuro, Plan 2 de Lorena (7/12/2026): tarjetas teñidas por zona ---------- */
@@ -208,6 +209,44 @@ body.ar .ar-nav > a.on, body.ar .ar-volver, body.ar .ar-nada a { color: var(--hi
 .ar .desc-promo, .ar details.desc-mini, .ar .zc-caja { border-radius: var(--r-t); }
 
 @media (prefers-reduced-motion: reduce) { .ar .vista.activa { animation: none; } }
+
+/* ---------- v278: pulido (accesibilidad y orden, sin cambiar ninguna cuenta ni dato) ---------- */
+/* Lo que se usa va primero (como en el diseño): título, pestañas y la herramienta; el aviso, la intro, la guía y «recupera tus datos» debajo.
+   Solo cambia el orden en pantalla; el texto del aviso no se quita. */
+.ar #v-descansos.activa, .ar #v-ganancias.activa { display: flex; flex-direction: column; }
+.ar #v-descansos > .desc-cab, .ar #v-ganancias > .desc-cab { order: 1; }
+.ar #v-descansos > .msg, .ar #v-ganancias > .msg { order: 2; }
+.ar #v-ganancias > .gan-tira { order: 3; }
+.ar #v-descansos > .desc-tabs { order: 3; }
+.ar #v-ganancias > .desc-tabs { order: 4; }
+.ar #v-descansos > .desc-panel, .ar #v-ganancias > .desc-panel { order: 5; }
+/* El aviso de «no es una prueba oficial» de Mis descansos se queda arriba (plegado a 2 líneas desde la 2.ª visita): al final de la pantalla no lo leería nadie */
+.ar #v-descansos > .aviso-oficial { order: 4; margin: 10px 0 12px; }
+.ar #v-ganancias > .aviso-oficial { order: 6; margin-top: 14px; }
+.ar #v-descansos > .intro-vista, .ar #v-ganancias > .intro-vista { order: 7; }
+.ar #v-descansos > .desc-guia, .ar #v-ganancias > .desc-guia { order: 8; }
+.ar #v-descansos > #desc-app, .ar #v-ganancias > #gan-app { order: 9; }
+.ar #v-descansos > #desc-tabs, .ar #v-ganancias > .desc-tabs { margin-top: 4px; }
+/* Título y selector de idioma en una sola fila (antes el selector bajaba y comía 40 px) */
+.ar .desc-cab:not(.v):not(.a):not(.r):not(.g) { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.ar .desc-cab .titulo-vista { flex: 1 1 auto; min-width: 0; }
+.ar .desc-idioma { flex: none; }
+.ar .desc-idioma select, .ar .apc-guia-idioma select, .ar select { min-height: 44px; }
+
+/* Botones que son enlaces (<a class="btn">): en oscuro cogían el color de enlace y quedaba azul sobre azul (1,7:1) */
+body.ar a.btn { color: #fff; text-decoration: none; }
+body.ar a.btn.sec { color: var(--ink); }
+body.ar a.btn.sec:hover { background: var(--tint); }
+
+/* Enlaces sueltos del pie de «Más» (Aviso legal, Privacidad): de 17 a 44 px de alto */
+.ar-otras p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
+.ar-otras p a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: underline; }
+
+/* Con «reducir movimiento»: sin camión, carretera, ondas, rayos ni chispas en la bienvenida (queda el logo, que se funde) */
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida .bv-camion, .bienvenida .bv-carretera, .bienvenida .bv-onda, .bienvenida .bv-rayos, .bienvenida .bv-chispas { display: none !important; }
+  .bienvenida .bv-sello, .bienvenida .bv-brillo::before { animation: none !important; }
+}
 
 /* ---------- Ordenador: menú lateral (264 px) ---------- */
 @media (min-width: 1000px) {

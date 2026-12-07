@@ -1028,6 +1028,7 @@ const BV_DURA = (() => {
     vista = t > 0 && pasa >= 0 && pasa < BV_HORAS * 3600e3;
     if (!vista) localStorage.setItem("ccoo-bienvenida", String(Date.now()));
   } catch (_) {}
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) vista = true; // v278: con «reducir movimiento», solo el logo (sin camión ni chispas)
   if (vista) document.documentElement.classList.add("bv-corta"); // normalmente ya lo ha puesto lectura.js
   return vista ? 1100 : 4300;
 })();

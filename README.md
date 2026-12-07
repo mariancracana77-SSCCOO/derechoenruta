@@ -77,6 +77,13 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 278: Derecho en Ruta, pulido de la «Acción rápida»
+- Mis descansos y Mis incentivos abren con la herramienta (pestañas y datos); la intro, la guía y «Recupera tus datos» pasan debajo. El aviso de «no es una prueba oficial» de Descansos se queda arriba, plegado. El selector de idioma va en la misma fila que el título.
+- Botones que son enlaces (p. ej. «Google Calendar»): en oscuro eran azul sobre azul (1,7:1); ahora blanco sobre azul (5,1:1).
+- Con «reducir movimiento», la bienvenida sale solo con el logo (sin camión, carretera, ondas, rayos ni chispas).
+- Enlaces del pie de «Más» y selectores de idioma a 44 px; las tarjetas de Inicio son encabezados (h2) para lectores de pantalla; el filete de color de las tarjetas va a la izquierda en vez de recortarse arriba.
+- Sin tocar ninguna cuenta ni dato. Pendiente: rediseñar por dentro Apuntar jornada, Mis incentivos y Aparcamientos.
+
 ## Versión 277: Derecho en Ruta, diseño «Acción rápida»
 - Inicio con 3 tarjetas grandes (Mis descansos, Aparcamientos, Mis incentivos) y atajos, barra de 5 botones y «Más» por grupos; un color por zona; oscuro con tarjetas teñidas; fuentes Archivo y Atkinson Hyperlegible Next alojadas.
 - Nada se pierde: `pruebas/nada-se-pierde.cjs` compara las 26 herramientas con la v276 (enlaces, botones, campos y ajustes; Mis incentivos al céntimo).
