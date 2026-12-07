@@ -1708,7 +1708,7 @@ body.ar #ar-grupos .ar-grupo h2 button { min-height: 84px; }
 body.ar #ar-grupos .ar-gdib { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; z-index: 0; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%); }
 /* Cerrado (tarjeta de la cuadrícula): el título arriba sobre color liso y el dibujo como franja abajo, sin tapar el texto. */
-body.ar #ar-grupos .ar-grupo:not(.abierto) h2 button { padding-bottom: 88px !important; justify-content: flex-start; }
+body.ar #ar-grupos .ar-grupo:not(.abierto) h2 button { justify-content: flex-start; min-height: 112px; }
 body.ar #ar-grupos .ar-grupo:not(.abierto) .ar-gdib { top: auto; left: auto; right: 0; bottom: 0; width: auto; height: 92px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%); mask-composite: intersect; }
@@ -1773,10 +1773,10 @@ body.ar #desc-estado > .desc-tit::before { left: 28%; } body.ar #desc-estado > .
    con su escalón (dib/carpeta-frente.svg). Solo aspecto. */
 body.ar #v-misdocs > h1.titulo-vista { background: none; box-shadow: none; border-radius: 0; margin: 8px 0 18px; min-height: 138px; padding: 64px 18px 18px; overflow: visible; }
 body.ar #v-misdocs > h1.titulo-vista::before { display: block; content: ""; position: absolute; z-index: -2; inset: 0; width: auto; height: auto; opacity: 1; right: 0; top: 0;
-  background: url(dib/carpeta-papeles.svg) right 22px top 22px / 150px auto no-repeat, color-mix(in srgb, var(--zb) 68%, #000);
+  background: url(dib/carpeta-papeles.svg) right 22px top 22px / 150px auto no-repeat, #1a3d66;
   -webkit-mask: url(dib/carpeta-trasera.svg) 0 0 / 100% 100% no-repeat; mask: url(dib/carpeta-trasera.svg) 0 0 / 100% 100% no-repeat; }
 body.ar #v-misdocs > h1.titulo-vista::after { content: ""; position: absolute; z-index: -1; inset: 0; height: auto; top: 0; border-radius: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 40%), var(--zb);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 40%), #275a91;
   -webkit-mask: url(dib/carpeta-frente.svg) 0 0 / 100% 100% no-repeat; mask: url(dib/carpeta-frente.svg) 0 0 / 100% 100% no-repeat;
   filter: drop-shadow(0 -2px 0 rgba(0, 0, 0, .25)); }
 /* v296 (Lorena: «la forma de FUERA de la caja, no solo el dibujo de dentro… que la caja de carga sea una caja y por fuera
@@ -1861,3 +1861,41 @@ body.ar #ar-grupos .ar-grupo.z-sindicato h2 button::after { padding: 9px; border
 body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 small { top: 16px; right: 16px; }
 body.ar #ar-grupos .ar-grupo.z-sindicato h2::before { content: ""; left: 50%; top: -1px; width: 18px; height: 18px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ff9b8c 0 2px, #e0332b 3.5px, #a5180f 100%); box-shadow: 1px 3px 3px rgba(0, 0, 0, .45), -60px 0 0 -3px #2f7fd1, 60px 0 0 -3px #2f9d57; }
+/* v297 (Lorena: «más encabezados por la web con este tipo de cosas»): la cabecera de cada herramienta tiene la forma de su
+   objeto, como la carpeta de Mis documentos. Registro = el ticket que imprime el tacógrafo (papel térmico rasgado) ·
+   Mis incentivos = un billete · Mis descansos = la litera de la cabina con su cortina · Aparcamientos = la señal azul de
+   aparcamiento con su poste · Restricciones = una señal redonda de prohibido. Solo aspecto. */
+body.ar #v-registro > h1.titulo-vista, body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab, body.ar #v-aparcar > h1.titulo-vista { margin-inline: 0; }
+/* Registro: ticket del tacógrafo */
+body.ar #v-registro > h1.titulo-vista { color: #1a1914; border-radius: 0; box-shadow: none; padding: 24px 18px 26px; min-height: 108px;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(0, 0, 0, .035) 9px 10px), #fbf8ef;
+  -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / 14px 8px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 15px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 14px 8px repeat-x;
+  mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / 14px 8px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 15px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 14px 8px repeat-x; }
+body.ar #v-registro > h1.titulo-vista::after { display: none; }
+body.ar #v-registro > h1.titulo-vista .ar-hic { background: #1a1914; color: #fbf8ef; }
+/* Mis incentivos: un billete, igual que el recuadro del total (Lorena: «que se vea con lo del euro que había, no lo quites»):
+   € de marca de agua, ondas y marco verde */
+body.ar #v-ganancias > .desc-cab { border-radius: 10px; color: #14300b;
+  background: url("billete-euro.svg") right center / auto 100% no-repeat, url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #d4e9bf);
+  border: 2px solid #5f8f3e; box-shadow: inset 0 0 0 4px rgba(238, 246, 228, .9), inset 0 0 0 5px rgba(63, 110, 39, .4); }
+body.ar #v-ganancias > .desc-cab::after { display: none; }
+body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .desc-idioma, body.ar #v-ganancias > .desc-cab .desc-idioma .icono { color: #14300b; }
+body.ar #v-ganancias > .desc-cab .ar-hic { background: #1b6340; color: #fff; }
+/* Mis descansos: la litera de noche, con la barra y la cortina a un lado */
+body.ar #v-descansos > .desc-cab { border-radius: 14px; color: #fff;
+  background: linear-gradient(#c9a86a, #8f7444) 0 0 / 100% 5px no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 64px), rgba(0, 0, 0, .35) calc(100% - 64px) calc(100% - 60px), transparent 0) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, #6d2638 0 7px, #8a3449 7px 12px, #521b2a 12px 16px) 100% 0 / 60px 100% no-repeat,
+    #18203a; }
+body.ar #v-descansos > .desc-cab::after { display: none; }
+/* Aparcamientos: señal azul de aparcamiento con su poste */
+body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista { overflow: visible; margin-bottom: 30px; border-radius: 12px; background: #1d5fb0; box-shadow: inset 0 0 0 5px #1d5fb0, inset 0 0 0 8px #fff; }
+body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista::after { left: auto; right: 22%; top: 100%; bottom: auto; width: 12px; height: 18px; z-index: -1;
+  background: linear-gradient(90deg, #7d8996, #d4dbe2 45%, #7d8996); }
+/* Restricciones: señal redonda de prohibido (blanca con el borde rojo) */
+body.ar.solo-restr #v-aparcar > h1.titulo-vista { border-radius: 999px; color: #1a1914; padding-inline: 26px; background: #fff; box-shadow: inset 0 0 0 8px #c8102e, 0 2px 6px rgba(0, 0, 0, .2); }
+body.ar.solo-restr #v-aparcar > h1.titulo-vista::after { display: none; }
+body.ar.solo-restr #v-aparcar > h1.titulo-vista .ar-hic { background: #c8102e; color: #fff; }
+body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab { flex-wrap: wrap; row-gap: 10px; }
+body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-descansos > .desc-cab .titulo-vista { flex: 1 1 12ch; overflow-wrap: normal; word-break: normal; hyphens: none; }
+body.ar #v-descansos > .desc-cab { padding-right: 76px; }
