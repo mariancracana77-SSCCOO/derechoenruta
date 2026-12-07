@@ -77,6 +77,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 286: atajos de Inicio
+- «Más»: todas las herramientas a la vista, agrupadas en franjas de color y con una línea que dice para qué sirve cada una (en español); los grupos se pueden cerrar y se recuerda.
+- Inicio: los atajos son ahora Restricciones, Registro del conductor, Mis documentos y Peso por ejes (en dos columnas). El simulador de carga sigue en «Más > Carga». Lo pidió Lorena.
+
 ## Versión 285: Inicio con «Mis incentivos» de protagonista y pantallas de dentro en el mismo idioma
 - Inicio: primero Mis incentivos (cifra de la semana que sube al entrar, barras de los 7 días, lo que la compone y un botón grande «Apuntar mi día»; sin nada apuntado, un paso a paso 1-2-3), después Mis descansos (barra de jornada) y Aparcamientos en mi ruta. Cabecera con tres botones: tamaño de letra (×1, ×1,3, ×1,6), más contraste y claro/oscuro.
 - Barra de abajo con el euro en el centro y elevado. «Más»: cada zona es una pieza con forma y color propios; la que abres ocupa todo el ancho.

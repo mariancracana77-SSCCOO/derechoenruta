@@ -46,8 +46,12 @@
   const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
 
   // Grupos abiertos (se recuerda en el móvil; por defecto, «En ruta»)
-  let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : []; })(); // v285: al entrar, las zonas se ven como piezas cerradas; la que abres se queda abierta
-  const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
+  // v286 (lo pidió Lorena: «tiene que verse todo claro»): al entrar se ven TODAS las herramientas, agrupadas y con una línea que dice para qué sirve cada una;
+  // se pueden cerrar grupos y se recuerda (clave nueva, para que nadie se quede con lo cerrado de antes)
+  let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos2"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : GRUPOS.map(y => y[0]).concat("sindicato"); })();
+  const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos2", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
+  const en_es = () => { try { return !localStorage.getItem("ccoo-mi-idioma"); } catch (_) { return true; } };
+  const frase = (h) => { const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,140}[.]/); return m ? m[0] : t.slice(0, 120); };
 
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
@@ -58,7 +62,7 @@
       const open = q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
         <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span><small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
-        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span>${esc(nombre(h))}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
+        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     }).join("");
     $("ar-nada").hidden = !q || hay > 0;
   }
