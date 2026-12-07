@@ -2290,3 +2290,22 @@ body.ar .bv-chispas i:nth-child(even) { background: #ffb300; }
 body.ar .bv-carga span { background: linear-gradient(90deg, #8ab4f8, #ffb300); }
 /* El logo ya no nace del camión: aparece desde el centro */
 body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(var(--bv-r) - 22%), transparent var(--bv-r)); mask: radial-gradient(circle at 50% 50%, #000 calc(var(--bv-r) - 22%), transparent var(--bv-r)); }
+
+/* v306 (Lorena: «que todas las herramientas tengan conexión»): avisos de lo que dice otra herramienta */
+.gan-cal-aviso, .gan-km-reg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--linea); background: var(--tarjeta, var(--card)); color: var(--ink, inherit); font-weight: 600; line-height: 1.4; }
+.gan-cal-aviso > span, .gan-km-reg > span { flex: 1 1 12em; min-width: 0; }
+.gan-cal-aviso .btn, .gan-km-reg .btn { min-height: 44px; }
+.gan-cal-aviso.gan-cal-fest { border-color: color-mix(in srgb, #e07b00 60%, var(--linea)); }
+.gan-cal-aviso.gan-cal-mio > .icono, .gan-km-reg > .icono { color: var(--acc, var(--rojo-ic)); width: 22px; height: 22px; flex: none; }
+.gan-km-reg[hidden] { display: none; }
+.desc-pausas-reg { margin: 8px 0; padding: 10px 12px; border-radius: 12px; border: 2px dashed var(--linea); line-height: 1.4; }
+.desc-pausas-reg p { margin: 0; }
+.desc-pausas-reg .desc-pausas-lista { margin-top: 4px; font-size: .95em; opacity: .85; }
+.desc-pausas-reg .desc-pausas-ok { display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-weight: 700; }
+.desc-pausas-reg .desc-pausas-ok .icono { color: #2e7d32; flex: none; margin-top: 2px; }
+:root[data-theme="dark"] .desc-pausas-reg .desc-pausas-ok .icono { color: #7fd18a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .desc-pausas-reg .desc-pausas-ok .icono { color: #7fd18a; } }
+.fe-a-desc { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 10px; text-decoration: none; }
+.gan-cal-aviso.gan-cal-fest > .icono { color: #c26200; width: 22px; height: 22px; flex: none; }
+:root[data-theme="dark"] .gan-cal-aviso.gan-cal-fest > .icono { color: #ffb35c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-cal-aviso.gan-cal-fest > .icono { color: #ffb35c; } }

@@ -219,7 +219,9 @@
     const ruta = r ? `${esc((r.desde && r.desde.nombre) || "")} → ${esc((r.hasta && r.hasta.nombre) || "")}` : "";
     const tit = `<b class="ar-apc-t">${esc(tr("Aparcamientos en mi ruta"))}</b>`;
     if (fuera) { c.innerHTML = `${tit}<span class="ar-gsub">${esc(tr("Sin conexión: se verá cuando vuelvas a tener cobertura."))}${r ? " " + esc(tr("Guardada:")) + " " + ruta : ""}</span>`; return; }
-    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Pon tu ruta y mira dónde parar."))}</span>`;
+    // v306: si la ruta guardada no es de hoy, se dice de qué día es (para no fiarse de una ruta vieja)
+    const vieja = r && Number.isFinite(u.t) && new Date(u.t).toDateString() !== new Date().toDateString() ? " (" + new Date(u.t).getDate() + "/" + (new Date(u.t).getMonth() + 1) + ")" : "";
+    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Pon tu ruta y mira dónde parar."))}</span>`;
   }
   // Mis incentivos es lo más usado: cifra grande de la semana, las barras de cada día y lo que la compone. Sin nada apuntado, un paso a paso.
   // el camión de la pestaña de Zona Conductores (el de Calsina Carré: remolque azul, cabina crema), para la carretera de los km de hoy
@@ -247,8 +249,9 @@
   const NOCHE = () => { const h = new Date().getHours(); return h >= 21 || h < 7; };
   const ESC_ULT = {}; // última escena pintada en cada sitio: la entrada marcha atrás solo se ve cuando cambia
   function estadoAhora() {
-    const reg = leeJSON("ccoo-registro");
-    const log = reg && Array.isArray(reg.log) ? reg.log.filter(x => x && x.k && Number.isFinite(x.s)).sort((a, b) => a.s - b.s) : [];
+    const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto"); // v306: también el Registro automático, si está encendido
+    const de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && x.k && Number.isFinite(x.s)) : [];
+    const log = de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
     const u = log[log.length - 1];
     if (u && Date.now() - u.s < 16 * H) {
       if (u.k === "c") return "conduce";

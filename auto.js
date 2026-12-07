@@ -46,7 +46,18 @@
     const u = ult();
     if (u && u.k === k) return;
     s = Math.min(Date.now(), Math.max(s, u ? u.s + 1000 : s));
-    st.log.push({ k, s }); guarda();
+    st.log.push({ k, s }); guarda(); avisaJornada();
+  }
+  // v306 (Lorena: «que todas las herramientas tengan conexión»): como el registro escrito (v305), si lo automático está
+  // trabajando, Mis descansos empieza la jornada a la hora en que se encendió (solo si allí no hay ninguna en marcha).
+  const TRABAJA = { c: 1, ca: 1, de: 1, o: 1, d: 1 };
+  function avisaJornada() {
+    const u = ult();
+    if (st.on && !st.pausa && u && TRABAJA[u.k] && Date.now() - u.s < 16 * 3600000) {
+      const ini = [...st.marcas].reverse().find(m => m.que === "inicio");
+      dispatchEvent(new CustomEvent("dr-trabajo", { detail: { k: u.k, s: u.s, ini: ini && ini.t <= u.s ? ini.t : u.s } }));
+    }
+    dispatchEvent(new Event("dr-sincro"));
   }
   function marca(que) {
     const f = window.RegistroRuta && window.RegistroRuta.ultimo(), m = { t: Date.now(), que };
@@ -171,4 +182,5 @@
   window.RegistroAuto = { relee, estado: () => JSON.parse(JSON.stringify(st)), posicion };
   // Al abrir la web con el modo encendido, la ruta sigue grabando (ruta.js lo mira con «ccoo-registro-auto»)
   pinta();
+  setTimeout(avisaJornada, 0);
 })();

@@ -302,6 +302,23 @@
       const c = limite < ahora ? "" : d.getTime() < lim0.getTime() ? "ok" : d.getTime() === lim0.getTime() ? "limite" : "";
       return `<i class="${c}">${esc(d.toLocaleDateString(LOC, { weekday: "short" }).replace(".", ""))}${c === "limite" ? `<small>${esc(hora(limite))}</small>` : ""}</i>`; }).join("")}</div>`;
   }
+  // v306 (Lorena: «que la info conecte»): las pausas que has apuntado hoy en el Registro del conductor, solo para verlas
+  // aquí (no se guarda nada en Mis descansos). Si una es de 3 h o más, vale como primera parte del descanso partido.
+  function pausasRegistro(ini, ahora) {
+    let log = [];
+    try { const g = JSON.parse(localStorage.getItem("ccoo-registro") || "null"); if (g && Array.isArray(g.log)) log = g.log.filter(x => x && x.k && Number.isFinite(+x.s)).map(x => ({ k: x.k, s: +x.s })).sort((a, b) => a.s - b.s); } catch (_) { return ""; }
+    const ps = [];
+    log.forEach((x, i) => {
+      if (x.k !== "r" || x.s < ini || x.s > ahora) return;
+      const sig = log[i + 1], fin = sig ? sig.s : ahora;
+      if (fin - x.s >= 60000) ps.push({ s: x.s, d: fin - x.s, abierta: !sig });
+    });
+    if (!ps.length) return "";
+    const tot = ps.reduce((a, p) => a + p.d, 0), larga = ps.some(p => p.d >= 3 * H);
+    return `<div class="desc-pausas-reg"><p><b>${esc(T(ps.length === 1 ? "Hoy, 1 pausa en el Registro: {t}" : "Hoy, {n} pausas en el Registro: {t} en total", { n: ps.length, t: falta(tot) }))}</b></p>
+      <p class="desc-pausas-lista">${ps.map(p => esc(T("a las {hora}: {t}", { hora: hora(p.s), t: falta(p.d) }) + (p.abierta ? " (" + T("ahora") + ")" : ""))).join(" · ")}</p>
+      ${larga ? `<p class="desc-pausas-ok">${icono("check", "p")}<span>${esc(T("Una de ellas es de 3 h o más: te vale como primera parte del descanso partido."))}</span></p>` : ""}</div>`;
+  }
   function pintaHoy(dd) {
     const h = DATOS.hoy, ahora = Date.now(), quedanRed = Math.max(0, 3 - dd.reducidosAhora);
     const red = `<p class="desc-red"><span class="desc-puntos">${[0, 1, 2].map(i => `<i class="${i < dd.reducidosAhora ? "usado" : ""}"></i>`).join("")}</span>${esc(T("Descansos diarios reducidos usados: {n} de 3 (hasta el próximo descanso semanal).", { n: Math.min(3, dd.reducidosAhora) }))}</p>`;
@@ -350,6 +367,7 @@
         return relojGrande(queda, queda < 0 ? T("Tenías que parar antes de las {hora}", { hora: hora(limActual) }) : T("Para el descanso antes de las {hora}", { hora: hora(limActual) }), H);
       })()}
       ${lineaDia(h.ini, ahora, ult, tramos)}
+      ${pausasRegistro(h.ini, ahora)}
       <div class="desc-chips">${chips.map(([c, t]) => `<span class="desc-chip ${c}">${esc(t)}</span>`).join("")}</div>
       ${h.doble ? "" : `<details class="desc-mas info-pleg"><summary>${icono("info", "p")}<span>${esc(T("¿Y el descanso partido?"))}</span>${icono("der", "p")}</summary><ul class="desc-limites">${lim[2]}</ul></details>`}
       ${h.doble ? "" : `<label class="check"><input type="checkbox" id="desc-hoy-partido" ${h.partido ? "checked" : ""}><span>${esc(T("Hoy hago el descanso partido (una parada de 3 h o más y 9 h al final)"))}</span></label>`}

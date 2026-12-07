@@ -15,6 +15,8 @@
 //
 // Cuentas sin pantalla en «FerryCuentas» (las prueba pruebas/ferry-v198.cjs). Sin nada en línea (CSP), textos con
 // esc(). Solo en español. Guarda lo escrito en localStorage «ccoo-ferry» (la misma clave de la v196).
+// v306 (Lorena: «que todas las herramientas tengan conexión»): con el descanso válido, un enlace a «Mis descansos» para
+// apuntarlo allí (esta calculadora no apunta nada: sirve también para planear un viaje que aún no has hecho).
 (function () {
   const TIPOS = [
     { id: "diario", n: "Diario normal (11 h)", h: 11, corte: true },
@@ -129,7 +131,7 @@
     $("fe-barra-caja").innerHTML = barra; // petición n.º 69: en el recuadro blanco, junto a los minutos
     const dudas = r.dudas.length ? `<p class="fe-duda">${r.dudas.map(esc).join(" ")}</p>` : "";
     $("fe-out").innerHTML = r.ok
-      ? `<div class="zc-ok fe-semaforo"><p class="fe-sem-t">Descanso válido</p><p>${esc(r.tipo.n)}: ${esc(hm(r.descanso))} de descanso.</p>${vuelve}${dudas}${pasos}</div>`
+      ? `<div class="zc-ok fe-semaforo"><p class="fe-sem-t">Descanso válido</p><p>${esc(r.tipo.n)}: ${esc(hm(r.descanso))} de descanso.</p>${vuelve}${dudas}${pasos}<a class="btn sec fe-a-desc" href="#descansos">Apuntarlo en «Mis descansos»</a></div>`
       : `<div class="zc-mal fe-semaforo"><p class="fe-sem-t">No vale así</p><ul>${r.fallos.map(f => `<li>${esc(f)}</li>`).join("")}</ul>${dudas}${pasos}</div>`;
     ultimo = [`Ferry y tren · ${r.tipo.n}`, r.ok ? "Descanso válido" : "No vale así", ...r.fallos, ...r.pasos.map(p => `${hora(p.desde)} a ${hora(p.hasta)}: ${p.q} (${hm(p.hasta - p.desde)})`), r.ok && !r.sinBarco ? `Puedes volver a conducir a las ${hora(r.vuelve)}` : "", "Orientativo (Reg. 561/2006, art. 9). Sigue lo que marque tu tacógrafo."].filter(Boolean).join("\n");
   }

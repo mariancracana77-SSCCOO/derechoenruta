@@ -68,23 +68,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Avisos",
-      "short_name": "Avisos",
-      "description": "Los últimos avisos de la Sección Sindical",
-      "url": "./index.html#avisos",
-      "icons": [
-        {
-          "src": "dr-icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Calendario",
-      "short_name": "Calendario",
-      "description": "Próximas fechas y reuniones",
-      "url": "./index.html#calendario",
+      "name": "Mis incentivos",
+      "short_name": "Incentivos",
+      "description": "Apunta las dietas y los km del día",
+      "url": "./index.html#ganancias",
       "icons": [
         {
           "src": "dr-icon-192.png",
@@ -107,10 +94,23 @@
       ]
     },
     {
-      "name": "Buzón anónimo",
-      "short_name": "Buzón",
-      "description": "Escribe una duda o queja sin dar tu nombre",
-      "url": "./index.html#buzon",
+      "name": "Registro del conductor",
+      "short_name": "Registro",
+      "description": "Apunta lo que haces: conducción, carga, pausa",
+      "url": "./index.html#registro",
+      "icons": [
+        {
+          "src": "dr-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Aparcamientos en mi ruta",
+      "short_name": "Aparcar",
+      "description": "Dónde parar en tu ruta",
+      "url": "./index.html#aparcar",
       "icons": [
         {
           "src": "dr-icon-192.png",

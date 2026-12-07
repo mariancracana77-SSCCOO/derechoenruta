@@ -77,6 +77,16 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 306
+- Conexiones entre herramientas (lo pidió Lorena: «que todas las herramientas tengan conexión»), sin tocar nada de lo guardado en el móvil:
+  - Mis descansos enseña las pausas apuntadas hoy en el Registro y avisa si una de 3 h o más vale para el descanso partido.
+  - Mis incentivos avisa de los festivos y de las vacaciones y días libres fijos de «Mi calendario», con botón «Marcar como libre».
+  - Pestaña «Km»: los km que da la ruta del Registro ese día, con botón para ponerlos si el concepto está vacío.
+  - Ferry y tren: enlace «Apuntarlo en Mis descansos» con el descanso válido.
+  - Inicio: la última ruta de Aparcar dice de qué día es si no es de hoy; el camión sigue también al Registro automático.
+  - El Registro automático avisa a Mis descansos al empezar a trabajar, como el escrito.
+- Accesos directos del icono (pulsación larga): Incentivos, Descansos, Registro y Aparcar (antes eran de CCOO).
+
 ## Versión 305
 - Registro y Mis descansos dicen lo mismo: si tocas Conducción (u otro trabajo) en el Registro, la jornada empieza sola en Mis descansos desde que empezaste a trabajar; «Termino la jornada» pone Descanso en el Registro y «Empiezo la jornada» pone «Otros trabajos» (solo si usas el Registro). El camión de Inicio, con la jornada en marcha y una pausa, sale parado en la gasolinera (no durmiendo).
 - «Avisos» con una campana arriba a la derecha (con un punto naranja hasta que se activan). Activados, se quita de arriba.
