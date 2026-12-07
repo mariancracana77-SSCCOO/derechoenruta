@@ -1,0 +1,29 @@
+# Diseño: lo que ha dicho Lorena (v285, 7/12/2026)
+
+Léelo antes de tocar el aspecto. Son sus palabras resumidas, no inventos.
+
+## Lo que quiere
+- App de 20 sobre 10: bonita, **nada genérica ni de aspecto «hecho por IA»**, cómoda y fácil de entender. Hay conductores mayores y poco tecnológicos, con prisa: tienen que **encontrar cada cosa al momento**.
+- **Más visual, menos números sueltos.** Gráficos y dibujos que se entiendan sin leer.
+- **Mis incentivos es el protagonista** (lo más usado). Debe verse arriba, con animaciones y guía en la app. En el inicio salen **los km de hoy** (con el camión de Calsina, el de la pestaña antigua de Zona Conductores).
+- **El camión se mueve**: en carretera si estás trabajando (carretera y colinas pasan); **en la gasolinera** (la del Comité, de noche con neón) si estás en descanso o sin jornada.
+- Descansos en **HORAS** (nunca euros): anillo/gráfico de la jornada que se llena, hora de descansar, «Te quedan 7 h 29».
+- **Armonía visual**: franjas de color con una **nota de papel** encima (le gustó), el mismo papel en las tres. Colores que **diferencien** cada cosa, pero pocos (azul, noche, petróleo y un naranja de acción). «No hace falta colorín colorado».
+- Creatividad: detalles y «pegatinas» con sentido del tema (sello Calsina Carré, perforación de albarán, señal P…), pero **ni muy simple ni muy lleno**.
+- **El modo web (PC) tiene que ser distinto y bonito**, no el móvil estirado, y **no todo azul** (la web del Comité es toda azul y está harta).
+- **No perder nada de Zona Conductores** (comidas, dietas, suplementos, km, peajes…): la interfaz puede cambiar, la información no. Lo de antes, «como estaba pero mejorado».
+- Que se **diferencie cada cosa** dentro de las pantallas: un conductor no encontraba cómo añadir los domingos (estaba bajo «Suplementos», sin destacar). Por eso en «Día» hay buscador e índice de grupos, y cada grupo es un bloque con su cabecera.
+
+## Lo que NO quiere
+- **Amarillo** (el del diseño B le parece feo). Solo el naranja de acción.
+- **Rayas de color a un lado** de los recuadros (avisos, tarjetas, filas): llevan borde completo.
+- Todo blanco y números («deprimente»); tarjetas blancas iguales con filete de color; chips.
+- Texturas, cartón, pegatinas torcidas, sombras de adorno, degradados brillantes, cajas negras sueltas (el camión sobre un recuadro negro «se ve como el culo»).
+- Demasiado contraste entre secciones (la etiqueta de cartón de Aparcamientos parecía un ticket de otro mundo).
+- Cinco o siete colores en el Inicio.
+- Un solo tono azul en todo (paleta del Comité).
+
+## Proceso que pidió
+- Usar **todas** las herramientas, skills, plugins y conectores disponibles; debates entre agentes con un **juez Fable**; mirar comodidad, comparación con otras apps, errores y tamaños de pantalla. Un debate final grande solo cuando el juez vea que puede ser definitivo (no hace falta unanimidad).
+- Hacer **copias de seguridad** por el camino (commits en la rama de trabajo; punto de vuelta de `main`: `36ffb90`, v284).
+- Publicar en `main` solo tras el juez y las pruebas, hasta las 10:00 (Madrid) del 7/12/2026.

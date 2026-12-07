@@ -993,3 +993,18 @@ body.ar .ar-inc .ar-ruta .esc { display: block; width: 100%; }
 .ar-sello { position: absolute; right: 14px; top: 16px; display: grid; place-items: center; align-content: center; width: 70px; height: 70px; border: 2px solid var(--c-inc); border-radius: 50%; outline: 1.5px solid var(--c-inc); outline-offset: -6px; color: var(--c-inc); transform: rotate(-12deg); opacity: .85; pointer-events: none; }
 .ar-sello b { font: 700 .9375rem/1 var(--fc); letter-spacing: .08em; text-transform: uppercase; }
 body.ar .ar-inc .ar-gtxt { padding-right: 82px; }
+/* textos de las notas: siempre tinta sobre papel (también de noche) */
+body.ar .ar-grande .ar-gtxt, body.ar .ar-grande .ar-gsub { color: var(--p-ink2); opacity: 1; }
+body.ar .ar-grande .ar-gcab ~ .ar-gdato .ar-gtxt { color: var(--p-ink2); }
+body.ar .ar-apc.sin-red .ar-gsub { color: #fff; }
+/* de noche en carretera: cielo oscuro, luna y colinas apagadas; el camión sigue andando */
+.esc-noche .esc-luna { position: absolute; right: 22px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #f1ecd2; box-shadow: inset -6px -2px 0 0 #0b2b4e; }
+.esc-noche .esc-lejos path { fill: #14343f; }
+.esc-noche .esc-camion { filter: drop-shadow(0 0 5px rgba(255, 244, 200, .45)); }
+.esc-noche.esc-vuela .esc-suelo { border-top-color: #3c4a63; }
+.esc-noche.esc-vuela .esc-linea { opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .esc-vuela .esc-lejos { animation: escLejos 16s linear infinite; }
+  .esc-vuela .esc-linea { animation: escLinea .45s linear infinite; }
+  .esc-vuela .esc-camion { animation: escBota .32s ease-in-out infinite alternate; }
+}

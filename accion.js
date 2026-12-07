@@ -210,7 +210,8 @@
     <path d="M84 56c4 0 5 3 5 8v6" fill="none" stroke="#06203f" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   function escena(parado) {
     if (parado) return `<span class="esc esc-noche" aria-hidden="true"><span class="esc-estrellas"></span>${GAS}<span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-quieto">${CAMION}</span></span>`;
-    return `<span class="esc esc-dia" aria-hidden="true"><span class="esc-sol"></span><span class="esc-lejos"><svg viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M0 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z"/><path d="M200 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z" transform="translate(400 0) scale(1 1)" style="transform:translateX(0)"/></svg></span><span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-rueda">${CAMION}</span></span>`;
+    const h = new Date().getHours(), noche = h >= 21 || h < 7;
+    return `<span class="esc ${noche ? "esc-noche esc-vuela" : "esc-dia"}" aria-hidden="true">${noche ? `<span class="esc-estrellas"></span><span class="esc-luna"></span>` : `<span class="esc-sol"></span>`}<span class="esc-lejos"><svg viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M0 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z"/></svg></span><span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-rueda">${CAMION}</span></span>`;
   }
   let cuentaFrame = 0;
   const numDe = (t) => { const n = parseFloat(String(t).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return Number.isFinite(n) ? n : 0; };
