@@ -601,8 +601,8 @@
   const kmTxt = (n) => n.toLocaleString(LOC, { maximumFractionDigits: 1 }) + " km";
   // v171: las cajas de kilómetros. Sin km Catalunya, como siempre (una cifra); con ellos, pagados, Catalunya y la suma.
   const kmCaja = (ds, txtTodo, txtSuma) => { const tot = kmDe(ds), cat = kmDe(ds, "cat"); if (!tot) return "";
-if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(txtTodo)}</span></div>`;
-    return `<div class="gan-km-mes"><b>${esc(kmTxt(kmDe(ds, "pag")))}</b><span>${esc(T("Km pagados"))}</span></div><div class="gan-km-mes gan-km-cat"><b>${esc(kmTxt(cat))}</b><span>${esc(T("{c} (a 0 €)", { c: nombreCat() }))}</span></div><div class="gan-km-mes gan-km-suma-c"><b>${esc(kmTxt(tot))}</b><span>${esc(txtSuma)}</span></div>`; };
+if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><span>${esc(txtTodo)}</span></div>`;
+    return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(kmDe(ds, "pag")))}</b><span>${esc(T("Km pagados"))}</span></div><div class="gan-km-mes gan-km-cat"><b>${esc(kmTxt(cat))}</b><span>${esc(T("{c} (a 0 €)", { c: nombreCat() }))}</span></div><div class="gan-km-mes gan-km-suma-c"><b>${esc(kmTxt(tot))}</b><span>${esc(txtSuma)}</span></div>`; };
   // v232 (lo pidió Lorena, 28/11/2026): pestaña «Km». Se apuntan los km de cada día y se ven los de ese día, la semana
   // y el mes (se van sumando cada día), con su dinero aparte. Cuenta todos los «por km» que no estén escondidos.
   const kmLista = () => TARIFAS.filter(t => esKm(t) && !DATOS.oculto[t.id]);
