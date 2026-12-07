@@ -1239,3 +1239,34 @@ body.ar #desc-estado .desc-cuenta-num { font-size: clamp(2.5rem, 12vw, 3.5rem); 
 #v-registro .rg-al.rg-er, #v-registro .rg-ruta-estado.rg-er { border: 2px solid var(--rojo); }
 #v-registro .rg-al.rg-wa, #v-registro .rg-auto-estado.rg-wa { border: 2px solid var(--ambar); }
 #v-registro .rg-al.rg-ok, #v-registro .rg-ruta-estado.rg-ok, #v-registro .rg-auto-estado.rg-ok { border: 2px solid var(--verde); }
+/* v289 · Registro «color = actividad» (frontend-design): el recuadro de lo que haces ahora es un cartel de carretera del
+   color de la actividad, con el filete blanco interior de las señales; los botones llevan el tono de su actividad y el
+   pulsado se pinta entero. Los mismos colores que los recuadros de abajo, la barra del reparto y la barra de 24 h. */
+#v-registro .rg-ahora { --tono: var(--card); --letra: var(--ink); border: 0; border-radius: 18px; background: var(--tono); color: var(--letra);
+  box-shadow: inset 0 0 0 2px var(--line); padding: 18px 16px 16px; }
+#v-registro .rg-ahora.rg-c { --tono: var(--act-c); --letra: #fff; }
+#v-registro .rg-ahora.rg-o { --tono: var(--act-o); --letra: var(--act-o-tx); }
+#v-registro .rg-ahora.rg-d { --tono: var(--act-d); --letra: #fff; }
+#v-registro .rg-ahora.rg-r { --tono: var(--act-r); --letra: #fff; }
+#v-registro .rg-ahora:is(.rg-c, .rg-o, .rg-d, .rg-r) { box-shadow: inset 0 0 0 5px var(--tono), inset 0 0 0 8px color-mix(in srgb, var(--letra) 85%, transparent); }
+#v-registro .rg-ahora:is(.rg-c, .rg-o, .rg-d, .rg-r) :is(.rg-que, .rg-tiempo, .rg-desde, .zc-pista) { color: var(--letra); }
+#v-registro .rg-ahora .rg-tiempo { font: 800 clamp(3rem, 16vw, 4.5rem)/1.05 var(--fa); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+#v-registro .rg-ahora .rg-desde { font-weight: 700; opacity: .95; }
+#v-registro .rg-ahora:is(.rg-c, .rg-o, .rg-d, .rg-r) .rg-parar { background: var(--card); color: var(--ink); border: 0; }
+#v-registro .rg-ahora:is(.rg-c, .rg-o, .rg-d, .rg-r) .btn.sec { background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink); border-color: transparent; }
+#v-registro .rg-ahora.rg-x { box-shadow: inset 0 0 0 3px var(--line); outline: 3px dashed var(--line); outline-offset: -9px; }
+/* teclas de actividad: el tono de cada una, sin recuadros blancos iguales */
+#v-registro .rg-b { --tono: var(--act-c); --letra: #fff; border: 2px solid color-mix(in srgb, var(--tono) 60%, transparent);
+  background: color-mix(in srgb, var(--tono) 13%, var(--card)); color: var(--ink); border-radius: 16px; }
+#v-registro .rg-b .icono { color: var(--tono); width: 34px; height: 34px; }
+#v-registro .rg-b.rg-o { --tono: var(--act-o); --letra: var(--act-o-tx); }
+#v-registro .rg-b.rg-d { --tono: var(--act-d); }
+#v-registro .rg-b.rg-r { --tono: var(--act-r); }
+#v-registro .rg-b.on { background: var(--tono); border-color: var(--tono); color: var(--letra); }
+#v-registro .rg-b.on .icono { color: var(--letra); }
+#v-registro .rg-b:active { transform: scale(.97); }
+@media (prefers-reduced-motion: no-preference) { #v-registro .rg-b { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); } }
+#v-registro .rg-rapido-b.rg-r { background: var(--act-r); border-radius: 16px; }
+#v-registro .rg-bs.rg-c { background: var(--act-c); } #v-registro .rg-bs.rg-o { background: var(--act-o); }
+#v-registro .rg-bs.rg-d { background: var(--act-d); } #v-registro .rg-bs.rg-r { background: var(--act-r); }
+#v-registro .rg-b.rg-o:not(.on) .icono { color: color-mix(in srgb, var(--act-o) 50%, var(--ink)); }
