@@ -2,6 +2,24 @@
   "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
   "versiones": [
     {
+      "v": 308,
+      "fecha": "2026-12-07",
+      "titulo": "Calendario más claro y contador sin robots",
+      "cambios": [
+        {
+          "que": "«Normativa importante» sale abierta en «Más» para que la vean también quienes ya tenían la app.",
+          "ver": "mas"
+        },
+        {
+          "que": "En «Mi calendario», el día de hoy dice «HOY», «Ir a hoy» solo sale cuando estás en otro mes y «Lo que viene» va por meses, con los 8 primeros y un botón «Ver todo».",
+          "ver": "micalendario"
+        },
+        {
+          "que": "El contador de visitas del panel ya no cuenta robots ni programas: solo móviles de personas que tocan la pantalla."
+        }
+      ]
+    },
+    {
       "v": 307,
       "fecha": "2026-12-07",
       "titulo": "Normativa importante, foro y avisos solo de la app",

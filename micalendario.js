@@ -131,6 +131,7 @@
   }
 
   let MESES = MESES_ES, DIAS = DIAS_ES, DSEM = DSEM_ES, DE = " de ";
+  let proxTodo = false;
   function pinta() {
     const ro = RO(); MESES = ro ? MESES_RO : MESES_ES; DIAS = ro ? DIAS_RO : DIAS_ES; DSEM = ro ? DSEM_RO : DSEM_ES; DE = ro ? " " : " de ";
     const y = mes.getFullYear(), m = mes.getMonth(), hoy = hoyISO();
@@ -155,7 +156,7 @@
       const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [], va = enVac(f, mio), li = !va && mio.libres.includes(dow);
       const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (va ? ", " + (RO() ? "concediu" : "vacaciones") : "") + (li ? ", " + (RO() ? "zi liberă" : "día libre") : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
       h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe ? " fest fiesta" : dow === 0 && !ver ? " fest" : ""}${va ? " mc-vac" : ""}${li ? " mc-libre" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
-        <span class="n">${d.getDate()}</span>${fe ? `<span class="mc-fiesta" aria-hidden="true">${ES(RO() ? "Liber" : "Fiesta")}</span>` : va ? `<span class="mc-fiesta mc-fiesta-vac" aria-hidden="true">${ES(RO() ? "Concediu" : "Vacac.")}</span>` : li ? `<span class="mc-fiesta mc-fiesta-libre" aria-hidden="true">${ES(RO() ? "Liber" : "Libre")}</span>` : ""}${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => ES(x.p)).join(" ")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
+        <span class="n">${d.getDate()}</span>${fe ? `<span class="mc-fiesta" aria-hidden="true">${ES(RO() ? "Liber" : "Fiesta")}</span>` : va ? `<span class="mc-fiesta mc-fiesta-vac" aria-hidden="true">${ES(RO() ? "Concediu" : "Vacac.")}</span>` : li ? `<span class="mc-fiesta mc-fiesta-libre" aria-hidden="true">${ES(RO() ? "Liber" : "Libre")}</span>` : f === hoy ? `<span class="mc-fiesta mc-fiesta-hoy" aria-hidden="true">${ES(RO() ? "Azi" : "Hoy")}</span>` : ""}${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => ES(x.p)).join(" ")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
     $("mc-dias").innerHTML = h;
     pintaDia(fest, sin, fuera);
@@ -199,9 +200,14 @@
     leeMio().vac.filter(v => v.h >= hoy && v.d <= lim).forEach(v => { const dd = deISO(v.h); l.push({ f: v.d < hoy ? hoy : v.d, t: (RO() ? "Concediu până la " : "Vacaciones hasta el ") + dd.getDate() + DE + MESES[dd.getMonth()], k: "mio" }); });
     if (ver) { const k = ver; for (let i = l.length - 1; i >= 0; i--) if (l[i].k !== k) l.splice(i, 1); }
     l.sort((a, b) => (a.f + (a.h || "")).localeCompare(b.f + (b.h || "")));
-    $("mc-prox").innerHTML = l.length ? l.slice(0, 12).map(x => { const d = deISO(x.f);
-      return `<button type="button" class="mc-pfila mc-p-${x.k}" data-mc-ir="${x.f}"><span class="mc-pdia"><b>${d.getDate()}</b><small>${ES(MESES[d.getMonth()].slice(0, 3))}</small></span>
-        ${x.k === "sind" ? `<span class="mc-plogo">${logo("")}</span>` : `<span class="mc-pmarca" aria-hidden="true"></span>`}<span class="mc-ptxt"><small>${x.k === "mio" ? ES(RO() ? "Concediul meu" : "Mis vacaciones") : L(x.k === "fest" || x.k === "fuera" ? "Festivo" : x.k === "sind" ? "Sindicato" : "Mi recordatorio")}${x.h ? " · " + ES(x.h) : ""}</small><b>${ES(x.t)}</b></span></button>`; }).join("")
+    // v308 (Lorena: «mejorar un poco el diseño del calendario»): «Ir a hoy» solo si estás en otro mes, y «Lo que viene» por meses,
+    // con los 8 primeros y un botón para ver el resto (antes salía una lista larga sin separar)
+    const ahora = new Date(); $("mc-hoy").hidden = mes.getFullYear() === ahora.getFullYear() && mes.getMonth() === ahora.getMonth();
+    let mesAnt = -1;
+    const vis = proxTodo ? l.slice(0, 40) : l.slice(0, 8);
+    $("mc-prox").innerHTML = l.length ? vis.map(x => { const d = deISO(x.f), cab = d.getMonth() !== mesAnt ? `<h3 class="mc-pmes">${ES(MESES[d.getMonth()].charAt(0).toUpperCase() + MESES[d.getMonth()].slice(1))}</h3>` : ""; mesAnt = d.getMonth();
+      return cab + `<button type="button" class="mc-pfila mc-p-${x.k}" data-mc-ir="${x.f}"><span class="mc-pdia"><b>${d.getDate()}</b><small>${ES(MESES[d.getMonth()].slice(0, 3))}</small></span>
+        ${x.k === "sind" ? `<span class="mc-plogo">${logo("")}</span>` : `<span class="mc-pmarca" aria-hidden="true"></span>`}<span class="mc-ptxt"><small>${x.k === "mio" ? ES(RO() ? "Concediul meu" : "Mis vacaciones") : L(x.k === "fest" || x.k === "fuera" ? "Festivo" : x.k === "sind" ? "Sindicato" : "Mi recordatorio")}${x.h ? " · " + ES(x.h) : ""}</small><b>${ES(x.t)}</b></span></button>`; }).join("") + (l.length > 8 ? `<button type="button" class="btn sec mc-pmas" data-mc-prox-todo>${ES(proxTodo ? (RO() ? "Arată mai puțin" : "Ver menos") : (RO() ? "Vezi tot (" + Math.min(l.length, 40) + ")" : "Ver todo (" + Math.min(l.length, 40) + ")"))}</button>` : "")
       : `<p class="mc-nada">${ES(L("Nada en los próximos dos meses."))}</p>`;
   }
 
@@ -247,6 +253,7 @@
     if (t.dataset.mcVacSi != null) { const m = leeMio(); m.vac.splice(+t.dataset.mcVacSi, 1); guardaMio(m); vacBorra = null; pinta(); return; }
     if (t.dataset.mcVer != null) { ver = t.dataset.mcVer; borrando = null; pinta(); return; }
     if (t.id === "mc-ant" || t.id === "mc-sig") { mes = new Date(mes.getFullYear(), mes.getMonth() + (t.id === "mc-ant" ? -1 : 1), 1); pinta(); return; }
+    if (t.dataset && t.dataset.mcProxTodo !== undefined) { proxTodo = !proxTodo; pinta(); return; }
     if (t.id === "mc-hoy") { const h = new Date(); mes = new Date(h.getFullYear(), h.getMonth(), 1); sel = hoyISO(); borrando = null; pinta(); return; }
     if (t.dataset.mcDia || t.dataset.mcIr) {
       sel = t.dataset.mcDia || t.dataset.mcIr; borrando = null; const d = deISO(sel);

@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 308
+- «Normativa importante» sale abierta en «Más» la primera vez a quien ya tenía la app (clave nueva `ccoo-mas-normativa`; la lista de grupos guardada no se toca).
+- Contador de móviles reales sin robots: no cuenta navegadores automáticos (`navigator.webdriver`) ni robots que se presentan como tales, y solo cuenta cuando una persona toca la pantalla o una tecla (`ES_BOT`, `cuandoPersona` en `app.js`). Sin cambios en la base de datos.
+- Mi calendario: «HOY» escrito en el día de hoy, «Ir a hoy» solo cuando estás en otro mes, «Lo que viene» separado por meses con los 8 primeros y «Ver todo», y en oscuro el día elegido se lee bien.
+
 ## Versión 307
 - Avisos separados (lo pidió Lorena: «que los avisos lleguen de manera diferente»): la app se apunta con `suscribir_push_descansos` (`push_subs.sindicato = false`) y ya no recibe los comunicados del sindicato. `notificar` manda la normativa solo a Derecho en Ruta y sin Telegram.
 - «Normativa importante» (en «Más»): tabla `dr_normativa` (publicada por el padre desde el panel con «Publicar normativa», con aviso opcional al móvil), `normativa.js`, filtro por tema (clave nueva `ccoo-normativa-tema`).

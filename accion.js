@@ -62,6 +62,9 @@
   // v286 (lo pidió Lorena: «tiene que verse todo claro»): al entrar se ven TODAS las herramientas, agrupadas y con una línea que dice para qué sirve cada una;
   // se pueden cerrar grupos y se recuerda (clave nueva, para que nadie se quede con lo cerrado de antes)
   let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos2"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : GRUPOS.map(y => y[0]).concat("sindicato"); })();
+  // v308 (Lorena: «mete eso»): quien ya tenía la app ve «Normativa importante» abierta la primera vez. Solo se recuerda con una clave
+  // NUEVA («ccoo-mas-normativa»); la lista guardada de siempre no se toca hasta que el conductor abra o cierre un grupo, como antes.
+  try { if (!localStorage.getItem("ccoo-mas-normativa")) { if (!abiertos.includes("normativa")) abiertos = abiertos.concat("normativa"); localStorage.setItem("ccoo-mas-normativa", "1"); } } catch (_) { /* sin almacenamiento: no pasa nada */ }
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos2", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
   const en_es = () => { try { return !localStorage.getItem("ccoo-mi-idioma"); } catch (_) { return true; } };
   const FRASE_FIJA = { avisos: "Lo importante que se publica para los conductores, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };

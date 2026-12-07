@@ -6,6 +6,15 @@ const estado = { catAviso: "Todos", catConv: "Todos", tipoActa: "Todos", catDoc:
 
 // En el navegador con la sesión del panel abierta no se cuentan visitas ni lecturas (las pruebas del administrador no inflan las cifras)
 const ES_ADMIN = (() => { try { return Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (_) { return false; } })();
+// v308 (Lorena: «contador de móviles reales sin bots»): no cuenta navegadores automáticos ni robots que se presentan como tales,
+// y solo cuenta cuando una persona toca la pantalla o una tecla (los robots que abren la página no lo hacen). Hasta entonces, se espera.
+const ES_BOT = (() => { try { return navigator.webdriver === true || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternal|whatsapp|telegram|discord|embedly|bingpreview|google-|mediapartners|ahrefs|semrush|yandex|petal|bytespider|gptbot|claude|perplexity/i.test(navigator.userAgent || ""); } catch (_) { return false; } })();
+let PERSONA = false; const AL_TOCAR = [];
+const cuandoPersona = (f) => { if (ES_BOT) return; if (PERSONA) f(); else AL_TOCAR.push(f); };
+["pointerdown", "touchstart", "keydown"].forEach(ev => addEventListener(ev, function marca(e) {
+  if (e.isTrusted === false || PERSONA) return;
+  PERSONA = true; AL_TOCAR.splice(0).forEach(f => { try { f(); } catch (_) { /* */ } });
+}, { passive: true, capture: true }));
 
 // ---------- Iconos fijos ----------
 document.querySelectorAll("[data-i]").forEach(el => el.outerHTML = icono(el.dataset.i));
@@ -1730,7 +1739,8 @@ $("buscar-todo").oninput = () => { estadoBusca.abiertos = {}; clearTimeout(tBusc
 // ---------- Estadísticas anónimas: secciones visitadas y lo que se lee ----------
 // Solo se suma 1 en el servidor; aquí se recuerda (en esta visita) qué se ha contado ya, para no contarlo dos veces.
 function contarUnaVez(clave, enviar) {
-  if (ES_ADMIN) return;
+  if (ES_ADMIN || ES_BOT) return;
+  if (!PERSONA) return cuandoPersona(() => contarUnaVez(clave, enviar));
   try {
     const hechos = JSON.parse(sessionStorage.getItem("ccoo-contado") || "[]");
     if (hechos.includes(clave)) return;
@@ -1755,7 +1765,7 @@ document.addEventListener("click", (ev) => { const a = ev.target.closest("[data-
 // Solo suma 1 a las visitas del día, y 1 a «móviles distintos» la primera vez de hoy, de esta semana y de este mes en este móvil.
 // No se guarda nada que identifique a nadie: ni IP, ni nombres, ni un identificador del móvil.
 // En el navegador donde está abierta la sesión del panel no se cuenta nada (ES_ADMIN, arriba del todo).
-(function contarVisita() {
+cuandoPersona(function contarVisita() {
   if (ES_ADMIN) return;
   const primera = (prefijo, clave) => { // true solo la primera vez de ese día/semana/mes en este móvil
     if (localStorage.getItem(clave)) return false;
@@ -1773,4 +1783,4 @@ document.addEventListener("click", (ev) => { const a = ev.target.closest("[data-
     if (primera("ccoo-sem-", "ccoo-sem-" + isoDe(lunes))) sb.rpc("contar_movil", { p_tipo: "semana" }).then(() => {}, () => {});
     if (primera("ccoo-mes-", "ccoo-mes-" + hoyISO().slice(0, 7))) sb.rpc("contar_movil", { p_tipo: "mes" }).then(() => {}, () => {});
   } catch (_) { sb.rpc("contar_visita", { p_nuevo: false }).then(() => {}, () => {}); }
-})();
+});

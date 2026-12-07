@@ -2351,3 +2351,13 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 .ar .foro-motivos { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
 .ar .foro-responde { margin-top: 14px; }
 .ar .foro-responde textarea, .ar #foro-form textarea, .ar #foro-form input, .ar #foro-form select { width: 100%; font-size: 1.05rem; }
+/* v308 (Lorena: «mejorar un poco el diseño del calendario»): «HOY» escrito en el día de hoy, «Lo que viene» separado por meses y «Ver todo» */
+.mc-dia .mc-fiesta-hoy { color: var(--mc-azul); }
+.mc-dia.sel .mc-fiesta-hoy { color: #fff; }
+.mc-pmes { margin: 10px 0 0; font-size: 1rem; font-weight: 800; color: var(--suave); }
+.mc-pmes:first-child { margin-top: 0; }
+.mc-pmas { justify-self: start; margin-top: 4px; }
+.mc-hoybtn[hidden] { display: none; }
+/* en oscuro el día elegido es azul claro: su número y su palabra (HOY, FIESTA…) en oscuro para que se lean */
+:root[data-theme="dark"] .mc-dia.sel .n, :root[data-theme="dark"] .mc-dia.sel .mc-fiesta { color: #0d1b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel .n, :root:not([data-theme="light"]) .mc-dia.sel .mc-fiesta { color: #0d1b2d; } }
