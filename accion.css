@@ -1995,3 +1995,14 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
 .gd-pant:has(.gd-col) { gap: 5px; padding: 6px 8px; justify-content: flex-start; }
 .gd-col small { font-size: .75rem; } .gd-col b { font-size: 1rem; }
 .gd-cuentakm.gd-col { background-position: 0 0; }
+/* v299 (el padre de Lorena: le gustan los dibujos, pero sin los bordes que «se ven de mala calidad»; Lorena: «bordes limpios
+   como lo de Compañeros»): vuelven los dibujos de dib/ como franja abajo y fuera los marcos de madera, cartón y corcho;
+   cada tarjeta queda con un borde liso y redondeado y solo su detalle de fuera (pinza, cinta, palé, chinchetas). El título
+   siempre entero y el número sin pisarlo. */
+body.ar #ar-grupos .ar-grupo:not(.abierto) h2 button { padding-bottom: 92px !important; }
+body.ar #ar-grupos .ar-grupo:is(.z-carga, .z-trabajo, .z-sindicato) h2 button::after { content: none; }
+body.ar #ar-grupos .ar-grupo:is(.z-carga, .z-trabajo, .z-sindicato) h2 button { border-radius: 18px !important; box-shadow: 0 2px 6px rgba(0, 0, 0, .18) !important; }
+body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 small { top: 12px; right: 12px; }
+body.ar #ar-grupos .ar-grupo h2 button > span { overflow-wrap: normal; word-break: normal; hyphens: none; padding-right: 44px; }
+body.ar #ar-grupos .ar-grupo.abierto h2 button > span { padding-right: 0; }
+body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-bottom: 18px !important; }

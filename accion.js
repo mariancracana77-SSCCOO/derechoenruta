@@ -58,8 +58,9 @@
   const FRASE_FIJA = { avisos: "Lo que publica la Sección Sindical, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
   const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,200}[.]/); if (m) return m[0]; if (t.length <= 200) return t; const c = t.slice(0, 200); return c.slice(0, Math.max(c.lastIndexOf(", "), c.lastIndexOf(" "))) + "…"; };
 
-  // v297 (el padre de Lorena: «demasiados detalles, la imagen de dentro sobra, la forma y el color ya van bien»): los grupos
-  // de «Más» ya no llevan dibujo dentro; solo la forma de su objeto y su color (accion.css). Los dibujos siguen en dib/.
+  // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los
+  // dibujos de Figma (carpeta dib/) en los grupos que lo tienen. Solo adorno (alt vacío).
+  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
@@ -68,7 +69,7 @@
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
       const open = q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
-        <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span><small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
+        <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     }).join("");
     $("ar-nada").hidden = !q || hay > 0;
