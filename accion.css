@@ -1008,3 +1008,66 @@ body.ar .ar-apc.sin-red .ar-gsub { color: #fff; }
   .esc-vuela .esc-linea { animation: escLinea .45s linear infinite; }
   .esc-vuela .esc-camion { animation: escBota .32s ease-in-out infinite alternate; }
 }
+
+/* ====== v285g: las pantallas de dentro hablan el mismo idioma que Inicio (franja de color + nota de papel) ======
+   Tres familias de color (azul, noche, petróleo) + el naranja de acción. Cada herramienta lleva la franja de su familia;
+   lo que se diferencia es el icono, el título y el grupo, no un arcoíris. Solo aspecto: ninguna función cambia. */
+body { --zb: var(--c-inc); }
+body[data-zona="ruta"], body[data-zona="enruta"], body[data-zona="companeros"] { --zb: var(--c-apc); }
+body[data-zona="trabajo"], body[data-zona="aprender"], body[data-zona="sindicato"] { --zb: var(--c-des); }
+body[data-zona="carga"], body[data-zona="convenio"] { --zb: var(--c-inc); }
+body[data-vista="descansos"] { --zb: var(--c-des); } body[data-vista="aparcar"] { --zb: var(--c-apc); } body[data-vista="ganancias"], body[data-vista="guia"] { --zb: var(--c-inc); }
+body.ar .vista > h1.titulo-vista, body.ar #v-guia > .ar-tit, body.ar #v-descansos > .desc-cab, body.ar #v-ganancias > .desc-cab {
+  background: var(--zb); border-radius: 0 0 22px 22px; margin-inline: -14px; padding-inline: 18px; box-shadow: none; color: #fff; }
+body.ar .vista > h1.titulo-vista::before, body.ar #v-guia > .ar-tit::before, body.ar #v-descansos > .desc-cab::before, body.ar #v-ganancias > .desc-cab::before { display: none; }
+body.ar .vista > h1.titulo-vista::after, body.ar #v-guia > .ar-tit::after, body.ar #v-descansos > .desc-cab::after, body.ar #v-ganancias > .desc-cab::after {
+  background: repeating-linear-gradient(90deg, var(--papel) 0 16px, transparent 16px 30px) center / 100% 3px no-repeat, rgba(0, 0, 0, .22); }
+body.ar .ar-hic { background: var(--papel); color: var(--zb); box-shadow: none; }
+/* notas de papel: el aviso de «solo es una ayuda», las guías y los cuadros de texto */
+body.ar .aviso-oficial { background: var(--papel); color: var(--p-ink); border: 0; border-radius: 14px; }
+body.ar .aviso-oficial .icono { color: var(--zb); }
+body.ar .aviso-oficial a { color: var(--zb); }
+body.ar .desc-guia { background: var(--card); border: 2px solid var(--line); border-radius: 14px; }
+body.ar .desc-guia > summary { color: var(--ink); font-weight: 800; }
+body.ar .desc-guia > summary .icono { color: var(--zb); }
+/* Mis descansos: la cuenta atrás en la franja «noche», sin degradados */
+body.ar .desc-cuenta { background: var(--c-des); border-radius: 18px; box-shadow: none; }
+body.ar .desc-cuenta.pronto { background: var(--c-ocre); } body.ar .desc-cuenta.tarde { background: var(--c-rojo); }
+/* botón de acción principal: el naranja (el mismo que en Inicio) */
+body.ar .vista .btn:not(.sec):not(.ter):not(.peligro):not(.mini) { background: var(--acc); color: #1a0f00; border: 0; border-radius: 14px; font-weight: 800; box-shadow: none; }
+body.ar .vista .btn:not(.sec):not(.ter):not(.peligro):not(.mini):active { transform: scale(.98); }
+/* pestañas interiores: el subrayado en el color de la franja */
+body.ar .desc-tabs button.activa, body.ar .zc-tabs button.activa { color: var(--zb); border-bottom-color: var(--zb); }
+:root[data-theme="dark"] body.ar .desc-tabs button.activa, :root[data-theme="dark"] body.ar .zc-tabs button.activa { color: #fff; border-bottom-color: var(--acc); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .desc-tabs button.activa, :root:not([data-theme="light"]) body.ar .zc-tabs button.activa { color: #fff; border-bottom-color: var(--acc); } }
+/* Mis incentivos > Día: cada grupo es un bloque con su cabecera; las casillas, grandes */
+body.ar .gan-grupo:not([class*="z-"]) { border: 2px solid var(--c-inc); border-radius: 14px; padding: 0 12px 8px; margin-block: 14px; overflow: hidden; }
+body.ar .gan-grupo:not([class*="z-"]) > h3 { margin: 0 -12px 8px; padding: 10px 14px; background: var(--c-inc); color: #fff; font: 800 1.2rem/1.2 var(--fa); }
+body.ar .gan-grupo.z-nac, body.ar .gan-grupo.z-int, body.ar .gan-grupo.z-gb { border-radius: 14px; }
+body.ar .gan-fila input[type="checkbox"] { width: 30px; height: 30px; accent-color: var(--c-inc); }
+body.ar .gan-indice button { border: 2px solid var(--c-inc); color: var(--c-inc); background: var(--card); border-radius: 999px; font-weight: 700; }
+/* Más: siete herramientas, tres colores. Se distinguen por el icono y el título */
+body.ar #ar-grupos .ar-grupo h2 button { border: 0 !important; border-radius: 16px !important; box-shadow: none !important; background: var(--zc) !important; color: #fff !important; padding-left: 14px !important; }
+body.ar .ar-grupo.z-enruta, body.ar .ar-grupo.z-ruta, body.ar .ar-grupo.z-companeros { --zc: var(--c-apc); --zi: var(--papel); }
+body.ar .ar-grupo.z-trabajo, body.ar .ar-grupo.z-aprender, body.ar .ar-grupo.z-sindicato { --zc: var(--c-des); --zi: var(--papel); }
+body.ar .ar-grupo.z-carga, body.ar .ar-grupo.z-convenio { --zc: var(--c-inc); --zi: var(--papel); }
+body.ar .ar-grupo[class*="z-"] h2 button > .icono:first-child { color: var(--papel) !important; }
+body.ar .ar-grupo.abierto h2 button { border-radius: 16px 16px 0 0 !important; }
+body.ar .ar-grupo .ar-gl { background: var(--papel); color: var(--p-ink); border: 0 !important; border-radius: 0 0 16px 16px; }
+body.ar .ar-grupo .ar-gl a, body.ar .ar-grupo .ar-gl a span { color: var(--p-ink); }
+body.ar .ar-grupo[class*="z-"] .ar-gl a .icono:first-child { color: var(--zc) !important; }
+body.ar .ar-guia { background: var(--papel); color: var(--p-ink); border: 2px solid var(--c-des); border-radius: 14px; }
+/* Del sindicato: lo que se había quedado escondido en Inicio (aviso destacado, cuenta atrás, encuesta, próximas paradas, lo último) */
+body.ar #v-inicio .portada { display: block !important; margin-top: 18px; }
+body.ar .ar-nov-tit { display: block; margin: 0 0 10px; font: 800 1.35rem/1.2 var(--fa); color: var(--ink); }
+body.ar #v-inicio .portada .buscar-portada, body.ar #v-inicio .portada .sabias, body.ar #v-inicio .portada .ir-a, body.ar #v-inicio .portada .web-mapa, body.ar #v-inicio .portada .banda-app, body.ar #v-inicio .portada .intro-tablon { display: none !important; }
+body.ar #v-inicio .portada .zona-rotulo { margin: 0 0 12px; padding: 12px; border-radius: 16px; background: var(--c-des); }
+body.ar #v-inicio .portada-lateral { display: block; margin: 0 0 12px; }
+body.ar #v-inicio .portada .paradas, body.ar #v-inicio .portada .lo-ultimo { margin-bottom: 12px; }
+@media (min-width: 900px) { body.ar #v-inicio .portada { grid-column: 1 / -1; } }
+/* v285g: nada de amarillo; el naranja de acción es el único color vivo */
+:root, body.ar { --amar: var(--acc, #ff7a1f); --amar-tx: #1a0f00; }
+body.ar .recupera-caja { background: var(--papel); color: var(--p-ink); border: 0; border-radius: 14px; }
+body.ar .recupera-caja h2, body.ar .recupera-caja p, body.ar .recupera-caja li { color: var(--p-ink); }
+body.ar .recupera-caja a { color: var(--zb); }
+body.ar .recupera-caja h2 .icono, body.ar .recupera-caja summary .icono { color: var(--zb); }

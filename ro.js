@@ -42,7 +42,7 @@
     "Buscar herramienta": "Caută un instrument", "No hay ninguna herramienta con ese nombre.": "Nu există niciun instrument cu acest nume.",
     "Buscar en toda la app": "Caută în toată aplicația",
     "En ruta": "Pe drum", "Trabajo diario": "Munca de zi cu zi", "Carga": "Încărcătura", "Aprender y papeles": "Învățare și acte",
-    "Mi convenio": "Contractul meu", "Entre compañeros": "Între colegi", "Del sindicato (CCOO)": "De la sindicat (CCOO)",
+    "Mi convenio": "Contractul meu", "Entre compañeros": "Între colegi", "Del sindicato (CCOO)": "De la sindicat (CCOO)", "Del sindicato": "De la sindicat",
     "Publicaciones para conductores": "Publicații pentru șoferi",
     "Restricciones en mi ruta": "Restricții pe traseul meu", "Accesos y muelles": "Accese și rampe", "Gálibos y túneles": "Gabarite și tuneluri",
     "Ferry y tren": "Feribot și tren", "Guía de testigos": "Ghidul martorilor luminoși", "Multas en Europa": "Amenzi în Europa",
