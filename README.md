@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 296: cada cuadro de «Más» tiene la forma de su tema
+- «Más»: cada grupo lleva su dibujo hecho con Figma (autopista, tablilla y tacógrafo, carga, libros y carnés, convenio, compañeros de noche) y el cuadro tiene la forma de su objeto: Carga es una caja de cartón con cinta sobre un palé, Trabajo una tablilla con pinza, Convenio un taco de papeles con la esquina doblada y un clip, Aprender un cuaderno de anillas, En ruta un cartel de autopista con postes, Compañeros un bocadillo de conversación y Avisos un tablón de corcho con chinchetas.
+- Mis documentos: la cabecera es una carpeta con los papeles asomando (silueta tomada de un diseño de 21st.dev).
+- Iconos de las herramientas y botones del Registro con el aspecto de su objeto; cabeceras de Mis descansos como señales de carretera.
+- Solo cambia el aspecto: los botones hacen lo mismo que antes.
+
 ## Versión 295: «Mis aparcamientos» se ve que se puede abrir
 - Aparcar: «Mis aparcamientos» era un título suelto que no parecía un botón; ahora es una fila con su icono y su flecha, como las demás listas.
 
