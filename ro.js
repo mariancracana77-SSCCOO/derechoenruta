@@ -10,6 +10,54 @@
 (function () {
   "use strict";
   const RO = {
+    // v300: leyenda de colores de «Mis incentivos» y «Mi calendario»
+    "Los festivos, tus recordatorios y las fechas del sindicato. Toca un día para ver qué hay o apuntar algo. Lo que apuntas se queda solo en este móvil.": "Sărbătorile, mementourile tale și datele sindicatului. Apasă o zi ca să vezi ce este sau ca să notezi ceva. Ce notezi rămâne doar pe acest telefon.",
+    "Salen los festivos de España y de Catalunya. Las fiestas de tu pueblo no salen: apúntalas como recordatorio.": "Apar sărbătorile din Spania și din Catalunya. Sărbătorile localității tale nu apar: notează-le ca memento.",
+    "Mes anterior": "Luna trecută",
+    "Mes siguiente": "Luna următoare",
+    "Qué es cada marca": "Ce înseamnă fiecare semn",
+    "Los festivos, tus recordatorios y las fechas del sindicato, en un calendario que se queda en tu móvil.": "Sărbătorile, mementourile tale și datele sindicatului, într-un calendar care rămâne pe telefonul tău.",
+    "Al abrir la app ves lo que llevas ganado, lo que te queda de descanso y los aparcamientos. Debajo, los atajos: Registro del conductor, Clientes, Mercadillo de compañeros y Compañeros cerca. Cada zona tiene su color: azul para los incentivos, azul noche para los descansos y verde azulado para aparcar.": "Când deschizi aplicația vezi cât ai câștigat, cât îți mai rămâne până la odihnă și parcările. Dedesubt, scurtăturile: Registrul șoferului, Clienți, Târgul colegilor și Colegi în apropiere. Fiecare zonă are culoarea ei: albastru pentru stimulente, albastru-noapte pentru odihne și verde-albăstrui pentru parcare.",
+    "El logo de CCOO en el calendario": "Sigla CCOO în calendar",
+    "En «Más» > «Avisos y publicaciones» > «Calendario», los días con el logo redondo de CCOO son cosas del sindicato: asambleas, reuniones, negociaciones y elecciones. Toca el día para ver la hora y el sitio.": "La «Más» > «Avisos y publicaciones» > «Calendario», zilele cu sigla rotundă CCOO sunt lucruri ale sindicatului: adunări, întâlniri, negocieri și alegeri. Apasă ziua ca să vezi ora și locul.",
+    "Mi calendario: festivos y tus recordatorios": "Calendarul meu: sărbători și mementourile tale",
+    "En «Más» > «Mi calendario». Los días en rojo son festivos. Toca un día, escribe lo que no quieres olvidar (la ITV, una cita…) y «Guardar recordatorio»: sale un punto azul. Con «Que me avise el móvil» lo pasas al calendario del teléfono. Los días con el logo de CCOO son del sindicato, y «Ver en la web de CCOO» te lleva a su calendario.": "La «Más» > «Mi calendario». Zilele cu roșu sunt sărbători. Apasă o zi, scrie ce nu vrei să uiți (ITP-ul, o programare…) și «Guardar recordatorio»: apare un punct albastru. Cu «Que me avise el móvil» îl treci în calendarul telefonului. Zilele cu sigla CCOO sunt ale sindicatului, iar «Ver en la web de CCOO» te duce la calendarul lor.",
+    "Guardar recordatorio": "Salvează mementoul",
+    "Cada color dice qué es": "Fiecare culoare spune ce este",
+    "En Incentivos, el billete verde con un «+» son los kilómetros que te han pagado: es un plus. El marco oscuro, como un cuentakilómetros, es el total de kilómetros de la semana o del mes (no es dinero). El billete azul es todo lo que cobras en nómina. La caja amarilla son los kilómetros de Catalunya. En «Semana» y «Mes» tienes debajo del total una lista que te lo recuerda: «Qué es cada color».": "La Stimulente, bancnota verde cu «+» sunt kilometrii plătiți: e un plus. Rama închisă, ca un kilometraj, este totalul de kilometri din săptămână sau din lună (nu sunt bani). Bancnota albastră este tot ce încasezi pe fluturașul de salariu. Caseta galbenă sunt kilometrii din Catalunya. La «Semana» și «Mes» ai sub total o listă care îți amintește: «Ce înseamnă fiecare culoare».",
+    "Pagados": "Plătiți",
+    "Nómina": "Salariu",
+    "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche y «Arreglar» la vuelve a bajar si algo se ve mal.": "Mereu sus în dreapta: «Letra» face literele mai mari, «Oscuro» pune ecranul întunecat pentru noapte, iar «Arreglar» descarcă din nou aplicația dacă ceva se vede greșit.",
+    "Si la app se ve rara o rota": "Dacă aplicația arată ciudat sau stricat",
+    "Toca «Arreglar», arriba a la derecha (o «Reparar la app» en «Más»): se vuelve a bajar con internet. Tus datos no se borran.": "Apasă «Arreglar», sus în dreapta (sau «Reparar la app» la «Más»): se descarcă din nou cu internet. Datele tale nu se șterg.",
+    "Reparar la app": "Repară aplicația",
+    "Festivo": "Sărbătoare",
+    "Mi recordatorio": "Mementoul meu",
+    "Fecha del sindicato": "Dată a sindicatului",
+    "Lo que viene": "Ce urmează",
+    "Ir a hoy": "Mergi la azi",
+    "Sindicato": "Sindicat",
+    "Ver en la web de CCOO": "Vezi pe site-ul CCOO",
+    "Que me avise el móvil": "Să mă anunțe telefonul",
+    "Borrar": "Șterge",
+    "Sí, borrar": "Da, șterge",
+    "¿Seguro?": "Sigur?",
+    "Todo el día": "Toată ziua",
+    "Apuntar un recordatorio": "Notează un memento",
+    "Nada apuntado este día.": "Nimic notat în această zi.",
+    "Nada en los próximos dos meses.": "Nimic în următoarele două luni.",
+    "Guardado.": "Salvat.",
+    "Hora": "Ora",
+    "(si quieres)": "(dacă vrei)",
+    "Por ejemplo: pasar la ITV": "De exemplu: ITP-ul",
+    "Qué es cada color": "Ce înseamnă fiecare culoare",
+    "Verde": "Verde",
+    "Azul": "Albastru",
+    "Oscuro": "Închis",
+    "lo que cobras por semanas (dietas, cargas, km pagados)": "ce încasezi pe săptămână (diurne, încărcări, km plătiți)",
+    "lo que va en la nómina de fin de mes": "ce intră în fluturașul de salariu de la sfârșitul lunii",
+    "todos los km que has hecho, solo para contarlos": "toți kilometrii parcurși, doar ca să-i numeri",
+    "Mi calendario": "Calendarul meu",
     // v289: Registro sencillo
     "¿Empiezas {a} ahora?": "Începi {a} acum?",
     "Sí, empezar": "Da, încep",
@@ -202,7 +250,7 @@
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
-  const RAICES = ["#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba"];
+  const RAICES = ["#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario"];
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const origAttr = new WeakMap();

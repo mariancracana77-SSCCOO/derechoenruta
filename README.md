@@ -78,6 +78,8 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
 ## Versión 300: logo de CCOO en el calendario y nombre e icono de la app al día
+- «Mi calendario» (micalendario.js, en «Más»): festivos de España y Catalunya, recordatorios guardados solo en el móvil (clave «ccoo-micalendario», entra en «Mis datos»), fechas del sindicato con el logo de CCOO y botón a la web de CCOO. Guía, vídeo con voz en 6 idiomas y rumano sin internet.
+- Mis incentivos: «Qué es cada color» debajo del total en Semana y Mes (verde, azul, oscuro), también en el vídeo y en la guía. Guía en imágenes completa en rumano.
 
 - En el calendario, las asambleas, reuniones, negociaciones y elecciones llevan el logo original de la Sección Sindical CCOO (`logo-ccoo.png`, copia de `icon-192.png` de su web, sin redibujar): en la casilla del día, en la ficha y en «Próximas fechas».
 - «Ver el vídeo» en el calendario y recorrido «Ver las fechas del sindicato» en «Me he perdido», con voz en los 6 idiomas (rumano incluido). Guía: «El logo de CCOO en el calendario».

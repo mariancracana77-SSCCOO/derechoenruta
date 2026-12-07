@@ -2014,3 +2014,83 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 .gd-calccoo { display: flex; gap: 8px; } .gd-calccoo span { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: var(--sup, #fff); font: 800 1.125rem var(--fa); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .12); }
 .gd-calccoo span.on { box-shadow: inset 0 0 0 3px #1d4f9c; } .gd-calccoo img { position: absolute; top: -10px; right: -10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
 .logo-ccoo.lc-prox { width: 26px; height: 26px; vertical-align: middle; margin-right: 6px; }
+
+/* v300 (lo pidió Lorena: «que te ponga esto es nómina, esto es tal»): leyenda de colores de Mis incentivos */
+#v-ganancias .gan-leyenda { list-style: none; margin: 10px 0 6px; padding: 10px 12px; display: grid; gap: 8px; border-radius: 12px; background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--linea); font-size: .95rem; line-height: 1.3; }
+#v-ganancias .gan-leyenda li { display: flex; align-items: center; gap: 10px; }
+#v-ganancias .gan-leyenda i { flex: none; width: 34px; height: 22px; border-radius: 5px; }
+#v-ganancias .gan-leyenda .gl-verde i { background: linear-gradient(90deg, #eef6e4, #c7e2ad); border: 2px solid #5f8f3e; }
+#v-ganancias .gan-leyenda .gl-azul i { background: linear-gradient(90deg, #eaf1fb, #bcd3f0); border: 2px solid #2f5f9e; }
+#v-ganancias .gan-leyenda .gl-oscuro i { background: #1f2329; border: 2px solid #4a525d; }
+
+/* v300: «Mi calendario» (micalendario.js). Hecho a mano (Figma sin créditos hoy): cuadrícula grande, festivos en rojo,
+   recordatorios con un punto azul, fechas del sindicato con el logo de CCOO */
+#v-micalendario { --mc-rojo: #b3261e; --mc-azul: #1f5fa8; }
+:root[data-theme="dark"] #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; } }
+.mc-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.mc-cab b { font-size: 1.35rem; text-align: center; flex: 1; }
+.mc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.mc-btn .icono { width: 18px; height: 18px; }
+.mc-hoybtn { margin-bottom: 8px; }
+.mc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.mc-dsem { text-align: center; font-weight: 800; color: var(--suave); padding: 4px 0; }
+.mc-dia { position: relative; min-height: 48px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; padding: 0; }
+.mc-dia.fuera { opacity: .45; }
+.mc-dia.fest .n { color: var(--mc-rojo); }
+.mc-dia.hoy { box-shadow: inset 0 0 0 3px var(--mc-azul); }
+.mc-dia.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
+.mc-dia.sel .n { color: #fff; }
+:root[data-theme="dark"] .mc-dia.sel .n { color: #0d1b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel .n { color: #0d1b2d; } }
+.mc-dia .logo-ccoo.lc-dia { top: -5px; right: -3px; width: 20px; height: 20px; }
+.mc-rec { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); min-width: 9px; height: 9px; border-radius: 6px; background: var(--mc-azul); color: #fff; font-size: .65rem; line-height: 9px; padding: 0 2px; }
+.mc-dia.sel .mc-rec { background: #fff; color: var(--mc-azul); }
+.mc-ley { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 10px 0; font-size: .95rem; }
+.mc-ley li { display: flex; align-items: center; gap: 6px; }
+.mc-ley i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.mc-l-fest { background: var(--mc-rojo); } .mc-l-rec { background: var(--mc-azul); }
+.mc-ley .logo-ccoo { width: 22px; height: 22px; }
+.mc-detalle { margin-top: 6px; }
+.mc-dtit { font-size: 1.2rem; margin: 0 0 8px; }
+.mc-dtit::first-letter { text-transform: uppercase; }
+.mc-fest { display: flex; gap: 8px; align-items: center; color: var(--mc-rojo); margin: 6px 0; }
+.mc-sind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--linea); margin: 8px 0; }
+.mc-sind > span { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
+.mc-sind small, .mc-ptxt small { color: var(--suave); }
+.mc-lista { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.mc-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px; border-radius: 10px; border-left: 0; background: color-mix(in srgb, var(--mc-azul) 10%, transparent); }
+.mc-hora { font-weight: 800; color: var(--mc-azul); min-width: 90px; }
+.mc-txt { flex: 1; min-width: 150px; font-weight: 600; }
+.mc-acc, .mc-seguro { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+.mc-rojo { border-color: var(--mc-rojo); color: var(--mc-rojo); }
+.mc-nada { color: var(--suave); margin: 6px 0; }
+.mc-form { display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.mc-form input { min-height: 48px; font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--linea); background: var(--fondo); color: var(--tinta); }
+.mc-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mc-guardar { justify-content: center; background: var(--mc-azul); border-color: var(--mc-azul); color: #fff; }
+:root[data-theme="dark"] .mc-guardar { color: #0d1b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-guardar { color: #0d1b2d; } }
+.mc-aviso { margin: 0; min-height: 1.2em; font-weight: 700; }
+.mc-sub { font-size: 1.15rem; margin: 18px 0 6px; }
+.mc-prox { display: grid; gap: 6px; }
+.mc-pfila { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; cursor: pointer; min-height: 52px; }
+.mc-pdia { display: flex; flex-direction: column; align-items: center; min-width: 40px; line-height: 1.1; }
+.mc-pdia b { font-size: 1.3rem; }
+.mc-pmarca { width: 12px; height: 12px; border-radius: 50%; flex: none; margin: 0 7px; }
+.mc-pfila.mc-p-fest .mc-pmarca { background: var(--mc-rojo); }
+.mc-pfila.mc-p-rec .mc-pmarca { background: var(--mc-azul); }
+.mc-ptxt { display: flex; flex-direction: column; }
+.mc-nota { color: var(--suave); font-size: .95rem; margin-top: 14px; }
+/* Mosaico de «Más»: con forma de hoja de calendario (anillas arriba), bordes limpios */
+body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { background: linear-gradient(180deg, #b3261e 0 26px, #fdfaf4 26px) !important; color: #2a1d12 !important; border-radius: 16px !important; box-shadow: 0 2px 6px rgba(0,0,0,.18) !important; padding-top: 34px !important; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2 button .icono:first-child { color: #b3261e; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2 { position: relative; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2::before { content: ""; position: absolute; z-index: 2; left: 22%; right: 22%; top: -6px; height: 16px; pointer-events: none;
+  background: radial-gradient(circle at 8px 8px, #6b6f76 5px, transparent 5.5px) 0 0 / calc(100% / 3) 16px repeat-x; }
+.gd-calccoo span.gd-fest { color: #b3261e; } .gd-calccoo .gd-punto { position: absolute; bottom: 5px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #1f5fa8; }
+.mc-plogo { flex: none; width: 26px; height: 26px; display: inline-grid; place-items: center; }
+.mc-plogo .logo-ccoo { position: static; width: 26px; height: 26px; margin: 0; }
+.mc-pfila { flex-wrap: nowrap; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2 button > .icono:first-child { color: #b3261e !important; fill: none; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button .ar-plega { display: none; }

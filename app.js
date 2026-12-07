@@ -15,7 +15,7 @@ $("version-web").textContent = "Versión " + VERSION_WEB;
 document.querySelector(".contacto-btn").innerHTML = icono("correo", "p") + "Escribir a la Sección Sindical";
 
 // ---------- Navegación ----------
-const VISTAS = ["inicio", "avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info", "buscar", "legal", "descansos", "ganancias", "aparcar", "restricciones", "finiquito", "adr", "hora", "jubilacion", "baja", "nomina", "tapar", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "registro", "pruebas", "muelles", "ferry", "testigos", "galibos", "utilidades", "companeros", "mercadillo", "misdocs", "mas", "guia"]; // Acción rápida (7/12/2026): «Más» con todas las herramientas (accion.js)
+const VISTAS = ["inicio", "avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info", "buscar", "legal", "descansos", "ganancias", "aparcar", "restricciones", "finiquito", "adr", "hora", "jubilacion", "baja", "nomina", "tapar", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "registro", "pruebas", "muelles", "ferry", "testigos", "galibos", "utilidades", "companeros", "mercadillo", "misdocs", "mas", "guia", "micalendario"]; // Acción rápida (7/12/2026): «Más» con todas las herramientas (accion.js)
 // Título de la pestaña del navegador según la sección (se ve en el historial, al compartir y con lector de pantalla)
 const TITULO_WEB = document.title;
 const NOMBRE_APP = "Derecho en Ruta"; // nombre de la app (fase A del cambio de imagen, 6/12/2026)
@@ -709,6 +709,7 @@ const TARJETAS_COND = [
   ["ejes", "check", "Peso por ejes y estiba", "Cuánto pesa cada eje con tu carga antes de la báscula y cuántas cinchas necesitas para sujetarla."],
   ["multas", "alerta", "Multas en Europa", "País por país, cuánto te pueden multar por velocidad, tacógrafo, descansos, peso, alcohol, móvil o peajes, y si hay que pagar en el acto."],
   ["sobresale", "medida", "Cargas que sobresalen", "Cuánto puede sobresalir tu carga por delante, por detrás o por los lados, y cómo señalizarla con el panel V-20."],
+  ["micalendario", "calendario", "Mi calendario", "Los festivos, tus recordatorios y las fechas del sindicato, en un calendario que se queda en tu móvil."],
   ["conversor", "cambio", "Conversor rápido", "Bar y PSI, kilómetros y millas, litros y galones, grados, pies y pulgadas: escribe un número y se cambia solo."],
   ["ferry", "barco", "Ferry y tren", "Mira si el descanso que haces con el camión en un barco o en un tren vale según la norma europea."],
   ["testigos", "testigo", "Guía de testigos", "Qué quiere decir cada luz del cuadro y qué hacer. De momento, DAF."],

@@ -22,6 +22,8 @@
     ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar"]],
     ["convenio", "calcu", "Mi convenio", ["finiquito", "hora", "jubilacion", "baja", "nomina"]],
     ["companeros", "grupo", "Entre compañeros", ["companeros", "mercadillo"]],
+    // v300 (lo pidió Lorena, 7/12/2026): calendario propio de Derecho en Ruta, en el hueco al lado de «Avisos y publicaciones»
+    ["micalendario", "calendario", "Mi calendario", ["micalendario"]],
   ];
   const BARRA = ["inicio", "descansos", "aparcar", "ganancias", "mas"];
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar"]);
@@ -61,23 +63,25 @@
 
   // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los
   // dibujos de Figma (carpeta dib/) en los grupos que lo tienen. Solo adorno (alt vacío).
-  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
+  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros", "micalendario"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
     let hay = 0;
     $("ar-grupos").innerHTML = grupos().map(([id, gi, tit, l]) => {
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
-      const open = q ? true : abiertos.includes(id);
+      const open = id === "micalendario" ? false : q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
-        <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
+        <h2><button type="button" data-grupo="${id}"${id === "micalendario" ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     }).join("");
     $("ar-nada").hidden = !q || hay > 0;
   }
   $("ar-busca").addEventListener("input", pintaMas);
   $("ar-grupos").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-grupo]"); if (!b || $("ar-busca").value.trim()) return;
+    const b = e.target.closest("[data-grupo]"); if (!b) return;
+    if (b.dataset.grupo === "micalendario") { location.hash = "micalendario"; return; } // v300: va directo, no tiene lista
+    if ($("ar-busca").value.trim()) return;
     const id = b.dataset.grupo; abiertos = abiertos.includes(id) ? abiertos.filter(x => x !== id) : abiertos.concat(id);
     guardaAbiertos(); pintaMas(); $("ar-g-" + id)?.querySelector("[data-grupo]")?.focus();
   });
@@ -95,7 +99,7 @@
   pintaMas();
 
   // Ordenador: grupos en el menú lateral (llevan a «Más» con ese grupo abierto) y, al fondo, idioma, mis datos y otras apps
-  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${grupos().map(([id, gi, tit]) => `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
+  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${grupos().map(([id, gi, tit]) => id === "micalendario" ? `<a href="#micalendario" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>` : `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
     <div class="ar-nav-pie"><a href="#mas" data-ar-grupo="">${icono("idioma", "p")}<span>Idioma · Mis datos</span></a>${otras}</div>`;
   $("ar-nav-pc").addEventListener("click", (e) => {
     const a = e.target.closest("[data-ar-grupo]"); if (!a) return;

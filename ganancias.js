@@ -34,7 +34,7 @@
   // y añade los nombres de los conceptos de la tabla. Nada de texto de fuera.
   const LOCALES = { ca: "ca-ES", en: "en-GB", ro: "ro-RO", ar: "ar-u-nu-latn", fr: "fr-FR", pt: "pt-PT", de: "de-DE", pl: "pl-PL", sr: "sr-Cyrl-RS" };
   let MAPA = {}, LOC = "es-ES";
-  const T = (s, v) => (MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
+  const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
   const TH = (s, v) => esc(T(s, v)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   const TD = (s) => MAPA[s] || s; // textos de la tabla (los pone el panel)
   const FIJOS = () => ({
@@ -547,7 +547,7 @@
     $("gan-semana").innerHTML = `<div class="gan-nav"><button type="button" class="btn-ic" data-sem="-7" aria-label="${esc(T("Semana anterior"))}">${icono("izq")}</button>
         <b class="gan-fecha"><span>${esc(T("Semana {n}", { n: w.n }))}${l === esta ? ` · ${esc(T("esta semana"))}` : ""}</span><small>${esc(T("Del {a} al {b}", { a: fDia(dias[0]), b: fDia(dias[6]) }))}${w.a !== +l.slice(0, 4) ? " · " + w.a : ""}</small></b>
         <button type="button" class="btn-ic" data-sem="7" aria-label="${esc(T("Semana siguiente"))}">${icono("der")}</button></div>
-      ${totalYKm(T("Esta semana"), r.semanal, dias)}${(() => { const km = kmCaja(dias, T("Kilómetros de esta semana"), T("Km en total esta semana")); return km ? `<div class="desc-cifras gan-cifras gan-km-arriba">${km}</div>` : ""; })()}${nominaAparte(r)}
+      ${totalYKm(T("Esta semana"), r.semanal, dias)}${leyenda()}${(() => { const km = kmCaja(dias, T("Kilómetros de esta semana"), T("Km en total esta semana")); return km ? `<div class="desc-cifras gan-cifras gan-km-arriba">${km}</div>` : ""; })()}${nominaAparte(r)}
       ${tira7(c, dias)}
       <details class="gan-ir-caja"><summary>${icono("calendario", "p")}<span>${esc(T("Ir a otra semana"))}</span></summary>
         <form class="gan-ir-sem" id="gan-ir-sem"><label><span>${esc(T("Semana número"))}</span><input type="number" id="gan-sem-n" min="1" max="53" inputmode="numeric" value="${w.n}" aria-label="${esc(T("Número de semana"))}"></label>
@@ -598,6 +598,8 @@
   // v99: kilómetros apuntados en esos días (conceptos «por km» que se usan), para «Mes» y su PDF (lo pidió el padre)
   // v171 (petición n.º 36): «cual» = "cat" solo los km a 0 € (Km Catalunya), "pag" solo los pagados; sin nada, todos.
   const kmDe = (ds, cual) => { const ids = TARIFAS.filter(t => t.unidad === "km" && !DATOS.oculto[t.id] && (!cual || kmCat(t) === (cual === "cat"))).map(t => t.id); return Math.round(ds.reduce((s, f) => s + ids.reduce((x, id) => x + num((DATOS.dias[f] || {})[id]), 0), 0) * 100) / 100; };
+  // v300 (lo pidió Lorena: «la gente no sabe qué es cada color»): leyenda fija con lo que significa cada color
+  const leyenda = () => `<ul class="gan-leyenda" aria-label="${esc(T("Qué es cada color"))}"><li class="gl-verde"><i aria-hidden="true"></i><span><b>${esc(T("Verde"))}</b> ${esc(T("lo que cobras por semanas (dietas, cargas, km pagados)"))}</span></li><li class="gl-azul"><i aria-hidden="true"></i><span><b>${esc(T("Azul"))}</b> ${esc(T("lo que va en la nómina de fin de mes"))}</span></li><li class="gl-oscuro"><i aria-hidden="true"></i><span><b>${esc(T("Oscuro"))}</b> ${esc(T("todos los km que has hecho, solo para contarlos"))}</span></li></ul>`;
   const kmTxt = (n) => n.toLocaleString(LOC, { maximumFractionDigits: 1 }) + " km";
   // v171: las cajas de kilómetros. Sin km Catalunya, como siempre (una cifra); con ellos, pagados, Catalunya y la suma.
   const kmCaja = (ds, txtTodo, txtSuma) => { const tot = kmDe(ds), cat = kmDe(ds, "cat"); if (!tot) return "";
@@ -647,7 +649,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
         <b class="gan-fecha"><span>${esc(fMes(m))}</span></b>
         <button type="button" class="btn-ic" data-mes="1" aria-label="${esc(T("Mes siguiente"))}">${icono("der")}</button></div>
       ${/* v239: el mes sin lo de la nómina (salario, nocturnidad, ADR fijo): sale aparte en azul */""}${totalYKm(T("Cobro semanal del mes"), k.semanal, Array.from({ length: new Date(a, mm, 0).getDate() }, (_, i) => `${m}-${String(i + 1).padStart(2, "0")}`))}
-      <div class="desc-cifras gan-cifras">
+      ${leyenda()}<div class="desc-cifras gan-cifras">
         ${/* v234 (lo pidió Lorena con su padre, 28/11/2026): los km, lo primero, justo debajo del total y su franja */""}
         ${kmCaja(Array.from({ length: new Date(a, mm, 0).getDate() }, (_, i) => `${m}-${String(i + 1).padStart(2, "0")}`), T("Kilómetros del mes: la suma de todas las semanas"), T("Km en total del mes"))}
         <div class="gan-cifra-nomina"><b>${esc(eur(k.nomina))}</b><span>${esc(T("En la nómina de fin de mes: salario y lo que se paga con la nómina (nocturnidad, ADR fijo)"))}</span></div>
