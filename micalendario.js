@@ -107,6 +107,13 @@
   // ---------- Recordatorios (solo en este móvil) ----------
   const lee = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); return o && Array.isArray(o.r) ? o.r.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.f) && typeof x.t === "string") : []; } catch (_) { return []; } };
   const guarda = (r) => { try { localStorage.setItem(KEY, JSON.stringify({ r })); return true; } catch (_) { return false; } };
+  // v304 (lo pidió Lorena: «que cada uno pueda apuntar sus vacaciones, sus días libres fijos»): clave NUEVA
+  // «ccoo-micalendario-mio» {vac: [{d: "AAAA-MM-DD", h: "AAAA-MM-DD"}], libres: [0..6 (0 = domingo)]}. Solo en este móvil.
+  const KEY_M = "ccoo-micalendario-mio";
+  const leeMio = () => { try { const o = JSON.parse(localStorage.getItem(KEY_M) || "null") || {}; const okF = (x) => /^\d{4}-\d\d-\d\d$/.test(x);
+    return { vac: Array.isArray(o.vac) ? o.vac.filter(v => v && okF(v.d) && okF(v.h) && v.d <= v.h) : [], libres: Array.isArray(o.libres) ? o.libres.filter(n => Number.isInteger(n) && n >= 0 && n <= 6) : [] }; } catch (_) { return { vac: [], libres: [] }; } };
+  const guardaMio = (o) => { try { localStorage.setItem(KEY_M, JSON.stringify(o)); return true; } catch (_) { return false; } };
+  const enVac = (f, mio) => mio.vac.some(v => f >= v.d && f <= v.h);
   const deDia = (f) => lee().filter(x => x.f === f).sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
 
   // ---------- Fechas del sindicato (lo que publica el padre en el panel) ----------
@@ -117,7 +124,7 @@
   let sel = hoyISO(), borrando = null;
   // v304: etiquetas para ver solo una cosa (como el calendario de CCOO). Solo en memoria: al volver, se ve todo.
   let ver = "";
-  const VER = [["", "Todo", "Tot"], ["fest", "Festivos", "Sărbători"], ["fuera", "Otros países", "Alte țări"], ["sind", "Sindicato", "Sindicat"], ["rec", "Mis recordatorios", "Mementourile mele"]];
+  const VER = [["", "Todo", "Tot"], ["fest", "Festivos", "Sărbători"], ["mio", "Mis vacaciones y libres", "Concediu și zile libere"], ["fuera", "Otros países", "Alte țări"], ["sind", "Sindicato", "Sindicat"], ["rec", "Mis recordatorios", "Mementourile mele"]];
   function pintaVer(hay) {
     const c = $("mc-ver"); if (!c) return;
     c.innerHTML = VER.filter(([k]) => !k || hay[k]).map(([k, es, ro]) => `<button type="button" class="mc-etq mc-etq-${k || "todo"}${ver === k ? " activo" : ""}" data-mc-ver="${k}" aria-pressed="${ver === k}">${k === "sind" ? logo("lc-etq") : k ? `<i aria-hidden="true"></i>` : ""}${ES(RO() ? ro : es)}</button>`).join("");
@@ -132,9 +139,10 @@
     let fuera = Object.assign({}, ...[y - 1, y, y + 1].map(a => festivosFuera(a, elegidos)));
     let rec = {}; lee().forEach(x => { rec[x.f] = (rec[x.f] || 0) + 1; });
     let sin = {}; sindicato().forEach(e => { (sin[e.fecha] ||= []).push(e); });
-    const hay = { fest: 1, fuera: elegidos.length, sind: Object.keys(sin).length, rec: Object.keys(rec).length };
+    let mio = leeMio();
+    const hay = { fest: 1, mio: mio.vac.length + mio.libres.length, fuera: elegidos.length, sind: Object.keys(sin).length, rec: Object.keys(rec).length };
     if (ver && !hay[ver]) ver = "";
-    if (ver) { if (ver !== "fest") fest = {}; if (ver !== "fuera") fuera = {}; if (ver !== "sind") sin = {}; if (ver !== "rec") rec = {}; }
+    if (ver) { if (ver !== "fest") fest = {}; if (ver !== "fuera") fuera = {}; if (ver !== "sind") sin = {}; if (ver !== "rec") rec = {}; if (ver !== "mio") mio = { vac: [], libres: [] }; }
     pintaVer(hay);
     // Adornos de Navidad del 1 de diciembre al 6 de enero
     V.classList.toggle("mc-navidad", m === 11 || (m === 0 && new Date().getMonth() === 0 && new Date().getDate() <= 6) || (m === 0 && new Date().getMonth() === 11));
@@ -144,28 +152,32 @@
     for (let i = 0; i < 42; i++) {
       const d = new Date(y, m, 1 - desfase + i), f = iso(d);
       if (i >= 35 && d.getMonth() !== m) break;
-      const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [];
-      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
-      h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe || (dow === 0 && !ver) ? " fest" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
-        <span class="n">${d.getDate()}</span>${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => ES(x.p)).join(" ")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
+      const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [], va = enVac(f, mio), li = !va && mio.libres.includes(dow);
+      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (va ? ", " + (RO() ? "concediu" : "vacaciones") : "") + (li ? ", " + (RO() ? "zi liberă" : "día libre") : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
+      h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe ? " fest fiesta" : dow === 0 && !ver ? " fest" : ""}${va ? " mc-vac" : ""}${li ? " mc-libre" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
+        <span class="n">${d.getDate()}</span>${fe ? `<span class="mc-fiesta" aria-hidden="true">${ES(RO() ? "Liber" : "Fiesta")}</span>` : va ? `<span class="mc-fiesta mc-fiesta-vac" aria-hidden="true">${ES(RO() ? "Concediu" : "Vacac.")}</span>` : li ? `<span class="mc-fiesta mc-fiesta-libre" aria-hidden="true">${ES(RO() ? "Liber" : "Libre")}</span>` : ""}${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => ES(x.p)).join(" ")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
     $("mc-dias").innerHTML = h;
     pintaDia(fest, sin, fuera);
     pintaProx(fest, fuera);
     pintaPaises(elegidos);
+    pintaMio();
   }
 
   function pintaDia(fest, sin, fuera) {
     const d = deISO(sel), fe = fest[sel], s = sin[sel] || [], r = deDia(sel), fx = (fuera || {})[sel] || [];
     let h = `<h2 class="mc-dtit">${ES(DSEM[d.getDay()] + ", " + d.getDate() + DE + MESES[d.getMonth()])}</h2>`;
-    if (fe) h += `<p class="mc-fest">${ic("calendario", "p")}<span><b>${ES(L("Festivo"))}</b> ${ES(L(fe))}</span></p>`;
+    if (fe) h += `<p class="mc-fest mc-fest-grande">${ic("calendario", "p")}<span><b>${ES(RO() ? "Sărbătoare: nu se lucrează" : "Fiesta: no se trabaja")}</b> ${ES(L(fe))}</span></p>`;
+    const mioD = ver && ver !== "mio" ? { vac: [], libres: [] } : leeMio();
+    if (enVac(sel, mioD)) h += `<p class="mc-fest mc-mio-d mc-mio-vac">${ic("check", "p")}<span><b>${ES(RO() ? "Concediu" : "De vacaciones")}</b></span></p>`;
+    else if (mioD.libres.includes(d.getDay())) h += `<p class="mc-fest mc-mio-d mc-mio-libre">${ic("check", "p")}<span><b>${ES(RO() ? "Zi liberă fixă" : "Tu día libre fijo")}</b></span></p>`;
     fx.forEach(x => { h += `<p class="mc-fest mc-fest-fuera"><span class="mc-pais" aria-hidden="true">${ES(x.p)}</span><span><b>${ES(nomPais(x.p))}</b> ${ES(nomFest(x))}</span></p>`; });
     (ver && ver !== "sind" ? [] : s).forEach(e => { h += `<div class="mc-sind">${logo("lc-ev")}<span><b>${ES(e.titulo || e.tipo)}</b><small>${ES(e.tipo)}${e.hora ? " · " + ES(String(e.hora).slice(0, 5)) : ""}${e.lugar ? " · " + ES(e.lugar) : ""}</small></span>
       <a class="mc-btn mc-ccoo" href="${ES(typeof urlSegura === "function" ? urlSegura(WEB_CCOO) : WEB_CCOO)}" target="_blank" rel="noopener">${ES(L("Ver en la web de CCOO"))} ${ic("enlace", "p")}</a></div>`; });
     if (r.length && (!ver || ver === "rec")) h += `<ul class="mc-lista">${r.map(x => `<li><span class="mc-hora">${x.h ? ES(x.h) : L("Todo el día")}</span><span class="mc-txt">${ES(x.t)}</span>
       ${borrando === x.id ? `<span class="mc-seguro"><b>${ES(L("¿Seguro?"))}</b><button type="button" class="mc-btn mc-rojo" data-mc-borra-si="${ES(x.id)}">${ES(L("Sí, borrar"))}</button><button type="button" class="mc-btn" data-mc-borra-no>${ES(L("No"))}</button></span>`
         : `<span class="mc-acc"><button type="button" class="mc-btn" data-mc-ics="${ES(x.id)}">${ic("calendario", "p")}${ES(L("Que me avise el móvil"))}</button><button type="button" class="mc-btn" data-mc-borra="${ES(x.id)}">${ic("borrar", "p")}${ES(L("Borrar"))}</button></span>`}</li>`).join("")}</ul>`;
-    else if (!fe && !s.length && !fx.length) h += `<p class="mc-nada">${ES(L("Nada apuntado este día."))}</p>`;
+    else if (!fe && !s.length && !fx.length && !enVac(sel, mioD) && !mioD.libres.includes(d.getDay())) h += `<p class="mc-nada">${ES(L("Nada apuntado este día."))}</p>`;
     h += `<form class="mc-form" data-mc-form autocomplete="off"><label for="mc-texto"><b>${ES(L("Apuntar un recordatorio"))}</b></label>
       <input id="mc-texto" name="t" type="text" maxlength="140" placeholder="${ES(L("Por ejemplo: pasar la ITV"))}" required>
       <div class="mc-fila"><label for="mc-hora">${ES(L("Hora"))} <small>${ES(L("(si quieres)"))}</small></label><input id="mc-hora" name="h" type="time"></div>
@@ -183,15 +195,36 @@
     });
     sindicato().filter(e => e.fecha >= hoy && e.fecha <= lim).forEach(e => l.push({ f: e.fecha, t: e.titulo || e.tipo, k: "sind", h: e.hora ? String(e.hora).slice(0, 5) : "" }));
     lee().filter(x => x.f >= hoy).forEach(x => l.push({ f: x.f, t: x.t, k: "rec", h: x.h || "" }));
+    // Mis vacaciones que empiezan pronto (o en las que estás)
+    leeMio().vac.filter(v => v.h >= hoy && v.d <= lim).forEach(v => { const dd = deISO(v.h); l.push({ f: v.d < hoy ? hoy : v.d, t: (RO() ? "Concediu până la " : "Vacaciones hasta el ") + dd.getDate() + DE + MESES[dd.getMonth()], k: "mio" }); });
     if (ver) { const k = ver; for (let i = l.length - 1; i >= 0; i--) if (l[i].k !== k) l.splice(i, 1); }
     l.sort((a, b) => (a.f + (a.h || "")).localeCompare(b.f + (b.h || "")));
     $("mc-prox").innerHTML = l.length ? l.slice(0, 12).map(x => { const d = deISO(x.f);
       return `<button type="button" class="mc-pfila mc-p-${x.k}" data-mc-ir="${x.f}"><span class="mc-pdia"><b>${d.getDate()}</b><small>${ES(MESES[d.getMonth()].slice(0, 3))}</small></span>
-        ${x.k === "sind" ? `<span class="mc-plogo">${logo("")}</span>` : `<span class="mc-pmarca" aria-hidden="true"></span>`}<span class="mc-ptxt"><small>${L(x.k === "fest" || x.k === "fuera" ? "Festivo" : x.k === "sind" ? "Sindicato" : "Mi recordatorio")}${x.h ? " · " + ES(x.h) : ""}</small><b>${ES(x.t)}</b></span></button>`; }).join("")
+        ${x.k === "sind" ? `<span class="mc-plogo">${logo("")}</span>` : `<span class="mc-pmarca" aria-hidden="true"></span>`}<span class="mc-ptxt"><small>${x.k === "mio" ? ES(RO() ? "Concediul meu" : "Mis vacaciones") : L(x.k === "fest" || x.k === "fuera" ? "Festivo" : x.k === "sind" ? "Sindicato" : "Mi recordatorio")}${x.h ? " · " + ES(x.h) : ""}</small><b>${ES(x.t)}</b></span></button>`; }).join("")
       : `<p class="mc-nada">${ES(L("Nada en los próximos dos meses."))}</p>`;
   }
 
   // Elegir países: casillas plegadas debajo del calendario
+  // Mis vacaciones y mis días libres fijos (plegado, debajo del calendario)
+  const DSEM_L = [[1, "Lunes", "Luni"], [2, "Martes", "Marți"], [3, "Miércoles", "Miercuri"], [4, "Jueves", "Joi"], [5, "Viernes", "Vineri"], [6, "Sábado", "Sâmbătă"], [0, "Domingo", "Duminică"]];
+  let vacBorra = null;
+  function pintaMio() {
+    const c = $("mc-mio"); if (!c) return;
+    const abierto = c.querySelector("details")?.open, m = leeMio(), ro = RO();
+    const fmt = (f) => { const d = deISO(f); return d.getDate() + DE + MESES[d.getMonth()] + " " + d.getFullYear(); };
+    c.innerHTML = `<details class="mc-paises mc-mio"${abierto ? " open" : ""}><summary><b>${ES(ro ? "Concediul și zilele mele libere" : "Mis vacaciones y días libres")}</b> <small>${ES(m.vac.length || m.libres.length ? (m.vac.length ? m.vac.length + (ro ? (m.vac.length === 1 ? " perioadă de concediu" : " perioade de concediu") : m.vac.length === 1 ? " periodo de vacaciones" : " periodos de vacaciones") : "") + (m.vac.length && m.libres.length ? " · " : "") + (m.libres.length ? (ro ? "zile libere: " : "libres: ") + DSEM_L.filter(x => m.libres.includes(x[0])).map(x => (ro ? x[2] : x[1]).toLowerCase()).join(", ") : "") : (ro ? "Notează-ți concediul și zilele libere" : "Apunta tus vacaciones y tus días libres"))}</small></summary>
+      <h3 class="mc-mio-t">${ES(ro ? "Concediu" : "Vacaciones")}</h3>
+      ${m.vac.length ? `<ul class="mc-lista">${m.vac.map((v, i) => `<li><span class="mc-txt">${ES(v.d === v.h ? fmt(v.d) : (ro ? "De la " : "Del ") + fmt(v.d) + (ro ? " până la " : " al ") + fmt(v.h))}</span>
+        ${vacBorra === i ? `<span class="mc-seguro"><b>${ES(L("¿Seguro?"))}</b><button type="button" class="mc-btn mc-rojo" data-mc-vac-si="${i}">${ES(L("Sí, borrar"))}</button><button type="button" class="mc-btn" data-mc-vac-no>${ES(L("No"))}</button></span>`
+          : `<span class="mc-acc"><button type="button" class="mc-btn" data-mc-vac-borra="${i}">${ic("borrar", "p")}${ES(L("Borrar"))}</button></span>`}</li>`).join("")}</ul>` : ""}
+      <form class="mc-form mc-vac-form" data-mc-vac autocomplete="off"><div class="mc-fila"><label for="mc-vd">${ES(ro ? "De la" : "Desde")}</label><input id="mc-vd" name="d" type="date" required value="${ES(sel)}"></div>
+        <div class="mc-fila"><label for="mc-vh">${ES(ro ? "Până la" : "Hasta")}</label><input id="mc-vh" name="h" type="date" required value="${ES(sel)}"></div>
+        <button type="submit" class="mc-btn mc-guardar">${ic("check", "p")}${ES(ro ? "Salvează concediul" : "Guardar vacaciones")}</button><p class="mc-aviso" id="mc-vac-aviso" role="status"></p></form>
+      <h3 class="mc-mio-t">${ES(ro ? "Zilele mele libere fixe" : "Mis días libres fijos")}</h3>
+      <p class="mc-nota">${ES(ro ? "Bifează zilele pe care le ai mereu libere." : "Marca los días de la semana que siempre libras.")}</p>
+      <div class="mc-paises-l mc-libres-l">${DSEM_L.map(([n, es, r]) => `<label class="mc-pchip"><input type="checkbox" data-mc-libre="${n}"${m.libres.includes(n) ? " checked" : ""}>${ES(ro ? r : es)}</label>`).join("")}</div></details>`;
+  }
   function pintaPaises(elegidos) {
     const c = $("mc-paises"); if (!c) return;
     const abierto = c.querySelector("details")?.open;
@@ -200,6 +233,8 @@
       <p class="mc-nota">${ES(RO() ? "Doar sărbătorile naționale. În multe țări camioanele nu pot circula în zilele de sărbătoare: uită-te la Interdicții." : "Solo los festivos de todo el país. En muchos países los camiones no pueden circular en festivo: míralo en Prohibiciones.")}</p></details>`;
   }
   V.addEventListener("change", (e) => {
+    const lb = e.target.closest("[data-mc-libre]");
+    if (lb) { const m = leeMio(), n = +lb.dataset.mcLibre; m.libres = m.libres.filter(x => x !== n); if (lb.checked) m.libres.push(n); guardaMio(m); pinta(); return; }
     const i = e.target.closest("[data-mc-pais]"); if (!i) return;
     const l = paisesElegidos().filter(p => p !== i.dataset.mcPais); if (i.checked) l.push(i.dataset.mcPais);
     try { localStorage.setItem(KEY_P, JSON.stringify(ORDEN_PAISES.filter(p => l.includes(p)))); } catch (_) {}
@@ -207,6 +242,9 @@
   });
   V.addEventListener("click", (e) => {
     const t = e.target.closest("button, a"); if (!t || !V.contains(t)) return;
+    if (t.dataset.mcVacBorra != null) { vacBorra = +t.dataset.mcVacBorra; pintaMio(); return; }
+    if (t.hasAttribute("data-mc-vac-no")) { vacBorra = null; pintaMio(); return; }
+    if (t.dataset.mcVacSi != null) { const m = leeMio(); m.vac.splice(+t.dataset.mcVacSi, 1); guardaMio(m); vacBorra = null; pinta(); return; }
     if (t.dataset.mcVer != null) { ver = t.dataset.mcVer; borrando = null; pinta(); return; }
     if (t.id === "mc-ant" || t.id === "mc-sig") { mes = new Date(mes.getFullYear(), mes.getMonth() + (t.id === "mc-ant" ? -1 : 1), 1); pinta(); return; }
     if (t.id === "mc-hoy") { const h = new Date(); mes = new Date(h.getFullYear(), h.getMonth(), 1); sel = hoyISO(); borrando = null; pinta(); return; }
@@ -223,6 +261,13 @@
     if (t.dataset.mcIcs) { const x = lee().find(y => y.id === t.dataset.mcIcs); if (x && typeof descargarICS === "function") descargarICS({ id: "mi-" + x.id, fecha: x.f, hora: x.h || "", titulo: x.t, descripcion: "Mi recordatorio (Derecho en Ruta)" }); }
   });
   V.addEventListener("submit", (e) => {
+    const fv = e.target.closest("[data-mc-vac]");
+    if (fv) { e.preventDefault(); let d = fv.d.value, h = fv.h.value; const okF = (x) => /^\d{4}-\d\d-\d\d$/.test(x);
+      if (!okF(d) || !okF(h)) return; if (h < d) [d, h] = [h, d];
+      const m = leeMio(); if (m.vac.length >= 100) { $("mc-vac-aviso").textContent = RO() ? "Prea multe." : "Tienes demasiadas. Borra alguna antigua."; return; }
+      m.vac.push({ d, h }); m.vac.sort((a, b) => a.d.localeCompare(b.d));
+      if (!guardaMio(m)) { $("mc-vac-aviso").textContent = "No se ha podido guardar en este móvil."; return; }
+      pinta(); const a = $("mc-vac-aviso"); if (a) a.textContent = L("Guardado."); return; }
     const f = e.target.closest("[data-mc-form]"); if (!f) return; e.preventDefault();
     const t = f.t.value.replace(/\s+/g, " ").trim().slice(0, 140), h = /^\d\d:\d\d$/.test(f.h.value) ? f.h.value : "";
     if (!t) return;
@@ -234,7 +279,7 @@
   // Se vuelve a pintar al entrar (por si el padre ha publicado algo o ha cambiado el día) y si cambian los datos en otra pestaña
   const alEntrar = () => { if (location.hash.replace("#", "") === "micalendario") pinta(); };
   addEventListener("hashchange", alEntrar);
-  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P) pinta(); });
+  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P || e.key === KEY_M) pinta(); });
   addEventListener("focus", alEntrar);
   pinta(); setTimeout(pinta, 2500);
 })();

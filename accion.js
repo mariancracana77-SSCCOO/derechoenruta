@@ -95,7 +95,7 @@
   $("ar-idioma").addEventListener("change", (e) => { if (typeof ponMiIdioma === "function") ponMiIdioma(e.target.value); });
   addEventListener("mi-idioma", idiomaSel); idiomaSel();
   const otras = ENLACES.map(([u, n]) => `<a href="${esc(urlSegura(u))}" target="_blank" rel="noopener">${icono("enlace", "p")}<span>${esc(n)}</span></a>`).join("");
-  $("ar-otras").innerHTML = otras + `<p>Los cálculos son orientativos. · <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <span>Versión ${esc(VERSION_WEB)}</span></p>`;
+  $("ar-otras").innerHTML = otras + `<p>Los cálculos son orientativos. · <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <a href="admin.html">Acceso para publicar</a> · <span>Versión ${esc(VERSION_WEB)}</span></p>`; // v304: entrada al panel (lo pidió Lorena)
   pintaMas();
 
   // Ordenador: grupos en el menú lateral (llevan a «Más» con ese grupo abierto) y, al fondo, idioma, mis datos y otras apps
