@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 304
+- Mi calendario: etiquetas para ver solo una cosa (Festivos, Mis vacaciones y libres, Otros países, Sindicato, Mis recordatorios); las fiestas en las que no se trabaja, pintadas en rojo con «Fiesta»; cada conductor apunta sus vacaciones y sus días libres fijos (clave nueva «ccoo-micalendario-mio»); festivos de 10 países que elige cada uno (clave nueva «ccoo-micalendario-paises»), con la Pascua ortodoxa de Rumanía; adornos de Navidad.
+- «Acceso para publicar» abajo del todo en «Más», junto a Aviso legal y Privacidad.
+- Guía y «Me he perdido» al día en los 6 idiomas.
+
 ## Versión 303
 - Panel de Derecho en Ruta para el padre: inicio sencillo con «Pedir a Claude» grande arriba y en la barra de abajo, y botones grandes de Avisos, Precios de incentivos, Prohibiciones, Multas y Aparcamientos. Cabecera y título con el nombre de la app.
 - Las peticiones de este panel se guardan como de Derecho en Ruta y se publican solas, siempre con copia antes y botón para volver atrás. Nunca se tocan los datos que cada conductor guarda en su móvil.
