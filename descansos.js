@@ -346,6 +346,7 @@
         if (ini == null || Date.now() - ini > 30 * H) return avisoHoy(T("Esa hora es de hace más de 30 horas. Si fue antes, apúntala en «Apuntar» > «Una jornada»."));
         DATOS.hoy = { ini, doble: $("desc-hoy-doble").checked, partido: false }; guarda(); pinta();
         dispatchEvent(new CustomEvent("dr-empieza-jornada", { detail: { ini } })); // v305: el Registro se pone en «Otros trabajos»
+        dispatchEvent(new Event("dr-sincro")); // v307: el camión de Inicio arranca al momento
         resultadoJornada(dd);
       };
       return;
@@ -388,13 +389,17 @@
       const t = Date.now(), corta = t - h.ini < 10 * MIN;
       if (!confirm(corta ? T("¿Terminar la jornada? Lleva menos de 10 minutos, así que no se apuntará.") : T("¿Terminar la jornada ahora? Se apuntará y empezará tu descanso diario."))) return;
       dispatchEvent(new CustomEvent("dr-fin-jornada", { detail: { t } })); // v305: el Registro pasa a Descanso
-      if (corta) { DATOS.hoy = null; guarda(); pinta(); return; }
+      if (corta) { DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); return; }
       DATOS.jornadas.push({ id: Date.now().toString(36), ini: h.ini, fin: t, doble: !!h.doble, partido: !!h.partido, ferry: false });
-      DATOS.hoy = null; guarda(); pinta();
+      DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); // v307: Inicio se entera al momento
       const m = $("desc-j-msg"); m.textContent = T("Jornada apuntada. Tu descanso diario empieza ahora."); m.className = "msg ok";
     };
     if ($("desc-hoy-partido")) $("desc-hoy-partido").onchange = () => { h.partido = $("desc-hoy-partido").checked; guarda(); };
-    $("desc-cancela").onclick = () => { if (!confirm(T("¿Anular la jornada de hoy? No se apuntará."))) return; DATOS.hoy = null; guarda(); pinta(); };
+    // v307 (Lorena: «quité la jornada y sigue en movimiento»): al anularla se recuerda cuándo (clave nueva «ccoo-jornada-anulada»),
+    // para que el Registro no la vuelva a abrir sola con una actividad de antes, y el camión de Inicio se para.
+    $("desc-cancela").onclick = () => { if (!confirm(T("¿Anular la jornada de hoy? No se apuntará."))) return; DATOS.hoy = null; guarda();
+      try { localStorage.setItem("ccoo-jornada-anulada", String(Date.now())); } catch (_) { /* sin almacenamiento */ }
+      pinta(); dispatchEvent(new Event("dr-sincro")); };
   }
   // v280 (diseño «Resultado al guardar»): al empezar la jornada, una pantalla con lo que importa: a qué hora te toca descansar,
   // cuánto te queda y la línea del día. Solo enseña lo que ya se calcula (mismas horas que «Descanso diario»): no guarda nada nuevo.
@@ -1026,6 +1031,8 @@
     if (DATOS.hoy) return;
     const finUlt = DATOS.jornadas.reduce((m, j) => Math.max(m, +j.fin || 0), 0);
     if (finUlt >= t.s) return;
+    let anulada = 0; try { anulada = +localStorage.getItem("ccoo-jornada-anulada") || 0; } catch (_) { /* */ }
+    if (anulada >= t.s) return; // v307: la anulaste tú después de empezar esa actividad
     let ini = Number.isFinite(t.ini) ? t.ini : t.s;
     if (ini < finUlt) ini = t.s; // tras cerrar una jornada, la nueva empieza con la actividad, no con el fin de la anterior
     if (Date.now() - ini > 24 * H) ini = t.s;

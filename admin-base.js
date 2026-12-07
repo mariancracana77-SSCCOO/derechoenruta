@@ -443,6 +443,27 @@ SECCIONES.multas = {
   extracto: (x) => [x.importe, x.texto].filter(Boolean).join(" · "), chips: (x) => [x.visible === false ? "No se ve" : null, x.revisar ? "Revisar" : null, (TEMAS_MULTA.find(t => t[0] === x.tema) || [])[1], x.en_el_acto ? "En el acto" : null], fechas: (x) => [null, x.actualizado],
 };
 
+// v307 (lo pidió Lorena, 7/12/2026: «normativas importantes… que puede ser relevante para los conductores, nada más»):
+// Normativa importante de Derecho en Ruta (tabla dr_normativa, solo de esta app). «Avisar» manda la notificación SOLO a los
+// móviles de Derecho en Ruta (función notificar, push_subs.sindicato = false), nunca al sindicato ni a su Telegram.
+const TEMAS_DRN = [["tiempos", "Tiempos y descansos"], ["tacografo", "Tacógrafo"], ["circulacion", "Circulación y prohibiciones"], ["peajes", "Peajes y zonas de bajas emisiones"], ["documentos", "Carnet y documentos"], ["seguridad", "Carga y seguridad"], ["extranjero", "En el extranjero"], ["otros", "Otras normas"]];
+SECCIONES.normativa = {
+  nombre: "Normativa importante", icono: "convenio", tabla: "dr_normativa", orden: ["fecha", false], uno: "norma", nuevo: "Nueva norma", lista: "aviso", campoColor: "_",
+  intro: "Cambios de normas que afectan a los conductores (tiempos, tacógrafo, peajes, documentos…). Solo para Derecho en Ruta: no sale en la web del sindicato.",
+  campos: [
+    { k: "titulo", l: "Qué cambia", t: "text", req: true, ph: "Ej: Nuevo tacógrafo obligatorio en camiones de más de 3,5 t" },
+    { fila: [{ k: "tema", l: "Tema", t: "select", ops: TEMAS_DRN, def: "tiempos" }, { k: "pais", l: "País", t: "text", opc: true, ph: "Ej: Francia (vacío = toda la UE o España)" }] },
+    { k: "texto", l: "Explicado para el conductor", t: "textarea", req: true, ph: "Corto y claro: qué cambia, desde cuándo, a quién afecta y qué tiene que hacer." },
+    { fila: [{ k: "desde", l: "Desde cuándo vale", t: "date", opc: true }, { k: "fecha", l: "Fecha de publicación", t: "date", req: true }] },
+    { k: "fuente", l: "Quién lo publica", t: "text", opc: true, ph: "Ej: BOE, Unión Europea, DGT" },
+    { k: "url", l: "Página oficial", t: "url", opc: true, ph: "https://…" },
+    { checks: [{ k: "importante", l: "Importante: sale arriba del todo, en rojo", def: false }, { k: "publicado", l: "Se ve en la app (desmárcalo para ocultarlo sin borrarlo)", def: true },
+      { k: "notificar", l: "Avisar en los móviles de Derecho en Ruta", def: true, soloNuevo: true }] },
+  ],
+  previa: (x) => `<div class="panel"><p class="fecha-txt">${esc((TEMAS_DRN.find(t => t[0] === x.tema) || [, ""])[1])}${x.pais ? " · " + esc(x.pais) : ""}${x.importante ? " · Importante" : ""}</p><h3>${esc(x.titulo || "")}</h3>${String(x.texto || "").split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join("")}${x.fuente ? `<p class="fecha-txt">Fuente: ${esc(x.fuente)}</p>` : ""}</div>`,
+  extracto: (x) => x.texto, chips: (x) => [x.publicado === false && "Oculta en la app", x.importante && "Importante", (TEMAS_DRN.find(t => t[0] === x.tema) || [])[1], x.pais], fechas: (x) => [x.creado, x.actualizado],
+};
+
 // Una sección del panel por cada apartado
 const seccionApartado = (a) => ({
   slug: a.slug, nombre: a.titulo, icono: a.icono || "carpeta", tabla: "publicaciones", filtro: { apartado_id: a.id }, orden: ["fecha", false], uno: "publicación", nuevo: "Publicar en " + a.titulo, lista: "aviso", campoColor: "_",
@@ -470,13 +491,13 @@ let PAGINAS = {};
 // Menú agrupado igual que las pestañas de la web (v52): cada apartado principal con lo que va dentro, un poco metido.
 // «cab» pone un título encima; «sub» lo mete dentro del de arriba. Si falta el apartado de arriba, va suelto.
 const DENTRO_PANEL = { actas: "comite", convenio: "convenio-y-leyes", calculadoras: "convenio-y-leyes", camiones: "zona-conductores", ganancias: "zona-conductores", peajes: "zona-conductores", propuestas: "zona-conductores", prohibiciones: "zona-conductores", multas: "zona-conductores", social: "zona-conductores" };
-const PAG_FIJAS = { peticiones: { nombre: "Pedir a Claude", icono: "magia" }, calculadoras: { nombre: "Calculadoras", icono: "reloj" }, camiones: { nombre: "Restricciones camiones", icono: "lugar" }, ganancias: { nombre: "Importes conductores", icono: "euro" }, peajes: { nombre: "Peajes camión", icono: "euro" }, propuestas: { nombre: "Aparcamientos de los conductores", icono: "lugar" }, social: { nombre: "Compañeros y mercadillo", icono: "grupo" }, prohibiciones: { nombre: "Prohibiciones de circular", icono: "alerta" }, multas: { nombre: "Multas en Europa", icono: "alerta" },
+const PAG_FIJAS = { peticiones: { nombre: "Pedir a Claude", icono: "magia" }, novedades: { nombre: "Qué ha cambiado", icono: "magia" }, calculadoras: { nombre: "Calculadoras", icono: "reloj" }, camiones: { nombre: "Restricciones camiones", icono: "lugar" }, ganancias: { nombre: "Importes conductores", icono: "euro" }, peajes: { nombre: "Peajes camión", icono: "euro" }, propuestas: { nombre: "Aparcamientos de los conductores", icono: "lugar" }, social: { nombre: "Compañeros y mercadillo", icono: "grupo" }, prohibiciones: { nombre: "Prohibiciones de circular", icono: "alerta" }, multas: { nombre: "Multas en Europa", icono: "alerta" },
   buzon: { nombre: "Buzón anónimo", icono: "correo" }, ortografia: { nombre: "Revisar ortografía", icono: "check" }, historial: { nombre: "Historial", icono: "reloj" }, textos: { nombre: "Textos", icono: "texto" }, ajustes: { nombre: "Ajustes", icono: "ajustes" } };
 const padreDe = (a) => a.padre_id ? APARTADOS.find(p => p.id === a.padre_id && !p.padre_id) : null;
 function construirPaginas() {
-  const P = { resumen: { nombre: "Inicio", icono: "resumen" }, peticiones: { ...PAG_FIJAS.peticiones } };
+  const P = { resumen: { nombre: "Inicio", icono: "resumen" }, peticiones: { ...PAG_FIJAS.peticiones }, novedades: { ...PAG_FIJAS.novedades } }; // v307: «Qué ha cambiado»
   const pon = (k, extra = {}) => { if (P[k] || (!SECCIONES[k] && !PAG_FIJAS[k])) return; P[k] = { nombre: SECCIONES[k]?.nombre, icono: SECCIONES[k]?.icono, ...PAG_FIJAS[k], ...extra }; };
-  pon("avisos"); pon("calendario");
+  pon("normativa"); pon("avisos"); pon("calendario"); // v307: la Normativa (de Derecho en Ruta) primero
   const principales = APARTADOS.filter(a => !padreDe(a)), afiliate = principales.filter(a => a.slug === "afiliate");
   principales.filter(a => a.slug !== "afiliate").forEach(a => {
     pon("ap" + a.id, { grupo: true });
@@ -493,6 +514,6 @@ function construirPaginas() {
   PAGINAS = P;
 }
 construirPaginas();
-const EN_MOVIL = ["resumen", "peticiones", "avisos", "calendario"]; // v303: «Pedir a Claude» en la barra de abajo (antes Actas, que es del sindicato)
+const EN_MOVIL = ["resumen", "peticiones", "normativa", "calendario"]; // v307: Normativa en vez de Avisos (que son del sindicato) // v303: «Pedir a Claude» en la barra de abajo (antes Actas, que es del sindicato)
 let actual = "resumen", datos = {};
 

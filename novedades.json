@@ -1,0 +1,101 @@
+{
+  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
+  "versiones": [
+    {
+      "v": 307,
+      "fecha": "2026-12-07",
+      "titulo": "Normativa importante, foro y avisos solo de la app",
+      "cambios": [
+        {
+          "que": "Nueva sección «Normativa importante» en «Más». Ahí sale lo que publiques desde el panel con «Publicar normativa»: cambios de normas que afectan a los conductores. Si marcas «Avisar», les llega al móvil.",
+          "ver": "normativa",
+          "despues": "novedades/307-normativa.png"
+        },
+        {
+          "que": "Nuevo «Foro de compañeros» dentro de «Entre compañeros». Los conductores preguntan y contestan sin dar su nombre. No se dejan poner teléfonos ni emails. Si algo está mal, lo puedes ocultar en el panel, en «Foro y mercadillo».",
+          "ver": "foro",
+          "despues": "novedades/307-foro.png"
+        },
+        {
+          "que": "Los avisos al móvil van separados: los que tienen Derecho en Ruta ya no reciben los comunicados del sindicato. Solo reciben los de Mis descansos y la normativa que tú publiques."
+        },
+        {
+          "que": "El camión de Inicio ya no sigue andando si se anula la jornada: sin jornada en Mis descansos sale parado (de día en la gasolinera, de noche durmiendo).",
+          "ver": "inicio",
+          "antes": "novedades/307-camion-antes.png",
+          "despues": "novedades/307-camion-despues.png"
+        },
+        {
+          "que": "En el dibujo del camión, la carga y la descarga ya son distintas: al cargar, la carretilla lleva el palé de la nave al camión; al descargar, lo saca del camión. Una flecha en el suelo dice hacia dónde va.",
+          "ver": "inicio"
+        },
+        {
+          "que": "En el panel, la página «Qué ha cambiado» (esta) para ver las mejoras de cada versión."
+        }
+      ]
+    },
+    {
+      "v": 306,
+      "fecha": "2026-12-07",
+      "titulo": "Las herramientas hablan entre ellas",
+      "cambios": [
+        {
+          "que": "Mis descansos enseña las pausas que se apuntan en el Registro y avisa si una de 3 horas o más vale para el descanso partido.",
+          "ver": "descansos"
+        },
+        {
+          "que": "Mis incentivos avisa de los festivos, las vacaciones y los días libres de «Mi calendario», con un botón para marcar el día como libre.",
+          "ver": "ganancias"
+        },
+        {
+          "que": "En Mis incentivos, los kilómetros que da la ruta del Registro ese día, con un botón para ponerlos.",
+          "ver": "ganancias"
+        },
+        {
+          "que": "Al mantener pulsado el icono de la app salen accesos directos a Incentivos, Descansos, Registro y Aparcar."
+        },
+        {
+          "que": "Se quitó de «Más» todo lo que era del sindicato (avisos, buzón, carpetas). En la web del sindicato sigue todo igual."
+        }
+      ]
+    },
+    {
+      "v": 305,
+      "fecha": "2026-12-07",
+      "titulo": "Registro y Mis descansos dicen lo mismo",
+      "cambios": [
+        {
+          "que": "Si el conductor toca «Conducción» en el Registro, la jornada empieza sola en Mis descansos. Al terminar la jornada, el Registro pasa a descanso.",
+          "ver": "registro"
+        },
+        {
+          "que": "Botón «Avisos» arriba a la derecha, con un punto naranja hasta que se activan."
+        },
+        {
+          "que": "Pantalla de entrada nueva con el camión de Calsina Carré."
+        }
+      ]
+    },
+    {
+      "v": 304,
+      "fecha": "2026-12-07",
+      "titulo": "Mi calendario más completo",
+      "cambios": [
+        {
+          "que": "En «Mi calendario» cada conductor apunta sus vacaciones y días libres fijos, y puede ver los festivos de otros países.",
+          "ver": "micalendario"
+        }
+      ]
+    },
+    {
+      "v": 303,
+      "fecha": "2026-12-07",
+      "titulo": "Panel nuevo para ti",
+      "cambios": [
+        {
+          "que": "Inicio del panel más sencillo, con «Pedir un cambio a Claude» grande arriba. Lo que pidas se hace y se publica solo, siempre con copia para poder volver atrás."
+        }
+      ]
+    }
+  ]
+}

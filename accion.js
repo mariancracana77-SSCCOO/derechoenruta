@@ -21,12 +21,14 @@
     ["carga", "caja", "Carga", ["carga", "ejes", "sobresale", "conversor"]],
     ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar"]],
     ["convenio", "calcu", "Mi convenio", ["finiquito", "hora", "jubilacion", "baja", "nomina"]],
-    ["companeros", "grupo", "Entre compañeros", ["companeros", "mercadillo"]],
+    // v307 (Lorena: «el foro… entre los compañeros, en avisos… normativas importantes»): grupo propio para la normativa y el foro en compañeros
+    ["normativa", "convenio", "Normativa importante", ["normativa"]],
+    ["companeros", "grupo", "Entre compañeros", ["foro", "companeros", "mercadillo"]],
     // v300 (lo pidió Lorena, 7/12/2026): calendario propio de Derecho en Ruta, en el hueco al lado de «Avisos y publicaciones»
     ["micalendario", "calendario", "Mi calendario", ["micalendario"]],
   ];
   const BARRA = ["inicio", "descansos", "aparcar", "ganancias", "mas"];
-  const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar"]);
+  const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
     // ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
@@ -257,9 +259,14 @@
     const de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && x.k && Number.isFinite(x.s)) : [];
     const log = de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
     const u = log[log.length - 1];
+    // v307 (Lorena: «quité la jornada y sigue en movimiento… que no haya líos de conexiones entre herramientas»): manda la jornada
+    // de Mis descansos. Sin jornada en marcha el camión está parado (de noche durmiendo, de día en la gasolinera), diga lo que diga el Registro.
+    if (!descanso()) return NOCHE() ? "duerme" : "gasolinera";
     if (u && Date.now() - u.s < 16 * H) {
       if (u.k === "c") return "conduce";
-      if (u.k === "ca" || u.k === "de" || u.k === "o") return "carga";
+      // v307 (Lorena: «la carga y la descarga, que sean diferentes»): en la descarga la carretilla saca el palé del camión
+      if (u.k === "de") return "descarga";
+      if (u.k === "ca" || u.k === "o") return "carga";
       if (u.k === "d") return "espera";
       // v305: una pausa con la jornada en marcha (Mis descansos) no es dormir: parado en la gasolinera
       if (u.k === "r") return descanso() ? "gasolinera" : "duerme";
@@ -274,7 +281,7 @@
     const base = noche ? "esc-noche" : "esc-dia";
     const cam = (extra) => `<span class="esc-camion ${extra}">${CAMION}</span>`;
     if (modo === "gasolinera") return `<span class="esc esc-noche esc-m-gas" aria-hidden="true"><span class="esc-estrellas"></span>${unico(GAS0)}<span class="esc-suelo"><i class="esc-linea"></i></span>${cam("esc-quieto")}</span>`;
-    if (modo === "carga") return `<span class="esc ${base} esc-m-carga" aria-hidden="true">${cielo}<span class="esc-nave"><i></i></span><span class="esc-suelo"></span><span class="esc-muelle"></span><span class="esc-carretilla">${CARRETILLA}</span>${cam("esc-quieto")}</span>`;
+    if (modo === "carga" || modo === "descarga") return `<span class="esc ${base} esc-m-carga${modo === "descarga" ? " esc-m-descarga" : ""}" aria-hidden="true">${cielo}<span class="esc-nave"><i></i></span><span class="esc-suelo"></span><span class="esc-muelle"></span><span class="esc-sentido"></span><span class="esc-carretilla">${CARRETILLA}</span>${cam("esc-quieto")}</span>`;
     if (modo === "espera") return `<span class="esc ${base} esc-m-espera" aria-hidden="true">${cielo}<span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-quieto">${CAMION}<i class="esc-guino g-del"></i><i class="esc-guino g-tra"></i></span></span>`;
     if (modo === "duerme") return `<span class="esc ${base} esc-m-duerme${llega ? " esc-llega" : ""}" aria-hidden="true">${cielo}<span class="esc-p"><b>P</b></span><span class="esc-suelo esc-plazas"></span>${cam("esc-quieto")}<span class="esc-zzz"><i>z</i><i>z</i><i>Z</i></span></span>`;
     return `<span class="esc ${noche ? "esc-noche esc-vuela" : "esc-dia"} esc-m-conduce" aria-hidden="true">${cielo}<span class="esc-lejos"><svg viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M0 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z"/></svg></span><span class="esc-suelo"><i class="esc-linea"></i></span>${cam("esc-rueda")}</span>`;

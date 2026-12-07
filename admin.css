@@ -866,3 +866,14 @@ details.pet-item > summary:focus-visible { outline: 3px solid var(--rojo-ic, var
 .dr-rapidos .rapido { min-height: 84px; }
 .dr-rapidos .rapido b { font-size: 1.25rem; }
 .dr-rapidos .rapido small { font-size: .95rem; }
+
+/* v307: «Qué ha cambiado» (pintaNovedades) */
+.nov-v { margin: 0 0 14px; }
+.nov-v > summary { cursor: pointer; display: grid; gap: 4px; font-size: 1.1rem; min-height: 44px; }
+.nov-cambios { padding-left: 22px; margin: 12px 0 0; }
+.nov-cambios li { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.5; }
+.nov-cambios li p { margin: 0 0 8px; }
+.nov-fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
+.nov-foto { margin: 0; }
+.nov-foto figcaption { font-weight: 700; margin: 0 0 6px; }
+.nov-foto img { width: 100%; max-height: 520px; object-fit: contain; border: 1px solid var(--linea); border-radius: 10px; background: var(--tarjeta); }

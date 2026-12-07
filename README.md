@@ -77,6 +77,16 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 307
+- Avisos separados (lo pidió Lorena: «que los avisos lleguen de manera diferente»): la app se apunta con `suscribir_push_descansos` (`push_subs.sindicato = false`) y ya no recibe los comunicados del sindicato. `notificar` manda la normativa solo a Derecho en Ruta y sin Telegram.
+- «Normativa importante» (en «Más»): tabla `dr_normativa` (publicada por el padre desde el panel con «Publicar normativa», con aviso opcional al móvil), `normativa.js`, filtro por tema (clave nueva `ccoo-normativa-tema`).
+- «Foro de compañeros» dentro de «Entre compañeros»: temas y respuestas anónimos (RPC `foro_*`, llave nueva `ccoo-foro`), sin teléfonos, emails ni enlaces, con «Denunciar» (se oculta solo con 3 denuncias) y «Quitar lo mío». El padre lo modera en el panel («Foro y mercadillo»).
+- Panel: página «Qué ha cambiado» (`novedades.json` y fotos en `novedades/`) con lo nuevo de cada versión, enlace para verlo y antes/después.
+- Camión de Inicio: sin jornada en Mis descansos (o anulada) sale parado; anular la jornada ya no la vuelve a abrir el Registro (clave nueva `ccoo-jornada-anulada`).
+- Camión: carga y descarga distintas (lo pidió Lorena): en la descarga (`de` del Registro) la carretilla saca el palé del camión; flecha en el suelo con el sentido (`.esc-m-descarga`, `.esc-sentido`).
+- Guía, «Me he perdido» y rumano al día; quitados los pasos del calendario del sindicato.
+- Copias antes: `privado.respaldo_funciones` (notificar v9), `privado.respaldo_v307_push_subs`, `privado.respaldo_v307_companeros_ajustes`.
+
 ## Versión 306
 - Conexiones entre herramientas (lo pidió Lorena: «que todas las herramientas tengan conexión»), sin tocar nada de lo guardado en el móvil:
   - Mis descansos enseña las pausas apuntadas hoy en el Registro y avisa si una de 3 h o más vale para el descanso partido.

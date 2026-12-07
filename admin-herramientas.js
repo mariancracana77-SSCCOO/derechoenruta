@@ -398,7 +398,7 @@ async function pintaPropuestas() {
 // Ajustes de Compañeros en la tabla companeros_ajustes (una fila, id 1, solo admins). El código del grupo lo da la sección:
 // sin él nadie ve a nadie. Las luces no se ven aquí (solo cuántas hay encendidas, con la RPC companeros_cuantas).
 async function pintaSocial() {
-  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Compañeros y mercadillo</h1><p>Dos herramientas de Zona Conductores que usan los compañeros entre ellos. Aquí decides si funcionan, el código del grupo y quitas los anuncios que no estén bien.</p></div></div>
+  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Compañeros, foro y mercadillo</h1><p>Lo que usan los compañeros entre ellos. Aquí decides si funciona, el código del grupo y quitas lo que no esté bien.</p></div></div>
     <h2 class="titulo-bloque">Compañeros cerca</h2>
     <form class="panel" id="f-social" novalidate>
       <label class="check"><input type="checkbox" id="soc-activo"> Funciona (si lo quitas, se apagan todas las luces)</label>
@@ -411,6 +411,8 @@ async function pintaSocial() {
       <div class="botones"><button class="btn" id="soc-guardar" type="submit">${icono("check", "p")}Guardar</button></div>
       <p class="msg" id="m-social"></p>
     </form>
+    <h2 class="titulo-bloque" style="margin-top:28px">Foro de compañeros</h2>
+    <div id="foro-adm"><p class="fecha-txt">Cargando…</p></div>
     <h2 class="titulo-bloque" style="margin-top:28px">Mercadillo de compañeros</h2>
     <p class="fecha-txt">Los anuncios los ponen los conductores y se quitan solos a los 30 días. El teléfono no se ve ni aquí ni en la web: solo se abre WhatsApp si alguien pulsa «Contactar». Con 3 denuncias de móviles que ya conocía la web un anuncio se oculta solo hasta que lo mires (las de móviles nuevos se ven aquí, pero no lo ocultan).</p>
     <form class="panel" id="f-mer-topes" novalidate>
@@ -463,6 +465,7 @@ async function pintaSocial() {
     } catch (er) { msg("m-mer-topes", errTxt(er)); }
     b.disabled = false;
   };
+  pintaForoAdmin();
   const z = $("lista-mercadillo");
   try { await cargarDatos("mercadillo"); } catch (e) { z.innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(e.message)}</p>`; return; }
   const l = datos.mercadillo, grupo = (est, tit) => { const g = l.filter(x => est.includes(x.estado)); return g.length ? `<h3 class="titulo-bloque">${esc(tit)} (${g.length})</h3><div class="lista-adm">${g.map(x => itemHTML("mercadillo", x)).join("")}</div>` : ""; };
@@ -470,6 +473,42 @@ async function pintaSocial() {
     : `<div class="panel vacio">${icono("carro")}Todavía nadie ha puesto ningún anuncio.</div>`;
   enlazarItems(z);
   limpiaFotosMercadillo();
+}
+// v307 (Lorena, 7/12/2026: «el foro lo puedes poner entre los compañeros»): moderar el foro. Nada se borra: «Ocultar» lo quita de
+// la app y «Volver a enseñar» lo devuelve. Con 3 denuncias de móviles conocidos se oculta solo. El nombre de quien escribe no se sabe.
+async function pintaForoAdmin() {
+  const z = $("foro-adm"); if (!z) return;
+  try {
+    const [aj, t, r] = await Promise.all([
+      sb.from("companeros_ajustes").select("foro_activo").eq("id", 1).maybeSingle(),
+      sb.from("foro_temas").select("id, categoria, titulo, texto, estado, respuestas, denuncias, motivos, creado").order("creado", { ascending: false }).limit(200),
+      sb.from("foro_respuestas").select("id, tema_id, texto, estado, denuncias, motivos, creado").order("creado", { ascending: false }).limit(300)]);
+    if (aj.error || t.error || r.error) throw (aj.error || t.error || r.error);
+    const temas = t.data || [], resp = r.data || [], tit = Object.fromEntries(temas.map(x => [x.id, x.titulo]));
+    const fila = (tipo, x) => `<div class="panel item-adm"><div><b>${esc(tipo === "t" ? x.titulo : "Respuesta en «" + (tit[x.tema_id] || "tema " + x.tema_id) + "»")}</b>
+      <p class="fecha-txt">${esc(String(x.texto || "").slice(0, 300))}</p><p class="fecha-txt">${esc(new Date(x.creado).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}${tipo === "t" ? " · " + x.respuestas + " respuestas" : ""}${x.denuncias ? " · " + x.denuncias + " denuncias (" + esc(x.motivos || "") + ")" : ""}${x.estado !== "activo" ? " · " + (x.estado === "oculto" ? "Oculto" : "Lo quitó quien lo escribió") : ""}</p></div>
+      <div class="botones">${x.estado === "activo" ? `<button class="btn sec peq" data-foro-est="${tipo}:${x.id}:oculto">Ocultar</button>` : `<button class="btn sec peq" data-foro-est="${tipo}:${x.id}:activo">Volver a enseñar</button>`}</div></div>`;
+    const den = [...temas.filter(x => x.denuncias || x.estado === "oculto").map(x => fila("t", x)), ...resp.filter(x => x.denuncias || x.estado === "oculto").map(x => fila("r", x))];
+    z.innerHTML = `<form class="panel" id="f-foro" novalidate><label class="check"><input type="checkbox" id="foro-activo"${aj.data?.foro_activo === false ? "" : " checked"}> Funciona (si lo quitas, el foro sale cerrado en la app)</label>
+      <p class="fecha-txt">Los compañeros escriben sin nombre (salen como «Compañero» y tres letras). No se dejan poner teléfonos, emails ni enlaces. Cada móvil puede abrir 5 temas y escribir 40 respuestas al día.</p>
+      <div class="botones"><button class="btn" type="submit">${icono("check", "p")}Guardar</button></div><p class="msg" id="m-foro"></p></form>
+      ${den.length ? `<h3 class="titulo-bloque">Denunciados u ocultos: míralos (${den.length})</h3><div class="lista-adm">${den.join("")}</div>` : ""}
+      <h3 class="titulo-bloque">Últimos temas (${temas.filter(x => x.estado === "activo").length})</h3>
+      ${temas.filter(x => x.estado === "activo").length ? `<div class="lista-adm">${temas.filter(x => x.estado === "activo").slice(0, 30).map(x => fila("t", x)).join("")}</div>` : `<div class="panel vacio">${icono("grupo")}Todavía nadie ha escrito en el foro.</div>`}
+      ${resp.filter(x => x.estado === "activo").length ? `<details class="panel"><summary>Últimas respuestas</summary><div class="lista-adm">${resp.filter(x => x.estado === "activo").slice(0, 40).map(x => fila("r", x)).join("")}</div></details>` : ""}`;
+    $("f-foro").onsubmit = async (e) => {
+      e.preventDefault();
+      try { const { data, error } = await sb.from("companeros_ajustes").update({ foro_activo: $("foro-activo").checked }).eq("id", 1).select("id"); if (error) throw error; if (!data?.length) throw new Error("No se ha guardado. Vuelve a entrar al panel."); msg("m-foro", "Guardado.", true); }
+      catch (er) { msg("m-foro", errTxt(er)); }
+    };
+    z.onclick = async (e) => {
+      const b = e.target.closest("[data-foro-est]"); if (!b) return;
+      const [tipo, id, est] = b.dataset.foroEst.split(":"); b.disabled = true;
+      const { error } = await sb.from(tipo === "t" ? "foro_temas" : "foro_respuestas").update({ estado: est }).eq("id", +id);
+      if (error) { b.disabled = false; return msg("m-foro", errTxt(error)); }
+      pintaForoAdmin();
+    };
+  } catch (e) { z.innerHTML = `<p class="msg err">No se ha podido cargar el foro: ${esc(errTxt(e))}</p>`; }
 }
 
 // v252: fotos del mercadillo que ya no son de ningún anuncio que se pueda ver o volver a enseñar (subidas sin publicar,
@@ -990,4 +1029,21 @@ async function pintaHechas() {
       } catch (er) { msg(m.id, errTxt(er)); b.disabled = false; }
     };
   });
+}
+
+// v307 (lo pidió Lorena, 7/12/2026: «un panel a mi padre donde vea qué se ha hecho en las actualizaciones, con link a verlo,
+// capturas… resumido con lo cambiado y el antes y después, para que él lo entienda»). Lee novedades.json (lo escribe Claude con
+// cada versión) y las fotos de la carpeta novedades/. Solo lee; no guarda nada.
+async function pintaNovedades() {
+  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Qué ha cambiado</h1><p>Las mejoras de cada versión de la app, explicadas. Toca «Verlo en la app» para abrirlo, o mira el antes y el después.</p></div></div><div id="nov-lista"><p class="fecha-txt">Cargando…</p></div>`;
+  const z = $("nov-lista");
+  let d;
+  try { const r = await fetch("novedades.json?v=" + encodeURIComponent(window.VERSION_WEB || ""), { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); d = await r.json(); }
+  catch (e) { z.innerHTML = `<p class="msg err">No se ha podido cargar. Comprueba la conexión.</p>`; return; }
+  const foto = (u, t) => /^novedades\/[\w.-]+\.(png|jpg|webp)$/.test(u || "") ? `<figure class="nov-foto"><figcaption>${esc(t)}</figcaption><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(t)}" loading="lazy"></a></figure>` : "";
+  const fecha = (f) => { try { return new Date(f + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); } catch (_) { return f; } };
+  const vs = Array.isArray(d && d.versiones) ? d.versiones : [];
+  z.innerHTML = vs.map((v, i) => `<details class="panel nov-v"${i === 0 ? " open" : ""}><summary><b>Versión ${esc(String(v.v))}: ${esc(v.titulo || "")}</b><small class="fecha-txt">${esc(fecha(v.fecha))}</small></summary>
+    <ol class="nov-cambios">${(v.cambios || []).map(c => `<li><p>${esc(c.que || "")}</p>${/^[a-z-]+$/.test(c.ver || "") ? `<a class="btn sec peq" href="index.html#${esc(c.ver)}" target="_blank" rel="noopener">${icono("der", "p")}Verlo en la app</a>` : ""}
+      ${c.antes || c.despues ? `<div class="nov-fotos">${foto(c.antes, "Antes")}${foto(c.despues, c.antes ? "Después" : "Así se ve")}</div>` : ""}</li>`).join("")}</ol></details>`).join("") || `<div class="panel vacio">Todavía no hay nada apuntado.</div>`;
 }

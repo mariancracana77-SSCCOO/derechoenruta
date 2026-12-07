@@ -29,11 +29,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=306">
-<script src="lectura.js?v=306"></script>
-<link rel="stylesheet" href="styles.css?v=306">
-<link rel="stylesheet" href="social.css?v=306">
-<link rel="stylesheet" href="accion.css?v=306">
+<link rel="stylesheet" href="fuentes.css?v=307">
+<script src="lectura.js?v=307"></script>
+<link rel="stylesheet" href="styles.css?v=307">
+<link rel="stylesheet" href="social.css?v=307">
+<link rel="stylesheet" href="accion.css?v=307">
 </head>
 <body class="publica ar">
 
@@ -1338,6 +1338,35 @@
     </div>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Herramienta de apoyo para cuando el tacógrafo no funciona. No sustituye al registro oficial: anota también a mano (impresión o hoja) y avisa a la empresa del fallo. Límites según el Reglamento (CE) 561/2006. Se guarda solo en este móvil.</span></p>
   </section>
+  <!-- NORMATIVA IMPORTANTE (v307, lo pidió Lorena el 7/12/2026): normas que afectan a los conductores, sin nada del sindicato. La publica el padre en el panel (tabla dr_normativa, normativa.js) -->
+  <section class="vista zc-herr" id="v-normativa">
+    <h1 class="titulo-vista">Normativa importante</h1>
+    <p class="intro-vista">Los cambios de normas que afectan a los conductores, explicados en pocas palabras. Toca uno para leerlo entero.</p>
+    <div class="filtros nor-temas" id="nor-temas" role="group" aria-label="Elegir tema"></div>
+    <div id="nor-lista"></div>
+    <p class="mc-nota">Es un resumen para orientarte. Lo que vale es la norma oficial: mira la fuente de cada una.</p>
+  </section>
+
+  <!-- FORO ENTRE COMPAÑEROS (v307, lo pidió Lorena el 7/12/2026): temas y respuestas anónimos, sin teléfonos ni emails (foro.js, RPC foro_*). Llave anónima en «ccoo-foro» -->
+  <section class="vista zc-herr soc-herr" id="v-foro">
+    <h1 class="titulo-vista">Foro de compañeros</h1>
+    <p class="intro-vista">Pregunta y contesta a otros conductores: sitios para dormir, clientes, dudas del camión. No sale tu nombre.</p>
+    <div class="zc-aviso"><b>Lo escriben los compañeros.</b> No pongas teléfonos, emails ni datos de nadie. Si algo está mal, pulsa «Denunciar».</div>
+    <div id="foro-msg" class="zc-ok" role="status" hidden></div>
+    <button type="button" class="btn zc-btn" id="foro-nuevo"><svg class="icono p" aria-hidden="true"><use href="#i-mas"/></svg>Abrir un tema</button>
+    <form class="panel zc-caja" id="foro-form" hidden novalidate>
+      <h2>Abrir un tema</h2>
+      <label for="foro-cat">De qué va</label><select id="foro-cat"></select>
+      <label for="foro-titulo">Tu pregunta o el título</label><input id="foro-titulo" maxlength="120" required autocomplete="off">
+      <label for="foro-texto">Explícalo un poco más <small>(si quieres)</small></label><textarea id="foro-texto" rows="4" maxlength="1000"></textarea>
+      <p class="zc-pista">Sin teléfonos, emails ni enlaces. Sale como «Compañero» con tres letras, no con tu nombre.</p>
+      <div class="botones"><button class="btn zc-btn" type="submit">Publicar</button><button class="btn sec" type="button" id="foro-cancela">Cancelar</button></div>
+    </form>
+    <div class="filtros foro-cats" id="foro-cats" role="group" aria-label="Elegir de qué va"></div>
+    <div id="foro-lista" class="foro-lista"></div>
+    <div id="foro-detalle" hidden></div>
+  </section>
+
   <!-- MI CALENDARIO (v300, lo pidió Lorena el 7/12/2026): festivos, recordatorios en el móvil («ccoo-micalendario») y fechas del sindicato con enlace a la web de CCOO (micalendario.js) -->
   <section class="vista zc-herr" id="v-micalendario">
     <h1 class="titulo-vista">Mi calendario</h1>
@@ -1830,52 +1859,54 @@
 </nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=306"></script>
-<script src="iconos.js?v=306"></script>
-<script src="config.js?v=306"></script>
-<script src="render.js?v=306"></script>
-<script src="app.js?v=306"></script>
-<script src="ro-mas.js?v=306"></script>
-<script src="ro.js?v=306"></script>
-<script src="descansos.js?v=306"></script>
-<script src="ganancias.js?v=306"></script>
-<script src="ciudades.js?v=306"></script>
-<script src="aparcar.js?v=306"></script>
-<script src="zona-idioma.js?v=306"></script>
-<script src="convenio-girona.js?v=306"></script>
-<script src="finiquito.js?v=306"></script>
-<script src="adr.js?v=306"></script>
-<script src="hora.js?v=306"></script>
-<script src="nomina-lector.js?v=306"></script>
-<script src="jubilacion.js?v=306"></script>
-<script src="baja.js?v=306"></script>
-<script src="nomina.js?v=306"></script>
-<script src="tapar.js?v=306"></script>
-<script src="diccionario.js?v=306"></script>
-<script src="carga.js?v=306"></script>
-<script src="ejes.js?v=306"></script>
-<script src="multas.js?v=306"></script>
-<script src="sobresale.js?v=306"></script>
-<script src="conversor.js?v=306"></script>
-<script src="micalendario.js?v=306"></script>
-<script src="registro.js?v=306"></script>
-<script src="registro-copia.js?v=306"></script>
-<script src="pruebas.js?v=306"></script>
-<script src="ruta.js?v=306"></script>
-<script src="auto.js?v=306"></script>
-<script src="muelles.js?v=306"></script>
-<script src="misdocs.js?v=306"></script>
-<script src="ferry.js?v=306"></script>
-<script src="testigos-iconos.js?v=306"></script>
-<script src="testigos.js?v=306"></script>
-<script src="galibos-datos.js?v=306"></script>
-<script src="galibos.js?v=306"></script>
-<script src="companeros.js?v=306"></script>
-<script src="mercadillo.js?v=306"></script>
-<script src="mudanza.js?v=306"></script>
-<script src="guia.js?v=306"></script>
-<script src="perdido.js?v=306"></script>
-<script src="accion.js?v=306"></script>
-<script src="web-pc.js?v=306"></script>
+<script src="lib/supabase.js?v=307"></script>
+<script src="iconos.js?v=307"></script>
+<script src="config.js?v=307"></script>
+<script src="render.js?v=307"></script>
+<script src="app.js?v=307"></script>
+<script src="ro-mas.js?v=307"></script>
+<script src="ro.js?v=307"></script>
+<script src="descansos.js?v=307"></script>
+<script src="ganancias.js?v=307"></script>
+<script src="ciudades.js?v=307"></script>
+<script src="aparcar.js?v=307"></script>
+<script src="zona-idioma.js?v=307"></script>
+<script src="convenio-girona.js?v=307"></script>
+<script src="finiquito.js?v=307"></script>
+<script src="adr.js?v=307"></script>
+<script src="hora.js?v=307"></script>
+<script src="nomina-lector.js?v=307"></script>
+<script src="jubilacion.js?v=307"></script>
+<script src="baja.js?v=307"></script>
+<script src="nomina.js?v=307"></script>
+<script src="tapar.js?v=307"></script>
+<script src="diccionario.js?v=307"></script>
+<script src="carga.js?v=307"></script>
+<script src="ejes.js?v=307"></script>
+<script src="multas.js?v=307"></script>
+<script src="sobresale.js?v=307"></script>
+<script src="conversor.js?v=307"></script>
+<script src="micalendario.js?v=307"></script>
+<script src="normativa.js?v=307"></script>
+<script src="foro.js?v=307"></script>
+<script src="registro.js?v=307"></script>
+<script src="registro-copia.js?v=307"></script>
+<script src="pruebas.js?v=307"></script>
+<script src="ruta.js?v=307"></script>
+<script src="auto.js?v=307"></script>
+<script src="muelles.js?v=307"></script>
+<script src="misdocs.js?v=307"></script>
+<script src="ferry.js?v=307"></script>
+<script src="testigos-iconos.js?v=307"></script>
+<script src="testigos.js?v=307"></script>
+<script src="galibos-datos.js?v=307"></script>
+<script src="galibos.js?v=307"></script>
+<script src="companeros.js?v=307"></script>
+<script src="mercadillo.js?v=307"></script>
+<script src="mudanza.js?v=307"></script>
+<script src="guia.js?v=307"></script>
+<script src="perdido.js?v=307"></script>
+<script src="accion.js?v=307"></script>
+<script src="web-pc.js?v=307"></script>
 </body>
 </html>

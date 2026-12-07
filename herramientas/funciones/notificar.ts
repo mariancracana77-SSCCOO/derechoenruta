@@ -4,6 +4,9 @@
 // cada traducción se guarda en «traducciones» (tabla "push") y, si falla o tarda, se manda en español.
 // v66: «cambio: true» (casilla «Avisar otra vez de este cambio» del panel) titula la notificación «Cambio: …».
 // v102: el día en que un aviso sale destacado en Inicio («Destacar en Inicio el día»), la tarea manda «DESTACADO HOY: …» una vez.
+// v307 Derecho en Ruta (Lorena, 7/12/2026: «que los avisos lleguen de manera diferente»): «dr_normativa» (Normativa importante)
+// se avisa SOLO a los móviles de Derecho en Ruta (push_subs.sindicato = false), con su dirección (web_url_dr) y sin Telegram del sindicato.
+// Lo del sindicato sigue yendo solo a sindicato = true. Copia de la versión anterior en privado.respaldo_funciones (id 43).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
@@ -57,14 +60,20 @@ const TABLAS: Record<string, (x: any, web: string) => { titulo: string; cuerpo: 
       largo: ops.map((o) => "- " + o).join("\n") + "\n\nVota de forma anónima en la web: nadie puede saber qué ha votado cada uno." + (cierre ? " " + cierre : ""),
     };
   },
+  // v307: Normativa importante de Derecho en Ruta (web = la de Derecho en Ruta)
+  dr_normativa: (x, web) => ({
+    titulo: (x.importante ? "Importante: " : "Normativa: ") + x.titulo, cuerpo: recorta(x.texto || "Ya disponible en la app.", 140),
+    url: web + "#normativa", largo: recorta(x.texto || "", 600),
+  }),
 };
+const ES_DR = (t: string) => t === "dr_normativa";
 
 async function huellaDe(t: string) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
   return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 // Título y texto de una notificación en otro idioma (o null si no se puede: entonces va en español)
-async function traducePush(cfg: Record<string, string>, m: { titulo: string; cuerpo: string }, idioma: string) {
+async function traducePush(cfg: Record<string, string>, m: { titulo: string; cuerpo: string }, idioma: string, dr = false) {
   try {
     const original = { titulo: m.titulo, cuerpo: m.cuerpo };
     const huella = await huellaDe(JSON.stringify(original)), id = parseInt(huella.slice(0, 12), 16);
@@ -72,8 +81,8 @@ async function traducePush(cfg: Record<string, string>, m: { titulo: string; cue
     if (g && g.huella === huella) return g.texto as { titulo: string; cuerpo: string };
     const clave = Deno.env.get("GEMINI_API_KEY") || cfg.gemini;
     if (!clave) return null;
-    const sistema = `Traduce del español al ${IDIOMAS[idioma]} el título y el texto de una notificación de la Sección Sindical CCOO de una empresa de transporte.
-Traducción fiel y breve. Mantén igual los nombres propios, siglas (CCOO), cifras, fechas, horas y nombres de lugares.`;
+    const sistema = `Traduce del español al ${IDIOMAS[idioma]} el título y el texto de una notificación ${dr ? "de una app para conductores de camión" : "de la Sección Sindical CCOO de una empresa de transporte"}.
+Traducción fiel y breve. Mantén igual los nombres propios, siglas${dr ? "" : " (CCOO)"}, cifras, fechas, horas y nombres de lugares.`;
     for (const modelo of MODELOS) {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
         method: "POST", signal: AbortSignal.timeout(15000),
@@ -100,16 +109,19 @@ Traducción fiel y breve. Mantén igual los nombres propios, siglas (CCOO), cifr
   return null;
 }
 
-async function enviarPush(cfg: Record<string, string>, m: { titulo: string; cuerpo: string; url: string }, etiqueta: string) {
+async function enviarPush(cfg: Record<string, string>, m: { titulo: string; cuerpo: string; url: string }, etiqueta: string, sindicato = true) {
   webpush.setVapidDetails(cfg.vapid_contacto, cfg.vapid_publica, cfg.vapid_privada);
-  const { data: subs } = await admin.from("push_subs").select("*");
+  // Tras la separación (propuesta 06/12/2026): solo los móviles que quieren avisos del sindicato; los de Derecho en Ruta
+  // (suscribir_push_descansos, sindicato = false) solo reciben los de Mis descansos, que manda «avisos-descanso».
+  // v307: con sindicato = false van solo a los de Derecho en Ruta (Normativa importante)
+  const { data: subs } = await admin.from("push_subs").select("*").eq("sindicato", sindicato);
   let ok = 0, fallos = 0;
   // Lo que se manda a cada idioma («» = español); cada idioma se traduce una sola vez por aviso
   const cargas = new Map<string, string>([["", JSON.stringify({ titulo: m.titulo, cuerpo: m.cuerpo, url: m.url, etiqueta })]]);
   for (const s of subs ?? []) {
     const idi = s.idioma && IDIOMAS[s.idioma] ? s.idioma : "";
     if (!cargas.has(idi)) {
-      const t = await traducePush(cfg, m, idi);
+      const t = await traducePush(cfg, m, idi, !sindicato);
       cargas.set(idi, t ? JSON.stringify({ titulo: t.titulo, cuerpo: t.cuerpo, url: m.url, etiqueta }) : cargas.get("")!);
     }
     try {
@@ -155,10 +167,13 @@ async function avisarDe(tabla: string, id: number, cfg: Record<string, string>, 
     x._ap = ap;
   }
   if (tabla === "encuestas" && !x.publicada) return { enviado: false, motivo: "encuesta oculta" };
-  const m = TABLAS[tabla](x, cfg.web_url);
+  const dr = ES_DR(tabla);
+  if (dr && !x.publicado) return { enviado: false, motivo: "oculto" };
+  const m = TABLAS[tabla](x, dr ? (cfg.web_url_dr || "https://derechoenruta.app/") : cfg.web_url);
   // «Avisar otra vez de este cambio» (panel v66): el título dice que es un cambio, no algo nuevo
   if (cambio) m.titulo = tabla === "publicaciones" ? x._ap.titulo + " (cambio): " + x.titulo
     : (x.urgente ? "URGENTE, cambio: " : "Cambio: ") + (x.titulo || x.pregunta);
+  if (dr) return { enviado: true, push: await enviarPush(cfg, m, tabla + "-" + id, false) }; // v307: sin Telegram del sindicato
   const push = await enviarPush(cfg, m, tabla + "-" + id);
   const tg = await enviarTelegram(cfg, `<b>${escHTML(m.titulo)}</b>${m.largo ? "\n\n" + escHTML(m.largo) : ""}`, m.url);
   return { enviado: true, push, telegram: tg };
@@ -196,6 +211,7 @@ Deno.serve(async (req) => {
       if (t === "comunicados") q = q.or(`publicar_en.lte.${new Date().toISOString()},and(publicar_en.is.null,fecha.gte.${desde})`);
       else q = q.gte(t === "documentos" ? "fecha" : "creado", desde);
       if (t === "encuestas") q = q.eq("publicada", true);
+      if (ES_DR(t)) q = q.eq("publicado", true);
       const { data } = await q.limit(10);
       for (const r of data ?? []) res.push({ t, id: r.id, ...(await avisarDe(t, r.id, cfg)) });
     }
@@ -212,8 +228,9 @@ Deno.serve(async (req) => {
     return json(await avisarDe(body.tabla, body.id, cfg, body.cambio === true));
   }
   if (body.modo === "estado") {
-    const { count } = await admin.from("push_subs").select("*", { count: "exact", head: true });
-    return json({ suscritos: count ?? 0, telegram: !!(cfg.telegram_token && cfg.telegram_chat), telegram_canal: cfg.telegram_nombre || cfg.telegram_chat || "" });
+    const { count } = await admin.from("push_subs").select("*", { count: "exact", head: true }).eq("sindicato", true);
+    const { count: dr } = await admin.from("push_subs").select("*", { count: "exact", head: true }).eq("sindicato", false);
+    return json({ suscritos: count ?? 0, suscritos_dr: dr ?? 0, telegram: !!(cfg.telegram_token && cfg.telegram_chat), telegram_canal: cfg.telegram_nombre || cfg.telegram_chat || "" });
   }
   if (body.modo === "telegram_config") {
     const token = String(body.token || "").trim(), chat = String(body.chat || "").trim();
@@ -229,6 +246,10 @@ Deno.serve(async (req) => {
   if (body.modo === "telegram_quitar") {
     await admin.from("config_privada").delete().in("clave", ["telegram_token", "telegram_chat", "telegram_nombre"]);
     return json({ ok: true });
+  }
+  if (body.modo === "prueba" && body.web === "derechoenruta") { // v307: prueba solo a los móviles de Derecho en Ruta
+    const m = { titulo: "Prueba de avisos", cuerpo: "Si ves esto, los avisos de Derecho en Ruta funcionan.", url: cfg.web_url_dr || "https://derechoenruta.app/" };
+    return json({ push: await enviarPush(cfg, m, "prueba-dr", false) });
   }
   if (body.modo === "prueba") {
     const m = { titulo: "Prueba de avisos", cuerpo: "Si ves esto, las notificaciones funcionan.", url: cfg.web_url };

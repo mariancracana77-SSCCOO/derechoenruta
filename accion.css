@@ -2117,6 +2117,9 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos 
 .esc-muelle { position: absolute; left: 0; bottom: 20px; width: 34%; max-width: 120px; height: 6px; display: block; background: #f2b705; background-image: repeating-linear-gradient(135deg, #f2b705 0 6px, #1b1f27 6px 12px); }
 .esc-carretilla { position: absolute; left: 10%; bottom: 22px; width: 46px; height: 33px; display: block; }
 .esc-carretilla svg { display: block; width: 100%; height: 100%; }
+/* v307: carga y descarga distintas (Lorena). Una flecha en el suelo dice hacia dónde va el palé: al camión (carga) o a la nave (descarga) */
+.esc-sentido { position: absolute; left: 36%; bottom: 8px; width: 44px; height: 10px; display: block; background: #f2b705; clip-path: polygon(0 30%, 70% 30%, 70% 0, 100% 50%, 70% 100%, 70% 70%, 0 70%); opacity: .9; }
+.esc-m-descarga .esc-sentido { transform: scaleX(-1); }
 /* esperando (disponibilidad): intermitentes */
 .esc-m-espera .c-inter { opacity: 1; }
 /* durmiendo: letrero P, plazas pintadas, cortina echada, luces apagadas y zzz */
@@ -2135,6 +2138,7 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos 
 .esc-zzz i:nth-child(3) { left: 24px; top: 0; font-size: 1.25rem; }
 @keyframes escCarretilla { 0%, 8% { transform: translateX(0); } 42%, 52% { transform: translateX(max(20px, calc(90cqw - 190px))); } 88%, 100% { transform: translateX(0); } }
 @keyframes escPale { 0%, 44% { opacity: 1; } 46%, 92% { opacity: 0; } 96%, 100% { opacity: 1; } }
+@keyframes escPaleDes { 0%, 44% { opacity: 0; } 46%, 90% { opacity: 1; } 92%, 100% { opacity: 0; } }
 @keyframes escParpadeo { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
 @keyframes escZ { 0% { opacity: 0; transform: translate(0, 6px) scale(.9); } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -10px) scale(1); } }
 @keyframes escAtras { from { transform: translateX(150px); } to { transform: translateX(0); } }
@@ -2144,6 +2148,7 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos 
 @media (prefers-reduced-motion: no-preference) {
   .esc-m-carga .esc-carretilla { animation: escCarretilla 5s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
   .esc-m-carga .c-pale { animation: escPale 5s linear infinite; }
+  .esc-m-descarga .c-pale { animation-name: escPaleDes; }
   .esc-m-espera .c-inter { animation: escParpadeo 1s steps(1, end) infinite; }
   .esc-m-duerme .esc-zzz i { opacity: 0; animation: escZ 3s ease-out infinite; }
   .esc-m-duerme .esc-zzz i:nth-child(2) { animation-delay: 1s; }
@@ -2156,7 +2161,7 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos 
   .esc-llega .esc-zzz { animation: escAparece 3.4s linear both; }
 }
 /* quieto: la carretilla a medio camino con su palé, y los zzz a la vista */
-@media (prefers-reduced-motion: reduce) { .esc-m-carga .esc-carretilla { transform: translateX(30px); } }
+@media (prefers-reduced-motion: reduce) { .esc-m-carga .esc-carretilla { transform: translateX(30px); } .esc-m-descarga .esc-carretilla { transform: translateX(max(20px, calc(90cqw - 190px))); } }
 /* v302: el logo de CCOO en Mis incentivos cuando hay asuntos sindicales (tira de 7 días, filas del día y desglose) */
 .gan-lc { width: 18px; height: 18px; border-radius: 50%; vertical-align: -4px; margin-right: 5px; background: #fff; flex: none; }
 .gan-tira7 .gan-marcas .gan-lc { width: 20px; height: 20px; margin: 0; }
@@ -2309,3 +2314,40 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 .gan-cal-aviso.gan-cal-fest > .icono { color: #c26200; width: 22px; height: 22px; flex: none; }
 :root[data-theme="dark"] .gan-cal-aviso.gan-cal-fest > .icono { color: #ffb35c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-cal-aviso.gan-cal-fest > .icono { color: #ffb35c; } }
+
+/* v307: Normativa importante y Foro de compañeros (normativa.js, foro.js). Botones de 48 px y letra grande para gente mayor. */
+.ar .nor-temas, .ar .foro-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ar .nor-temas .filtro, .ar .foro-cats .filtro, .ar .foro-motivos .filtro { min-height: 48px; padding: 0 16px; border: 2px solid var(--line); border-radius: 24px; background: var(--card); color: var(--ink); font: 700 1rem var(--fa); }
+.ar .nor-temas .filtro.activo, .ar .foro-cats .filtro.activo { background: var(--pri); border-color: var(--pri); color: #fff; }
+.ar .nor-item { padding: 0; margin: 0 0 12px; overflow: hidden; }
+.ar .nor-item > summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; gap: 6px; min-height: 48px; }
+.ar .nor-item > summary::-webkit-details-marker { display: none; }
+.ar .nor-imp { border: 2px solid var(--mc-rojo, #b3261e); }
+.ar .nor-cab { display: flex; flex-wrap: wrap; gap: 6px; }
+.ar .nor-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: var(--tint); color: var(--ink); font: 700 .85rem var(--fa); }
+.ar .nor-chip.imp { background: var(--mc-rojo, #b3261e); color: #fff; }
+.ar .nor-chip.imp .icono { width: 16px; height: 16px; }
+.ar .nor-tit { font: 800 1.2rem/1.25 var(--fa); color: var(--ink); text-wrap: balance; }
+.ar .nor-f { color: var(--ink2); font-size: .95rem; }
+.ar .nor-txt { padding: 0 18px 16px; font-size: 1.05rem; line-height: 1.55; color: var(--ink); border-top: 1px solid var(--line); }
+.ar .nor-fuente { color: var(--ink2); font-size: .95rem; }
+.ar .nor-vacia { text-align: center; padding: 22px 18px; }
+.ar .nor-vacia > .icono { width: 40px; height: 40px; color: var(--pri); }
+.ar .foro-lista { display: grid; gap: 10px; }
+.ar .foro-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; width: 100%; text-align: left; padding: 14px 16px; min-height: 64px; border: 0; color: var(--ink); font: inherit; cursor: pointer; }
+.ar .foro-item > .nor-chip { grid-column: 1; justify-self: start; }
+.ar .foro-item > b { grid-column: 1; font: 800 1.15rem/1.25 var(--fa); text-wrap: balance; }
+.ar .foro-item > small { grid-column: 1; color: var(--ink2); font-size: .95rem; }
+.ar .foro-item > .foro-ch { grid-column: 2; grid-row: 1 / span 3; }
+.ar .foro-volver { margin: 0 0 12px; }
+.ar .foro-tema h2 { font: 800 1.35rem/1.25 var(--fa); margin: 8px 0; }
+.ar .foro-tema p, .ar .foro-resp p { font-size: 1.05rem; line-height: 1.5; }
+.ar .foro-sub { font: 800 1.1rem var(--fa); margin: 18px 0 10px; }
+.ar .foro-resp { margin: 0 0 10px; padding: 12px 16px; }
+.ar .foro-autor { border-left: 0; box-shadow: inset 0 0 0 2px var(--tint); }
+.ar .foro-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink2); font-size: .95rem; margin: 8px 0 0; }
+.ar .foro-pie .enlace-desact { margin-left: auto; min-height: 44px; }
+.ar .foro-yo { color: var(--pri); }
+.ar .foro-motivos { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.ar .foro-responde { margin-top: 14px; }
+.ar .foro-responde textarea, .ar #foro-form textarea, .ar #foro-form input, .ar #foro-form select { width: 100%; font-size: 1.05rem; }

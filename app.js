@@ -15,7 +15,7 @@ $("version-web").textContent = "Versión " + VERSION_WEB;
 document.querySelector(".contacto-btn").innerHTML = icono("correo", "p") + "Escribir a la Sección Sindical";
 
 // ---------- Navegación ----------
-const VISTAS = ["inicio", "avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info", "buscar", "legal", "descansos", "ganancias", "aparcar", "restricciones", "finiquito", "adr", "hora", "jubilacion", "baja", "nomina", "tapar", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "registro", "pruebas", "muelles", "ferry", "testigos", "galibos", "utilidades", "companeros", "mercadillo", "misdocs", "mas", "guia", "micalendario"]; // Acción rápida (7/12/2026): «Más» con todas las herramientas (accion.js)
+const VISTAS = ["inicio", "avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info", "buscar", "legal", "descansos", "ganancias", "aparcar", "restricciones", "finiquito", "adr", "hora", "jubilacion", "baja", "nomina", "tapar", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "registro", "pruebas", "muelles", "ferry", "testigos", "galibos", "utilidades", "companeros", "mercadillo", "misdocs", "mas", "guia", "micalendario", "normativa", "foro"]; // Acción rápida (7/12/2026): «Más» con todas las herramientas (accion.js)
 // Título de la pestaña del navegador según la sección (se ve en el historial, al compartir y con lector de pantalla)
 const TITULO_WEB = document.title;
 const NOMBRE_APP = "Derecho en Ruta"; // nombre de la app (fase A del cambio de imagen, 6/12/2026)
@@ -37,7 +37,7 @@ function irA() {
   const legal = h === "aviso-legal" || h === "privacidad" ? h : null, aDelegados = h === "delegados", aBuzon = h === "buzon", aEncuesta = /^encuesta-\d+$/.test(h) ? h : null;
   const ap = /^ap-[a-z0-9-]+$/.test(h) ? h.slice(3) : null;
   if (ap && ap !== estado.ap) { estado.ap = ap; estado.fechas.ap = {}; if ($("buscar-ap")) $("buscar-ap").value = ""; }
-  const v = aAnuncio ? "mercadillo" : avisoDirecto ? "avisos" : legal ? "legal" : aDelegados ? "info" : aBuzon ? "preguntas" : ap ? "apartado" : (VISTAS.includes(h) ? h : "inicio");
+  const v = /^norma-\d+$/.test(h) ? "normativa" : aAnuncio ? "mercadillo" : avisoDirecto ? "avisos" : legal ? "legal" : aDelegados ? "info" : aBuzon ? "preguntas" : ap ? "apartado" : (VISTAS.includes(h) ? h : "inicio");
   if (ap) pintaApartado();
   if (aDelegados) setTimeout(() => ($("lista-delegados").children.length ? $("tit-delegados") : $("txt-contacto"))?.scrollIntoView({ block: "start" }), 50);
   if (legal) setTimeout(() => $("leg-" + legal)?.scrollIntoView({ block: "start" }), 50);
@@ -97,7 +97,7 @@ document.querySelector("[data-saltar]").addEventListener("click", (ev) => { ev.p
 // Si falta el apartado de arriba (borrado u oculto), lo de dentro vuelve a salir arriba.
 const DENTRO_DE = { actas: "comite", convenio: "convenio-y-leyes", calcula: "convenio-y-leyes", descansos: "zona-conductores", ganancias: "zona-conductores", aparcar: "zona-conductores", restricciones: "zona-conductores", finiquito: "zona-conductores", adr: "zona-conductores", hora: "zona-conductores", jubilacion: "zona-conductores", baja: "zona-conductores", nomina: "zona-conductores", tapar: "zona-conductores", utilidades: "zona-conductores", diccionario: "zona-conductores", carga: "zona-conductores", ejes: "zona-conductores", multas: "zona-conductores", sobresale: "zona-conductores", conversor: "zona-conductores", registro: "zona-conductores", pruebas: "zona-conductores", muelles: "zona-conductores", ferry: "zona-conductores", testigos: "zona-conductores", galibos: "zona-conductores", companeros: "zona-conductores", mercadillo: "zona-conductores", misdocs: "zona-conductores", preguntas: "@info" };
 const APARTADO_AFILIATE = "afiliate"; // va el último, al lado de «Nosotros», para animar a afiliarse
-const NOMBRE_FIJO = { inicio: "Inicio", avisos: "Avisos", calendario: "Calendario", actas: "Actas", documentos: "Documentos", convenio: "Convenio", calcula: "Calcula", preguntas: "Dudas", info: "Nosotros", descansos: "Mis descansos", ganancias: "Mis incentivos", aparcar: "Aparcamientos en mi ruta", restricciones: "Restricciones en mi ruta", finiquito: "Mi finiquito", adr: "Test de ADR", hora: "Mi hora ordinaria", jubilacion: "Mi jubilación", baja: "Mi baja médica", nomina: "Comparadora de nóminas", tapar: "Tapar datos privados", utilidades: "Utilidades en ruta", diccionario: "Diccionario del conductor", carga: "Simulador de carga", ejes: "Peso por ejes y estiba", multas: "Multas en Europa", sobresale: "Cargas que sobresalen", conversor: "Conversor rápido", registro: "Registro del conductor", pruebas: "Mi carpeta de pruebas", muelles: "Clientes", ferry: "Ferry y tren", testigos: "Guía de testigos", galibos: "Gálibos y túneles", companeros: "Compañeros cerca", mercadillo: "Mercadillo de compañeros", misdocs: "Mis documentos", mas: "Más", guia: "Guía en imágenes" };
+const NOMBRE_FIJO = { inicio: "Inicio", avisos: "Avisos", calendario: "Calendario", actas: "Actas", documentos: "Documentos", convenio: "Convenio", calcula: "Calcula", preguntas: "Dudas", info: "Nosotros", descansos: "Mis descansos", ganancias: "Mis incentivos", aparcar: "Aparcamientos en mi ruta", restricciones: "Restricciones en mi ruta", finiquito: "Mi finiquito", adr: "Test de ADR", hora: "Mi hora ordinaria", jubilacion: "Mi jubilación", baja: "Mi baja médica", nomina: "Comparadora de nóminas", tapar: "Tapar datos privados", utilidades: "Utilidades en ruta", diccionario: "Diccionario del conductor", carga: "Simulador de carga", ejes: "Peso por ejes y estiba", multas: "Multas en Europa", sobresale: "Cargas que sobresalen", conversor: "Conversor rápido", registro: "Registro del conductor", pruebas: "Mi carpeta de pruebas", muelles: "Clientes", ferry: "Ferry y tren", testigos: "Guía de testigos", galibos: "Gálibos y túneles", companeros: "Compañeros cerca", mercadillo: "Mercadillo de compañeros", normativa: "Normativa importante", foro: "Foro de compañeros", misdocs: "Mis documentos", mas: "Más", guia: "Guía en imágenes" };
 // v215 (petición n.º 71 del padre): «Aparcamientos en mi ruta» también va dentro, la tercera y en marrón.
 // v187 (petición n.º 56 del padre): estas 8 herramientas van dentro de «Utilidades en ruta» (#utilidades, tarjeta amarilla).
 // Siguen siendo de Zona Conductores (enlaces directos, buscador y miga), pero no salen en su segunda fila ni en los accesos de Inicio.
@@ -364,7 +364,7 @@ function pintaInicio() {
   if ($("ver-mas")) $("ver-mas").onclick = () => { estado.feedMax = max + 20; pintaInicio(); };
   if (aparece) $("inicio-feed").querySelectorAll(".item-tablon").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("por-ver"); aparece.observe(el); } });
   // Accesos
-  const IC_FIJO = { descansos: "reloj", ganancias: "euro", aparcar: "lugar", restricciones: "alerta", finiquito: "hoja", adr: "escudo", hora: "euro", jubilacion: "arena", baja: "salud", nomina: "nominas", tapar: "tapar", diccionario: "texto", carga: "archivo", ejes: "check", multas: "alerta", sobresale: "medida", conversor: "cambio", registro: "reloj", pruebas: "camara", muelles: "muelle", ferry: "barco", testigos: "testigo", galibos: "tunel", companeros: "grupo", mercadillo: "carro", misdocs: "carpeta", utilidades: "ajustes", avisos: "avisos", calendario: "calendario", actas: "actas", documentos: "carpeta", convenio: "convenio", calcula: "reloj", preguntas: "pregunta" };
+  const IC_FIJO = { descansos: "reloj", ganancias: "euro", aparcar: "lugar", restricciones: "alerta", finiquito: "hoja", adr: "escudo", hora: "euro", jubilacion: "arena", baja: "salud", nomina: "nominas", tapar: "tapar", diccionario: "texto", carga: "archivo", ejes: "check", multas: "alerta", sobresale: "medida", conversor: "cambio", registro: "reloj", pruebas: "camara", muelles: "muelle", ferry: "barco", testigos: "testigo", galibos: "tunel", companeros: "grupo", mercadillo: "carro", normativa: "convenio", foro: "grupo", misdocs: "carpeta", utilidades: "ajustes", avisos: "avisos", calendario: "calendario", actas: "actas", documentos: "carpeta", convenio: "convenio", calcula: "reloj", preguntas: "pregunta" };
   const acc = GRUPOS.flatMap(g => g.miembros).filter(m => m.clave !== "inicio" && m.clave !== "info" && !UTIL.includes(m.clave))
     .map(m => [m.clave, IC_FIJO[m.clave] || D.apartados.find(a => "ap-" + a.slug === m.clave)?.icono || "carpeta", m.titulo]);
   // v163 (lo pidió Lorena): los 4 más usados primero y en grande; color por grupo (azul = Zona Conductores, gris = documentación)
@@ -694,6 +694,9 @@ const TARJETAS_COND = [
   ["aparcar", "lugar", "Aparcamientos en mi ruta", "Ruta para tu camión y, mientras conduces, los aparcamientos que tienes por delante, cortes y dónde te toca parar."],
   // v251 (peticiones n.º 75 y 76 del padre): compañeros cerca (en Utilidades en ruta) y mercadillo de compañeros
   ["companeros", "grupo", "Compañeros cerca", "Enciende tu luz y mira qué compañeros del grupo están cerca, sin dar tu sitio exacto. Lo apagas cuando quieras."],
+  // v307 (Lorena, 7/12/2026): normativa importante para conductores y foro entre compañeros
+  ["normativa", "convenio", "Normativa importante", "Los cambios de normas que te afectan como conductor, explicados en pocas palabras. Con aviso al móvil."],
+  ["foro", "grupo", "Foro de compañeros", "Pregunta y contesta a otros conductores: sitios para dormir, clientes, dudas del camión. Sin tu nombre."],
   ["mercadillo", "carro", "Mercadillo de compañeros", "Vende, regala, cambia o busca cosas entre conductores. Tu teléfono no se ve: solo se abre WhatsApp si alguien pulsa."],
   ["finiquito", "hoja", "Mi finiquito", "Cuánto te toca si te despiden o te vas: finiquito, pagas, vacaciones e indemnización según el convenio de Girona."],
   ["adr", "escudo", "Test de ADR", "Practica para el examen de mercancías peligrosas, descifra la placa naranja y mira cómo sacar o renovar el carnet."],
@@ -1274,6 +1277,8 @@ const TXT_CONSENTIMIENTO = {
   aviso: "Esta web usa solo lo necesario para funcionar.",
   buzon: "He leído la política de privacidad y acepto que traten mis datos para que la Sección Sindical lea mi mensaje y pueda responderlo en «Dudas», sin saber quién lo envía.",
   avisos: "He leído la política de privacidad y acepto que traten mis datos para enviarme a este móvil los avisos de la Sección Sindical.",
+  // v307: en Derecho en Ruta los avisos son los de Mis descansos y la Normativa importante (el texto del panel es el del sindicato)
+  avisos_dr: "He leído la política de privacidad y acepto que traten mis datos para enviarme a este móvil los avisos de Derecho en Ruta: mis descansos y la normativa importante para conductores.",
 };
 const textoPagina = (slug, def) => String(D.paginas?.[slug] || "").trim() || def;
 // La casilla siempre lleva el enlace a la política: si el texto no la nombra, se añade al final
@@ -1290,7 +1295,7 @@ function consentimientoAvisos() {
     v.className = "modal-velo";
     v.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cons-tit"><h2 id="cons-tit">Activar los avisos en este móvil</h2>
       <p>Para mandarte los avisos se guarda en el servidor una dirección técnica de este móvil, no tu nombre ni tu teléfono. Puedes quitarlos cuando quieras.</p>
-      <label class="check consentimiento"><input type="checkbox" id="cons-avisos"><span>${conPolitica(textoPagina("consentimiento_avisos", TXT_CONSENTIMIENTO.avisos))}</span></label>
+      <label class="check consentimiento"><input type="checkbox" id="cons-avisos"><span>${conPolitica(TXT_CONSENTIMIENTO.avisos_dr)}</span></label>
       <p class="msg" id="cons-msg" role="status"></p>
       <div class="botones"><button class="btn" type="button" data-si>Activar avisos</button><button class="btn sec" type="button" data-no>Ahora no</button></div></div>`;
     const cerrar = (r) => { v.remove(); resolver(r); };
@@ -1352,7 +1357,7 @@ async function activarAvisos() {
   }
   try {
     const j = sub.toJSON();
-    const { error } = await sb.rpc("suscribir_push", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+    const { error } = await sb.rpc("suscribir_push_descansos", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
     if (error) throw error;
     guardarEndpoint(j.endpoint); sincronizaIdiomaPush();
     suscrito = true; pintaBanda();
@@ -1375,13 +1380,16 @@ async function desactivarAvisos() {
   try { localStorage.removeItem("ccoo-push"); } catch (_) {}
   suscrito = false; pintaBanda();
 }
+// v307 (Lorena: «que los avisos lleguen de manera diferente»): Derecho en Ruta se apunta con «suscribir_push_descansos»
+// (push_subs.sindicato = false): le llegan los de Mis descansos y la Normativa importante, nada de los comunicados del sindicato.
+// Al abrir la app, la suscripción que ya tenía este móvil se pasa sola a esta lista (comprobarSuscripcion).
 async function comprobarSuscripcion() {
   if (!PUSH_OK || Notification.permission !== "granted") return;
   const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
   // v129: si este móvil solo activó los avisos del panel (ccoo-push-panel) y no los de la web, no se apunta a los de los trabajadores
   let soloPanel = false; try { soloPanel = !!sub && !localStorage.getItem("ccoo-push") && localStorage.getItem("ccoo-push-panel") === sub.endpoint; } catch (_) {}
   suscrito = !!sub && !soloPanel;
-  if (sub && !soloPanel) { const j = sub.toJSON(); guardarEndpoint(j.endpoint); sb.rpc("suscribir_push", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }).then(() => sincronizaIdiomaPush(), () => {}); } // por si se borró
+  if (sub && !soloPanel) { const j = sub.toJSON(); guardarEndpoint(j.endpoint); sb.rpc("suscribir_push_descansos", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }).then(() => sincronizaIdiomaPush(), () => {}); } // por si se borró
   pintaBanda();
 }
 function pintaBanda() {
@@ -1414,7 +1422,7 @@ function pintaBanda() {
       <div class="botones">${suscrito ? `<button class="btn sec peq" data-acc="desactivar">Desactivar</button>` : `<button class="btn peq" data-acc="${iosSinInstalar ? "instalar" : "activar"}">${iosSinInstalar ? "Instalar la app" : "Activar avisos"}</button>`}${inst ? "" : ` <button class="btn sec peq" data-acc="instalar">Instalar</button>`}</div></div>`;
   document.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => ({
     instalar, activar: activarAvisos, desactivar: desactivarAvisos,
-    estado: () => modal("Avisos activados", `<p>Este móvil recibe una notificación con cada aviso, acta, documento o fecha nueva.</p>${selectIdiomaAvisos("m-idioma")}<p class="fecha-txt">Si eliges otro idioma, los avisos te llegan traducidos automáticamente.</p>`,
+    estado: () => modal("Avisos activados", `<p>Este móvil recibe los avisos de Mis descansos y una notificación cuando sale normativa importante nueva para conductores.</p>${selectIdiomaAvisos("m-idioma")}<p class="fecha-txt">Si eliges otro idioma, los avisos te llegan traducidos automáticamente.</p>`,
       `<button class="enlace-desact" id="m-desact">Desactivar los avisos en este móvil</button>`,
       `<span class="modal-ic ok">${icono("check")}</span>`) || setTimeout(() => { const d = document.getElementById("m-desact"); if (d) d.onclick = () => { document.querySelector(".modal-velo")?.remove(); desactivarAvisos(); }; }, 0),
   })[b.dataset.acc]());

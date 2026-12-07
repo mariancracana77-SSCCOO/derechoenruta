@@ -258,7 +258,7 @@ function abrir(k) {
     $("fab").onclick = abrirHojaNuevo; $("fab").setAttribute("aria-label", "Nuevo: elegir qué crear");
   }
   // Páginas donde no se crea nada (v79): el botón flotante solo tapaba los mensajes
-  if (["ortografia", "historial", "textos", "ajustes", "archivos", "peticiones", "social", "mercadillo"].includes(k)) $("fab").classList.add("oculto");
+  if (["ortografia", "historial", "textos", "ajustes", "archivos", "peticiones", "social", "mercadillo", "novedades"].includes(k)) $("fab").classList.add("oculto");
   if (!window.ES_ADMIN) { $("zona").innerHTML = `<div class="panel vacio">${icono("alerta")}Esta cuenta (${esc(window.MI_EMAIL)}) no tiene permiso para publicar. Pide a la Sección Sindical que añada tu email en Ajustes.</div>`; return; }
   if (k === "resumen") pintaResumen();
   else if (k === "buzon") pintaBuzon();
@@ -268,6 +268,7 @@ function abrir(k) {
   else if (k === "peajes") pintaPeajes();
   else if (k === "propuestas") pintaPropuestas();
   else if (k === "social") pintaSocial();
+  else if (k === "novedades") pintaNovedades();
   else if (k === "peticiones") pintaPeticiones();
   else if (k === "prohibiciones") pintaProhibiciones();
   else if (k === "multas") pintaMultas();
@@ -305,7 +306,9 @@ async function pintaResumen() {
   $("zona").innerHTML = `<div class="sec-cab"><div><h1>Hola</h1><p>¿Qué quieres hacer hoy en Derecho en Ruta?</p></div></div>
     <button class="panel dr-claude" data-peticion><span class="ic">${icono("magia")}</span><span><b>Pedir un cambio a Claude</b><small>Escríbelo o díctalo, con fotos si quieres. Claude lo hace y se publica solo.</small></span>${icono("der")}</button>
     <div class="rapidos dr-rapidos">
-      <button class="panel rapido" data-n="avisos"><span class="ic">${icono("avisos")}</span><span><b>Publicar un aviso</b><small>Carretera, normas, recordatorios</small></span></button>
+      <button class="panel rapido" data-n="normativa"><span class="ic">${icono("convenio")}</span><span><b>Publicar normativa</b><small>Una norma importante para los conductores</small></span></button>
+      <button class="panel rapido" data-abre="novedades"><span class="ic">${icono("magia")}</span><span><b>Qué ha cambiado</b><small>Las mejoras de la app, con antes y después</small></span></button>
+      <button class="panel rapido" data-abre="social"><span class="ic">${icono("grupo")}</span><span><b>Foro y mercadillo</b><small>Lo que escriben los compañeros</small></span></button>
       <button class="panel rapido" data-abre="ganancias"><span class="ic">${icono("euro")}</span><span><b>Precios de incentivos</b><small>Lo que se paga por cada cosa</small></span></button>
       <button class="panel rapido" data-abre="prohibiciones"><span class="ic">${icono("alerta")}</span><span><b>Prohibiciones</b><small>Días sin circular</small></span></button>
       <button class="panel rapido" data-abre="multas"><span class="ic">${icono("alerta")}</span><span><b>Multas</b><small>Por país</small></span></button>

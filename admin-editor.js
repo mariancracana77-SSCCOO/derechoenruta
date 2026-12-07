@@ -3,7 +3,7 @@
 // admin-herramientas.js, admin-ajustes.js y admin-calendario.js, que se cargan en ese orden (comparten variables).
 
 // ---------- Editor ----------
-const TABLAS_AVISO = ["comunicados", "eventos", "actas", "documentos", "publicaciones", "encuestas"]; // las que sabe avisar la función «notificar»
+const TABLAS_AVISO = ["comunicados", "eventos", "actas", "documentos", "publicaciones", "encuestas", "dr_normativa"]; // v307: dr_normativa (solo móviles de Derecho en Ruta) // las que sabe avisar la función «notificar»
 let ED = null; // { k, orig, pendientes:[File], existentes:[adj], quitar:[url], sucio }
 function campoHTML(c, v) {
   const id = "f-" + c.k, opc = c.opc ? " <small>(opcional)</small>" : "", ayuda = c.ayuda ? `<p class="ayuda">${c.ayuda}</p>` : "";
@@ -83,7 +83,7 @@ function abrirEditor(k, orig = null, preset = {}) {
       if (c.checks) {
         const v = c.checks.filter(ch => !(ch.soloNuevo && orig));
         // Al editar algo que ya avisó: casilla para avisar otra vez (por ejemplo, si cambia la hora de una asamblea)
-        const re = orig && c.checks.some(ch => ch.k === "notificar") && TABLAS_AVISO.includes(s.tabla) ? `<label class="check"><input type="checkbox" id="f-reavisar">Avisar otra vez de este cambio en los móviles y en Telegram</label>` : "";
+        const re = orig && c.checks.some(ch => ch.k === "notificar") && TABLAS_AVISO.includes(s.tabla) ? `<label class="check"><input type="checkbox" id="f-reavisar">Avisar otra vez de este cambio en los móviles${s.tabla === "dr_normativa" ? "" : " y en Telegram"}</label>` : "";
         if (re) return `<div class="grupo-check">${v.map(ch => `<label class="check"><input type="checkbox" id="f-${ch.k}" ${(x[ch.k] ?? ch.def) ? "checked" : ""}>${ch.l}</label>`).join("")}${re}</div>`;
         return v.length ? `<div class="grupo-check">${v.map(ch => `<label class="check"><input type="checkbox" id="f-${ch.k}" ${(x[ch.k] ?? ch.def) ? "checked" : ""}>${ch.l}</label>`).join("")}</div>` : ""; }
       return c.si ? `<div data-si="${c.si}">${campoHTML(c, x[c.k] ?? def[c.k] ?? c.def)}</div>` : campoHTML(c, x[c.k] ?? def[c.k] ?? c.def);
