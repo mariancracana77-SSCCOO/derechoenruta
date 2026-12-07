@@ -77,6 +77,13 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 302: el camión hace lo que haces, logo CCOO, nómina morada e idioma por vídeo
+- La escena del camión (Inicio, Descansos, Incentivos) sigue la actividad abierta del Registro: conduce (de noche con faros), carga en el muelle con la carretilla, espera con intermitentes, duerme en el aparcamiento (entra marcha atrás, apaga luces, cortina y «zzz»). Sin Registro, manda Mis descansos. Quieto con «reducir movimiento».
+- Mis incentivos: el logo de CCOO marca los días y las filas con horas sindicales (y la leyenda «Asuntos sindicales»).
+- Lo que va en la nómina pasa de azul a morado clarito (billete-euro-morado.svg, billete-onda-morado.svg).
+- Debajo de cada «Ver el vídeo», los 6 idiomas: el elegido vale solo para ese apartado (localStorage `ccoo-tut-idiomas`).
+- Guía y «Me he perdido» al día en los 6 idiomas.
+
 ## Versión 301: rumano sin internet en las pantallas principales
 - Descansos, Incentivos, Aparcar y Registro en rumano también sin conexión (ro-mas.js, unas 880 frases): lo usa ro.js, la traducción común de las herramientas (zona-idioma.js) y Aparcar; manda sobre la traducción de internet. Sin aviso de error en rumano sin internet y fechas en rumano.
 - Festivos de «Mi calendario» en rumano. «Arreglar» en rumano.
