@@ -77,6 +77,13 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 298: colores con significado en Mis incentivos
+
+- Km pagados en billete verde con «+» (es un plus que te han pagado).
+- Total de km de la semana o del mes en marco oscuro, como un cuentakilómetros (no es dinero).
+- Todo lo que se cobra en nómina en billete azul.
+- Guía: ficha «Cada color dice qué es»; pasos de voz de «Me he perdido» (Km y Mes) al día en los 6 idiomas.
+
 ## Versión 297: encabezados con la forma de su tema y «Reparar la app»
 - «Más»: los cuadros ya no llevan dibujo dentro (el padre de Lorena: «la imagen de dentro sobra, la forma y color ya va bien»). Se quita el botón «Contraste» de arriba (sigue en «Letra»).
 - Encabezados con la forma de su objeto, sin dibujo: Registro = tique del tacógrafo, Mis incentivos = billete con el €, Mis descansos = litera con cortina, Aparcamientos = señal azul con poste, Restricciones = señal redonda, Multas = boleta, Ferry y tren = tarjeta de embarque, Gálibos = boca del túnel, Clientes = libreta con goma, Mercadillo = etiqueta de precio, Mi finiquito = sobre de la paga, Convenio = libro, Avisos = corcho, Calendario = hoja del taco, Test de ADR = placa naranja, Cargas que sobresalen = placa de rayas, Compañeros cerca = bocadillo.
