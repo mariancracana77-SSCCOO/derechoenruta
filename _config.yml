@@ -3,6 +3,9 @@
 # Si se añade documentación o herramientas que no deben verse en la web, añadirlas aquí.
 exclude:
   - CLAUDE.md
+  - PRODUCT.md
+  - DESIGN.md
+  - .impeccable/
   - README.md
   - herramientas/
   - pruebas/

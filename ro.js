@@ -11,10 +11,19 @@
   "use strict";
   const RO = {
     // Barra de abajo y menú lateral
+    "Tus descansos, tus rutas y tus derechos, claros y a mano.": "Odihnele, traseele și drepturile tale, clare și la îndemână.",
+    "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Instrumente gratuite ale Secției Sindicale CCOO pentru personalul Calsina Carré. Fără cont, fără reclame și fără nevoie de semnal.",
+    "Jornada en marcha": "Zi de lucru în desfășurare", "Empieza tu jornada": "Începe-ți ziua de lucru",
     "Menú": "Meniu", "Inicio": "Acasă", "Mis descansos": "Odihna mea", "Aparcamientos": "Parcări", "Mis incentivos": "Primele mele", "Más": "Mai mult",
     "Más herramientas": "Mai multe instrumente", "Idioma · Mis datos": "Limbă · Datele mele",
     "Derecho en Ruta": "Derecho en Ruta", "Volver arriba": "Înapoi sus", "Estás en": "Te afli la",
     // Inicio
+    // v285: Inicio con Mis incentivos de protagonista
+    "Esta semana llevas": "Săptămâna aceasta ai strâns", "Apuntar mi día": "Notează ziua mea", "Apunta tu primer día": "Notează prima ta zi",
+    "Apunta lo que haces cada día y mira lo que llevas ganado.": "Notează ce faci în fiecare zi și vezi cât ai câștigat.",
+    "Toca aquí": "Atinge aici", "Marca lo que has hecho hoy": "Bifează ce ai făcut azi", "Mira lo que llevas": "Vezi cât ai strâns",
+    "Semana": "Săptămână", "A fin de mes": "La sfârșit de lună", "Empezar mi jornada": "Începe ziua de lucru", "Atención": "Atenție",
+    "Guardada:": "Salvat:", "Tamaño de letra": "Mărimea literelor", "Más contraste": "Mai mult contrast", "Claro u oscuro": "Deschis sau închis",
     "Guía en imágenes": "Ghid în imagini", "Cómo se usa, paso a paso": "Cum se folosește, pas cu pas",
     "Apunta cuándo empiezas y te decimos cuándo descansar.": "Notează când începi și îți spunem când să te odihnești.",
     "Aparcamientos en mi ruta": "Parcări pe traseul meu", "Pon tu ruta y mira dónde parar.": "Pune traseul tău și vezi unde poți opri.",

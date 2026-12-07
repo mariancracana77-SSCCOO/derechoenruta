@@ -46,7 +46,7 @@
   const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
 
   // Grupos abiertos (se recuerda en el móvil; por defecto, «En ruta»)
-  let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : ["enruta", "trabajo"]; })(); // «Trabajo diario» también abierto: Registro del conductor a 2 toques
+  let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : []; })(); // v285: al entrar, las zonas se ven como piezas cerradas; la que abres se queda abierta
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
 
   function pintaMas() {
@@ -58,7 +58,7 @@
       const open = q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
         <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span><small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
-        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span>${esc(nombre(h))}</span></a>`).join("")}</div></section>`;
+        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span>${esc(nombre(h))}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     }).join("");
     $("ar-nada").hidden = !q || hay > 0;
   }
@@ -92,6 +92,7 @@
   });
 
   // ---------- Barra de abajo y «Volver» ----------
+  let prevVista = "", entraT = 0;
   function marca() {
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
     const clave = BARRA.includes(v) ? v : "mas";
@@ -101,14 +102,35 @@
     const vol = $("ar-volver"), dentro = !BARRA.includes(v);
     vol.hidden = !dentro;
     if (dentro) vol.innerHTML = icono("izq", "p") + "Más";
-    if (v === "inicio") pintaInicio();
+    if (v === "inicio") { if (prevVista !== "inicio") { document.body.classList.add("ar-entra"); clearTimeout(entraT); entraT = setTimeout(() => document.body.classList.remove("ar-entra"), 1600); } pintaInicio(); }
+    prevVista = v;
     // v283: la cabecera de cada pantalla de dentro lleva el color de su zona y el icono de la herramienta
     document.body.dataset.zona = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "enruta");
     const h1 = v === "inicio" || v === "mas" ? null : document.querySelector("#v-" + v + " h1.titulo-vista, #v-" + v + " h1.ar-tit");
     if (h1 && !h1.querySelector(".ar-hic")) h1.insertAdjacentHTML("afterbegin", `<span class="ar-hic" aria-hidden="true">${icono(v === "guia" ? "pregunta" : ic(v))}</span>`);
     if (v === "mas") { idiomaSel(); pintaMas(); }
+    pintaViva();
   }
   addEventListener("hashchange", () => setTimeout(marca, 0));
+
+  // Cabecera: tamaño de letra (×1, ×1,3, ×1,6), más contraste y claro/oscuro. Usan los mismos ajustes de «Aa» (ccoo-lectura).
+  const LET = ["normal", "grande", "muy-grande"], LET_X = ["×1", "×1,3", "×1,6"];
+  function guardaLectura() { try { localStorage.setItem("ccoo-lectura", JSON.stringify(window.LECTURA)); } catch (_) { /* sin almacenamiento */ } if (typeof aplicarLectura === "function") aplicarLectura(); pintaCtl(); }
+  function pintaCtl() {
+    const L = window.LECTURA || {}, i = Math.max(0, LET.indexOf(L.letra === "pequena" ? "normal" : (L.letra || "normal")));
+    const x = $("ar-letra-x"); if (x) x.textContent = LET_X[i];
+    const c = document.querySelector("[data-ar-contraste]"); if (c) c.setAttribute("aria-pressed", String(L.contraste === "alto"));
+  }
+  document.addEventListener("click", (e) => {
+    const l = e.target.closest("[data-ar-letra]"), c = e.target.closest("[data-ar-contraste]"), t = e.target.closest("[data-ar-tema]");
+    if (!l && !c && !t) return;
+    const L = window.LECTURA = window.LECTURA || {};
+    if (l) { const i = Math.max(0, LET.indexOf(L.letra === "pequena" ? "normal" : (L.letra || "normal"))); L.letra = LET[(i + 1) % LET.length]; }
+    if (c) L.contraste = L.contraste === "alto" ? "normal" : "alto";
+    if (t) { const oscuro = L.tema === "dark" || (L.tema !== "light" && matchMedia("(prefers-color-scheme: dark)").matches); L.tema = oscuro ? "light" : "dark"; }
+    guardaLectura();
+  });
+  pintaCtl();
 
   // ---------- Inicio ----------
   const dos = (n) => String(n).padStart(2, "0");
@@ -122,27 +144,75 @@
     const d = leeJSON("ccoo-descansos"), h = d && d.hoy;
     if (!h || !Number.isFinite(h.ini)) return null;
     const lim = h.ini + (h.doble ? 21 : 13) * H;
-    return { lim, queda: lim - Date.now() };
+    return { lim, queda: lim - Date.now(), ini: h.ini };
   }
+  // v285: Mis descansos con barra de jornada (se llena hasta la hora de descansar). Sin jornada, invitación a apuntarla.
+  const tr = (t, h) => typeof window.trRO === "function" ? window.trRO(t, h) : String(t).replace(/\{(\w+)\}/g, (_, k) => (h || {})[k]);
   function pintaDescanso(x) {
     const c = $("ar-desc");
-    if (!x) { c.innerHTML = `<span class="ar-gtxt">Apunta cuándo empiezas y te decimos cuándo descansar.</span>`; return; }
-    const tarde = x.queda < 0;
-    c.innerHTML = `<span class="ar-gtxt">${tarde ? "Tenías que descansar a las" : "Descansa a las"}</span><b class="ar-cifra">${esc(hhmm(x.lim))}</b>
-      <span class="ar-etq ${tarde ? "mal" : "bien"}">${icono(tarde ? "alerta" : "check", "p")}${esc(tarde ? "Para ya" : "Te quedan " + largo(x.queda))}</span>`;
+    if (!x) { c.innerHTML = `<span class="ar-gtxt">${esc(tr("Apunta cuándo empiezas y te decimos cuándo descansar."))}</span><span class="ar-cta ar-cta-peq">${esc(tr("Empezar mi jornada"))}</span>`; return; }
+    const tarde = x.queda < 0, p = Math.min(1, Math.max(0, (Date.now() - x.ini) / (x.lim - x.ini))), est = tarde ? " mal" : x.queda < H ? " pronto" : "";
+    c.innerHTML = `<span class="ar-dfila"><span class="ar-gtxt">${esc(tr(tarde ? "Tenías que descansar a las" : "Descansa a las"))}</span><b class="ar-cifra">${esc(hhmm(x.lim))}</b></span>
+      <span class="ar-prog${est}" aria-hidden="true"><i style="--p:${p.toFixed(3)}"></i></span>
+      <span class="ar-pie"><span>${esc(hhmm(x.ini))}</span><b>${esc(tarde ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) }))}</b><span>${esc(hhmm(x.lim))}</span></span>`;
+    const e = $("ar-des-estado"); if (e) e.remove();
+    $("ar-des").querySelector(".ar-gcab").insertAdjacentHTML("beforeend", `<span class="ar-etq ${tarde ? "mal" : "bien"}" id="ar-des-estado">${icono(tarde ? "alerta" : "check", "p")}${esc(tarde ? tr("Atención") : tr("Bien"))}</span>`);
   }
+  // Una casilla por hora de jornada: sirve para la barra «jornada en marcha» (la esfera es su versión grande)
+  function regleta(x) {
+    const total = Math.max(1, Math.round((x.lim - x.ini) / H)), hechas = Math.max(0, (Date.now() - x.ini) / H);
+    let c = ""; for (let i = 0; i < total; i++) c += `<i style="--f:${Math.min(1, Math.max(0, hechas - i)).toFixed(2)}"></i>`;
+    return `<span class="ar-regleta ${x.queda < 0 ? "mal" : x.queda < H ? "pronto" : ""}" aria-hidden="true">${c}</span>`;
+  }
+  // Barra «jornada en marcha» encima del menú en todas las pantallas menos Inicio y Mis descansos (que ya la enseñan). Solo lee «ccoo-descansos».
+  function pintaViva() {
+    const a = $("ar-viva"); if (!a) return;
+    const x = descanso(), v = document.body.dataset.vista || "inicio", ver = !!x && v !== "inicio" && v !== "descansos";
+    a.hidden = !ver; document.body.classList.toggle("ar-con-viva", ver);
+    if (!ver) return;
+    const tarde = x.queda < 0;
+    a.className = "ar-viva" + (tarde ? " mal" : x.queda < H ? " pronto" : "");
+    a.innerHTML = `<span class="ar-viva-t"><b>${esc(tr(tarde ? "Tenías que descansar a las" : "Descansa a las"))} ${esc(hhmm(x.lim))}</b><span>${esc(tarde ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) }))}</span></span>${icono("flecha", "p")}${regleta(x)}`;
+    const nav = $("ar-nav"); if (nav && nav.offsetHeight) document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+  }
+  setInterval(() => { if (!document.hidden) pintaViva(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pintaViva(); });
   function pintaAparcar() {
     const card = $("ar-apc-card"), c = $("ar-apc"), u = leeJSON("ccoo-aparcar-ruta"), r = u && u.r && u.r.puntos && u.r.puntos.length ? u.r : null;
     const fuera = !enLinea();
     card.classList.toggle("sin-red", fuera);
     $("ar-apc-ic").innerHTML = icono(fuera ? "nube" : "aparca");
     const ruta = r ? `${esc((r.desde && r.desde.nombre) || "")} → ${esc((r.hasta && r.hasta.nombre) || "")}` : "";
-    if (fuera) { c.innerHTML = `<span class="ar-gtxt">Sin conexión: se verá cuando vuelvas a tener cobertura.</span>${r ? `<span class="ar-gsub">Guardada: ${ruta}</span>` : ""}`; return; }
-    c.innerHTML = r ? `<span class="ar-gsub">Tu última ruta</span><b class="ar-cifra2">${ruta}</b>` : `<span class="ar-gtxt">Pon tu ruta y mira dónde parar.</span>`;
+    const tit = `<b class="ar-apc-t">${esc(tr("Aparcamientos en mi ruta"))}</b>`;
+    if (fuera) { c.innerHTML = `${tit}<span class="ar-gsub">${esc(tr("Sin conexión: se verá cuando vuelvas a tener cobertura."))}${r ? " " + esc(tr("Guardada:")) + " " + ruta : ""}</span>`; return; }
+    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Pon tu ruta y mira dónde parar."))}</span>`;
+  }
+  // Mis incentivos es lo más usado: cifra grande de la semana, las barras de cada día y lo que la compone. Sin nada apuntado, un paso a paso.
+  let cuentaFrame = 0;
+  const numDe = (t) => { const n = parseFloat(String(t).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return Number.isFinite(n) ? n : 0; };
+  function cuenta(el, hasta, texto) {
+    // la cifra «sube» hasta el total (solo al entrar en Inicio y si no se ha pedido reducir movimiento)
+    cancelAnimationFrame(cuentaFrame);
+    if (!document.body.classList.contains("ar-entra") || matchMedia("(prefers-reduced-motion: reduce)").matches || !(hasta > 0)) { el.textContent = texto; return; }
+    const t0 = performance.now(), dur = 900, fmt = (n) => n.toLocaleString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { style: "currency", currency: "EUR" });
+    const paso = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? fmt(hasta * e) : texto; if (k < 1) cuentaFrame = requestAnimationFrame(paso); };
+    cuentaFrame = requestAnimationFrame(paso);
   }
   function pintaIncentivos() {
     const c = $("ar-gan"), g = typeof window.GananciasSemana === "function" ? window.GananciasSemana() : null;
-    c.innerHTML = g && g.apuntados ? `<b class="ar-cifra2">${esc(g.eur)}</b><span class="ar-gtxt">esta semana</span>` : `<span class="ar-gtxt">Apunta tu día y mira lo que llevas esta semana.</span>`;
+    if (!(g && g.apuntados)) {
+      c.innerHTML = `<span class="ar-gtxt">${esc(tr("Apunta lo que haces cada día y mira lo que llevas ganado."))}</span>
+        <ol class="ar-pasos"><li><b>1</b><span>${esc(tr("Toca aquí"))}</span></li><li><b>2</b><span>${esc(tr("Marca lo que has hecho hoy"))}</span></li><li><b>3</b><span>${esc(tr("Mira lo que llevas"))}</span></li></ol>
+        <span class="ar-cta pulso">${esc(tr("Apunta tu primer día"))}</span>`;
+      return;
+    }
+    const max = Math.max(1, ...g.dias.map(d => d.v)), loc = (typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES";
+    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "narrow" }); return `<i class="${d.hoy ? "hoy" : ""}${d.v ? "" : " vacio"}" style="--h:${Math.max(.08, d.v / max).toFixed(2)};--i:${i}"><span>${esc(l.toUpperCase())}</span></i>`; }).join("");
+    c.innerHTML = `<span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>
+      <span class="ar-barras" aria-hidden="true">${barras}</span>
+      <span class="ar-recibo"><span><b>${esc(g.semanal)}</b><small>${esc(tr("Semana"))}</small></span><span><b>${esc(g.kmEur)}</b><small>${esc(Math.round(g.km).toLocaleString(loc))} km</small></span><span><b>${esc(g.mensual)}</b><small>${esc(tr("A fin de mes"))}</small></span></span>
+      <span class="ar-cta">${esc(tr("Apuntar mi día"))}</span>`;
+    cuenta($("ar-cifra"), g.total, g.eur);
   }
   // «Siguiente paso»: reglas sencillas con lo guardado en el móvil
   function siguiente(desc) {
@@ -177,9 +247,9 @@
   setInterval(() => { if (!document.hidden && document.body.dataset.vista === "inicio") pintaInicio(); }, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && document.body.dataset.vista === "inicio") pintaInicio(); });
   addEventListener("online", pintaInicio); addEventListener("offline", pintaInicio);
-  addEventListener("storage", (e) => { if (/^ccoo-(descansos|registro|misdocs|ganancias|aparcar-ruta)$/.test(e.key || "")) pintaInicio(); });
+  addEventListener("storage", (e) => { if (/^ccoo-(descansos|registro|misdocs|ganancias|aparcar-ruta)$/.test(e.key || "")) { pintaInicio(); pintaViva(); } });
   // Mis incentivos carga sus importes por detrás: se repinta un poco después
   setTimeout(pintaInicio, 1500);
-  addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); });
+  addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); pintaViva(); });
   marca();
 })();

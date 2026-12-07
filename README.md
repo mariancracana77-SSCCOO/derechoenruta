@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 285: Inicio con «Mis incentivos» de protagonista (en preparación)
+- Inicio: primero Mis incentivos (cifra de la semana que sube al entrar, barras de los 7 días, lo que la compone y un botón grande «Apuntar mi día»; sin nada apuntado, un paso a paso 1-2-3), después Mis descansos (barra de jornada) y Aparcamientos en mi ruta. Cabecera con tres botones: tamaño de letra (×1, ×1,3, ×1,6), más contraste y claro/oscuro.
+- Barra de abajo con el euro en el centro y elevado. «Más»: cada zona es una pieza con forma y color propios; la que abres ocupa todo el ancho.
+- Solo aspecto y lectura: ninguna cuenta ni dato guardado cambia (GananciasSemana solo devuelve más datos de lo que ya calculaba).
+
 ## Versión 284: «Apuntar» sube desde abajo como una hoja
 - Mis descansos > Apuntar deja de ser una pestaña que cambia toda la pantalla: ahora es una hoja que sube desde abajo (200 ms, sin animación si el móvil tiene «reducir movimiento») sobre un fondo oscurecido, con título, botón de cerrar de 48 px y asa. Se cierra con la X, tocando el fondo o con Escape, y el foco vuelve a «Hoy». En PC sale como ventana centrada de 640 px. Dentro están los mismos tres formularios (jornada, descanso semanal, compensación) con los mismos datos; al guardar, la hoja sigue abierta para ver el mensaje de confirmación.
 - Arreglo: la casilla «Hice el descanso partido» salía más pequeña que las otras cuando el texto ocupaba dos líneas.

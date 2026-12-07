@@ -1023,6 +1023,8 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
   prepara();
   // Acción rápida (7/12/2026): la tarjeta «Mis incentivos» del Inicio lee el total de esta semana con estas mismas cuentas
   // (solo lee; no guarda nada). total = lo de la semana con los kilómetros, como «Total con kilómetros».
-  window.GananciasSemana = () => { const c = calcula(), ds = diasDe(lunesDe(hoy())), r = resumen(c, ds), km = kmEur(ds);
-    return { total: Math.round((r.semanal + km) * 100) / 100, apuntados: r.apuntados, eur: eur(Math.round((r.semanal + km) * 100) / 100) }; };
+  window.GananciasSemana = () => { const c = calcula(), ds = diasDe(lunesDe(hoy())), r = resumen(c, ds), km = kmEur(ds), tot = Math.round((r.semanal + km) * 100) / 100;
+    // v285: además del total, lo que lo compone y lo de cada día de la semana (solo lectura, para las barras del Inicio)
+    return { total: tot, apuntados: r.apuntados, eur: eur(tot), semanal: eur(Math.round(r.semanal * 100) / 100), km: kmDe(ds), kmEur: eur(km), mensual: eur(Math.round(r.mensual * 100) / 100),
+      dias: ds.map(f => ({ f, v: (c[f] && c[f].semanal) || 0, hoy: f === hoy() })) }; };
 })();
