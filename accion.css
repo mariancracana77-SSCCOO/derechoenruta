@@ -1670,7 +1670,6 @@ body.ar .apc-mios > summary:focus-visible { outline: 3px solid var(--c-inc); out
    Incentivos el dinero parece un billete, aquí lo que orienta parece una SEÑAL DE CARRETERA (placa de color con el
    filete blanco por dentro, como las señales azules de servicios). Grupos de «Más», iconos de cada herramienta
    (placa pequeña, como la «P» de aparcamiento) y las cabeceras de los descansos (placa de su color). */
-body.ar #ar-grupos .ar-grupo h2 button { border-radius: 12px !important; box-shadow: inset 0 0 0 4px var(--zc), inset 0 0 0 6.5px rgba(255, 255, 255, .92) !important; }
 body.ar #ar-grupos .ar-grupo.abierto h2 button { padding-left: 18px !important; }
 body.ar .ar-grupo.abierto .ar-gl { margin-top: 6px; }
 /* En oscuro, el color de «Descansos» es casi el fondo: la placa necesita verse */
@@ -1687,3 +1686,93 @@ body.ar :is(#desc-hoy, #desc-estado) > .desc-tit { display: flex; align-items: c
 body.ar #desc-hoy > .desc-tit { background: var(--c-dia); box-shadow: inset 0 0 0 4px var(--c-dia), inset 0 0 0 6.5px rgba(255, 255, 255, .92); }
 body.ar #desc-estado > .desc-tit { background: var(--c-sem); box-shadow: inset 0 0 0 4px var(--c-sem), inset 0 0 0 6.5px rgba(255, 255, 255, .92); }
 body.ar :is(#desc-hoy, #desc-estado) > .desc-tit .icono { color: #fff !important; }
+/* v296, en todos los apartados: cada icono que orienta es una placa de señal (azul con filete blanco, como la «i» de
+   información o la «P» de aparcamiento), igual en claro y en oscuro, como las señales de verdad. Los cuadros de ayuda
+   pierden el borde de color: los destaca la señal. */
+body.ar :is(.desc-guia > summary .icono, details.info-pleg > summary > .icono:first-child) { width: 36px; height: 36px; padding: 8px; border-radius: 8px; background: #1659a8 !important; color: #fff !important; box-shadow: inset 0 0 0 2px #1659a8, inset 0 0 0 3.5px #fff; }
+body.ar :is(.desc-guia, details.info-pleg) { border-color: transparent !important; }
+:root[data-theme="dark"] body.ar :is(.desc-guia, details.info-pleg) { border-color: transparent !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar :is(.desc-guia, details.info-pleg) { border-color: transparent !important; } }
+body.ar :is(.rg-plega > summary :is(h2, h3) > .icono, h2.rg-parte > .icono, .rg-mapa-yo-t > .icono, .desc-minis .desc-mini > summary > .icono, .desc-minis > button.desc-mini > .icono, .apc-mios > summary > .icono) {
+  flex: none; box-sizing: border-box; width: 34px !important; height: 34px !important; padding: 7px; margin: 0; border-radius: 8px; background: #1659a8; color: #fff !important; box-shadow: inset 0 0 0 2px #1659a8, inset 0 0 0 3.5px #fff; }
+/* v296, 2.ª vuelta (Lorena: «algo que juegue con la sección: mi ruta, que el recuadro se vea como una autopista y ponga
+   ruta; mis documentos, que el recuadro sea como un documento»). Cada grupo de «Más», cada herramienta y cada botón de
+   actividad del Registro es SU OBJETO, igual en claro y en oscuro (como los billetes de Incentivos). */
+/* --- Grupos de «Más» --- */
+body.ar #ar-grupos .ar-grupo h2 small { min-width: 30px; padding: 4px 7px 3px; border-radius: 7px 7px 3px 3px; background: #fff; color: #1b1f24; text-align: center; opacity: 1; font-weight: 900; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+body.ar #ar-grupos .ar-grupo h2 button > .icono:first-child { color: var(--zi) !important; }
+/* En ruta: autopista (asfalto, línea continua arriba, discontinua abajo; el número es un hito kilométrico) */
+body.ar #ar-grupos .ar-grupo.z-enruta { --zc: #2f353d; --zi: #fff; }
+body.ar #ar-grupos .ar-grupo.z-enruta h2 button { color: #fff !important; background:
+  linear-gradient(#f2f2f2, #f2f2f2) left 0 top 7px / 100% 3px no-repeat,
+  repeating-linear-gradient(90deg, #f2f2f2 0 26px, transparent 26px 44px) left 10px bottom 8px / 100% 3px no-repeat,
+  #2f353d !important; }
+/* Trabajo diario: hoja de cuaderno de trabajo (renglones azules y margen rojo) */
+body.ar #ar-grupos .ar-grupo.z-trabajo { --zc: #1f3a6e; --zi: #1f3a6e; }
+body.ar #ar-grupos .ar-grupo.z-trabajo h2 button { color: #1b2740 !important; background:
+  linear-gradient(#e0574f, #e0574f) left 52px top 0 / 2px 100% no-repeat,
+  repeating-linear-gradient(180deg, transparent 0 21px, rgba(40, 90, 170, .28) 21px 22px),
+  #fbfaf6 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .3) !important; }
+/* Carga: caja de cartón con su cinta de embalar */
+body.ar #ar-grupos .ar-grupo.z-carga { --zc: #8a5a26; --zi: #2e1c08; }
+body.ar #ar-grupos .ar-grupo.z-carga h2 button { color: #2e1c08 !important; background:
+  linear-gradient(rgba(255, 244, 222, .5), rgba(255, 244, 222, .5)) right 64px top 0 / 34px 100% no-repeat,
+  #c99358 !important; }
+/* Aprender y papeles: pizarra de clase con su marco de madera */
+body.ar #ar-grupos .ar-grupo.z-aprender { --zc: #24473b; --zi: #f2f5ee; }
+body.ar #ar-grupos .ar-grupo.z-aprender h2 button { color: #f2f5ee !important; border: 0 !important; background: #24473b !important; box-shadow: inset 0 0 0 6px #8a5a2e !important; }
+/* Mi convenio: papel oficial con su sello */
+body.ar #ar-grupos .ar-grupo.z-convenio { --zc: #1f3a6e; --zi: #1f3a6e; }
+body.ar #ar-grupos .ar-grupo.z-convenio h2 button { color: #1b2740 !important; border: 0 !important; background:
+  radial-gradient(circle at calc(100% - 70px) 50%, transparent 0 15px, rgba(31, 58, 110, .5) 15px 17px, transparent 17px 21px, rgba(31, 58, 110, .5) 21px 22px, transparent 22px),
+  #fbfcfe !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .3) !important; }
+/* Entre compañeros: rejilla de la emisora (canal 19) */
+body.ar #ar-grupos .ar-grupo.z-companeros { --zc: #23272d; --zi: #fff; }
+body.ar #ar-grupos .ar-grupo.z-companeros h2 button { color: #fff !important; border: 0 !important; background: radial-gradient(circle, #3c434c 1.7px, transparent 2.2px) 0 0 / 9px 9px, #23272d !important; }
+/* Avisos y publicaciones: tablón de corcho */
+body.ar #ar-grupos .ar-grupo.z-sindicato { --zc: #8d5a2c; --zi: #fff; }
+body.ar #ar-grupos .ar-grupo.z-sindicato h2 button { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); background: radial-gradient(circle, rgba(60, 30, 5, .35) 1px, transparent 1.6px) 0 0 / 6px 7px, radial-gradient(circle, rgba(255, 220, 170, .25) 1px, transparent 1.6px) 3px 3px / 7px 6px, #9a6533 !important; }
+body.ar #ar-grupos .ar-grupo.z-sindicato h2 button > .icono:first-child { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); }
+/* --- Cada herramienta: su icono es su objeto --- */
+body.ar #ar-grupos .ar-gl a > .icono:first-child { --obj-sombra: 0 1px 2px rgba(0, 0, 0, .3); }
+body.ar #ar-grupos .ar-gl a[href="#restricciones"] > .icono:first-child { padding: 11px; border-radius: 50%; background: #fff !important; color: #1b1f24 !important; box-shadow: inset 0 0 0 5px #c8102e, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#muelles"] > .icono:first-child { border-radius: 4px 4px 0 0; background: repeating-linear-gradient(180deg, #8e98a3 0 5px, #727c88 5px 6px) !important; color: #fff !important; box-shadow: inset 0 4px 0 #4a525c, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#galibos"] > .icono:first-child { border-radius: 23px 23px 3px 3px; background: #2a2f35 !important; color: #fff !important; box-shadow: inset 0 0 0 4px #9aa3ad, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#ferry"] > .icono:first-child { border-radius: 6px; background: radial-gradient(circle at 6px 0, transparent 5px, #0d3f7a 5.5px) 0 100% / 12px 9px repeat-x, #2a78cc !important; color: #fff !important; box-shadow: var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#testigos"] > .icono:first-child { border-radius: 50%; background: radial-gradient(circle, #2a2f36 58%, #0f1114 60%) !important; color: #ff6b5b !important; box-shadow: inset 0 0 0 2px #59616b, var(--obj-sombra); filter: drop-shadow(0 0 3px rgba(255, 90, 74, .55)); }
+body.ar #ar-grupos .ar-gl a[href="#multas"] > .icono:first-child { border-radius: 3px; background: radial-gradient(circle at 0 50%, #5b6470 2px, transparent 2.5px) 0 0 / 6px 7px repeat-y, #fdfdfb !important; color: #b3261e !important; box-shadow: inset 0 0 0 1px #c9cfd6, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#registro"] > .icono:first-child { border-radius: 50%; background: radial-gradient(circle, #1b1f24 0 52%, transparent 53%), repeating-conic-gradient(#e8ecf1 0 4deg, #1b1f24 4deg 15deg) !important; color: #fff !important; box-shadow: inset 0 0 0 2px #1b1f24, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#misdocs"] > .icono:first-child { border-radius: 3px; background: linear-gradient(225deg, var(--card) 0 9px, #b9c2cd 9px 13px, transparent 13px), repeating-linear-gradient(180deg, transparent 0 7px, #e1e6ed 7px 8px), #fff !important; color: #1659a8 !important; box-shadow: var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#pruebas"] > .icono:first-child { border-radius: 3px; clip-path: polygon(0 0, 44% 0, 52% 13%, 100% 13%, 100% 100%, 0 100%); padding-top: 13px; background: #c7924a !important; color: #3b2610 !important; box-shadow: none; }
+body.ar #ar-grupos .ar-gl a[href="#carga"] > .icono:first-child { border-radius: 3px; background: linear-gradient(rgba(255, 244, 222, .55), rgba(255, 244, 222, .55)) center / 10px 100% no-repeat, #c99358 !important; color: #2e1c08 !important; box-shadow: var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#ejes"] > .icono:first-child { border-radius: 4px; background: repeating-linear-gradient(45deg, #9aa4af 0 2px, #b9c1ca 2px 6px) !important; color: #1b1f24 !important; box-shadow: inset 0 0 0 2px #6f7985, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#sobresale"] > .icono:first-child { padding: 6px; border: 5px solid transparent; border-radius: 3px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(45deg, #c8102e 0 5px, #fff 5px 10px) border-box !important; color: #c8102e !important; box-shadow: var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#conversor"] > .icono:first-child { border-radius: 6px; background: #2c3a30 !important; color: #a5eab0 !important; box-shadow: inset 0 0 0 3px #4a5a4e, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#adr"] > .icono:first-child { border-radius: 2px; background: #f07a12 !important; color: #111 !important; box-shadow: inset 0 0 0 3px #111, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#diccionario"] > .icono:first-child { border-radius: 2px 6px 6px 2px; background: linear-gradient(90deg, #5e171b 0 8px, #9b2a30 8px) !important; padding-left: 13px; color: #f3e6c9 !important; box-shadow: var(--obj-sombra); }
+/* --- Registro: cada actividad es su objeto (el color de siempre; la que está en marcha, con su marco y su luz de «grabando») --- */
+#v-registro .rg-b { position: relative; border: 0 !important; color: var(--letra) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, .25); }
+#v-registro .rg-b .icono { color: var(--letra) !important; }
+#v-registro .rg-b.rg-c { --letra: #fff; background: linear-gradient(#f2f2f2, #f2f2f2) left 0 top 7px / 100% 3px no-repeat, repeating-linear-gradient(90deg, #f2f2f2 0 18px, transparent 18px 32px) left 8px bottom 8px / 100% 3px no-repeat, #24426e !important; }
+#v-registro .rg-b[data-k="ca"], #v-registro .rg-b[data-k="de"] { --letra: #2e1c08; background: linear-gradient(rgba(255, 244, 222, .55), rgba(255, 244, 222, .55)) center / 26px 100% no-repeat, #d08a3e !important; }
+#v-registro .rg-b[data-k="o"] { --letra: #2e1c08; background: radial-gradient(circle, rgba(60, 30, 5, .28) 1.8px, transparent 2.3px) 6px 6px / 14px 14px, #d9883a !important; }
+#v-registro .rg-b[data-k="o"] > span { padding: 0 6px; border-radius: 4px; background: rgba(217, 136, 58, .85); }
+#v-registro .rg-b.rg-c { padding-bottom: 22px; padding-top: 14px; }
+#v-registro .rg-b.rg-d { --letra: #fff; background: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, .45)) calc(100% - 21px) 13px / 2px 9px no-repeat, linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, .45)) calc(100% - 15px) 21px / 7px 2px no-repeat, radial-gradient(circle at calc(100% - 20px) 21px, transparent 0 11px, rgba(255, 255, 255, .45) 11px 13px, transparent 13px), #5a3c98 !important; }
+#v-registro .rg-b.on { outline: 4px solid var(--ink); outline-offset: 3px; }
+#v-registro .rg-b.on::after { content: ""; position: absolute; top: 9px; right: 9px; width: 12px; height: 12px; border-radius: 50%; background: #e5352b; box-shadow: 0 0 0 3px #fff; }
+@media (prefers-reduced-motion: no-preference) { #v-registro .rg-b.on::after { animation: rg-graba 1.6s ease-in-out infinite; } }
+@keyframes rg-graba { 50% { opacity: .35; } }
+/* Descansos: el diario es una noche con estrellas (se descansa de noche); el semanal, una hoja de calendario con sus anillas */
+body.ar #desc-hoy > .desc-tit { box-shadow: none; background:
+  radial-gradient(circle, #fff 0 1.2px, transparent 1.7px) 72% 9px / 1px 1px no-repeat,
+  radial-gradient(circle at 78% 30%, #fff 0 1.3px, transparent 1.8px),
+  radial-gradient(circle at 88% 70%, #fff 0 1px, transparent 1.5px),
+  radial-gradient(circle at 64% 75%, rgba(255, 255, 255, .8) 0 1px, transparent 1.5px),
+  radial-gradient(circle at 94% 22%, rgba(255, 255, 255, .9) 0 1.1px, transparent 1.6px),
+  radial-gradient(circle at calc(100% - 38px) 50%, #f3f1e6 0 11px, transparent 11.5px),
+  radial-gradient(circle at calc(100% - 32px) 44%, var(--c-dia) 0 10px, transparent 10.5px),
+  linear-gradient(160deg, #0e1e3f, var(--c-dia)); }
+body.ar #desc-estado > .desc-tit { position: relative; margin-top: 10px; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .12); background: var(--c-sem); }
+body.ar #desc-estado > .desc-tit::before, body.ar #desc-estado > .desc-tit::after { content: ""; position: absolute; top: -9px; width: 9px; height: 18px; border-radius: 6px; background: #d9dde3; box-shadow: inset 0 0 0 2px #8f97a3; }
+body.ar #desc-estado > .desc-tit::before { left: 28%; } body.ar #desc-estado > .desc-tit::after { right: 28%; }
