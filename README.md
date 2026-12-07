@@ -77,6 +77,14 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 288: descanso semanal automático, «Hoy» más simple y arreglos del Registro (petición del padre)
+
+- **Mis descansos calcula solo el descanso semanal** (Reglamento (CE) 561/2006): entre dos jornadas, si el descanso dura 24 h o más, cuenta como semanal (24 h reducido, 45 h normal). Ya no hay que escribir las horas del sábado. Si todavía no has empezado otra jornada, sale «en curso» y crece con el reloj. Lo apuntado a mano manda sobre lo calculado.
+- Después de «Termino la jornada» ya no pide las horas de descanso: «Hoy» enseña cuánto llevas descansando y cuándo llegas a 9 h, 11 h y 24 h. Sin ningún semanal apuntado, el plazo se cuenta desde la primera jornada.
+- «Hoy» más simple: una sola cosa grande, lo demás en «Más opciones»; la caja de la app antigua pasa a «Ajustes».
+- Registro del conductor: los botones del mapa ya no se montan sobre la barra de abajo ni los textos al bajar (cada mapa es su propia capa). «Sacar en PDF» permite elegir un día.
+- Contrastes bajos del barrido arreglados (sello «Correcto», datos de Carga, Registro, avisos). Textos nuevos en rumano; el resto de idiomas los traduce la función de traducción al publicar.
+
 ## Versión 287: arreglos vistos en el móvil
 - La cabina del camión se veía vacía en Descansos e Incentivos: los degradados del dibujo repetían el mismo identificador en varias pantallas y el navegador usaba el de una pantalla oculta. Ahora cada copia tiene los suyos.
 - Selector de idioma de las cabeceras: se ajusta al texto («Español») en vez de cortarlo.

@@ -619,6 +619,13 @@
     if (que === "semana-ant") return { a: semanaAntes(l), b: l };
     if (que === "7") { let a = hoy; for (let i = 0; i < 6; i++) a = diaAnterior(a); return { a, b: now }; }
     if (que === "todo") return { a: st.log.length ? inicioDia(st.log[0].s) : hoy, b: now };
+    if (que === "dia") { // v288 (lo pidió el padre): un día cualquiera, de las 00:00 a las 24:00 (si es hoy, hasta ahora)
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("rg-pdf-dia").value || "");
+      if (!m) return { error: "Elige el día." };
+      const a = new Date(+m[1], +m[2] - 1, +m[3]).getTime(), sig = new Date(+m[1], +m[2] - 1, +m[3] + 1).getTime();
+      if (a > now) return { error: "Ese día todavía no ha llegado." };
+      return { a, b: Math.min(sig, now) };
+    }
     const a = new Date($("rg-pdf-a").value).getTime(), b = new Date($("rg-pdf-b").value).getTime();
     if (!isFinite(a) || !isFinite(b)) return { error: "Pon el día y la hora de inicio y de fin." };
     if (b <= a) return { error: "La hora de fin tiene que ser después de la de inicio." };
@@ -788,8 +795,9 @@
   const puedeMandar = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.pdf", { type: "application/pdf" })] })); } catch (_) { return false; } };
   $("rg-pdf-mandar").hidden = !puedeMandar();
   $("rg-pdf-que").addEventListener("change", () => {
-    const elegir = $("rg-pdf-que").value === "elegir";
-    $("rg-pdf-entre").hidden = !elegir;
+    const elegir = $("rg-pdf-que").value === "elegir", dia = $("rg-pdf-que").value === "dia";
+    $("rg-pdf-entre").hidden = !elegir; $("rg-pdf-dia-caja").hidden = !dia;
+    if (dia && !$("rg-pdf-dia").value) { const d = new Date(); $("rg-pdf-dia").value = d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); $("rg-pdf-dia").max = $("rg-pdf-dia").value; }
     if (elegir && !$("rg-pdf-a").value) { const t = (x) => { const d = new Date(x); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) + "T" + hora(x); }; const now = Date.now(); $("rg-pdf-a").value = t(inicioDia(now)); $("rg-pdf-b").value = t(now); }
   });
   // Prepara el PDF de lo elegido (con la ruta, si hay). Devuelve {blob, nombre} o null (y dice por qué)

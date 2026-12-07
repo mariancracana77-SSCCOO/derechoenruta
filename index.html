@@ -29,11 +29,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=287">
-<script src="lectura.js?v=287"></script>
-<link rel="stylesheet" href="styles.css?v=287">
-<link rel="stylesheet" href="social.css?v=287">
-<link rel="stylesheet" href="accion.css?v=287">
+<link rel="stylesheet" href="fuentes.css?v=288">
+<script src="lectura.js?v=288"></script>
+<link rel="stylesheet" href="styles.css?v=288">
+<link rel="stylesheet" href="social.css?v=288">
+<link rel="stylesheet" href="accion.css?v=288">
 </head>
 <body class="publica ar">
 
@@ -1195,8 +1195,12 @@
         <option value="semana-ant">La semana pasada</option>
         <option value="7">Los últimos 7 días</option>
         <option value="todo">Todo lo apuntado</option>
+        <option value="dia">Elegir un día</option>
         <option value="elegir">Elegir de qué hora a qué hora</option>
       </select>
+      <div class="rg-entre" id="rg-pdf-dia-caja" hidden>
+        <label for="rg-pdf-dia">Día</label><input id="rg-pdf-dia" type="date">
+      </div>
       <div class="rg-entre" id="rg-pdf-entre" hidden>
         <label for="rg-pdf-a">Desde</label><input id="rg-pdf-a" type="datetime-local">
         <label for="rg-pdf-b">Hasta</label><input id="rg-pdf-b" type="datetime-local">
@@ -1803,49 +1807,49 @@
 </nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=287"></script>
-<script src="iconos.js?v=287"></script>
-<script src="config.js?v=287"></script>
-<script src="render.js?v=287"></script>
-<script src="app.js?v=287"></script>
-<script src="ro.js?v=287"></script>
-<script src="descansos.js?v=287"></script>
-<script src="ganancias.js?v=287"></script>
-<script src="ciudades.js?v=287"></script>
-<script src="aparcar.js?v=287"></script>
-<script src="zona-idioma.js?v=287"></script>
-<script src="convenio-girona.js?v=287"></script>
-<script src="finiquito.js?v=287"></script>
-<script src="adr.js?v=287"></script>
-<script src="hora.js?v=287"></script>
-<script src="nomina-lector.js?v=287"></script>
-<script src="jubilacion.js?v=287"></script>
-<script src="baja.js?v=287"></script>
-<script src="nomina.js?v=287"></script>
-<script src="tapar.js?v=287"></script>
-<script src="diccionario.js?v=287"></script>
-<script src="carga.js?v=287"></script>
-<script src="ejes.js?v=287"></script>
-<script src="multas.js?v=287"></script>
-<script src="sobresale.js?v=287"></script>
-<script src="conversor.js?v=287"></script>
-<script src="registro.js?v=287"></script>
-<script src="registro-copia.js?v=287"></script>
-<script src="pruebas.js?v=287"></script>
-<script src="ruta.js?v=287"></script>
-<script src="auto.js?v=287"></script>
-<script src="muelles.js?v=287"></script>
-<script src="misdocs.js?v=287"></script>
-<script src="ferry.js?v=287"></script>
-<script src="testigos-iconos.js?v=287"></script>
-<script src="testigos.js?v=287"></script>
-<script src="galibos-datos.js?v=287"></script>
-<script src="galibos.js?v=287"></script>
-<script src="companeros.js?v=287"></script>
-<script src="mercadillo.js?v=287"></script>
-<script src="mudanza.js?v=287"></script>
-<script src="guia.js?v=287"></script>
-<script src="accion.js?v=287"></script>
-<script src="web-pc.js?v=287"></script>
+<script src="lib/supabase.js?v=288"></script>
+<script src="iconos.js?v=288"></script>
+<script src="config.js?v=288"></script>
+<script src="render.js?v=288"></script>
+<script src="app.js?v=288"></script>
+<script src="ro.js?v=288"></script>
+<script src="descansos.js?v=288"></script>
+<script src="ganancias.js?v=288"></script>
+<script src="ciudades.js?v=288"></script>
+<script src="aparcar.js?v=288"></script>
+<script src="zona-idioma.js?v=288"></script>
+<script src="convenio-girona.js?v=288"></script>
+<script src="finiquito.js?v=288"></script>
+<script src="adr.js?v=288"></script>
+<script src="hora.js?v=288"></script>
+<script src="nomina-lector.js?v=288"></script>
+<script src="jubilacion.js?v=288"></script>
+<script src="baja.js?v=288"></script>
+<script src="nomina.js?v=288"></script>
+<script src="tapar.js?v=288"></script>
+<script src="diccionario.js?v=288"></script>
+<script src="carga.js?v=288"></script>
+<script src="ejes.js?v=288"></script>
+<script src="multas.js?v=288"></script>
+<script src="sobresale.js?v=288"></script>
+<script src="conversor.js?v=288"></script>
+<script src="registro.js?v=288"></script>
+<script src="registro-copia.js?v=288"></script>
+<script src="pruebas.js?v=288"></script>
+<script src="ruta.js?v=288"></script>
+<script src="auto.js?v=288"></script>
+<script src="muelles.js?v=288"></script>
+<script src="misdocs.js?v=288"></script>
+<script src="ferry.js?v=288"></script>
+<script src="testigos-iconos.js?v=288"></script>
+<script src="testigos.js?v=288"></script>
+<script src="galibos-datos.js?v=288"></script>
+<script src="galibos.js?v=288"></script>
+<script src="companeros.js?v=288"></script>
+<script src="mercadillo.js?v=288"></script>
+<script src="mudanza.js?v=288"></script>
+<script src="guia.js?v=288"></script>
+<script src="accion.js?v=288"></script>
+<script src="web-pc.js?v=288"></script>
 </body>
 </html>

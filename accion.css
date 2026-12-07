@@ -1185,3 +1185,8 @@ body.ar .cg-dato label { color: color-mix(in srgb, var(--dc) 58%, #000); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .cg-dato label { color: var(--dc); } }
 :root[data-theme="dark"] body.ar .cg-dato label { color: var(--dc); }
 body.ar .ej-eje.bien .ej-eje-pie b { color: var(--ok); }
+#desc-hoy .msg:empty { display: none; }
+
+/* v288: los botones y capas de los mapas (Leaflet usa z-index de 400 a 1000) quedaban por encima de la barra de abajo y de los textos al bajar la página.
+   Cada mapa ahora es su propia capa cerrada: nada de lo de dentro sale por encima de lo de fuera. */
+.leaflet-container, .rg-mapa-caja, .rg-mapa-sitio .rg-mapa-capa:not(.rg-mapa-grande) { isolation: isolate; }
