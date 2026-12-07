@@ -1025,6 +1025,7 @@ if (!cat) return `<div class="gan-km-mes"><b>${esc(kmTxt(tot))}</b><span>${esc(t
   // (solo lee; no guarda nada). total = lo de la semana con los kilómetros, como «Total con kilómetros».
   window.GananciasSemana = () => { const c = calcula(), ds = diasDe(lunesDe(hoy())), r = resumen(c, ds), km = kmEur(ds), tot = Math.round((r.semanal + km) * 100) / 100;
     // v285: además del total, lo que lo compone y lo de cada día de la semana (solo lectura, para las barras del Inicio)
-    return { total: tot, apuntados: r.apuntados, eur: eur(tot), semanal: eur(Math.round(r.semanal * 100) / 100), km: kmDe(ds), kmEur: eur(km), mensual: eur(Math.round(r.mensual * 100) / 100),
-      dias: ds.map(f => ({ f, v: (c[f] && c[f].semanal) || 0, hoy: f === hoy() })) }; };
+    return { total: tot, apuntados: r.apuntados, eur: eur(tot), semanal: eur(Math.round(r.semanal * 100) / 100), km: kmDe(ds), kmEur: eur(km), mensual: eur(Math.round(r.mensual * 100) / 100), mensualN: r.mensual, semanalN: r.semanal, kmN: km, pSem: (r.semanal + km) ? r.semanal / (r.semanal + km) : 1, pKm: (r.semanal + km) ? km / (r.semanal + km) : 0,
+      kmHoy: kmDe([hoy()]), kmHoyEur: eur(kmEur([hoy()])),
+      dias: ds.map(f => ({ f, v: (c[f] && c[f].semanal) || 0, k: kmDe([f]), hoy: f === hoy() })) }; };
 })();

@@ -146,14 +146,25 @@
     const lim = h.ini + (h.doble ? 21 : 13) * H;
     return { lim, queda: lim - Date.now(), ini: h.ini };
   }
-  // v285: Mis descansos con barra de jornada (se llena hasta la hora de descansar). Sin jornada, invitación a apuntarla.
+  // v285: la esfera de Mis descansos (en HORAS, sin números de más): el anillo es la jornada que puedes hacer hasta la hora de descansar,
+  // con una marca por hora; se va llenando y el triángulo de arriba es el descanso. Sin jornada, anillo de rayas.
   const tr = (t, h) => typeof window.trRO === "function" ? window.trRO(t, h) : String(t).replace(/\{(\w+)\}/g, (_, k) => (h || {})[k]);
+  function dial(x) {
+    const R = 86, C = 100, tot = x ? Math.max(1, Math.round((x.lim - x.ini) / H)) : 0;
+    const pct = x ? Math.min(100, Math.max(0, (Date.now() - x.ini) / (x.lim - x.ini) * 100)) : 0;
+    let marcas = "";
+    for (let i = 0; i < tot; i++) { const a = (i / tot) * 2 * Math.PI, c = Math.sin(a), d = -Math.cos(a), hecha = (i / tot) * 100 < pct; marcas += `<line class="${hecha ? "m-hecha" : ""}" x1="${(C + (R - 16) * c).toFixed(1)}" y1="${(C + (R - 16) * d).toFixed(1)}" x2="${(C + (R - 27) * c).toFixed(1)}" y2="${(C + (R - 27) * d).toFixed(1)}"/>`; }
+    const est = !x ? "" : x.queda < 0 ? " mal" : x.queda < H ? " pronto" : "";
+    return `<svg class="ar-dial-svg${est}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <circle class="d-pista${x ? "" : " d-vacia"}" cx="${C}" cy="${C}" r="${R}" pathLength="100"/>
+      ${x ? `<circle class="d-avance" cx="${C}" cy="${C}" r="${R}" pathLength="100" stroke-dasharray="${pct.toFixed(2)} ${(100 - pct).toFixed(2)}" transform="rotate(-90 ${C} ${C})" style="--p:${pct.toFixed(2)}"/><g class="d-marcas">${marcas}</g>` : ""}
+      <path class="d-meta" d="M100 2 L111 20 L89 20 Z"/></svg>`;
+  }
   function pintaDescanso(x) {
     const c = $("ar-desc");
-    if (!x) { c.innerHTML = `<span class="ar-gtxt">${esc(tr("Apunta cuándo empiezas y te decimos cuándo descansar."))}</span><span class="ar-cta ar-cta-peq">${esc(tr("Empezar mi jornada"))}</span>`; return; }
-    const tarde = x.queda < 0, p = Math.min(1, Math.max(0, (Date.now() - x.ini) / (x.lim - x.ini))), est = tarde ? " mal" : x.queda < H ? " pronto" : "";
-    c.innerHTML = `<span class="ar-dfila"><span class="ar-gtxt">${esc(tr(tarde ? "Tenías que descansar a las" : "Descansa a las"))}</span><b class="ar-cifra">${esc(hhmm(x.lim))}</b></span>
-      <span class="ar-prog${est}" aria-hidden="true"><i style="--p:${p.toFixed(3)}"></i></span>
+    if (!x) { c.innerHTML = `<span class="ar-dial vacio">${dial(null)}<span class="ar-dial-in"><b class="ar-dial-ini">${esc(tr("Empieza tu jornada"))}</b></span></span><span class="ar-gtxt ar-dial-txt">${esc(tr("Apunta cuándo empiezas y te decimos cuándo descansar."))}</span>`; return; }
+    const tarde = x.queda < 0;
+    c.innerHTML = `<span class="ar-dial">${dial(x)}<span class="ar-dial-in"><span class="ar-gtxt">${esc(tr(tarde ? "Tenías que descansar a las" : "Descansa a las"))}</span><b class="ar-cifra">${esc(hhmm(x.lim))}</b></span></span>
       <span class="ar-pie"><span>${esc(hhmm(x.ini))}</span><b>${esc(tarde ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) }))}</b><span>${esc(hhmm(x.lim))}</span></span>`;
     const e = $("ar-des-estado"); if (e) e.remove();
     $("ar-des").querySelector(".ar-gcab").insertAdjacentHTML("beforeend", `<span class="ar-etq ${tarde ? "mal" : "bien"}" id="ar-des-estado">${icono(tarde ? "alerta" : "check", "p")}${esc(tarde ? tr("Atención") : tr("Bien"))}</span>`);
@@ -188,6 +199,8 @@
     c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Pon tu ruta y mira dónde parar."))}</span>`;
   }
   // Mis incentivos es lo más usado: cifra grande de la semana, las barras de cada día y lo que la compone. Sin nada apuntado, un paso a paso.
+  // el camión de la pestaña de Zona Conductores (el de Calsina Carré: remolque azul, cabina crema), para la carretera de los km de hoy
+  const CAMION = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-84 0 176 72' aria-hidden='true' focusable='false'><defs><linearGradient id='arc' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fbf6e8'/><stop offset='1' stop-color='#e2d6b4'/></linearGradient><linearGradient id='arb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3148ad'/><stop offset='1' stop-color='#1f3484'/></linearGradient><linearGradient id='arv' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4d5e76'/><stop offset='.55' stop-color='#232b37'/><stop offset='1' stop-color='#161b24'/></linearGradient><radialGradient id='arr'><stop offset='0' stop-color='#f1f3f5'/><stop offset='.55' stop-color='#b4bcc6'/><stop offset='1' stop-color='#707a86'/></radialGradient></defs><rect x='-80' y='8' width='122' height='40' rx='2' fill='#1F4AA5'/><path d='M-72 8v40M-56 8v40M-40 8v40M-24 8v40M-8 8v40M8 8v40M24 8v40' stroke='#17388a' stroke-width='1.3'/><rect x='-80' y='46' width='122' height='4' fill='#12306f'/><rect x='-80' y='26' width='122' height='3' fill='#F3E9CF' opacity='.9'/><rect x='-80' y='41' width='3' height='4' fill='#ffa000'/><g><circle cx='-60' cy='62' r='9.4' fill='#0d1015'/><circle cx='-60' cy='62' r='5.4' fill='url(#arr)'/></g><g><circle cx='-38' cy='62' r='9.4' fill='#0d1015'/><circle cx='-38' cy='62' r='5.4' fill='url(#arr)'/></g><rect x='4' y='48' width='40' height='2.6' fill='#161b24'/><path d='M5 57a11 11 0 0 1 22 0' fill='none' stroke='#161b24' stroke-width='2.4'/><path d='M24 48.5h16v-2.5h50v11.5c0 1.6-1.2 2.8-2.8 2.8h-4.4a11 11 0 0 0-21.6 0H26a2 2 0 0 1-2-2z' fill='url(#arb)'/><path d='M27 57.5h33' stroke='#12306f' stroke-width='.9'/><rect x='29' y='51.5' width='9' height='3.5' rx='1.2' fill='#12306f' opacity='.55'/><path d='M40 46V14c0-6 3.5-10.5 10-11L78 2.4c4.5-.1 7.3 2.4 8.1 6.6L90 37v9z' fill='url(#arc)'/><path d='M42 10c1.5-5 5-7.6 11-8.4 9-1.1 17-1.3 24-.2 2.6.4 4 1.3 4.8 2.7L54 4.6c-6 .4-9.5 2.4-12 5.4z' fill='#d6c8a1'/><rect x='63' y='4.2' width='24.5' height='2.6' rx='1.2' fill='#262e3b'/><path d='M62 9.5h21.5c1.3 0 2.2.7 2.5 2l2.2 15.5H62z' fill='url(#arv)'/><path d='M65 11h6l-5 13.5h-1z' fill='#fff' opacity='.28'/><path d='M59.5 8v38' stroke='#c4b48a' stroke-width='.9'/><rect x='63' y='31' width='5' height='1.3' rx='.6' fill='#9b8c63'/><path d='M40 40h50v7H40z' fill='url(#arb)'/><path d='M40 40h50v1.4H40z' fill='#fff' opacity='.28'/><rect x='64' y='49' width='10' height='1.6' rx='.8' fill='#12306f'/><rect x='64' y='53' width='10' height='1.6' rx='.8' fill='#12306f'/><path d='M86 46h4.5v12.5c0 1.2-.8 2-2 2H86z' fill='#142f6a'/><rect x='86.5' y='42' width='4' height='3.2' rx='1' fill='#fff1bf'/><rect x='87' y='48.5' width='3' height='1.5' rx='.6' fill='#ffa000'/><path d='M88 13l3 1.6' stroke='#161b24' stroke-width='1.2'/><rect x='89.6' y='12.6' width='2.4' height='10' rx='1.1' fill='#161b24'/><g><circle cx='16' cy='62' r='9.4' fill='#0d1015'/><circle cx='16' cy='62' r='5.4' fill='url(#arr)'/><circle cx='16' cy='62' r='1.8' fill='#565f6b'/></g><g><circle cx='72' cy='62' r='9.4' fill='#0d1015'/><circle cx='72' cy='62' r='5.4' fill='url(#arr)'/><circle cx='72' cy='62' r='1.8' fill='#565f6b'/></g></svg>`;
   let cuentaFrame = 0;
   const numDe = (t) => { const n = parseFloat(String(t).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return Number.isFinite(n) ? n : 0; };
   function cuenta(el, hasta, texto) {
@@ -206,11 +219,16 @@
         <span class="ar-cta pulso">${esc(tr("Apunta tu primer día"))}</span>`;
       return;
     }
-    const max = Math.max(1, ...g.dias.map(d => d.v)), loc = (typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES";
-    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "narrow" }); return `<i class="${d.hoy ? "hoy" : ""}${d.v ? "" : " vacio"}" style="--h:${Math.max(.08, d.v / max).toFixed(2)};--i:${i}"><span>${esc(l.toUpperCase())}</span></i>`; }).join("");
+    const max = Math.max(1, ...g.dias.map(d => d.v)), maxK = Math.max(1, ...g.dias.map(d => d.k)), loc = (typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES";
+    const nKm = (n) => Math.round(n).toLocaleString(loc);
+    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "narrow" }); return `<i class="${d.hoy ? "hoy" : ""}${d.v ? "" : " vacio"}" style="--h:${Math.max(.08, d.v / max).toFixed(2)};--k:${(d.k / maxK).toFixed(2)};--i:${i}"><em></em><span>${esc(l.toUpperCase())}</span></i>`; }).join("");
+    // los kilómetros de hoy, a la vista: una carretera con el camión y el número grande
+    const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" aria-hidden="${g.kmHoy ? "false" : "true"}"><span class="ar-ruta-v"><span class="ar-ruta-camion">${CAMION}</span></span><span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><small>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</small></span></span>`;
     c.innerHTML = `<span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>
+      ${ruta}
       <span class="ar-barras" aria-hidden="true">${barras}</span>
-      <span class="ar-recibo"><span><b>${esc(g.semanal)}</b><small>${esc(tr("Semana"))}</small></span><span><b>${esc(g.kmEur)}</b><small>${esc(Math.round(g.km).toLocaleString(loc))} km</small></span><span><b>${esc(g.mensual)}</b><small>${esc(tr("A fin de mes"))}</small></span></span>
+      <span class="ar-mezcla" aria-hidden="true"><i class="m-sem" style="--w:${g.pSem.toFixed(3)}"></i><i class="m-km" style="--w:${g.pKm.toFixed(3)}"></i></span>
+      <span class="ar-leyenda"><span class="l-sem">${esc(tr("Semana"))}</span>${g.kmN > 0 ? `<span class="l-km">${esc(tr("Kilómetros"))} ${esc(nKm(g.km))} km</span>` : ""}</span>
       <span class="ar-cta">${esc(tr("Apuntar mi día"))}</span>`;
     cuenta($("ar-cifra"), g.total, g.eur);
   }
