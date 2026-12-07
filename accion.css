@@ -1112,3 +1112,11 @@ body.ar .ar-gl a .icono:first-child { width: 28px; height: 28px; margin-top: 2px
 body.ar .ar-grupo { margin-bottom: 14px; }
 body.ar .ar-grupo.abierto h2 button { min-height: 60px; }
 @media (min-width: 900px) { body.ar #ar-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.ar .ar-grupo.abierto { grid-column: auto; } }
+
+/* v286: los dos enlaces (Comité y sindicato) son tarjetas grandes y claras */
+body.ar .ar-otras > a { display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 0 0 10px; padding: 12px 16px; border: 2px solid var(--c-des); border-radius: 14px; background: var(--card); color: var(--ink); font: 800 1.0625rem var(--fa); text-decoration: none; }
+body.ar .ar-otras > a .icono { color: var(--c-inc); width: 26px; height: 26px; }
+
+/* v286: cada herramienta de «Más» lleva su emblema (dibujo propio sobre una pieza del color de su zona) para reconocerla de un vistazo */
+body.ar .ar-gl a > .icono:first-child { flex: none; box-sizing: border-box; width: 46px; height: 46px; padding: 10px; margin-top: 0; border-radius: 13px; background: var(--zc); color: #fff !important; }
+body.ar .ar-grupo[class*="z-"] .ar-gl a .icono:first-child { color: #fff !important; }

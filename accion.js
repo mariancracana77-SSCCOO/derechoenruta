@@ -37,11 +37,15 @@
   function grupos() {
     const ap = (typeof D === "object" && Array.isArray(D.apartados) ? D.apartados : []).filter(a => a.slug !== "zona-conductores" || (D.publicaciones || []).some(p => p.apartado_id === a.id));
     ap.forEach(a => { EXTRA["ap-" + a.slug] = [a.slug === "zona-conductores" ? "Publicaciones para conductores" : a.titulo, /^[\w-]+$/.test(a.icono || "") ? a.icono : "carpeta"]; });
-    return GRUPOS.concat([["sindicato", "avisos", "Del sindicato (CCOO)", SINDICATO.concat(ap.map(a => "ap-" + a.slug))]]);
+    // v286 (lo pidió Lorena): lo del sindicato ya no está aquí, solo los dos enlaces de abajo (Comité y sindicato); queda lo que el padre publica desde el panel
+    EXTRA.buzon = ["Buzón anónimo", "pregunta"];
+    return GRUPOS.concat([["sindicato", "avisos", "Avisos y publicaciones", ["avisos", "buzon"].concat(ap.map(a => "ap-" + a.slug))]]);
   }
   const TARJ = {}; (typeof TARJETAS_COND !== "undefined" ? TARJETAS_COND : []).forEach(t => { TARJ[t[0]] = t; });
   const nombre = (h) => (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
-  const ic = (h) => (TARJ[h] && TARJ[h][1]) || (EXTRA[h] && EXTRA[h][1]) || IC_SIND[h] || "der";
+  // v286: cada herramienta con su propio dibujo (sin repetir iconos dentro de «Más»)
+  const IC_PROPIO = { registro: "volante", hora: "reloj2", multas: "martillos", ejes: "balanza", restricciones: "prohibido", conversor: "cambio", sobresale: "medida" };
+  const ic = (h) => IC_PROPIO[h] || (TARJ[h] && TARJ[h][1]) || (EXTRA[h] && EXTRA[h][1]) || IC_SIND[h] || "der";
   const GRUPO_DE = {}; GRUPOS.forEach(g => g[3].forEach(h => { GRUPO_DE[h] = g[0]; }));
   const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
 
@@ -51,7 +55,8 @@
   let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos2"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : GRUPOS.map(y => y[0]).concat("sindicato"); })();
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos2", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
   const en_es = () => { try { return !localStorage.getItem("ccoo-mi-idioma"); } catch (_) { return true; } };
-  const frase = (h) => { const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,140}[.]/); return m ? m[0] : t.slice(0, 120); };
+  const FRASE_FIJA = { avisos: "Lo que publica la Sección Sindical, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre." };
+  const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,140}[.]/); return m ? m[0] : t.slice(0, 120); };
 
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
@@ -85,7 +90,7 @@
   pintaMas();
 
   // Ordenador: grupos en el menú lateral (llevan a «Más» con ese grupo abierto) y, al fondo, idioma, mis datos y otras apps
-  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${GRUPOS.concat([["sindicato", "avisos", "Del sindicato (CCOO)"]]).map(([id, gi, tit]) => `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
+  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${grupos().map(([id, gi, tit]) => `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
     <div class="ar-nav-pie"><a href="#mas" data-ar-grupo="">${icono("idioma", "p")}<span>Idioma · Mis datos</span></a>${otras}</div>`;
   $("ar-nav-pc").addEventListener("click", (e) => {
     const a = e.target.closest("[data-ar-grupo]"); if (!a) return;
