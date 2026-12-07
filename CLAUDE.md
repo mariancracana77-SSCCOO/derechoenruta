@@ -11,6 +11,7 @@ Web/app (PWA) gratuita y solo informativa para la plantilla de Calsina Carré: a
 - **Vuelta a la cuenta de siempre** (9/11/2026, lo pidió Lorena): GitHub devolvió la cuenta `mariancracana77-SSCCOO`. Desde la v157 se publica otra vez aquí, con la marca CCOO / Calsina Carré de la v148 y la dirección de siempre. La copia de la cuenta nueva (`sindicatocc20-gif/sindicatocc`) se queda como respaldo y ya no se actualiza. Siguen las normas de «menos actividad en GitHub» y de la opción A (sin PR buzón ni comentarios automáticos).
 
 ## Reglas del proyecto (no negociables)
+- **Usar siempre las herramientas, no hacerlo de cero** (lo pidió Lorena, 7/12/2026, «para siempre»): para diseño, dibujos, iconos, referencias o cualquier cosa, primero las herramientas y skills que haya (Figma `generate_vector_illustration`, Canva, Mobbin, skills de diseño, librerías ya alojadas…). Hacerlo a mano desde cero solo como ÚLTIMA opción, y diciéndolo.
 - **No publicar nada en GitHub sin que la usuaria lo confirme antes** (enseñar lo que cambia y esperar a «publica»).
 - Responder siempre en **español**, claro y sin tecnicismos innecesarios.
 - **Sin emojis** en la interfaz.

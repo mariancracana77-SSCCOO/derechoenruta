@@ -1698,41 +1698,32 @@ body.ar :is(.rg-plega > summary :is(h2, h3) > .icono, h2.rg-parte > .icono, .rg-
 /* v296, 2.ª vuelta (Lorena: «algo que juegue con la sección: mi ruta, que el recuadro se vea como una autopista y ponga
    ruta; mis documentos, que el recuadro sea como un documento»). Cada grupo de «Más», cada herramienta y cada botón de
    actividad del Registro es SU OBJETO, igual en claro y en oscuro (como los billetes de Incentivos). */
-/* --- Grupos de «Más» --- */
-body.ar #ar-grupos .ar-grupo h2 small { min-width: 30px; padding: 4px 7px 3px; border-radius: 7px 7px 3px 3px; background: #fff; color: #1b1f24; text-align: center; opacity: 1; font-weight: 900; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-body.ar #ar-grupos .ar-grupo h2 button > .icono:first-child { color: var(--zi) !important; }
-/* En ruta: autopista (asfalto, línea continua arriba, discontinua abajo; el número es un hito kilométrico) */
-body.ar #ar-grupos .ar-grupo.z-enruta { --zc: #2f353d; --zi: #fff; }
-body.ar #ar-grupos .ar-grupo.z-enruta h2 button { color: #fff !important; background:
-  linear-gradient(#f2f2f2, #f2f2f2) left 0 top 7px / 100% 3px no-repeat,
-  repeating-linear-gradient(90deg, #f2f2f2 0 26px, transparent 26px 44px) left 10px bottom 8px / 100% 3px no-repeat,
-  #2f353d !important; }
-/* Trabajo diario: hoja de cuaderno de trabajo (renglones azules y margen rojo) */
-body.ar #ar-grupos .ar-grupo.z-trabajo { --zc: #1f3a6e; --zi: #1f3a6e; }
-body.ar #ar-grupos .ar-grupo.z-trabajo h2 button { color: #1b2740 !important; background:
-  linear-gradient(#e0574f, #e0574f) left 52px top 0 / 2px 100% no-repeat,
-  repeating-linear-gradient(180deg, transparent 0 21px, rgba(40, 90, 170, .28) 21px 22px),
-  #fbfaf6 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .3) !important; }
-/* Carga: caja de cartón con su cinta de embalar */
-body.ar #ar-grupos .ar-grupo.z-carga { --zc: #8a5a26; --zi: #2e1c08; }
-body.ar #ar-grupos .ar-grupo.z-carga h2 button { color: #2e1c08 !important; background:
-  linear-gradient(rgba(255, 244, 222, .5), rgba(255, 244, 222, .5)) right 64px top 0 / 34px 100% no-repeat,
-  #c99358 !important; }
-/* Aprender y papeles: pizarra de clase con su marco de madera */
-body.ar #ar-grupos .ar-grupo.z-aprender { --zc: #24473b; --zi: #f2f5ee; }
-body.ar #ar-grupos .ar-grupo.z-aprender h2 button { color: #f2f5ee !important; border: 0 !important; background: #24473b !important; box-shadow: inset 0 0 0 6px #8a5a2e !important; }
-/* Mi convenio: papel oficial con su sello */
-body.ar #ar-grupos .ar-grupo.z-convenio { --zc: #1f3a6e; --zi: #1f3a6e; }
-body.ar #ar-grupos .ar-grupo.z-convenio h2 button { color: #1b2740 !important; border: 0 !important; background:
-  radial-gradient(circle at calc(100% - 70px) 50%, transparent 0 15px, rgba(31, 58, 110, .5) 15px 17px, transparent 17px 21px, rgba(31, 58, 110, .5) 21px 22px, transparent 22px),
-  #fbfcfe !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .3) !important; }
-/* Entre compañeros: rejilla de la emisora (canal 19) */
-body.ar #ar-grupos .ar-grupo.z-companeros { --zc: #23272d; --zi: #fff; }
-body.ar #ar-grupos .ar-grupo.z-companeros h2 button { color: #fff !important; border: 0 !important; background: radial-gradient(circle, #3c434c 1.7px, transparent 2.2px) 0 0 / 9px 9px, #23272d !important; }
-/* Avisos y publicaciones: tablón de corcho */
-body.ar #ar-grupos .ar-grupo.z-sindicato { --zc: #8d5a2c; --zi: #fff; }
-body.ar #ar-grupos .ar-grupo.z-sindicato h2 button { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); background: radial-gradient(circle, rgba(60, 30, 5, .35) 1px, transparent 1.6px) 0 0 / 6px 7px, radial-gradient(circle, rgba(255, 220, 170, .25) 1px, transparent 1.6px) 3px 3px / 7px 6px, #9a6533 !important; }
-body.ar #ar-grupos .ar-grupo.z-sindicato h2 button > .icono:first-child { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); }
+/* --- Grupos de «Más»: color limpio de su zona y su dibujo a la derecha --- */
+body.ar #ar-grupos .ar-grupo h2 button { position: relative; overflow: hidden; border: 0 !important; box-shadow: 0 2px 6px rgba(0, 0, 0, .18) !important; color: #fff !important; }
+body.ar #ar-grupos .ar-grupo h2 button > :not(.ar-gdib) { position: relative; z-index: 1; }
+body.ar #ar-grupos .ar-grupo h2 button > .icono:first-child { color: #fff !important; }
+body.ar #ar-grupos .ar-grupo h2 button { min-height: 84px; }
+/* La ilustración de Figma (480x192) va pegada a la derecha a todo el alto; el botón lleva el color de su borde izquierdo
+   y una máscara suave para que se funda. El texto queda siempre a la izquierda, sobre color liso. */
+body.ar #ar-grupos .ar-gdib { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%); }
+/* Cerrado (tarjeta de la cuadrícula): el título arriba sobre color liso y el dibujo como franja abajo, sin tapar el texto. */
+body.ar #ar-grupos .ar-grupo:not(.abierto) h2 button { padding-bottom: 88px !important; justify-content: flex-start; }
+body.ar #ar-grupos .ar-grupo:not(.abierto) .ar-gdib { top: auto; left: auto; right: 0; bottom: 0; width: auto; height: 92px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%); mask-composite: intersect; }
+body.ar #ar-grupos .ar-grupo:not(.abierto) .ar-gdib-mano { height: 72px; }
+body.ar #ar-grupos .ar-grupo:not(.abierto) h2 small { position: absolute; top: 12px; right: 12px; bottom: auto; left: auto; z-index: 2; }
+body.ar #ar-grupos .ar-gdib-mano { right: 52px; top: auto; bottom: 0; -webkit-mask-image: none; mask-image: none; }
+body.ar #ar-grupos .ar-grupo h2 small, body.ar #ar-grupos .ar-grupo h2 .ar-plega { box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+body.ar #ar-grupos .ar-grupo h2 .ar-plega { border-radius: 50%; background: rgba(0, 0, 0, .35); padding: 3px; }
+body.ar #ar-grupos .ar-grupo.z-enruta h2 button { background: linear-gradient(180deg, #102d43 0%, #1a3f55 60%, #2a5566 100%) !important; }
+body.ar #ar-grupos .ar-grupo.z-trabajo h2 button { background: #26394b !important; }
+body.ar #ar-grupos .ar-grupo.z-carga h2 button { background: #302522 !important; }
+body.ar #ar-grupos .ar-grupo.z-aprender h2 button { background: linear-gradient(135deg, #153e36, #1d4c41) !important; }
+body.ar #ar-grupos .ar-grupo.z-convenio h2 button { background: #142b48 !important; }
+body.ar #ar-grupos .ar-grupo.z-companeros h2 button { background: linear-gradient(180deg, #101c2b, #1a2b3d) !important; }
+body.ar #ar-grupos .ar-grupo.z-sindicato h2 button { background: linear-gradient(135deg, #8a3b2c, #64281d) !important; }
 /* --- Cada herramienta: su icono es su objeto --- */
 body.ar #ar-grupos .ar-gl a > .icono:first-child { --obj-sombra: 0 1px 2px rgba(0, 0, 0, .3); }
 body.ar #ar-grupos .ar-gl a[href="#restricciones"] > .icono:first-child { padding: 11px; border-radius: 50%; background: #fff !important; color: #1b1f24 !important; box-shadow: inset 0 0 0 5px #c8102e, var(--obj-sombra); }

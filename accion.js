@@ -58,6 +58,15 @@
   const FRASE_FIJA = { avisos: "Lo que publica la Sección Sindical, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
   const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,200}[.]/); if (m) return m[0]; if (t.length <= 200) return t; const c = t.slice(0, 200); return c.slice(0, Math.max(c.lastIndexOf(", "), c.lastIndexOf(" "))) + "…"; };
 
+  // v296 (Lorena: «algo que juegue con la sección… usa las herramientas»): cada grupo lleva su ilustración hecha con Figma
+  // (carpeta dib/): la autopista, la mesa con el disco del tacógrafo, el muelle con los palés, el libro y el birrete, el convenio
+  // con su sello, los compañeros con el walkie. Solo adorno (alt vacío). «sindicato» aún con su dibujo provisional.
+  const DIB = (cuerpo) => `<svg class="ar-gdib ar-gdib-mano" viewBox="0 0 160 64" aria-hidden="true" focusable="false">${cuerpo}</svg>`;
+  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
+  DIB_GRUPO.sindicato = DIB(`<rect x="94" y="8" width="60" height="52" rx="3" fill="#c48a52" stroke="#7a4a1e" stroke-width="3"/>
+      <rect x="100" y="14" width="22" height="18" fill="#fbfaf6" transform="rotate(-4 111 23)"/><rect x="126" y="16" width="22" height="16" fill="#dfeaf8" transform="rotate(5 137 24)"/><rect x="108" y="36" width="26" height="18" fill="#fbfaf6" transform="rotate(2 121 45)"/>
+      <circle cx="111" cy="15" r="2.4" fill="#d9433a"/><circle cx="137" cy="17" r="2.4" fill="#1659a8"/><circle cx="121" cy="37" r="2.4" fill="#d9433a"/>
+      <path d="M103 21h14M103 25h12M129 22h14M129 26h10M112 43h18M112 47h14" stroke="#9aa6b4" stroke-width="1.2"/>`);
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
@@ -66,7 +75,7 @@
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
       const open = q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
-        <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span><small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
+        <h2><button type="button" data-grupo="${id}" aria-expanded="${open}" aria-controls="ar-gl-${id}">${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     }).join("");
     $("ar-nada").hidden = !q || hay > 0;
