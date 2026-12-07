@@ -1596,10 +1596,10 @@ body.ar details.info-pleg.apc-aviso > ul { font-size: 1rem; line-height: 1.5; }
 body.ar details.info-pleg.apc-aviso li + li { margin-top: 6px; }
 /* v293: en oscuro, iconos y enlaces de avisos en azul claro; los iconos de los grupos oscuros de Más, en un gris azulado que se distingue de la tarjeta */
 :root[data-theme="dark"] body.ar :is(.aviso-oficial, .recupera-caja) .icono { color: var(--hi) !important; }
-:root[data-theme="dark"] body.ar .aviso-oficial :is(a, .aviso-mas), body.ar .recupera-caja :is(.btn-txt, a:not(.btn)) { color: var(--hi) !important; }
+:root[data-theme="dark"] body.ar :is(.aviso-oficial a, .aviso-oficial .aviso-mas, .recupera-caja .btn-txt, .recupera-caja a:not(.btn)) { color: var(--hi) !important; }
 :root[data-theme="dark"] body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) .ar-gl a > .icono:first-child { background: #33405c; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.ar :is(.aviso-oficial, .recupera-caja) .icono { color: var(--hi) !important; }
-  :root:not([data-theme="light"]) body.ar .aviso-oficial :is(a, .aviso-mas), body.ar .recupera-caja :is(.btn-txt, a:not(.btn)) { color: var(--hi) !important; }
+  :root:not([data-theme="light"]) body.ar :is(.aviso-oficial a, .aviso-oficial .aviso-mas, .recupera-caja .btn-txt, .recupera-caja a:not(.btn)) { color: var(--hi) !important; }
   :root:not([data-theme="light"]) body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) .ar-gl a > .icono:first-child { background: #33405c; }
 }
