@@ -242,6 +242,36 @@ body.ar a.btn.sec:hover { background: var(--tint); }
 .ar-otras p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
 .ar-otras p a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: underline; }
 
+/* ---------- v279: pantallas internas con las piezas del diseño (solo aspecto y orden; ninguna cuenta ni dato cambia) ---------- */
+/* Mis descansos: la cuenta atrás es la tarjeta principal. OJO: --rojo ahora es azul, así que «te has pasado» llevaba azul; ahora rojo de verdad */
+.ar .desc-cuenta { background: var(--hero); border-radius: 26px 8px 26px 26px; padding: 16px 18px; gap: 4px; box-shadow: var(--sh); }
+.ar .desc-cuenta-et { font: 500 1.0625rem var(--fb); opacity: .92; }
+.ar .desc-cuenta-num { font: 800 3.25rem/1 var(--fa); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.ar .desc-cuenta-sub { font: 700 1rem/1.3 var(--fa); }
+.ar .desc-cuenta.pronto { background: linear-gradient(155deg, #b45a00, #8a4300); }
+.ar .desc-cuenta.tarde { background: linear-gradient(155deg, #c0301f, #8f1f14); }
+.ar .desc-tramo.tarde { background: var(--bad); }
+.ar .desc-chip { font-family: var(--fa); }
+/* Aviso plegado: más compacto (el botón «Leer el aviso completo» ya no baja una línea entera) */
+.ar .aviso-oficial.plegado { align-items: center; gap: 4px 10px; padding: 10px 14px; border-radius: 16px; }
+.ar .aviso-oficial.plegado > span { -webkit-line-clamp: 2; }
+.ar .aviso-oficial.plegado .aviso-mas { flex: 1 0 100%; margin: 0 0 0 30px; padding: 0; min-height: 44px; }
+/* Apuntar: campos de hora grandes (alto 56 px, cifras en Archivo) y tipo de apunte como chips con borde */
+.ar .desc-panel input[type="datetime-local"], .ar .desc-panel input[type="time"], .ar .desc-panel input[type="date"] {
+  min-height: 56px; font: 800 1.25rem var(--fa); font-variant-numeric: tabular-nums; }
+.ar .desc-tipo-apunte .filtro { min-height: 48px; padding: 0 18px; border: 2px solid var(--line); border-radius: 24px; background: var(--card); color: var(--ink); font: 700 1rem var(--fa); }
+.ar .desc-tipo-apunte .filtro.activo { border-color: var(--pri); background: var(--tint); color: var(--hi); }
+/* Mis incentivos: el total como tarjeta principal, sin mayúsculas */
+.ar .gan-total { background: var(--hero); border-radius: var(--r-t); padding: 16px 18px; align-items: center; box-shadow: var(--sh); }
+.ar .gan-total b { font: 800 2.5rem/1 var(--fa); letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.ar .gan-km-bloque .gan-total-km { border-radius: 0 0 20px 20px; box-shadow: none; }
+.ar .gan-total-km span { font: 800 1.125rem/1.2 var(--fa); text-transform: none; letter-spacing: 0; }
+.ar .gan-tira button { border-radius: var(--r-f); border-width: 2px; }
+.ar .gan-tira button b { font-family: var(--fa); font-weight: 800; font-variant-numeric: tabular-nums; }
+/* Aparcamientos: primero poner la ruta; «Recupera tus datos» (solo para quien viene de la app antigua) al final */
+.ar #apc-preparar:not([hidden]) { display: flex; flex-direction: column; }
+.ar #apc-preparar > #apc-recupera { order: 30; }
+
 /* Con «reducir movimiento»: sin camión, carretera, ondas, rayos ni chispas en la bienvenida (queda el logo, que se funde) */
 @media (prefers-reduced-motion: reduce) {
   .bienvenida .bv-camion, .bienvenida .bv-carretera, .bienvenida .bv-onda, .bienvenida .bv-rayos, .bienvenida .bv-chispas { display: none !important; }

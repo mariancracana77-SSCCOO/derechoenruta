@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 279: pantallas internas con las piezas del diseño
+- Mis descansos: la cuenta atrás («Te quedan 6 h 30 min») es la tarjeta principal con el degradado azul; «Te has pasado» ahora sale en rojo (con --rojo en azul, antes salía azul). Campos de hora de 56 px, tipo de apunte en chips con borde, aviso plegado más compacto.
+- Mis incentivos: el total es la tarjeta principal (sin mayúsculas, cifra de 2,5 rem), tiras de arriba con la esquina de ruta. Los importes no cambian (prueba «nada se pierde» al céntimo).
+- Aparcamientos: primero el formulario de la ruta; «Recupera tus datos» (solo para quien viene de la app antigua) pasa al final.
+- Pendiente (necesita tocar la lógica): Apuntar jornada como hoja que sube y la pantalla de resultado a pantalla completa; tira de 7 días con festivo en Incentivos; lista de aparcamientos con estados y tarjeta con servicios Sí/No/No lo sé.
+
 ## Versión 278: Derecho en Ruta, pulido de la «Acción rápida»
 - Mis descansos y Mis incentivos abren con la herramienta (pestañas y datos); la intro, la guía y «Recupera tus datos» pasan debajo. El aviso de «no es una prueba oficial» de Descansos se queda arriba, plegado. El selector de idioma va en la misma fila que el título.
 - Botones que son enlaces (p. ej. «Google Calendar»): en oscuro eran azul sobre azul (1,7:1); ahora blanco sobre azul (5,1:1).
