@@ -141,6 +141,10 @@ window.datosMovil = (clave, o) => {
       if (!o.vacio(datos)) {
         try { localStorage.setItem(SEG, JSON.stringify({ t: Date.now(), d: t })); } catch (_) {}
         try { navigator.storage?.persist?.().catch(() => {}); } catch (_) {}
+      } else {
+        // v289 (lo del padre: «lo había borrado y se solapa»): si lo vacías tú desde la app, no se ofrece «Recuperarla»
+        // (al pulsarla volvía lo borrado). La copia sigue ahí y sigue saliendo si los datos desaparecen solos.
+        const c = seguridad(); if (c) try { localStorage.setItem(NO, String(c.t)); } catch (_) {}
       }
       caja(); return true;
     },
