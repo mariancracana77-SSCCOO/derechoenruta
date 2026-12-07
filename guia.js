@@ -70,5 +70,6 @@
   const arranca = () => { pinta(); };
   if (typeof icono === "function") arranca(); else addEventListener("load", arranca);
   addEventListener("mi-idioma", pinta);
-  v.addEventListener("click", (e) => { if (e.target.closest("[data-gd-video]") && window.MeHePerdido) window.MeHePerdido.abre(); });
+  // v292: abre directamente el vídeo general («qué hace cada cosa»); el de cada apartado está en su pantalla
+  v.addEventListener("click", (e) => { if (e.target.closest("[data-gd-video]") && window.MeHePerdido) window.MeHePerdido.empieza("todo"); });
 })();

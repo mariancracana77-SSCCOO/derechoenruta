@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 292: «Ver el vídeo» en cada apartado, vídeo general y vídeos detallados
+- Mis descansos, Mis incentivos, Registro del conductor, Aparcar y Más llevan arriba el botón «Ver el vídeo: cómo se usa», justo encima de su guía de texto: cada apartado tiene su versión en texto y en vídeo. Abre el tutorial de «Me he perdido» de ese apartado, ya desde dentro (sin los pasos de cómo llegar), en el idioma elegido (6 idiomas; el botón también cambia de idioma).
+- Vídeo general «qué hace cada cosa» (en «Me he perdido» y en la Guía en imágenes): una frase por cada parte de la app (Inicio, Descansos, Incentivos, Aparcar, Registro, Más, letra y colores, Mis datos) y dónde está el vídeo de cada apartado.
+- El vídeo de cada apartado ahora lo enseña todo con detalle: pestañas (Apuntar, Lo apuntado, Ajustes; Semana, Mes, Km), copia en PDF, avisos, buscador, cuadros con la «i», apuntar a mano, días anteriores, grabar la ruta, datos del camión, colores de los aparcamientos, «Llevarme aquí», opinar, mapa, Mis aparcamientos y Mis datos. Si algo no sale en ese móvil (por ejemplo los avisos, o el formulario cuando ya hay una ruta puesta), ese paso se salta solo. Al acabar vuelve a la pestaña principal.
+
 ## Versión 291: aparcamientos con su estado y «Más» sin cortar
 - Aparcamientos en mi ruta: cada aparcamiento lleva arriba su estado a la hora de llegar, en su color y con borde completo (Abierto, Abierto siempre, Cierra pronto si cierra antes de una hora después de llegar, Cerrado, Sin horario), los km grandes, «Llegas a las…», plazas y servicios, «Llevarme aquí» en azul y, plegado, «Opinar o avisar de un error» (confirmar, decir qué tiene, algo está mal). Ocupa la mitad que antes. Las tres cifras de arriba van en los mismos colores.
 - «Aviso de la sección» en la tarjeta: borde completo en lugar de raya.

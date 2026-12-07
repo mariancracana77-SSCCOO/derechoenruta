@@ -1554,3 +1554,18 @@ body.ar .apc-cifra.activa { background: var(--est); color: #fff; box-shadow: non
   :root:not([data-theme="light"]) body.ar .apc-cifra.cerr { --est: #e0574d; } :root:not([data-theme="light"]) body.ar .apc-cifra.abie { --est: #3fa76c; } :root:not([data-theme="light"]) body.ar .apc-cifra.nose { --est: #8793a3; }
   :root:not([data-theme="light"]) body.ar .apc-cifra.activa, :root:not([data-theme="light"]) body.ar .apc-cifra.activa b { color: #0d1117; }
 }
+
+/* v292: «Ver el vídeo» en cada apartado, justo encima de su guía de texto (lo pidió Lorena). Azul relleno (el vídeo) junto al
+   recuadro azul de borde (el texto): las dos versiones de la ayuda, una al lado de la otra. */
+body.ar .tut-ver { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin: 0 0 10px; padding: 8px 14px 8px 10px; border: 0; border-radius: 14px; background: var(--c-inc); color: #fff; font: 800 1.0625rem/1.2 var(--fa); text-align: start; cursor: pointer; }
+body.ar .tut-ver > span:last-child { flex: 1; min-width: 0; }
+body.ar .tut-ver-play { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+body.ar .tut-ver-play::after { content: ""; position: absolute; left: 15px; top: 11px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent var(--c-inc); }
+body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { left: 11px; border-width: 9px 14px 9px 0; border-color: transparent var(--c-inc) transparent transparent; }
+body.ar .tut-ver:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+body.ar .tut-ver:active { transform: scale(.98); }
+.ar #v-descansos > .tut-ver, .ar #v-ganancias > .tut-ver { order: 2; }
+body.ar #v-descansos > .tut-ver + .desc-guia, body.ar #v-ganancias > .tut-ver + .desc-guia { margin-top: 0; }
+:root[data-theme="dark"] body.ar .tut-ver { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar .tut-ver-play { background: #0b1e3c; } :root[data-theme="dark"] body.ar .tut-ver-play::after { border-left-color: #8ab4f8; } :root[data-theme="dark"] body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-left-color: transparent; border-right-color: #8ab4f8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .tut-ver { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar .tut-ver-play { background: #0b1e3c; } :root:not([data-theme="light"]) body.ar .tut-ver-play::after { border-left-color: #8ab4f8; } :root:not([data-theme="light"]) body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-left-color: transparent; border-right-color: #8ab4f8; } }
+@media (prefers-reduced-motion: reduce) { body.ar .tut-ver:active { transform: none; } }
