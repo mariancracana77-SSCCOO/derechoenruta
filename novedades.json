@@ -4,8 +4,12 @@
     {
       "v": 308,
       "fecha": "2026-12-07",
-      "titulo": "Calendario más claro y contador sin robots",
+      "titulo": "Fiestas con dibujo en el calendario y contador sin robots",
       "cambios": [
+        {
+          "que": "«Mi calendario» tiene todas las fiestas de España, cada una con su dibujo y su color: un huevo en Pascua, un árbol en Navidad, una corona en Reyes, un libro en Sant Jordi… Al tocar el día sale si es fiesta o si se trabaja.",
+          "ver": "micalendario"
+        },
         {
           "que": "«Normativa importante» sale abierta en «Más» para que la vean también quienes ya tenían la app.",
           "ver": "mas"

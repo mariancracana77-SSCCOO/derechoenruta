@@ -2361,3 +2361,37 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 /* en oscuro el día elegido es azul claro: su número y su palabra (HOY, FIESTA…) en oscuro para que se lean */
 :root[data-theme="dark"] .mc-dia.sel .n, :root[data-theme="dark"] .mc-dia.sel .mc-fiesta { color: #0d1b2d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel .n, :root:not([data-theme="light"]) .mc-dia.sel .mc-fiesta { color: #0d1b2d; } }
+
+/* v308: cada fiesta con su dibujo y sus colores (Mi calendario). --fl = color de línea, --fc = color de relleno */
+.mc-dib { display: block; flex: none; }
+.mc-dia .mc-dib-dia { position: absolute; left: 50%; bottom: 2px; width: 20px; height: 20px; transform: translateX(-50%); }
+.mc-dia .mc-dib-cel { width: 17px; height: 17px; opacity: .95; }
+.mc-dia.fiesta { background: color-mix(in srgb, var(--fc, #ffc9c4) 42%, var(--tarjeta)); border-color: var(--fl, var(--mc-rojo)); }
+.mc-dia.fiesta .n { color: var(--fl, var(--mc-rojo)); }
+.mc-dia.fiesta.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
+.mc-dia.fiesta.sel .n { color: #fff; }
+.mc-dia:has(.mc-dib-dia) .n { display: block; margin-top: -10px; }
+.mc-dia.sel .mc-dib-dia { background: #fff; border-radius: 50%; padding: 1px; }
+.mc-ftarj { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 12px; border-radius: 14px; border: 2px solid var(--fl); background: color-mix(in srgb, var(--fc) 38%, var(--tarjeta)); }
+.mc-ftarj > span { display: flex; flex-direction: column; gap: 2px; }
+.mc-ftarj small { font-weight: 800; color: var(--fl); }
+.mc-ftarj b { font-size: 1.2rem; }
+.mc-ftarj.mc-ft-cel { border-style: dashed; }
+.mc-ftarj.mc-ft-reg { border-width: 1px; padding: 8px 10px; }
+.mc-ftarj.mc-ft-reg .mc-dib-grande { width: 34px; height: 34px; padding: 5px; }
+.mc-dib-grande { width: 52px; height: 52px; padding: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--fl); }
+.mc-plogo .mc-dib-prox { width: 26px; height: 26px; }
+/* Oscuro: el relleno claro hace de color de letra y borde; los dibujos van sobre un círculo claro para que se vean */
+:root[data-theme="dark"] .mc-dia.fiesta { background: color-mix(in srgb, var(--fc) 16%, var(--tarjeta)); border-color: var(--fc); }
+:root[data-theme="dark"] .mc-dia.fiesta .n, :root[data-theme="dark"] .mc-ftarj small { color: var(--fc); }
+:root[data-theme="dark"] .mc-ftarj { border-color: var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--tarjeta)); }
+:root[data-theme="dark"] .mc-dib-dia, :root[data-theme="dark"] .mc-dib-prox { background: #fff; border-radius: 50%; padding: 1px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mc-dia.fiesta { background: color-mix(in srgb, var(--fc) 16%, var(--tarjeta)); border-color: var(--fc); }
+  :root:not([data-theme="light"]) .mc-dia.fiesta .n, :root:not([data-theme="light"]) .mc-ftarj small { color: var(--fc); }
+  :root:not([data-theme="light"]) .mc-ftarj { border-color: var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--tarjeta)); }
+  :root:not([data-theme="light"]) .mc-dib-dia, :root:not([data-theme="light"]) .mc-dib-prox { background: #fff; border-radius: 50%; padding: 1px; }
+}
+:root[data-theme="dark"] .mc-dia.fiesta.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
+:root[data-theme="dark"] .mc-dia.fiesta.sel .n { color: #0d1b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.fiesta.sel { background: var(--mc-azul); border-color: var(--mc-azul); } :root:not([data-theme="light"]) .mc-dia.fiesta.sel .n { color: #0d1b2d; } }

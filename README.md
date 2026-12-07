@@ -80,6 +80,7 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 308
 - «Normativa importante» sale abierta en «Más» la primera vez a quien ya tenía la app (clave nueva `ccoo-mas-normativa`; la lista de grupos guardada no se toca).
 - Contador de móviles reales sin robots: no cuenta navegadores automáticos (`navigator.webdriver`) ni robots que se presentan como tales, y solo cuenta cuando una persona toca la pantalla o una tecla (`ES_BOT`, `cuandoPersona` en `app.js`). Sin cambios en la base de datos.
+- Mi calendario, todas las fiestas de España con su dibujo y sus colores (lo pidió Lorena: «en pascua que sea un huevo»): festivos (sin trabajar en Catalunya), días que se celebran (Carnaval, Ramos, Jueves Santo, Domingo de Pascua, Sant Jordi, Día de la Madre, Nochebuena, Nochevieja…) y la fiesta de cada comunidad. Dibujos de Phosphor (MIT) en `fiestas-iconos.js`.
 - Mi calendario: «HOY» escrito en el día de hoy, «Ir a hoy» solo cuando estás en otro mes, «Lo que viene» separado por meses con los 8 primeros y «Ver todo», y en oscuro el día elegido se lee bien.
 
 ## Versión 307
