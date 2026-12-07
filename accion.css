@@ -49,7 +49,7 @@ body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); c
 
 /* Lo de antes que el diseño sustituye: cabecera con pestañas, barra del sindicato, portada del tablón, miga y pie.
    (El código sigue ahí hasta la fase B, que lo quita.) */
-.ar .cab-tablon, .ar .barra-acciones, .ar #v-inicio .portada, .ar #v-inicio #md-banda, .ar #miga, .ar .pie { display: none !important; }
+.ar .barra-acciones, .ar #v-inicio .portada, .ar #v-inicio #md-banda, .ar #miga, .ar .pie { display: none !important; }
 .ar .saltar { z-index: 40; }
 
 /* Títulos de las herramientas: como «Título grande» del diseño (sin mayúsculas ni raya) */
@@ -255,3 +255,83 @@ body.ar .ar-nav > a.on, body.ar .ar-volver, body.ar .ar-nada a { color: var(--hi
 .ar .desc-cuenta.tarde .desc-cuenta-et, .ar .desc-cuenta.tarde .desc-cuenta-num, .ar .desc-cuenta.tarde .desc-cuenta-sub { color: var(--bad); }
 /* Lo apuntado: cada jornada o descanso como fila-tarjeta con la esquina de ruta */
 .ar .desc-lista li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-f); padding: 10px 14px; min-height: 60px; box-shadow: var(--sh); }
+
+
+/* ======================================================================================================================
+   COLOR v2 (7/12/2026 tarde, Lorena tras abrir la v277 en el móvil: «mucho azul, letras que no se ven, en oscuro es difícil
+   diferenciar todo, muy cansado»). La estructura NO cambia; solo color y legibilidad:
+   - fondos, bordes, barra y «Siguiente paso» en NEUTRO (grises); el azul queda para acciones y para la zona «En ruta»;
+   - cada tarjeta lleva su color de zona en borde (2 px), icono y cifra, sobre fondo liso (sin degradados fuertes);
+   - todo texto a 4,5:1 como mínimo (3:1 si es grande): lo comprueba pruebas/contraste.cjs.
+   ====================================================================================================================== */
+:root { --bg: #f1f2f4; --card: #ffffff; --card2: #f5f6f8; --line: #c9cfd6; --tint: #e5e8ec; --ink: #14181f; --ink2: #434b56; --paso: #e9ecf0;
+  --hero: #0f3f73; --azul-txt: #0e5fae; --sh: 0 1px 0 rgba(20, 24, 31, .06), 0 6px 14px -10px rgba(20, 24, 31, .35); }
+.ar-hero { --z: var(--z-ruta); }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --bg: #0f1215; --card: #1a1e23; --card2: #14171b; --line: #363c45; --tint: #272c33; --ink: #f4f6f8; --ink2: #b9c0c9; --paso: #23282f;
+  --hero: #1d5f9e; --herr: #232830; --herr-borde: #3d444e; --tinte-base: #181b1f; --azul-txt: #7bbcf2; --sh: none;
+  --rojo-suave: #272c33; --azul-suave: #272c33; --fondo: #0f1215; --tarjeta: #1a1e23; --linea: #363c45; --suave: #b9c0c9;
+} }
+:root[data-theme="dark"] {
+  --bg: #0f1215; --card: #1a1e23; --card2: #14171b; --line: #363c45; --tint: #272c33; --ink: #f4f6f8; --ink2: #b9c0c9; --paso: #23282f;
+  --hero: #1d5f9e; --herr: #232830; --herr-borde: #3d444e; --tinte-base: #181b1f; --azul-txt: #7bbcf2; --sh: none;
+  --rojo-suave: #272c33; --azul-suave: #272c33; --fondo: #0f1215; --tarjeta: #1a1e23; --linea: #363c45; --suave: #b9c0c9;
+}
+:root { --fondo: var(--bg); --tarjeta: var(--card); --linea: var(--line); --suave: var(--ink2); }
+
+/* Cabecera de siempre (Aa, buscar, instalar), arriba a la derecha y a la vista en todas las pantallas */
+.ar .cab-tablon { display: block !important; background: var(--card); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: none; }
+.ar .cab-tablon .pestanas-caja, .ar .cab-tablon .subpest-caja, .ar .cab-tablon .cab-titulo .sub { display: none !important; }
+.ar .cab-tablon .cab-fila { display: flex; align-items: center; gap: 10px; padding: 6px 14px; min-height: 60px; }
+.ar .cab-tablon .cab-logo { width: 38px; height: 38px; border-radius: 12px 4px 12px 12px; background: #fff; }
+.ar .cab-tablon .cab-titulo { flex: 1; min-width: 0; }
+.ar .cab-tablon .cab-titulo .nombre { font: 800 1.0625rem var(--fa); color: var(--ink); }
+.ar .cab-tablon .cab-acciones { display: flex; gap: 8px; margin-left: auto; }
+.ar .cab-tablon .btn-tab { width: 48px; height: 48px; border: 2px solid var(--line); background: var(--card2); color: var(--ink); border-radius: var(--r-f); }
+.ar .cab-tablon .btn-tab.aa { font: 800 1.15rem var(--fa); }
+.ar .cab-tablon .btn-tab:hover, .ar .cab-tablon .btn-tab:focus-visible { border-color: var(--hi); }
+.ar-marca > img, .ar-marca > b { display: none; }
+
+/* «Siguiente paso» y barra de abajo, en neutro */
+.ar-paso, .ar-paso:not(.sin-red) { background: var(--paso); border: 1px solid var(--line); }
+.ar-nav > a.on .icono { background: var(--tint); }
+
+/* Inicio: tarjetas con fondo liso, borde de su zona, icono y cifra en su color. Mis incentivos, la primera y la más grande */
+.ar-grande, .ar-grande.ar-hero, .ar-grande[class*="z-"] { background: var(--card); color: var(--ink); border: 2px solid var(--z, var(--z-ruta)); border-top-width: 2px; box-shadow: var(--sh); }
+.ar-grande .ar-gic, .ar-hero .ar-gic { background: var(--z, var(--z-ruta)); color: #fff; }
+.ar-grande.ar-hero .ar-gtxt, .ar-grande .ar-gtxt, .ar-gsub { color: var(--ink2); opacity: 1; }
+body.ar .ar-grande.ar-hero { color: var(--ink); }
+.ar-cifra, .ar-cifra2 { color: var(--zt, var(--ink)); }
+.ar-grande.z-aprender { --zt: var(--z-aprender); }
+.ar-grande.z-trabajo { --zt: var(--z-trabajo); }
+.ar-hero { --zt: var(--z-ruta); }
+.ar-grandes > a[href="#ganancias"] { order: -1; flex: 1.7; min-height: 11.5rem; border-width: 3px; }
+.ar-grandes > a[href="#ganancias"] .ar-cifra { font-size: 4.5rem; }
+.ar-grandes > a[href="#ganancias"] .ar-gcab b { font-size: 1.4rem; }
+.ar-grandes > a[href="#ganancias"] .ar-gic { width: 52px; height: 52px; }
+.ar-etq { background: var(--okbg); color: var(--ok); }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .ar-grande, :root:not([data-theme="light"]) .ar-grande.ar-hero, :root:not([data-theme="light"]) .ar-grande[class*="z-"] { background: color-mix(in srgb, var(--z, var(--z-ruta)) 13%, var(--card)); }
+:root:not([data-theme="light"]) .ar-grande .ar-gic, :root:not([data-theme="light"]) .ar-grande[class*="z-"] .ar-gic, :root:not([data-theme="light"]) .ar-hero .ar-gic { background: var(--z, var(--z-ruta)); color: #0f1215; }
+:root:not([data-theme="light"]) .ar-grande .ar-cifra, :root:not([data-theme="light"]) .ar-grande .ar-cifra2 { color: var(--zt, var(--ink)); }
+:root:not([data-theme="light"]) .ar-grupo[class*="z-"] { background: color-mix(in srgb, var(--z) 11%, var(--card)); border: 1px solid var(--line); border-left: 5px solid var(--z); }
+:root:not([data-theme="light"]) .ar-gl a { background: var(--herr); border: 1px solid var(--herr-borde); }
+:root:not([data-theme="light"]) .ar-paso:not(.sin-red) { background: var(--paso); }
+}
+:root[data-theme="dark"] .ar-grande, :root[data-theme="dark"] .ar-grande.ar-hero, :root[data-theme="dark"] .ar-grande[class*="z-"] { background: color-mix(in srgb, var(--z, var(--z-ruta)) 13%, var(--card)); }
+:root[data-theme="dark"] .ar-grande .ar-gic, :root[data-theme="dark"] .ar-grande[class*="z-"] .ar-gic, :root[data-theme="dark"] .ar-hero .ar-gic { background: var(--z, var(--z-ruta)); color: #0f1215; }
+:root[data-theme="dark"] .ar-grande .ar-cifra, :root[data-theme="dark"] .ar-grande .ar-cifra2 { color: var(--zt, var(--ink)); }
+:root[data-theme="dark"] .ar-grupo[class*="z-"] { background: color-mix(in srgb, var(--z) 11%, var(--card)); border: 1px solid var(--line); border-left: 5px solid var(--z); }
+:root[data-theme="dark"] .ar-gl a { background: var(--herr); border: 1px solid var(--herr-borde); }
+:root[data-theme="dark"] .ar-paso:not(.sin-red) { background: var(--paso); }
+
+/* Pantallas internas: títulos y desplegables legibles, sin azul chillón en oscuro */
+.rg-parte, .rg-mapa-yo-t, .rg-todo > summary { color: var(--azul-txt); }
+.ar .btn.sec.gan-libre-btn { background: #ffb000; border-color: #ffb000; }
+.ar .btn.sec.gan-libre-btn, .ar .btn.sec.gan-libre-btn .icono { color: #15191e; }
+body.ar .cab-tablon a.btn-tab, body.ar .cab-tablon button.btn-tab { color: var(--ink); }
+/* La cabecera con el color de la app (en oscuro styles.css la ponía azul noche) y el nombre sin mayúsculas */
+:root body.ar .cab-tablon { background: var(--card); border-bottom: 1px solid var(--line); color: var(--ink); }
+:root body.ar .cab-tablon .cab-titulo .nombre { text-transform: none; letter-spacing: 0; color: var(--ink); }
+@media (min-width: 1000px) { :root body.ar .cab-tablon .cab-logo, :root body.ar .cab-tablon .cab-titulo { visibility: hidden; } } /* nombre e icono ya están en el menú lateral */
