@@ -34,6 +34,15 @@
       fig: () => tel(`<div class="gd-ruta"><span>Girona</span><i>${icono("flecha", "p")}</i><span>Lyon</span></div><div class="gd-par"><span>${icono("aparca")}</span><span>${icono("aparca")}</span><span>${icono("aparca")}</span></div>`, "aparca") },
     { t: "Apunta lo que ganas", p: "Toca el botón redondo del centro, «Incentivos», y apunta cada día lo que has hecho. En «Semana» y «Mes» ves lo que llevas.",
       fig: () => tel(`<div class="gd-euro"><b>+ 25,00 €</b><small>${E("esta semana")}</small></div>`, "euro") },
+    // v290: lo nuevo, explicado igual (Lorena: «una guía muy detallada»)
+    { t: "Lo verde es lo que has ganado", p: "En Incentivos, el verde siempre es dinero: el total del día, de la semana y del mes (como un billete) y lo que has marcado. Si un día no has trabajado, toca el botón naranja «Marcar este día como libre».",
+      fig: () => tel(`<div class="gd-billete"><small>${E("Este día")}</small><b>73,20 €</b></div><b class="gd-btn gd-naranja">${E("Marcar este día como libre")}</b>`, "euro") },
+    { t: "Registro del conductor: como el tacógrafo", p: "En Inicio, «Registro del conductor». Toca lo que vas a hacer (Conducción, Carga, Descarga, Otros trabajos, Disponibilidad): la app te pregunta «¿Empiezas…?» y tocas «Sí, empezar». Así no se cambia sin querer. Si te equivocas, «Deshacer» vuelve atrás varias veces, y en «Lo apuntado» borras o apuntas a mano.",
+      fig: () => tel(`<div class="gd-rg"><span class="c">${icono("volante")}</span><span class="o">${icono("descargar")}</span><span class="d">${icono("dispon")}</span></div><div class="gd-preg"><b>${E("¿Empiezas Carga ahora?")}</b><i>${E("Sí, empezar")}</i><u>${E("No")}</u></div>`, "inicio") },
+    { t: "Letra grande y pantalla oscura", p: "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche, «Contraste» marca más los colores, y «Mis datos» guarda tu copia.",
+      fig: () => tel(`<div class="gd-barra-arr"><span>Aa</span><span><i class="ar-tema-ic"><i></i><i></i></i></span><span><i class="ar-contr-ic"></i></span></div>`, "inicio") },
+    { t: "¿Te has perdido? Mira el vídeo", p: "Arriba a la izquierda, «Me he perdido». Eliges qué quieres hacer y la app se mueve sola: te lleva al sitio, lo ilumina y te lo explica con voz, en tu idioma (español, rumano, portugués, francés, inglés o árabe).",
+      fig: () => tel(`<div class="gd-perdido"><span>${icono("pregunta")}</span><b>${E("Me he perdido")}</b></div>`, "inicio") },
     { t: "Guarda un PDF de lo apuntado", p: "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF. Sirve para enseñarlo o para recuperar tus datos en otro móvil.",
       fig: () => tel(`<div class="gd-pdf"><i></i><b>PDF</b><u></u><u></u><u></u></div>`, "euro") },
     { t: "Activa los avisos", p: "Así el móvil te avisa antes de la hora de parar. Solo te llegan los avisos que tú quieras y puedes quitarlos cuando quieras.",
@@ -49,6 +58,7 @@
   function pinta() {
     v.innerHTML = `<h1 class="ar-tit">${E("Guía en imágenes")}</h1>
       <p class="gd-intro">${E("Paso a paso, con dibujos. Sin saber de móviles.")}</p>
+      <button type="button" class="gd-video" data-gd-video>${icono("siguiente")}<span><b>${E("Ver el vídeo que te lleva por la app")}</b><small>${E("Con voz y en tu idioma")}</small></span></button>
       <ol class="gd-pasos">${PASOS.map((s, i) => `<li class="gd-paso">
         <div class="gd-cab"><span class="gd-n" aria-hidden="true">${i + 1}</span><h2>${E(s.t)}</h2><span class="sr-only">${esc(L("Paso {n} de {total}", { n: i + 1, total: PASOS.length }))}</span></div>
         <div class="gd-fig">${s.fig()}</div>
@@ -60,4 +70,5 @@
   const arranca = () => { pinta(); };
   if (typeof icono === "function") arranca(); else addEventListener("load", arranca);
   addEventListener("mi-idioma", pinta);
+  v.addEventListener("click", (e) => { if (e.target.closest("[data-gd-video]") && window.MeHePerdido) window.MeHePerdido.abre(); });
 })();

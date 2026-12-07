@@ -11,6 +11,25 @@
   "use strict";
   const RO = {
     // v289: Registro sencillo
+    "¿Empiezas {a} ahora?": "Începi {a} acum?",
+    "Sí, empezar": "Da, încep",
+    "No": "Nu",
+    "Me he perdido": "M-am pierdut",
+    "Llevas 4 h 30 o más conduciendo seguido. Para y haz la pausa: 45 minutos, o 15 y luego 30.": "Conduci de 4 h 30 sau mai mult fără oprire. Oprește-te și fă pauza: 45 de minute, sau 15 și apoi 30.",
+    "Lo verde es lo que has ganado": "Verdele e ce ai câștigat",
+    "En Incentivos, el verde siempre es dinero: el total del día, de la semana y del mes (como un billete) y lo que has marcado. Si un día no has trabajado, toca el botón naranja «Marcar este día como libre».": "La Incentivos, verdele înseamnă mereu bani: totalul zilei, al săptămânii și al lunii (ca o bancnotă) și ce ai bifat. Dacă într-o zi n-ai lucrat, apasă butonul portocaliu «Marchează ziua ca liberă».",
+    "Este día": "Ziua aceasta",
+    "Marcar este día como libre": "Marchează ziua ca liberă",
+    "Registro del conductor: como el tacógrafo": "Registrul șoferului: ca tahograful",
+    "En Inicio, «Registro del conductor». Toca lo que vas a hacer (Conducción, Carga, Descarga, Otros trabajos, Disponibilidad): la app te pregunta «¿Empiezas…?» y tocas «Sí, empezar». Así no se cambia sin querer. Si te equivocas, «Deshacer» vuelve atrás varias veces, y en «Lo apuntado» borras o apuntas a mano.": "La Inicio, «Registrul șoferului». Apasă ce vei face (Conducere, Încărcare, Descărcare, Alte lucrări, Disponibilitate): aplicația te întreabă «Începi…?» și apeși «Da, încep». Așa nu se schimbă din greșeală. Dacă greșești, «Anulează» te duce înapoi de mai multe ori, iar la «Ce ai notat» ștergi sau notezi de mână.",
+    "¿Empiezas Carga ahora?": "Începi Încărcarea acum?",
+    "Letra grande y pantalla oscura": "Litere mari și ecran întunecat",
+    "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche, «Contraste» marca más los colores, y «Mis datos» guarda tu copia.": "Mereu sus în dreapta: «Litere» mărește textul, «Întunecat» face ecranul întunecat pentru noapte, «Contrast» întărește culorile, iar «Datele mele» îți salvează copia.",
+    "¿Te has perdido? Mira el vídeo": "Te-ai pierdut? Vezi video-ul",
+    "Arriba a la izquierda, «Me he perdido». Eliges qué quieres hacer y la app se mueve sola: te lleva al sitio, lo ilumina y te lo explica con voz, en tu idioma (español, rumano, portugués, francés, inglés o árabe).": "Sus în stânga, «M-am pierdut». Alegi ce vrei să faci și aplicația se mișcă singură: te duce acolo, luminează locul și îți explică cu voce, în limba ta (spaniolă, română, portugheză, franceză, engleză sau arabă).",
+    "Ver el vídeo que te lleva por la app": "Vezi video-ul care te poartă prin aplicație",
+    "Con voz y en tu idioma": "Cu voce și în limba ta",
+    "Claro": "Luminos",
     "Deshacer el último cambio ({n} más)": "Anulează ultima modificare (încă {n})",
     "Ver más antiguos ({n})": "Vezi mai vechi ({n})",
     "Lo apuntado: borrar o apuntar a mano": "Ce ai notat: șterge sau notează manual",
@@ -183,7 +202,7 @@
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
-  const RAICES = ["#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba"];
+  const RAICES = ["#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba"];
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const origAttr = new WeakMap();

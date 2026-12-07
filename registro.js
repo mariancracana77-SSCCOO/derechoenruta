@@ -121,7 +121,7 @@
   function avisos(log, now) {
     const c = calcula(log, now), a = [], ult = log[log.length - 1];
     if (!ult) return a;
-    if (c.cont >= 4.5 * H) a.push({ n: "er", x: "Más de 4 h 30 conduciendo seguido. Para y haz la pausa: 45 minutos, o 15 y luego 30." });
+    if (c.cont >= 4.5 * H) a.push({ n: "er", x: "Llevas 4 h 30 o más conduciendo seguido. Para y haz la pausa: 45 minutos, o 15 y luego 30." });
     else if (c.cont >= 4.25 * H) a.push({ n: "wa", x: "Te quedan menos de 15 minutos de conducción antes de la pausa." });
     if (c.parte15 && c.cont > 0) a.push({ n: "wa", x: "Ya hiciste la primera parte de la pausa (15 min). Te falta la segunda, de 30 min como mínimo." });
     const tope = c.ampliadas >= 2 ? 9 * H : 10 * H;
@@ -276,6 +276,9 @@
   let pide = null; // pregunta abierta en la página: {que: "uno", i} | {que: "todo"}
   let fallo = "";
   let pidePara = false; // v275: «¿Paras ahora?» abierta en la página
+  // v289 (Lorena: «le puedes dar a un botón sin querer y te equivocas»): al tocar una actividad se pregunta en la página
+  // «¿Empiezas Carga ahora?» con un «Sí» grande del color de la actividad. Un toque más, y nada cambia sin querer.
+  let pideK = null;
   // seq: cuántas veces se ha guardado (la segunda copia lo usa para saber cuál de las dos está más al día)
   const desde = (g) => (g && Array.isArray(g.log) ? { v: 1, log: g.log.filter(x => x && K[x.k] && isFinite(x.s)).sort((a, b) => a.s - b.s), deshacer: g.deshacer && Array.isArray(g.deshacer.log) ? g.deshacer : null, pila: Array.isArray(g.pila) ? g.pila.filter(x => x && Array.isArray(x.log)).slice(-PILA) : [], copia: g.copia && Array.isArray(g.copia.log) ? g.copia : null, seq: +g.seq || 0 } : null);
   try { const g = desde(JSON.parse(localStorage.getItem(KEY) || "null")); if (g) st = g; } catch (e) { /* sin datos o dañados: se empieza vacío, pero no se escribe encima hasta el primer cambio (la segunda copia lo recupera al abrir) */ }
@@ -313,6 +316,13 @@
     // Lorena (3/12/2026): «un botón de me hago un descanso y pum, que pare». Como la tecla del tacógrafo: un toque.
     // Lorena (3/12/2026): «si los dos son lo mismo, quita uno». El descanso solo está en el botón grande; las demás, abajo.
     const enDesc = !!(u && u.k === "r");
+    if (pideK && u && u.k === pideK) pideK = null;
+    const pk = $("rg-pide-k");
+    if (pk) {
+      pk.hidden = !pideK;
+      pk.className = "rg-pide-k" + (pideK ? " rg-" + K[pideK].t : "");
+      pk.innerHTML = pideK ? `<p>${ico(K[pideK].ic)}<span>${esc(T("¿Empiezas {a} ahora?", { a: T(K[pideK].n) }))}</span></p><div class="rg-acc"><button type="button" class="btn rg-pide-si" id="rg-pide-si">${esc(T("Sí, empezar"))}</button><button type="button" class="btn sec" id="rg-pide-no">${esc(T("No"))}</button></div>` : "";
+    }
     $("rg-rapido").innerHTML = `<button type="button" class="rg-rapido-b rg-${K.r.t}${enDesc ? " on" : ""}" data-k="r" aria-pressed="${enDesc}">${ico(K.r.ic)}<span>${esc(enDesc ? T("En descanso") : T("Me hago un descanso"))}</span></button>`;
     $("rg-botones").innerHTML = ORDEN.filter(k => k !== "r").map(k => `<button type="button" class="rg-b rg-${K[k].t}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}">${ico(K[k].ic)}<span>${esc(T(K[k].n))}</span></button>`).join("");
   }
@@ -449,8 +459,18 @@
   }
   function todo() { botones(); reloj(); lista(); porDias(); pintaResumen(); }
 
-  $("rg-botones").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) empieza(b.dataset.k); });
-  $("rg-rapido").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.classList.contains("on")) { empieza(b.dataset.k); const n = $("rg-rapido").querySelector("button"); if (n) n.focus(); } });
+  const pregunta = (k) => {
+    const u = st.log[st.log.length - 1];
+    if (!K[k] || (u && u.k === k)) return;
+    pideK = k; pidePara = false; reloj(); botones();
+    const si = $("rg-pide-si"); if (si) { si.scrollIntoView({ block: "nearest" }); si.focus(); }
+  };
+  $("rg-botones").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pregunta(b.dataset.k); });
+  $("rg-rapido").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.classList.contains("on")) pregunta(b.dataset.k); });
+  $("rg-pide-k").addEventListener("click", (e) => {
+    if (e.target.closest("#rg-pide-si") && pideK) { const k = pideK; pideK = null; empieza(k); $("rg-ahora").scrollIntoView({ block: "nearest" }); const d = $("rg-deshacer"); if (d && !d.hidden) d.focus(); }
+    else if (e.target.closest("#rg-pide-no")) { const k = pideK; pideK = null; botones(); const b = document.querySelector(`#rg-botones [data-k="${k}"], #rg-rapido [data-k="${k}"]`); if (b) b.focus(); }
+  });
   $("rg-lista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-borra]"), si = e.target.closest("[data-si-borra]");
     if (si) {

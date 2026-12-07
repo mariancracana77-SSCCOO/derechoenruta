@@ -77,6 +77,14 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 290: «Me he perdido», billete en Incentivos y tacógrafo sin pulsar sin querer
+- «Me he perdido» siempre arriba: eliges qué quieres hacer y la app se mueve sola (va al sitio, lo ilumina, un dedo lo toca y una voz lo explica), en español, rumano, portugués, francés, inglés o árabe. Se puede pausar, ir atrás o adelante y quitar la voz (`perdido.js`).
+- Arriba a la derecha, en todas las pantallas: Letra, Oscuro/Claro, Contraste y «Mis datos».
+- Registro del conductor: al tocar una actividad pregunta «¿Empiezas Carga ahora?» con «Sí, empezar» y «No». El aviso de 4 h 30 dice «Llevas 4 h 30 o más».
+- Mis incentivos: el verde es solo dinero ganado; el total del día, de la semana y del mes, «tipo billete» (`billete-euro.svg`). «Marcar este día como libre», grande y en naranja. «Cómo se usa» arriba y en azul de información (también en Mis descansos).
+- Mis descansos: si borras tú lo apuntado ya no sale «Recuperarla» (lo que hacía que volviera y se solapara).
+- Guía en imágenes: cuatro pasos nuevos y botón para ver el vídeo. Normas de color guardadas en `docs/claude/diseno-preferencias.md`.
+
 ## Versión 289: Registro sin modo detallado y descansos con colores (petición del padre)
 - Registro del conductor: un solo modo, sin «Ver todo». A la vista: «Lo apuntado» (borrar lo que quieras), «Apuntar algo a mano» (qué hiciste, hora de inicio y de fin; se puede deshacer), «Sacar en PDF» y la copia.
 - Mapa: «Grabar mi ruta» (graba mientras el mapa está abierto) y «Ver la ruta de hoy en el mapa», juntos.

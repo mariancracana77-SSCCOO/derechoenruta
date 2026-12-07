@@ -27,3 +27,15 @@ Léelo antes de tocar el aspecto. Son sus palabras resumidas, no inventos.
 - Usar **todas** las herramientas, skills, plugins y conectores disponibles; debates entre agentes con un **juez Fable**; mirar comodidad, comparación con otras apps, errores y tamaños de pantalla. Un debate final grande solo cuando el juez vea que puede ser definitivo (no hace falta unanimidad).
 - Hacer **copias de seguridad** por el camino (commits en la rama de trabajo; punto de vuelta de `main`: `36ffb90`, v284).
 - Publicar en `main` solo tras el juez y las pruebas, hasta las 10:00 (Madrid) del 7/12/2026.
+
+## Normas de color y de recuadros (v290, 7/12/2026, «guárdalo para todo el proyecto»)
+- **Cada color significa algo, siempre lo mismo** (nada de «colorines sin sentido», pero tampoco todo azul):
+  - Azul = moverse y la estructura de la herramienta (pestañas, grupos, botones de ir).
+  - **Verde = dinero ganado** (totales, Hoy/Semana/Mes, lo marcado que suma). El total de Mis incentivos va **«tipo billete»** (ondas, arco, estrellas y € de marca de agua; sin «100», no es copia de un billete real): `billete-euro.svg` + `billete-onda.svg`.
+  - Rojo = avisos y errores (borde completo).
+  - Naranja de acción = lo importante que hay que tocar (p. ej. «Marcar este día como libre»). **Nada de amarillo.**
+  - Registro: cada actividad su color (`--act-c/o/d/r`). Mis descansos: diario azul, semanal morado.
+- **Las acciones importantes se destacan con su color** (grandes, rellenas, con su dibujo en un círculo), no como un botón blanco más.
+- **La información que explica cada herramienta («Cómo se usa») va arriba y bien visible**: recuadro azul de información con borde completo, no escondida abajo.
+- Siempre arriba, en todas las pantallas: «Me he perdido» (tutorial que mueve la app, con voz e idioma) y, a la derecha, Letra, Claro/Oscuro, Contraste y «Mis datos».
+- Al tocar una actividad del tacógrafo se pregunta antes («¿Empiezas Carga ahora?»): nada cambia sin querer.

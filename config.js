@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "289"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "290"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -137,11 +137,13 @@ window.datosMovil = (clave, o) => {
     // false: no se ha guardado porque otra ventana había cambiado los datos (ya se han releído). Lanza si el móvil no deja guardar.
     guarda: (datos) => {
       if (mira()) return false;
+      const habia = !vacioGuardado();
       const t = JSON.stringify(datos); localStorage.setItem(clave, t); ultimo = t;
       if (!o.vacio(datos)) {
         try { localStorage.setItem(SEG, JSON.stringify({ t: Date.now(), d: t })); } catch (_) {}
         try { navigator.storage?.persist?.().catch(() => {}); } catch (_) {}
-      } else {
+      } else if (habia) {
+        // Solo si había algo y este guardado lo deja vacío (lo has borrado tú); si la herramienta guarda vacío al abrirse, nada cambia.
         // v289 (lo del padre: «lo había borrado y se solapa»): si lo vacías tú desde la app, no se ofrece «Recuperarla»
         // (al pulsarla volvía lo borrado). La copia sigue ahí y sigue saliendo si los datos desaparecen solos.
         const c = seguridad(); if (c) try { localStorage.setItem(NO, String(c.t)); } catch (_) {}

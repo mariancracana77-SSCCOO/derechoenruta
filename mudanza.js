@@ -393,7 +393,7 @@
   function botonCab() {
     if (!(ES_VIEJA || ES_NUEVA) || window.WEB_SINDICATO) return;
     // Acción rápida (7/12/2026): sin la cabecera de antes, el botón va en la fila de arriba del Inicio
-    const marca = document.querySelector(".ar-marca"), aa = document.querySelector(".cab-acciones [data-aa]"); if (!aa && !marca) return;
+    const marca = document.getElementById("ar-barra-d") || document.querySelector(".ar-marca"), aa = document.querySelector(".cab-acciones [data-aa]"); if (!aa && !marca) return;
     let bt = document.getElementById("cab-app");
     if (!bt) { bt = document.createElement("button"); bt.type = "button"; bt.id = "cab-app"; bt.className = "btn-tab cab-app"; if (marca) marca.append(bt); else aa.before(bt); }
     const inst = ES_NUEVA && INSTALADA();

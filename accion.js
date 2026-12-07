@@ -130,6 +130,10 @@
     const L = window.LECTURA || {}, i = Math.max(0, LET.indexOf(L.letra === "pequena" ? "normal" : (L.letra || "normal")));
     const x = $("ar-letra-x"); if (x) x.textContent = LET_X[i];
     const c = document.querySelector("[data-ar-contraste]"); if (c) c.setAttribute("aria-pressed", String(L.contraste === "alto"));
+    // v290: el botón dice lo que hace al tocarlo («Oscuro» con la pantalla clara, «Claro» con la oscura)
+    const osc = L.tema === "dark" || (L.tema !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    const tt = $("ar-tema-t"); if (tt) tt.textContent = osc ? "Claro" : "Oscuro";
+    const tb = document.querySelector("[data-ar-tema]"); if (tb) tb.setAttribute("aria-pressed", String(osc));
   }
   document.addEventListener("click", (e) => {
     const l = e.target.closest("[data-ar-letra]"), c = e.target.closest("[data-ar-contraste]"), t = e.target.closest("[data-ar-tema]");

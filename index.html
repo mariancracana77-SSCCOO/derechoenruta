@@ -29,11 +29,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=289">
-<script src="lectura.js?v=289"></script>
-<link rel="stylesheet" href="styles.css?v=289">
-<link rel="stylesheet" href="social.css?v=289">
-<link rel="stylesheet" href="accion.css?v=289">
+<link rel="stylesheet" href="fuentes.css?v=290">
+<script src="lectura.js?v=290"></script>
+<link rel="stylesheet" href="styles.css?v=290">
+<link rel="stylesheet" href="social.css?v=290">
+<link rel="stylesheet" href="accion.css?v=290">
 </head>
 <body class="publica ar">
 
@@ -126,6 +126,15 @@
 <div class="toast" id="toast" role="status"></div>
 
 <main class="contenedor" id="principal" tabindex="-1">
+  <!-- v290 (Lorena): siempre arriba, en todas las pantallas: «Me he perdido» a la izquierda; letra, claro/oscuro, contraste y «Mis datos» a la derecha -->
+  <div class="ar-barra" id="ar-barra">
+    <button type="button" class="ar-perdido" id="ar-perdido" aria-haspopup="dialog"><span data-i="pregunta"></span><span>Me he perdido</span></button>
+    <span class="ar-barra-d" id="ar-barra-d">
+      <button type="button" class="ar-bb" data-ar-letra aria-label="Tamaño de letra"><span class="ar-bb-i ar-bb-aa">Aa<small id="ar-letra-x">×1</small></span><span class="ar-bb-t">Letra</span></button>
+      <button type="button" class="ar-bb" data-ar-tema aria-label="Claro u oscuro" aria-pressed="false"><span class="ar-bb-i"><span class="ar-tema-ic" aria-hidden="true"><i></i><i></i></span></span><span class="ar-bb-t" id="ar-tema-t">Oscuro</span></button>
+      <button type="button" class="ar-bb" data-ar-contraste aria-label="Más contraste" aria-pressed="false"><span class="ar-bb-i"><span class="ar-contr-ic" aria-hidden="true"></span></span><span class="ar-bb-t">Contraste</span></button>
+    </span>
+  </div>
   <nav class="miga" id="miga" aria-label="Estás en" hidden></nav>
   <a class="ar-volver" id="ar-volver" href="#mas" hidden></a>
 
@@ -136,8 +145,7 @@
          atajos. Lo rellena accion.js; aquí va lo que se ve si aún no ha cargado (y sin conexión). -->
     <div class="ar-inicio">
       <div class="ar-web"><h2>Tus descansos, tus rutas y tus derechos, claros y a mano.</h2><p>Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.</p></div>
-      <div class="ar-marca"><span class="ar-logo" aria-hidden="true">DR</span><b>Derecho en Ruta</b><span id="ar-fecha" class="ar-fecha"></span>
-        <span class="ar-ctl"><button type="button" class="ar-btn-aa" data-ar-letra aria-label="Tamaño de letra"><span class="ar-btn-i">Aa<small id="ar-letra-x">×1</small></span><span class="ar-btn-t">Letra</span></button><button type="button" class="ar-btn" data-ar-contraste aria-label="Más contraste" aria-pressed="false"><span class="ar-contr-ic" aria-hidden="true"></span><span class="ar-btn-t">Contraste</span></button><button type="button" class="ar-btn" data-ar-tema aria-label="Claro u oscuro"><span class="ar-tema-ic" aria-hidden="true"><i></i><i></i></span><span class="ar-btn-t">Oscuro</span></button></span></div>
+      <div class="ar-marca"><span class="ar-logo" aria-hidden="true">DR</span><b>Derecho en Ruta</b><span id="ar-fecha" class="ar-fecha"></span></div>
       <a class="ar-paso" id="ar-paso" href="#descansos"><span data-i="siguiente"></span><span id="ar-paso-txt">Siguiente paso: apunta cuándo empiezas la jornada</span></a>
       <div class="ar-grandes">
         <a class="ar-grande ar-inc" id="ar-inc" href="#ganancias"><span class="ar-gcab"><span class="ar-gic"><span data-i="euro"></span></span><b role="heading" aria-level="2">Mis incentivos</b><span data-i="flecha"></span></span><span class="ar-gdato" id="ar-gan"><span class="ar-gtxt">Lo que ganas cada día, semana y mes.</span></span></a>
@@ -1131,6 +1139,7 @@
       <div class="rg-acc"><button type="submit" class="btn">Guardar la hora</button><button type="button" class="btn sec" id="rg-fix-no">Cancelar</button></div>
     </form>
     <div class="rg-rapido" id="rg-rapido"></div>
+    <div class="rg-pide-k" id="rg-pide-k" role="alert" hidden></div>
     <div class="rg-botones" id="rg-botones" role="group" aria-label="Actividad"></div>
     <div class="rg-acc rg-arreglos">
         <button type="button" class="btn sec" id="rg-deshacer" hidden><svg class="icono" aria-hidden="true"><use href="#i-recuperar"/></svg><span>Deshacer el último cambio</span></button>
@@ -1818,49 +1827,50 @@
 </nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=289"></script>
-<script src="iconos.js?v=289"></script>
-<script src="config.js?v=289"></script>
-<script src="render.js?v=289"></script>
-<script src="app.js?v=289"></script>
-<script src="ro.js?v=289"></script>
-<script src="descansos.js?v=289"></script>
-<script src="ganancias.js?v=289"></script>
-<script src="ciudades.js?v=289"></script>
-<script src="aparcar.js?v=289"></script>
-<script src="zona-idioma.js?v=289"></script>
-<script src="convenio-girona.js?v=289"></script>
-<script src="finiquito.js?v=289"></script>
-<script src="adr.js?v=289"></script>
-<script src="hora.js?v=289"></script>
-<script src="nomina-lector.js?v=289"></script>
-<script src="jubilacion.js?v=289"></script>
-<script src="baja.js?v=289"></script>
-<script src="nomina.js?v=289"></script>
-<script src="tapar.js?v=289"></script>
-<script src="diccionario.js?v=289"></script>
-<script src="carga.js?v=289"></script>
-<script src="ejes.js?v=289"></script>
-<script src="multas.js?v=289"></script>
-<script src="sobresale.js?v=289"></script>
-<script src="conversor.js?v=289"></script>
-<script src="registro.js?v=289"></script>
-<script src="registro-copia.js?v=289"></script>
-<script src="pruebas.js?v=289"></script>
-<script src="ruta.js?v=289"></script>
-<script src="auto.js?v=289"></script>
-<script src="muelles.js?v=289"></script>
-<script src="misdocs.js?v=289"></script>
-<script src="ferry.js?v=289"></script>
-<script src="testigos-iconos.js?v=289"></script>
-<script src="testigos.js?v=289"></script>
-<script src="galibos-datos.js?v=289"></script>
-<script src="galibos.js?v=289"></script>
-<script src="companeros.js?v=289"></script>
-<script src="mercadillo.js?v=289"></script>
-<script src="mudanza.js?v=289"></script>
-<script src="guia.js?v=289"></script>
-<script src="accion.js?v=289"></script>
-<script src="web-pc.js?v=289"></script>
+<script src="lib/supabase.js?v=290"></script>
+<script src="iconos.js?v=290"></script>
+<script src="config.js?v=290"></script>
+<script src="render.js?v=290"></script>
+<script src="app.js?v=290"></script>
+<script src="ro.js?v=290"></script>
+<script src="descansos.js?v=290"></script>
+<script src="ganancias.js?v=290"></script>
+<script src="ciudades.js?v=290"></script>
+<script src="aparcar.js?v=290"></script>
+<script src="zona-idioma.js?v=290"></script>
+<script src="convenio-girona.js?v=290"></script>
+<script src="finiquito.js?v=290"></script>
+<script src="adr.js?v=290"></script>
+<script src="hora.js?v=290"></script>
+<script src="nomina-lector.js?v=290"></script>
+<script src="jubilacion.js?v=290"></script>
+<script src="baja.js?v=290"></script>
+<script src="nomina.js?v=290"></script>
+<script src="tapar.js?v=290"></script>
+<script src="diccionario.js?v=290"></script>
+<script src="carga.js?v=290"></script>
+<script src="ejes.js?v=290"></script>
+<script src="multas.js?v=290"></script>
+<script src="sobresale.js?v=290"></script>
+<script src="conversor.js?v=290"></script>
+<script src="registro.js?v=290"></script>
+<script src="registro-copia.js?v=290"></script>
+<script src="pruebas.js?v=290"></script>
+<script src="ruta.js?v=290"></script>
+<script src="auto.js?v=290"></script>
+<script src="muelles.js?v=290"></script>
+<script src="misdocs.js?v=290"></script>
+<script src="ferry.js?v=290"></script>
+<script src="testigos-iconos.js?v=290"></script>
+<script src="testigos.js?v=290"></script>
+<script src="galibos-datos.js?v=290"></script>
+<script src="galibos.js?v=290"></script>
+<script src="companeros.js?v=290"></script>
+<script src="mercadillo.js?v=290"></script>
+<script src="mudanza.js?v=290"></script>
+<script src="guia.js?v=290"></script>
+<script src="perdido.js?v=290"></script>
+<script src="accion.js?v=290"></script>
+<script src="web-pc.js?v=290"></script>
 </body>
 </html>
