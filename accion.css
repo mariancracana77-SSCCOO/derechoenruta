@@ -1666,3 +1666,24 @@ body.ar .apc-mios > summary:focus-visible { outline: 3px solid var(--c-inc); out
   :root:not([data-theme="light"]) body.ar .apc-mios > summary > .icono { color: var(--hi); }
   :root:not([data-theme="light"]) body.ar .apc-mios > summary::after { border-color: #9cc4f5; }
 }
+/* v296 (Lorena: «muy genérico… busca una manera más original de destacarlo, como Mis incentivos»): igual que en
+   Incentivos el dinero parece un billete, aquí lo que orienta parece una SEÑAL DE CARRETERA (placa de color con el
+   filete blanco por dentro, como las señales azules de servicios). Grupos de «Más», iconos de cada herramienta
+   (placa pequeña, como la «P» de aparcamiento) y las cabeceras de los descansos (placa de su color). */
+body.ar #ar-grupos .ar-grupo h2 button { border-radius: 12px !important; box-shadow: inset 0 0 0 4px var(--zc), inset 0 0 0 6.5px rgba(255, 255, 255, .92) !important; }
+body.ar #ar-grupos .ar-grupo.abierto h2 button { padding-left: 18px !important; }
+body.ar .ar-grupo.abierto .ar-gl { margin-top: 6px; }
+/* En oscuro, el color de «Descansos» es casi el fondo: la placa necesita verse */
+:root[data-theme="dark"] body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) { --zc: #2e3a5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) { --zc: #2e3a5a; } }
+/* El número de herramientas, como la placa del número de salida de la autovía */
+body.ar .ar-grupo h2 small { min-width: 30px; padding: 4px 7px 3px; border-radius: 6px; background: #fff; color: var(--zc); text-align: center; opacity: 1; font-weight: 900; }
+body.ar .ar-grupo:not(.abierto) h2 small { top: 12px; right: 12px; }
+/* Icono de cada herramienta: placa de señal pequeña con su filete blanco */
+body.ar .ar-gl a > .icono:first-child { border-radius: 8px; box-shadow: inset 0 0 0 2px var(--zc), inset 0 0 0 3.5px rgba(255, 255, 255, .95); }
+/* Descansos: el título de cada recuadro es una placa (azul noche el diario, morado el semanal), sin el borde de color alrededor */
+body.ar #desc-hoy, body.ar #desc-estado { border: 0; }
+body.ar :is(#desc-hoy, #desc-estado) > .desc-tit { display: flex; align-items: center; gap: 10px; margin: -4px -4px 14px; padding: 14px 18px; border-radius: 12px; color: #fff; }
+body.ar #desc-hoy > .desc-tit { background: var(--c-dia); box-shadow: inset 0 0 0 4px var(--c-dia), inset 0 0 0 6.5px rgba(255, 255, 255, .92); }
+body.ar #desc-estado > .desc-tit { background: var(--c-sem); box-shadow: inset 0 0 0 4px var(--c-sem), inset 0 0 0 6.5px rgba(255, 255, 255, .92); }
+body.ar :is(#desc-hoy, #desc-estado) > .desc-tit .icono { color: #fff !important; }
