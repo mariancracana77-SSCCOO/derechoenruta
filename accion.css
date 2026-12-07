@@ -1603,3 +1603,46 @@ body.ar details.info-pleg.apc-aviso li + li { margin-top: 6px; }
   :root:not([data-theme="light"]) body.ar :is(.aviso-oficial a, .aviso-oficial .aviso-mas, .recupera-caja .btn-txt, .recupera-caja a:not(.btn)) { color: var(--hi) !important; }
   :root:not([data-theme="light"]) body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) .ar-gl a > .icono:first-child { background: #33405c; }
 }
+
+/* v294 (revisión ui-review, «hay cosas genéricas»):
+   1) Mis incentivos, «Ir a:»: era una nube de 7 pastillas. Ahora es un índice: una lista en una tarjeta, una fila por grupo,
+      con flecha hacia abajo (salta a ese grupo) y un punto verde si en ese grupo hay algo marcado (verde = dinero).
+   2) Registro: en los apartados plegables, el icono iba pegado y arriba del título; ahora centrado y con su hueco. */
+body.ar .gan-indice { display: block; margin: 8px 0 14px; padding: 0; border: 2px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+body.ar .gan-indice-t { display: block; padding: 10px 14px 6px; font-weight: 800; color: var(--ink2); }
+body.ar .gan-indice button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; margin: 0; padding: 10px 14px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-size: 1.0625rem; text-align: start; cursor: pointer; }
+body.ar .gan-indice button::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 4px 5px auto; border-right: 3px solid var(--c-inc); border-bottom: 3px solid var(--c-inc); transform: rotate(45deg); }
+body.ar .gan-indice button > i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #1f7a46; }
+body.ar .gan-indice button:active { background: color-mix(in srgb, var(--c-inc) 8%, transparent); }
+body.ar .gan-indice button:focus-visible { outline: 3px solid var(--c-inc); outline-offset: -3px; }
+:root[data-theme="dark"] body.ar .gan-indice button { color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] body.ar .gan-indice button::after { border-color: #9cc4f5; }
+:root[data-theme="dark"] body.ar .gan-indice button > i { background: #3fa76c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .gan-indice button { color: var(--ink); border-color: var(--line); }
+  :root:not([data-theme="light"]) body.ar .gan-indice button::after { border-color: #9cc4f5; }
+  :root:not([data-theme="light"]) body.ar .gan-indice button > i { background: #3fa76c; }
+}
+body.ar .rg-plega > summary :is(h2, h3) { display: flex; align-items: center; gap: 10px; }
+body.ar .rg-plega > summary :is(h2, h3) > .icono { flex: none; width: 24px; height: 24px; margin: 0; }
+/* v294 (Lorena: «cosas genéricas»): en Mis descansos, «Instala la app» y «Activa los avisos» dejan de ser
+   dos pastillas grises sueltas: una lista con una fila por cosa y su flecha, como el índice de Incentivos */
+body.ar .desc-minis { display: block; margin: 4px 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+body.ar .desc-minis > .desc-mini { display: block; width: 100%; margin: 0; border-radius: 0; background: transparent; }
+body.ar .desc-minis > .desc-mini + .desc-mini { border-top: 1px solid var(--line); }
+body.ar .desc-minis > .desc-mini > summary, body.ar .desc-minis > button.desc-mini { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 10px 14px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-size: 1.0625rem; text-align: start; cursor: pointer; list-style: none; }
+body.ar .desc-minis > .desc-mini > summary::-webkit-details-marker { display: none; }
+body.ar .desc-minis > .desc-mini > summary > span, body.ar .desc-minis > button.desc-mini > span { flex: 1; min-width: 0; }
+body.ar .desc-minis .desc-mini > summary > .icono, body.ar .desc-minis > button.desc-mini > .icono { width: 24px; height: 24px; color: var(--c-inc); }
+body.ar .desc-minis > .desc-mini > summary::after, body.ar .desc-minis > button.desc-mini::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 4px 0 auto; border-right: 3px solid var(--c-inc); border-bottom: 3px solid var(--c-inc); transform: rotate(-45deg); }
+body.ar .desc-minis > details.desc-mini > summary::after { margin-bottom: 5px; transform: rotate(45deg); }
+body.ar .desc-minis > details.desc-mini[open] > summary::after { margin: 5px 4px 0 auto; transform: rotate(-135deg); }
+body.ar .desc-minis > details.desc-mini > div { padding: 0 14px 14px; color: var(--ink); }
+body.ar .desc-minis > .desc-mini > summary:active, body.ar .desc-minis > button.desc-mini:active { background: rgba(127, 140, 160, .14); }
+body.ar .desc-minis > .desc-mini > summary:focus-visible, body.ar .desc-minis > button.desc-mini:focus-visible { outline: 3px solid var(--c-inc); outline-offset: -3px; }
+:root[data-theme="dark"] body.ar .desc-minis :is(.icono) { color: var(--hi); }
+:root[data-theme="dark"] body.ar .desc-minis > .desc-mini > summary::after, :root[data-theme="dark"] body.ar .desc-minis > button.desc-mini::after { border-color: #9cc4f5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .desc-minis :is(.icono) { color: var(--hi); }
+  :root:not([data-theme="light"]) body.ar .desc-minis > .desc-mini > summary::after, :root:not([data-theme="light"]) body.ar .desc-minis > button.desc-mini::after { border-color: #9cc4f5; }
+}

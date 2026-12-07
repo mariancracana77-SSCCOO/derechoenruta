@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 294: índice de Mis incentivos y Registro más claros
+- Mis incentivos: «Ir a» ya no es un montón de pastillas; es una lista, un apartado por fila, con flecha, y un punto verde en los que tienen algo marcado.
+- Registro del conductor: los iconos de los apartados plegables salen alineados con su título.
+- Mis descansos: «Instala la app» y «Activa los avisos» ya no son dos pastillas grises sueltas; van en una lista, una fila cada una, con su flecha.
+
 ## Versión 293: modo oscuro menos genérico
 - En oscuro, fuera de Inicio, las cajas que se quedaban claras (listas de «Más», avisos, «¿Usabas la app antigua?», Guía en imágenes) pasan a tarjeta oscura con borde: ya no deslumbran de noche. Las tarjetas de papel de Inicio no cambian.
 - «Ver el vídeo» en oscuro con el azul de la app y letra blanca; iconos y enlaces de los avisos en azul claro; iconos de los grupos oscuros de «Más» que se distinguen de la tarjeta.
