@@ -395,13 +395,21 @@
     if (per === "mes") { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(1); const a = d.getTime(); d.setMonth(d.getMonth() + 1); return [a, d.getTime()]; }
     return [inicioDia(now), diaSiguiente(now)];
   }
+  // v289 (el padre: «no ir leyendo todo»): una barra con el reparto del tiempo, cada actividad en su color (el mismo que su
+  // botón y su recuadro), para verlo de un vistazo sin leer cifras.
+  function cinta(tot) {
+    const ks = ["c", "o", "d", "r"], suma = ks.reduce((x, k) => x + (tot[k] || 0), 0);
+    if (!suma) return "";
+    const nom = { c: "Conducción", o: "Otros trabajos", d: "Disponibilidad", r: "Descanso" };
+    return `<div class="rg-cinta" role="img" aria-label="${esc(ks.filter(k => tot[k] > 0).map(k => T(nom[k]) + " " + dur(tot[k])).join(", "))}">${ks.filter(k => tot[k] > 0).map(k => `<i class="rg-${k}" style="flex-grow:${Math.max(1, Math.round(tot[k] / suma * 1000))}"></i>`).join("")}</div>`;
+  }
   function resumen(caja, dameLog) {
     const pinta = () => {
       const now = Date.now(), per = PER[caja.dataset.per] ? caja.dataset.per : "dia", [a, b] = periodo(per, now), log = dameLog();
       const r = tramo(log, a, Math.min(b, now), now), dias = new Set(r.acts.filter(x => x.t !== "r").map(x => inicioDia(x.s))).size;
       const cf = (t, n, v) => `<div class="rg-res-c rg-${t}">${ico(K[t === "o" ? "o" : t].ic)}<span>${esc(T(n))}</span><b translate="no">${esc(dur(v))}</b></div>`;
       caja.innerHTML = `<div class="rg-res-per" role="group" aria-label="${esc(T("Resumen de"))}">${Object.keys(PER).map(k => `<button type="button" class="rg-res-b" data-per="${k}" aria-pressed="${k === per}">${esc(T(PER[k]))}</button>`).join("")}</div>`
-        + (r.acts.length ? `<div class="rg-res-cifras">${cf("c", "Conducción", r.tot.c)}${cf("o", "Otros trabajos", r.tot.o)}${cf("d", "Disponibilidad", r.tot.d)}${cf("r", "Descanso", r.tot.r)}</div>`
+        + (r.acts.length ? cinta(r.tot) + `<div class="rg-res-cifras">${cf("c", "Conducción", r.tot.c)}${cf("o", "Otros trabajos", r.tot.o)}${cf("d", "Disponibilidad", r.tot.d)}${cf("r", "Descanso", r.tot.r)}</div>`
           + (per !== "dia" ? `<p class="zc-pista rg-res-dias">${esc(T("Días trabajados: {n}", { n: dias }))}</p>` : "")
           : `<p class="zc-pista">${esc(T("Aún no hay nada apuntado en este tiempo."))}</p>`);
     };
@@ -463,6 +471,36 @@
   $("rg-recupera").addEventListener("click", () => {
     if (!st.copia) return;
     cambia("recuperar lo borrado", () => { st.log = st.copia.log.map(x => ({ ...x })); }); sincroniza();
+  });
+  // v288: apuntar a mano algo que no se pulsó a su hora (de tal hora a tal hora). Lo que había en ese rato se sustituye y, al
+  // acabar, sigue lo que estaba en marcha a esa hora. Se puede deshacer como lo demás. Hora marcada como «corregida a mano».
+  const aLocalRg = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) + "T" + dos(d.getHours()) + ":" + dos(d.getMinutes()); };
+  $("rg-mano-abre").addEventListener("click", () => {
+    const f = $("rg-mano"), now = Date.now(); f.hidden = !f.hidden; $("rg-mano-msg").textContent = "";
+    if (!f.hidden) { $("rg-mano-a").value = aLocalRg(now - H); $("rg-mano-b").value = aLocalRg(now); $("rg-mano-a").max = $("rg-mano-b").max = aLocalRg(now); $("rg-mano-k").focus(); }
+  });
+  $("rg-mano-no").addEventListener("click", () => { $("rg-mano").hidden = true; $("rg-mano-abre").focus(); });
+  $("rg-mano").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const k = $("rg-mano-k").value, a = new Date($("rg-mano-a").value).getTime(), b = new Date($("rg-mano-b").value).getTime(), now = Date.now(), msg = $("rg-mano-msg");
+    if (!K[k] || !isFinite(a) || !isFinite(b)) { msg.textContent = T("Pon el inicio y el fin."); return; }
+    if (b <= a) { msg.textContent = T("El fin tiene que ser después del inicio."); return; }
+    if (b > now + M) { msg.textContent = T("El fin no puede ser en el futuro."); return; }
+    if (b - a > DIA) { msg.textContent = T("Como mucho 24 horas cada vez."); return; }
+    cambia("apuntar a mano " + K[k].n, () => {
+      const log = st.log.map(x => ({ ...x }));
+      // lo que estaba en marcha al acabar (para que siga después)
+      let sigue = null; for (const x of log) { if (x.s <= b) sigue = x.k; else break; }
+      const nuevo = log.filter(x => x.s < a || x.s > b);
+      nuevo.push({ k, s: a, m: true });
+      if (b < now - M) { if (!nuevo.some(x => x.s === b)) nuevo.push({ k: sigue || "x", s: b, m: true }); }
+      nuevo.sort((x, y) => x.s - y.s);
+      // dos seguidos iguales: el segundo sobra
+      st.log = nuevo.filter((x, i) => i === 0 || x.k !== nuevo[i - 1].k);
+    });
+    sincroniza();
+    $("rg-mano").hidden = true; msg.textContent = "";
+    const c = $("rg-copiado"); if (c) c.textContent = T("Apuntado. Si te has equivocado, pulsa «Deshacer el último cambio».");
   });
   // Corregir la hora de inicio de la actividad de ahora (en la página, sin prompt)
   const abreFix = () => {
@@ -873,8 +911,9 @@
     if (guardar) try { localStorage.setItem(KEY_MODO, sencillo ? "sencillo" : "todo"); } catch (_) { /* nada */ }
     if (guardar && window.RegistroRuta) { window.RegistroRuta.sincroniza(); window.RegistroRuta.pinta(); } // v274: en sencillo, nada automático
   }
-  let modo0 = "sencillo"; try { modo0 = localStorage.getItem(KEY_MODO) || "sencillo"; } catch (_) { /* nada */ }
-  ponModo(modo0, false);
+  // v288 (el padre: «no hace falta ver modo detallado»): siempre sencillo. Lo de «Ver todo» que hace falta (lo apuntado,
+  // apuntar a mano, PDF y copias) ya se ve en sencillo; el botón de modo queda escondido. No se borra nada guardado.
+  ponModo("sencillo", false);
   $("rg-modo").addEventListener("click", (e) => { const b = e.target.closest("[data-modo]"); if (b) ponModo(b.dataset.modo, true); });
 
   const av = { on: true, sonido: true, dados: {} };

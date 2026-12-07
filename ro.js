@@ -10,6 +10,17 @@
 (function () {
   "use strict";
   const RO = {
+    // v289: Registro sencillo
+    "Lo apuntado: borrar o apuntar a mano": "Ce ai notat: șterge sau notează manual",
+    "Apuntar algo a mano": "Notează ceva manual",
+    "Qué hiciste": "Ce ai făcut",
+    "Grabar mi ruta": "Înregistrează traseul meu",
+    "Ver la ruta de hoy en el mapa": "Vezi traseul de azi pe hartă",
+    "Pon el inicio y el fin.": "Pune începutul și sfârșitul.",
+    "El fin tiene que ser después del inicio.": "Sfârșitul trebuie să fie după început.",
+    "Como mucho 24 horas cada vez.": "Cel mult 24 de ore o dată.",
+    "Apuntado. Si te has equivocado, pulsa «Deshacer el último cambio».": "Notat. Dacă ai greșit, apasă «Anulează ultima modificare».",
+    "Se graba tu ruta mientras el mapa está abierto. Al cerrarlo, para. La ruta sale en el PDF. Si no lo pulsas, no se usa tu ubicación.": "Traseul se înregistrează cât timp harta e deschisă. Când o închizi, se oprește. Traseul apare în PDF. Dacă nu apeși, locația ta nu se folosește.",
     "Hora de inicio": "Ora de început",
     "Hora de fin": "Ora de sfârșit",
     "Acaba al día siguiente.": "Se termină a doua zi.",

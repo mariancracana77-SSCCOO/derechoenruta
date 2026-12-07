@@ -1191,3 +1191,51 @@ body.ar .ej-eje.bien .ej-eje-pie b { color: var(--ok); }
    Cada mapa ahora es su propia capa cerrada: nada de lo de dentro sale por encima de lo de fuera. */
 .leaflet-container, .rg-mapa-caja, .rg-mapa-sitio .rg-mapa-capa:not(.rg-mapa-grande) { isolation: isolate; }
 .dsd-sig[hidden] { display: none; } .desc-choque-b { margin-top: 8px; }
+/* v289 (el padre: «que se diferencien las cosas»): el descanso diario y el semanal, cada uno con su color y su recuadro.
+   Diario = azul noche; semanal = morado. Los dos con borde para que se vea dónde empieza y acaba cada recuadro. */
+:root { --c-dia: #1e3a6e; --c-dia-b: #1e3a6e; --c-sem: #4b3f8f; --c-sem-b: #4b3f8f; }
+:root[data-theme="dark"] { --c-dia: #1d3a72; --c-dia-b: #5a7cc4; --c-sem: #463a8a; --c-sem-b: #9486e0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-dia: #1d3a72; --c-dia-b: #5a7cc4; --c-sem: #463a8a; --c-sem-b: #9486e0; } }
+body.ar #desc-hoy { border: 3px solid var(--c-dia-b); border-radius: 20px; }
+body.ar #desc-estado { border: 3px solid var(--c-sem-b); border-radius: 20px; }
+body.ar #desc-hoy .desc-tit .icono { color: var(--c-dia-b); }
+body.ar #desc-estado .desc-tit .icono { color: var(--c-sem-b); }
+body.ar #desc-hoy .desc-cuenta:not(.pronto):not(.tarde) { background: var(--c-dia); }
+body.ar #desc-estado .desc-cuenta:not(.pronto):not(.tarde) { background: var(--c-sem); }
+body.ar #desc-estado .desc-cuenta-num { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+/* Registro: apuntar a mano */
+.rg-mano { display: grid; gap: 8px; margin: 12px 0; padding: 14px; border: 2px solid var(--line, #c9d3e0); border-radius: 14px; }
+.rg-mano[hidden] { display: none; }
+.rg-mano label { font-weight: 800; }
+.rg-mano select, .rg-mano input { min-height: 52px; font-size: 1.125rem; }
+.rg-mano .zc-error:empty { display: none; }
+.rg-modo[hidden] { display: none !important; }
+/* v289 (el padre: «diseño genérico no», «no ir leyendo todo»): fuera la raya de color al lado. Cada actividad es un
+   recuadro entero de su color (el mismo de su botón), con el icono grande: se distingue por el color sin leer. */
+:root { --act-c: #0e5fae; --act-o: #f5a524; --act-o-tx: #2a1700; --act-d: #6b3fa0; --act-r: #17733f; }
+:root[data-theme="dark"] { --act-c: #1b6cc0; --act-d: #7a4cb3; --act-r: #1a7d45; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --act-c: #1b6cc0; --act-d: #7a4cb3; --act-r: #1a7d45; } }
+#v-registro .rg-res-c, #v-registro .rg-tot > div { border: 0; border-radius: 16px; padding: 12px 14px; gap: 0 12px; background: var(--act-c); color: #fff; }
+#v-registro .rg-res-c .icono, #v-registro .rg-tot > div .icono { width: 34px; height: 34px; color: currentColor; }
+#v-registro .rg-res-c span, #v-registro .rg-tot > div span { color: inherit; opacity: .92; font-weight: 700; font-size: 1rem; }
+#v-registro .rg-res-c b, #v-registro .rg-tot > div b { font: 800 1.75rem/1.1 var(--fa, inherit); color: inherit; }
+#v-registro .rg-res-c.rg-o, #v-registro .rg-tot .rg-tot-o { background: var(--act-o); color: var(--act-o-tx); }
+#v-registro .rg-res-c.rg-d, #v-registro .rg-tot .rg-tot-d { background: var(--act-d); }
+#v-registro .rg-res-c.rg-r, #v-registro .rg-tot .rg-tot-r { background: var(--act-r); }
+/* la barra del reparto: como una cinta del tacógrafo, los mismos colores */
+.rg-cinta { display: flex; gap: 3px; height: 22px; margin: 4px 0 12px; border-radius: 11px; overflow: hidden; }
+.rg-cinta i { display: block; min-width: 6px; flex-basis: 0; }
+.rg-cinta .rg-c { background: var(--act-c); } .rg-cinta .rg-o { background: var(--act-o); }
+.rg-cinta .rg-d { background: var(--act-d); } .rg-cinta .rg-r { background: var(--act-r); }
+#v-registro .rg-res-c, #v-registro .rg-tot > div { grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; }
+#v-registro .rg-res-c .icono, #v-registro .rg-tot > div .icono { grid-row: auto; width: 28px; height: 28px; }
+#v-registro .rg-res-c span, #v-registro .rg-tot > div span { overflow-wrap: anywhere; line-height: 1.15; }
+#v-registro .rg-res-c b, #v-registro .rg-tot > div b { grid-column: 1 / -1; font-size: 2rem; }
+#v-registro .rg-res-c, #v-registro .rg-tot > div { grid-template-columns: 1fr auto; grid-template-areas: "et et" "num ic"; }
+#v-registro .rg-res-c span, #v-registro .rg-tot > div span { grid-area: et; overflow-wrap: normal; hyphens: none; }
+#v-registro .rg-res-c b, #v-registro .rg-tot > div b { grid-area: num; grid-column: auto; }
+#v-registro .rg-res-c .icono, #v-registro .rg-tot > div .icono { grid-area: ic; width: 32px; height: 32px; opacity: .9; }
+/* v289: los avisos del Registro con recuadro entero, sin raya a un lado */
+#v-registro .rg-al.rg-er, #v-registro .rg-ruta-estado.rg-er { border: 2px solid var(--rojo); }
+#v-registro .rg-al.rg-wa, #v-registro .rg-auto-estado.rg-wa { border: 2px solid var(--ambar); }
+#v-registro .rg-al.rg-ok, #v-registro .rg-ruta-estado.rg-ok, #v-registro .rg-auto-estado.rg-ok { border: 2px solid var(--verde); }
