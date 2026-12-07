@@ -1569,3 +1569,37 @@ body.ar #v-descansos > .tut-ver + .desc-guia, body.ar #v-ganancias > .tut-ver + 
 :root[data-theme="dark"] body.ar .tut-ver { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar .tut-ver-play { background: #0b1e3c; } :root[data-theme="dark"] body.ar .tut-ver-play::after { border-left-color: #8ab4f8; } :root[data-theme="dark"] body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-left-color: transparent; border-right-color: #8ab4f8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .tut-ver { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar .tut-ver-play { background: #0b1e3c; } :root:not([data-theme="light"]) body.ar .tut-ver-play::after { border-left-color: #8ab4f8; } :root:not([data-theme="light"]) body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-left-color: transparent; border-right-color: #8ab4f8; } }
 @media (prefers-reduced-motion: reduce) { body.ar .tut-ver:active { transform: none; } }
+
+/* v293 (Lorena: «hay cosas genéricas», «la versión oscura es muy genérica»). Revisión con ui-review:
+   1) En oscuro, fuera de Inicio, las cajas «de papel» (listas de Más, avisos, «¿Usabas la app antigua?», Guía en imágenes)
+      eran placas claras que deslumbran de noche en la cabina. Pasan a tarjeta oscura con borde. Las tarjetas de Inicio no se tocan.
+   2) «Ver el vídeo» en oscuro: el azul de la app con letra blanca (antes un azul claro de plantilla).
+   3) Títulos sin MAYÚSCULAS: cuestan más de leer y parecen de plantilla. Se mantiene la letra de rótulo. */
+:root[data-theme="dark"] body.ar :is(.ar-grupo .ar-gl, .aviso-oficial, .recupera-caja, #v-mas .ar-guia) { background: var(--card); color: var(--ink); --p-ink: var(--ink); --p-ink2: var(--ink2); }
+:root[data-theme="dark"] body.ar :is(.aviso-oficial, .recupera-caja) { border: 1px solid var(--line); }
+:root[data-theme="dark"] body.ar .ar-grupo .ar-gl { border: 1px solid var(--line) !important; border-top: 0 !important; }
+:root[data-theme="dark"] body.ar .tut-ver { background: #1659a8; color: #fff; }
+:root[data-theme="dark"] body.ar .tut-ver-play { background: #fff; }
+:root[data-theme="dark"] body.ar .tut-ver-play::after { border-color: transparent transparent transparent #1659a8; }
+:root[data-theme="dark"] body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-color: transparent #1659a8 transparent transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar :is(.ar-grupo .ar-gl, .aviso-oficial, .recupera-caja, #v-mas .ar-guia) { background: var(--card); color: var(--ink); --p-ink: var(--ink); --p-ink2: var(--ink2); }
+  :root:not([data-theme="light"]) body.ar :is(.aviso-oficial, .recupera-caja) { border: 1px solid var(--line); }
+  :root:not([data-theme="light"]) body.ar .ar-grupo .ar-gl { border: 1px solid var(--line) !important; border-top: 0 !important; }
+  :root:not([data-theme="light"]) body.ar .tut-ver { background: #1659a8; color: #fff; }
+  :root:not([data-theme="light"]) body.ar .tut-ver-play { background: #fff; }
+  :root:not([data-theme="light"]) body.ar .tut-ver-play::after { border-color: transparent transparent transparent #1659a8; }
+  :root:not([data-theme="light"]) body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-color: transparent #1659a8 transparent transparent; }
+}
+body.ar main :is(h1, h2, h3, h4, .apc-tramo, .apc-parada-cab b) { text-transform: none; letter-spacing: 0; }
+body.ar details.info-pleg.apc-aviso > ul { font-size: 1rem; line-height: 1.5; }
+body.ar details.info-pleg.apc-aviso li + li { margin-top: 6px; }
+/* v293: en oscuro, iconos y enlaces de avisos en azul claro; los iconos de los grupos oscuros de Más, en un gris azulado que se distingue de la tarjeta */
+:root[data-theme="dark"] body.ar :is(.aviso-oficial, .recupera-caja) .icono { color: var(--hi) !important; }
+:root[data-theme="dark"] body.ar .aviso-oficial :is(a, .aviso-mas), body.ar .recupera-caja :is(.btn-txt, a:not(.btn)) { color: var(--hi) !important; }
+:root[data-theme="dark"] body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) .ar-gl a > .icono:first-child { background: #33405c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar :is(.aviso-oficial, .recupera-caja) .icono { color: var(--hi) !important; }
+  :root:not([data-theme="light"]) body.ar .aviso-oficial :is(a, .aviso-mas), body.ar .recupera-caja :is(.btn-txt, a:not(.btn)) { color: var(--hi) !important; }
+  :root:not([data-theme="light"]) body.ar .ar-grupo:is(.z-trabajo, .z-aprender, .z-sindicato) .ar-gl a > .icono:first-child { background: #33405c; }
+}

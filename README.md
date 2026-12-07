@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 293: modo oscuro menos genérico
+- En oscuro, fuera de Inicio, las cajas que se quedaban claras (listas de «Más», avisos, «¿Usabas la app antigua?», Guía en imágenes) pasan a tarjeta oscura con borde: ya no deslumbran de noche. Las tarjetas de papel de Inicio no cambian.
+- «Ver el vídeo» en oscuro con el azul de la app y letra blanca; iconos y enlaces de los avisos en azul claro; iconos de los grupos oscuros de «Más» que se distinguen de la tarjeta.
+- Títulos sin mayúsculas (Aparcar: «Mapa de aparcamientos» y los demás), más fáciles de leer.
+- Aparcar: el texto largo de dónde salen los aparcamientos y qué se guarda, plegado en un cuadro azul con la «i» y en puntos (mismo contenido).
+
 ## Versión 292: «Ver el vídeo» en cada apartado, vídeo general y vídeos detallados
 - Mis descansos, Mis incentivos, Registro del conductor, Aparcar y Más llevan arriba el botón «Ver el vídeo: cómo se usa», justo encima de su guía de texto: cada apartado tiene su versión en texto y en vídeo. Abre el tutorial de «Me he perdido» de ese apartado, ya desde dentro (sin los pasos de cómo llegar), en el idioma elegido (6 idiomas; el botón también cambia de idioma).
 - Vídeo general «qué hace cada cosa» (en «Me he perdido» y en la Guía en imágenes): una frase por cada parte de la app (Inicio, Descansos, Incentivos, Aparcar, Registro, Más, letra y colores, Mis datos) y dónde está el vídeo de cada apartado.
