@@ -2094,3 +2094,5 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2::before { content: ""; position: 
 .mc-pfila { flex-wrap: nowrap; }
 body.ar #ar-grupos .ar-grupo.z-micalendario h2 button > .icono:first-child { color: #b3261e !important; fill: none; }
 body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button .ar-plega { display: none; }
+:root[data-theme="dark"] #v-ganancias .gan-leyenda .gl-oscuro i { background: #0b0d10; border-color: #c7ccd3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-ganancias .gan-leyenda .gl-oscuro i { background: #0b0d10; border-color: #c7ccd3; } }
