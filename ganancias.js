@@ -268,6 +268,7 @@
         <p class="gan-hor-fest">${SELLO_FEST}<span><b>${esc(T("Festivo al 100 %"))}</b> ${esc(T("si pasas de las 12:00 del mediodía trabajando o tienes más de 5 horas de conducción. Si no, se cobra al 50 %."))}</span></p>`;
     return `<details class="gan-horarios" id="gan-horarios"${horAbierto ? " open" : ""}><summary>${icono("reloj", "p")}<span>${esc(T("Cuándo se cobra cada parte de la dieta internacional"))}</span>${icono("der", "p")}</summary>${tabla}</details>`;
   }
+  let BUSCA = "";
   function pintaDia(c) {
     const f = DATOS.dia || hoy(), dia = DATOS.dias[f] || {}, r = c[f] || { total: 0, semanal: 0, mensual: 0, lineas: [] };
     const lista = variables().filter(t => !DATOS.oculto[t.id] && !esKm(t));
@@ -303,12 +304,22 @@
         : `<button type="button" class="btn sec gan-libre-btn" id="gan-libre">${icono("calendario", "p")}${esc(T("Marcar este día como libre (no he trabajado)"))}</button>`}
       ${horariosDieta()}
       ${doble ? `<p class="desc-alerta">${icono("alerta", "p")}<span>${esc(T("Has marcado la dieta completa y también partes de la dieta. Normalmente se cobra una cosa o la otra: revísalo."))}</span></p>` : ""}
-      ${grupos.map(g => `<section class="gan-grupo ${zonaTxt(g.n) ? "z-" + zonaTxt(g.n) : ""}${/festiv/i.test(g.n || "") ? " festiva" : ""}">${g.n ? `<h3>${/festiv/i.test(g.n) ? SELLO_FEST : ""}${esc(TD(g.n))}</h3>` : ""}<ul>${g.ts.map(fila).join("")}</ul></section>`).join("")}
+      ${/* v285 (lo pidió el padre: «¿dónde añado los domingos?»): buscador y un índice con TODOS los grupos para llegar al momento */""}${grupos.length > 1 || lista.length > 8 ? `<div class="gan-buscador"><label for="gan-buscar">${icono("buscar", "p")}<span>${esc(T("Busca un concepto"))}</span></label><input type="search" id="gan-buscar" value="${esc(BUSCA)}" placeholder="${esc(T("Por ejemplo: domingo, noche, dormir"))}" autocomplete="off" enterkeyhint="search"></div>
+        <nav class="gan-indice" aria-label="${esc(T("Ir a un grupo"))}"><span class="gan-indice-t">${esc(T("Ir a:"))}</span>${grupos.map((g, i) => `<button type="button" data-gan-ir="${i}">${esc(g.n ? TD(g.n) : T("Otros"))}${g.ts.some(t => linea(t)) ? `<i aria-label="${esc(T("con algo marcado"))}"></i>` : ""}</button>`).join("")}</nav>` : ""}
+      ${grupos.map((g, i) => `<section class="gan-grupo ${zonaTxt(g.n) ? "z-" + zonaTxt(g.n) : ""}${/festiv/i.test(g.n || "") ? " festiva" : ""}" id="gan-g${i}">${g.n ? `<h3>${/festiv/i.test(g.n) ? SELLO_FEST : ""}${esc(TD(g.n))}</h3>` : `<h3>${esc(T("Otros"))}</h3>`}<ul>${g.ts.map(fila).join("")}</ul></section>`).join("")}
+      <p class="ayuda gan-sin-res" id="gan-sin-res" hidden>${esc(T("No hay nada con esa palabra. Prueba con otra."))}</p>
       ${lista.length < variables().filter(t => !esKm(t)).length ? `<p class="ayuda">${esc(T("Hay conceptos escondidos. Los vuelves a sacar en «Ajustes»."))}</p>` : ""}
       <div class="botones">${anterior && !sinKm(dia) ? `<button class="btn sec" id="gan-copiar">${icono("copia", "p")}${esc(T("Copiar el día anterior ({fecha})", { fecha: fDia(anterior) }))}</button>` : ""}
         ${sinKm(dia) ? `<button class="btn sec" id="gan-vaciar">${icono("borrar", "p")}${esc(T("Vaciar este día"))}</button>` : ""}</div>`;
     pulsa("#gan-dia .gan-total b, #gan-dia .gan-mini-mes b", antes);
     const v = $("gan-dia"), pon = (id, n, prec = 100) => { const d = { ...(DATOS.dias[f] || {}) }; if (n > 0) d[id] = Math.round(n * prec) / prec; else delete d[id]; if (Object.keys(d).length) DATOS.dias[f] = d; else delete DATOS.dias[f]; guarda(); };
+    // buscador e índice de grupos (solo muestran u ocultan filas; no cambian nada de lo apuntado)
+    const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const filtra = () => { const q = norm(BUSCA).trim(); let vis = 0;
+      v.querySelectorAll(".gan-grupo").forEach(g => { let n = 0; g.querySelectorAll(".gan-fila").forEach(li => { const ok = !q || norm(li.textContent + " " + (g.querySelector("h3")?.textContent || "")).includes(q); li.hidden = !ok; if (ok) n++; }); g.hidden = !n; vis += n; });
+      const r = $("gan-sin-res"); if (r) r.hidden = !(q && !vis); };
+    const bq = $("gan-buscar"); if (bq) { bq.oninput = () => { BUSCA = bq.value; filtra(); }; filtra(); }
+    v.querySelectorAll("[data-gan-ir]").forEach(b => b.onclick = () => { BUSCA = ""; if (bq) bq.value = ""; filtra(); const g = $("gan-g" + b.dataset.ganIr); if (g) g.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
     $("gan-horarios")?.addEventListener("toggle", (e) => { horAbierto = e.target.open; });
     v.querySelectorAll("[data-dia]").forEach(b => b.onclick = () => { DATOS.dia = suma(f, +b.dataset.dia); guarda(); pinta(); });
     v.querySelector("[data-ir-km]")?.addEventListener("click", () => { DATOS.tab = "km"; guarda(); pinta(); });

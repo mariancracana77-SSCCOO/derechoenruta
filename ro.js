@@ -14,7 +14,7 @@
     "Tus descansos, tus rutas y tus derechos, claros y a mano.": "Odihnele, traseele și drepturile tale, clare și la îndemână.",
     "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Instrumente gratuite ale Secției Sindicale CCOO pentru personalul Calsina Carré. Fără cont, fără reclame și fără nevoie de semnal.",
     "Jornada en marcha": "Zi de lucru în desfășurare", "Empieza tu jornada": "Începe-ți ziua de lucru",
-    "Menú": "Meniu", "Inicio": "Acasă", "Mis descansos": "Odihna mea", "Aparcamientos": "Parcări", "Mis incentivos": "Primele mele", "Más": "Mai mult",
+    "Menú": "Meniu", "Inicio": "Acasă", "Mis descansos": "Odihna mea", "Aparcamientos": "Parcări", "Mis incentivos": "Primele mele", "Más": "Mai mult", "Descansos": "Odihne", "Busca un concepto": "Caută un element", "Por ejemplo: domingo, noche, dormir": "De exemplu: duminică, noapte, dormit", "Ir a un grupo": "Mergi la un grup", "Ir a:": "Mergi la:", "con algo marcado": "cu ceva bifat", "Otros": "Altele", "No hay nada con esa palabra. Prueba con otra.": "Nu există nimic cu acest cuvânt. Încearcă altul.", "Incentivos": "Prime", "Aparcar": "Parcare", "Letra": "Litere", "Contraste": "Contrast", "Oscuro": "Întunecat", "Te quedan": "Mai ai", "hoy en carretera": "azi pe drum", "Hoy sin kilómetros": "Azi fără kilometri", "Apunta los km de hoy": "Notează km de azi",
     "Más herramientas": "Mai multe instrumente", "Idioma · Mis datos": "Limbă · Datele mele",
     "Derecho en Ruta": "Derecho en Ruta", "Volver arriba": "Înapoi sus", "Estás en": "Te afli la",
     // Inicio
