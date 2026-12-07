@@ -74,7 +74,21 @@
       <p class="ayuda">${esc(T("Los descansos: diario de 11 h (o 9 h reducido, como mucho 3 veces entre dos semanales); semanal de 45 h (o 24 h reducido, devolviendo lo que falta antes de que acabe la tercera semana siguiente). Empieza el semanal antes de que pasen 6 días (144 h) desde el anterior."))}</p>`;
     $("desc-guia-cuerpo").querySelectorAll("[data-guia-ir]").forEach(b => b.onclick = () => { const d = pasos[+b.dataset.guiaIr][2]; DATOS.tab = d.tab; if (d.apunte) DATOS.apunte = d.apunte; guarda(); pinta(); irAGuia(d.sel); });
   }
+  // Apuntar se abre como una hoja que sube desde abajo (v284): mismos formularios y mismos datos, solo cambia cómo se presenta
+  let hojaAbierta = false;
+  function hojaApuntar(abre) {
+    const hoja = $("ap-hoja"), scrim = $("ap-scrim");
+    if (!hoja || !scrim) return;
+    scrim.hidden = !abre;
+    document.body.classList.toggle("ap-abierta", abre);
+    if (abre === hojaAbierta) return;
+    hojaAbierta = abre;
+    if (abre) { hoja.scrollTop = 0; setTimeout(() => { const t = $("ap-tit"); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }, 60); }
+    else { const b = document.querySelector('#desc-tabs [data-tab="apuntar"]'); if (b && document.activeElement && hoja.contains(document.activeElement)) b.focus({ preventScroll: true }); }
+  }
+  function cierraHoja() { DATOS.tab = "hoy"; guarda(); pinta(); const b = document.querySelector('#desc-tabs [data-tab="hoy"]'); if (b) b.focus({ preventScroll: true }); }
   function pintaFijos() {
+    const xb = $("ap-x"); if (xb) xb.setAttribute("aria-label", T("Cerrar"));
     const f = FIJOS(), v = $("v-descansos"), idi = miIdioma();
     v.querySelectorAll("[data-dt]").forEach(el => { const t = f[el.dataset.dt]; if (t) el.textContent = t; });
     $("desc-comp-h").placeholder = T("Ej: 9"); pintaGuia();
@@ -460,6 +474,7 @@
     const TAB = DATOS.tab || "hoy";
     v.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === TAB; b.classList.toggle("activa", on); b.setAttribute("aria-selected", String(on)); });
     v.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== TAB; });
+    hojaApuntar(TAB === "apuntar");
     const AP = DATOS.apunte || "jornada";
     v.querySelectorAll("[data-apunte]").forEach(b => { const on = b.dataset.apunte === AP; b.classList.toggle("activo", on); b.setAttribute("aria-pressed", String(on)); });
     v.querySelectorAll("[data-form]").forEach(f => { f.hidden = f.dataset.form !== AP; });
@@ -887,6 +902,16 @@
       const ep = endpoint(); if (ep) sb.rpc("programar_descanso", { p_endpoint: ep, p_avisos: [] }).then(() => {}, () => {});
       pinta();
     };
+    $("ap-x").onclick = cierraHoja; $("ap-scrim").onclick = cierraHoja;
+    $("ap-hoja").addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") { ev.preventDefault(); cierraHoja(); return; }
+      if (ev.key !== "Tab") return;
+      const f = [...$("ap-hoja").querySelectorAll("button:not([hidden]), input, select, a[href], [tabindex]:not([tabindex='-1'])")].filter(e => !e.disabled && e.offsetParent !== null);
+      if (!f.length) return;
+      const p = f[0], u = f[f.length - 1];
+      if (ev.shiftKey && (document.activeElement === p || document.activeElement === $("ap-tit"))) { ev.preventDefault(); u.focus(); }
+      else if (!ev.shiftKey && document.activeElement === u) { ev.preventDefault(); p.focus(); }
+    });
     document.querySelectorAll("#v-descansos [data-tab]").forEach(b => b.onclick = () => { DATOS.tab = b.dataset.tab; guarda(); pinta(); });
     document.querySelectorAll("#v-descansos [data-apunte]").forEach(b => b.onclick = () => { DATOS.apunte = b.dataset.apunte; guarda(); pinta(); });
     $("desc-idioma").onchange = async () => { ponMiIdioma($("desc-idioma").value); };

@@ -77,10 +77,15 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 284: «Apuntar» sube desde abajo como una hoja
+- Mis descansos > Apuntar deja de ser una pestaña que cambia toda la pantalla: ahora es una hoja que sube desde abajo (200 ms, sin animación si el móvil tiene «reducir movimiento») sobre un fondo oscurecido, con título, botón de cerrar de 48 px y asa. Se cierra con la X, tocando el fondo o con Escape, y el foco vuelve a «Hoy». En PC sale como ventana centrada de 640 px. Dentro están los mismos tres formularios (jornada, descanso semanal, compensación) con los mismos datos; al guardar, la hoja sigue abierta para ver el mensaje de confirmación.
+- Arreglo: la casilla «Hice el descanso partido» salía más pequeña que las otras cuando el texto ocupaba dos líneas.
+- Pendiente: lista de aparcamientos con estados y tarjeta con servicios Sí/No/No lo sé (necesita datos reales de la red para probarse).
+
 ## Versión 283: tira de 7 días en Incentivos y «cabecera de ruta» en cada pantalla
 - Mis incentivos > Semana: la lista de 7 filas pasa a ser la tira de 7 casillas del diseño (día y número, banderita de la zona, importe y el festivo en azul con estrella; hoy con contorno; vacíos con borde discontinuo; «Libre» si lo marcaste) con su leyenda. Cada casilla sigue siendo el botón de siempre que lleva a ese día; los importes son los mismos. Por debajo de 350 px la tira pasa a 4 + 3 para que los botones midan 44 px.
 - Respuesta a «todo muy homogéneo, solo texto, líneas y blanco»: cada pantalla de dentro abre con una «cabecera de ruta»: franja del color de su zona (las mismas de las tarjetas de Inicio: Descansos azul, Aparcamientos verde, Incentivos morado, etc.), el icono de la herramienta en un recuadro, el camión del logo de fondo (`simbolo-blanco.svg`) y abajo el borde de asfalto con la raya discontinua. También el camión en la tarjeta grande de «Mis descansos» de Inicio. Solo aspecto (`accion.css`, `accion.js` pone el color de la zona y el icono). Es lo único con «personalidad» a propósito: el resto sigue tranquilo.
-- Pendiente: «Apuntar» como hoja que sube y lista de aparcamientos con estados.
+- «Apuntar» como hoja: hecho en la v284.
 
 ## Versión 282: iconos nuevos, guía en imágenes y rumano sin internet
 - Pack de logos de Lorena (ChatGPT): el icono elegido es el cuadrado azul noche con el pin blanco, el camión y la carretera (`icono-app-oscuro` del pack). Sustituye al escudo provisional en `logo.png`, `icon-192/512`, `icon-maskable-512` (a sangre, con el símbolo dentro de la zona segura), `apple-touch-icon`, `favicon-32`, `favicon.ico` (nuevo), `badge-96` (símbolo blanco para los avisos) y `og.png`. El pack completo (SVG, Android, iOS, plantillas PDF) queda fuera del repositorio.

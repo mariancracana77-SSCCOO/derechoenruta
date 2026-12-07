@@ -490,3 +490,28 @@ body[data-vista="descansos"] { --zv: var(--pri); } body[data-vista="aparcar"] { 
   .ar-atajos a { flex-direction: row; justify-content: center; gap: 10px; font-size: 1rem; }
   #v-mas { max-width: 900px; }
 }
+
+/* v284: «Apuntar» sube desde abajo como una hoja. Mismos formularios y mismos datos; solo cambia cómo se presenta. */
+.ap-scrim { position: fixed; inset: 0; z-index: 899; background: rgba(8, 18, 36, .5); animation: apFondo .2s ease-out; }
+.ap-scrim[hidden] { display: none; }
+.ar #v-descansos > .desc-panel[data-panel="apuntar"]:not([hidden]) {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; order: 0; margin: 0 auto; width: 100%; max-width: 640px;
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); border-radius: var(--r-g, 22px) var(--r-g, 22px) 0 0; border: 1px solid var(--line); border-bottom: 0;
+  padding: 0 14px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 34px rgba(8, 18, 36, .28);
+  animation: apSube .2s ease-out;
+}
+.ap-cab { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -14px 12px; padding: 16px 14px 8px 18px; background: var(--bg); border-radius: inherit; }
+.ap-cab h2 { margin: 0; font-family: var(--fa); font-size: 1.35rem; font-weight: 800; color: var(--ink); outline: 0; }
+.ap-asa { position: absolute; top: 7px; left: 50%; width: 42px; height: 4px; margin-left: -21px; border-radius: 4px; background: var(--line); }
+.ap-x { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-i, 14px); background: var(--card); color: var(--ink); cursor: pointer; }
+.ap-x .icono { width: 24px; height: 24px; }
+.ap-x:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+body.ap-abierta { overflow: hidden; }
+/* Fuera de la hoja la cabecera no se ve (el panel se oculta entero con [hidden]) */
+@keyframes apSube { from { transform: translateY(28px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes apFondo { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ar #v-descansos > .desc-panel[data-panel="apuntar"]:not([hidden]), .ap-scrim { animation: none; } }
+@media (min-width: 900px) { .ar #v-descansos > .desc-panel[data-panel="apuntar"]:not([hidden]) { bottom: 5vh; border-radius: var(--r-g, 22px); border-bottom: 1px solid var(--line); } }
+.desc-form .check input[type="checkbox"] { flex: none; }
+.ar .desc-form { grid-template-columns: minmax(0, 1fr); }
