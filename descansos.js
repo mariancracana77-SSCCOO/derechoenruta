@@ -1009,7 +1009,7 @@
     const finUlt = DATOS.jornadas.reduce((m, j) => Math.max(m, +j.fin || 0), 0);
     if (finUlt >= t.s) return;
     let ini = Number.isFinite(t.ini) ? t.ini : t.s;
-    if (ini < finUlt) ini = finUlt;
+    if (ini < finUlt) ini = t.s; // tras cerrar una jornada, la nueva empieza con la actividad, no con el fin de la anterior
     if (Date.now() - ini > 24 * H) ini = t.s;
     if (Date.now() - ini > 24 * H || ini > Date.now() + MIN) return;
     DATOS.hoy = { ini, doble: !!DATOS.doble, partido: false }; guarda();
