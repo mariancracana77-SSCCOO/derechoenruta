@@ -11,6 +11,20 @@
   "use strict";
   const RO = {
     // v300: leyenda de colores de «Mis incentivos» y «Mi calendario»
+    "Año Nuevo": "Anul Nou",
+    "Reyes": "Boboteaza (Regii Magi)",
+    "Fiesta del Trabajo": "Ziua Muncii",
+    "Sant Joan (Catalunya)": "Sfântul Ioan (Catalunya)",
+    "La Asunción": "Adormirea Maicii Domnului",
+    "Diada de Catalunya": "Ziua Cataloniei",
+    "Fiesta Nacional": "Ziua Națională a Spaniei",
+    "Todos los Santos": "Ziua Tuturor Sfinților",
+    "Día de la Constitución": "Ziua Constituției",
+    "La Inmaculada": "Neprihănita Zămislire",
+    "Navidad": "Crăciunul",
+    "Sant Esteve (Catalunya)": "A doua zi de Crăciun (Catalunya)",
+    "Viernes Santo": "Vinerea Mare",
+    "Lunes de Pascua (Catalunya)": "A doua zi de Paște (Catalunya)",
     "Los festivos, tus recordatorios y las fechas del sindicato. Toca un día para ver qué hay o apuntar algo. Lo que apuntas se queda solo en este móvil.": "Sărbătorile, mementourile tale și datele sindicatului. Apasă o zi ca să vezi ce este sau ca să notezi ceva. Ce notezi rămâne doar pe acest telefon.",
     "Salen los festivos de España y de Catalunya. Las fiestas de tu pueblo no salen: apúntalas como recordatorio.": "Apar sărbătorile din Spania și din Catalunya. Sărbătorile localității tale nu apar: notează-le ca memento.",
     "Mes anterior": "Luna trecută",
@@ -243,6 +257,8 @@
   // Texto en rumano (sin mirar el idioma elegido); null si no está
   const aRo = (s) => {
     if (Object.prototype.hasOwnProperty.call(RO, s)) return RO[s];
+    // v301: el rumano de Descansos, Incentivos, Aparcar y Registro está en ro-mas.js (window.RO_MAS), también sin internet
+    const M = window.RO_MAS; if (M && Object.prototype.hasOwnProperty.call(M, s)) return M[s];
     for (const [re, r] of PAT) if (re.test(s)) return s.replace(re, r);
     return null;
   };

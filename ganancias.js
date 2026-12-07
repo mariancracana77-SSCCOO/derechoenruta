@@ -89,7 +89,7 @@
       if (miIdioma() !== idi) return;
       MAPA = fija(idi, data.textos); m.textContent = "";
       try { localStorage.setItem(CACHE, JSON.stringify({ idioma: idi, v: VERSION_WEB, f: firma, t: Date.now(), mapa: MAPA })); } catch (_) {}
-    } catch (_) { MAPA = {}; LOC = "es-ES"; m.textContent = "La traducción no está disponible ahora mismo. Prueba más tarde."; m.className = "msg err"; }
+    } catch (_) { MAPA = {}; LOC = "es-ES"; if (!(idi === "ro" && window.RO_MAS)) { m.textContent = "La traducción no está disponible ahora mismo. Prueba más tarde."; m.className = "msg err"; } else m.textContent = ""; }
   }
 
   // ---------- Importes de la tabla ----------

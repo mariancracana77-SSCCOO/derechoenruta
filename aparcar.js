@@ -1573,7 +1573,7 @@
   ];
   // La guía se traduce como «Mis descansos» (función traducir, modo textos, grupo «aparcar»: solo los T("…") de este archivo)
   let MAPA_APC = {}, ERR_TRAD_APC = "";
-  const T = (s, v) => ((Object.hasOwn(MAPA_APC, s) && typeof MAPA_APC[s] === "string" ? MAPA_APC[s] : "") || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
+  const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || (Object.hasOwn(MAPA_APC, s) && typeof MAPA_APC[s] === "string" ? MAPA_APC[s] : "") || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
   async function cargaIdiomaApc() {
     const idi = miIdioma(), m = $("apc-guia-msg");
     if (m) { m.textContent = ""; m.className = "msg"; }
@@ -1588,7 +1588,7 @@
       if (miIdioma() !== idi) return;
       MAPA_APC = data.textos; if (m) m.textContent = "";
       try { localStorage.setItem(CACHE, JSON.stringify({ idioma: idi, v: VERSION_WEB, t: Date.now(), mapa: MAPA_APC })); } catch (_) {}
-    } catch (_) { MAPA_APC = {}; ERR_TRAD_APC = "La traducción no está disponible ahora mismo. Prueba más tarde."; if (m) { m.textContent = ERR_TRAD_APC; m.className = "msg err"; } }
+    } catch (_) { MAPA_APC = {}; ERR_TRAD_APC = idi === "ro" && window.RO_MAS ? "" : "La traducción no está disponible ahora mismo. Prueba más tarde."; if (m && ERR_TRAD_APC) { m.textContent = ERR_TRAD_APC; m.className = "msg err"; } }
   }
   function pintaGuiaApc() {
     const caja = $("apc-guia-cuerpo"); if (!caja) return;

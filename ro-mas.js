@@ -1,0 +1,1 @@
+window.RO_MAS = {};

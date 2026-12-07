@@ -71,7 +71,7 @@
       const d = new Date(y, m, 1 - desfase + i), f = iso(d);
       if (i >= 35 && d.getMonth() !== m) break;
       const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay();
-      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", festivo: " + fe : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
+      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
       h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe || dow === 0 ? " fest" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
         <span class="n">${d.getDate()}</span>${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
@@ -83,7 +83,7 @@
   function pintaDia(fest, sin) {
     const d = deISO(sel), fe = fest[sel], s = sin[sel] || [], r = deDia(sel);
     let h = `<h2 class="mc-dtit">${ES(DSEM[d.getDay()] + ", " + d.getDate() + DE + MESES[d.getMonth()])}</h2>`;
-    if (fe) h += `<p class="mc-fest">${ic("calendario", "p")}<span><b>${ES(L("Festivo"))}</b> ${ES(fe)}</span></p>`;
+    if (fe) h += `<p class="mc-fest">${ic("calendario", "p")}<span><b>${ES(L("Festivo"))}</b> ${ES(L(fe))}</span></p>`;
     s.forEach(e => { h += `<div class="mc-sind">${logo("lc-ev")}<span><b>${ES(e.titulo || e.tipo)}</b><small>${ES(e.tipo)}${e.hora ? " · " + ES(String(e.hora).slice(0, 5)) : ""}${e.lugar ? " · " + ES(e.lugar) : ""}</small></span>
       <a class="mc-btn mc-ccoo" href="${ES(typeof urlSegura === "function" ? urlSegura(WEB_CCOO) : WEB_CCOO)}" target="_blank" rel="noopener">${ES(L("Ver en la web de CCOO"))} ${ic("enlace", "p")}</a></div>`; });
     if (r.length) h += `<ul class="mc-lista">${r.map(x => `<li><span class="mc-hora">${x.h ? ES(x.h) : L("Todo el día")}</span><span class="mc-txt">${ES(x.t)}</span>
@@ -99,7 +99,7 @@
 
   function pintaProx(fest) {
     const hoy = hoyISO(), lim = iso(new Date(Date.now() + 60 * 86400000)), l = [];
-    Object.keys(fest).filter(f => f >= hoy && f <= lim).forEach(f => l.push({ f, t: fest[f], k: "fest" }));
+    Object.keys(fest).filter(f => f >= hoy && f <= lim).forEach(f => l.push({ f, t: L(fest[f]), k: "fest" }));
     sindicato().filter(e => e.fecha >= hoy && e.fecha <= lim).forEach(e => l.push({ f: e.fecha, t: e.titulo || e.tipo, k: "sind", h: e.hora ? String(e.hora).slice(0, 5) : "" }));
     lee().filter(x => x.f >= hoy).forEach(x => l.push({ f: x.f, t: x.t, k: "rec", h: x.h || "" }));
     l.sort((a, b) => (a.f + (a.h || "")).localeCompare(b.f + (b.h || "")));

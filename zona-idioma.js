@@ -49,7 +49,7 @@
     const vista = document.getElementById(idVista);
     let MAPA = {}, cargado = "", turno = 0;
     const PUESTO = new WeakMap(), ORIG = new WeakMap(), TOCADOS = new Set();
-    const T = (s, v) => (MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
+    const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
     const TH = (s, v) => html(T(s, v));
     const yo = { T, TH };
     if (!vista) return yo;
@@ -136,6 +136,8 @@
           } catch (_) { mapa = {}; msg.textContent = "La traducción no está disponible ahora mismo. Prueba más tarde."; msg.className = "msg err"; }
         }
       }
+      // v301: en rumano, lo de ro-mas.js va siempre (sin internet también) y manda sobre lo de Gemini
+      if (idi === "ro" && window.RO_MAS) { mapa = Object.assign({}, mapa, window.RO_MAS); if (msg.className === "msg err") { msg.textContent = ""; msg.className = "msg"; } }
       if (mio !== turno || miIdioma() !== idi) return;
       quita(); MAPA = mapa; cargado = idi || "";
       if (!idi) vista.removeAttribute("dir");
