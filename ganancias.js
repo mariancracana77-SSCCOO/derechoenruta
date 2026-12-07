@@ -191,6 +191,9 @@
   // Etiqueta en cada fila, salvo si el grupo ya pinta la zona y el nombre también la dice («Dieta completa GB-CG-MA»)
   // v113 (lo pidió el padre: «se ven iguales y se puede confundir»): las dietas festivas llevan, junto a la zona, la etiqueta roja «Festivo» con un calendario;
   // la fila va en rojo suave y el grupo con el sello del calendario en la cabecera
+  // v302 (Lorena: «cuando tienes asuntos sindicales, que se vea el logo de CCOO»): horas sindicales y lo que sea del sindicato
+  const esSind = (t) => /sindic/i.test((t.grupo || "") + " " + (t.concepto || ""));
+  const LOGO_SIND = (c) => (typeof logoCCOO === "function" ? logoCCOO("gan-lc " + (c || "")) : "");
   const esFest = (t) => /festiv/i.test(t.grupo + " " + t.concepto) && /dieta/i.test(t.grupo + " " + t.concepto);
   const zonaHTML = (t) => { const z = zona(t), f = esFest(t); if (!z || !(f || !(zonaTxt(t.grupo) && zonaTxt(t.concepto) === z))) return "";
     const zh = `<span class="gan-zona z-${z}">${z === "gb" ? `<span class="sr-only">${esc(ZONA_TXT()[z])}</span>` : esc(ZONA_TXT()[z])}</span>`;
@@ -203,7 +206,7 @@
   const nombreCat = () => TD((TARIFAS.find(kmCat) || {}).concepto || "Km Catalunya");
   const esPlaza = (t) => /^pla[cçz]a\b/i.test(t.concepto || "");
   const SENAL_P = '<span class="gan-p" aria-hidden="true">P</span>';
-  const desglose = (r) => r.por.length ? `<ul class="gan-desglose">${r.por.map(p => `<li><span>${esc(TD(p.t.concepto))}${p.t.grupo && !p.t.concepto.includes(p.t.grupo) ? ` <small>· ${esc(TD(p.t.grupo))}</small>` : ""}${p.n && cantidadTxt(p.t, p.n) ? ` <small>${esc(cantidadTxt(p.t, p.n))}</small>` : ""}${p.tope ? ` <small class="gan-tope">${esc(p.n ? T("con tope al mes") : T("no suma: ya estaba el máximo del mes"))}</small>` : ""}</span><b>${esc(eur(p.imp))}</b></li>`).join("")}</ul>` : "";
+  const desglose = (r) => r.por.length ? `<ul class="gan-desglose">${r.por.map(p => `<li><span>${esSind(p.t) ? LOGO_SIND() : ""}${esc(TD(p.t.concepto))}${p.t.grupo && !p.t.concepto.includes(p.t.grupo) ? ` <small>· ${esc(TD(p.t.grupo))}</small>` : ""}${p.n && cantidadTxt(p.t, p.n) ? ` <small>${esc(cantidadTxt(p.t, p.n))}</small>` : ""}${p.tope ? ` <small class="gan-tope">${esc(p.n ? T("con tope al mes") : T("no suma: ya estaba el máximo del mes"))}</small>` : ""}</span><b>${esc(eur(p.imp))}</b></li>`).join("")}</ul>` : "";
   // v172 (petición n.º 37): en «Semana» la cifra grande es solo el cobro semanal; debajo «Cobro semanal» y, en azul, lo que va con la nómina (no se suma)
   const nominaAparte = (r) => r.mensual ? `<div class="gan-reparto"><p>${esc(T("Cobro semanal"))}: <b>${esc(eur(r.semanal))}</b></p><p class="gan-nomina-aparte">${esc(T("En la nómina de fin de mes"))}: <b>${esc(eur(r.mensual))}</b><small>${esc(T("No se suma aquí: este dinero lo verás en la nómina de final de mes, no en el cobro semanal."))}</small></p></div>` : "";
 
@@ -286,7 +289,7 @@
         // v89: si el precio va a cambiar después de este día, se avisa («Desde el 1 de enero de 2027: 50,82 €»)
         t.nuevo != null && t.desde && f < t.desde && !esPropio(t, t.desde) ? T("Desde el {d}: {p}", { d: deIso(t.desde).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }), p: precio(t.nuevo) }) : "", t.sin_pagar ? (t.sin_pagar === 1 ? T("La primera de cada día no se paga.") : T("Las primeras {n} de cada día no se pagan.", { n: t.sin_pagar })) : "", t.max_mes != null ? T("Como mucho {n} al mes.", { n: t.max_mes }) : ""].filter(Boolean);
       const unicos = [...new Set(nota)];
-      return `<li class="gan-fila ${l ? "con" : ""} ${zonaHTML(t) ? "con-zona" : ""} ${zona(t) && !zonaTxt(t.grupo) ? "fila-z-" + zona(t) : ""}${esPlaza(t) ? " gan-placa" : ""}${esFest(t) ? " gan-festiva" : ""}${kmCat(t) ? " gan-km-cat" : ""}">${zonaHTML(t)}<label for="gan-c${t.id}"><b>${esPlaza(t) ? SENAL_P : ""}${esc(TD(t.concepto))}</b><small>${kmCat(t) && !imp(t, f) ? esc(T("0 € por km · no suma dinero: solo para llevar la cuenta")) : imp(t, f) ? `${t.unidad === "minuto" ? esc(T("{h} por hora · {m} por minuto", { h: eur(imp(t, f) * 60), m: precio(imp(t, f)) })) : `${esc(precio(imp(t, f)))} ${esc(UNIDAD()[t.unidad])}`}${esPropio(t, f) ? " · " + esc(T("el tuyo")) : ""}` : `<span class="gan-tope">${esc(T("Pon tu precio en «Ajustes»"))}</span>`}${kmCat(t) && !imp(t, f) ? "" : t.pago === "Mensual" ? " · " + esc(T("en la nómina")) : " · " + esc(T("cobro semanal"))}</small>${unicos.map(x => `<small class="gan-nota">${esc(x)}</small>`).join("")}${kmCat(t) ? (() => { const tot = kmDe([f]), cat = kmDe([f], "cat"); return tot ? `<small class="gan-km-suma">${esc(T("Este día: {p} pagados + {c} = {t}", { p: kmTxt(kmDe([f], "pag")), c: kmTxt(cat), t: kmTxt(tot) }))}</small>` : ""; })() : ""}${l?.tope ? `<small class="gan-tope">${esc(T("Ya llevas el máximo de este mes: este no suma."))}</small>` : ""}</label>
+      return `<li class="gan-fila ${l ? "con" : ""} ${zonaHTML(t) ? "con-zona" : ""} ${zona(t) && !zonaTxt(t.grupo) ? "fila-z-" + zona(t) : ""}${esPlaza(t) ? " gan-placa" : ""}${esFest(t) ? " gan-festiva" : ""}${kmCat(t) ? " gan-km-cat" : ""}">${zonaHTML(t)}<label for="gan-c${t.id}"><b>${esSind(t) ? LOGO_SIND() : ""}${esPlaza(t) ? SENAL_P : ""}${esc(TD(t.concepto))}</b><small>${kmCat(t) && !imp(t, f) ? esc(T("0 € por km · no suma dinero: solo para llevar la cuenta")) : imp(t, f) ? `${t.unidad === "minuto" ? esc(T("{h} por hora · {m} por minuto", { h: eur(imp(t, f) * 60), m: precio(imp(t, f)) })) : `${esc(precio(imp(t, f)))} ${esc(UNIDAD()[t.unidad])}`}${esPropio(t, f) ? " · " + esc(T("el tuyo")) : ""}` : `<span class="gan-tope">${esc(T("Pon tu precio en «Ajustes»"))}</span>`}${kmCat(t) && !imp(t, f) ? "" : t.pago === "Mensual" ? " · " + esc(T("en la nómina")) : " · " + esc(T("cobro semanal"))}</small>${unicos.map(x => `<small class="gan-nota">${esc(x)}</small>`).join("")}${kmCat(t) ? (() => { const tot = kmDe([f]), cat = kmDe([f], "cat"); return tot ? `<small class="gan-km-suma">${esc(T("Este día: {p} pagados + {c} = {t}", { p: kmTxt(kmDe([f], "pag")), c: kmTxt(cat), t: kmTxt(tot) }))}</small>` : ""; })() : ""}${l?.tope ? `<small class="gan-tope">${esc(T("Ya llevas el máximo de este mes: este no suma."))}</small>` : ""}</label>
         <div class="gan-ctrl">${control(t)}</div><span class="gan-imp">${l ? esc(eur(l.imp)) : ""}</span></li>`; };
     // ¿Dieta completa y partes el mismo día? Normalmente es una u otra
     const lleva = (p) => r.lineas.some(l => /dieta/i.test(l.t.grupo + " " + l.t.concepto) && p(l.t));
@@ -531,15 +534,15 @@
     const nom = ZONA_TXT();
     const casillas = dias.map(f => {
       const x = c[f], lleno = !!(x && x.lineas.length), libre = !!DATOS.libres[f], d = deIso(f);
-      const zs = lleno ? [...new Set(x.lineas.map(l => zona(l.t)).filter(Boolean))].slice(0, 2) : [], fest = lleno && x.lineas.some(l => esFest(l.t));
+      const zs = lleno ? [...new Set(x.lineas.map(l => zona(l.t)).filter(Boolean))].slice(0, 2) : [], fest = lleno && x.lineas.some(l => esFest(l.t)), sind = lleno && x.lineas.some(l => esSind(l.t));
       const wd = d.toLocaleDateString(LOC, { weekday: "short" }).replace(".", "");
-      const aria = fDia(f, true) + ": " + (lleno ? eur(x.semanal) : libre ? T("Libre") : T("Sin apuntar")) + (zs.length ? ", " + zs.map(z => nom[z]).join(", ") : "") + (fest ? ", " + T("Festivo") : "");
+      const aria = fDia(f, true) + ": " + (lleno ? eur(x.semanal) : libre ? T("Libre") : T("Sin apuntar")) + (zs.length ? ", " + zs.map(z => nom[z]).join(", ") : "") + (fest ? ", " + T("Festivo") : "") + (sind ? ", " + T("Asuntos sindicales") : "");
       return `<li><button type="button" data-ir-dia="${f}" class="${f === hoy() ? "hoy" : ""}${fest ? " fest" : ""}${lleno ? "" : " vacio"}" aria-label="${esc(aria)}">
         <span class="gan-wd">${esc(wd)}</span><span class="gan-dn">${d.getDate()}</span>
-        <span class="gan-marcas">${fest ? ESTRELLA : ""}${zs.map(z => `<i class="gan-zb z-${z}">${z === "gb" ? "GB" : ""}</i>`).join("")}</span>
+        <span class="gan-marcas">${sind ? LOGO_SIND() : ""}${fest ? ESTRELLA : ""}${zs.map(z => `<i class="gan-zb z-${z}">${z === "gb" ? "GB" : ""}</i>`).join("")}</span>
         <b>${lleno ? esc(eur(x.semanal).replace(/\s*€/, "")) : libre ? `<small>${esc(T("Libre"))}</small>` : ""}</b></button></li>`; });
     return `<ul class="gan-dias gan-tira7">${casillas.join("")}</ul>
-      <ul class="gan-ley" aria-hidden="true"><li><i class="gan-zb z-nac"></i>${esc(nom.nac)}</li><li><i class="gan-zb z-int"></i>${esc(nom.int)}</li><li><i class="gan-zb z-gb">GB</i>${esc(T("Reino Unido"))}</li><li>${ESTRELLA}${esc(T("Festivo"))}</li></ul>`;
+      <ul class="gan-ley" aria-hidden="true"><li><i class="gan-zb z-nac"></i>${esc(nom.nac)}</li><li><i class="gan-zb z-int"></i>${esc(nom.int)}</li><li><i class="gan-zb z-gb">GB</i>${esc(T("Reino Unido"))}</li><li>${ESTRELLA}${esc(T("Festivo"))}</li>${dias.some(f => c[f] && c[f].lineas.some(l => esSind(l.t))) ? `<li>${LOGO_SIND()}${esc(T("Asuntos sindicales"))}</li>` : ""}</ul>`;
   }
   function pintaSemana(c) {
     const l = DATOS.semana || lunesDe(DATOS.dia || hoy()), dias = diasDe(l), r = resumen(c, dias), w = semDe(l), esta = lunesDe(hoy());
@@ -599,7 +602,7 @@
   // v171 (petición n.º 36): «cual» = "cat" solo los km a 0 € (Km Catalunya), "pag" solo los pagados; sin nada, todos.
   const kmDe = (ds, cual) => { const ids = TARIFAS.filter(t => t.unidad === "km" && !DATOS.oculto[t.id] && (!cual || kmCat(t) === (cual === "cat"))).map(t => t.id); return Math.round(ds.reduce((s, f) => s + ids.reduce((x, id) => x + num((DATOS.dias[f] || {})[id]), 0), 0) * 100) / 100; };
   // v300 (lo pidió Lorena: «la gente no sabe qué es cada color»): leyenda fija con lo que significa cada color
-  const leyenda = () => `<ul class="gan-leyenda" aria-label="${esc(T("Qué es cada color"))}"><li class="gl-verde"><i aria-hidden="true"></i><span><b>${esc(T("Verde"))}</b> ${esc(T("lo que cobras por semanas (dietas, cargas, km pagados)"))}</span></li><li class="gl-azul"><i aria-hidden="true"></i><span><b>${esc(T("Azul"))}</b> ${esc(T("lo que va en la nómina de fin de mes"))}</span></li><li class="gl-oscuro"><i aria-hidden="true"></i><span><b>${esc(T("Oscuro"))}</b> ${esc(T("todos los km que has hecho, solo para contarlos"))}</span></li></ul>`;
+  const leyenda = () => `<ul class="gan-leyenda" aria-label="${esc(T("Qué es cada color"))}"><li class="gl-verde"><i aria-hidden="true"></i><span><b>${esc(T("Verde"))}</b> ${esc(T("lo que cobras por semanas (dietas, cargas, km pagados)"))}</span></li><li class="gl-azul"><i aria-hidden="true"></i><span><b>${esc(T("Morado"))}</b> ${esc(T("lo que va en la nómina de fin de mes"))}</span></li><li class="gl-oscuro"><i aria-hidden="true"></i><span><b>${esc(T("Oscuro"))}</b> ${esc(T("todos los km que has hecho, solo para contarlos"))}</span></li></ul>`;
   const kmTxt = (n) => n.toLocaleString(LOC, { maximumFractionDigits: 1 }) + " km";
   // v171: las cajas de kilómetros. Sin km Catalunya, como siempre (una cifra); con ellos, pagados, Catalunya y la suma.
   const kmCaja = (ds, txtTodo, txtSuma) => { const tot = kmDe(ds), cat = kmDe(ds, "cat"); if (!tot) return "";

@@ -185,9 +185,9 @@
   }
   function pintaDescanso(x) {
     const c = $("ar-desc");
-    if (!x) { c.innerHTML = `${escena(true)}<span class="ar-dial ar-sin">${dial(null)}<span class="ar-dial-in"><b class="ar-dial-ini">${esc(tr("Empieza tu jornada"))}</b></span></span><span class="ar-gtxt ar-dial-txt">${esc(tr("Apunta cuándo empiezas y te decimos cuándo descansar."))}</span>`; return; }
+    if (!x) { c.innerHTML = `${escena(estadoAhora(), "inicio")}<span class="ar-dial ar-sin">${dial(null)}<span class="ar-dial-in"><b class="ar-dial-ini">${esc(tr("Empieza tu jornada"))}</b></span></span><span class="ar-gtxt ar-dial-txt">${esc(tr("Apunta cuándo empiezas y te decimos cuándo descansar."))}</span>`; return; }
     const tarde = x.queda < 0;
-    c.innerHTML = `${escena(false)}<span class="ar-dial${tarde ? " tarde" : ""}">${dial(x)}<span class="ar-dial-in"><span class="ar-gtxt">${esc(tarde ? tr("Te has pasado") : tr("Te quedan"))}</span><b class="ar-cifra">${esc(tarde ? largo(-x.queda) : largo(x.queda))}</b></span></span>
+    c.innerHTML = `${escena(estadoAhora(), "inicio")}<span class="ar-dial${tarde ? " tarde" : ""}">${dial(x)}<span class="ar-dial-in"><span class="ar-gtxt">${esc(tarde ? tr("Te has pasado") : tr("Te quedan"))}</span><b class="ar-cifra">${esc(tarde ? largo(-x.queda) : largo(x.queda))}</b></span></span>
       <span class="ar-pie"><b>${esc(tr(tarde ? "Tenías que descansar a las" : "Descansa a las"))} ${esc(hhmm(x.lim))}</b></span>`;
     const e = $("ar-des-estado"); if (e) e.remove();
     $("ar-des").querySelector(".ar-gcab").insertAdjacentHTML("beforeend", `<span class="ar-etq ${tarde ? "mal" : "bien"}" id="ar-des-estado">${icono(tarde ? "alerta" : "check", "p")}${esc(tarde ? tr("Atención") : tr("Bien"))}</span>`);
@@ -236,11 +236,39 @@
   // Por eso cada copia lleva sus propios «id» (v287).
   let svgN = 0;
   const unico = (svg) => { const n = ++svgN; return svg.replace(/(id=['"])(ar[a-z]+)(['"])/g, `$1$2-${n}$3`).replace(/url\(#(ar[a-z]+)\)/g, `url(#$1-${n})`); };
-  function escena(parado) {
-    const CAMION = unico(CAMION0), GAS = unico(GAS0);
-    if (parado) return `<span class="esc esc-noche" aria-hidden="true"><span class="esc-estrellas"></span>${GAS}<span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-quieto">${CAMION}</span></span>`;
-    const h = new Date().getHours(), noche = h >= 21 || h < 7;
-    return `<span class="esc ${noche ? "esc-noche esc-vuela" : "esc-dia"}" aria-hidden="true">${noche ? `<span class="esc-estrellas"></span><span class="esc-luna"></span>` : `<span class="esc-sol"></span>`}<span class="esc-lejos"><svg viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M0 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z"/></svg></span><span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-rueda">${CAMION}</span></span>`;
+  // v302 (Lorena: «que coincida con lo que haces»): la escena sigue lo que estás haciendo. Manda el Registro (la actividad abierta);
+  // si no hay, Mis descansos: con jornada en marcha, conduciendo; sin jornada, de noche durmiendo en un aparcamiento y de día en la gasolinera.
+  //  conduce · carretera (de noche, con las luces largas) | carga · en el muelle, la carretilla mete y saca palés | espera · disponibilidad,
+  //  parado con los intermitentes | duerme · aparcamiento, entra marcha atrás (solo cuando cambia), apaga las luces, cortina y «zzz».
+  // Los extras del camión (faros, intermitentes, luz de marcha atrás, cortina, puertas abiertas) van dentro del dibujo y se encienden por CSS.
+  const EXTRAS = `<defs><linearGradient id='arh' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#fff6c8' stop-opacity='.75'/><stop offset='1' stop-color='#fff6c8' stop-opacity='0'/></linearGradient></defs><path class='c-haz' d='M90 42l86-14v38l-86-18z' fill='url(#arh)'/><rect class='c-faro' x='86.5' y='42' width='4' height='3.2' rx='1' fill='#fff6c8'/><path class='c-cortina' d='M62 9.5h21.5c1.3 0 2.2.7 2.5 2l2.2 15.5H62z' fill='#33437a'/><path class='c-cortina' d='M67 10v17M72 10v17M77 10v17M82 10v17' stroke='#26335f' stroke-width='1.2'/><g class='c-puertas'><rect x='-80' y='8' width='3' height='40' fill='#0d1a3a'/><path d='M-80 8l-6 3v36l6 1z' fill='#2a56b8'/></g><rect class='c-inter' x='86.6' y='48.2' width='3.6' height='2.2' rx='.8' fill='#ffb300'/><rect class='c-inter' x='-81' y='40.5' width='4' height='5' rx='.8' fill='#ffb300'/><rect class='c-atras' x='-82' y='34' width='3' height='4' rx='.8' fill='#ffffff'/></svg>`;
+  const CAMIONX = CAMION0.replace("</svg>", EXTRAS);
+  const CARRETILLA = `<svg viewBox='0 0 64 46' aria-hidden='true' focusable='false'><rect x='45' y='2' width='3.2' height='38' fill='#2b3340'/><rect x='49' y='2' width='2.4' height='38' fill='#3b4552'/><g class='c-pale'><rect x='50' y='28' width='14' height='2.6' fill='#c79a5b'/><rect x='51' y='31' width='3' height='2' fill='#a57a43'/><rect x='59' y='31' width='3' height='2' fill='#a57a43'/><rect x='50.5' y='18' width='13' height='10' rx='.8' fill='#c48a4f'/><rect x='50.5' y='8' width='13' height='10' rx='.8' fill='#d09a5e'/><path d='M57 8v5M57 18v5' stroke='#a86f37' stroke-width='1.6'/></g><rect x='50' y='37' width='14' height='2.2' fill='#3b4552'/><path d='M8 22h30l6 6v12H6V26z' fill='#f07f1a'/><path d='M12 4h22l4 18H12z' fill='none' stroke='#2b3340' stroke-width='2.6' stroke-linejoin='round'/><rect x='18' y='14' width='9' height='8' rx='2' fill='#2b3340'/><path d='M30 16l6-5' stroke='#2b3340' stroke-width='2' stroke-linecap='round'/><rect x='2' y='22' width='9' height='12' rx='2' fill='#c9620f'/><circle cx='14' cy='39' r='6.5' fill='#1a1f27'/><circle cx='14' cy='39' r='2.6' fill='#9aa3ad'/><circle cx='37' cy='39' r='6.5' fill='#1a1f27'/><circle cx='37' cy='39' r='2.6' fill='#9aa3ad'/></svg>`;
+  const NOCHE = () => { const h = new Date().getHours(); return h >= 21 || h < 7; };
+  const ESC_ULT = {}; // última escena pintada en cada sitio: la entrada marcha atrás solo se ve cuando cambia
+  function estadoAhora() {
+    const reg = leeJSON("ccoo-registro");
+    const log = reg && Array.isArray(reg.log) ? reg.log.filter(x => x && x.k && Number.isFinite(x.s)).sort((a, b) => a.s - b.s) : [];
+    const u = log[log.length - 1];
+    if (u && Date.now() - u.s < 16 * H) {
+      if (u.k === "c") return "conduce";
+      if (u.k === "ca" || u.k === "de" || u.k === "o") return "carga";
+      if (u.k === "d") return "espera";
+      if (u.k === "r") return "duerme";
+    }
+    return descanso() ? "conduce" : NOCHE() ? "duerme" : "gasolinera";
+  }
+  function escena(modo, sitio) {
+    const CAMION = unico(CAMIONX), noche = NOCHE(), llega = sitio && ESC_ULT[sitio] && ESC_ULT[sitio] !== modo;
+    if (sitio) ESC_ULT[sitio] = modo;
+    const cielo = noche ? `<span class="esc-estrellas"></span><span class="esc-luna"></span>` : `<span class="esc-sol"></span>`;
+    const base = noche ? "esc-noche" : "esc-dia";
+    const cam = (extra) => `<span class="esc-camion ${extra}">${CAMION}</span>`;
+    if (modo === "gasolinera") return `<span class="esc esc-noche esc-m-gas" aria-hidden="true"><span class="esc-estrellas"></span>${unico(GAS0)}<span class="esc-suelo"><i class="esc-linea"></i></span>${cam("esc-quieto")}</span>`;
+    if (modo === "carga") return `<span class="esc ${base} esc-m-carga" aria-hidden="true">${cielo}<span class="esc-nave"><i></i></span><span class="esc-suelo"></span><span class="esc-muelle"></span><span class="esc-carretilla">${CARRETILLA}</span>${cam("esc-quieto")}</span>`;
+    if (modo === "espera") return `<span class="esc ${base} esc-m-espera" aria-hidden="true">${cielo}<span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-quieto">${CAMION}<i class="esc-guino g-del"></i><i class="esc-guino g-tra"></i></span></span>`;
+    if (modo === "duerme") return `<span class="esc ${base} esc-m-duerme${llega ? " esc-llega" : ""}" aria-hidden="true">${cielo}<span class="esc-p"><b>P</b></span><span class="esc-suelo esc-plazas"></span>${cam("esc-quieto")}<span class="esc-zzz"><i>z</i><i>z</i><i>Z</i></span></span>`;
+    return `<span class="esc ${noche ? "esc-noche esc-vuela" : "esc-dia"} esc-m-conduce" aria-hidden="true">${cielo}<span class="esc-lejos"><svg viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M0 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z"/></svg></span><span class="esc-suelo"><i class="esc-linea"></i></span>${cam("esc-rueda")}</span>`;
   }
   let cuentaFrame = 0;
   const numDe = (t) => { const n = parseFloat(String(t).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return Number.isFinite(n) ? n : 0; };
@@ -264,7 +292,7 @@
     const nKm = (n) => Math.round(n).toLocaleString(loc);
     const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${d.v ? "" : " ar-sin"}" style="--h:${Math.max(.1, d.v / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span></i>`; }).join("");
     // los kilómetros de hoy, a la vista: una carretera con el camión; el camión avanza según los km (tope 800 km, solo para el dibujo)
-    const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" style="--km:${Math.min(1, g.kmHoy / 800).toFixed(2)}">${escena(!g.kmHoy)}<span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><span>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</span></span></span>`;
+    const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" style="--km:${Math.min(1, g.kmHoy / 800).toFixed(2)}">${escena(g.kmHoy ? estadoAhora() : (estadoAhora() === "conduce" ? "gasolinera" : estadoAhora()), "incentivos")}<span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><span>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</span></span></span>`;
     c.innerHTML = `<span class="ar-sello" aria-hidden="true"><b>Calsina</b><b>Carré</b></span><span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>
       <span class="ar-corte" aria-hidden="true"></span>
       ${ruta}
@@ -287,7 +315,7 @@
     return ["#restricciones", "Siguiente paso: mira si hay prohibiciones en tu ruta"];
   }
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
-  function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(!descanso())}</span>`; }
+  function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }
   function pintaInicio() {
     pintaDescEscena();
     try {

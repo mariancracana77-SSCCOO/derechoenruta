@@ -955,7 +955,7 @@ body.ar .gan-fila.gan-km-cat, body.ar .gan-fila.gan-km-cat.con { border-left: 0;
    v285d · la escena del camión: en carretera (km de hoy, jornada en marcha) o parado en la gasolinera (sin jornada, sin km)
    Todo dibujado en el propio bloque, sin cajas negras. El movimiento solo corre si no se pidió «reducir movimiento».
    ===================================================================================================== */
-.esc { position: relative; display: block; width: 100%; height: 92px; border-radius: 10px; overflow: hidden; isolation: isolate; }
+.esc { container-type: inline-size; position: relative; display: block; width: 100%; height: 92px; border-radius: 10px; overflow: hidden; isolation: isolate; }
 .esc-dia { background: linear-gradient(180deg, #7fc4f0 0%, #d6edf9 70%, #f4fafd 100%); }
 .esc-noche { background: linear-gradient(180deg, #0b2b4e 0%, #03172d 100%); }
 .esc-sol { position: absolute; right: 22px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .45); }
@@ -2096,3 +2096,96 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2 button > .icono:first-child { col
 body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button .ar-plega { display: none; }
 :root[data-theme="dark"] #v-ganancias .gan-leyenda .gl-oscuro i { background: #0b0d10; border-color: #c7ccd3; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-ganancias .gan-leyenda .gl-oscuro i { background: #0b0d10; border-color: #c7ccd3; } }
+
+/* =====================================================================================================
+   v302 · la escena del camión sigue lo que estás haciendo (Registro o Mis descansos)
+   conduce: carretera (de noche, luces largas) · carga: muelle con la carretilla · espera: intermitentes ·
+   duerme: aparcamiento, entra marcha atrás, apaga las luces, cortina y «zzz».
+   Solo transform y opacity. Con «reducir movimiento», todo quieto: se ve el estado, sin moverse.
+   ===================================================================================================== */
+.esc-camion svg { overflow: visible; }
+.esc .c-haz, .esc .c-faro, .esc .c-cortina, .esc .c-puertas, .esc .c-inter, .esc .c-atras { opacity: 0; }
+/* conduciendo de noche: faros encendidos */
+.esc-m-conduce.esc-noche .c-haz, .esc-m-conduce.esc-noche .c-faro { opacity: 1; }
+/* carga y descarga: nave con la persiana, muelle, puertas de atrás abiertas y la carretilla yendo y viniendo */
+.esc-m-carga .esc-camion { left: auto; right: 6px; }
+.esc-m-carga .c-puertas { opacity: 1; }
+.esc-nave { position: absolute; left: 0; bottom: 26px; width: 34%; max-width: 120px; height: 58px; display: block; background: #c9d2de; border-top: 6px solid #8e9bad; }
+.esc-nave i { position: absolute; left: 18%; right: 18%; bottom: 0; height: 36px; display: block; background: repeating-linear-gradient(180deg, #6d7a8c 0 3px, #5b6779 3px 6px); }
+.esc-noche .esc-nave { background: #263246; border-top-color: #3a4a63; }
+.esc-noche .esc-nave i { background: repeating-linear-gradient(180deg, #ffe7a3 0 3px, #f0cf78 3px 6px); }
+.esc-muelle { position: absolute; left: 0; bottom: 20px; width: 34%; max-width: 120px; height: 6px; display: block; background: #f2b705; background-image: repeating-linear-gradient(135deg, #f2b705 0 6px, #1b1f27 6px 12px); }
+.esc-carretilla { position: absolute; left: 10%; bottom: 22px; width: 46px; height: 33px; display: block; }
+.esc-carretilla svg { display: block; width: 100%; height: 100%; }
+/* esperando (disponibilidad): intermitentes */
+.esc-m-espera .c-inter { opacity: 1; }
+/* durmiendo: letrero P, plazas pintadas, cortina echada, luces apagadas y zzz */
+.esc-p { position: absolute; left: 10px; bottom: 26px; width: 4px; height: 50px; display: block; background: #9aa5b5; }
+.esc-p b { position: absolute; left: -10px; top: -4px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px; background: #1565c0; color: #fff; font: 800 1rem/1 var(--fa, sans-serif); border: 2px solid #fff; }
+.esc-plazas { background: #3a4252 repeating-linear-gradient(90deg, transparent 0 58px, rgba(255, 255, 255, .75) 58px 61px); }
+.esc-noche .esc-plazas { background-color: #131a26; }
+.esc-m-duerme .esc-camion { left: 30px; }
+.esc-m-duerme .c-cortina { opacity: 1; }
+.esc-m-duerme.esc-noche .esc-camion { filter: brightness(.78); }
+.esc-zzz { position: absolute; left: 150px; top: 6px; display: block; width: 40px; height: 40px; color: #fff; font: 800 1.125rem/1 var(--fa, sans-serif); }
+.esc-dia .esc-zzz { color: #12306f; }
+.esc-zzz i { position: absolute; font-style: normal; }
+.esc-zzz i:nth-child(1) { left: 0; top: 24px; font-size: .8rem; }
+.esc-zzz i:nth-child(2) { left: 11px; top: 12px; font-size: 1rem; }
+.esc-zzz i:nth-child(3) { left: 24px; top: 0; font-size: 1.25rem; }
+@keyframes escCarretilla { 0%, 8% { transform: translateX(0); } 42%, 52% { transform: translateX(max(20px, calc(90cqw - 190px))); } 88%, 100% { transform: translateX(0); } }
+@keyframes escPale { 0%, 44% { opacity: 1; } 46%, 92% { opacity: 0; } 96%, 100% { opacity: 1; } }
+@keyframes escParpadeo { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
+@keyframes escZ { 0% { opacity: 0; transform: translate(0, 6px) scale(.9); } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -10px) scale(1); } }
+@keyframes escAtras { from { transform: translateX(150px); } to { transform: translateX(0); } }
+@keyframes escApaga { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes escEcha { 0%, 75% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes escAparece { 0%, 85% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .esc-m-carga .esc-carretilla { animation: escCarretilla 5s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+  .esc-m-carga .c-pale { animation: escPale 5s linear infinite; }
+  .esc-m-espera .c-inter { animation: escParpadeo 1s steps(1, end) infinite; }
+  .esc-m-duerme .esc-zzz i { opacity: 0; animation: escZ 3s ease-out infinite; }
+  .esc-m-duerme .esc-zzz i:nth-child(2) { animation-delay: 1s; }
+  .esc-m-duerme .esc-zzz i:nth-child(3) { animation-delay: 2s; }
+  /* al pasar a dormir: entra marcha atrás (luz blanca), se apagan los faros, echa la cortina y empiezan los zzz */
+  .esc-llega .esc-camion { animation: escAtras 2s cubic-bezier(0.77, 0, 0.175, 1) both; }
+  .esc-llega .c-atras { animation: escApaga 2.2s linear both; }
+  .esc-llega .c-haz, .esc-llega .c-faro { animation: escApaga 2.8s linear both; }
+  .esc-llega .c-cortina { animation: escEcha 3.2s linear both; }
+  .esc-llega .esc-zzz { animation: escAparece 3.4s linear both; }
+}
+/* quieto: la carretilla a medio camino con su palé, y los zzz a la vista */
+@media (prefers-reduced-motion: reduce) { .esc-m-carga .esc-carretilla { transform: translateX(30px); } }
+/* v302: el logo de CCOO en Mis incentivos cuando hay asuntos sindicales (tira de 7 días, filas del día y desglose) */
+.gan-lc { width: 18px; height: 18px; border-radius: 50%; vertical-align: -4px; margin-right: 5px; background: #fff; flex: none; }
+.gan-tira7 .gan-marcas .gan-lc { width: 20px; height: 20px; margin: 0; }
+.gan-ley .gan-lc { width: 16px; height: 16px; }
+.esc-m-espera .c-inter { filter: drop-shadow(0 0 3px #ffb300) drop-shadow(0 0 6px #ffb300); }
+.esc-zzz { font-size: 1.5rem; left: 148px; top: 2px; width: 56px; height: 48px; text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.esc-zzz i:nth-child(1) { font-size: 1rem; top: 30px; }
+.esc-zzz i:nth-child(2) { font-size: 1.3rem; left: 14px; top: 15px; }
+.esc-zzz i:nth-child(3) { font-size: 1.7rem; left: 30px; top: 0; }
+/* v302: idioma del vídeo de cada apartado, justo debajo de «Ver el vídeo» */
+body.ar .tut-ver { margin-bottom: 6px; }
+body.ar .tut-ver-idi { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+body.ar .tut-ver-idi-t { display: flex; align-items: center; gap: 6px; width: 100%; color: var(--ink2, var(--ink)); font-size: .9375rem; font-weight: 700; }
+body.ar .tut-ver-idi button { min-height: 44px; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 1rem/1 var(--fa); cursor: pointer; }
+body.ar .tut-ver-idi button[aria-pressed="true"] { border-color: var(--c-inc); background: var(--c-inc); color: #fff; }
+:root[data-theme="dark"] body.ar .tut-ver-idi button[aria-pressed="true"] { border-color: #8ab4f8; background: #8ab4f8; color: #0b1e3c; }
+body.ar .tut-ver-idi button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ar #v-descansos > .tut-ver-idi, .ar #v-ganancias > .tut-ver-idi { order: 2; }
+
+/* v302 (Lorena: «lo azul de nómina se puede confundir con el azul de la app: nómina en morado clarito, como los euros de 500») */
+body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte, .gd-billete-azul { color: #2a0f47; border-color: #6b3fa0;
+  background: url("billete-euro-morado.svg") right center / auto 100% no-repeat, url("billete-onda-morado.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #f4eefb, #dccaf0); box-shadow: inset 0 0 0 3px rgba(244, 238, 251, .9); }
+body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina b, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte b { color: #4a1f7a; }
+body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte small { color: #2a0f47; }
+#v-ganancias .gan-leyenda .gl-azul i { background: linear-gradient(90deg, #f4eefb, #dccaf0); border-color: #6b3fa0; }
+/* v302: los intermitentes de la espera, grandes y con brillo (los del dibujo son muy pequeños para verlos) */
+.esc-guino { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #ffb300; box-shadow: 0 0 0 3px rgba(255, 179, 0, .35), 0 0 12px 4px rgba(255, 179, 0, .75); }
+.esc-guino.g-del { left: 125px; top: 33px; }
+.esc-guino.g-tra { left: -2px; top: 28px; }
+@media (prefers-reduced-motion: no-preference) { .esc-guino { animation: escParpadeo 1s steps(1, end) infinite; } }
+.esc-zzz { top: -6px; left: 152px; }
+.esc-dia .esc-zzz { color: #12306f; text-shadow: 0 0 6px rgba(255, 255, 255, .9); }
