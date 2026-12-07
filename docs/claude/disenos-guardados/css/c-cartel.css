@@ -1,0 +1,186 @@
+/* =====================================================================================================
+   Aspecto «Cartel»: señalización de carretera, bien hecha. Solo CSS; se carga después de accion.css.
+   Cada zona es un panel de señal con su filete blanco metido (un solo borde interior) y su forma:
+   incentivos = panel de autopista (azul, grande), descansos = área de descanso (morado, redondo, con regleta de horas),
+   aparcamientos = señal de parking (petróleo, con la P cuadrada), atajos = señales de servicio (verde).
+   El amarillo de señal #ffc800 es solo para lo que hay que hacer ahora (el botón y nada más); el «siguiente paso»
+   es un panel de mensaje variable (negro con letras ámbar), como los de la autopista.
+   ===================================================================================================== */
+
+:root {
+  --k-bg: #e7ecf2; --k-surf: #ffffff; --k-ink: #0b1e3c; --k-ink2: #3d4f6e; --k-line: #c4cedb;
+  --sg-inc: #0e5fae; --sg-des: #5b4bc4; --sg-apc: #0a5f7e; --sg-ser: #0c6b59;
+  --sg-fil: #fff; --sg-fil-w: 2px; --sg-fil-i: 6px;
+  --sg-vms: #0a0c0f; --sg-vms-b: #0a0c0f;
+  --sg-brillo: transparent;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --k-bg: #0b0d10; --k-surf: #15181d; --k-ink: #eef2f8; --k-ink2: #b4bdca; --k-line: #2a3039;
+  --sg-inc: #0f4c8c; --sg-des: #4a3fa8; --sg-apc: #0b5470; --sg-ser: #0c6b59;
+  --sg-fil: rgba(255, 255, 255, .82); --sg-fil-w: 1.5px; --sg-fil-i: 5px;
+  --sg-vms: #000; --sg-vms-b: #4a5059;
+  --sg-brillo: linear-gradient(180deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, 0) 42%);
+} }
+:root[data-theme="dark"] {
+  --k-bg: #0b0d10; --k-surf: #15181d; --k-ink: #eef2f8; --k-ink2: #b4bdca; --k-line: #2a3039;
+  --sg-inc: #0f4c8c; --sg-des: #4a3fa8; --sg-apc: #0b5470; --sg-ser: #0c6b59;
+  --sg-fil: rgba(255, 255, 255, .82); --sg-fil-w: 1.5px; --sg-fil-i: 5px;
+  --sg-vms: #000; --sg-vms-b: #4a5059;
+  --sg-brillo: linear-gradient(180deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, 0) 42%);
+}
+body.ar { -webkit-tap-highlight-color: transparent; }
+body.ar .ar-inicio a, body.ar .ar-inicio button, body.ar .ar-nav a { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.ar .ar-inicio { gap: 14px; container-type: inline-size; }
+
+/* ---------- Marca y mandos ---------- */
+body.ar .ar-logo { width: 46px; height: 46px; border-radius: 9px; background: var(--k-ink); color: var(--k-bg); font: 700 1.3rem/1 var(--fc); letter-spacing: .06em; padding-left: .06em;
+  box-shadow: inset 0 0 0 3px var(--k-ink), inset 0 0 0 5px var(--k-bg); }
+body.ar .ar-marca { flex-wrap: wrap; row-gap: 8px; }
+body.ar .ar-marca b { flex: 1 1 6.5rem; font: 700 1.5rem/.95 var(--fc); letter-spacing: .005em; hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
+body.ar .ar-ctl { margin-left: auto; }
+body.ar .ar-btn, body.ar .ar-btn-aa { border-width: 2px; border-radius: 9px; font-family: var(--fc); font-weight: 700; }
+body.ar .ar-btn-aa { font-size: 1.25rem; }
+body.ar .ar-btn-aa small { font-family: var(--fa); }
+
+/* ---------- Siguiente paso: panel de mensaje variable ---------- */
+body.ar .ar-paso { position: relative; gap: 12px; min-height: 60px; padding: 10px 16px 10px 14px; border-radius: 9px; background-color: var(--sg-vms); color: #ffc800;
+  background-image: radial-gradient(circle, rgba(255, 200, 0, .13) 0 1px, transparent 1.4px); background-size: 4px 4px;
+  box-shadow: 0 0 0 2px var(--sg-vms-b); font: 700 1.3125rem/1.12 var(--fc); letter-spacing: .01em; text-shadow: 0 0 8px rgba(255, 200, 0, .35); }
+body.ar .ar-paso .icono { flex: none; width: 28px; height: 28px; color: #ffc800; }
+body.ar .ar-paso.sin-red { background-color: transparent; background-image: none; box-shadow: none; border: 2px dashed var(--k-line); color: var(--k-ink); text-shadow: none; }
+body.ar .ar-paso.sin-red .icono { color: var(--k-ink2); }
+body.ar .ar-paso:focus-visible { outline: 3px solid var(--hi); outline-offset: 3px; }
+
+/* ---------- Panel de señal: filete blanco metido, un solo borde interior ---------- */
+body.ar .ar-grande { --rp: 14px; border-radius: var(--rp); isolation: isolate; box-shadow: none; border: 0; transition: transform .18s var(--e); }
+body.ar .ar-grande::before { content: ""; position: absolute; z-index: -1; inset: var(--sg-fil-i); border: var(--sg-fil-w) solid var(--sg-fil); border-radius: calc(var(--rp) - var(--sg-fil-i) + 2px); pointer-events: none; }
+body.ar .ar-grande::after { content: none; }
+body.ar .ar-grande, body.ar .ar-grande .ar-gtxt, body.ar .ar-grande .ar-gsub { color: #fff; }
+body.ar .ar-grande:active { transform: scale(.985); }
+body.ar .ar-gcab b { font: 700 1.625rem/1 var(--fc); letter-spacing: .005em; }
+body.ar .ar-gic { border-radius: 7px; }
+body.ar .ar-gtxt, body.ar .ar-gsub { font-family: var(--fa); }
+body.ar .ar-grande:focus-visible { outline: 3px solid var(--hi); outline-offset: 4px; }
+
+/* ---------- Mis incentivos: el gran panel de la señal ---------- */
+body.ar .ar-inicio .ar-inc { --rp: 16px; container-type: inline-size; padding: 22px 24px 24px; gap: 8px; background-color: var(--sg-inc); background-image: var(--sg-brillo); }
+body.ar .ar-inc .ar-gcab { gap: 12px; }
+body.ar .ar-inc .ar-gic { width: 46px; height: 46px; background: #fff; color: var(--sg-inc); border-radius: 7px; }
+body.ar .ar-inc .ar-gic .icono { width: 30px; height: 30px; }
+body.ar .ar-inc .ar-gcab b { font-size: 1.75rem; }
+body.ar .ar-inc .ar-gcab > .icono { width: 26px; height: 26px; color: #fff; }
+body.ar .ar-inc .ar-gdato { gap: 0; }
+body.ar .ar-inc .ar-gtxt { margin-top: 10px; font: 500 1.0625rem/1.25 var(--fa); color: #fff; }
+body.ar .ar-inc .ar-cifra { font: 700 min(7.5rem, 25cqw)/.84 var(--fc); letter-spacing: -.005em; margin: 2px 0 20px -.03em; white-space: nowrap; }
+
+/* regleta de hitos: una barra por día sobre la «calzada» */
+body.ar .ar-inc .ar-barras { position: relative; gap: 7px; --bh: 80px; height: var(--bh); padding-top: 0; margin-bottom: 30px; border-bottom: 3px solid #fff; }
+body.ar .ar-barras i { box-sizing: border-box; padding: 0; min-width: 0; height: calc(var(--h) * (var(--bh, 80px) - 18px) + 10px); border-radius: 3px 3px 0 0; background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .92); }
+body.ar .ar-barras i.hoy { background: #ffc800; box-shadow: none; }
+body.ar .ar-barras i.vacio { padding: 0; background: transparent; box-shadow: none; border: 2px dashed rgba(255, 255, 255, .6); border-bottom: 0; }
+body.ar .ar-barras i span { margin-top: 9px; font: 700 .9375rem/1 var(--fc); color: #fff; }
+body.ar .ar-barras i.hoy span { color: #ffdf5e; }
+/* tres cifras: como la tabla de distancias del panel, separadas por filetes */
+body.ar .ar-inc .ar-recibo { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0; padding: 0; background: none; color: #fff; border-radius: 0; margin-bottom: 4px; }
+body.ar .ar-inc .ar-recibo > span { padding: 0 8px 0 12px; border-left: 1px solid rgba(255, 255, 255, .55); min-width: 0; }
+body.ar .ar-inc .ar-recibo > span:first-child { padding-left: 0; border-left: 0; }
+body.ar .ar-inc .ar-recibo b { font: 700 min(1.625rem, 8.2cqw)/1 var(--fc); color: #fff; white-space: nowrap; }
+body.ar .ar-inc .ar-recibo small { display: block; margin-top: 3px; font: 500 .875rem/1.15 var(--fa); color: #fff; opacity: .94; }
+
+/* el botón: un cartel amarillo con su filete */
+body.ar .ar-cta { position: relative; min-height: 60px; padding: 0 56px 0 20px; border-radius: 10px; background-color: #ffc800; color: #0b1e3c;
+  font: 700 1.625rem/1 var(--fc); letter-spacing: .03em; text-transform: uppercase; text-align: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1e3c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 20px center; background-size: 26px 26px; transition: transform .14s var(--e); }
+body.ar .ar-cta::before { content: ""; position: absolute; inset: 4px; border: 2px solid #0b1e3c; border-radius: 7px; pointer-events: none; }
+body.ar .ar-grande:active .ar-cta { transform: translateY(1px) scale(.99); }
+body.ar .ar-cta-peq { min-height: 52px; font-size: 1.4375rem; padding-right: 50px; background-size: 22px 22px; background-position: right 16px center; }
+
+/* sin nada apuntado: el paso a paso, como una ruta con sus escudos */
+body.ar .ar-inc .ar-pasos { position: relative; gap: 0; margin: 10px 0 18px; }
+body.ar .ar-pasos li { position: relative; gap: 14px; min-height: 62px; padding: 4px 0; border-radius: 0; background: none; font: 700 1.1875rem/1.2 var(--fa); color: #fff; }
+body.ar .ar-pasos li:not(:last-child)::after { content: ""; position: absolute; left: 20px; top: calc(50% + 24px); height: calc(100% - 28px); border-left: 3px dotted rgba(255, 255, 255, .75); }
+body.ar .ar-pasos li b { width: 42px; height: 42px; border-radius: 7px; background: #fff; color: var(--sg-inc); font: 700 1.75rem/1 var(--fc); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px var(--sg-inc); position: relative; z-index: 1; }
+body.ar .ar-inc .ar-pasos + .ar-cta { margin-top: 2px; }
+body.ar .ar-cta.pulso::after { border: 2px solid #fff; }
+
+/* ---------- Mis descansos: área de descanso (redonda, con regleta de horas) ---------- */
+body.ar .ar-inicio .ar-des { --rp: 38px; padding: 20px 26px 20px 24px; gap: 8px; background-color: var(--sg-des); background-image: var(--sg-brillo); overflow: hidden; }
+body.ar .ar-des .ar-gcab { gap: 12px; }
+body.ar .ar-des .ar-gic { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--sg-des); }
+body.ar .ar-des .ar-gic .icono { width: 26px; height: 26px; }
+body.ar .ar-des .ar-gcab b { font-size: 1.5rem; font-weight: 700; }
+body.ar .ar-des .ar-gtxt { color: #fff; font: 500 1.0625rem/1.3 var(--fa); }
+body.ar .ar-des .ar-dfila { align-items: baseline; gap: 4px 14px; }
+body.ar .ar-des .ar-cifra { width: auto; font: 700 4.25rem/.9 var(--fc); letter-spacing: 0; }
+body.ar .ar-des .ar-etq { padding: 4px 10px 4px 6px; border-radius: 5px; background: #fff; color: #11602f; font: 700 .9375rem/1 var(--fa); }
+body.ar .ar-des .ar-etq.mal { background: #fff; color: #a11d13; }
+body.ar .ar-des .ar-prog { height: 22px; margin-top: 4px; border-radius: 0; background: rgba(0, 0, 0, .34); overflow: visible;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc(100% / 12) 100% repeat-x; mask: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc(100% / 12) 100% repeat-x; }
+body.ar .ar-des .ar-prog i { border-radius: 0; background: #fff; }
+body.ar .ar-des .ar-prog.pronto i { background: #ffc266; } body.ar .ar-des .ar-prog.mal i { background: #ffb0a6; }
+body.ar .ar-des .ar-pie { font: 600 1.0625rem/1.1 var(--fc); letter-spacing: .01em; color: #fff; }
+body.ar .ar-des .ar-pie b { font-weight: 700; font-size: 1.1875rem; }
+
+/* ---------- Aparcamientos: señal de parking con la P cuadrada ---------- */
+body.ar .ar-inicio .ar-apc { --rp: 9px; flex-direction: row; align-items: center; gap: 14px; padding: 16px 18px 16px 16px; background-color: var(--sg-apc); background-image: var(--sg-brillo); border: 0; }
+body.ar .ar-apc .ar-gic { width: 54px; height: 54px; border-radius: 7px; background: #fff; color: var(--sg-apc); border: 0; outline: 0; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--sg-apc); }
+body.ar .ar-apc .ar-gic .icono { width: 36px; height: 36px; }
+body.ar .ar-apc .ar-apc-t { font: 700 1.5rem/1 var(--fc); letter-spacing: .005em; color: #fff; text-wrap: balance; }
+body.ar .ar-apc .ar-gsub { margin-top: 4px; font: 400 1rem/1.25 var(--fa); color: #fff; }
+body.ar .ar-apc > .icono { width: 24px; height: 24px; color: #fff; }
+body.ar .ar-inicio .ar-apc.sin-red { border: 0; background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .0) 0 10px, rgba(255, 255, 255, .06) 10px 20px); }
+
+/* ---------- Atajos: señales de servicio, pequeñas y calladas ---------- */
+body.ar .ar-atajos { gap: 6px; border: 0; margin-top: 4px; padding-top: 16px; background: repeating-linear-gradient(90deg, var(--k-ink2) 0 14px, transparent 14px 26px) top / 100% 3px no-repeat; }
+body.ar .ar-atajos a { background: none; box-shadow: none; border: 0; min-height: 88px; padding: 0 2px; gap: 8px; justify-content: flex-start; font: 600 .9375rem/1.15 var(--fa); color: var(--k-ink); }
+body.ar .ar-atajos a:first-child { border: 0; }
+body.ar .ar-atajos a .icono, body.ar .ar-atajos a:last-child .icono, body.ar .ar-atajos a:nth-child(2) .icono {
+  box-sizing: content-box; width: 28px; height: 28px; padding: 8px; border-radius: 8px; background: var(--sg-ser); color: #fff;
+  box-shadow: inset 0 0 0 2px var(--sg-ser), inset 0 0 0 3.5px rgba(255, 255, 255, .9); }
+body.ar .ar-atajos a:active .icono { transform: scale(.94); }
+body.ar .ar-atajos a .icono { transition: transform .14s var(--e); }
+body.ar .ar-atajos a.sin-red { color: var(--k-ink2); }
+body.ar .ar-atajos a:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; border-radius: 10px; }
+
+/* ---------- Guía: una fila tranquila ---------- */
+body.ar .ar-guia { margin: 2px 0 0; padding: 6px 4px; min-height: 60px; border: 0; border-radius: 10px; background: none; }
+body.ar .ar-guia > span:first-child { width: 44px; height: 44px; border-radius: 8px; background: none; color: var(--k-ink); box-shadow: inset 0 0 0 2px var(--k-ink); }
+body.ar .ar-guia b { font: 700 1.3125rem/1 var(--fc); letter-spacing: .01em; color: var(--k-ink); }
+body.ar .ar-guia small { font: 400 .9375rem/1.2 var(--fa); color: var(--k-ink2); }
+body.ar .ar-guia > span:last-child .icono, body.ar .ar-guia > .icono, body.ar .ar-guia > span:first-child .icono { color: var(--k-ink); }
+
+/* ---------- Barra de abajo: el euro, panel azul elevado ---------- */
+@media (max-width: 999px) {
+  body.ar .ar-nav { background: var(--k-surf); border-top: 0; padding-top: 12px; box-shadow: 0 -1px 0 var(--k-line);
+    background-image: repeating-linear-gradient(90deg, var(--k-ink2) 0 14px, transparent 14px 26px); background-size: 100% 3px; background-repeat: no-repeat; background-position: top; }
+  body.ar .ar-nav > a { font: 600 .875rem/1.1 var(--fa); gap: 4px; }
+  body.ar .ar-nav > a .icono { padding: 5px 14px; border-radius: 8px; }
+  body.ar .ar-nav > a.on { color: var(--k-ink); font-weight: 800; }
+  body.ar .ar-nav > a.on .icono { background: var(--k-ink); color: var(--k-surf); }
+  body.ar .ar-nav > a.ar-nav-inc { color: var(--k-ink); }
+  body.ar .ar-nav > a.ar-nav-inc .icono { width: 28px; height: 28px; padding: 13px; margin: 0 0 -20px; transform: translateY(-20px); border-radius: 12px; background: var(--sg-inc); color: #fff; border: 0;
+    box-shadow: inset 0 0 0 3px var(--sg-inc), inset 0 0 0 5px #fff, 0 0 0 4px var(--k-surf), 0 8px 16px -6px rgba(11, 30, 60, .55); }
+  body.ar .ar-nav > a.ar-nav-inc.on .icono { background: var(--sg-inc); color: #fff; }
+}
+
+/* ---------- Ordenador ---------- */
+@media (min-width: 1000px) {
+  body.ar .ar-inicio .ar-inc { padding: 34px 34px 36px; justify-content: space-between; gap: 22px; }
+  body.ar .ar-inc .ar-cifra { font-size: min(8.5rem, 26cqw); }
+  body.ar .ar-inc .ar-gdato { flex: 1; justify-content: flex-start; }
+  body.ar .ar-inc .ar-barras { --bh: clamp(130px, 30vh, 300px); margin-top: auto; }
+  body.ar .ar-web h2 { font-family: var(--fc); font-weight: 700; letter-spacing: -.01em; font-size: 5.4rem; line-height: .92; max-width: 18ch; }
+}
+
+/* ---------- Movimiento: solo transform y opacidad; sin él, todo queda quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.ar .ar-grande, body.ar .ar-cta, body.ar .ar-atajos a .icono { transition: none; }
+}
+
+/* con letra muy grande (o pantalla muy estrecha) los atajos pasan a una lista, para que ninguna palabra se parta */
+@container (max-width: 20.5em) {
+  body.ar .ar-atajos { grid-template-columns: 1fr; gap: 0; }
+  body.ar .ar-atajos a { flex-direction: row; justify-content: flex-start; min-height: 64px; gap: 14px; padding: 6px 4px; text-align: left; hyphens: none; -webkit-hyphens: none; }
+  body.ar .ar-atajos a + a { border-top: 1px solid var(--k-line); }
+}

@@ -1,0 +1,220 @@
+/* ===== Aspecto A · «Cuadro de mandos / tacógrafo» (solo CSS, va después de accion.css) =====
+   Idea: los tres bloques del Inicio son instrumentos. Incentivos = pantalla de cifras con columnas de LED y el ticket del tacógrafo;
+   Descansos = regleta de 12 horas con marcas y aguja; Aparcamientos = placa de matrícula con banda azul.
+   Instrumentos oscuros en claro y en oscuro (como un salpicadero a plena luz); la página alrededor cambia de modo. */
+
+:root { --t-cx: cubic-bezier(.23, 1, .32, 1); --t-led: #52b6ff; --t-led2: #a8e0ff; --t-hoy: #ffc800; }
+
+/* ---- Instrumento «descansos»: papel de disco en claro, grafito violeta en oscuro ---- */
+body.ar {
+  --d-bg1: #fcfaf4; --d-bg2: #ebe7dc; --d-ink: #1c1b19; --d-ink2: #4f4c45; --d-acc: #4a3aae; --d-l1: #5a49c9; --d-l2: #9a8cf5;
+  --d-track: rgba(28, 27, 25, .12); --d-edge: rgba(28, 27, 25, .16); --d-grid: rgba(74, 58, 174, .10); --d-hi: rgba(255, 255, 255, .95);
+  --d-sh: 0 1px 1px rgba(40, 30, 10, .18), 0 14px 22px -16px rgba(40, 30, 10, .55);
+  --t-tecla1: #fffefb; --t-tecla2: #ebe8df; --t-tecla-sh: 0 1px 1px rgba(40, 30, 10, .22), 0 8px 14px -10px rgba(40, 30, 10, .5); --t-tecla-hi: rgba(255, 255, 255, .95);
+  --t-pagina: linear-gradient(180deg, #f3f0e9 0, #e8e5dd 380px);
+  --t-nav: linear-gradient(180deg, #fffefb, #f0ede5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar {
+    --d-bg1: #25213f; --d-bg2: #151329; --d-ink: #f6f3ff; --d-ink2: #cbc5ee; --d-acc: #bdb2ff; --d-l1: #6d5de0; --d-l2: #b9adff;
+    --d-track: rgba(255, 255, 255, .09); --d-edge: rgba(255, 255, 255, .12); --d-grid: rgba(189, 178, 255, .08); --d-hi: rgba(255, 255, 255, .16);
+    --d-sh: 0 1px 1px rgba(0, 0, 0, .6), 0 16px 24px -16px rgba(0, 0, 0, .9);
+    --t-tecla1: #2a2e35; --t-tecla2: #1c1f24; --t-tecla-sh: 0 1px 1px rgba(0, 0, 0, .7), 0 10px 16px -10px rgba(0, 0, 0, .9); --t-tecla-hi: rgba(255, 255, 255, .13);
+    --t-pagina: linear-gradient(180deg, #151b25 0, #0c0d10 420px);
+    --t-nav: linear-gradient(180deg, #20242a, #14161a);
+  }
+}
+:root[data-theme="dark"] body.ar {
+  --d-bg1: #25213f; --d-bg2: #151329; --d-ink: #f6f3ff; --d-ink2: #cbc5ee; --d-acc: #bdb2ff; --d-l1: #6d5de0; --d-l2: #b9adff;
+  --d-track: rgba(255, 255, 255, .09); --d-edge: rgba(255, 255, 255, .12); --d-grid: rgba(189, 178, 255, .08); --d-hi: rgba(255, 255, 255, .16);
+  --d-sh: 0 1px 1px rgba(0, 0, 0, .6), 0 16px 24px -16px rgba(0, 0, 0, .9);
+  --t-tecla1: #2a2e35; --t-tecla2: #1c1f24; --t-tecla-sh: 0 1px 1px rgba(0, 0, 0, .7), 0 10px 16px -10px rgba(0, 0, 0, .9); --t-tecla-hi: rgba(255, 255, 255, .13);
+  --t-pagina: linear-gradient(180deg, #151b25 0, #0c0d10 420px);
+  --t-nav: linear-gradient(180deg, #20242a, #14161a);
+}
+body.ar { background: var(--t-pagina) no-repeat, var(--k-bg); }
+
+/* ================= Cabecera: matrícula DR, rótulo y teclas ================= */
+.ar-marca { flex-wrap: wrap; gap: 8px 10px; }
+body.ar .ar-logo { width: 46px; height: 40px; border-radius: 6px; color: var(--t-hoy); font: 700 1.5rem/1 var(--fc); letter-spacing: .06em;
+  background: linear-gradient(180deg, #1b2a40, #0a1220); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 1px 1px rgba(0, 0, 0, .3); }
+body.ar .ar-marca b { flex: 1 1 8rem; font: 700 1.625rem/.95 var(--fc); text-transform: uppercase; letter-spacing: .05em; text-wrap: balance; }
+.ar-ctl { margin-left: auto; }
+body.ar .ar-btn, body.ar .ar-btn-aa { border: 0; border-radius: 10px; color: var(--k-ink); background: linear-gradient(180deg, var(--t-tecla1), var(--t-tecla2));
+  box-shadow: inset 0 1px 0 var(--t-tecla-hi), inset 0 0 0 1px var(--k-line), var(--t-tecla-sh); transition: transform .14s var(--t-cx), box-shadow .14s var(--t-cx); }
+body.ar .ar-btn:active, body.ar .ar-btn-aa:active { transform: translateY(1px) scale(.97); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .3), inset 0 0 0 1px var(--k-line); }
+body.ar .ar-btn[aria-pressed="true"] { background: linear-gradient(180deg, #123e72, #0b2a50); color: #fff; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.ar-tema-ic { border-radius: 3px; box-shadow: 0 0 0 1px var(--k-line); }
+
+/* ================= «Siguiente paso»: testigo ámbar retroiluminado ================= */
+body.ar .ar-paso { position: relative; border-radius: 12px; min-height: 56px; padding: 8px 14px; color: #1a1500;
+  background: linear-gradient(180deg, #ffd94a 0, #ffc800 55%, #f2b900 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 -3px 4px -2px rgba(122, 82, 0, .35), 0 1px 1px rgba(60, 40, 0, .3), 0 10px 16px -12px rgba(120, 80, 0, .7); }
+body.ar .ar-paso .icono { color: #1a1500; }
+body.ar .ar-paso:active { transform: translateY(1px); }
+body.ar .ar-paso.sin-red { background: var(--k-surf); color: var(--k-ink); box-shadow: inset 0 0 0 1px var(--k-line); }
+
+/* ================= Los tres instrumentos: base común ================= */
+body.ar .ar-grande { overflow: hidden; isolation: isolate; }
+body.ar .ar-grande::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+
+/* ================= MIS INCENTIVOS: pantalla de cifras ================= */
+body.ar .ar-inc { padding: 16px 16px 16px; border-radius: 22px 22px 22px 22px; color: #fff;
+  background: linear-gradient(180deg, #164a8c 0, #0d2f5c 42%, #081a36 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 -1px 0 rgba(0, 0, 0, .5), 0 1px 1px rgba(6, 18, 40, .35), 0 18px 28px -18px rgba(6, 18, 40, .85); }
+body.ar .ar-inc::before { background: radial-gradient(90% 55% at 15% 0, rgba(130, 195, 255, .26), transparent 70%), repeating-linear-gradient(115deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 7px); }
+.ar-inc .ar-gcab { gap: 12px; }
+body.ar .ar-inc .ar-gcab b { font: 700 1.625rem/1 var(--fc); text-transform: uppercase; letter-spacing: .05em; }
+body.ar .ar-inc .ar-gic { width: 42px; height: 42px; border-radius: 50%; color: #fff;
+  background: radial-gradient(circle at 50% 22%, #3f93ea, #0e5fae 60%, #093a74); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .6), inset 0 -2px 4px rgba(0, 0, 0, .35), 0 0 0 2px rgba(255, 255, 255, .18); }
+.ar-inc .ar-gcab > .icono { color: var(--t-hoy); }
+body.ar .ar-inc .ar-gtxt { color: #d3e6fb; font-size: 1.0625rem; }
+.ar-inc .ar-gdato { container-type: inline-size; gap: 10px; }
+
+/* Ventana de la cifra: hundida en el cristal, con dígitos fantasma apagados detrás (como un cuentakilómetros) */
+body.ar .ar-inc .ar-cifra { position: relative; overflow: hidden; width: 100%; padding: 6px 14px 4px 12px; border-radius: 12px; text-align: right; white-space: nowrap;
+  font: 700 min(4.5rem, 19cqw)/1.08 var(--fc); letter-spacing: .015em; font-variant-numeric: tabular-nums lining-nums; color: #f1f9ff;
+  background: linear-gradient(180deg, #010509, #06101d 70%, #081522);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .8), 0 1px 0 rgba(150, 200, 255, .22); }
+body.ar .ar-inc .ar-cifra::before { content: "8.888,88\00a0\20AC"; content: "8.888,88\00a0\20AC" / ""; position: absolute; inset: 6px 14px 4px 12px; text-align: right; overflow: hidden; color: rgba(110, 175, 255, .07); z-index: 0; }
+body.ar .ar-inc .ar-cifra::after { content: ""; position: absolute; inset: 0 0 52% 0; background: linear-gradient(180deg, rgba(170, 215, 255, .12), rgba(170, 215, 255, .02)); pointer-events: none; }
+
+/* Columnas de LED: 10 segmentos por día, lo apuntado encendido y el resto apagado */
+body.ar .ar-inc .ar-barras { container-type: size; display: flex; align-items: stretch; gap: 7px; height: 90px; padding: 0; margin: 6px 2px 24px; }
+body.ar .ar-barras i { position: relative; flex: 1; min-width: 0; height: auto; border-radius: 0; background: none; }
+body.ar .ar-barras i::before, body.ar .ar-barras i::after { content: ""; position: absolute; inset: 0; -webkit-mask-image: repeating-linear-gradient(to top, #000 0 6px, transparent 6px 9px); mask-image: repeating-linear-gradient(to top, #000 0 6px, transparent 6px 9px); }
+body.ar .ar-barras i::before { background: rgba(130, 185, 255, .16); }
+body.ar .ar-barras i::after { background: linear-gradient(to top, #2f86e6, var(--t-led) 45%, var(--t-led2)); clip-path: inset(calc(100% - var(--h) * 100%) 0 0 0); }
+@supports (width: round(up, 10cqh, 3px)) { body.ar .ar-barras i::after { clip-path: inset(calc(100% - round(up, var(--h) * 100cqh, 9px) + 3px) 0 0 0); } }
+body.ar .ar-barras i.hoy::after { background: linear-gradient(to top, #ffb000, var(--t-hoy) 50%, #fff0a8); }
+body.ar .ar-barras i.vacio::after { display: none; }
+body.ar .ar-barras i.vacio::before { background: rgba(130, 185, 255, .1); }
+body.ar .ar-barras i span { top: 100%; margin-top: 6px; font: 700 .9375rem/1 var(--fc); letter-spacing: .06em; color: #b9d3f0; }
+body.ar .ar-barras i.hoy span { color: var(--t-hoy); }
+body.ar .ar-barras i.hoy span::before { content: ""; display: block; width: 100%; height: 0; }
+
+/* Ticket del tacógrafo: papel con bordes troquelados y cifras en máquina */
+body.ar .ar-recibo { position: relative; padding: 14px 12px 12px; border-radius: 2px; gap: 0; background: linear-gradient(180deg, #fbf9f2, #efebe0); color: #1c1b19;
+  -webkit-mask: radial-gradient(circle at 6px 0, #0000 3.6px, #000 4px) top left / 12px 51% repeat-x, radial-gradient(circle at 6px 100%, #0000 3.6px, #000 4px) bottom left / 12px 51% repeat-x;
+  mask: radial-gradient(circle at 6px 0, #0000 3.6px, #000 4px) top left / 12px 51% repeat-x, radial-gradient(circle at 6px 100%, #0000 3.6px, #000 4px) bottom left / 12px 51% repeat-x; }
+body.ar .ar-recibo > span { padding: 0 8px; border-left: 1px dashed #aaa393; min-width: 0; }
+body.ar .ar-recibo > span:first-child { border-left: 0; padding-left: 4px; }
+body.ar .ar-recibo b { font: 700 1.5rem/1.05 var(--fc); letter-spacing: .02em; color: #14130f; white-space: nowrap; }
+body.ar .ar-recibo small { display: block; margin-top: 2px; font: 500 .875rem/1.2 var(--fa); color: #4a473f; }
+
+/* Botón principal: tecla ámbar, grande, con flecha */
+body.ar .ar-cta { min-height: 56px; padding: 0 18px; gap: 10px; border-radius: 14px; color: #1a1500; font: 700 1.625rem/1 var(--fc); text-transform: uppercase; letter-spacing: .05em;
+  background: linear-gradient(180deg, #ffe066 0, #ffc800 52%, #f0b400 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -4px 5px -2px rgba(130, 85, 0, .4), 0 1px 1px rgba(60, 40, 0, .5), 0 10px 14px -8px rgba(0, 0, 0, .7); }
+body.ar .ar-cta::before { content: ""; order: 2; flex: none; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+body.ar .ar-grande:active .ar-cta { transform: translateY(1px); }
+body.ar .ar-cta-peq { min-height: 48px; font-size: 1.375rem; }
+
+/* Estado vacío: el paso a paso como tres líneas de pantalla con su número en un dial */
+body.ar .ar-pasos { gap: 6px; margin: 0; }
+body.ar .ar-pasos li { position: relative; min-height: 48px; padding: 6px 12px 6px 8px; border-radius: 10px; font: 700 1.125rem/1.2 var(--fa); color: #f1f9ff;
+  background: linear-gradient(180deg, #020711, #06101d); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .7), 0 1px 0 rgba(150, 200, 255, .2); }
+body.ar .ar-pasos li b { width: 34px; height: 34px; border-radius: 50%; color: var(--t-led2); font: 700 1.375rem/1 var(--fc);
+  background: radial-gradient(circle at 50% 25%, #1b4a85, #0a2142); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .35), 0 0 0 2px #3a7ac4, 0 0 0 3px rgba(0, 0, 0, .5); }
+body.ar .ar-pasos li:first-child b { color: #1a1500; background: radial-gradient(circle at 50% 25%, #ffe680, #ffc800); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), 0 0 0 2px #ffc800, 0 0 0 3px rgba(0, 0, 0, .5); }
+
+/* ================= MIS DESCANSOS: regleta de horas ================= */
+body.ar .ar-des { padding: 14px 16px 14px; border-radius: 22px; color: var(--d-ink);
+  background: linear-gradient(180deg, var(--d-bg1), var(--d-bg2)); box-shadow: inset 0 1px 0 var(--d-hi), inset 0 0 0 1px var(--d-edge), var(--d-sh); }
+body.ar .ar-des::before { background:
+  repeating-radial-gradient(circle at 100% 0, transparent 0 26px, var(--d-grid) 26px 27px),
+  repeating-linear-gradient(90deg, transparent 0 23px, var(--d-grid) 23px 24px); -webkit-mask-image: linear-gradient(200deg, #000 0, transparent 70%); mask-image: linear-gradient(200deg, #000 0, transparent 70%); }
+body.ar .ar-des .ar-gcab b { font: 700 1.5rem/1 var(--fc); text-transform: uppercase; letter-spacing: .05em; color: var(--d-ink); }
+body.ar .ar-des .ar-gic { width: 38px; height: 38px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 50% 22%, var(--d-l2), var(--d-l1) 65%, #3a2c94);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .6), inset 0 -2px 3px rgba(0, 0, 0, .25), 0 0 0 2px var(--d-edge); }
+body.ar .ar-des .ar-gtxt { color: var(--d-ink2); font-size: 1.0625rem; }
+body.ar .ar-des .ar-dfila { flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; }
+body.ar .ar-des .ar-dfila .ar-gtxt { flex: 1 1 7rem; padding-bottom: 6px; line-height: 1.2; }
+body.ar .ar-des .ar-cifra { width: auto; flex: none; font: 700 3.75rem/.9 var(--fc); letter-spacing: .02em; color: var(--d-ink); font-variant-numeric: tabular-nums lining-nums; }
+body.ar .ar-des .ar-prog { position: relative; height: 22px; margin-top: 2px; border-radius: 0; overflow: visible; margin-right: 0;
+  background: repeating-linear-gradient(90deg, var(--d-track) 0 calc(100% / 12 - 3px), transparent 0 calc(100% / 12)) 0 0 / calc(100% + 3px) 100% no-repeat; }
+body.ar .ar-des .ar-prog i { position: relative; width: 100%; height: 100%; border-radius: 0; transform: none; clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0);
+  background: repeating-linear-gradient(90deg, var(--d-l1) 0 calc(100% / 12 - 3px), transparent 0 calc(100% / 12)) 0 0 / calc(100% + 3px) 100% no-repeat, linear-gradient(180deg, var(--d-l2), var(--d-l1)); background-blend-mode: normal; }
+body.ar .ar-des .ar-prog i { background: repeating-linear-gradient(90deg, #6a5ae0 0 calc(100% / 12 - 3px), transparent 0 calc(100% / 12)) 0 0 / calc(100% + 3px) 100% no-repeat; }
+body.ar .ar-des .ar-prog i::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: calc(var(--p) * 100% - 3px); width: 3px; border-radius: 2px; background: var(--t-hoy); }
+body.ar .ar-des .ar-prog.pronto i { background: repeating-linear-gradient(90deg, #e08a00 0 calc(100% / 12 - 3px), transparent 0 calc(100% / 12)) 0 0 / calc(100% + 3px) 100% no-repeat; }
+body.ar .ar-des .ar-prog.mal i { background: repeating-linear-gradient(90deg, #d8392b 0 calc(100% / 12 - 3px), transparent 0 calc(100% / 12)) 0 0 / calc(100% + 3px) 100% no-repeat; }
+body.ar .ar-des .ar-pie { flex-wrap: wrap; align-items: baseline; row-gap: 4px; font: 700 .9375rem var(--fc); letter-spacing: .03em; color: var(--d-ink2); }
+body.ar .ar-des .ar-pie::before { content: ""; order: -1; flex: 0 0 100%; height: 7px; margin-top: 2px;
+  background: repeating-linear-gradient(90deg, var(--d-ink2) 0 1px, transparent 1px calc(100% / 12)) 0 0 / calc(100% + 1px) 100% no-repeat; opacity: .55; }
+body.ar .ar-des .ar-pie b { color: var(--d-ink); font: 700 1.125rem var(--fc); letter-spacing: .03em; }
+body.ar .ar-des .ar-gtxt + .ar-cta, body.ar .ar-des .ar-cta { margin-top: 4px; }
+body.ar .ar-des .ar-etq { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+
+/* ================= APARCAMIENTOS: placa de matrícula ================= */
+body.ar .ar-apc { padding: 0; gap: 0; min-height: 68px; align-items: stretch; border: 0; border-radius: 9px; color: #14171a;
+  background: linear-gradient(180deg, #fdfdfa 0, #e9e9e2 100%);
+  box-shadow: inset 0 0 0 1.5px #1a1d21, inset 0 0 0 3.5px rgba(255, 255, 255, .8), 0 1px 1px rgba(0, 0, 0, .3), 0 12px 18px -12px rgba(0, 0, 0, .6); }
+body.ar .ar-apc::before { background: linear-gradient(180deg, rgba(255, 255, 255, .7), transparent 45%); }
+body.ar .ar-apc .ar-gic { width: 62px; height: auto; border: 0; outline: 0; border-radius: 9px 0 0 9px; color: #fff;
+  background: radial-gradient(60% 40% at 50% 8%, rgba(255, 255, 255, .22), transparent), linear-gradient(180deg, #1f63bd, #0e3d86); box-shadow: inset 0 0 0 1.5px #1a1d21, inset 3.5px 0 0 rgba(255, 255, 255, .0); }
+body.ar .ar-apc .ar-gic .icono { width: 34px; height: 34px; }
+body.ar .ar-apc .ar-gdato { padding: 10px 6px 10px 14px; justify-content: center; }
+body.ar .ar-apc .ar-apc-t { font: 700 1.4375rem/1 var(--fc); text-transform: uppercase; letter-spacing: .035em; text-wrap: balance; color: #14171a; text-shadow: 0 1px 0 rgba(255, 255, 255, .9); }
+body.ar .ar-apc .ar-gsub { color: #3a3f46; font-size: 1rem; }
+body.ar .ar-apc > .icono { align-self: center; margin-right: 14px; color: #14171a; }
+
+/* ================= Atajos y guía: teclas del cuadro ================= */
+body.ar .ar-atajos { border: 0; gap: 8px; margin-top: 2px; }
+body.ar .ar-atajos a { border: 0; min-height: 68px; padding: 8px 4px; border-radius: 12px; color: var(--k-ink); font: 700 .9375rem/1.15 var(--fa);
+  background: linear-gradient(180deg, var(--t-tecla1), var(--t-tecla2)); box-shadow: inset 0 1px 0 var(--t-tecla-hi), inset 0 0 0 1px var(--k-line), var(--t-tecla-sh); transition: transform .14s var(--t-cx); }
+body.ar .ar-atajos a:active { transform: translateY(1px) scale(.98); }
+body.ar .ar-atajos a:first-child { border-left: 0; }
+body.ar .ar-atajos a .icono { color: var(--hi); }
+body.ar .ar-atajos a:last-child .icono, body.ar .ar-atajos a:nth-child(2) .icono { color: var(--hi); }
+body.ar .ar-guia { border: 0; border-radius: 14px; background: linear-gradient(180deg, var(--t-tecla1), var(--t-tecla2)); color: var(--k-ink);
+  box-shadow: inset 0 1px 0 var(--t-tecla-hi), inset 0 0 0 1px var(--k-line), var(--t-tecla-sh); }
+body.ar .ar-guia > span:first-child { border-radius: 50%; background: radial-gradient(circle at 50% 22%, #ffe680, #ffc800 60%, #e5a900); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), 0 0 0 2px var(--k-line); }
+body.ar .ar-guia b { font: 700 1.5rem/1.05 var(--fc); text-transform: uppercase; letter-spacing: .04em; }
+
+/* ================= Barra de abajo (móvil y tableta): panel inferior con el botón del euro como pulsador ================= */
+@media (max-width: 999.98px) {
+  body.ar .ar-nav { background: var(--t-nav); border-top: 0; box-shadow: 0 -1px 0 var(--k-line), 0 -10px 20px -14px rgba(0, 0, 0, .55); }
+  body.ar .ar-nav > a { font: 600 .8125rem/1.15 var(--fa); }
+  body.ar .ar-nav > a.on .icono { background: var(--tint); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .22); }
+  body.ar .ar-nav-inc .icono { width: 56px; height: 56px; padding: 14px; margin-top: -28px; border-radius: 50%; border: 0; color: #fff;
+    background: radial-gradient(circle at 50% 24%, #55a5f2, #0e5fae 55%, #093b75);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -3px 5px rgba(0, 0, 0, .35), 0 0 0 4px var(--k-surf), 0 0 0 5px var(--k-line), 0 12px 14px -8px rgba(5, 20, 45, .7); }
+  body.ar .ar-nav > a.ar-nav-inc.on .icono { background: radial-gradient(circle at 50% 24%, #55a5f2, #0e5fae 55%, #093b75); }
+  body.ar .ar-nav > a.ar-nav-inc { color: var(--k-ink); font-weight: 800; }
+  body.ar .ar-nav-inc:active .icono { transform: translateY(1px) scale(.97); }
+}
+/* Ordenador: la barra de arriba, azul noche con bisel */
+@media (min-width: 1000px) {
+  body.ar .ar-nav { background: linear-gradient(180deg, #153462, #0b1e3c 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 20px -14px rgba(0, 0, 0, .7); }
+  body.ar .ar-nav-marca { font: 700 1.75rem/1 var(--fc); text-transform: uppercase; letter-spacing: .06em; }
+  body.ar .ar-nav-marca img { border-radius: 8px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .2); }
+  body.ar .ar-nav > a { font: 700 1.0625rem var(--fa); color: #b9cbe4; }
+  body.ar .ar-nav > a.on, body.ar .ar-nav > a.ar-nav-inc { color: #fff; }
+  body.ar .ar-web h2 { font: 700 5rem/.94 var(--fc); text-transform: uppercase; letter-spacing: .01em; max-width: 20ch; }
+  body.ar .ar-inc { padding: 26px 26px 26px; }
+  body.ar .ar-inc .ar-barras { height: 270px; margin-bottom: 26px; }
+  body.ar .ar-inc .ar-cifra { font-size: min(6rem, 21cqw); }
+  body.ar .ar-inc .ar-gcab b { font-size: 1.875rem; }
+  body.ar .ar-apc { align-self: center; min-height: 116px; }
+  body.ar .ar-apc .ar-gic { width: 92px; }
+  body.ar .ar-apc .ar-gic .icono { width: 48px; height: 48px; }
+  body.ar .ar-apc .ar-apc-t { font-size: 1.875rem; }
+  body.ar .ar-apc .ar-gsub { font-size: 1.0625rem; }
+  body.ar .ar-des .ar-cifra { font-size: 4.5rem; }
+}
+
+/* ================= Barra «jornada en marcha» ================= */
+body.ar .ar-viva { border: 0; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -3px 4px -2px rgba(120, 80, 0, .35), 0 12px 18px -10px rgba(0, 0, 0, .6); }
+
+/* ================= Movimiento ================= */
+@keyframes tLed { from { clip-path: inset(100% 0 0 0); } }
+@keyframes tReg { from { clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  body.ar.ar-entra .ar-barras i { animation: none; }
+  body.ar.ar-entra .ar-barras i::after { animation: tLed .7s var(--t-cx) both; animation-delay: calc(240ms + var(--i) * 60ms); }
+  body.ar.ar-entra .ar-prog i { animation: tReg .9s var(--t-cx) both; animation-delay: 300ms; }
+}
+@media (prefers-reduced-motion: reduce) { body.ar .ar-barras i::after, body.ar .ar-prog i { animation: none !important; } }

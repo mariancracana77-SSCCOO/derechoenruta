@@ -492,7 +492,7 @@ body.ar.ar-con-viva { padding-bottom: calc(160px + env(safe-area-inset-bottom));
 :root {
   --amar: #ffc800; --amar-tx: #0b1e3c; --e: cubic-bezier(.23, 1, .32, 1);
   --fc: "Barlow Condensed", "Archivo", "Atkinson Hyperlegible", sans-serif;
-  --k-bg: #ebe8e1; --k-surf: #fbfaf7; --k-ink: #1c1b19; --k-ink2: #4f4c45; --k-line: #cfcbc2;
+  --k-bg: #e8edf3; --k-surf: #fbfcfe; --k-ink: #1c1b19; --k-ink2: #4f4c45; --k-line: #cdd5e0;
   --k-inc: #0e5fae; --k-des: #5b4bc4; --k-apc: #0a5f7e; --k-carga: #0c6b59;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-bg: #0d0e10; --k-surf: #1a1c20; --k-ink: #f1f1ee; --k-ink2: #b5b9c1; --k-line: #2e3238; --k-inc: #0f4c8c; } }
@@ -513,7 +513,7 @@ body.ar .ar-marca b { flex: 1; min-width: 0; font: 800 1.0625rem/1.1 var(--fa); 
 .ar-btn:focus-visible, .ar-btn-aa:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
 .ar-contr-ic { width: 22px; height: 22px; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .ar-tema-ic { display: flex; width: 26px; height: 16px; border-radius: 3px; overflow: hidden; }
-.ar-tema-ic i { flex: 1; } .ar-tema-ic i:first-child { background: #fbfaf7; } .ar-tema-ic i:last-child { background: #0d0e10; }
+.ar-tema-ic i { flex: 1; } .ar-tema-ic i:first-child { background: #fbfcfe; } .ar-tema-ic i:last-child { background: #0d0e10; }
 .ar-btn[aria-pressed="true"] { background: var(--k-ink); color: var(--k-surf); }
 
 body.ar .ar-paso { background: var(--amar); color: var(--amar-tx); border-radius: 12px; min-height: 56px; font: 700 1rem/1.3 var(--fa); }
@@ -646,9 +646,9 @@ body.ar .ar-grupo.abierto { grid-column: 1 / -1; }
 .z-enruta { --zc: #0a5f7e; } .z-enruta h2 button { border-radius: 6px; box-shadow: inset 0 0 0 4px var(--zc), inset 0 0 0 6px rgba(255, 255, 255, .85); }
 .z-trabajo { --zc: #5b4bc4; } .z-trabajo h2 button { border-radius: 34px; padding-left: 20px; }
 .z-carga { --zc: #0c6b59; } .z-carga h2 button { border-radius: 4px; border-bottom: 8px solid #063d33; }
-.z-aprender { --zc: #fbfaf7; --zi: #24406b; } .z-aprender h2 button { border-radius: 4px; border: 2px solid #24406b; border-top-width: 8px; background: #fbfaf7; }
-.z-convenio { --zc: #fbfaf7; --zi: #46546a; } .z-convenio h2 button { border-radius: 6px 6px 6px 22px; border: 2px solid #46546a; background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(70, 84, 106, .16) 21px 22px), #fbfaf7; }
-.z-companeros { --zc: #f1e7d6; --zi: #6e5126; } .z-companeros h2 button { border-radius: 40px 40px 40px 8px; border: 2px solid #6e5126; }
+.z-aprender { --zc: #fbfcfe; --zi: #24406b; } .z-aprender h2 button { border-radius: 4px; border: 2px solid #24406b; border-top-width: 8px; background: #fbfcfe; }
+.z-convenio { --zc: #fbfcfe; --zi: #46546a; } .z-convenio h2 button { border-radius: 6px 6px 6px 22px; border: 2px solid #46546a; background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(70, 84, 106, .16) 21px 22px), #fbfcfe; }
+.z-companeros { --zc: #e9eef5; --zi: #6e5126; } .z-companeros h2 button { border-radius: 40px 40px 40px 8px; border: 2px solid #6e5126; }
 .z-sindicato { --zc: #3b4757; } .z-sindicato h2 button { border-radius: 8px; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .28); }
 .z-aprender h2 small, .z-convenio h2 small { color: inherit; }
 body.ar .ar-gl { display: block; padding: 0; background: var(--k-surf); border: 2px solid var(--zc); border-top: 0; border-radius: 0 0 14px 14px; overflow: hidden; }
@@ -662,9 +662,9 @@ body.ar .ar-gl a:hover { background: var(--tint); }
 .ar-gl a .ar-ch { margin-left: auto; width: 22px; height: 22px; color: var(--k-ink2); opacity: .6; }
 .ar-gl a:focus-visible { outline: 3px solid var(--hi); outline-offset: -3px; }
 :root[data-theme="dark"] .z-aprender, :root[data-theme="dark"] .z-convenio, :root[data-theme="dark"] .z-companeros { --zi: inherit; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .z-aprender h2 button, :root:not([data-theme="light"]) .z-convenio h2 button { background: #1a1c20; color: #9db8e0; border-color: #9db8e0; } :root:not([data-theme="light"]) .z-companeros h2 button { background: #2c2216; color: #e2b877; border-color: #e2b877; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .z-aprender h2 button, :root:not([data-theme="light"]) .z-convenio h2 button { background: #1a1c20; color: #9db8e0; border-color: #9db8e0; } :root:not([data-theme="light"]) .z-companeros h2 button { background: #1f2733; color: #e2b877; border-color: #e2b877; } }
 :root[data-theme="dark"] .z-aprender h2 button, :root[data-theme="dark"] .z-convenio h2 button { background: #1a1c20; color: #9db8e0; border-color: #9db8e0; }
-:root[data-theme="dark"] .z-companeros h2 button { background: #2c2216; color: #e2b877; border-color: #e2b877; }
+:root[data-theme="dark"] .z-companeros h2 button { background: #1f2733; color: #e2b877; border-color: #e2b877; }
 body.ar .ar-tarj { background: var(--k-surf); border: 0; border-top: 1px solid var(--k-line); border-radius: 0; box-shadow: none; }
 
 /* ===== Ordenador: la web es una página de presentación, no la app del móvil ===== */
@@ -764,10 +764,10 @@ body.ar .ar-gl[hidden] { display: none; }
   --acc: #ff7a1f; --acc-tx: #1a1208;
   --c-inc: #0d4f96; --c-des: #1e2535; --c-apc: #0a5a6e;
   --c-rojo: #a8281f; --c-verde: #1d6e47; --c-ocre: #80560f;
-  --r-u: 16px; --papel: #f7f3e8; --p-ink: #1a1914; --p-ink2: #4b4a43;
+  --r-u: 16px; --papel: #f3f6fa; --p-ink: #1a1914; --p-ink2: #4b4a43;
 }
-:root[data-theme="dark"] { --papel: #e4e0d3; --acc: #ff8a3a; --c-inc: #0f4682; --c-des: #171c28; --c-apc: #0a4d5e; --c-rojo: #8f241c; --c-verde: #1b5f3d; --c-ocre: #6e4a0d; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --papel: #e4e0d3; --acc: #ff8a3a; --c-inc: #0f4682; --c-des: #171c28; --c-apc: #0a4d5e; --c-rojo: #8f241c; --c-verde: #1b5f3d; --c-ocre: #6e4a0d; } }
+:root[data-theme="dark"] { --papel: #e1e6ee; --acc: #ff8a3a; --c-inc: #0f4682; --c-des: #171c28; --c-apc: #0a4d5e; --c-rojo: #8f241c; --c-verde: #1b5f3d; --c-ocre: #6e4a0d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --papel: #e1e6ee; --acc: #ff8a3a; --c-inc: #0f4682; --c-des: #171c28; --c-apc: #0a4d5e; --c-rojo: #8f241c; --c-verde: #1b5f3d; --c-ocre: #6e4a0d; } }
 body.ar .ar-inicio { gap: 12px; container-type: inline-size; }
 
 /* cabecera: marca arriba y tres mandos con su palabra */
@@ -958,7 +958,7 @@ body.ar .gan-fila.gan-km-cat, body.ar .gan-fila.gan-km-cat.con { border-left: 0;
 .esc { position: relative; display: block; width: 100%; height: 92px; border-radius: 10px; overflow: hidden; isolation: isolate; }
 .esc-dia { background: linear-gradient(180deg, #7fc4f0 0%, #d6edf9 70%, #f4fafd 100%); }
 .esc-noche { background: linear-gradient(180deg, #0b2b4e 0%, #03172d 100%); }
-.esc-sol { position: absolute; right: 22px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: #fff3c2; box-shadow: 0 0 0 5px rgba(255, 243, 194, .45); }
+.esc-sol { position: absolute; right: 22px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .45); }
 .esc-estrellas { position: absolute; inset: 0; background: radial-gradient(circle at 12% 22%, #fff 1px, transparent 1.6px), radial-gradient(circle at 31% 12%, #fff 1px, transparent 1.6px), radial-gradient(circle at 48% 30%, #fff 1px, transparent 1.6px), radial-gradient(circle at 58% 10%, #fff 1.2px, transparent 1.8px), radial-gradient(circle at 21% 40%, #cfe9ff 1px, transparent 1.6px); opacity: .9; }
 .esc-lejos { position: absolute; left: 0; bottom: 24px; width: 200%; height: 40px; display: block; }
 .esc-lejos svg { display: block; width: 100%; height: 100%; }
@@ -998,7 +998,7 @@ body.ar .ar-grande .ar-gtxt, body.ar .ar-grande .ar-gsub { color: var(--p-ink2);
 body.ar .ar-grande .ar-gcab ~ .ar-gdato .ar-gtxt { color: var(--p-ink2); }
 body.ar .ar-apc.sin-red .ar-gsub { color: #fff; }
 /* de noche en carretera: cielo oscuro, luna y colinas apagadas; el camión sigue andando */
-.esc-noche .esc-luna { position: absolute; right: 22px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #f1ecd2; box-shadow: inset -6px -2px 0 0 #0b2b4e; }
+.esc-noche .esc-luna { position: absolute; right: 22px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #e8eef7; box-shadow: inset -6px -2px 0 0 #0b2b4e; }
 .esc-noche .esc-lejos path { fill: #14343f; }
 .esc-noche .esc-camion { filter: drop-shadow(0 0 5px rgba(255, 244, 200, .45)); }
 .esc-noche.esc-vuela .esc-suelo { border-top-color: #3c4a63; }

@@ -1,0 +1,258 @@
+/* =====================================================================================================
+   B · «Albarán y papeles de la cabina»
+   Cada zona es un material de la cabina sobre la mesa/salpicadero:
+     Mis incentivos  = ticket de papel térmico (bordes perforados, talón, líneas de puntos, sello)
+     Mis descansos   = hoja de tacógrafo (papel verdoso, disco con marcas, regla de horas)
+     Aparcamientos   = etiqueta de equipaje de cartón (agujero con refuerzo)
+     Atajos          = pegatinas
+     Guía            = libro de a bordo
+   Solo CSS. Va después de accion.css.
+   ===================================================================================================== */
+:root {
+  --al-papel: #fcf6e4; --al-tinta: #1d1b16; --al-tinta2: #574f3c; --al-sello: #0b4f94;
+  --al-tac: #ecf0df; --al-tac-t: #3d2fa0; --al-tac-t2: #4d4a66;
+  --al-carton: #cba36b; --al-carton-tx: #2a1a08; --al-carton-tx2: #301d09;
+  --al-mesa: #d3cbb8;
+  --al-mesa-img:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 60% at 50% 0, rgba(255, 255, 255, .35), transparent 70%);
+  --al-dash: #15171b; --al-lamp: #ffc800;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --al-papel: #f1e8cd; --al-mesa: #0e1013; --al-tac: #e3e8d6; --al-carton: #c19a63;
+    --al-mesa-img: radial-gradient(90% 34% at 50% 0, rgba(255, 170, 60, .17), transparent 70%),
+      linear-gradient(45deg, rgba(255, 255, 255, .055) 25%, transparent 25% 75%, rgba(255, 255, 255, .055) 75%) 0 0 / 8px 8px,
+      linear-gradient(45deg, rgba(255, 255, 255, .055) 25%, transparent 25% 75%, rgba(255, 255, 255, .055) 75%) 4px 4px / 8px 8px; }
+}
+:root[data-theme="dark"] { --al-papel: #f1e8cd; --al-mesa: #0e1013; --al-tac: #e3e8d6; --al-carton: #c19a63;
+  --al-mesa-img: radial-gradient(90% 34% at 50% 0, rgba(255, 170, 60, .17), transparent 70%),
+    linear-gradient(45deg, rgba(255, 255, 255, .055) 25%, transparent 25% 75%, rgba(255, 255, 255, .055) 75%) 0 0 / 8px 8px,
+    linear-gradient(45deg, rgba(255, 255, 255, .055) 25%, transparent 25% 75%, rgba(255, 255, 255, .055) 75%) 4px 4px / 8px 8px; }
+
+body.ar { background-color: var(--al-mesa); background-image: var(--al-mesa-img); }
+
+/* ---------- Cabecera: matrícula + mandos del salpicadero ---------- */
+body.ar .ar-logo { position: relative; box-sizing: border-box; width: 60px; height: 42px; padding-left: 15px; overflow: hidden; border: 2px solid #15140f; border-radius: 7px;
+  background: #fff; color: #15140f; font: 700 1.625rem/1 var(--fc); letter-spacing: .08em; box-shadow: 0 2px 5px rgba(0, 0, 0, .28); }
+body.ar .ar-logo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: radial-gradient(circle, #ffd400 1.2px, transparent 1.8px) 50% 0 / 100% 6px, #0b3d91; }
+body.ar .ar-marca { flex-wrap: wrap; row-gap: 8px; }
+body.ar .ar-marca b { flex: 1 1 6rem; font: 700 1.625rem/1 var(--fc); letter-spacing: .02em; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+body.ar .ar-ctl { margin-left: auto; gap: 2px; padding: 3px; border-radius: 15px; background: #1b1d21; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .14), 0 2px 0 rgba(255, 255, 255, .3); }
+body.ar .ar-btn, body.ar .ar-btn-aa { border: 0; border-radius: 12px; background: none; color: #f4f1e8; }
+body.ar .ar-btn-aa { font: 700 1.125rem var(--fa); padding: 0 10px; }
+body.ar .ar-btn:hover, body.ar .ar-btn-aa:hover { background: rgba(255, 255, 255, .1); }
+body.ar .ar-btn[aria-pressed="true"] { background: var(--al-lamp); color: #1c1500; }
+body.ar .ar-contr-ic { color: #f4f1e8; }
+body.ar .ar-tema-ic { box-shadow: 0 0 0 1.5px #f4f1e8; border-radius: 3px; }
+body.ar .ar-btn:focus-visible, body.ar .ar-btn-aa:focus-visible { outline: 3px solid var(--al-lamp); outline-offset: 2px; }
+
+/* ---------- Siguiente paso: nota amarilla con la esquina doblada ---------- */
+body.ar .ar-paso { position: relative; padding-right: 34px; border-radius: 4px; background: var(--al-lamp); color: #0b1e3c;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+body.ar .ar-paso::after { content: ""; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; background: linear-gradient(135deg, #fff1a3 0, #d9a400 50%, transparent 50.5%); }
+body.ar .ar-paso.sin-red { clip-path: none; border-radius: 12px; }
+body.ar .ar-paso.sin-red::after { content: none; }
+body.ar .ar-paso:focus-visible { clip-path: none; outline: 3px solid var(--k-ink); outline-offset: 3px; }
+
+/* =====================================================================================================
+   MIS INCENTIVOS · ticket térmico
+   ===================================================================================================== */
+body.ar .ar-inc {
+  --S: 92px;                         /* distancia del talón (línea de corte) al borde de abajo */
+  --n: 5px;                          /* radio de las muescas del borde */
+  position: relative; isolation: isolate; border-radius: 0; background: none; color: var(--al-tinta); box-shadow: none;
+  padding: 24px 22px 18px; gap: 10px;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .22)) drop-shadow(0 12px 12px rgba(35, 25, 5, .26));
+}
+body.ar .ar-inc::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--al-tinta2) 0 7px, transparent 7px 13px) 14px calc(100% - var(--S) - 1px) / calc(100% - 28px) 2px no-repeat,
+    linear-gradient(rgba(200, 150, 50, .13), rgba(200, 150, 50, .13)) left bottom / 100% var(--S) no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, .6), transparent 16%),
+    repeating-linear-gradient(0deg, rgba(90, 60, 0, .05) 0 1px, transparent 1px 4px),
+    var(--al-papel);
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent var(--n), #000 calc(var(--n) + .6px)) left top / 16px 9px round no-repeat,
+    radial-gradient(circle at 50% 100%, transparent var(--n), #000 calc(var(--n) + .6px)) left bottom / 16px 9px round no-repeat,
+    linear-gradient(#000, #000) left 0 top 8px / 100% calc(100% - 8px - var(--S) - 9px) no-repeat,
+    radial-gradient(circle at 0 50%, transparent 10px, #000 10.6px) left 0 bottom calc(var(--S) - 10px) / 50% 20px no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #000 10.6px) right 0 bottom calc(var(--S) - 10px) / 50% 20px no-repeat,
+    linear-gradient(#000, #000) left 0 bottom 8px / 100% calc(var(--S) - 9px) no-repeat;
+  mask:
+    radial-gradient(circle at 50% 0, transparent var(--n), #000 calc(var(--n) + .6px)) left top / 16px 9px round no-repeat,
+    radial-gradient(circle at 50% 100%, transparent var(--n), #000 calc(var(--n) + .6px)) left bottom / 16px 9px round no-repeat,
+    linear-gradient(#000, #000) left 0 top 8px / 100% calc(100% - 8px - var(--S) - 9px) no-repeat,
+    radial-gradient(circle at 0 50%, transparent 10px, #000 10.6px) left 0 bottom calc(var(--S) - 10px) / 50% 20px no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #000 10.6px) right 0 bottom calc(var(--S) - 10px) / 50% 20px no-repeat,
+    linear-gradient(#000, #000) left 0 bottom 8px / 100% calc(var(--S) - 9px) no-repeat;
+}
+/* sello redondo de la empresa */
+body.ar .ar-inc::after {
+  content: "CALSINA\A CARRÉ"; content: "CALSINA\A CARRÉ" / "";
+  white-space: pre; position: absolute; top: 12px; right: 16px; z-index: 1; pointer-events: none;
+  display: grid; place-items: center; box-sizing: border-box; width: 4.3rem; height: 4.3rem; border: 2px solid var(--al-sello); border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--al-papel), inset 0 0 0 4.5px var(--al-sello);
+  color: var(--al-sello); font: 700 .875rem/1.05 var(--fc); letter-spacing: .08em; text-align: center; transform: rotate(-12deg);
+}
+body.ar .ar-inc .ar-gcab { padding-bottom: 12px; border-bottom: 2px dotted var(--al-tinta2); margin-bottom: 4px; gap: 12px; }
+body.ar .ar-inc .ar-gcab > .icono { display: none; }
+body.ar .ar-inc .ar-gic { width: 46px; height: 46px; border-radius: 50%; background: none; color: var(--al-sello); border: 2px solid var(--al-sello); box-shadow: inset 0 0 0 3px var(--al-papel), inset 0 0 0 4.5px var(--al-sello); }
+body.ar .ar-inc .ar-gic .icono { width: 24px; height: 24px; }
+body.ar .ar-inc .ar-gcab b { font: 700 1.625rem/1 var(--fc); letter-spacing: .07em; text-transform: uppercase; color: var(--al-tinta); hyphens: none; -webkit-hyphens: none; }
+body.ar .ar-inc .ar-gdato { flex: 1; }
+body.ar .ar-inc .ar-gtxt { font: 400 1.0625rem/1.3 var(--fb); color: var(--al-tinta2); }
+/* total: doble raya arriba, cifra de recibo a la derecha */
+body.ar .ar-inc .ar-cifra { font: 700 clamp(3.75rem, 19vw, 5.25rem)/.95 var(--fc); letter-spacing: .02em; text-align: right; color: var(--al-tinta);
+  padding: 8px 2px 4px; border-top: 5px double var(--al-tinta); border-bottom: 2px solid var(--al-tinta); margin-top: 0; text-shadow: 0 0 .7px rgba(0, 0, 0, .45); }
+/* tira impresa de la semana: barras como código de barras */
+body.ar .ar-inc .ar-barras { gap: 5px; height: 88px; padding: 0; margin: 8px 0 26px; border-bottom: 2px solid var(--al-tinta);
+  background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(29, 27, 22, .2) 21px 22px); }
+body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 70px + 6px); border-radius: 0; background: repeating-linear-gradient(90deg, var(--al-tinta) 0 2px, transparent 2px 4px); }
+body.ar .ar-inc .ar-barras i.hoy { background: var(--al-sello); }
+body.ar .ar-inc .ar-barras i.vacio { height: 5px; background: repeating-linear-gradient(90deg, var(--al-tinta2) 0 2px, transparent 2px 4px); opacity: .7; }
+body.ar .ar-inc .ar-barras i span { margin-top: 4px; font: 700 1rem/1 var(--fc); letter-spacing: .04em; color: var(--al-tinta2); }
+body.ar .ar-inc .ar-barras i.hoy span { color: var(--al-sello); font-weight: 700; }
+/* líneas del recibo: concepto ........ importe */
+body.ar .ar-inc .ar-recibo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; border-radius: 0; background: none; color: var(--al-tinta); }
+body.ar .ar-inc .ar-recibo > span { display: flex; align-items: baseline; gap: 8px; min-height: 31px; }
+body.ar .ar-inc .ar-recibo small { order: 0; font: 400 1.0625rem/1.2 var(--fb); color: var(--al-tinta2); }
+body.ar .ar-inc .ar-recibo > span::after { content: ""; order: 1; flex: 1; min-width: 12px; border-bottom: 2px dotted var(--al-tinta2); }
+body.ar .ar-inc .ar-recibo b { order: 2; font: 700 1.5rem/1 var(--fc); letter-spacing: .03em; color: var(--al-tinta); }
+body.ar .ar-inc .ar-gdato > :nth-last-child(2) { margin-bottom: 26px; }
+/* talón: el botón que se toca */
+body.ar .ar-inc .ar-cta { margin-top: auto; min-height: 58px; border: 2px solid var(--al-tinta); border-radius: 6px; background: var(--al-lamp); color: #1c1500; gap: 12px;
+  font: 700 min(1.625rem, 6.4vw)/1 var(--fc); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden;
+  box-shadow: inset 0 -4px 0 rgba(120, 80, 0, .28), inset 0 2px 0 rgba(255, 255, 255, .55); }
+body.ar .ar-inc .ar-cta::before { content: ""; order: 2; width: 11px; height: 11px; border-top: 4px solid currentColor; border-right: 4px solid currentColor; transform: rotate(45deg); margin-left: 2px; }
+body.ar .ar-inc .ar-cta.pulso { font-size: min(1.625rem, 5.3vw); }
+body.ar .ar-inc .ar-cta.pulso::after { border-color: var(--al-tinta); border-radius: 6px; }
+/* sin nada apuntado: los tres pasos como líneas del recibo */
+body.ar .ar-inc .ar-pasos { gap: 0; margin: 4px 0 0; }
+body.ar .ar-inc .ar-pasos li { min-height: 50px; padding: 6px 0; border-radius: 0; background: none; border-bottom: 2px dotted var(--al-tinta2); color: var(--al-tinta); font: 600 1.1875rem/1.2 var(--fb); }
+body.ar .ar-inc .ar-pasos li:last-child { border-bottom: 0; }
+body.ar .ar-inc .ar-pasos li b { width: 32px; height: 32px; background: none; border: 2px solid var(--al-sello); color: var(--al-sello); font: 700 1.25rem var(--fc); }
+@media (hover: hover) { body.ar .ar-inc { transition: transform .2s var(--e), filter .2s; } body.ar .ar-inc:hover { transform: translateY(-2px); } }
+body.ar .ar-inc:focus-visible { outline: 3px solid var(--k-ink); outline-offset: 4px; }
+@media (max-width: 379px) { body.ar .ar-inc::after { display: none; } }
+html[data-letra="grande"] body.ar .ar-inc::after, html[data-letra="muy-grande"] body.ar .ar-inc::after { display: none; }
+
+/* =====================================================================================================
+   MIS DESCANSOS · hoja de tacógrafo
+   ===================================================================================================== */
+body.ar .ar-des { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; padding: 18px 20px 16px; background: var(--al-tac); color: var(--al-tinta); gap: 8px;
+  box-shadow: inset 0 0 0 7px var(--al-tac), inset 0 0 0 8.5px rgba(61, 47, 160, .4), 0 12px 14px -8px rgba(0, 0, 0, .4), 0 0 0 1px rgba(61, 47, 160, .22); }
+body.ar .ar-des::before, body.ar .ar-des::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 270px; height: 270px; right: -122px; top: -128px; border-radius: 50%; }
+/* corona de marcas (cada 30 min, más larga cada hora) */
+body.ar .ar-des::before { background: repeating-conic-gradient(from -1deg, var(--al-tac-t) 0 2deg, transparent 2deg 15deg), repeating-conic-gradient(from -.5deg, var(--al-tac-t) 0 1deg, transparent 1deg 7.5deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 80.5% 97%, transparent 97.5%); mask: radial-gradient(closest-side, transparent 80%, #000 80.5% 97%, transparent 97.5%); opacity: .6; }
+/* círculos concéntricos y agujero central */
+body.ar .ar-des::after { background: radial-gradient(circle, var(--al-mesa) 0 6px, var(--al-tac-t) 6px 7.5px, transparent 7.5px),
+    repeating-radial-gradient(circle, transparent 0 17px, rgba(61, 47, 160, .55) 17px 18px);
+  -webkit-mask: radial-gradient(closest-side, #000 76%, transparent 76.5%); mask: radial-gradient(closest-side, #000 76%, transparent 76.5%); opacity: .4; }
+body.ar .ar-des .ar-gic { width: 38px; height: 38px; border-radius: 50%; background: var(--al-tac-t); color: #fff; }
+body.ar .ar-des .ar-gcab { flex-wrap: wrap; }
+body.ar .ar-des .ar-gcab b { flex: 1 1 5.5rem; hyphens: none; -webkit-hyphens: none; font: 700 1.5rem/1.05 var(--fc); letter-spacing: .03em; color: var(--al-tac-t); }
+body.ar .ar-des .ar-gtxt { font: 400 1.0625rem/1.3 var(--fb); color: var(--al-tac-t2); }
+body.ar .ar-des .ar-cifra { font: 700 3.75rem/.9 var(--fc); letter-spacing: .03em; color: var(--al-tac-t); }
+body.ar .ar-des .ar-dfila { gap: 4px 14px; }
+body.ar .ar-des .ar-prog { position: relative; height: 22px; border-radius: 4px; background: rgba(61, 47, 160, .18); box-shadow: inset 0 0 0 1.5px var(--al-tac-t); }
+body.ar .ar-des .ar-prog i { border-radius: 3px 0 0 3px; background: var(--al-tac-t); }
+body.ar .ar-des .ar-prog::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(100% - 3px), var(--al-tac) 0) 0 0 / 10% 100%; }
+body.ar .ar-des .ar-prog.pronto i { background: #b45a00; } body.ar .ar-des .ar-prog.mal i { background: #b42318; }
+body.ar .ar-des .ar-pie { font: 700 1.0625rem var(--fc); letter-spacing: .03em; color: var(--al-tac-t2); }
+body.ar .ar-des .ar-pie b { color: var(--al-tac-t); font-weight: 700; font-size: 1.125rem; }
+body.ar .ar-des .ar-etq { border: 1.5px solid currentColor; }
+body.ar .ar-des .ar-cta { margin-top: 6px; min-height: 54px; border: 2px solid var(--al-tac-t); border-radius: 6px; background: var(--al-lamp); color: #1c1500; font: 700 min(1.5rem, 5.6vw)/1 var(--fc); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; box-shadow: inset 0 -4px 0 rgba(120, 80, 0, .28), inset 0 2px 0 rgba(255, 255, 255, .55); }
+body.ar .ar-des .ar-gtxt, body.ar .ar-des .ar-gcab b { text-shadow: 0 0 6px var(--al-tac), 0 0 6px var(--al-tac); }
+@media (hover: hover) { body.ar .ar-des { transition: transform .2s var(--e); } body.ar .ar-des:hover { transform: translateY(-2px); } }
+body.ar .ar-des:focus-visible { outline: 3px solid var(--k-ink); outline-offset: 4px; }
+
+/* =====================================================================================================
+   APARCAMIENTOS · etiqueta de equipaje de cartón
+   ===================================================================================================== */
+body.ar .ar-apc { position: relative; isolation: isolate; border: 0; border-radius: 0; background: none; color: var(--al-carton-tx); box-shadow: none;
+  padding: 16px 16px 16px 56px; min-height: 84px; gap: 12px;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .3)) drop-shadow(0 9px 9px rgba(30, 20, 5, .3)); }
+body.ar .ar-apc::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  clip-path: polygon(28px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 28px 100%, 0 78%, 0 22%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .19 0 0 0 0 .05 0 0 0 .6 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(255, 235, 190, .25), transparent 40%),
+    var(--al-carton); }
+body.ar .ar-apc::after { content: ""; position: absolute; z-index: -1; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; pointer-events: none;
+  background: var(--al-mesa); box-shadow: 0 0 0 5px #efe4c8, 0 0 0 6px rgba(60, 35, 5, .45), inset 0 2px 3px rgba(0, 0, 0, .5); }
+body.ar .ar-apc .ar-gic { width: 44px; height: 44px; }
+body.ar .ar-apc .ar-apc-t { font: 700 1.4375rem/1.05 var(--fc); letter-spacing: .03em; color: var(--al-carton-tx); }
+body.ar .ar-apc .ar-gsub { font: 400 1rem/1.3 var(--fb); color: var(--al-carton-tx2); }
+body.ar .ar-apc > .icono { box-sizing: border-box; width: 36px; height: 36px; padding: 7px; border: 2px solid var(--al-carton-tx); border-radius: 50%; color: var(--al-carton-tx); }
+body.ar .ar-apc .ar-apc-t { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+html[data-letra="grande"] body.ar .ar-apc > .icono, html[data-letra="muy-grande"] body.ar .ar-apc > .icono { display: none; }
+body.ar .ar-apc.sin-red { border: 0; }
+body.ar .ar-apc.sin-red::before { filter: saturate(.35) brightness(.95); }
+@media (hover: hover) { body.ar .ar-apc { transition: transform .2s var(--e); } body.ar .ar-apc:hover { transform: translateY(-2px) rotate(-.4deg); } }
+body.ar .ar-apc:focus-visible { outline: 3px solid var(--k-ink); outline-offset: 4px; }
+
+/* =====================================================================================================
+   ATAJOS · tres pegatinas
+   ===================================================================================================== */
+body.ar .ar-atajos { gap: 12px; padding: 4px 3px; border: 0; margin-top: 2px; }
+body.ar .ar-atajos a { position: relative; min-height: 80px; padding: 8px 6px; border: 0; border-radius: 14px; color: #fff; font: 700 1rem/1.1 var(--fa);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 46%); background-color: #b3261e;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(0, 0, 0, .18), 0 8px 10px -2px rgba(0, 0, 0, .38); transform: rotate(-1.2deg); transition: transform .18s var(--e); }
+body.ar .ar-atajos a:first-child { border-left: 0; }
+body.ar .ar-atajos a:nth-child(2) { background-color: #0c6b59; transform: rotate(.9deg); }
+body.ar .ar-atajos a:nth-child(3) { background-color: #0a5f7e; transform: rotate(-.6deg); }
+body.ar .ar-atajos a .icono, body.ar .ar-atajos a:last-child .icono, body.ar .ar-atajos a:nth-child(2) .icono { width: 28px; height: 28px; color: #fff; }
+body.ar .ar-atajos a::before { content: ""; position: absolute; right: 0; bottom: 0; width: 17px; height: 17px; border-radius: 6px 0 14px 0;
+  background: linear-gradient(135deg, #fff 0, #e4e0d4 60%, #c9c4b4 100%); box-shadow: -2px -2px 4px rgba(0, 0, 0, .28); }
+body.ar .ar-atajos a:active { transform: rotate(0) scale(.96); }
+@media (hover: hover) { body.ar .ar-atajos a:hover { transform: rotate(0) translateY(-2px); } }
+body.ar .ar-atajos a.sin-red { background-color: #5f5b52; color: #fff; outline: 2px dashed rgba(255, 255, 255, .6); outline-offset: -7px; box-shadow: 0 0 0 3px #d9d6cd, 0 8px 10px -2px rgba(0, 0, 0, .3); }
+body.ar .ar-atajos a.sin-red .icono { color: #fff; }
+body.ar .ar-atajos a:focus-visible { outline: 3px solid var(--k-ink); outline-offset: 6px; }
+
+/* =====================================================================================================
+   GUÍA · libro de a bordo
+   ===================================================================================================== */
+body.ar .ar-guia { position: relative; isolation: isolate; min-height: 68px; border: 0; border-radius: 5px 14px 14px 5px; background: #12305a; color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 9px 12px -6px rgba(0, 0, 0, .5); }
+body.ar .ar-guia::before { content: ""; position: absolute; inset: 5px; z-index: -1; pointer-events: none; border: 2px dashed rgba(255, 255, 255, .38); border-radius: 3px 10px 10px 3px; }
+body.ar .ar-guia > span:first-child { border-radius: 50%; background: var(--al-lamp); color: #0b1e3c; }
+body.ar .ar-guia b { font: 700 1.375rem/1.1 var(--fc); letter-spacing: .03em; color: #fff; }
+body.ar .ar-guia small { font: 400 1rem var(--fb); color: #cddbf0; }
+body.ar .ar-guia > span:last-child .icono { color: var(--al-lamp); }
+body.ar .ar-guia:focus-visible { outline: 3px solid var(--k-ink); outline-offset: 4px; }
+
+/* =====================================================================================================
+   BARRA DE ABAJO · salpicadero con raya de carretera; el euro es un botón redondo
+   ===================================================================================================== */
+@media (max-width: 999px) {
+  body.ar .ar-nav { padding-top: 12px; border-top: 0; background: linear-gradient(90deg, var(--al-lamp) 50%, transparent 50%) 0 0 / 30px 3px repeat-x, var(--al-dash); }
+  body.ar .ar-nav { gap: 2px; padding-left: 2px; padding-right: 2px; }
+  body.ar .ar-nav > a { color: #cdd2da; font: 600 .9375rem/1.1 var(--fc); letter-spacing: -.01em; }
+  body.ar .ar-nav > a span { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+  @media (max-width: 420px) { body.ar .ar-nav > a { font-size: .875rem; } body.ar .ar-nav > a span { hyphens: auto; -webkit-hyphens: auto; } }
+  body.ar .ar-nav > a.on { color: #fff; font-weight: 700; }
+  body.ar .ar-nav > a.on .icono { background: var(--al-lamp); color: #1c1500; }
+  body.ar .ar-nav > a.ar-nav-inc, body.ar .ar-nav > a.ar-nav-inc.on { color: #b5d5ff; }
+  body.ar .ar-nav-inc .icono, body.ar .ar-nav > a.ar-nav-inc.on .icono { width: 28px; height: 28px; padding: 15px; margin-top: -32px; border: 3px solid var(--al-dash); border-radius: 50%; color: #fff;
+    background: radial-gradient(circle at 35% 26%, #4a95e6, #0e5fae 55%, #0a3d75); box-shadow: 0 0 0 2px #9aa1ab, 0 7px 12px rgba(0, 0, 0, .5), inset 0 2px 2px rgba(255, 255, 255, .45); }
+  body.ar .ar-nav > a:focus-visible { outline: 3px solid var(--al-lamp); outline-offset: -2px; }
+}
+
+/* ---------- Ordenador ---------- */
+@media (min-width: 1000px) {
+  body.ar .ar-inc { align-self: start; justify-content: flex-start; padding: 28px 30px 22px; }
+  body.ar .ar-inc .ar-cifra { font-size: 6rem; }
+  body.ar .ar-inc .ar-barras { height: 130px; margin-bottom: 30px; }
+  body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 108px + 8px); }
+  body.ar .ar-inc .ar-barras i.vacio { height: 5px; }
+  body.ar .ar-inc::after { width: 5rem; height: 5rem; top: 16px; right: 22px; font-size: 1rem; }
+}
+
+/* ---------- Movimiento: el ticket sale de la impresora (solo transform y opacidad) ---------- */
+@keyframes arImprime { from { opacity: 0; transform: translateY(-16px) scaleY(.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ar-entra .ar-inc { transform-origin: top center; animation: arImprime .6s var(--e) both; animation-delay: 60ms; }
+}
