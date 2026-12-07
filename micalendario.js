@@ -45,6 +45,65 @@
   }
   window.MiCalendarioFestivos = festivos; // para las pruebas
 
+  // ---------- Festivos de otros países (v304, lo pidió Lorena: «las fiestas nacionales, internacionales») ----------
+  // Solo los festivos de todo el país (no los de cada región), calculados en el móvil, sin internet. Cada conductor elige
+  // qué países ve; se guarda en una clave NUEVA «ccoo-micalendario-paises» ["FR", …] (no toca «ccoo-micalendario»).
+  // Formato de cada festivo: [mes, día, español, rumano] o ["P", días desde Pascua, español, rumano] ("O" = Pascua ortodoxa).
+  const PAISES = {
+    FR: { n: ["Francia", "Franța"], f: [[1, 1, "Año Nuevo", "Anul Nou"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], [5, 8, "Victoria de 1945", "Ziua Victoriei 1945"], ["P", 39, "Ascensión", "Înălțarea Domnului"], ["P", 50, "Lunes de Pentecostés", "A doua zi de Rusalii"], [7, 14, "Fiesta Nacional de Francia", "Ziua Națională a Franței"], [8, 15, "La Asunción", "Adormirea Maicii Domnului"], [11, 1, "Todos los Santos", "Ziua Tuturor Sfinților"], [11, 11, "Armisticio de 1918", "Armistițiul din 1918"], [12, 25, "Navidad", "Crăciunul"]] },
+    PT: { n: ["Portugal", "Portugalia"], f: [[1, 1, "Año Nuevo", "Anul Nou"], ["P", -2, "Viernes Santo", "Vinerea Mare"], ["P", 0, "Domingo de Pascua", "Paștele"], [4, 25, "Día de la Libertad", "Ziua Libertății"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], ["P", 60, "Corpus Christi", "Corpus Christi"], [6, 10, "Día de Portugal", "Ziua Portugaliei"], [8, 15, "La Asunción", "Adormirea Maicii Domnului"], [10, 5, "Día de la República", "Ziua Republicii"], [11, 1, "Todos los Santos", "Ziua Tuturor Sfinților"], [12, 1, "Restauración de la Independencia", "Restaurarea Independenței"], [12, 8, "La Inmaculada", "Neprihănita Zămislire"], [12, 25, "Navidad", "Crăciunul"]] },
+    IT: { n: ["Italia", "Italia"], f: [[1, 1, "Año Nuevo", "Anul Nou"], [1, 6, "Epifanía", "Boboteaza"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], [4, 25, "Día de la Liberación", "Ziua Eliberării"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], [6, 2, "Fiesta de la República", "Ziua Republicii"], [8, 15, "Ferragosto", "Ferragosto"], [10, 4, "San Francisco de Asís", "Sfântul Francisc de Assisi"], [11, 1, "Todos los Santos", "Ziua Tuturor Sfinților"], [12, 8, "La Inmaculada", "Neprihănita Zămislire"], [12, 25, "Navidad", "Crăciunul"], [12, 26, "San Esteban", "Sfântul Ștefan"]] },
+    DE: { n: ["Alemania", "Germania"], f: [[1, 1, "Año Nuevo", "Anul Nou"], ["P", -2, "Viernes Santo", "Vinerea Mare"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], ["P", 39, "Ascensión", "Înălțarea Domnului"], ["P", 50, "Lunes de Pentecostés", "A doua zi de Rusalii"], [10, 3, "Día de la Unidad Alemana", "Ziua Unității Germane"], [12, 25, "Navidad", "Crăciunul"], [12, 26, "San Esteban", "A doua zi de Crăciun"]] },
+    BE: { n: ["Bélgica", "Belgia"], f: [[1, 1, "Año Nuevo", "Anul Nou"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], ["P", 39, "Ascensión", "Înălțarea Domnului"], ["P", 50, "Lunes de Pentecostés", "A doua zi de Rusalii"], [7, 21, "Fiesta Nacional de Bélgica", "Ziua Națională a Belgiei"], [8, 15, "La Asunción", "Adormirea Maicii Domnului"], [11, 1, "Todos los Santos", "Ziua Tuturor Sfinților"], [11, 11, "Armisticio de 1918", "Armistițiul din 1918"], [12, 25, "Navidad", "Crăciunul"]] },
+    NL: { n: ["Países Bajos", "Țările de Jos"], f: [[1, 1, "Año Nuevo", "Anul Nou"], ["P", 0, "Domingo de Pascua", "Paștele"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], ["REY", 0, "Día del Rey", "Ziua Regelui"], [5, 5, "Día de la Liberación", "Ziua Eliberării"], ["P", 39, "Ascensión", "Înălțarea Domnului"], ["P", 49, "Pentecostés", "Rusaliile"], ["P", 50, "Lunes de Pentecostés", "A doua zi de Rusalii"], [12, 25, "Navidad", "Crăciunul"], [12, 26, "San Esteban", "A doua zi de Crăciun"]] },
+    GB: { n: ["Reino Unido (Inglaterra)", "Regatul Unit (Anglia)"], f: [["GB", 0]] },
+    AT: { n: ["Austria", "Austria"], f: [[1, 1, "Año Nuevo", "Anul Nou"], [1, 6, "Epifanía", "Boboteaza"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], ["P", 39, "Ascensión", "Înălțarea Domnului"], ["P", 50, "Lunes de Pentecostés", "A doua zi de Rusalii"], ["P", 60, "Corpus Christi", "Corpus Christi"], [8, 15, "La Asunción", "Adormirea Maicii Domnului"], [10, 26, "Fiesta Nacional de Austria", "Ziua Națională a Austriei"], [11, 1, "Todos los Santos", "Ziua Tuturor Sfinților"], [12, 8, "La Inmaculada", "Neprihănita Zămislire"], [12, 25, "Navidad", "Crăciunul"], [12, 26, "San Esteban", "Sfântul Ștefan"]] },
+    PL: { n: ["Polonia", "Polonia"], f: [[1, 1, "Año Nuevo", "Anul Nou"], [1, 6, "Epifanía", "Boboteaza"], ["P", 0, "Domingo de Pascua", "Paștele"], ["P", 1, "Lunes de Pascua", "A doua zi de Paște"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], [5, 3, "Día de la Constitución", "Ziua Constituției"], ["P", 49, "Pentecostés", "Rusaliile"], ["P", 60, "Corpus Christi", "Corpus Christi"], [8, 15, "La Asunción", "Adormirea Maicii Domnului"], [11, 1, "Todos los Santos", "Ziua Tuturor Sfinților"], [11, 11, "Día de la Independencia", "Ziua Independenței"], [12, 24, "Nochebuena", "Ajunul Crăciunului"], [12, 25, "Navidad", "Crăciunul"], [12, 26, "San Esteban", "A doua zi de Crăciun"]] },
+    RO: { n: ["Rumanía", "România"], f: [[1, 1, "Año Nuevo", "Anul Nou"], [1, 2, "Año Nuevo (2.º día)", "A doua zi de Anul Nou"], [1, 6, "Epifanía", "Boboteaza"], [1, 7, "San Juan", "Sfântul Ioan"], [1, 24, "Día de la Unión", "Ziua Unirii Principatelor"], ["O", -2, "Viernes Santo ortodoxo", "Vinerea Mare"], ["O", 0, "Pascua ortodoxa", "Paștele"], ["O", 1, "Lunes de Pascua ortodoxa", "A doua zi de Paște"], [5, 1, "Fiesta del Trabajo", "Ziua Muncii"], [6, 1, "Día del Niño", "Ziua Copilului"], ["O", 49, "Pentecostés ortodoxo", "Rusaliile"], ["O", 50, "Lunes de Pentecostés ortodoxo", "A doua zi de Rusalii"], [8, 15, "La Asunción", "Adormirea Maicii Domnului"], [11, 30, "San Andrés", "Sfântul Andrei"], [12, 1, "Fiesta Nacional de Rumanía", "Ziua Națională a României"], [12, 25, "Navidad", "Crăciunul"], [12, 26, "Navidad (2.º día)", "A doua zi de Crăciun"]] },
+  };
+  const ORDEN_PAISES = ["FR", "PT", "IT", "DE", "BE", "NL", "GB", "AT", "PL", "RO"];
+  const KEY_P = "ccoo-micalendario-paises";
+  const paisesElegidos = () => { try { const a = JSON.parse(localStorage.getItem(KEY_P) || "[]"); return Array.isArray(a) ? a.filter(c => PAISES[c]) : []; } catch (_) { return []; } };
+  // Pascua ortodoxa: cómputo juliano + 13 días (vale de 1900 a 2099)
+  function pascuaOrt(y) {
+    const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    const m = Math.floor((d + e + 114) / 31), dia = ((d + e + 114) % 31) + 1;
+    return new Date(y, m - 1, dia + 13);
+  }
+  // Inglaterra y Gales: festivos que pasan al lunes si caen en fin de semana
+  function festGB(y) {
+    const l = [], dow = (m, d) => new Date(y, m - 1, d).getDay();
+    const lunes = (m, n) => { const d = new Date(y, m - 1, 1); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + 7 * (n - 1)); return d; };
+    const ultLunes = (m) => { const d = new Date(y, m, 0); while (d.getDay() !== 1) d.setDate(d.getDate() - 1); return d; };
+    const a1 = dow(1, 1); l.push([new Date(y, 0, 1 + (a1 === 6 ? 2 : a1 === 0 ? 1 : 0)), "Año Nuevo", "Anul Nou"]);
+    const p = pascua(y);
+    l.push([new Date(y, p.getMonth(), p.getDate() - 2), "Viernes Santo", "Vinerea Mare"], [new Date(y, p.getMonth(), p.getDate() + 1), "Lunes de Pascua", "A doua zi de Paște"]);
+    l.push([lunes(5, 1), "Fiesta de mayo", "Sărbătoarea de 1 mai"], [ultLunes(5), "Fiesta de primavera", "Sărbătoarea de primăvară"], [ultLunes(8), "Fiesta de verano", "Sărbătoarea de vară"]);
+    const n = dow(12, 25);
+    const nav = n === 6 ? 27 : n === 0 ? 27 : 25, est = n === 6 ? 28 : n === 5 ? 28 : n === 0 ? 26 : 26;
+    l.push([new Date(y, 11, nav), "Navidad", "Crăciunul"], [new Date(y, 11, n === 0 ? 26 : est), "San Esteban (Boxing Day)", "A doua zi de Crăciun"]);
+    return l;
+  }
+  const cacheX = {};
+  // Devuelve {fecha: [{p: "FR", es, ro}, …]} de los países elegidos
+  function festivosFuera(y, lista) {
+    const clave = y + lista.join(""); if (cacheX[clave]) return cacheX[clave];
+    const out = {}, mete = (d, p, es, ro) => { (out[iso(d)] ||= []).push({ p, es, ro }); };
+    lista.forEach(p => {
+      if (p === "GB") { festGB(y).forEach(([d, es, ro]) => mete(d, p, es, ro)); return; }
+      const pc = pascua(y), po = pascuaOrt(y);
+      PAISES[p].f.forEach(([a, b, es, ro]) => {
+        if (a === "P" || a === "O") { const base = a === "P" ? pc : po; mete(new Date(y, base.getMonth(), base.getDate() + b), p, es, ro); }
+        else if (a === "REY") { const d = new Date(y, 3, 27); if (d.getDay() === 0) d.setDate(26); mete(d, p, es, ro); }
+        else mete(new Date(y, a - 1, b), p, es, ro);
+      });
+    });
+    return (cacheX[clave] = out);
+  }
+  window.MiCalendarioFuera = festivosFuera; // para las pruebas
+  const nomPais = (p) => (RO() ? PAISES[p].n[1] : PAISES[p].n[0]);
+  const nomFest = (x) => (RO() ? x.ro : x.es);
+
   // ---------- Recordatorios (solo en este móvil) ----------
   const lee = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); return o && Array.isArray(o.r) ? o.r.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.f) && typeof x.t === "string") : []; } catch (_) { return []; } };
   const guarda = (r) => { try { localStorage.setItem(KEY, JSON.stringify({ r })); return true; } catch (_) { return false; } };
@@ -62,6 +121,7 @@
     const ro = RO(); MESES = ro ? MESES_RO : MESES_ES; DIAS = ro ? DIAS_RO : DIAS_ES; DSEM = ro ? DSEM_RO : DSEM_ES; DE = ro ? " " : " de ";
     const y = mes.getFullYear(), m = mes.getMonth(), hoy = hoyISO();
     const fest = Object.assign({}, festivos(y - 1), festivos(y), festivos(y + 1));
+    const elegidos = paisesElegidos(), fuera = Object.assign({}, ...[y - 1, y, y + 1].map(a => festivosFuera(a, elegidos)));
     const rec = {}; lee().forEach(x => { rec[x.f] = (rec[x.f] || 0) + 1; });
     const sin = {}; sindicato().forEach(e => { (sin[e.fecha] ||= []).push(e); });
     $("mc-mes").textContent = MESES[m].charAt(0).toUpperCase() + MESES[m].slice(1) + " " + y;
@@ -70,26 +130,28 @@
     for (let i = 0; i < 42; i++) {
       const d = new Date(y, m, 1 - desfase + i), f = iso(d);
       if (i >= 35 && d.getMonth() !== m) break;
-      const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay();
-      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
+      const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [];
+      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (s ? ", fecha del sindicato" : "") + (r ? ", " + r + (r === 1 ? " recordatorio" : " recordatorios") : "");
       h += `<button type="button" class="mc-dia${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe || dow === 0 ? " fest" : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
-        <span class="n">${d.getDate()}</span>${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
+        <span class="n">${d.getDate()}</span>${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => ES(x.p)).join(" ")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
     $("mc-dias").innerHTML = h;
-    pintaDia(fest, sin);
-    pintaProx(fest);
+    pintaDia(fest, sin, fuera);
+    pintaProx(fest, fuera);
+    pintaPaises(elegidos);
   }
 
-  function pintaDia(fest, sin) {
-    const d = deISO(sel), fe = fest[sel], s = sin[sel] || [], r = deDia(sel);
+  function pintaDia(fest, sin, fuera) {
+    const d = deISO(sel), fe = fest[sel], s = sin[sel] || [], r = deDia(sel), fx = (fuera || {})[sel] || [];
     let h = `<h2 class="mc-dtit">${ES(DSEM[d.getDay()] + ", " + d.getDate() + DE + MESES[d.getMonth()])}</h2>`;
     if (fe) h += `<p class="mc-fest">${ic("calendario", "p")}<span><b>${ES(L("Festivo"))}</b> ${ES(L(fe))}</span></p>`;
+    fx.forEach(x => { h += `<p class="mc-fest mc-fest-fuera"><span class="mc-pais" aria-hidden="true">${ES(x.p)}</span><span><b>${ES(nomPais(x.p))}</b> ${ES(nomFest(x))}</span></p>`; });
     s.forEach(e => { h += `<div class="mc-sind">${logo("lc-ev")}<span><b>${ES(e.titulo || e.tipo)}</b><small>${ES(e.tipo)}${e.hora ? " · " + ES(String(e.hora).slice(0, 5)) : ""}${e.lugar ? " · " + ES(e.lugar) : ""}</small></span>
       <a class="mc-btn mc-ccoo" href="${ES(typeof urlSegura === "function" ? urlSegura(WEB_CCOO) : WEB_CCOO)}" target="_blank" rel="noopener">${ES(L("Ver en la web de CCOO"))} ${ic("enlace", "p")}</a></div>`; });
     if (r.length) h += `<ul class="mc-lista">${r.map(x => `<li><span class="mc-hora">${x.h ? ES(x.h) : L("Todo el día")}</span><span class="mc-txt">${ES(x.t)}</span>
       ${borrando === x.id ? `<span class="mc-seguro"><b>${ES(L("¿Seguro?"))}</b><button type="button" class="mc-btn mc-rojo" data-mc-borra-si="${ES(x.id)}">${ES(L("Sí, borrar"))}</button><button type="button" class="mc-btn" data-mc-borra-no>${ES(L("No"))}</button></span>`
         : `<span class="mc-acc"><button type="button" class="mc-btn" data-mc-ics="${ES(x.id)}">${ic("calendario", "p")}${ES(L("Que me avise el móvil"))}</button><button type="button" class="mc-btn" data-mc-borra="${ES(x.id)}">${ic("borrar", "p")}${ES(L("Borrar"))}</button></span>`}</li>`).join("")}</ul>`;
-    else if (!fe && !s.length) h += `<p class="mc-nada">${ES(L("Nada apuntado este día."))}</p>`;
+    else if (!fe && !s.length && !fx.length) h += `<p class="mc-nada">${ES(L("Nada apuntado este día."))}</p>`;
     h += `<form class="mc-form" data-mc-form autocomplete="off"><label for="mc-texto"><b>${ES(L("Apuntar un recordatorio"))}</b></label>
       <input id="mc-texto" name="t" type="text" maxlength="140" placeholder="${ES(L("Por ejemplo: pasar la ITV"))}" required>
       <div class="mc-fila"><label for="mc-hora">${ES(L("Hora"))} <small>${ES(L("(si quieres)"))}</small></label><input id="mc-hora" name="h" type="time"></div>
@@ -97,18 +159,37 @@
     $("mc-detalle").innerHTML = h;
   }
 
-  function pintaProx(fest) {
+  function pintaProx(fest, fuera) {
     const hoy = hoyISO(), lim = iso(new Date(Date.now() + 60 * 86400000)), l = [];
     Object.keys(fest).filter(f => f >= hoy && f <= lim).forEach(f => l.push({ f, t: L(fest[f]), k: "fest" }));
+    // Los de otros países, juntos si se llaman igual el mismo día («Navidad · Francia, Italia»)
+    Object.keys(fuera || {}).filter(f => f >= hoy && f <= lim).forEach(f => {
+      const g = {}; fuera[f].forEach(x => { (g[nomFest(x)] ||= []).push(nomPais(x.p)); });
+      Object.entries(g).forEach(([n, ps]) => l.push({ f, t: n + " · " + ps.join(", "), k: "fuera" }));
+    });
     sindicato().filter(e => e.fecha >= hoy && e.fecha <= lim).forEach(e => l.push({ f: e.fecha, t: e.titulo || e.tipo, k: "sind", h: e.hora ? String(e.hora).slice(0, 5) : "" }));
     lee().filter(x => x.f >= hoy).forEach(x => l.push({ f: x.f, t: x.t, k: "rec", h: x.h || "" }));
     l.sort((a, b) => (a.f + (a.h || "")).localeCompare(b.f + (b.h || "")));
     $("mc-prox").innerHTML = l.length ? l.slice(0, 12).map(x => { const d = deISO(x.f);
       return `<button type="button" class="mc-pfila mc-p-${x.k}" data-mc-ir="${x.f}"><span class="mc-pdia"><b>${d.getDate()}</b><small>${ES(MESES[d.getMonth()].slice(0, 3))}</small></span>
-        ${x.k === "sind" ? `<span class="mc-plogo">${logo("")}</span>` : `<span class="mc-pmarca" aria-hidden="true"></span>`}<span class="mc-ptxt"><small>${L(x.k === "fest" ? "Festivo" : x.k === "sind" ? "Sindicato" : "Mi recordatorio")}${x.h ? " · " + ES(x.h) : ""}</small><b>${ES(x.t)}</b></span></button>`; }).join("")
+        ${x.k === "sind" ? `<span class="mc-plogo">${logo("")}</span>` : `<span class="mc-pmarca" aria-hidden="true"></span>`}<span class="mc-ptxt"><small>${L(x.k === "fest" || x.k === "fuera" ? "Festivo" : x.k === "sind" ? "Sindicato" : "Mi recordatorio")}${x.h ? " · " + ES(x.h) : ""}</small><b>${ES(x.t)}</b></span></button>`; }).join("")
       : `<p class="mc-nada">${ES(L("Nada en los próximos dos meses."))}</p>`;
   }
 
+  // Elegir países: casillas plegadas debajo del calendario
+  function pintaPaises(elegidos) {
+    const c = $("mc-paises"); if (!c) return;
+    const abierto = c.querySelector("details")?.open;
+    c.innerHTML = `<details class="mc-paises"${abierto ? " open" : ""}><summary><b>${ES(RO() ? "Sărbători din alte țări" : "Festivos de otros países")}</b> <small>${ES(elegidos.length ? elegidos.map(nomPais).join(", ") : (RO() ? "Alege țările prin care treci" : "Elige los países por donde pasas"))}</small></summary>
+      <div class="mc-paises-l">${ORDEN_PAISES.map(p => `<label class="mc-pchip"><input type="checkbox" data-mc-pais="${p}"${elegidos.includes(p) ? " checked" : ""}><span class="mc-pais" aria-hidden="true">${p}</span>${ES(nomPais(p))}</label>`).join("")}</div>
+      <p class="mc-nota">${ES(RO() ? "Doar sărbătorile naționale. În multe țări camioanele nu pot circula în zilele de sărbătoare: uită-te la Interdicții." : "Solo los festivos de todo el país. En muchos países los camiones no pueden circular en festivo: míralo en Prohibiciones.")}</p></details>`;
+  }
+  V.addEventListener("change", (e) => {
+    const i = e.target.closest("[data-mc-pais]"); if (!i) return;
+    const l = paisesElegidos().filter(p => p !== i.dataset.mcPais); if (i.checked) l.push(i.dataset.mcPais);
+    try { localStorage.setItem(KEY_P, JSON.stringify(ORDEN_PAISES.filter(p => l.includes(p)))); } catch (_) {}
+    pinta();
+  });
   V.addEventListener("click", (e) => {
     const t = e.target.closest("button, a"); if (!t || !V.contains(t)) return;
     if (t.id === "mc-ant" || t.id === "mc-sig") { mes = new Date(mes.getFullYear(), mes.getMonth() + (t.id === "mc-ant" ? -1 : 1), 1); pinta(); return; }
@@ -137,7 +218,7 @@
   // Se vuelve a pintar al entrar (por si el padre ha publicado algo o ha cambiado el día) y si cambian los datos en otra pestaña
   const alEntrar = () => { if (location.hash.replace("#", "") === "micalendario") pinta(); };
   addEventListener("hashchange", alEntrar);
-  addEventListener("storage", (e) => { if (e.key === KEY) pinta(); });
+  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P) pinta(); });
   addEventListener("focus", alEntrar);
   pinta(); setTimeout(pinta, 2500);
 })();

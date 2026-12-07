@@ -2189,3 +2189,17 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
 @media (prefers-reduced-motion: no-preference) { .esc-guino { animation: escParpadeo 1s steps(1, end) infinite; } }
 .esc-zzz { top: -6px; left: 152px; }
 .esc-dia .esc-zzz { color: #12306f; text-shadow: 0 0 6px rgba(255, 255, 255, .9); }
+
+/* v304: festivos de otros países en Mi calendario (código del país en el día y en el detalle; casillas para elegir países) */
+.mc-fuera { position: absolute; left: 3px; right: 18px; top: 3px; font-size: .62rem; font-weight: 700; letter-spacing: .02em; color: var(--mc-azul); line-height: 1; text-align: left; white-space: nowrap; overflow: hidden; }
+.mc-dia.sel .mc-fuera { color: #fff; }
+.mc-pais { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 4px; border-radius: 6px; background: var(--mc-azul); color: #fff; font-size: .8rem; font-weight: 700; flex: none; }
+.mc-fest-fuera { color: var(--texto); }
+.mc-pfila.mc-p-fuera .mc-pmarca { background: var(--mc-azul); border-radius: 3px; }
+.mc-paises { margin: 12px 0; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; background: var(--panel, transparent); }
+.mc-paises summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 1.05rem; }
+.mc-paises summary small { color: var(--suave); font-size: .92rem; }
+.mc-paises-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+.mc-pchip { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; cursor: pointer; font-size: 1rem; }
+.mc-pchip input { width: 22px; height: 22px; accent-color: var(--mc-azul); flex: none; }
+.mc-pchip:has(input:checked) { border-color: var(--mc-azul); background: color-mix(in srgb, var(--mc-azul) 10%, transparent); }
