@@ -765,58 +765,64 @@
     L("Mis descansos", 22, true, X, AZMARCA);
     L("Copia hecha el " + new Date().toLocaleString("es-ES", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " · Transporte " + (DATOS.internacional ? "internacional" : "nacional"), 9, false, X, GRIS);
     L("Colores: azul = tiempos de descanso · verde = bien · naranja = reducido · rojo = atención o por compensar", 9, true, X, GRIS); L("", 6);
-    if (c.prox) {
-      B("Próximo descanso semanal");
-      L("Tiene que empezar antes del " + fmt(c.prox.limite) + ".", 13, true, 0, AZUL);
-      L(c.prox.normal ? "Tiene que ser normal: 45 horas seguidas o más." : "Puede ser reducido (24 horas) o normal (45 horas).", 11, true, 0, c.prox.normal ? ROJO : VERDE); L("");
+    // v286 (lo pidió Lorena: «es mucho texto»): arriba, un resumen en tres tarjetas (lo que tienes que mirar de un vistazo) y debajo, tablas en vez de frases sueltas.
+    // Sale lo mismo que antes (próximo semanal, horas por compensar, en casa y fin de semana, jornadas, semanales), solo más corto y ordenado.
+    const FONDO = [0.906, 0.941, 0.984], FONDO2 = [0.965, 0.976, 0.992];
+    const min = DATOS.internacional ? 5 : 7, n12 = c.ultimos12.length, falta12 = 12 - n12;
+    const tarj = [];
+    if (c.prox) tarj.push({ et: "Próximo descanso semanal, antes del", val: fmt(c.prox.limite), col: AZUL, nota: c.prox.normal ? "Tiene que ser normal: 45 h o más" : "Reducido (24 h) o normal (45 h)", ncol: c.prox.normal ? ROJO : VERDE });
+    if (c.pendientes.length) { const tot = c.pendientes.reduce((t, d) => t + d.queda, 0); tarj.push({ et: "Horas por compensar", val: horas(tot), col: ROJO, nota: c.pendientes.length === 1 ? "1 descanso por compensar" : c.pendientes.length + " descansos por compensar", ncol: GRIS }); }
+    if (n12) tarj.push({ et: "En casa (mínimo " + min + " de cada 12)", val: c.enCasa + " de " + n12, col: c.enCasa >= min ? VERDE : c.enCasa + falta12 >= min ? AZUL : ROJO, nota: c.findeCasa + " en fin de semana (mín. 1 cada 12 sem.)", ncol: c.findeCasa ? VERDE : falta12 > 0 ? AZUL : ROJO });
+    if (tarj.length) {
+      const xs = tarj.length === 1 ? [10] : tarj.length === 2 ? [10, 265] : [10, 180, 350];
+      lineas.push({ fila: tarj.map((t, i) => ({ t: t.et, x: xs[i], tam: 8, neg: true, color: GRIS })), alto: 17, fondo: FONDO, junto: 66 });
+      lineas.push({ fila: tarj.map((t, i) => ({ t: t.val, x: xs[i], tam: 15, neg: true, color: t.col })), alto: 26, fondo: FONDO });
+      lineas.push({ fila: tarj.map((t, i) => ({ t: t.nota, x: xs[i], tam: 7.5, neg: true, color: t.ncol })), alto: 16, fondo: FONDO }, ["", 6]);
     }
     if (c.pendientes.length) {
       B("Horas por compensar");
-      L("Total por compensar: " + horas(c.pendientes.reduce((t, d) => t + d.queda, 0)), 14, true, 0, ROJO);
       c.pendientes.forEach(d => L("- " + horas(d.queda) + " del descanso del " + fmt(d.de.ini) + ". " + (d.plazo < Date.now() ? "El plazo acabó el " : "Antes del ") + fmtDia(d.plazo - 1) + " a medianoche.", 10, d.plazo < Date.now(), 6, d.plazo < Date.now() ? ROJO : NARANJA));
       L("");
-    }
-    if (c.ultimos12.length) {
-      B("En casa y en fin de semana");
-      const min = DATOS.internacional ? 5 : 7;
-      // Rojo solo si ya no se llega al mínimo; azul mientras faltan descansos por apuntar de los 12
-      const n = c.ultimos12.length, falta = 12 - n;
-      L(`${c.enCasa} de ${n} descansos en casa (mínimo ${min} de cada 12).`, 11, true, 0, c.enCasa >= min ? VERDE : c.enCasa + falta >= min ? AZUL : ROJO);
-      L(`${c.findeCasa} en casa y en fin de semana (al menos 1 cada 12 semanas).`, 11, true, 0, c.findeCasa ? VERDE : falta > 0 ? AZUL : ROJO); L("");
     }
     const dd = calculaDiario(c);
     if (dd.js.length) {
       B("Jornadas y descanso diario");
       const COL = { normal: VERDE, reducido: NARANJA, partido: AZUL, falta: ROJO, pendiente: GRIS };
-      [...dd.js].reverse().forEach(j => {
-        L(fmt(j.ini) + "  a  " + fmt(j.fin), 10, true);
-        const et = { normal: j.doble ? "descanso diario de 9 h (doble tripulación)" : "descanso diario normal", reducido: "descanso diario reducido", partido: "descanso diario partido (3 h + 9 h)", falta: "descanso diario insuficiente", pendiente: "falta apuntar lo siguiente" }[j.clase];
-        // v127 (petición n.º 2 del padre: «todos los tiempos de descanso en azul, mejor visual»): la jornada en una línea y el descanso en otra, en azul y más grande
-        L([horas((j.fin - j.ini) / H) + " de jornada", j.ferry ? "cortado por ferry o tren" : ""].filter(Boolean).join(" · "), 10, false, 12);
-        if (j.descanso != null) L("Descanso después: " + horas(j.descanso) + " · " + et + (j.semanal ? " · le sigue el descanso semanal" : ""), 11, true, 12, AZUL);
-        else L(et + (j.semanal ? " · le sigue el descanso semanal" : ""), 10, false, 12, COL[j.clase]);
-        if (j.clase === "falta") L("Atención: descanso diario insuficiente.", 10, true, 12, ROJO);
-        if (j.demasiados) L("Atención: más de 3 descansos diarios reducidos entre dos semanales.", 10, true, 12, ROJO);
-        L("", 4);
+      const CORTO = { normal: "Normal", reducido: "Reducido", partido: "Partido 3+9 h", falta: "Insuficiente", pendiente: "Falta apuntar" };
+      const XC = [8, 112, 216, 282, 392];
+      lineas.push({ fila: ["Empieza", "Acaba", "Jornada", "Descanso después", "Descanso diario"].map((t, i) => ({ t, x: XC[i], tam: 8, neg: true, color: GRIS })), alto: 17, fondo: [0.9, 0.92, 0.95], junto: 60 });
+      [...dd.js].reverse().forEach((j, ix) => {
+        lineas.push({ fila: [
+          { t: fmt(j.ini), x: XC[0], tam: 9, neg: true }, { t: fmt(j.fin), x: XC[1], tam: 9, neg: true },
+          { t: horas((j.fin - j.ini) / H), x: XC[2], tam: 9 },
+          { t: j.descanso != null ? horas(j.descanso) : "-", x: XC[3], tam: 10.5, neg: true, color: AZUL },
+          { t: CORTO[j.clase] || "", x: XC[4], tam: 9, neg: true, color: COL[j.clase] }], alto: 18, fondo: ix % 2 ? FONDO2 : null, linea: [0.88, 0.9, 0.93], junto: 40 });
+        // lo que antes iba en frases largas va debajo solo cuando hay algo que decir
+        const extra = [j.doble ? "doble tripulación (9 h)" : "", j.ferry ? "cortado por ferry o tren" : "", j.clase === "partido" ? "descanso partido (3 h + 9 h)" : "", j.semanal ? "le sigue el descanso semanal" : ""].filter(Boolean).join(" · ");
+        if (extra) L(extra, 8, false, 8, GRIS);
+        if (j.clase === "falta") L("Atención: descanso diario insuficiente.", 9, true, 8, ROJO);
+        if (j.demasiados) L("Atención: más de 3 descansos diarios reducidos entre dos semanales.", 9, true, 8, ROJO);
       });
       L("");
     }
     B("Descansos semanales");
     const filas = [...DATOS.lista].sort((a, b) => b.fin - a.fin);
     if (!filas.length) L("Todavía no hay nada apuntado.", 10, false, 0, GRIS);
-    filas.forEach(x => {
+    else lineas.push({ fila: ["Empieza", "Acaba", "Descanso", "Tipo", "Dónde"].map((t, i) => ({ t, x: [8, 112, 216, 282, 392][i], tam: 8, neg: true, color: GRIS })), alto: 17, fondo: [0.9, 0.92, 0.95], junto: 60 });
+    filas.forEach((x, ix) => {
       if (x.tipo === "comp") { L("Compensación de " + horas(+x.horas) + ", sumada a un descanso que acabó el " + fmt(x.fin) + ".", 10, true, 0, VERDE); return; }
       const sd = c.sem.find(y => y.id === x.id), deuda = c.deudas.find(d => d.de.id === x.id);
-      L(fmt(x.ini) + "  a  " + fmt(x.fin), 10, true);
-      L("Descanso: " + horas(sd.h) + " · " + (sd.clase === "normal" ? "normal" : sd.clase === "reducido" ? "reducido" : "no llega a 24 h"), 11, true, 12, AZUL);
-      if (sd.clase !== "normal" && sd.clase !== "reducido") L("Atención: un descanso semanal tiene que ser de 24 horas o más.", 10, true, 12, ROJO);
       const det = [x.casa ? "en casa" : "", tocaFinde(x.ini, x.fin) ? "fin de semana" : "", x.cabina ? "en la cabina" : ""].filter(Boolean).join(" · ");
-      if (det) L(det, 10, false, 12);
-      if (deuda) L(deuda.queda > 0.05 ? "Faltan " + horas(deuda.queda) + " por compensar" : "Compensado", 10, true, 12, deuda.queda > 0.05 ? ROJO : VERDE);
-      if (sd.tarde) L("Atención: empezó " + horas(sd.tarde) + " tarde (más de 6 días desde el anterior).", 10, true, 12, ROJO);
-      if (sd.seguidos) L("Atención: dos semanas seguidas sin descanso normal.", 10, true, 12, ROJO);
-      if (sd.enCabina) L("Atención: el descanso normal no se puede hacer en la cabina.", 10, true, 12, ROJO);
-      L("", 4);
+      lineas.push({ fila: [
+        { t: fmt(x.ini), x: 8, tam: 9, neg: true }, { t: fmt(x.fin), x: 112, tam: 9, neg: true },
+        { t: horas(sd.h), x: 216, tam: 10.5, neg: true, color: AZUL },
+        { t: sd.clase === "normal" ? "Normal" : sd.clase === "reducido" ? "Reducido" : "No llega a 24 h", x: 282, tam: 9, neg: true, color: sd.clase === "normal" ? VERDE : sd.clase === "reducido" ? NARANJA : ROJO },
+        { t: det || "-", x: 392, tam: 8.5 }], alto: 18, fondo: ix % 2 ? FONDO2 : null, linea: [0.88, 0.9, 0.93], junto: 40 });
+      if (sd.clase !== "normal" && sd.clase !== "reducido") L("Atención: un descanso semanal tiene que ser de 24 horas o más.", 9, true, 8, ROJO);
+      if (deuda) L(deuda.queda > 0.05 ? "Faltan " + horas(deuda.queda) + " por compensar" : "Compensado", 9, true, 8, deuda.queda > 0.05 ? ROJO : VERDE);
+      if (sd.tarde) L("Atención: empezó " + horas(sd.tarde) + " tarde (más de 6 días desde el anterior).", 9, true, 8, ROJO);
+      if (sd.seguidos) L("Atención: dos semanas seguidas sin descanso normal.", 9, true, 8, ROJO);
+      if (sd.enCabina) L("Atención: el descanso normal no se puede hacer en la cabina.", 9, true, 8, ROJO);
     });
     L("");
     L("Solo es una ayuda para organizarte; no es una prueba oficial ni sustituye al tacógrafo. Manda lo que registra el tacógrafo y el Reglamento (CE) 561/2006. Cálculos según el cuadernillo «Tiempos de conducción y descanso» de FENADISMER (mayo 2026) y el II Acuerdo Marco.", 8, false, 0, GRIS);
