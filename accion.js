@@ -51,7 +51,7 @@
 
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
-    const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
+    const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
     let hay = 0;
     $("ar-grupos").innerHTML = grupos().map(([id, gi, tit, l]) => {
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
@@ -156,7 +156,7 @@
   }
   function pintaInicio() {
     try {
-      const d = new Date(), f = d.toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
+      const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
       pintaDescanso(desc); pintaAparcar(); pintaIncentivos();
@@ -176,5 +176,6 @@
   addEventListener("storage", (e) => { if (/^ccoo-(descansos|registro|misdocs|ganancias|aparcar-ruta)$/.test(e.key || "")) pintaInicio(); });
   // Mis incentivos carga sus importes por detrás: se repinta un poco después
   setTimeout(pintaInicio, 1500);
+  addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); });
   marca();
 })();

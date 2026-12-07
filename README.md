@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 282: iconos nuevos, guía en imágenes y rumano sin internet
+- Pack de logos de Lorena (ChatGPT): el icono elegido es el cuadrado azul noche con el pin blanco, el camión y la carretera (`icono-app-oscuro` del pack). Sustituye al escudo provisional en `logo.png`, `icon-192/512`, `icon-maskable-512` (a sangre, con el símbolo dentro de la zona segura), `apple-touch-icon`, `favicon-32`, `favicon.ico` (nuevo), `badge-96` (símbolo blanco para los avisos) y `og.png`. El pack completo (SVG, Android, iOS, plantillas PDF) queda fuera del repositorio.
+- Guía en imágenes (`guia.js`, vista `#guia`): 9 pasos con un móvil dibujado que marca el botón que hay que pulsar (instalar en Android y iPhone, empezar la jornada, ver la hora de parar, aparcamientos, incentivos, avisos, «Más», idioma y copia de los datos). Se entra desde una tira en Inicio y desde el principio de «Más». Casi sin texto en los dibujos; no lee ni guarda nada.
+- Rumano sin internet (`ro.js`): diccionario fijo y revisado para la barra de abajo, Inicio, «Más» (grupos y las 35 herramientas), la guía y la pantalla de resultado de Mis descansos. Se activa con el idioma «Română» del selector de siempre; sin conexión funciona igual, y al volver a «Español» todo vuelve. Las herramientas largas siguen con la traducción de siempre (función `traducir`).
+- Pendiente: rumano estático de las pantallas de dentro (hoy por la función `traducir`), «Apuntar» como hoja que sube, tira de 7 días en Incentivos y lista de aparcamientos con estados.
+
 ## Versión 281: pulido del resultado al empezar la jornada
 - Crítica de diseño aplicada: «Empezaste a las HH:MM» siempre visible bajo «Línea del día» (la marca se quitaba cuando chocaba con «ahora»); el interruptor de avisos apagado lleva borde blanco (antes casi no se veía sobre el azul); la leyenda se reparte sola en 1 o 2 columnas (con letra muy grande ya no parte «Jornada hecha»); el texto de abajo sin transparencia. Nada de cálculos ni datos.
 

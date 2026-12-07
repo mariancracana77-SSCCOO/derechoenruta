@@ -1,0 +1,164 @@
+// Rumano sin internet (v282, lo pidió Lorena: «algo que traduzca todo al rumano»).
+// Las herramientas largas siguen traduciéndose con la función «traducir» (Gemini) al elegir el idioma. Esto añade, para el
+// rumano, una traducción ESTÁTICA y revisada de lo que se ve nada más abrir la app: la barra de abajo, Inicio, «Más», la guía en
+// imágenes y la pantalla de resultado de «Mis descansos». Va dentro de la app: funciona sin conexión y no manda nada a ningún sitio.
+//  - Solo se usa si el idioma elegido (localStorage «ccoo-mi-idioma», el selector «Idioma · Language») es «ro».
+//  - window.trRO(texto, {huecos}) devuelve el texto en rumano (o el mismo texto si no lo tiene o si el idioma no es el rumano).
+//  - window.RO_T(texto) lo usa descansos.js dentro de su T(): null si no hay traducción.
+//  - Los textos que ya están en pantalla se cambian en el sitio y se devuelven al español al volver a «Español».
+// No toca ningún dato ni ninguna cuenta: solo cambia el texto que se ve.
+(function () {
+  "use strict";
+  const RO = {
+    // Barra de abajo y menú lateral
+    "Menú": "Meniu", "Inicio": "Acasă", "Mis descansos": "Odihna mea", "Aparcamientos": "Parcări", "Mis incentivos": "Primele mele", "Más": "Mai mult",
+    "Más herramientas": "Mai multe instrumente", "Idioma · Mis datos": "Limbă · Datele mele",
+    "Derecho en Ruta": "Derecho en Ruta", "Volver arriba": "Înapoi sus", "Estás en": "Te afli la",
+    // Inicio
+    "Guía en imágenes": "Ghid în imagini", "Cómo se usa, paso a paso": "Cum se folosește, pas cu pas",
+    "Apunta cuándo empiezas y te decimos cuándo descansar.": "Notează când începi și îți spunem când să te odihnești.",
+    "Aparcamientos en mi ruta": "Parcări pe traseul meu", "Pon tu ruta y mira dónde parar.": "Pune traseul tău și vezi unde poți opri.",
+    "Apunta tu día y mira lo que llevas esta semana.": "Notează ziua ta și vezi cât ai strâns săptămâna asta.",
+    "Descansa a las": "Odihnește-te la ora", "Tenías que descansar a las": "Trebuia să te odihnești la ora", "Para ya": "Oprește-te acum",
+    "esta semana": "săptămâna aceasta", "Tu última ruta": "Ultimul tău traseu",
+    "Sin conexión: se verá cuando vuelvas a tener cobertura.": "Fără conexiune: se va vedea când ai din nou semnal.",
+    "Sin conexión:": "Fără conexiune:", "todo sigue funcionando": "totul funcționează în continuare",
+    "Siguiente paso: apunta cuándo empiezas la jornada": "Următorul pas: notează când începi ziua de lucru",
+    "Siguiente paso: haz tu descanso diario": "Următorul pas: fă-ți odihna zilnică",
+    "Siguiente paso: toca la pausa de 45 min": "Următorul pas: este momentul pauzei de 45 min",
+    "Siguiente paso: tienes un documento que caduca pronto": "Următorul pas: ai un document care expiră în curând",
+    "Siguiente paso: mira si hay prohibiciones en tu ruta": "Următorul pas: vezi dacă există interdicții pe traseul tău",
+    "Restricciones": "Restricții", "Simulador de carga": "Simulator de încărcare", "Peso por ejes": "Greutate pe axe", "Atajos": "Scurtături",
+    // Más
+    "Buscar herramienta": "Caută un instrument", "No hay ninguna herramienta con ese nombre.": "Nu există niciun instrument cu acest nume.",
+    "Buscar en toda la app": "Caută în toată aplicația",
+    "En ruta": "Pe drum", "Trabajo diario": "Munca de zi cu zi", "Carga": "Încărcătura", "Aprender y papeles": "Învățare și acte",
+    "Mi convenio": "Contractul meu", "Entre compañeros": "Între colegi", "Del sindicato (CCOO)": "De la sindicat (CCOO)",
+    "Publicaciones para conductores": "Publicații pentru șoferi",
+    "Restricciones en mi ruta": "Restricții pe traseul meu", "Accesos y muelles": "Accese și rampe", "Gálibos y túneles": "Gabarite și tuneluri",
+    "Ferry y tren": "Feribot și tren", "Guía de testigos": "Ghidul martorilor luminoși", "Multas en Europa": "Amenzi în Europa",
+    "Registro del conductor": "Registrul șoferului", "Mis documentos": "Documentele mele", "Mi carpeta de pruebas": "Dosarul meu cu dovezi",
+    "Cargas que sobresalen": "Mărfuri care depășesc gabaritul", "Peso por ejes y estiba": "Greutate pe axe și amarare", "Conversor rápido": "Convertor rapid",
+    "Test de ADR": "Test ADR", "Diccionario del conductor": "Dicționarul șoferului", "Tapar datos privados": "Acoperă datele personale",
+    "Mi finiquito": "Lichidarea mea", "Mi hora ordinaria": "Ora mea normală", "Mi jubilación": "Pensionarea mea", "Mi baja médica": "Concediul meu medical",
+    "Comparadora de nóminas": "Comparator de fluturași de salariu", "Compañeros cerca": "Colegi în apropiere", "Mercadillo de compañeros": "Piața colegilor",
+    "Utilidades en ruta": "Utilități pe drum",
+    "Avisos": "Anunțuri", "Calendario": "Calendar", "Convenio": "Contract colectiv", "Calcula": "Calculează", "Actas": "Procese-verbale",
+    "Documentos": "Documente", "Dudas": "Întrebări", "Nosotros": "Despre noi",
+    "Idioma · Language": "Limbă · Language", "Mis datos": "Datele mele", "Hacer copia o traerla de otro móvil": "Fă o copie sau adu-o de pe alt telefon",
+    "Letra y colores": "Litere și culori", "Tamaño, modo oscuro y sin conexión": "Mărime, mod întunecat și fără conexiune",
+    "App del Comité de empresa": "Aplicația Comitetului de întreprindere", "Web del sindicato": "Site-ul sindicatului",
+    "Los cálculos son orientativos.": "Calculele sunt orientative.", "Aviso legal": "Aviz juridic", "Privacidad": "Confidențialitate",
+    // Guía en imágenes
+    "Guía en imágenes · Derecho en Ruta": "Ghid în imagini · Derecho en Ruta",
+    "Paso a paso, con dibujos. Sin saber de móviles.": "Pas cu pas, cu desene. Nu trebuie să știi de telefoane.",
+    "Instala la app en tu móvil": "Instalează aplicația pe telefon",
+    "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Așa o ai mereu la îndemână, ca orice altă aplicație, și funcționează și fără semnal.",
+    "Android": "Android", "iPhone": "iPhone",
+    "Toca los tres puntos de arriba y elige «Instalar aplicación».": "Atinge cele trei puncte de sus și alege «Instalează aplicația».",
+    "Toca el botón Compartir y elige «Añadir a pantalla de inicio».": "Atinge butonul Partajează și alege «Adaugă pe ecranul principal».",
+    "Al empezar a trabajar, apunta la jornada": "Când începi lucrul, notează ziua de lucru",
+    "Toca «Mis descansos» y luego «Empiezo la jornada». Si empezaste antes, pon la hora real.": "Atinge «Odihna mea» și apoi «Încep ziua de lucru». Dacă ai început mai devreme, pune ora reală.",
+    "Empiezo la jornada": "Încep ziua de lucru",
+    "Te dice a qué hora tienes que parar": "Îți spune la ce oră trebuie să te oprești",
+    "Sale la hora en grande y cuánto te queda. Azul: todo bien. Naranja: queda poco. Rojo: te has pasado.": "Apare ora mare și cât timp mai ai. Albastru: totul bine. Portocaliu: mai e puțin. Roșu: ai depășit.",
+    "Mira dónde aparcar": "Vezi unde poți parca",
+    "Toca «Aparcamientos», pon de dónde sales y adónde vas, y verás dónde parar por el camino.": "Atinge «Parcări», pune de unde pleci și unde mergi și vei vedea unde poți opri pe drum.",
+    "Apunta lo que ganas": "Notează ce câștigi",
+    "Toca «Mis incentivos» y apunta cada día lo que has hecho. Te dice lo que llevas en la semana.": "Atinge «Primele mele» și notează în fiecare zi ce ai făcut. Îți arată cât ai strâns în săptămână.",
+    "Activa los avisos": "Activează notificările",
+    "Así el móvil te avisa antes de la hora de parar. Solo te llegan los avisos que tú quieras y puedes quitarlos cuando quieras.": "Așa telefonul te anunță înainte de ora de oprire. Primești doar notificările dorite și le poți opri oricând.",
+    "Todo lo demás está en «Más»": "Tot restul este la «Mai mult»",
+    "Registro, documentos, multas, gálibos, calculadoras… Escribe en el buscador lo que necesitas.": "Registru, documente, amenzi, gabarite, calculatoare… Scrie în căutare ce îți trebuie.",
+    "Buscar": "Caută",
+    "Cámbialo al rumano (o a otro idioma)": "Schimbă în română (sau în altă limbă)",
+    "En «Más», en «Idioma · Language», elige Română. Los textos largos tardan unos segundos la primera vez.": "La «Mai mult», în «Limbă · Language», alege Română. Textele lungi durează câteva secunde prima dată.",
+    "Tus datos están solo en tu móvil": "Datele tale sunt doar pe telefonul tău",
+    "No se guardan en internet. Haz una copia de vez en cuando en «Más» > «Mis datos». Si cambias de móvil, la traes de vuelta.": "Nu se salvează pe internet. Fă o copie din când în când la «Mai mult» > «Datele mele». Dacă schimbi telefonul, o aduci înapoi.",
+    "Copia": "Copie",
+    "Esta app es una ayuda para organizarte. No es una prueba oficial ni sustituye al tacógrafo.": "Această aplicație este un ajutor pentru organizare. Nu este o dovadă oficială și nu înlocuiește tahograful.",
+    "Paso {n} de {total}": "Pasul {n} din {total}", "Pulsa aquí": "Apasă aici", "Menú del navegador": "Meniul browserului",
+    "Instalar aplicación": "Instalează aplicația", "Añadir a pantalla de inicio": "Adaugă pe ecranul principal",
+    // Resultado al guardar la jornada (Mis descansos)
+    "mañana": "mâine", "ayer": "ieri", "{hora} ahora": "{hora} acum", "Descanso": "Odihnă", "Jornada hecha": "Zi lucrată", "Te queda": "Îți rămâne",
+    "Descanso previsto": "Odihnă prevăzută", "Te has pasado": "Ai depășit", "Con doble tripulación": "Cu dublă echipare",
+    "Descanso de 9 h: empieza antes de las {hora}": "Odihnă de 9 h: începe înainte de {hora}", "Con dos conductores valen 9 h dentro de las 30 h.": "Cu doi șoferi sunt valabile 9 h în decurs de 30 h.",
+    "Reducido, si lo necesitas": "Redusă, dacă ai nevoie", "Empieza antes de las {hora}": "Începe înainte de {hora}",
+    "Te queda 1 reducido hasta el próximo descanso semanal.": "Îți rămâne 1 odihnă redusă până la următoarea odihnă săptămânală.",
+    "Te quedan {n} reducidos hasta el próximo descanso semanal.": "Îți rămân {n} odihne reduse până la următoarea odihnă săptămânală.",
+    "Sin reducidos": "Fără odihne reduse", "Ya has usado los 3.": "Le-ai folosit deja pe toate 3.",
+    "Hasta el próximo descanso semanal, el descanso tiene que ser de 11 h.": "Până la următoarea odihnă săptămânală, odihna trebuie să fie de 11 h.",
+    "Te has pasado de hora": "Ai depășit ora", "Para y descansa en cuanto puedas.": "Oprește-te și odihnește-te cât mai repede.",
+    "Cuando termines, apunta la jornada para ver cómo queda.": "Când termini, notează ziua de lucru ca să vezi cum rămâne.",
+    "Avisarme a las {hora}": "Anunță-mă la {hora}", "Cerrar": "Închide", "Jornada guardada": "Zi de lucru salvată",
+    "Te toca descansar a las": "Trebuie să te odihnești la ora", "Queda poco": "Mai e puțin", "Bien": "Bine",
+    "Desde hace {tiempo}": "De {tiempo}", "Te quedan {tiempo}": "Mai ai {tiempo}", "Línea del día": "Linia zilei",
+    "Empezaste a las {hora}": "Ai început la {hora}",
+    "Empezaste a las {ini}. Ahora son las {ahora}. Tienes que empezar a descansar a las {lim}.": "Ai început la {ini}. Acum este {ahora}. Trebuie să începi odihna la {lim}.",
+    "Hecho": "Gata", "Es una ayuda para organizarte, no una prueba oficial.": "Este un ajutor pentru organizare, nu o dovadă oficială.",
+    "1 día": "1 zi", "{d} días": "{d} zile", "1 día y {h} h": "1 zi și {h} h", "{d} días y {h} h": "{d} zile și {h} h",
+  };
+  // Frases con números o nombres dentro (las del Inicio que cambian con los datos)
+  const PAT = [
+    [/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Următorul pas: vezi unde poți opri înainte de ora $1"],
+    [/^Siguiente paso: pausa de 45 min dentro de (.+)$/, "Următorul pas: pauză de 45 min peste $1"],
+    [/^Siguiente paso: tienes (\d+) documentos que caducan pronto$/, "Următorul pas: ai $1 documente care expiră în curând"],
+    [/^Te quedan (.+)$/, "Mai ai $1"],
+    [/^Guardada: (.+)$/, "Salvat: $1"],
+    [/^Versión (.+)$/, "Versiunea $1"],
+  ];
+  const idioma = () => { try { return typeof miIdioma === "function" ? miIdioma() : ""; } catch (_) { return ""; } };
+  const huecos = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s);
+  // Texto en rumano (sin mirar el idioma elegido); null si no está
+  const aRo = (s) => {
+    if (Object.prototype.hasOwnProperty.call(RO, s)) return RO[s];
+    for (const [re, r] of PAT) if (re.test(s)) return s.replace(re, r);
+    return null;
+  };
+  window.RO_T = (s, v) => { if (idioma() !== "ro") return null; const t = aRo(s); return t == null ? null : huecos(t, v); };
+  window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
+
+  // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
+  const RAICES = ["#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba"];
+  const ATRIB = ["aria-label", "placeholder", "title"];
+  const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
+  const origAttr = new WeakMap();
+  const norm = (t) => t.replace(/\s+/g, " ").trim();
+  function aplica() {
+    const ro = idioma() === "ro";
+    if (!ro) { // volver al español
+      guardado.forEach((orig, n) => { if (n.nodeType === 3 && n.isConnected) n.nodeValue = orig; });
+      guardado.clear();
+      document.querySelectorAll("[data-ro-orig]").forEach(el => { try { const o = JSON.parse(el.dataset.roOrig); Object.keys(o).forEach(k => el.setAttribute(k, o[k])); } catch (_) {} el.removeAttribute("data-ro-orig"); });
+      return;
+    }
+    obs && obs.disconnect();
+    try {
+      RAICES.forEach(sel => document.querySelectorAll(sel).forEach(raiz => {
+        const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+          const par = n.parentNode && n.parentNode.nodeName;
+          if (par === "SCRIPT" || par === "STYLE" || par === "OPTION") continue;
+          const t = norm(n.nodeValue); if (!t) continue;
+          const r = aRo(t); if (r == null || r === t) continue;
+          if (!guardado.has(n)) guardado.set(n, n.nodeValue);
+          n.nodeValue = n.nodeValue.replace(t, r);
+        }
+        raiz.querySelectorAll("[aria-label], [placeholder], [title]").forEach(el => {
+          const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aRo(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
+          if (Object.keys(o).length && !el.dataset.roOrig) el.dataset.roOrig = JSON.stringify(o);
+        });
+      }));
+    } finally { observa(); }
+  }
+  let obs = null, pendiente = 0;
+  function observa() {
+    if (!obs || idioma() !== "ro") return;
+    RAICES.forEach(sel => document.querySelectorAll(sel).forEach(r => obs.observe(r, { childList: true, subtree: true, characterData: true })));
+  }
+  function programa() { if (pendiente) return; pendiente = requestAnimationFrame(() => { pendiente = 0; aplica(); }); }
+  if (typeof MutationObserver === "function") obs = new MutationObserver(programa);
+  addEventListener("mi-idioma", () => { obs && obs.disconnect(); aplica(); if (idioma() === "ro") { document.documentElement.setAttribute("lang", "ro"); observa(); } else document.documentElement.setAttribute("lang", "es"); });
+  addEventListener("hashchange", () => setTimeout(programa, 50));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => { aplica(); observa(); }, 0)); else setTimeout(() => { aplica(); observa(); }, 0);
+})();
