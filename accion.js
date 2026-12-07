@@ -30,7 +30,8 @@
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
     // ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
-    ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "Web del sindicato"],
+    // v306 (Lorena: «porque metes cosas del sindicato? Quitalo»): fuera también el enlace a la web del sindicato
+    // ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "Web del sindicato"],
   ];
   // Lo del sindicato que la app enseñaba hasta ahora (pestañas de arriba): sigue a mano en «Más» hasta la fase B, que solo
   // se hace cuando todo esté vivo en la web del sindicato (orden de Lorena, 6/12/2026: «que no falte NADA»).
@@ -42,7 +43,10 @@
     ap.forEach(a => { EXTRA["ap-" + a.slug] = [a.slug === "zona-conductores" ? "Publicaciones para conductores" : a.titulo, /^[\w-]+$/.test(a.icono || "") ? a.icono : "carpeta"]; });
     // v286 (lo pidió Lorena): lo del sindicato ya no está aquí, solo los dos enlaces de abajo (Comité y sindicato); queda lo que el padre publica desde el panel
     EXTRA.buzon = ["Buzón anónimo", "pregunta"];
-    return GRUPOS.concat([["sindicato", "avisos", "Avisos y publicaciones", ["avisos", "buzon"].concat(ap.map(a => "ap-" + a.slug))]]);
+    // v306 (Lorena: «No uses nada del sindicato… si ya estamos en derecho en ruta»): fuera «Avisos y publicaciones» entero.
+    // Avisos, Buzón, Comité, PRL, Convenio y leyes… son de la web del sindicato (en la base de datos no se toca nada).
+    // Su sitio lo ocupará «Normativa importante» (propia de Derecho en Ruta) y el foro irá en «Entre compañeros».
+    return GRUPOS;
   }
   const TARJ = {}; (typeof TARJETAS_COND !== "undefined" ? TARJETAS_COND : []).forEach(t => { TARJ[t[0]] = t; });
   const nombre = (h) => (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
@@ -58,7 +62,7 @@
   let abiertos = (() => { const g = leeJSON("ccoo-mas-grupos2"); return Array.isArray(g) ? g.filter(x => x === "sindicato" || GRUPOS.some(y => y[0] === x)) : GRUPOS.map(y => y[0]).concat("sindicato"); })();
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos2", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
   const en_es = () => { try { return !localStorage.getItem("ccoo-mi-idioma"); } catch (_) { return true; } };
-  const FRASE_FIJA = { avisos: "Lo que publica la Sección Sindical, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
+  const FRASE_FIJA = { avisos: "Lo importante que se publica para los conductores, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
   const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,200}[.]/); if (m) return m[0]; if (t.length <= 200) return t; const c = t.slice(0, 200); return c.slice(0, Math.max(c.lastIndexOf(", "), c.lastIndexOf(" "))) + "…"; };
 
   // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los

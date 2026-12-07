@@ -86,6 +86,7 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
   - Inicio: la última ruta de Aparcar dice de qué día es si no es de hoy; el camión sigue también al Registro automático.
   - El Registro automático avisa a Mis descansos al empezar a trabajar, como el escrito.
 - Accesos directos del icono (pulsación larga): Incentivos, Descansos, Registro y Aparcar (antes eran de CCOO).
+- «Más»: fuera «Avisos y publicaciones» entero (eran los comunicados de la Sección Sindical), el Buzón anónimo, las carpetas del sindicato (Comité, PRL, Actas de PRL, Convenio y leyes, la antigua de conductores) y el enlace «Web del sindicato». En la base de datos no se toca nada (la web de CCOO las sigue usando). Mi calendario no cambia.
 
 ## Versión 305
 - Registro y Mis descansos dicen lo mismo: si tocas Conducción (u otro trabajo) en el Registro, la jornada empieza sola en Mis descansos desde que empezaste a trabajar; «Termino la jornada» pone Descanso en el Registro y «Empiezo la jornada» pone «Otros trabajos» (solo si usas el Registro). El camión de Inicio, con la jornada en marcha y una pausa, sale parado en la gasolinera (no durmiendo).
