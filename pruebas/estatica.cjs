@@ -29,5 +29,10 @@ for (const f of fs.readdirSync(R).filter(f => f.endsWith(".js") && !["qr.js"].in
 // 4. fuentes y manifest
 [...leer("fuentes.css").matchAll(/url\(([^)]+)\)/g)].forEach(m => { if (!ex(m[1])) fallos.push("fuentes.css: no existe " + m[1]); });
 const man = JSON.parse(leer("manifest.json")); [...man.icons, ...(man.screenshots || [])].forEach(i => { if (!ex(i.src)) fallos.push("manifest: no existe " + i.src); });
+// 5. v297: la huella de cada archivo con ?v= en sw.js debe ser la del archivo de ahora (si no, el móvil no lo guarda)
+{ const m = sw.match(/const HUELLAS = (\{[^\n]*\}); \/\/ HUELLAS/); if (!m) fallos.push("sw.js sin HUELLAS"); else {
+  const H = JSON.parse(m[1]), sha = (f) => require("crypto").createHash("sha256").update(fs.readFileSync(path.join(R, f))).digest("hex").slice(0, 16);
+  if (!Object.keys(H).length) fallos.push("sw.js: HUELLAS vacío (python3 herramientas/version.py --huellas)");
+  for (const [f, h] of Object.entries(H)) if (!ex(f) || sha(f) !== h) fallos.push(`sw.js: la huella de ${f} no es la de ahora (python3 herramientas/version.py --huellas)`); } }
 console.log(fallos.length ? "FALLOS:\n- " + fallos.join("\n- ") : "Estática: todo bien (versión " + V + ")");
 process.exit(fallos.length ? 1 : 0);

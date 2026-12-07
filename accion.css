@@ -1899,3 +1899,73 @@ body.ar.solo-restr #v-aparcar > h1.titulo-vista .ar-hic { background: #c8102e; c
 body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab { flex-wrap: wrap; row-gap: 10px; }
 body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-descansos > .desc-cab .titulo-vista { flex: 1 1 12ch; overflow-wrap: normal; word-break: normal; hyphens: none; }
 body.ar #v-descansos > .desc-cab { padding-right: 76px; }
+/* v297b (Lorena: «diseña encabezados para otras partes de la web, sin imagen, del mismo tipo»): forma y color del objeto
+   de cada herramienta, sin dibujo dentro. Multas = la boleta amarilla con sus agujeros · Ferry y tren = la tarjeta de
+   embarque con las muescas · Gálibos = la boca del túnel con la franja de peligro · Clientes = la libreta con su goma ·
+   Mercadillo = la etiqueta de precio · Finiquito = el sobre de la paga · Convenio = el libro con su lomo · Avisos = el
+   corcho · Calendario = la hoja del taco · ADR = la placa naranja · Cargas que sobresalen = la placa de rayas rojas ·
+   Compañeros cerca = el bocadillo de hablar. Solo aspecto. */
+body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista {
+  margin-inline: 0; padding: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista::after { display: none; }
+/* Multas: boleta amarilla de papel de calco, con la fila de agujeros arriba */
+body.ar #v-multas > h1.titulo-vista { color: #2a2205; border-radius: 6px; padding-top: 30px;
+  background: radial-gradient(circle, #e9e3d2 4px, transparent 4.5px) 8px 8px / 22px 16px repeat-x, linear-gradient(#e0c84a, #e0c84a) 0 22px / 100% 2px no-repeat, #fbe58a; }
+body.ar #v-multas > h1.titulo-vista .ar-hic { background: #2a2205; color: #fbe58a; }
+/* Ferry y tren: tarjeta de embarque, con las dos muescas y la línea de cortar */
+body.ar #v-ferry > h1.titulo-vista { color: #0d2c4f; border-radius: 14px; padding-right: 96px;
+  background: linear-gradient(90deg, transparent calc(100% - 74px), #1d5fb0 0) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, #9fb6cf 0 6px, transparent 6px 12px) calc(100% - 82px) 0 / 2px 100% no-repeat, #fff;
+  -webkit-mask: radial-gradient(circle at calc(100% - 81px) 0, #0000 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 81px) 100%, #0000 11px, #000 11.5px) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at calc(100% - 81px) 0, #0000 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 81px) 100%, #0000 11px, #000 11.5px) bottom / 100% 51% no-repeat; }
+body.ar #v-ferry > h1.titulo-vista .ar-hic { background: #1d5fb0; color: #fff; }
+/* Gálibos y túneles: boca de túnel (arco) con la franja de peligro abajo */
+body.ar #v-galibos > h1.titulo-vista { color: #fff; border-radius: 120px 120px 8px 8px / 70px 70px 8px 8px; padding: 34px 22px 30px;
+  background: repeating-linear-gradient(-45deg, #f2c21b 0 12px, #1b1b1b 12px 24px) bottom / 100% 12px no-repeat, #2f343b;
+  box-shadow: inset 0 0 0 6px #6b7079, 0 2px 6px rgba(0, 0, 0, .25); }
+body.ar #v-galibos > h1.titulo-vista .ar-hic { background: #f2c21b; color: #1b1b1b; }
+/* Clientes: libreta negra con la goma a la derecha y el canto de las hojas */
+body.ar #v-muelles > h1.titulo-vista { color: #fff; border-radius: 8px 16px 16px 8px; padding-right: 58px;
+  background: linear-gradient(#b23a2a, #b23a2a) calc(100% - 30px) 0 / 9px 100% no-repeat, #22262d;
+  box-shadow: 4px 4px 0 -1px #f3ecd9, 4px 4px 0 1px #c9bfa5, 0 2px 6px rgba(0, 0, 0, .2); margin-right: 6px; }
+body.ar #v-muelles > h1.titulo-vista .ar-hic { background: #f3ecd9; color: #22262d; }
+/* Mercadillo: etiqueta de precio (punta a la izquierda, con su agujero) */
+body.ar #v-mercadillo > h1.titulo-vista { color: #3a2410; border-radius: 0 12px 12px 0; padding-left: 50px; background: #e2b97a;
+  clip-path: polygon(30px 0, 100% 0, 100% 100%, 30px 100%, 0 50%);
+  -webkit-mask: radial-gradient(circle at 24px 50%, #0000 7px, #000 7.5px); mask: radial-gradient(circle at 24px 50%, #0000 7px, #000 7.5px); box-shadow: none; }
+body.ar #v-mercadillo > h1.titulo-vista .ar-hic { background: #3a2410; color: #e2b97a; }
+/* Mi finiquito: el sobre de la paga (la solapa en V) */
+body.ar #v-finiquito > h1.titulo-vista { color: #2d2414; border-radius: 6px; padding-top: 42px;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), #c4ad7f calc(50% - 1px) calc(50% + 1px), transparent 0) 0 0 / 50% 36px no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 1px), #c4ad7f calc(50% - 1px) calc(50% + 1px), transparent 0) 100% 0 / 50% 36px no-repeat, #efe3c6; }
+body.ar #v-finiquito > h1.titulo-vista .ar-hic { background: #2d2414; color: #efe3c6; }
+/* Convenio: libro (lomo a la izquierda y el canto de las páginas abajo) */
+body.ar #v-convenio > h1.titulo-vista { color: #fff; border-radius: 4px 12px 12px 4px; padding-left: 34px; margin-bottom: 22px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .35) 0 14px, rgba(255, 255, 255, .18) 14px 16px, transparent 0), #8e1f24;
+  box-shadow: 0 5px 0 -1px #f6efdf, 0 8px 0 -1px #e4dac2, 0 9px 0 0 #b9ad92, 0 3px 8px rgba(0, 0, 0, .2); }
+body.ar #v-convenio > h1.titulo-vista .ar-hic { background: #f6efdf; color: #8e1f24; }
+/* Avisos: tablón de corcho con marco de madera */
+body.ar #v-avisos > h1.titulo-vista { color: #2b1a0b; border-radius: 10px;
+  background: radial-gradient(#a8743f 18%, transparent 20%) 0 0 / 7px 7px, radial-gradient(#e3b77f 15%, transparent 17%) 3px 3px / 9px 9px, #cf9a5c;
+  box-shadow: inset 0 0 0 7px #7b4a22, inset 0 0 0 9px #5c3518, 0 2px 6px rgba(0, 0, 0, .22); }
+body.ar #v-avisos > h1.titulo-vista .ar-hic { background: #fffaf0; color: #a3271d; }
+/* Calendario: hoja del taco (franja roja arriba con las dos anillas) */
+body.ar #v-calendario > h1.titulo-vista { color: #1d1d1d; border-radius: 12px; padding-top: 44px; overflow: visible; margin-top: 10px;
+  background: linear-gradient(#c8102e, #c8102e) 0 0 / 100% 26px no-repeat, #fff;
+  box-shadow: 0 2px 0 #e6e2d8, 0 4px 0 #d3cdbf, 0 4px 8px rgba(0, 0, 0, .2); }
+body.ar #v-calendario > h1.titulo-vista::before { display: block; content: ""; position: absolute; z-index: 1; inset: -10px 0 auto; height: 22px; width: auto; opacity: 1;
+  background: radial-gradient(circle at 50% 50%, #8a9099 0 5px, transparent 5.5px) 26% 0 / 22px 22px no-repeat, radial-gradient(circle at 50% 50%, #8a9099 0 5px, transparent 5.5px) 74% 0 / 22px 22px no-repeat;
+  right: 0; top: -6px; }
+body.ar #v-calendario > h1.titulo-vista .ar-hic { background: #c8102e; color: #fff; }
+/* Test de ADR: la placa naranja con su borde negro */
+body.ar #v-adr > h1.titulo-vista { color: #1b1b1b; border-radius: 6px; background: #f07c13; box-shadow: inset 0 0 0 7px #1b1b1b, 0 2px 6px rgba(0, 0, 0, .2); padding: 22px; }
+body.ar #v-adr > h1.titulo-vista .ar-hic { background: #1b1b1b; color: #f07c13; }
+/* Cargas que sobresalen: la placa con rayas rojas y blancas alrededor */
+body.ar #v-sobresale > h1.titulo-vista { color: #1b1b1b; border-radius: 6px; padding: 26px; border: 12px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(45deg, #d1121e 0 14px, #fff 14px 28px) border-box; }
+body.ar #v-sobresale > h1.titulo-vista .ar-hic { background: #d1121e; color: #fff; }
+/* Compañeros cerca: bocadillo de hablar con su colita */
+body.ar #v-companeros > h1.titulo-vista { color: #fff; border-radius: 24px; background: #1d5fb0; overflow: visible; margin-bottom: 30px; box-shadow: none; }
+body.ar #v-companeros > h1.titulo-vista::before { display: block; content: ""; position: absolute; z-index: -1; left: 34px; right: auto; top: calc(100% - 2px); width: 34px; height: 22px; opacity: 1;
+  background: #1d5fb0; clip-path: polygon(0 0, 100% 0, 10% 100%); }
+body.ar #v-companeros > h1.titulo-vista .ar-hic { background: #fff; color: #1d5fb0; }

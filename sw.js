@@ -13,6 +13,22 @@ const CACHE = "ccoo-v" + VERSION;
 const ESQUELETO = ["./", ...["fuentes.css", "styles.css", "social.css", "lectura.js", "lib/supabase.js", "iconos.js", "config.js", "render.js", "app.js", "ro.js", "guia.js", "perdido.js", "simbolo-blanco.svg", "descansos.js", "ganancias.js", "ciudades.js", "aparcar.js", "zona-idioma.js", "convenio-girona.js", "finiquito.js", "adr.js", "hora.js", "nomina-lector.js", "jubilacion.js", "baja.js", "nomina.js", "tapar.js", "diccionario.js", "carga.js", "ejes.js", "multas.js", "sobresale.js", "conversor.js", "registro.js", "registro-copia.js", "pruebas.js", "ruta.js", "auto.js", "muelles.js", "misdocs.js", "ferry.js", "testigos-iconos.js", "testigos.js", "galibos-datos.js", "galibos.js", "companeros.js", "mercadillo.js", "mudanza.js", "accion.css", "accion.js", "web-pc.js"].map(f => f + "?v=" + VERSION),
   "fuentes/atkinson-hyperlegible-latin-400-normal.woff2", "fuentes/atkinson-hyperlegible-latin-700-normal.woff2", "fuentes/barlow-condensed-latin-700-normal.woff2", "fuentes/archivo-latin-wght-normal.woff2", "fuentes/atkinson-hyperlegible-next-latin-wght-normal.woff2", "manifest.json", "logo.png", "icon-192.png", "camion.webp", "icon-512.png"];
 const RESTO = ["billete-100.svg", "billete-onda.svg", "billete-euro.svg", "dib/carpeta-trasera.svg", "dib/carpeta-frente.svg", "dib/carpeta-papeles.svg", "badge-96.png", ...["ciudades.json", "lib/leaflet.js", "lib/leaflet.css", "lib/jszip.min.js", "carga-3d.js"].map(f => f + "?v=" + VERSION)];
+// v297 (lo vio Lorena: «En ruta» con el título en vertical; el padre: «al actualizar tarda y hay errores»). Al publicar,
+// GitHub Pages y derechoenruta.app tardan unos segundos en cambiar todos sus servidores: durante ese rato un móvil podía
+// recibir la portada nueva y un archivo con el número nuevo (?v=N) pero con lo de DENTRO todavía viejo. Como lo que lleva
+// ?v=N se guarda para siempre, se quedaba la mezcla (estilos viejos con el código nuevo) hasta la versión siguiente.
+// Ahora cada archivo lleva su huella (el principio de su SHA-256, la pone herramientas/version.py): si lo que llega no
+// coincide, no se guarda, se espera un poco y se pide otra vez saltándose las copias intermedias.
+const HUELLAS = {"fuentes.css":"80660670fb3ec5da","styles.css":"475b6b8eec9f099e","social.css":"f3642028f836f5c2","lectura.js":"e7360c6dbc9d8d98","lib/supabase.js":"3ae8cfec4a4715f4","iconos.js":"48ea80f0ca5facc5","config.js":"8294e7d5126ce967","render.js":"e49e671cc3b812e2","app.js":"b744b058440d9f0c","ro.js":"09f91e174b24747b","guia.js":"55b3236a8d2ca5dc","perdido.js":"353fa6af0093d303","simbolo-blanco.svg":"92c95b44cbf16db4","descansos.js":"f7a770397919c8c3","ganancias.js":"4c32f85f1ac1b918","ciudades.js":"2d3a198a8e923567","aparcar.js":"f79b9c0b587bbb39","zona-idioma.js":"e17d36ede57cb756","convenio-girona.js":"cd42e0eff6497331","finiquito.js":"48efddaab7850652","adr.js":"12e84093c9724d2d","hora.js":"5ca3f96467d5da60","nomina-lector.js":"bde998ad243fdbd0","jubilacion.js":"9e268953605712df","baja.js":"4f2becd10305ff07","nomina.js":"823bf82f12768be4","tapar.js":"5524309aaa9b13f3","diccionario.js":"a358f60b2babfaab","carga.js":"347edbefef7a31d1","ejes.js":"98f4618fcb728f88","multas.js":"b70672757a544a31","sobresale.js":"d8d2cc186bff9ae9","conversor.js":"7dd56e6c5608aff7","registro.js":"0fcf40ae24ad01ae","registro-copia.js":"2ea4f7c1618f48fd","pruebas.js":"4d80a758ef3a7ead","ruta.js":"30adca4db47468f5","auto.js":"c39ca13b9b33d4df","muelles.js":"7a0aedae8d2ba957","misdocs.js":"ee2758c4495d26c2","ferry.js":"bdc64887e1c0663a","testigos-iconos.js":"2c9ea76bd8a3a4b1","testigos.js":"5f7687504c0a413c","galibos-datos.js":"59e5ea84dadb0c52","galibos.js":"772de82ed5997e57","companeros.js":"98a17462253b9a83","mercadillo.js":"a312884340a49266","mudanza.js":"a296ca4abe4a9843","accion.css":"d419994ba37fb054","accion.js":"1f8c5ddae39eaec0","web-pc.js":"e536c5c4ed4dc5ec","ciudades.json":"0f78e812572bc73d","lib/leaflet.js":"dc71f8a6880bc3ca","lib/leaflet.css":"a783710282418482","lib/jszip.min.js":"acc7e41455a80765","carga-3d.js":"002ba6fdcddc44b9"}; // HUELLAS (no tocar a mano: la rellena herramientas/version.py)
+const BASE = new URL("./", self.location).pathname;
+const nombreDe = (u) => { const x = new URL(u, self.location); return x.pathname.startsWith(BASE) ? x.pathname.slice(BASE.length) : x.pathname; };
+const huella = (r) => r.clone().arrayBuffer().then(b => crypto.subtle.digest("SHA-256", b))
+  .then(h => Array.from(new Uint8Array(h).slice(0, 8), x => x.toString(16).padStart(2, "0")).join(""));
+const esBuena = (u, r) => { const h = HUELLAS[nombreDe(u)]; return !h || !r.ok ? Promise.resolve(true) : huella(r).then(x => x === h); };
+const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
+// Pide «u» y comprueba la huella; si no cuadra, otra vez a los 2 s sin caché. Devuelve [respuesta, buena]
+const pideBueno = (u, modo) => fetch(new Request(u, { cache: modo })).then(r => esBuena(u, r).then(ok => ok ? [r, true]
+  : espera(2000).then(() => fetch(new Request(u, { cache: "reload" }))).then(r2 => esBuena(u, r2).then(ok2 => [r2, ok2]))));
 // v242: archivos que casi nunca cambian (el 3D, el lector de PDF de la nómina y el resto de fuentes). Van en una caché aparte
 // (ccoo-lib-…) que no se borra con cada versión: se bajan una vez y solo si faltan.
 const LIBS = "ccoo-lib-1";
@@ -30,8 +46,8 @@ const limpia = (r) => r.redirected ? r.blob().then(b => new Response(b, { status
 // no termina ninguno antes de cerrar la app y no se guarda nada.
 const guardaFaltan = (nombre, lista) => caches.open(nombre).then(c => {
   let i = 0, fallos = 0;
-  const uno = (u) => c.match(u).then(r => r || fetch(new Request(u, { cache: u === "./" || u === "manifest.json" ? "no-store" : u.includes("?v=") ? "force-cache" : "default" })).then(r => {
-    if (!r.ok) throw new Error("No se ha podido guardar " + u);
+  const uno = (u) => c.match(u).then(r => r || pideBueno(u, u === "./" || u === "manifest.json" ? "no-store" : u.includes("?v=") ? "force-cache" : "default").then(([r, ok]) => {
+    if (!r.ok || !ok) throw new Error("No se ha podido guardar " + u);
     return limpia(r).then(l => c.put(u, l));
   })).catch(() => { fallos++; });
   const sigue = () => i < lista.length ? uno(lista[i++]).then(sigue) : null;
@@ -73,7 +89,8 @@ self.addEventListener("fetch", e => {
   // Archivos con número de versión (?v=N): no cambian nunca, así que salen del móvil al instante.
   // Cuando hay versión nueva, la página pide otro ?v= y ese sí se descarga.
   if (!pagina && url.searchParams.has("v")) {
-    e.respondWith(caches.match(e.request).then(c => c || fetch(e.request).then(guarda)));
+    e.respondWith(caches.match(e.request).then(c => c || fetch(e.request).then(r => esBuena(e.request.url, r).then(ok => ok ? guarda(r)
+      : espera(2000).then(() => fetch(e.request.url, { cache: "reload" })).then(r2 => esBuena(e.request.url, r2).then(ok2 => ok2 ? guarda(r2) : r2))))));
     return;
   }
   // Páginas, logo, fuentes…: primero internet (para tener lo último) y, sin conexión, lo guardado
