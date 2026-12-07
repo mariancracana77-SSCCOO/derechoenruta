@@ -11,6 +11,7 @@
   "use strict";
   const RO = {
     // v300: leyenda de colores de «Mis incentivos» y «Mi calendario»
+    "Arreglar": "Repară",
     "Año Nuevo": "Anul Nou",
     "Reyes": "Boboteaza (Regii Magi)",
     "Fiesta del Trabajo": "Ziua Muncii",
@@ -266,7 +267,7 @@
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
-  const RAICES = ["#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario"];
+  const RAICES = ["#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro"]; // v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const origAttr = new WeakMap();

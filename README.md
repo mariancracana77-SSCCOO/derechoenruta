@@ -77,6 +77,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 301: rumano sin internet en las pantallas principales
+- Descansos, Incentivos, Aparcar y Registro en rumano también sin conexión (ro-mas.js, unas 880 frases): lo usa ro.js, la traducción común de las herramientas (zona-idioma.js) y Aparcar; manda sobre la traducción de internet. Sin aviso de error en rumano sin internet y fechas en rumano.
+- Festivos de «Mi calendario» en rumano. «Arreglar» en rumano.
+
 ## Versión 300: logo de CCOO en el calendario y nombre e icono de la app al día
 - «Mi calendario» (micalendario.js, en «Más»): festivos de España y Catalunya, recordatorios guardados solo en el móvil (clave «ccoo-micalendario», entra en «Mis datos»), fechas del sindicato con el logo de CCOO y botón a la web de CCOO. Guía, vídeo con voz en 6 idiomas y rumano sin internet.
 - Mis incentivos: «Qué es cada color» debajo del total en Semana y Mes (verde, azul, oscuro), también en el vídeo y en la guía. Guía en imágenes completa en rumano.
