@@ -1985,3 +1985,13 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina, body.ar #v-ganancias .
   background: url("billete-euro-azul.svg") right center / auto 100% no-repeat, url("billete-onda-azul.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eaf1fb, #c9daf2); border: 2px solid #2f5f9e; }
 body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina b, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte b { color: #17427a; }
 body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte small { color: #0f2747; }
+
+/* v298: guía, los colores de Mis incentivos */
+.gd-billete-azul { border-color: #2f5f9e; color: #0f2747; background: url("billete-euro-azul.svg") right center / auto 100% no-repeat, url("billete-onda-azul.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eaf1fb, #c9daf2); }
+.gd-cuentakm { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; background: #1f2329; color: #fff; box-shadow: inset 0 0 0 3px #4a525d; }
+.gd-cuentakm small { white-space: nowrap; font-weight: 700; color: #d6dbe1; }
+.gd-cuentakm b { white-space: nowrap; font: 800 1.0625rem var(--fa); font-variant-numeric: tabular-nums; }
+.gd-col { flex-direction: column; align-items: flex-start; align-self: stretch; gap: 0; padding: 2px 10px; margin: 0; line-height: 1.15; background-position: right -18px center, 0 0, 0 0; }
+.gd-pant:has(.gd-col) { gap: 5px; padding: 6px 8px; justify-content: flex-start; }
+.gd-col small { font-size: .75rem; } .gd-col b { font-size: 1rem; }
+.gd-cuentakm.gd-col { background-position: 0 0; }
