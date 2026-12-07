@@ -1167,3 +1167,21 @@ body.ar .btn.sec .icono { color: inherit; }
 .gd-pdf b { position: absolute; top: 3px; left: 0; right: 0; text-align: center; color: #fff; font: 800 .75rem/1 var(--fa); }
 .gd-pdf u { height: 6px; border-radius: 3px; background: var(--line); }
 .gd-hero b { font-size: 1.875rem; white-space: nowrap; }
+
+/* ---------- v287: contrastes que salieron del barrido de todas las páginas (comprobado en claro y oscuro) ---------- */
+/* títulos y resúmenes de Registro y pie de la guía: el azul de marca sobre fondo oscuro no se leía */
+body.ar .rg-parte, body.ar .rg-todo > summary, body.ar .rg-mapa-yo-t, body.ar .gd-extra b { color: var(--hi); }
+/* verdes de «Correcto», «Comprobado en…» y «Regalo»: el verde claro sobre blanco y el oscuro sobre oscuro se quedaban cortos */
+body.ar .ej-sello.bien, body.ar .ej-sello.bien b, body.ar .ga-fuente.ok, body.ar .mer-tipo.regalo { color: var(--ok); }
+body.ar .desc-chip.ok { background: #17703a; }
+/* enlaces dentro de las notas de papel (en oscuro el papel sigue claro): azul de marca oscuro */
+body.ar .aviso-oficial .aviso-mas, body.ar .recupera-caja .btn-txt, body.ar .recupera-caja a:not(.btn) { color: var(--c-inc); }
+/* filas de «Más» al pasar el ratón o tocar: en oscuro el fondo se volvía oscuro y la letra también */
+body.ar .ar-gl a:hover { background: color-mix(in srgb, var(--p-ink) 9%, transparent); }
+
+/* v287: dos contrastes que quedaban bajos (sello «Correcto» y títulos de los datos de Carga en claro) */
+body.ar .ej-sello.bien { background: var(--okbg); color: var(--ok); }
+body.ar .cg-dato label { color: color-mix(in srgb, var(--dc) 58%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .cg-dato label { color: var(--dc); } }
+:root[data-theme="dark"] body.ar .cg-dato label { color: var(--dc); }
+body.ar .ej-eje.bien .ej-eje-pie b { color: var(--ok); }
