@@ -658,7 +658,7 @@ const horaPet = (t) => new Date(t).toLocaleString("es-ES", { day: "numeric", mon
 const PET_ANADE = {}; // archivos elegidos para añadir a cada petición (por id)
 async function pintaPeticiones() {
   PET_ARCH = [];
-  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Pedir un cambio a Claude</h1><p>Escribe lo que quieres cambiar o añadir en la web o en el panel. Para no escribir, toca el micrófono del teclado del móvil y dilo en voz alta. Puedes añadir fotos, capturas de pantalla y vídeos cortos. Al enviarlo, Claude lo mira en menos de una hora (de 8 a 22 h), lo prepara y avisa a Lorena: no se publica nada sin que ella lo diga.</p></div></div>
+  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Pedir un cambio a Claude</h1><p>Escribe o dicta lo que quieres cambiar o añadir. Claude lo hace en menos de una hora (de 8 a 22 h) y se publica solo. Si no te gusta, puedes volver a como estaba.</p></div></div>
     <div class="panel pet-avisos" id="pet-avisos" hidden>
       <p class="pet-avisos-tit">${icono("campana", "p")}<b>Avisos en este móvil</b></p>
       <p class="ayuda" id="pet-avisos-txt">Te llega un aviso al móvil cuando Claude te contesta o te toca decidir algo. Solo a ti: no les llega a los trabajadores.</p>
@@ -670,6 +670,8 @@ async function pintaPeticiones() {
       <li><b>Una cosa por petición.</b> Si quieres tres cambios, envía tres peticiones.</li>
       <li>Si se te olvida algo, no hagas otra: búscala abajo, en «Lo que has pedido», y toca «Añadir algo a esta petición».</li>
       <li>Una foto o una captura de lo que quieres cambiar ayuda mucho.</li>
+      <li>Para no escribir, toca el micrófono del teclado y dilo en voz alta.</li>
+      <li>Antes de cada cambio se guarda una copia. Si algo no te gusta, toca «Volver a como estaba antes».</li>
     </ul></div>
     <form class="panel pet-form" id="pet-form" novalidate>
       <label for="pet-texto">¿Qué quieres?</label>
@@ -700,7 +702,7 @@ async function pintaPeticiones() {
     try {
       subidos.push(...await subePet(PET_ARCH, "pet-msg"));
       msg("pet-msg", "Enviando…", true);
-      const { data: nueva, error } = await sb.from("peticiones_claude").insert({ texto, adjuntos: subidos }).select("id").single();
+      const { data: nueva, error } = await sb.from("peticiones_claude").insert({ texto, adjuntos: subidos, web: "derechoenruta" }).select("id").single();
       if (error) throw error;
       t.value = ""; PET_ARCH = []; lista();
       // Desde el 7/11/2026 (opción A) la función «timbre» ya no avisa a nadie al momento: Claude mira las peticiones cada hora,
@@ -800,7 +802,7 @@ async function pintaHechas() {
   // Lo que se está escribiendo en «Añadir algo a esta petición» no se pierde al volver a pintar la lista
   const borradores = {};
   z.querySelectorAll("form[data-anade]").forEach(f => { const v = f.querySelector("textarea")?.value || ""; if (v.trim() || !f.hidden) borradores[f.dataset.anade] = { texto: v, abierto: !f.hidden }; });
-  const { data, error } = await sb.from("peticiones_claude").select("id,creado,texto,adjuntos,estado,respuesta,mensajes,deshacer,version,propuesta,decision,ficha,pasada_lorena,oculta_padre,hecha_lorena").order("id", { ascending: false }).limit(PET_LIMITE);
+  const { data, error } = await sb.from("peticiones_claude").select("id,creado,texto,adjuntos,estado,respuesta,mensajes,deshacer,version,propuesta,decision,ficha,pasada_lorena,oculta_padre,hecha_lorena").eq("web", "derechoenruta").order("id", { ascending: false }).limit(PET_LIMITE);
   if (!$("pet-hechas")) return;
   if (error) { z.innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(errTxt(error))}</p>`; return; }
   // v121: cada petición es como un chat: lo que pidió, lo que ha ido añadiendo y lo que contesta Claude

@@ -300,17 +300,16 @@ function abrirHojaApartados() {
   $("hoja-mas").querySelector("button")?.focus();
 }
 async function pintaResumen() {
-  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Hola</h1><p>¿Qué quieres publicar hoy?</p></div></div>
-    <div class="rapidos">
-      <button class="panel rapido" data-n="avisos"><span class="ic">${icono("avisos")}</span><span><b>Publicar un aviso</b><small>Con archivos si quieres</small></span></button>
-      <button class="panel rapido ia" data-n="actas"><span class="ic">${icono("magia")}</span><span><b>Hacer un acta</b><small>Con el asistente: notas o foto</small></span></button>
-      <button class="panel rapido" data-n="calendario"><span class="ic">${icono("calendario")}</span><span><b>Añadir una fecha</b><small>Asamblea, reunión…</small></span></button>
-      <button class="panel rapido" data-n="documentos"><span class="ic">${icono("subir")}</span><span><b>Subir un documento</b><small>PDF, Word, Excel, fotos</small></span></button>
-      <button class="panel rapido" data-n="convenio"><span class="ic">${icono("convenio")}</span><span><b>Apartado del convenio</b><small>Explicar un derecho</small></span></button>
-      ${APARTADOS.length ? `<button class="panel rapido" data-en-apartado><span class="ic">${icono("carpeta")}</span><span><b>Publicar en un apartado</b><small>${esc(APARTADOS.slice(0, 2).map(a => a.titulo).join(", "))}…</small></span></button>` : ""}
-      <button class="panel rapido" data-peticion><span class="ic">${icono("magia")}</span><span><b>Pedir un cambio a Claude</b><small>Escrito, con fotos o vídeos</small></span></button>
-      <button class="panel rapido" data-orto><span class="ic">${icono("check")}</span><span><b>Revisar la ortografía</b><small>De todo lo publicado</small></span></button>
-      <button class="panel rapido" data-ir="ajustes"><span class="ic">${icono("telegram")}</span><span><b>Telegram y avisos</b><small>Canales y cartel QR</small></span></button>
+  // v303 (lo pidió Lorena, 7/12/2026): Inicio sencillo de Derecho en Ruta para su padre. Arriba, grande, «Pedir un cambio a
+  // Claude» (se publica solo salvo lo peligroso); debajo, solo lo de esta app con botones grandes. Lo del sindicato va en su web.
+  $("zona").innerHTML = `<div class="sec-cab"><div><h1>Hola</h1><p>¿Qué quieres hacer hoy en Derecho en Ruta?</p></div></div>
+    <button class="panel dr-claude" data-peticion><span class="ic">${icono("magia")}</span><span><b>Pedir un cambio a Claude</b><small>Escríbelo o díctalo, con fotos si quieres. Claude lo hace y se publica solo.</small></span>${icono("der")}</button>
+    <div class="rapidos dr-rapidos">
+      <button class="panel rapido" data-n="avisos"><span class="ic">${icono("avisos")}</span><span><b>Publicar un aviso</b><small>Carretera, normas, recordatorios</small></span></button>
+      <button class="panel rapido" data-abre="ganancias"><span class="ic">${icono("euro")}</span><span><b>Precios de incentivos</b><small>Lo que se paga por cada cosa</small></span></button>
+      <button class="panel rapido" data-abre="prohibiciones"><span class="ic">${icono("alerta")}</span><span><b>Prohibiciones</b><small>Días sin circular</small></span></button>
+      <button class="panel rapido" data-abre="multas"><span class="ic">${icono("alerta")}</span><span><b>Multas</b><small>Por país</small></span></button>
+      <button class="panel rapido" data-abre="propuestas"><span class="ic">${icono("lugar")}</span><span><b>Aparcamientos</b><small>Los que mandan los conductores</small></span></button>
     </div>
     <div id="aviso-buzon"></div>
     <div id="aviso-propuestas"></div>
@@ -355,10 +354,10 @@ async function pintaResumen() {
     $("aviso-propuestas").innerHTML = `<button class="panel banda aviso-buzon" id="ir-propuestas"><span class="ic">${icono("lugar")}</span><span class="txt"><b>${t}</b><p>${n1 ? "Ya salen en el mapa de todos. Échales un vistazo y quita los que estén mal." : "Lo han enviado los conductores desde el mapa. Míralo y decide si se corrige para todos."}</p></span>${icono("der")}</button>`;
     $("ir-propuestas").onclick = () => abrir("propuestas");
   });
-  $("zona").querySelector("[data-orto]").onclick = () => abrir("ortografia");
+  $("zona").querySelectorAll("[data-abre]").forEach(b => b.onclick = () => abrir(b.dataset.abre));
   $("zona").querySelector("[data-peticion]").onclick = () => abrir("peticiones");
   if ($("zona").querySelector("[data-en-apartado]")) $("zona").querySelector("[data-en-apartado]").onclick = abrirHojaApartados;
-  $("zona").querySelector("[data-ir]").onclick = () => { abrir("ajustes"); setTimeout(() => $("ajuste-canales")?.scrollIntoView({ behavior: "smooth" }), 400); };
+  if ($("zona").querySelector("[data-ir]")) $("zona").querySelector("[data-ir]").onclick = () => { abrir("ajustes"); setTimeout(() => $("ajuste-canales")?.scrollIntoView({ behavior: "smooth" }), 400); };
   sb.from("paginas").select("contenido").eq("slug", "ultima_copia").maybeSingle().then(({ data }) => {
     const f = data?.contenido, dias = f ? (Date.now() - new Date(f)) / 86400000 : Infinity;
     if (dias > 30 && $("recordatorio-copia")) {

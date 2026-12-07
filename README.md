@@ -77,6 +77,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 303
+- Panel de Derecho en Ruta para el padre: inicio sencillo con «Pedir a Claude» grande arriba y en la barra de abajo, y botones grandes de Avisos, Precios de incentivos, Prohibiciones, Multas y Aparcamientos. Cabecera y título con el nombre de la app.
+- Las peticiones de este panel se guardan como de Derecho en Ruta y se publican solas, siempre con copia antes y botón para volver atrás. Nunca se tocan los datos que cada conductor guarda en su móvil.
+
 ## Versión 302: el camión hace lo que haces, logo CCOO, nómina morada e idioma por vídeo
 - La escena del camión (Inicio, Descansos, Incentivos) sigue la actividad abierta del Registro: conduce (de noche con faros), carga en el muelle con la carretilla, espera con intermitentes, duerme en el aparcamiento (entra marcha atrás, apaga luces, cortina y «zzz»). Sin Registro, manda Mis descansos. Quieto con «reducir movimiento».
 - Mis incentivos: el logo de CCOO marca los días y las filas con horas sindicales (y la leyenda «Asuntos sindicales»).

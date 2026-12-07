@@ -853,3 +853,16 @@ details.pet-item > summary:focus-visible { outline: 3px solid var(--rojo-ic, var
 .foto-mer { display: grid; gap: 6px; width: 140px; align-items: start; }
 .foto-mer img { width: 140px; height: 105px; object-fit: cover; border-radius: 8px; border: 1px solid var(--linea); }
 .foto-mer span { display: flex; gap: 6px; align-items: center; }
+
+/* v303: Inicio sencillo de Derecho en Ruta. «Pedir un cambio a Claude», grande y arriba, y botones grandes para gente mayor */
+.dr-claude { display: flex; align-items: center; gap: 16px; width: 100%; padding: 20px; margin: 0 0 14px; cursor: pointer; text-align: left;
+  border: 2px solid var(--rojo); background: var(--rojo-suave); color: var(--texto); }
+.dr-claude .ic { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: var(--rojo); color: #fff; flex: none; }
+.dr-claude .ic .icono { width: 30px; height: 30px; }
+.dr-claude b { font-family: var(--cond); font-size: 1.45rem; line-height: 1.1; display: block; }
+.dr-claude small { display: block; margin-top: 4px; font-size: 1rem; color: var(--texto); }
+.dr-claude > .icono:last-child { margin-left: auto; flex: none; }
+.dr-claude:hover { filter: brightness(.98); }
+.dr-rapidos .rapido { min-height: 84px; }
+.dr-rapidos .rapido b { font-size: 1.25rem; }
+.dr-rapidos .rapido small { font-size: .95rem; }
