@@ -266,7 +266,7 @@
     const tabla = propio ? `<div class="gan-hor-txt">${textoHTML(propio)}</div>`
       : `<table class="gan-hor-tabla"><tbody>${HORARIOS().map(([p, x]) => `<tr><th scope="row">${esc(p)}</th><td>${esc(x)}</td></tr>`).join("")}</tbody></table>
         <p class="gan-hor-fest">${SELLO_FEST}<span><b>${esc(T("Festivo al 100 %"))}</b> ${esc(T("si pasas de las 12:00 del mediodía trabajando o tienes más de 5 horas de conducción. Si no, se cobra al 50 %."))}</span></p>`;
-    return `<details class="gan-horarios" id="gan-horarios"${horAbierto ? " open" : ""}><summary>${icono("reloj", "p")}<span>${esc(T("Cuándo se cobra cada parte de la dieta internacional"))}</span>${icono("der", "p")}</summary>${tabla}</details>`;
+    return `<details class="gan-horarios info-pleg" id="gan-horarios"${horAbierto ? " open" : ""}><summary>${icono("reloj", "p")}<span>${esc(T("Cuándo se cobra cada parte de la dieta internacional"))}</span>${icono("der", "p")}</summary>${tabla}</details>`;
   }
   let BUSCA = "";
   function pintaDia(c) {

@@ -350,7 +350,7 @@
       })()}
       ${lineaDia(h.ini, ahora, ult, tramos)}
       <div class="desc-chips">${chips.map(([c, t]) => `<span class="desc-chip ${c}">${esc(t)}</span>`).join("")}</div>
-      ${h.doble ? "" : `<details class="desc-mas"><summary>${esc(T("¿Y el descanso partido?"))}</summary><ul class="desc-limites">${lim[2]}</ul></details>`}
+      ${h.doble ? "" : `<details class="desc-mas info-pleg"><summary>${icono("info", "p")}<span>${esc(T("¿Y el descanso partido?"))}</span>${icono("der", "p")}</summary><ul class="desc-limites">${lim[2]}</ul></details>`}
       ${h.doble ? "" : `<label class="check"><input type="checkbox" id="desc-hoy-partido" ${h.partido ? "checked" : ""}><span>${esc(T("Hoy hago el descanso partido (una parada de 3 h o más y 9 h al final)"))}</span></label>`}
       <details class="desc-mas"><summary>${esc(T("Cambiar la hora de inicio"))}</summary>
         <label class="desc-antes"><span>${esc(T("Hora a la que empezaste de verdad"))}</span><input type="time" id="desc-hoy-cambia" value="${horaInput(h.ini)}"></label>

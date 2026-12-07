@@ -82,6 +82,7 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - Arriba a la derecha, en todas las pantallas: Letra, Oscuro/Claro, Contraste y «Mis datos».
 - Registro del conductor: al tocar una actividad pregunta «¿Empiezas Carga ahora?» con «Sí, empezar» y «No». El aviso de 4 h 30 dice «Llevas 4 h 30 o más».
 - Mis incentivos: el verde es solo dinero ganado; el total del día, de la semana y del mes, «tipo billete» (`billete-euro.svg`). «Marcar este día como libre», grande y en naranja. «Cómo se usa» arriba y en azul de información (también en Mis descansos).
+- Las explicaciones que se despliegan («Cuándo se cobra cada parte de la dieta internacional», «¿Y el descanso partido?», «De dónde salen estos precios») van en recuadro azul de información, bien distintas de los botones y las tarjetas.
 - Mis descansos: si borras tú lo apuntado ya no sale «Recuperarla» (lo que hacía que volviera y se solapara).
 - Guía en imágenes: cuatro pasos nuevos y botón para ver el vídeo. Normas de color guardadas en `docs/claude/diseno-preferencias.md`.
 
