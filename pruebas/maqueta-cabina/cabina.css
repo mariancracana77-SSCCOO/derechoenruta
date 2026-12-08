@@ -209,3 +209,14 @@ body { margin: 0; background: #0b0e12; color: #eef3f8; font-family: var(--fa); }
   .lcd { left: 5%; right: 5%; padding: 6px 10px; } .lcd-t b { font-size: .92rem; } .lcd-t span { font-size: .72rem; }
   .testigos { gap: 10px; } .t { width: 20px; height: 20px; }
 }
+/* luces desenfocadas en el cristal: de noche y conduciendo (como mirar la carretera con los ojos cansados) */
+.bokeh { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1s; }
+.cab[data-modo="conduce"][data-luz="noche"] .bokeh, .cab[data-modo="conduce"][data-luz="tarde"] .bokeh { opacity: 1; }
+.bokeh i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 170, .55), rgba(255, 210, 170, 0) 70%); filter: blur(1.5px); }
+.bokeh i:nth-child(1) { left: 12%; top: 44%; } .bokeh i:nth-child(2) { left: 22%; top: 50%; width: 14px; height: 14px; }
+.bokeh i:nth-child(3) { left: 70%; top: 46%; width: 30px; height: 30px; background: radial-gradient(circle, rgba(255, 90, 74, .45), rgba(255, 90, 74, 0) 70%); }
+.bokeh i:nth-child(4) { left: 80%; top: 41%; width: 16px; height: 16px; background: radial-gradient(circle, rgba(76, 195, 255, .45), rgba(76, 195, 255, 0) 70%); }
+.bokeh i:nth-child(5) { left: 38%; top: 40%; width: 12px; height: 12px; } .bokeh i:nth-child(6) { left: 58%; top: 52%; width: 18px; height: 18px; }
+.bokeh i:nth-child(7) { left: 88%; top: 56%; width: 26px; height: 26px; }
+@keyframes bokeh { 50% { transform: translate(3px, -4px) scale(1.12); opacity: .6; } }
+@media (prefers-reduced-motion: no-preference) { .bokeh i { animation: bokeh 5s ease-in-out infinite; } .bokeh i:nth-child(2n) { animation-duration: 7s; animation-delay: -2s; } .bokeh i:nth-child(3n) { animation-duration: 6s; animation-delay: -4s; } }

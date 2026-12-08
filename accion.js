@@ -333,33 +333,52 @@
     if (!desc) return ["#descansos", "Siguiente paso: apunta cuándo empiezas la jornada"];
     return ["#restricciones", "Siguiente paso: mira si hay prohibiciones en tu ruta"];
   }
-  // v310 «Mi día» (Lorena: «una pantalla sencilla con lo de hoy»): arriba del Inicio, en una fila, lo de hoy de las tres herramientas
-  // que más se usan y qué día es (festivo con su dibujo, vacaciones o día libre). Solo lee lo guardado; cada cifra lleva a su herramienta.
+  // v310 «Mi día» (Lorena: «una pantalla sencilla con lo de hoy» y luego «que sea una cabina al abrirlo… que se vaya moviendo»):
+  // arriba del Inicio, la cabina del camión (cabina.js). Por el parabrisas, lo que estás haciendo (estadoAhora); en el salpicadero,
+  // lo conducido, la hora de descansar y lo ganado hoy; en la pantallita, si es festivo o lo que toca. Solo lee lo guardado.
+  let cabPintada = false;
   function pintaMiDia() {
-    const c = $("ar-midia-in"); if (!c) return;
+    const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
     const ro = typeof miIdioma === "function" && miIdioma() === "ro", loc = ro ? "ro-RO" : "es-ES";
-    // conducido en la jornada (Registro del conductor, también el automático si está encendido)
-    let cond = 0; const RC = window.RegistroCuentas;
-    if (RC) { const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto"), de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && RC.K[x.k] && Number.isFinite(x.s)) : [];
+    const eu = (n) => n.toLocaleString(loc, { style: "currency", currency: "EUR" });
+    // conducido en la jornada y lo último apuntado (Registro del conductor, también el automático si está encendido)
+    let cond = 0, u = null; const RC = window.RegistroCuentas;
+    { const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto"), de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && x.k && Number.isFinite(x.s)) : [];
       const log = de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
-      if (log.length) try { cond = RC.calcula(log, Date.now()).jd || 0; } catch (_) { cond = 0; } }
+      u = log[log.length - 1] || null;
+      if (RC && log.length) try { cond = RC.calcula(log.filter(x => RC.K[x.k]), Date.now()).jd || 0; } catch (_) { cond = 0; } }
     const x = descanso(), g = typeof window.GananciasSemana === "function" ? window.GananciasSemana() : null, dh = g && g.dias ? g.dias.find(d => d.hoy) : null;
     const ganHoy = dh ? dh.v + (g.kmHoy ? numDe(g.kmHoyEur) : 0) : 0;
-    const dato = (href, cls, ic, t, v, sub) => `<a class="ar-md ${cls}" href="${href}"><span class="ar-md-t">${icono(ic, "p")}<span>${esc(t)}</span></span><b class="ar-md-v">${esc(v)}</b><span class="ar-md-s">${esc(sub)}</span></a>`;
-    const tarde = x && x.queda < 0;
-    let h = `<div class="ar-md-fila">`
-      + dato("#registro", "ar-md-cond", "reloj", tr("Conducido"), cond > 0 ? largo(cond) : "0 min", cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"))
-      + dato("#descansos", "ar-md-des" + (tarde ? " mal" : x && x.queda < H ? " pronto" : ""), "luna", tr("Descansa a las"), x ? hhmm(x.lim) : "--:--", x ? (tarde ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"))
-      + dato("#ganancias", "ar-md-gan", "euro", tr("Ganado hoy"), ganHoy.toLocaleString(loc, { style: "currency", currency: "EUR" }), ganHoy > 0 ? tr("apuntado hoy") : tr("Apunta tu día"))
-      + `</div>`;
+    const est = estadoAhora();
+    const luz = window.Cabina.luz();
+    const modo = est === "gasolinera" ? "cafe" : est;
+    const desde = u && Date.now() - u.s < 16 * H ? tr("Desde las {hora}", { hora: hhmm(u.s) }) : "";
+    const pausa = est === "gasolinera" && x && u && u.k === "r" && Date.now() - u.s < 16 * H ? Date.now() - u.s : null;
+    let a, b2, barra = null, href = "#registro";
+    if (est === "conduce") { a = tr("Conduciendo"); b2 = x ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : ""; href = "#descansos"; }
+    else if (est === "carga") { a = tr("Cargando"); b2 = desde; }
+    else if (est === "descarga") { a = tr("Descargando"); b2 = desde; }
+    else if (est === "espera") { a = tr("Esperando"); b2 = desde; }
+    else if (est === "gasolinera") {
+      if (pausa != null) { a = tr("En pausa"); b2 = tr("Llevas {tiempo}", { tiempo: largo(pausa) }); barra = Math.min(1, pausa / (45 * M)); }
+      else if (x) { a = tr("Parado"); b2 = tr("Tu jornada sigue en marcha"); href = "#descansos"; }
+      else { a = tr("Sin jornada"); b2 = tr("Apunta cuándo empiezas"); href = "#descansos"; }
+    } else { a = tr("Descansando"); b2 = x ? tr("Tu jornada sigue en marcha") : tr("Apunta cuándo empiezas mañana"); href = "#descansos"; }
+    // si hoy es festivo, de vacaciones o tu día libre, la pantallita lo dice primero
     const cal = typeof window.MiCalendarioHoy === "function" ? (() => { try { return window.MiCalendarioHoy(); } catch (_) { return null; } })() : null;
     if (cal && (cal.festivo || cal.vac || cal.libre)) {
-      const p = cal.dib && window.FIESTA_IC && window.FIESTA_IC[cal.dib];
-      const dib = p ? `<svg class="ar-md-dib" viewBox="${p[0]}" aria-hidden="true" focusable="false">${p[1]}</svg>` : icono(cal.vac ? "check" : "calendario", "p");
-      const t = cal.festivo ? tr("Hoy es festivo: {fiesta}", { fiesta: tr(cal.festivo) }) : cal.vac ? tr("Hoy estás de vacaciones") : tr("Hoy es tu día libre");
-      h += `<a class="ar-md-hoy ${cal.festivo ? "es-fest" : "es-vac"}" href="#micalendario">${dib}<span>${esc(t)}</span>${icono("flecha", "p")}</a>`;
+      b2 = a + (b2 ? " · " + b2 : ""); a = cal.festivo ? tr("Hoy es festivo: {fiesta}", { fiesta: tr(cal.festivo) }) : cal.vac ? tr("Hoy estás de vacaciones") : tr("Hoy es tu día libre"); href = "#micalendario";
     }
-    c.innerHTML = h;
+    const tot = x ? Math.round((x.lim - x.ini) / H) : 13, topeG = Math.max(100, Math.ceil(ganHoy * 1.25 / 50) * 50);
+    const testigos = est === "conduce" ? (luz === "dia" ? [] : ["luces"]) : est === "carga" || est === "descarga" ? ["rot", "p"] : est === "gasolinera" ? (pausa != null ? ["cafe", "p"] : ["p"]) : ["p"];
+    const arranca = !cabPintada || document.body.classList.contains("ar-entra");
+    cabPintada = true;
+    window.Cabina.pinta(c, {
+      modo, luz, testigos, arranca, lcd: { a, b: b2, barra, href },
+      cond: { f: cond / (9 * H), v: cond > 0 ? largo(cond) : "0 min", t: tr("Conducido"), s: cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"), tope: "9 h", href: "#registro" },
+      des: { f: x ? (Date.now() - x.ini) / (x.lim - x.ini) : 0, v: x ? hhmm(x.lim) : "--:--", t: tr("Descansa a las"), s: x ? (x.queda < 0 ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"), tope: tot + " h", href: "#descansos", est: x && x.queda < 0 ? "mal" : x && x.queda < H ? "pronto" : "" },
+      gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },
+    });
   }
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
   function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }

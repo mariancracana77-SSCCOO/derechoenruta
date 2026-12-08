@@ -2,6 +2,22 @@
   "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
   "versiones": [
     {
+      "v": 310,
+      "fecha": "2026-12-08",
+      "titulo": "«Mi día» es la cabina del camión",
+      "cambios": [
+        {
+          "que": "Arriba del Inicio, «Mi día» es ahora la cabina de un camión: por el parabrisas se ve lo que estás haciendo (conducir, cargar, la pausa o dormir) y la luz cambia con la hora del día."
+        },
+        {
+          "que": "En el salpicadero hay tres relojes: lo conducido, a qué hora toca descansar y lo ganado hoy. Al tocar cada uno vas a su herramienta. La pantallita de abajo dice si hoy es fiesta."
+        },
+        {
+          "que": "El modo oscuro parece el tablero de un camión de noche: cifras que brillan y botones como los del salpicadero."
+        }
+      ]
+    },
+    {
       "v": 309,
       "fecha": "2026-12-08",
       "titulo": "Cada color del calendario quiere decir una cosa",
