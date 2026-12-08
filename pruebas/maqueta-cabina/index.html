@@ -4,121 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
-<title>Maqueta: Mi día como una cabina</title>
+<title>Maqueta: Mi día como una cabina (v2)</title>
 <link rel="stylesheet" href="../../fuentes.css">
 <link rel="stylesheet" href="cabina.css">
 </head>
 <body>
 <main class="demo">
   <h1 class="demo-t">Mi día</h1>
-  <!-- La cabina: parabrisas (lo que haces, delante de ti) y salpicadero (tus relojes de hoy) -->
-  <section class="cab" id="cab" data-modo="conduce" aria-label="Mi día">
+  <!-- La cabina: por el parabrisas, lo que estás haciendo; en el salpicadero, tus relojes de hoy.
+       data-modo lo pone lo que tengas en el Registro; data-luz, la hora real. -->
+  <section class="cab" id="cab" data-modo="conduce" data-luz="noche" aria-label="Mi día">
     <div class="cab-vista" aria-hidden="true">
-      <div class="esc esc-conduce">
-        <svg class="esc-cielo" viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060b18"/><stop offset=".55" stop-color="#14254a"/><stop offset="1" stop-color="#2b3d66"/></linearGradient>
-            <linearGradient id="asf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2130"/><stop offset="1" stop-color="#2b3445"/></linearGradient>
-            <radialGradient id="faros" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset=".6" stop-color="#fff3c4" stop-opacity=".08"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect width="400" height="210" fill="url(#cielo)"/>
-          <g class="estrellas" fill="#dfe8ff"><circle cx="30" cy="20" r="1"/><circle cx="80" cy="44" r=".8"/><circle cx="140" cy="16" r="1.2"/><circle cx="250" cy="30" r=".9"/><circle cx="310" cy="12" r="1"/><circle cx="362" cy="48" r="1.1"/><circle cx="196" cy="54" r=".7"/><circle cx="110" cy="70" r=".7"/><circle cx="290" cy="66" r=".8"/></g>
-          <circle cx="330" cy="40" r="12" fill="#eef3ff"/><circle cx="325" cy="36" r="12" fill="#13244a"/>
-          <path d="M0 112c40-16 70-20 110-8s60 4 90-8 60-10 92 4 70 10 108-2V122H0z" fill="#0d1830"/>
-          <path d="M0 116c50-8 90-10 140-2s80 6 120-2 90-6 140 2V124H0z" fill="#101d38"/>
-          <path d="M194 112h12l194 98H0z" fill="url(#asf)"/>
-          <path d="M194 112L0 206M206 112l194 94" stroke="#c9d2e0" stroke-width="2" opacity=".55"/>
-          <rect width="400" height="210" fill="url(#faros)"/>
-        </svg>
-        <!-- rayas del centro y farolas: salen del horizonte y vienen hacia ti -->
-        <i class="raya r1"></i><i class="raya r2"></i><i class="raya r3"></i><i class="raya r4"></i>
-        <i class="farola f1"></i><i class="farola f2"></i><i class="farola f3"></i><i class="farola f4"></i>
-        <i class="piloto"></i>
-        <span class="senal"><b>P</b><span>12 km</span></span>
-      </div>
-      <div class="esc esc-carga">
-        <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="210" fill="#1d2532"/>
-          <rect x="0" y="150" width="400" height="60" fill="#2a3140"/>
-          <rect x="70" y="40" width="260" height="112" fill="#323c4d"/>
-          <rect x="120" y="62" width="160" height="90" fill="#ffc9a0" class="puerta-luz"/>
-          <g class="persiana" fill="#8a96a8"><rect x="120" y="54" width="160" height="10"/><path d="M120 58h160" stroke="#6b7789"/></g>
-          <rect x="112" y="54" width="8" height="98" fill="#4a5568"/><rect x="280" y="54" width="8" height="98" fill="#4a5568"/>
-          <rect x="182" y="24" width="36" height="16" rx="3" fill="#0e5fae"/><text x="200" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">4</text>
-          <path d="M0 175h400" stroke="#e8eef5" stroke-width="3" stroke-dasharray="16 12" opacity=".7"/>
-          <g fill="#c48a4f"><rect x="136" y="118" width="26" height="26" rx="2"/><rect x="164" y="124" width="22" height="20" rx="2"/><rect x="236" y="112" width="28" height="32" rx="2"/></g>
-        </svg>
-        <span class="carretilla"><span class="pale caja"><svg class="pega" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#1d1530" fill-opacity=".22" d="M12.1 2.4q-.3 0-4.3 2q-4 1.9-4.4 2.3t-.6.9q-.2.6-.2 4.8q0 4.3.1 4.8q.2.5.5.9q.4.4 4.3 2.3q3.9 2 4.4 2.1t.9 0t4.2-2t4.2-2.3l.6-.6q.1-.2.1-.6q.1-.3.1-4.6q0-4.2-.2-4.8q-.1-.5-.5-.9q-.4-.3-4.3-2.3q-3.9-1.9-4.2-2t-.7 0" class="wm-shadow"/><path fill="#fff" stroke="#000" stroke-opacity=".3" stroke-width=".32" d="M11.6 1.6q-.4 0-4.4 2q-4 1.9-4.4 2.3t-.6.9q-.2.6-.2 4.8q0 4.3.2 4.8q.1.5.5.9T7 19.6q3.9 2 4.4 2.1q.4.1.8 0t4.3-2q3.8-1.9 4.2-2.3t.5-.6t.2-.6q.1-.3.1-4.6q0-4.2-.2-4.8q-.2-.5-.6-.9q-.4-.3-4.3-2.3q-3.8-1.9-4.2-2q-.3-.1-.6 0"/><path fill="#5bc6ff" fill-rule="evenodd" d="m11.75 3.67l7.56 3.78v8.4l-7.56 3.78l-7.56-3.78v-8.4Z"/><path stroke="#1d1530" stroke-width="1.5" d="m11.75 3.67l7.56 3.78v8.4l-7.56 3.78l-7.56-3.78v-8.4ZM4.19 7.45l7.56 3.78l7.56-3.78m-7.56 3.78v8.4M7.97 5.56l7.56 3.78v3.57"/><path stroke="#fff" stroke-opacity=".92" d="m6.39 10.38l-.33-.12l-.11.03l-.08.09l-.04.16v1.38m0 1.52h.01" class="wm-shine"/><path fill="#ff6fb5" d="M19.71.58q.37 1.48 1.85 1.85q-1.48.37-1.85 1.85q-.37-1.48-1.85-1.85q1.48-.37 1.85-1.85M1.79 21.05q.27.95 1.22 1.22q-.95.27-1.22 1.22q-.27-.95-1.22-1.22q.95-.27 1.22-1.22" class="wm-deco"/></g></svg></span><svg viewBox="0 0 64 46"><rect x="45" y="2" width="3.2" height="38" fill="#2b3340"/><rect x="49" y="2" width="2.4" height="38" fill="#3b4552"/><rect x="50" y="37" width="14" height="2.2" fill="#3b4552"/><path d="M8 22h30l6 6v12H6V26z" fill="#f07f1a"/><path d="M12 4h22l4 18H12z" fill="none" stroke="#2b3340" stroke-width="2.6" stroke-linejoin="round"/><rect x="18" y="14" width="9" height="8" rx="2" fill="#2b3340"/><rect x="2" y="22" width="9" height="12" rx="2" fill="#c9620f"/><circle cx="14" cy="39" r="6.5" fill="#1a1f27"/><circle cx="14" cy="39" r="2.6" fill="#9aa3ad"/><circle cx="37" cy="39" r="6.5" fill="#1a1f27"/><circle cx="37" cy="39" r="2.6" fill="#9aa3ad"/><circle class="rotativo" cx="23" cy="3" r="2.4" fill="#ffb300"/></svg></span>
 
+      <!-- CONDUCIENDO -->
+      <div class="esc esc-conduce">
+        <div class="balanceo">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".62"/><stop class="s3" offset="1"/></linearGradient>
+              <linearGradient id="asf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2331"/><stop offset="1" stop-color="#2f3849"/></linearGradient>
+              <radialGradient id="faros" cx=".5" cy="1.05" r=".75"><stop offset="0" stop-color="#eaf4ff" stop-opacity=".5"/><stop offset=".55" stop-color="#eaf4ff" stop-opacity=".07"/><stop offset="1" stop-color="#eaf4ff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2c2" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2c2" stop-opacity="0"/></radialGradient>
+              <linearGradient id="bruma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb7e0" stop-opacity="0"/><stop offset=".5" stop-color="#9fb7e0" stop-opacity=".22"/><stop offset="1" stop-color="#9fb7e0" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#cielo)"/>
+            <g class="estrellas" fill="#dfe8ff"><circle cx="30" cy="20" r="1"/><circle cx="80" cy="44" r=".8"/><circle cx="140" cy="16" r="1.2"/><circle cx="250" cy="30" r=".9"/><circle cx="310" cy="12" r="1"/><circle cx="362" cy="58" r="1.1"/><circle cx="196" cy="54" r=".7"/><circle cx="110" cy="80" r=".7"/><circle cx="290" cy="76" r=".8"/><circle cx="56" cy="92" r=".6"/><circle cx="222" cy="8" r=".9"/></g>
+            <g class="luna-c"><circle cx="322" cy="46" r="13" fill="#eef3ff"/><circle cx="316" cy="41" r="13" fill="#10203f"/></g>
+            <g class="sol"><circle cx="300" cy="108" r="40" fill="url(#halo)"/><circle cx="300" cy="108" r="13" class="sol-d"/></g>
+            <path class="m1" d="M0 128l38-24 30 12 44-34 40 30 26-14 44 26 34-20 40 18 30-22 42 26 32-10v40H0z"/>
+            <path class="m2" d="M0 132c44-12 76-14 120-4s70 6 96-4 64-10 96 2 60 10 88 2v14H0z"/>
+            <rect y="112" width="400" height="30" fill="url(#bruma)"/>
+            <!-- carretera -->
+            <path d="M193 130h14l193 120H0z" fill="url(#asf)"/>
+            <path d="M193 130L0 238M207 130l193 108" stroke="#d6dde8" stroke-width="2.2" opacity=".6"/>
+            <path class="arcen" d="M193 130L-40 250h40zM207 130l233 120h-40z" fill="#121822"/>
+            <rect class="faros" width="400" height="250" fill="url(#faros)"/>
+            <!-- ciudad a lo lejos: puntitos de luz -->
+            <g class="ciudad" fill="#ffd2a8"><circle cx="150" cy="128" r=".9"/><circle cx="156" cy="127" r=".7"/><circle cx="162" cy="128.5" r="1"/><circle cx="238" cy="127.5" r=".8"/><circle cx="244" cy="128" r="1"/><circle cx="252" cy="127" r=".7"/></g>
+          </svg>
+          <!-- rayas del centro y balizas: salen del horizonte (52 %) y vienen hacia ti -->
+          <i class="raya r1"></i><i class="raya r2"></i><i class="raya r3"></i><i class="raya r4"></i>
+          <i class="baliza b1"></i><i class="baliza b2"></i><i class="baliza b3"></i><i class="baliza b4"></i>
+          <!-- un coche que viene de frente por el otro carril, y el piloto del de delante -->
+          <i class="coche"><b></b><b></b></i>
+          <i class="piloto"></i>
+          <span class="senal"><b>P</b><span>12 km</span></span>
+        </div>
       </div>
+
+      <!-- CARGANDO / DESCARGANDO -->
+      <div class="esc esc-carga">
+        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="nave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset="1" stop-color="#2a3446"/></linearGradient>
+            <linearGradient id="dentro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6cf"/><stop offset="1" stop-color="#ffb98a"/></linearGradient>
+            <linearGradient id="chapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b80"/><stop offset="1" stop-color="#3c475a"/></linearGradient>
+            <pattern id="lamas" width="8" height="9" patternUnits="userSpaceOnUse"><rect width="8" height="9" fill="url(#chapa)"/><rect y="7.5" width="8" height="1.5" fill="#2a3242"/></pattern>
+          </defs>
+          <rect width="400" height="250" fill="url(#nave)"/>
+          <!-- vigas del techo y luces -->
+          <path d="M0 18h400M0 34h400" stroke="#0f141d" stroke-width="6"/>
+          <g class="focos"><rect x="60" y="40" width="40" height="4" rx="2" fill="#eaf4ff"/><rect x="300" y="40" width="40" height="4" rx="2" fill="#eaf4ff"/></g>
+          <!-- el muelle n.º 4 -->
+          <rect x="100" y="64" width="200" height="132" fill="#0b0f16"/>
+          <rect x="108" y="72" width="184" height="124" fill="url(#dentro)"/>
+          <!-- dentro: estanterías con cajas -->
+          <g opacity=".8">
+            <path d="M120 96h160M120 132h160M120 168h160" stroke="#a5683f" stroke-width="3"/>
+            <path d="M122 82v110M278 82v110M200 82v110" stroke="#8a5631" stroke-width="3"/>
+            <g fill="#c98a52"><rect x="128" y="104" width="22" height="26" rx="2"/><rect x="154" y="110" width="18" height="20" rx="2"/><rect x="208" y="102" width="26" height="28" rx="2"/><rect x="240" y="110" width="20" height="20" rx="2"/><rect x="130" y="142" width="26" height="24" rx="2"/><rect x="214" y="140" width="22" height="26" rx="2"/><rect x="244" y="146" width="24" height="20" rx="2"/></g>
+          </g>
+          <rect class="persiana" x="108" y="72" width="184" height="124" fill="url(#lamas)"/>
+          <rect x="182" y="46" width="36" height="16" rx="3" fill="#0d3b66"/><text x="200" y="58.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">4</text>
+          <!-- semáforo del muelle: rojo esperando, verde cuando puedes -->
+          <rect x="306" y="70" width="16" height="32" rx="4" fill="#0b0f16"/>
+          <circle class="sem-r" cx="314" cy="79" r="4.6"/><circle class="sem-v" cx="314" cy="93" r="4.6"/>
+          <!-- suelo -->
+          <rect y="196" width="400" height="54" fill="#202836"/>
+          <path d="M0 214h400" stroke="#e8eef5" stroke-width="3" stroke-dasharray="18 12" opacity=".55"/>
+          <path d="M96 196l-30 54M304 196l30 54" stroke="#2f3a4c" stroke-width="3"/>
+        </svg>
+        <div class="carretilla">
+          <svg viewBox="0 0 64 46" aria-hidden="true">
+            <rect x="4" y="18" width="30" height="18" rx="3" fill="#ff8a3d"/>
+            <rect x="6" y="20" width="12" height="8" rx="1.5" fill="#ffc29a"/>
+            <path d="M12 18V6h18v12" fill="none" stroke="#1d2433" stroke-width="3"/>
+            <circle cx="20" cy="14" r="3.4" fill="#2b3446"/><path d="M15 18c0-3 2.2-4.6 5-4.6s5 1.6 5 4.6" fill="#4c5a72"/>
+            <rect x="34" y="4" width="3" height="34" fill="#2b3446"/><rect x="38" y="4" width="3" height="34" fill="#3a4558"/>
+            <rect x="41" y="34" width="20" height="3" fill="#2b3446"/>
+            <rect class="pale" x="41" y="30" width="20" height="4" fill="#a5683f"/>
+            <circle cx="12" cy="38" r="6" fill="#1b2230"/><circle cx="12" cy="38" r="2.4" fill="#8592a6"/>
+            <circle cx="30" cy="38" r="5" fill="#1b2230"/><circle cx="30" cy="38" r="2" fill="#8592a6"/>
+            <circle class="rotativo" cx="22" cy="4" r="2.6" fill="#ff9a4a"/>
+          </svg>
+          <span class="caja pale"><svg class="pega" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#1d1530" fill-opacity=".22" d="M4.1 7.5L13 3.2l8.6 4.3v9.3L13 21.2l-8.9-4.3z"/><path fill="#fff" stroke="#000" stroke-opacity=".3" stroke-width=".32" d="M3.4 6.8L12.3 2.5l8.6 4.3v9.3L12.3 20.5l-8.9-4.4z"/><path fill="#4cc3ff" d="M5 8l7.3 3.6v7.2L5 15.2z"/><path fill="#9ad8ff" d="M12.3 11.6l7-3.6v7.2l-7 3.6z"/><path fill="#d9f0ff" d="M5 8l7.3-3.6L19.3 8l-7 3.6z"/><path stroke="#1d1530" stroke-width="1.3" d="M5 8l7.3-3.6L19.3 8v7.2l-7 3.6L5 15.2zm0 0l7.3 3.6L19.3 8m-7 3.6v7.2"/><path stroke="#1d1530" stroke-width="1.1" d="m8.6 6.2l7.1 3.6v2.4"/></g></svg></span>
+        </div>
+      </div>
+
+      <!-- PAUSA CAFÉ -->
       <div class="esc esc-cafe">
-        <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="210" fill="#081226"/>
-          <g fill="#dfe8ff"><circle cx="40" cy="20" r="1"/><circle cx="120" cy="34" r=".8"/><circle cx="300" cy="18" r="1"/><circle cx="360" cy="50" r=".8"/></g>
-          <rect x="0" y="150" width="400" height="60" fill="#151c28"/>
-          <path d="M60 64h280l16 86H44z" fill="#bfefff" opacity=".1"/>
-          <rect x="70" y="60" width="10" height="92" rx="2" fill="#cfdbe8"/><rect x="320" y="60" width="10" height="92" rx="2" fill="#cfdbe8"/>
-          <rect x="54" y="42" width="292" height="22" rx="4" fill="#e9f0f7"/><rect class="neon" x="54" y="54" width="292" height="6" fill="#00c6ff"/>
-          <rect x="170" y="100" width="22" height="50" rx="4" fill="#d6e2ef"/><rect x="208" y="100" width="22" height="50" rx="4" fill="#d6e2ef"/>
-          <rect x="174" y="112" width="14" height="10" rx="1" fill="#06203f"/><rect x="212" y="112" width="14" height="10" rx="1" fill="#06203f"/>
-          <rect x="250" y="84" width="60" height="66" rx="3" fill="#1b2a44"/><rect x="256" y="90" width="48" height="30" rx="2" fill="#ffc9a0" opacity=".85"/><text x="280" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#ffc9a0" font-family="sans-serif">CAFÉ</text>
+        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="cieloC" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".7"/><stop class="s3" offset="1"/></linearGradient>
+            <linearGradient id="techo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#7fd6ff"/></linearGradient>
+            <radialGradient id="luzSuelo" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#bfe9ff" stop-opacity=".35"/><stop offset="1" stop-color="#bfe9ff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="250" fill="url(#cieloC)"/>
+          <g class="estrellas" fill="#dfe8ff"><circle cx="40" cy="22" r="1"/><circle cx="120" cy="12" r=".8"/><circle cx="350" cy="18" r="1.1"/><circle cx="280" cy="40" r=".7"/></g>
+          <!-- camiones aparcados detrás -->
+          <g fill="#0c121b"><rect x="0" y="112" width="120" height="60" rx="3"/><rect x="290" y="104" width="110" height="68" rx="3"/><rect x="120" y="128" width="26" height="44" rx="3"/></g>
+          <g fill="#ff5a4a"><rect x="6" y="160" width="6" height="3" rx="1"/><rect x="392" y="160" width="6" height="3" rx="1"/></g>
+          <rect y="172" width="400" height="78" fill="#151c27"/>
+          <rect y="172" width="400" height="78" fill="url(#luzSuelo)"/>
+          <!-- la gasolinera -->
+          <rect class="neon" x="64" y="62" width="272" height="16" rx="4" fill="url(#techo)"/>
+          <rect x="72" y="78" width="8" height="96" fill="#cfd8e4"/><rect x="320" y="78" width="8" height="96" fill="#cfd8e4"/>
+          <g><rect x="132" y="120" width="24" height="54" rx="4" fill="#e6edf6"/><rect x="137" y="128" width="14" height="10" rx="1.5" fill="#0d3b66"/><rect x="170" y="120" width="24" height="54" rx="4" fill="#e6edf6"/><rect x="175" y="128" width="14" height="10" rx="1.5" fill="#0d3b66"/></g>
+          <!-- la tienda con el café -->
+          <rect x="218" y="96" width="88" height="78" rx="4" fill="#1b2a44"/>
+          <rect class="escaparate" x="226" y="106" width="72" height="44" rx="3" fill="#ffcfa6"/>
+          <g fill="#9a5f3a" opacity=".75"><circle cx="246" cy="128" r="6"/><rect x="240" y="134" width="12" height="16" rx="5"/><circle cx="276" cy="126" r="6"/><rect x="270" y="132" width="12" height="18" rx="5"/></g>
+          <text x="262" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#ff9a4a" font-family="sans-serif" class="rotulo">CAFÉ</text>
         </svg>
       </div>
+
+      <!-- DURMIENDO -->
       <div class="esc esc-duerme">
-        <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="210" fill="#050a16"/>
-          <g fill="#dfe8ff"><circle cx="50" cy="30" r="1"/><circle cx="150" cy="22" r="1.2"/><circle cx="260" cy="40" r=".9"/><circle cx="350" cy="24" r="1"/></g>
-          <circle cx="200" cy="70" r="22" fill="#eef3ff"/><circle cx="192" cy="64" r="22" fill="#050a16"/>
-          <rect x="0" y="150" width="400" height="60" fill="#111827"/>
-          <rect x="30" y="96" width="34" height="34" rx="5" fill="#0a5a6e"/><text x="47" y="121" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="sans-serif">P</text><rect x="45" y="130" width="4" height="20" fill="#7d8796"/>
+        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="250" fill="#0a1226"/>
+          <g fill="#dfe8ff"><circle cx="50" cy="30" r="1"/><circle cx="160" cy="20" r=".8"/><circle cx="330" cy="40" r="1"/></g>
+          <g fill="#0d1422"><rect x="20" y="100" width="130" height="80" rx="3"/><rect x="250" y="96" width="140" height="84" rx="3"/></g>
+          <rect y="180" width="400" height="70" fill="#121a29"/>
+          <path d="M200 60v120" stroke="#3a4558" stroke-width="3"/><circle cx="200" cy="60" r="26" fill="#ffd9b8" opacity=".14"/><circle cx="200" cy="60" r="4" fill="#ffe2c8"/>
         </svg>
-        <span class="cortina c-izq"></span><span class="cortina c-der"></span>
-        <span class="luna"><svg class="pega" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#1d1530" fill-opacity=".22" d="M11.2 2.8q-.2 0-1.2.2q-1 .3-1.7.6q-.8.4-1.7 1.1T5.1 6q-.6.7-1.1 1.5q-.4.7-.8 1.7q-.3 1-.4 2q-.2.9-.1 1.7q0 .9.3 1.8q.2.9.6 1.8q.5.9 1.1 1.8q.7.9 1.4 1.5t1.5 1q.9.5 1.8.8t1.8.4t1.8 0q.8 0 1.9-.3t2-.8q.9-.4 1.7-1.1t1.5-1.6q.7-1 1.1-1.9t.6-1.9q.2-.9.1-1.4q0-.4-.3-1q-.3-.5-.4-.8q-.1-.2 0-.5q0-.2.3-.9q.3-.6.4-1.2q0-.6-.1-1l-.4-.8l-.6-.6q-.2-.2-.8-.5t-1-1q-.4-.8-1-1.2q-.5-.4-.8-.5q-.4-.1-.8-.1q-.5 0-.9.1t-.8.3t-.7.3q-.2 0-.5-.1q-.3 0-.8-.3t-.9-.4q-.3-.1-.6 0" class="wm-shadow"/><path fill="#fff" stroke="#000" stroke-opacity=".3" stroke-width=".32" d="M10.7 2q-.3 0-1.3.2q-.9.3-1.7.6q-.8.4-1.7 1.1T4.5 5.2q-.6.7-1 1.5q-.5.7-.8 1.7q-.4 1-.5 2q-.1.9-.1 1.7q.1.9.3 1.8t.7 1.8q.4.9 1.1 1.8T5.6 19q.6.6 1.5 1q.8.5 1.7.8q1 .3 1.8.4q.9.1 1.8 0q.9 0 2-.3q1-.3 1.9-.8q.9-.4 1.7-1.1t1.5-1.6q.7-1 1.1-1.9t.6-1.9q.2-.9.2-1.4q-.1-.4-.4-1q-.3-.5-.4-.8v-.5q.1-.2.4-.9q.3-.6.3-1.2t-.1-1t-.4-.8q-.2-.3-.5-.6q-.3-.2-.9-.5q-.5-.3-1-1q-.4-.8-.9-1.2t-.9-.5t-.8-.1t-.8.1t-.8.3t-.7.3q-.3 0-.6-.1q-.3 0-.8-.3t-.8-.4t-.6 0"/><path fill="#dfe6ff" fill-rule="evenodd" d="M19.31 12.49a7.56 7.56 0 1 1-8.4-8.4a5.96 5.96 0 0 0 8.4 8.4"/><path stroke="#1d1530" stroke-width="1.5" d="M19.31 12.49a7.56 7.56 0 1 1-8.4-8.4a5.96 5.96 0 0 0 8.4 8.4"/><path stroke="#fff" stroke-opacity=".92" d="m7.68 7.36l-.53.59l-.39.57l-.37.71l-.27.74m-.23 1.49h.01" class="wm-shine"/><path fill="#fff" stroke="#fff" stroke-width="3" d="M15.74 4.93c0 2.05.68 2.73 2.73 2.73c-2.05 0-2.73.68-2.73 2.73c0-2.05-.68-2.73-2.73-2.73c2.05 0 2.73-.68 2.73-2.73" class="wm-s"/><path fill="#ff6fb5" stroke="#1d1530" stroke-width="1.5" d="M15.74 4.93c0 2.05.68 2.73 2.73 2.73c-2.05 0-2.73.68-2.73 2.73c0-2.05-.68-2.73-2.73-2.73c2.05 0 2.73-.68 2.73-2.73" class="wm-s"/><path fill="#b48cff" d="m20.67.69l.55 1.12l1.24.18l-.89.88l.21 1.23l-1.11-.58l-1.11.58l.21-1.23l-.89-.88l1.24-.18Z" class="wm-deco"/><path fill="#ff6fb5" d="M1.79 21.05q.27.95 1.22 1.22q-.95.27-1.22 1.22q-.27-.95-1.22-1.22q.95-.27 1.22-1.22" class="wm-deco"/></g></svg></span><span class="zzz"><i>z</i><i>z</i><i>Z</i></span>
+        <i class="cortina c-izq"></i><i class="cortina c-der"></i>
+        <span class="luna"><svg class="pega" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" stroke="#000" stroke-opacity=".3" stroke-width=".32" d="M10.7 2q-1.3.2-3 .8Q5.4 4 4.5 5.2T2.8 8.4t-.6 3.7t.9 4.5T5.6 19t4.9 2q3.6.3 6.7-2.3t3-5.7q-.3-1-.4-1.6t.4-1.4t.1-2.8t-1.4-1.4t-1.9-2.5t-3.4-.7t-2.3.3T10.7 2"/><path fill="#dfe6ff" fill-rule="evenodd" d="M19.31 12.49a7.56 7.56 0 1 1-8.4-8.4a5.96 5.96 0 0 0 8.4 8.4"/><path stroke="#1d1530" stroke-width="1.5" d="M19.31 12.49a7.56 7.56 0 1 1-8.4-8.4a5.96 5.96 0 0 0 8.4 8.4"/><path fill="#b48cff" stroke="#1d1530" stroke-width="1.2" d="M15.74 4.93c0 2.05.68 2.73 2.73 2.73c-2.05 0-2.73.68-2.73 2.73c0-2.05-.68-2.73-2.73-2.73c2.05 0 2.73-.68 2.73-2.73"/></g></svg></span>
+        <span class="zzz"><i>z</i><i>z</i><i>Z</i></span>
       </div>
+
+      <!-- gotas de rocío y reflejo del cristal -->
       <i class="reflejo"></i>
     </div>
-    <!-- marco del parabrisas: montantes, techo con el retrovisor y el limpiaparabrisas -->
-    <svg class="cab-marco" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0h400v230h-6L372 26c-2-8-8-12-16-12H44c-8 0-14 4-16 12L6 230H0z" fill="#06080c"/>
-      <path d="M28 26c2-8 8-12 16-12h312c8 0 14 4 16 12" fill="none" stroke="#1d2530" stroke-width="3"/>
-      <rect x="176" y="10" width="48" height="16" rx="6" fill="#0b0f15" stroke="#232c38" stroke-width="1.5"/>
-      <rect x="196" y="0" width="8" height="12" fill="#0b0f15"/>
-      <path class="limpia" d="M40 222L170 206" stroke="#0b0f15" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- marco del parabrisas: pilares, retrovisor y los dos limpiaparabrisas (barren al cambiar de escena) -->
+    <svg class="cab-marco" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0h400v250h-14L360 14H40L14 250H0z" fill="#06080c"/>
+      <path d="M40 14h320l26 236H14z" fill="none" stroke="#1d2532" stroke-width="3"/>
+      <rect x="176" y="6" width="48" height="16" rx="5" fill="#141a23" stroke="#28313f"/>
+      <g class="limpia l1"><path d="M70 244L230 236" stroke="#090c11" stroke-width="5" stroke-linecap="round"/><path d="M70 244L230 236" stroke="#2a3342" stroke-width="1.4"/></g>
+      <g class="limpia l2"><path d="M220 244L372 236" stroke="#090c11" stroke-width="5" stroke-linecap="round"/><path d="M220 244L372 236" stroke="#2a3342" stroke-width="1.4"/></g>
     </svg>
-    <!-- el salpicadero -->
+
+    <!-- salpicadero -->
     <div class="cab-salpi">
-      <svg class="cab-salpi-fondo" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="salpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b212a"/><stop offset=".25" stop-color="#11151b"/><stop offset="1" stop-color="#090b0f"/></linearGradient></defs>
-        <path d="M0 30C70 6 140 0 200 0s130 6 200 30v230H0z" fill="url(#salpi)"/>
-        <path d="M0 30C70 6 140 0 200 0s130 6 200 30" fill="none" stroke="#2a3340" stroke-width="2"/>
+      <svg class="cab-salpi-fondo" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a212b"/><stop offset=".25" stop-color="#11161d"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+          <linearGradient id="borde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3442" stop-opacity="0"/><stop offset=".5" stop-color="#4a5a70"/><stop offset="1" stop-color="#2a3442" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M0 26C80 6 140 0 200 0s120 6 200 26v254H0z" fill="url(#tab)"/>
+        <path d="M0 26C80 6 140 0 200 0s120 6 200 26" fill="none" stroke="url(#borde)" stroke-width="2"/>
+        <path class="ambiente" d="M30 30C100 14 150 10 200 10s100 4 170 20" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- rejillas de ventilación -->
+        <g fill="#0b0f14" stroke="#222b37"><rect x="8" y="190" width="44" height="22" rx="6"/><rect x="348" y="190" width="44" height="22" rx="6"/></g>
+        <g stroke="#2a3442"><path d="M14 197h32M14 205h32M354 197h32M354 205h32"/></g>
       </svg>
+
       <div class="relojes">
-        <a class="reloj r-cond" href="#registro" data-max="9" data-v="2.5">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-caja" cx="60" cy="60" r="56"/><circle class="r-pista" cx="60" cy="60" r="44" pathLength="100"/><circle class="r-luz" cx="60" cy="60" r="44" pathLength="100"/><g class="r-marcas"></g><g class="r-aguja"><path d="M58.5 60L60 18l1.5 42z"/><circle cx="60" cy="60" r="6"/></g></svg>
-          <span class="r-txt"><span class="r-t">Conducido</span><b class="r-v">2 h 30</b><span class="r-s">de 9 h</span></span>
+        <a class="reloj r-cond" href="#registro" data-max="9" data-v="2.5" data-tope="9 h">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="r-bisel" cx="60" cy="60" r="57"/><circle class="r-caja" cx="60" cy="60" r="52"/>
+            <circle class="r-pista" cx="60" cy="60" r="44" pathLength="100"/><circle class="r-luz" cx="60" cy="60" r="44" pathLength="100"/>
+            <g class="r-marcas"></g><g class="r-num"></g>
+            <g class="r-aguja"><path d="M58.6 66L60 17l1.4 49z"/><circle cx="60" cy="60" r="6.5"/><circle class="r-tapa" cx="60" cy="60" r="2.6"/></g>
+            <path class="r-brillo" d="M22 42A42 42 0 0 1 82 18"/>
+          </svg>
+          <span class="r-txt"><b class="r-v">2 h 30</b></span>
+          <span class="r-pie"><span class="r-t">Conducido</span><span class="r-s">de 9 h</span></span>
         </a>
-        <a class="reloj r-des grande" href="#descansos" data-max="13" data-v="3.2">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-caja" cx="60" cy="60" r="56"/><circle class="r-pista" cx="60" cy="60" r="44" pathLength="100"/><circle class="r-luz" cx="60" cy="60" r="44" pathLength="100"/><g class="r-marcas"></g><g class="r-aguja"><path d="M58.5 60L60 18l1.5 42z"/><circle cx="60" cy="60" r="6"/></g></svg>
-          <span class="r-txt"><span class="r-t">Descansa a las</span><b class="r-v">15:12</b><span class="r-s">te quedan 9 h 48</span></span>
+        <a class="reloj r-des grande" href="#descansos" data-max="13" data-v="3.2" data-tope="13 h">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="r-bisel" cx="60" cy="60" r="57"/><circle class="r-caja" cx="60" cy="60" r="52"/>
+            <circle class="r-pista" cx="60" cy="60" r="44" pathLength="100"/><circle class="r-luz" cx="60" cy="60" r="44" pathLength="100"/>
+            <g class="r-marcas"></g><g class="r-num"></g>
+            <g class="r-aguja"><path d="M58.6 66L60 17l1.4 49z"/><circle cx="60" cy="60" r="6.5"/><circle class="r-tapa" cx="60" cy="60" r="2.6"/></g>
+            <path class="r-brillo" d="M22 42A42 42 0 0 1 82 18"/>
+          </svg>
+          <span class="r-txt"><b class="r-v">15:12</b></span>
+          <span class="r-pie"><span class="r-t">Descansa a las</span><span class="r-s">te quedan 9 h 48</span></span>
         </a>
-        <a class="reloj r-gan" href="#ganancias" data-max="120" data-v="64.5">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r-caja" cx="60" cy="60" r="56"/><circle class="r-pista" cx="60" cy="60" r="44" pathLength="100"/><circle class="r-luz" cx="60" cy="60" r="44" pathLength="100"/><g class="r-marcas"></g><g class="r-aguja"><path d="M58.5 60L60 18l1.5 42z"/><circle cx="60" cy="60" r="6"/></g></svg>
-          <span class="r-txt"><span class="r-t">Ganado hoy</span><b class="r-v">64,50 €</b><span class="r-s">esta semana 312 €</span></span>
+        <a class="reloj r-gan" href="#ganancias" data-max="120" data-v="64.5" data-tope="120 €">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="r-bisel" cx="60" cy="60" r="57"/><circle class="r-caja" cx="60" cy="60" r="52"/>
+            <circle class="r-pista" cx="60" cy="60" r="44" pathLength="100"/><circle class="r-luz" cx="60" cy="60" r="44" pathLength="100"/>
+            <g class="r-marcas"></g><g class="r-num"></g>
+            <g class="r-aguja"><path d="M58.6 66L60 17l1.4 49z"/><circle cx="60" cy="60" r="6.5"/><circle class="r-tapa" cx="60" cy="60" r="2.6"/></g>
+            <path class="r-brillo" d="M22 42A42 42 0 0 1 82 18"/>
+          </svg>
+          <span class="r-txt"><b class="r-v" data-cuenta="64.5">64,50 €</b></span>
+          <span class="r-pie"><span class="r-t">Ganado hoy</span><span class="r-s">esta semana 312 €</span></span>
         </a>
       </div>
+
+      <!-- testigos: al arrancar se encienden todos un momento y luego solo los que tocan -->
+      <div class="testigos" aria-hidden="true">
+        <i class="t t-luces" title="Luces"><svg viewBox="0 0 24 24"><path d="M10 6c-4 0-6 3-6 6s2 6 6 6h2V6z"/><path d="M15 8h6M15 12h6M15 16h6"/></svg></i>
+        <i class="t t-rot" title="Rotativo"><svg viewBox="0 0 24 24"><path d="M7 18v-5a5 5 0 0 1 10 0v5z"/><path d="M5 20h14M12 3v2M4.5 6.5l1.5 1.5M19.5 6.5L18 8"/></svg></i>
+        <i class="t t-cafe" title="Pausa"><svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M9 3c-1 1.3 1 2 0 3.5M12 3c-1 1.3 1 2 0 3.5"/></svg></i>
+        <i class="t t-p" title="Freno de mano"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M10 15.5v-7h2.6a2 2 0 0 1 0 4H10"/><path d="M3.5 7.5a10 10 0 0 0 0 9M20.5 7.5a10 10 0 0 1 0 9"/></svg></i>
+      </div>
+
+      <!-- volante: el aro con su costura -->
       <svg class="volante" viewBox="0 0 400 120" aria-hidden="true">
-        <path d="M70 120C70 50 128 8 200 8s130 42 130 112" fill="none" stroke="#0a0c10" stroke-width="22" stroke-linecap="round"/>
-        <path d="M70 120C70 50 128 8 200 8s130 42 130 112" fill="none" stroke="#1f2630" stroke-width="2" transform="translate(0 -10)" opacity=".7"/>
-        <rect x="194" y="0" width="12" height="16" rx="3" fill="#0e5fae"/>
+        <defs><linearGradient id="cuero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a313c"/><stop offset="1" stop-color="#0c0f14"/></linearGradient></defs>
+        <path d="M40 120C60 46 128 14 200 14s140 32 160 106" fill="none" stroke="url(#cuero)" stroke-width="20" stroke-linecap="round"/>
+        <path d="M40 120C60 46 128 14 200 14s140 32 160 106" fill="none" stroke="#3b4656" stroke-width="1.2" stroke-dasharray="3 4" opacity=".7"/>
       </svg>
-      <!-- pantalla del centro: qué día es -->
-      <a class="lcd" href="#micalendario"><span class="lcd-luz"></span><span class="lcd-t"><b>Hoy es festivo</b><span>La Inmaculada · martes 8 de diciembre</span></span></a>
+
       <span class="taza" aria-hidden="true"><svg class="pega" viewBox="0 0 24 24" aria-hidden="true"><defs><path id="SVGcdyMuA7f" fill="#ff9563" d="M4.61 10.39h10.5v5.88a2.94 2.94 0 0 1-2.94 2.94H7.55a2.94 2.94 0 0 1-2.94-2.94Z"/></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="#1d1530" fill-opacity=".22" d="M10.6 2.2q-3.6 0-3.9.4q-.2.3-.4.7t-.2 1.1q-.1.8-.3 1.5t-.3 1.5q0 .9-.3 1.2q-.2.3-.9.7t-.9.7q-.2.2-.3.5T3 14.2q0 3.5.2 4.2q.2.6.6 1.3t1 1.2t1.4.8t1.3.4q.6.1 3.1.1q2.5-.1 3.3-.3q.8-.1 1.4-.5q.5-.3 1.1-.8t1.5-.7t1.7-.7q.7-.4 1.2-1q.5-.5.8-1.3q.4-.7.5-1.5t-.1-1.6q-.1-.8-.5-1.5t-1-1.3t-1.2-.9t-1.5-.5t-1.4-.4q-.4-.2-.7-.4q-.2-.2-.3-.5q-.1-.2-.1-.7q-.1-.4.1-1.1t.2-1.3t-.1-1q-.1-.5-.4-1q-.3-.4-.6-.7t-3.9-.3" class="wm-shadow"/><path fill="#fff" stroke="#000" stroke-opacity=".3" stroke-width=".32" d="M10 1.4q-3.5 0-3.8.4q-.3.3-.5.7t-.2 1.1q0 .8-.2 1.5T5 6.6q-.1.9-.3 1.2t-.9.7t-.9.7q-.2.2-.3.5t-.1 3.7q0 3.5.2 4.2q.2.6.6 1.3t1 1.2t1.3.8q.8.3 1.4.4q.5.1 3 .1q2.6-.1 3.4-.3q.8-.1 1.3-.5q.5-.3 1.1-.8t1.5-.7t1.7-.7q.8-.4 1.2-1q.5-.5.9-1.3q.3-.7.4-1.5t0-1.6q-.2-.8-.6-1.5q-.3-.7-.9-1.3t-1.2-.9t-1.6-.5q-.9-.2-1.3-.4q-.5-.2-.7-.4t-.3-.5q-.2-.2-.2-.7q0-.4.2-1.1t.2-1.3t-.1-1l-.4-1q-.3-.4-.7-.7q-.3-.3-3.9-.3"/><path stroke="#1d1530" stroke-width="3.1" d="M15.11 11.65h1.26a2.31 2.31 0 0 1 0 4.62h-1.26M8.39 7.03c-1.47-.84 1.47-2.52 0-3.36m3.36 3.36c-1.47-.84 1.47-2.52 0-3.36"/><use href="#SVGcdyMuA7f" fill-rule="evenodd"/><path stroke="#5bc6ff" stroke-width="2" d="M15.11 11.65h1.26a2.31 2.31 0 0 1 0 4.62h-1.26M8.39 7.03c-1.47-.84 1.47-2.52 0-3.36m3.36 3.36c-1.47-.84 1.47-2.52 0-3.36"/><use href="#SVGcdyMuA7f" fill-rule="evenodd"/><path stroke="#1d1530" stroke-width="1.5" d="M4.61 10.39h10.5v5.88a2.94 2.94 0 0 1-2.94 2.94H7.55a2.94 2.94 0 0 1-2.94-2.94Z"/><path stroke="#fff" stroke-opacity=".92" d="M9.22 12.03H6.73l-.18.03l-.27.14m-.03 1.5h.01" class="wm-shine"/><path fill="#ff6fb5" d="M17.47 4.14c-.6-.51-1.7-1.19-1.7-2.04c0-1.19 1.36-1.36 1.7-.43c.34-.93 1.7-.76 1.7.43c0 .85-1.1 1.53-1.7 2.04" class="wm-deco"/><path fill="#a98bff" d="M1.79 21.05q.27.95 1.22 1.22q-.95.27-1.22 1.22q-.27-.95-1.22-1.22q.95-.27 1.22-1.22" class="wm-deco"/></g></svg><i class="vapor v1"></i><i class="vapor v2"></i><i class="vapor v3"></i></span>
+      <a class="lcd" href="#micalendario">
+        <span class="lcd-luz"></span>
+        <span class="lcd-t"><b id="lcd-1">Hoy es festivo</b><span id="lcd-2">La Inmaculada · martes 8 de diciembre</span></span>
+        <i class="lcd-barra" aria-hidden="true"><i></i></i>
+      </a>
     </div>
   </section>
 
-  <p class="demo-p">Toca para ver cada momento (en la app saldría solo, según lo que estés haciendo):</p>
-  <div class="demo-b" role="group" aria-label="Probar">
+  <p class="demo-p">Toca para ver cada momento (en la app saldría solo, según lo que tengas en el Registro):</p>
+  <div class="demo-b" role="group" aria-label="Qué estás haciendo">
     <button type="button" data-ver="conduce" aria-pressed="true">Conduciendo</button>
     <button type="button" data-ver="carga" aria-pressed="false">Cargando</button>
     <button type="button" data-ver="descarga" aria-pressed="false">Descargando</button>
@@ -126,8 +239,15 @@
     <button type="button" data-ver="duerme" aria-pressed="false">Durmiendo</button>
     <button type="button" data-ver="arranca">Arrancar otra vez</button>
   </div>
+  <p class="demo-p">Y la luz cambia sola con la hora del día:</p>
+  <div class="demo-b" role="group" aria-label="Hora del día">
+    <button type="button" data-luz="alba" aria-pressed="false">Amanecer</button>
+    <button type="button" data-luz="dia" aria-pressed="false">Día</button>
+    <button type="button" data-luz="tarde" aria-pressed="false">Atardecer</button>
+    <button type="button" data-luz="noche" aria-pressed="true">Noche</button>
+  </div>
+  <p class="demo-p demo-cred">Dibujos de la taza, la caja y la luna: withicons Sticker (licencia MIT), retocados sin amarillo.</p>
 </main>
 <script src="cabina.js"></script>
-  <p class="demo-p demo-cred">Dibujos de la taza, la caja y la luna: withicons Sticker (licencia MIT).</p>
 </body>
 </html>
