@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 312
+- Cabina de «Mi día»: campo a los lados de la carretera (verde de día, oscuro de noche y al atardecer) y volante más abajo para que no tape los testigos. Solo dibujo.
+
 ## Versión 311
 - La cabina de «Mi día» coge lo mejor del diseño que Lorena pasó de Claude Design («Animate: Mi día»; lo pidió Lorena: «ve mejorando»): noche más oscura y limpia con el asfalto casi negro y el cono de los faros, luces del pueblo que titilan en el horizonte, destello un instante al cruzarse el coche de frente, relojes con aro metálico y esfera honda, rejillas de ventilación a los lados y volante con costura. Solo dibujo; no cambia datos.
 

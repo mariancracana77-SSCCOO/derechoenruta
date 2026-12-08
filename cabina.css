@@ -34,6 +34,10 @@
 .cb-cab[data-luz="alba"] .cb-estrellas, .cb-cab[data-luz="alba"] .cb-luna-c, .cb-cab[data-luz="tarde"] .cb-luna-c { opacity: 0; }
 .cb-cab[data-luz="alba"] .cb-faros, .cb-cab[data-luz="tarde"] .cb-faros { opacity: .5; }
 .cb-cab[data-luz="dia"] .cb-arcen { fill: #3b4656; }
+/* el campo a los lados de la carretera */
+.cb-suelo { fill: #080b10; transition: fill 1.2s ease; }
+.cb-cab[data-luz="alba"] .cb-suelo { fill: #2b2a3c; } .cb-cab[data-luz="tarde"] .cb-suelo { fill: #33263a; }
+.cb-cab[data-luz="dia"] .cb-suelo { fill: #5d8a4c; } .cb-cab[data-luz="dia"] .cb-arcen { fill: #4b7a3f; }
 /* asfalto: casi negro de noche, gris claro de día */
 .cb-a1, .cb-a2 { transition: stop-color 1.2s ease; }
 .cb-a1 { stop-color: #1c2331; } .cb-a2 { stop-color: #2f3849; }
@@ -190,7 +194,7 @@
 .cb-t.cb-on, .cb-cab.cb-test .cb-t { color: var(--on); filter: drop-shadow(0 0 5px var(--on)); }
 
 /* volante */
-.cb-volante { position: absolute; left: 0; right: 0; bottom: -4%; width: 100%; z-index: 1; pointer-events: none; }
+.cb-volante { position: absolute; left: 0; right: 0; bottom: -13%; width: 100%; z-index: 1; pointer-events: none; }
 
 /* pantallita */
 .cb-lcd { position: absolute; z-index: 3; left: 12%; right: 12%; bottom: 6%; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 10px; background: linear-gradient(#1a0f2e, #120a20); border: 1px solid #5a2a8c; color: #eadcff; text-decoration: none; box-shadow: 0 0 18px rgba(140, 80, 220, .35), inset 0 1px 0 rgba(255, 255, 255, .06); opacity: 0; transform: translateY(6px); transition: opacity .5s .9s, transform .5s .9s var(--e); }
