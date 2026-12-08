@@ -370,11 +370,16 @@
       b2 = a + (b2 ? " · " + b2 : ""); a = cal.festivo ? tr("Hoy es festivo: {fiesta}", { fiesta: tr(cal.festivo) }) : cal.vac ? tr("Hoy estás de vacaciones") : tr("Hoy es tu día libre"); href = "#micalendario";
     }
     const tot = x ? Math.round((x.lim - x.ini) / H) : 13, topeG = Math.max(100, Math.ceil(ganHoy * 1.25 / 50) * 50);
+    let olv = null;
+    // v316: si lo último lleva demasiado sin cambiar (mismo criterio que el Registro), la pantallita pregunta y lleva allí
+    { const OLV = { c: 5 * H, ca: 8 * H, de: 8 * H, o: 8 * H, d: 8 * H }; let sigue = 0; try { sigue = +localStorage.getItem("ccoo-registro-sigue") || 0; } catch (_) { /* */ }
+      if (u && OLV[u.k] && Date.now() - u.s > OLV[u.k] && sigue !== u.s && ["conduce", "carga", "descarga", "espera"].includes(est)) {
+        olv = { a: tr("¿Sigues trabajando?"), b: tr("Llevas {tiempo} sin cambiar. Toca para revisarlo", { tiempo: largo(Date.now() - u.s) }) }; } }
     const testigos = est === "conduce" ? (luz === "dia" ? [] : ["luces"]) : est === "carga" || est === "descarga" ? ["rot", "p"] : est === "gasolinera" ? (pausa != null ? ["cafe", "p"] : ["p"]) : ["p"];
     const arranca = !cabPintada || document.body.classList.contains("ar-entra");
     cabPintada = true;
     window.Cabina.pinta(c, {
-      modo, luz, testigos, arranca, lcd: { a, b: b2, barra, href },
+      modo, luz, testigos, arranca, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href },
       cond: { f: cond / (9 * H), v: cond > 0 ? largo(cond) : "0 min", t: tr("Conducido"), s: cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"), tope: "9 h", href: "#registro" },
       des: { f: x ? (Date.now() - x.ini) / (x.lim - x.ini) : 0, v: x ? hhmm(x.lim) : "--:--", t: tr("Descansa a las"), s: x ? (x.queda < 0 ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"), tope: tot + " h", href: "#descansos", est: x && x.queda < 0 ? "mal" : x && x.queda < H ? "pronto" : "" },
       gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },

@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 316
+- Registro y Mi día: si una actividad lleva demasiado tiempo abierta (conducir más de 5 h, carga, espera u otros trabajos más de 8 h), la app pregunta «¿Sigues con…?». «Sí, sigo» la deja como está y «No, paré a las…» apunta el descanso a esa hora, así no se acumulan horas de más por olvido.
+
 ## Versión 315
 - Registro, fase 2 (Lorena: «verlo de manera más visual… borrar con más comodidad… le daba sin querer»):
   - Tras cada cambio sale abajo 10 s «Has empezado: Carga · Deshacer» (`#rg-toast`); un toque y vuelve como estaba (también avisa a Inicio).

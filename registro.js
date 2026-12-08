@@ -521,7 +521,34 @@
     $("rg-pdf").disabled = !st.log.length; $("rg-pdf-mandar").disabled = !st.log.length;
     $("rg-pide-todo").hidden = !(pide && pide.que === "todo");
   }
-  function todo() { botones(); reloj(); barraDia(); lista(); porDias(); pintaResumen(); }
+  function todo() { botones(); reloj(); olvido(); barraDia(); lista(); porDias(); pintaResumen(); }
+  // v316 (fase 3, Lorena: «me ponía que llevaba horas»): si lo último lleva demasiado sin cambiar (conducir más de 5 h, otro
+  // trabajo más de 8 h), se pregunta «¿Sigues…?». «Sí, sigo» lo calla para esa actividad (clave nueva «ccoo-registro-sigue»);
+  // «Paré a las…» apunta Descanso a esa hora (con «Deshacer»).
+  const OLVIDO = { c: 5 * H, ca: 8 * H, de: 8 * H, o: 8 * H, d: 8 * H };
+  function olvido() {
+    let c = $("rg-olvido");
+    if (!c) { c = document.createElement("div"); c.id = "rg-olvido"; c.className = "rg-pregunta rg-olvido"; c.setAttribute("role", "alert"); $("rg-ahora").insertAdjacentElement("afterend", c);
+      c.addEventListener("click", (e) => {
+        const u = st.log[st.log.length - 1]; if (!u) return;
+        if (e.target.closest("[data-sigo]")) { try { localStorage.setItem("ccoo-registro-sigue", String(u.s)); } catch (_) { /* */ } olvido(); dispatchEvent(new Event("dr-sincro")); }
+        if (e.target.closest("[data-pare]")) {
+          const v = (c.querySelector("input").value || "").split(":"), d = new Date(); d.setHours(+v[0], +v[1], 0, 0);
+          let t = d.getTime(); if (t > Date.now()) t -= 24 * H;
+          const m = c.querySelector("[data-ol-msg]");
+          if (!(v.length === 2 && Number.isFinite(t)) || t <= u.s) { m.textContent = T("Pon una hora después de las {a}.", { a: hora(u.s) }); return; }
+          cambia("empezar " + K.r.n, () => st.log.push({ k: "r", s: t })); sincroniza();
+          if (window.RegistroRuta) window.RegistroRuta.actividad("r");
+          dispatchEvent(new Event("dr-sincro"));
+        }
+      }); }
+    const u = st.log[st.log.length - 1], now = Date.now();
+    let sigue = 0; try { sigue = +localStorage.getItem("ccoo-registro-sigue") || 0; } catch (_) { /* */ }
+    const ver = !!(u && OLVIDO[u.k] && now - u.s > OLVIDO[u.k] && sigue !== u.s);
+    c.hidden = !ver; if (!ver) { c.innerHTML = ""; return; }
+    if (c.querySelector("input")) return; // no borrar lo que está escribiendo
+    c.innerHTML = `<p><b>${esc(T("¿Sigues con {a}?", { a: T(K[u.k].n) }))}</b> ${esc(T("Lo apuntaste a las {a} y llevas {b} sin cambiar.", { a: hora(u.s) + " (" + dia(u.s) + ")", b: dur(now - u.s) }))}</p><div class="rg-acc"><button type="button" class="btn sec" data-sigo>${esc(T("Sí, sigo"))}</button></div><p class="rg-ed-p"><label>${esc(T("No, paré a las"))} <input type="time" value="${esc(hora(Math.min(now, u.s + OLVIDO[u.k])))}"></label> <button type="button" class="btn" data-pare>${esc(T("Apuntar descanso"))}</button></p><p class="msg" data-ol-msg aria-live="polite"></p>`;
+  }
   // v315 (Lorena: «poder verlo de manera más visual y borrar con más comodidad»): tu día de 0 a 24 h en colores.
   // Tocas un trozo y sale su fila con «¿Borrar?» (con «Deshacer»).
   function barraDia() {
