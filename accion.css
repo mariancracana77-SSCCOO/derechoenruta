@@ -2707,3 +2707,53 @@ body.ar #v-utilidades > h1.titulo-vista .ar-hic { background: #fff; color: #a823
 :root:not([data-theme="light"]) .tut-idiomas button { border-width: 1px; border-color: var(--tablero-b); background: var(--tablero); }
 :root:not([data-theme="light"]) .tut-idiomas button[aria-pressed="true"] { border-color: var(--luz-azul); background: #0f2c4c; color: #fff; box-shadow: 0 0 10px rgba(76, 195, 255, .3); }
 }
+
+/* =====================================================================================================
+   v310 · «Mi día» (Lorena, 8/12/2026): arriba del Inicio, lo de hoy en una fila de tres «relojes» (conducido, hora de descansar y
+   ganado hoy), cada uno con el color de lo que significa (azul = conducir/moverse, noche = descanso, verde = dinero) y, si toca,
+   una franja con qué día es (morado = fiesta, petróleo = vacaciones o libre, como en Mi calendario). Cada parte lleva a su herramienta.
+   ===================================================================================================== */
+body.ar .ar-midia { --md-cond: #0e5fae; --md-des: #3b3f8f; --md-gan: #17703a; --md-fest: #6b2fa0; --md-vac: #0a5a6e; display: grid; gap: 8px; margin: 0; }
+body.ar .ar-midia-t { margin: 0; font: 700 1.25rem/1.1 var(--fc, var(--fa)); color: var(--k-ink, var(--ink)); }
+body.ar .ar-md-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+body.ar .ar-md { --c: var(--md-cond); display: grid; align-content: start; gap: 2px; min-height: 92px; padding: 10px 10px 10px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 14px; background: var(--k-surf, var(--card)); color: var(--k-ink, var(--ink)); text-decoration: none; transition: transform .16s var(--e, ease-out); }
+body.ar .ar-md:active { transform: scale(.97); }
+body.ar .ar-md:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+body.ar .ar-md-des { --c: var(--md-des); } body.ar .ar-md-gan { --c: var(--md-gan); }
+body.ar .ar-md-des.pronto { --c: #b45d00; } body.ar .ar-md-des.mal { --c: #b42318; }
+body.ar .ar-md-t { display: flex; align-items: center; gap: 4px; min-width: 0; font: 700 .875rem/1.15 var(--fa); color: var(--k-ink2, var(--ink2)); }
+body.ar .ar-md-t .icono { flex: none; width: 18px; height: 18px; color: var(--c); }
+body.ar .ar-md-t span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+body.ar .ar-md-v { font: 700 clamp(1.25rem, 6.4vw, 1.75rem)/1.05 var(--fc, var(--fa)); color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+body.ar .ar-md-s { font-size: .875rem; line-height: 1.2; color: var(--k-ink2, var(--ink2)); }
+body.ar .ar-md-hoy { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border-radius: 14px; background: var(--md-fest); color: #fff; font: 700 1.0625rem/1.2 var(--fa); text-decoration: none; }
+body.ar .ar-md-hoy.es-vac { background: var(--md-vac); }
+body.ar .ar-md-hoy > span { flex: 1; min-width: 0; }
+body.ar .ar-md-hoy > .icono:last-child { flex: none; width: 22px; height: 22px; }
+body.ar .ar-md-hoy:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+body.ar .ar-md-dib { flex: none; width: 38px; height: 38px; padding: 3px; border-radius: 10px; background: #fff; }
+body.ar .ar-md-hoy > .icono:first-child { flex: none; width: 26px; height: 26px; }
+@media (max-width: 359px) { body.ar .ar-md { padding: 8px 7px; } body.ar .ar-md-t .icono { display: none; } }
+@media (prefers-reduced-motion: reduce) { body.ar .ar-md:active { transform: none; } }
+@media (min-width: 1000px) { body.ar .ar-midia { grid-column: 1; } }
+:root[data-theme="dark"] body.ar .ar-midia { --md-cond: var(--luz-azul); --md-des: #a9a6ff; --md-gan: var(--luz-verde); --md-fest: #5a2a8c; --md-vac: #0a4d5e; }
+:root[data-theme="dark"] body.ar .ar-md { background: var(--tablero); border: 1px solid var(--tablero-b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+:root[data-theme="dark"] body.ar .ar-md-v { text-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
+:root[data-theme="dark"] body.ar .ar-md-des.pronto { --c: var(--luz-naranja); } :root[data-theme="dark"] body.ar .ar-md-des.mal { --c: #ff8b80; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .ar-midia { --md-cond: var(--luz-azul); --md-des: #a9a6ff; --md-gan: var(--luz-verde); --md-fest: #5a2a8c; --md-vac: #0a4d5e; }
+  :root:not([data-theme="light"]) body.ar .ar-md { background: var(--tablero); border: 1px solid var(--tablero-b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+  :root:not([data-theme="light"]) body.ar .ar-md-v { text-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
+  :root:not([data-theme="light"]) body.ar .ar-md-des.pronto { --c: var(--luz-naranja); } :root:not([data-theme="light"]) body.ar .ar-md-des.mal { --c: #ff8b80; }
+}
+@media (min-width: 1000px) {
+  body.ar .ar-midia { grid-column: 1; grid-row: 2; }
+  .ar-paso { grid-row: 3; } body.ar .ar-apc { grid-row: 4; } .ar-atajos { grid-row: 5; } .ar-guia { grid-row: 6; }
+  body.ar .ar-inc, body.ar .ar-des { grid-row: 1 / 7; }
+}
+/* v310: el icono va en la esquina para que la palabra quepa entera (sin «Condu-cido») */
+body.ar .ar-md { position: relative; }
+body.ar .ar-md-t { display: block; padding-right: 20px; }
+body.ar .ar-md-t .icono { position: absolute; top: 8px; right: 7px; }
+body.ar .ar-md-t span { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
+@media (max-width: 359px) { body.ar .ar-md-t { padding-right: 0; } }

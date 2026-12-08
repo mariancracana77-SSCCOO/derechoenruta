@@ -333,6 +333,34 @@
     if (!desc) return ["#descansos", "Siguiente paso: apunta cuándo empiezas la jornada"];
     return ["#restricciones", "Siguiente paso: mira si hay prohibiciones en tu ruta"];
   }
+  // v310 «Mi día» (Lorena: «una pantalla sencilla con lo de hoy»): arriba del Inicio, en una fila, lo de hoy de las tres herramientas
+  // que más se usan y qué día es (festivo con su dibujo, vacaciones o día libre). Solo lee lo guardado; cada cifra lleva a su herramienta.
+  function pintaMiDia() {
+    const c = $("ar-midia-in"); if (!c) return;
+    const ro = typeof miIdioma === "function" && miIdioma() === "ro", loc = ro ? "ro-RO" : "es-ES";
+    // conducido en la jornada (Registro del conductor, también el automático si está encendido)
+    let cond = 0; const RC = window.RegistroCuentas;
+    if (RC) { const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto"), de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && RC.K[x.k] && Number.isFinite(x.s)) : [];
+      const log = de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
+      if (log.length) try { cond = RC.calcula(log, Date.now()).jd || 0; } catch (_) { cond = 0; } }
+    const x = descanso(), g = typeof window.GananciasSemana === "function" ? window.GananciasSemana() : null, dh = g && g.dias ? g.dias.find(d => d.hoy) : null;
+    const ganHoy = dh ? dh.v + (g.kmHoy ? numDe(g.kmHoyEur) : 0) : 0;
+    const dato = (href, cls, ic, t, v, sub) => `<a class="ar-md ${cls}" href="${href}"><span class="ar-md-t">${icono(ic, "p")}<span>${esc(t)}</span></span><b class="ar-md-v">${esc(v)}</b><span class="ar-md-s">${esc(sub)}</span></a>`;
+    const tarde = x && x.queda < 0;
+    let h = `<div class="ar-md-fila">`
+      + dato("#registro", "ar-md-cond", "reloj", tr("Conducido"), cond > 0 ? largo(cond) : "0 min", cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"))
+      + dato("#descansos", "ar-md-des" + (tarde ? " mal" : x && x.queda < H ? " pronto" : ""), "luna", tr("Descansa a las"), x ? hhmm(x.lim) : "--:--", x ? (tarde ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"))
+      + dato("#ganancias", "ar-md-gan", "euro", tr("Ganado hoy"), ganHoy.toLocaleString(loc, { style: "currency", currency: "EUR" }), ganHoy > 0 ? tr("apuntado hoy") : tr("Apunta tu día"))
+      + `</div>`;
+    const cal = typeof window.MiCalendarioHoy === "function" ? (() => { try { return window.MiCalendarioHoy(); } catch (_) { return null; } })() : null;
+    if (cal && (cal.festivo || cal.vac || cal.libre)) {
+      const p = cal.dib && window.FIESTA_IC && window.FIESTA_IC[cal.dib];
+      const dib = p ? `<svg class="ar-md-dib" viewBox="${p[0]}" aria-hidden="true" focusable="false">${p[1]}</svg>` : icono(cal.vac ? "check" : "calendario", "p");
+      const t = cal.festivo ? tr("Hoy es festivo: {fiesta}", { fiesta: tr(cal.festivo) }) : cal.vac ? tr("Hoy estás de vacaciones") : tr("Hoy es tu día libre");
+      h += `<a class="ar-md-hoy ${cal.festivo ? "es-fest" : "es-vac"}" href="#micalendario">${dib}<span>${esc(t)}</span>${icono("flecha", "p")}</a>`;
+    }
+    c.innerHTML = h;
+  }
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
   function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }
   function pintaInicio() {
@@ -341,7 +369,7 @@
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
-      pintaDescanso(desc); pintaAparcar(); pintaIncentivos();
+      pintaDescanso(desc); pintaAparcar(); pintaIncentivos(); pintaMiDia();
       if (!enLinea()) {
         paso.classList.add("sin-red"); paso.removeAttribute("href");
         paso.innerHTML = `${icono("nube")}<span><b>Sin conexión:</b> todo sigue funcionando</span>`;

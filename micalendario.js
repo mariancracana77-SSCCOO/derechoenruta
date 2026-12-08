@@ -177,6 +177,9 @@
   const guardaMio = (o) => { try { localStorage.setItem(KEY_M, JSON.stringify(o)); return true; } catch (_) { return false; } };
   const enVac = (f, mio) => mio.vac.some(v => f >= v.d && f <= v.h);
   const deDia = (f) => lee().filter(x => x.f === f).sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
+  // v310: «Mi día» del Inicio pregunta qué es hoy (solo lectura: festivo con su dibujo, vacaciones, día libre y recordatorios)
+  window.MiCalendarioHoy = () => { const d = new Date(), f = hoyISO(), fe = festivos(d.getFullYear())[f] || null, mio = leeMio();
+    return { f, festivo: fe, dib: fe ? estilo(fe)[0] : null, vac: enVac(f, mio), libre: mio.libres.includes(d.getDay()), recs: deDia(f).length }; };
 
   // ---------- Fechas del sindicato (lo que publica el padre en el panel) ----------
   const sindicato = () => (typeof D === "object" && Array.isArray(D.eventos) ? D.eventos : []).filter(e => typeof esSindical === "function" ? esSindical(e) : false);
