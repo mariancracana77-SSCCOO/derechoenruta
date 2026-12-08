@@ -79,6 +79,7 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 
 ## Versión 309
 - Mi calendario, un color = un significado (lo pidió Lorena): morado = fiesta sin trabajar (y los dibujos de cada fiesta), petróleo = vacaciones y días libres, azul = hoy y recordatorios, rojo = sindicato, gris = solo informa. Se quitan los colores propios de cada fiesta y las variables `--fc`/`--fl` en línea (chocaban con la de la letra). Guía, «Me he perdido» y rumano al día.
+- Tarjetas de Navidad, Nochebuena, San Esteban, Nochevieja y Reyes con guirnalda de luces que parpadean, y el árbol de Navidad con bolas y estrella (lo pidió Lorena: «el árbol es soso»). Hecho a mano: Figma lo dibujó pero no deja exportarlo ahora.
 - Animaciones con sentido: el mes se desliza al cambiar, el detalle del día aparece suave y la casilla se hunde al tocarla; con «reducir movimiento», solo fundido.
 
 ## Versión 308
