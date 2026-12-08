@@ -27,10 +27,10 @@
     // v275 (Lorena: «un botón de interrumpir actividad»): parado, sin apuntar. No es botón de ORDEN: sale con «Parar»
     x: { n: "Parado (sin apuntar)", ic: "parar", t: "x" },
   };
-  // v320 (Lorena: «un apartado de librando / en casa»): un descanso con la marca casa (campo nuevo, solo en lo que se apunte desde
-  // ahora). Para el tacógrafo y las cuentas es Descanso; en la lista se ve como «Librando (en casa)» y en Mi día el camión, apagado.
-  const nom = (x) => x && x.casa && x.k === "r" ? "Librando (en casa)" : K[x.k].n;
-  const icx = (x) => x && x.casa && x.k === "r" ? "inicio" : K[x.k].ic;
+  // v324 (Lorena: «quita lo del librando, descanso cuenta como descanso»): ya no hay botón «Librando / en casa». Los apuntes
+  // antiguos con la marca casa se siguen leyendo (no se reescriben) y cuentan y se ven como Descanso.
+  const nom = (x) => K[x.k].n;
+  const icx = (x) => K[x.k].ic;
   const TIPO = { c: "Conducción", o: "Otros trabajos", d: "Disponibilidad", r: "Pausa o descanso" };
   /* fin textos */
   const ORDEN = ["c", "ca", "de", "o", "d", "r"];
@@ -329,7 +329,7 @@
   const sincroniza = () => { if (window.RegistroRuta && window.RegistroRuta.sincroniza) window.RegistroRuta.sincroniza(); };
   function empieza(k) {
     const u = st.log[st.log.length - 1];
-    if (u && u.k === k && !(k === "r" && u.casa)) return; // v320: de «Librando, en casa» sí se puede pasar a un descanso normal
+    if (u && u.k === k) return;
     cambia("empezar " + K[k].n, () => st.log.push({ k, s: Date.now() }));
     $("rg-fix").hidden = true;
     if (window.RegistroRuta) window.RegistroRuta.actividad(k); // v264: la ruta empieza sola con Conducción y para con lo demás
@@ -393,16 +393,15 @@
     const u = st.log[st.log.length - 1];
     // Lorena (3/12/2026): «un botón de me hago un descanso y pum, que pare». Como la tecla del tacógrafo: un toque.
     // Lorena (3/12/2026): «si los dos son lo mismo, quita uno». El descanso solo está en el botón grande; las demás, abajo.
-    const enCasa = !!(u && u.k === "r" && u.casa), enDesc = !!(u && u.k === "r" && !u.casa);
-    if (pideK && u && u.k === pideK && !(pideK === "r" && u.casa)) pideK = null;
+    const enDesc = !!(u && u.k === "r");
+    if (pideK && u && u.k === pideK) pideK = null;
     const pk = $("rg-pide-k");
     if (pk) {
       pk.hidden = !pideK;
       pk.className = "rg-pide-k" + (pideK ? " rg-" + K[pideK].t : "");
       pk.innerHTML = pideK ? `<p>${ico(K[pideK].ic)}<span>${esc(T("¿Empiezas {a} ahora?", { a: T(K[pideK].n) }))}</span></p><div class="rg-acc"><button type="button" class="btn rg-pide-si" id="rg-pide-si">${esc(T("Sí, empezar"))}</button><button type="button" class="btn sec" id="rg-pide-no">${esc(T("No"))}</button></div>` : "";
     }
-    $("rg-rapido").innerHTML = `<button type="button" class="rg-rapido-b rg-${K.r.t}${enDesc ? " on" : ""}" data-k="r" aria-pressed="${enDesc}">${ico(K.r.ic)}<span>${esc(enDesc ? T("En descanso") : T("Me hago un descanso"))}</span></button>` +
-      `<button type="button" class="rg-rapido-b rg-casa${enCasa ? " on" : ""}" data-casa aria-pressed="${enCasa}">${ico("inicio")}<span>${esc(enCasa ? T("Librando, en casa") : T("Librando / en casa"))}</span></button>`;
+    $("rg-rapido").innerHTML = `<button type="button" class="rg-rapido-b rg-${K.r.t}${enDesc ? " on" : ""}" data-k="r" aria-pressed="${enDesc}">${ico(K.r.ic)}<span>${esc(enDesc ? T("En descanso") : T("Me hago un descanso"))}</span></button>` ;
     $("rg-botones").innerHTML = ORDEN.filter(k => k !== "r").map(k => `<button type="button" class="rg-b rg-${K[k].t}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}">${ico(K[k].ic)}<span>${esc(T(K[k].n))}</span></button>`).join("");
   }
   function reloj() {
@@ -599,26 +598,13 @@
 
   const pregunta = (k) => {
     const u = st.log[st.log.length - 1];
-    if (!K[k] || (u && u.k === k && !(k === "r" && u.casa))) return;
+    if (!K[k] || (u && u.k === k)) return;
     pideK = k; pidePara = false; reloj(); botones();
     const si = $("rg-pide-si"); if (si) { si.scrollIntoView({ block: "nearest" }); si.focus(); }
   };
   $("rg-botones").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pregunta(b.dataset.k); });
   $("rg-rapido").addEventListener("click", (e) => {
-    if (e.target.closest("[data-casa]")) { if (!e.target.closest("[data-casa]").classList.contains("on")) librar(); return; }
     const b = e.target.closest("[data-k]"); if (b && !b.classList.contains("on")) pregunta(b.dataset.k); });
-  // v320: «Librando / en casa»: se apunta Descanso (con la marca casa) y, si había jornada en Mis descansos, se cierra ahora.
-  // Un «Deshacer» vuelve las dos cosas.
-  function librar() {
-    const u = st.log[st.log.length - 1]; if (u && u.k === "r" && u.casa) return;
-    const t = Math.max(Date.now(), u ? u.s + 1000 : 0);
-    cambia("librar", () => st.log.push({ k: "r", s: t, casa: 1 })); sincroniza();
-    pideK = null; pidePara = false; $("rg-fix").hidden = true;
-    if (window.RegistroRuta) window.RegistroRuta.actividad("r");
-    const det = { t }; dispatchEvent(new CustomEvent("dr-registro-para", { detail: det }));
-    aviso(det.deshaz ? T("Librando, en casa. Jornada cerrada a las {a}", { a: hora(t) }) : T("Librando, en casa"), () => { $("rg-deshacer").click(); if (det.deshaz) det.deshaz(); });
-    dispatchEvent(new Event("dr-sincro"));
-  }
   $("rg-pide-k").addEventListener("click", (e) => {
     if (e.target.closest("#rg-pide-si") && pideK) { const k = pideK; pideK = null; empieza(k); $("rg-ahora").scrollIntoView({ block: "nearest" }); const d = $("rg-deshacer"); if (d && !d.hidden) d.focus(); }
     else if (e.target.closest("#rg-pide-no")) { const k = pideK; pideK = null; botones(); const b = document.querySelector(`#rg-botones [data-k="${k}"], #rg-rapido [data-k="${k}"]`); if (b) b.focus(); }

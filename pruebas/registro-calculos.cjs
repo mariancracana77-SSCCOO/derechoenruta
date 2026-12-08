@@ -99,5 +99,13 @@ ok(hay(log, fin(base, ...p), /15 h/, "er"), "con descanso apuntado y 16 h despu�
 p = [["c", 240], ["x", 10 * 60], ["c", 60]]; log = L(base, ...p); c = R.calcula(log, fin(base, ...p));
 ok(c.jIniSeguro === true, "parado de 10 h: la jornada nueva empieza con dato seguro");
 
+/* ---------- v324: los apuntes antiguos «Librando / en casa» (k "r" con casa:1) cuentan como Descanso, igual que uno normal ---------- */
+const conCasa = [{ k: "c", s: base }, { k: "r", s: base + 240 * M, casa: 1 }, { k: "c", s: base + (240 + 11 * 60) * M }];
+const sinCasa = [{ k: "c", s: base }, { k: "r", s: base + 240 * M }, { k: "c", s: base + (240 + 11 * 60) * M }];
+const nowC = base + (240 + 11 * 60 + 60) * M, c1 = R.calcula(conCasa, nowC), c2 = R.calcula(sinCasa, nowC);
+ok(JSON.stringify([c1.descansos, c1.jd, c1.reducidos, c1.diario]) === JSON.stringify([c2.descansos, c2.jd, c2.reducidos, c2.diario]), "un descanso con la marca casa cuenta exactamente igual que uno sin ella");
+ok(R.calcula([{ k: "r", s: base, casa: 1 }], base + 12 * H).descansos[0].tipo === "diario", "12 h «librando» antiguo = descanso diario");
+ok(R.calcula([{ k: "r", s: base, casa: 1 }], base + 50 * H).semanal && !R.calcula([{ k: "r", s: base, casa: 1 }], base + 50 * H).semanal.reducido, "50 h «librando» antiguo = descanso semanal normal");
+
 console.log(mal ? mal + " FALLAN" : "TODO BIEN");
 process.exit(mal ? 1 : 0);

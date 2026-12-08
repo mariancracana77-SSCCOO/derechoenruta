@@ -806,7 +806,7 @@ window.RO_MAS = {
   "Para seguir, pulsa lo que haces: Conducción, Carga…": "Ca să continui, apasă ce faci: Conducción, Carga…",
   "Deshacer: no he parado": "Anulează: nu m-am oprit",
   "Parar: no estoy trabajando": "Oprește: nu lucrez",
-  "«Parar» deja ese rato sin apuntar: no cuenta como trabajo ni como descanso. Para descansar, toca «Me hago un descanso». Si libras, «Librando / en casa».": "«Parar» lasă acel timp nenotat: nu se numără nici ca muncă, nici ca odihnă. Ca să te odihnești, apasă «Me hago un descanso». Dacă ai liber, «Librando / en casa».",
+  "«Parar» deja ese rato sin apuntar: no cuenta como trabajo ni como descanso. Para descansar, tanto en ruta como en casa, toca «Me hago un descanso».": "«Parar» lasă acel timp nenotat: nu se numără nici ca muncă, nici ca odihnă. Ca să te odihnești, la drum sau acasă, apasă «Me hago un descanso».",
   "¿Paras ahora?": "Te oprești acum?",
   "Sí, parar": "Da, oprește",
   "Hora real en que empezaste": "Ora reală la care ai început",
