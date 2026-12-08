@@ -2757,3 +2757,20 @@ body.ar .ar-md-t { display: block; padding-right: 20px; }
 body.ar .ar-md-t .icono { position: absolute; top: 8px; right: 7px; }
 body.ar .ar-md-t span { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
 @media (max-width: 359px) { body.ar .ar-md-t { padding-right: 0; } }
+
+/* v315: aviso con «Deshacer» tras cada cambio del Registro, y tu día en colores */
+.rg-toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px; width: min(92vw, 520px); padding: 10px 10px 10px 16px; border-radius: 14px; background: #10151c; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font-size: 1.02rem; }
+.rg-toast span { flex: 1; }
+.rg-toast .btn { min-height: 44px; white-space: nowrap; }
+.rg-toast[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .rg-toast:not([hidden]) { animation: rgToast .25s cubic-bezier(.23, 1, .32, 1); } }
+@keyframes rgToast { from { opacity: 0; transform: translate(-50%, 12px); } }
+.rg-dia { margin: 10px 0 14px; }
+.rg-dia[hidden] { display: none; }
+.rg-dia-t { margin: 0 0 6px; font-size: .95rem; opacity: .85; }
+.rg-dia-pista { position: relative; height: 44px; border-radius: 12px; background: rgba(127, 137, 150, .16); overflow: hidden; }
+.rg-dia-b { position: absolute; top: 0; bottom: 0; min-width: 6px; padding: 0; border: 0; border-right: 2px solid rgba(255, 255, 255, .5); cursor: pointer; }
+.rg-dia-b:focus-visible { outline: 3px solid var(--act-c); outline-offset: -3px; }
+.rg-dia-b.rg-c { background: var(--act-c); } .rg-dia-b.rg-o { background: var(--act-o); } .rg-dia-b.rg-d { background: var(--act-d); } .rg-dia-b.rg-r { background: var(--act-r); }
+.rg-dia-ya { display: none; }
+.rg-dia-h { display: flex; justify-content: space-between; font-size: .85rem; opacity: .7; margin-top: 2px; }

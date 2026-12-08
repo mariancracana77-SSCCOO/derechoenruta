@@ -298,7 +298,22 @@
     if (st.deshacer) { st.pila = [...(st.pila || []), st.deshacer].slice(-PILA); }
     st.deshacer = { log: antes, que };
     pide = null;
-    guarda(); todo();
+    guarda(); todo(); aviso(que);
+  }
+  // v315 (Lorena: «le daba sin querer a algo»): tras cada cambio, abajo durante 10 s «Has empezado… · Deshacer», un toque y vuelve
+  let tAviso = 0;
+  function aviso(que) {
+    let t = document.getElementById("rg-toast");
+    if (!t) {
+      t = document.createElement("div"); t.id = "rg-toast"; t.className = "rg-toast"; t.setAttribute("role", "status"); t.hidden = true;
+      t.innerHTML = `<span></span><button type="button" class="btn">${esc(T("Deshacer"))}</button>`;
+      document.body.appendChild(t);
+      t.querySelector("button").addEventListener("click", () => { t.hidden = true; clearTimeout(tAviso); $("rg-deshacer").click(); });
+    }
+    const m = /^empezar (.+)$/.exec(que), k = m && Object.keys(K).find(x => K[x].n === m[1]);
+    t.querySelector("span").textContent = k ? T("Has empezado: {a}", { a: T(K[k].n) }) : T("Hecho: {a}", { a: T(que) });
+    t.querySelector("button").textContent = T("Deshacer");
+    t.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => { t.hidden = true; }, 10000);
   }
   // v264: tras deshacer, borrar o recuperar, la ruta se pone de acuerdo con la última actividad
   const sincroniza = () => { if (window.RegistroRuta && window.RegistroRuta.sincroniza) window.RegistroRuta.sincroniza(); };
@@ -490,7 +505,7 @@
       const x = g[i], ultimo = i === n - 1;
       h += `<li class="rg-fila"><span class="rg-fq">${ico(K[x.k].ic)}<span><b>${esc(T(K[x.k].n))}</b><small>${esc(dia(x.s))} · ${esc(hora(x.s))} → ${esc(ultimo ? T("ahora") : hora(x.e))}${x.m ? ` · <span class="rg-dudoso">${esc(T("hora corregida a mano"))}</span>` : ""}</small></span></span><span class="rg-fd">${esc(dur(x.e - x.s))}<button type="button" class="rg-x" data-borra="${i}" aria-label="${esc(T("Borrar este registro"))}">${ico("borrar")}</button></span>`;
       if (pide && pide.que === "uno" && pide.i === i) {
-        h += `<div class="rg-pregunta" role="alert"><p>${esc(T(i > 0 ? "¿Borrar este registro? Su tiempo pasa a la actividad de antes. Podrás deshacerlo." : "¿Borrar este registro? Podrás deshacerlo."))}</p><div class="rg-acc"><button type="button" class="btn rg-si" data-si-borra="${i}">${esc(T("Sí, borrar"))}</button><button type="button" class="btn sec" data-no>${esc(T("No"))}</button></div></div>`;
+        h += `<div class="rg-pregunta" role="alert"><p>${esc(T(i > 0 ? "¿Borrar este registro? Su tiempo pasa a la actividad de antes. Podrás deshacerlo." : "¿Borrar este registro? Podrás deshacerlo."))}</p><div class="rg-acc"><button type="button" class="btn rg-si" data-si-borra="${i}">${esc(T("Sí, borrar"))}</button><button type="button" class="btn sec" data-no>${esc(T("No"))}</button></div><p class="rg-ed-p"><label>${esc(T("O cambia la hora en que empezó:"))} <input type="time" class="rg-ed-h" value="${esc(hora(x.s))}"></label> <button type="button" class="btn sec" data-si-hora="${i}">${esc(T("Guardar la hora"))}</button></p><p class="msg" data-ed-msg aria-live="polite"></p></div>`;
       }
       h += "</li>";
     }
@@ -506,7 +521,29 @@
     $("rg-pdf").disabled = !st.log.length; $("rg-pdf-mandar").disabled = !st.log.length;
     $("rg-pide-todo").hidden = !(pide && pide.que === "todo");
   }
-  function todo() { botones(); reloj(); lista(); porDias(); pintaResumen(); }
+  function todo() { botones(); reloj(); barraDia(); lista(); porDias(); pintaResumen(); }
+  // v315 (Lorena: «poder verlo de manera más visual y borrar con más comodidad»): tu día de 0 a 24 h en colores.
+  // Tocas un trozo y sale su fila con «¿Borrar?» (con «Deshacer»).
+  function barraDia() {
+    let c = $("rg-hoyb");
+    if (!c) { c = document.createElement("div"); c.id = "rg-hoyb"; c.className = "rg-dia"; $("rg-ahora").insertAdjacentElement("afterend", c);
+      c.addEventListener("click", (e) => { const b = e.target.closest("[data-dia-i]"); if (!b) return; const i = +b.dataset.diaI, n = st.log.length;
+        if (n - i > verLista) verLista = n - i + 1; pide = { que: "uno", i }; lista(); const ap = $("rg-apuntado"); if (ap) ap.open = true;
+        const q = $("rg-lista").querySelector(".rg-pregunta"); if (q) { q.scrollIntoView({ block: "center" }); const si = q.querySelector("[data-si-borra]"); if (si) si.focus(); } }); }
+    const now = Date.now(), g = tramos(st.log, now);
+    // de lo primero de las últimas 16 h hasta ahora (mínimo 4 h), para que los trozos se puedan tocar bien
+    const desde = g.filter(x => x.k !== "x" && x.e > now - 16 * H).reduce((m, x) => Math.min(m, x.s), now);
+    const d0 = Math.max(now - 16 * H, Math.min(desde, now - 4 * H)), D = now - d0;
+    let h = "";
+    g.forEach((x, i) => {
+      if (x.k === "x") return;
+      const a = Math.max(x.s, d0), b = Math.min(x.e, now); if (b <= a) return;
+      const l = (a - d0) / D * 100, w = Math.max(.8, (b - a) / D * 100);
+      h += `<button type="button" class="rg-dia-b rg-${K[x.k].t}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-dia-i="${i}" aria-label="${esc(T(K[x.k].n) + " " + hora(x.s) + " " + dur(x.e - x.s) + ". " + T("Toca para borrar"))}"></button>`;
+    });
+    c.hidden = !h;
+    c.innerHTML = h ? `<p class="rg-dia-t">${esc(T("Tu jornada en colores. Toca un color para borrarlo o cambiar su hora."))}</p><div class="rg-dia-pista">${h}<i class="rg-dia-ya" style="left:${((now - d0) / D * 100).toFixed(2)}%"></i></div><div class="rg-dia-h"><span>${esc(hora(d0))}</span><span>${esc(hora(d0 + D / 2))}</span><span>${esc(T("ahora"))}</span></div>` : "";
+  }
 
   const pregunta = (k) => {
     const u = st.log[st.log.length - 1];
@@ -526,6 +563,16 @@
       const i = +si.dataset.siBorra;
       cambia("borrar un registro", () => { st.copia = { log: st.log.map(x => ({ ...x })), cuando: Date.now() }; st.log.splice(i, 1); }); sincroniza();
     } else if (b) { pide = { que: "uno", i: +b.dataset.borra }; lista(); }
+    else if (e.target.closest("[data-si-hora]")) {
+      // v315 (Lorena: «poder borrar y/o editar»): la hora nueva, el mismo día, entre la actividad de antes y la de después
+      const i = +e.target.closest("[data-si-hora]").dataset.siHora, x = st.log[i], q = e.target.closest(".rg-pregunta");
+      const v = (q.querySelector(".rg-ed-h").value || "").split(":"), d = new Date(x.s); d.setHours(+v[0], +v[1], 0, 0);
+      const t = d.getTime(), antes = i > 0 ? st.log[i - 1].s : -Infinity, despues = i < st.log.length - 1 ? st.log[i + 1].s : Date.now();
+      const m = q.querySelector("[data-ed-msg]");
+      if (!(v.length === 2 && Number.isFinite(t))) { m.textContent = T("Pon una hora."); return; }
+      if (t <= antes || t >= despues) { m.textContent = T("Esa hora se pisa con la actividad de antes o la de después. Pon una entre {a} y {b}.", { a: i > 0 ? hora(antes) : "—", b: hora(despues) }); return; }
+      cambia("cambiar la hora", () => { st.log[i] = { ...st.log[i], s: t, m: 1 }; }); sincroniza(); dispatchEvent(new Event("dr-sincro"));
+    }
     else if (e.target.closest("[data-no]")) { pide = null; lista(); }
     else if (e.target.closest("[data-ver-mas]")) { verLista += 40; lista(); }
   });
@@ -537,7 +584,8 @@
   $("rg-deshacer").addEventListener("click", () => {
     if (!st.deshacer) return;
     st.log = st.deshacer.log; st.deshacer = (st.pila && st.pila.length) ? st.pila.pop() : null; pide = null;
-    guarda(); todo(); sincroniza();
+    guarda(); todo(); sincroniza(); dispatchEvent(new Event("dr-sincro")); // v315: Inicio se entera
+    const ta = document.getElementById("rg-toast"); if (ta) ta.hidden = true;
   });
   $("rg-borra-todo").addEventListener("click", () => { pide = { que: "todo" }; lista(); $("rg-pide-todo").scrollIntoView({ block: "nearest" }); });
   $("rg-no-todo").addEventListener("click", () => { pide = null; lista(); });

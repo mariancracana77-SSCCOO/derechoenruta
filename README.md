@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 315
+- Registro, fase 2 (Lorena: «verlo de manera más visual… borrar con más comodidad… le daba sin querer»):
+  - Tras cada cambio sale abajo 10 s «Has empezado: Carga · Deshacer» (`#rg-toast`); un toque y vuelve como estaba (también avisa a Inicio).
+  - «Tu jornada en colores» bajo el reloj (`#rg-hoyb`): de lo primero de las últimas 16 h hasta ahora; tocas un color y se abre su fila con «¿Borrar?» o «cambia la hora en que empezó» (solo entre la actividad de antes y la de después; queda como «hora corregida a mano»).
+
 ## Versión 314
 - Registro y Mis descansos, fase 1 de «conexiones sin líos» (Lorena: «me pasé el día anulando jornada… me ponía que llevaba horas»):
   - Una actividad que se quedó abierta más de 10 h (un olvido) ya no abre sola una jornada al entrar en la app (antes 16 h; también en el registro automático).
