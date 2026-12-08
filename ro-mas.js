@@ -581,6 +581,7 @@ window.RO_MAS = {
   "Hora real en que empezaste: {a}": "Ora reală la care ai început: {a}",
   "REGISTRO MANUAL DE ACTIVIDADES": "ÎNREGISTRARE MANUALĂ A ACTIVITĂȚILOR",
   "Conducción de la jornada": "Conducerea din ziua de lucru",
+  "desde que apuntas ({d}): lo de antes no se sabe": "de când notezi ({d}): ce a fost înainte nu se știe",
   "No sustituye al registro oficial.": "Nu înlocuiește înregistrarea oficială.",
   "Mantén pulsado el texto para copiarlo.": "Ține apăsat textul ca să-l copiezi.",
   "Copiado. Ya puedes pegarlo en un mensaje.": "Copiat. Acum îl poți lipi într-un mesaj.",

@@ -107,5 +107,16 @@ ok(JSON.stringify([c1.descansos, c1.jd, c1.reducidos, c1.diario]) === JSON.strin
 ok(R.calcula([{ k: "r", s: base, casa: 1 }], base + 12 * H).descansos[0].tipo === "diario", "12 h «librando» antiguo = descanso diario");
 ok(R.calcula([{ k: "r", s: base, casa: 1 }], base + 50 * H).semanal && !R.calcula([{ k: "r", s: base, casa: 1 }], base + 50 * H).semanal.reducido, "50 h «librando» antiguo = descanso semanal normal");
 
+/* ---------- v325: semana y quincena sin todos los días apuntados: «desde que apuntas», no un «quedan» falso ---------- */
+const mie = new Date(2026, 11, 2, 8, 0).getTime();          // miércoles 2/12/2026: la semana empieza el lunes 30/11
+log = [{ k: "c", s: mie }]; c = R.calcula(log, mie + 2 * H);
+ok(c.semCompleta === false && c.dosCompletas === false, "primer apunte el miércoles: ni la semana ni las dos semanas están completas");
+log = [{ k: "c", s: new Date(2026, 10, 29, 23, 0).getTime() }]; c = R.calcula(log, lun + 2 * H);
+ok(c.semCompleta === true && c.dosCompletas === false, "primer apunte antes del lunes: la semana está completa, las dos semanas no");
+log = [{ k: "c", s: new Date(2026, 10, 22, 23, 0).getTime() }]; c = R.calcula(log, lun + 2 * H);
+ok(c.semCompleta === true && c.dosCompletas === true, "primer apunte antes del lunes anterior: las dos semanas completas");
+log = []; c = R.calcula(log, mie);
+ok(c.semCompleta === false, "registro vacío: nada completo");
+
 console.log(mal ? mal + " FALLAN" : "TODO BIEN");
 process.exit(mal ? 1 : 0);
