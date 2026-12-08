@@ -135,7 +135,8 @@
     else if (c.jd > tope - 15 * M) a.push({ n: "wa", x: "Te quedan menos de 15 minutos de conducción para el máximo de la jornada." });
     if (c.wk > 56 * H) a.push({ n: "er", x: "Más de 56 h de conducción esta semana." });
     if (c.dos > 90 * H) a.push({ n: "er", x: "Más de 90 h de conducción entre esta semana y la anterior." });
-    if (!c.enDescanso && !c.parado) {
+    // v323: sin ningún descanso apuntado antes no se sabe desde cuándo cuentan las 24 h: ni 13 h ni 15 h (nunca un dato inventado)
+    if (!c.enDescanso && !c.parado && c.jIniSeguro) {
       const desde = now - c.jIni;
       if (desde > 15 * H) a.push({ n: "er", x: "Llevas más de 15 h desde tu último descanso diario. El descanso diario (11 h, o 9 h reducido) tiene que caber dentro de las 24 h." });
       else if (desde > 13 * H) a.push({ n: "wa", x: "Llevas más de 13 h desde tu último descanso diario. Empieza pronto el descanso: 11 h (o 9 h reducido, como mucho tres veces entre descansos semanales)." });
@@ -453,8 +454,12 @@
       const u = log[log.length - 1];
       h += fila(T("Parado desde las {h}", { h: hora(u.s) }), dur(now - u.s), "", T("no cuenta como descanso"));
     } else {
-      h += fila(T("Desde el último descanso diario"), dur(now - c.jIni), "", dd.seguro ? T("desde {c}", { c: cuando(c.jIni, now) }) : T("dato dudoso: no hay ningún descanso diario apuntado antes; se cuenta desde el primer apunte"), !dd.seguro ? false : now - c.jIni > 15 * H)
-        + fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(dd.normalAntes, now) }), "", T("para hacer 11 h") + (dd.reducidoAntes ? " · " + T("o antes de {c} si es reducido de 9 h", { c: cuando(dd.reducidoAntes, now) }) : " · " + T("ya has hecho 3 reducidos: tiene que ser de 11 h")), now > (dd.reducidoAntes || dd.normalAntes));
+      // v323: sin ningún descanso diario apuntado antes no se sabe cuándo empezó la cuenta de las 24 h: «Sin datos», nunca una hora inventada
+      h += dd.seguro
+        ? fila(T("Desde el último descanso diario"), dur(now - c.jIni), "", T("desde {c}", { c: cuando(c.jIni, now) }), now - c.jIni > 15 * H)
+          + fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(dd.normalAntes, now) }), "", T("para hacer 11 h") + (dd.reducidoAntes ? " · " + T("o antes de {c} si es reducido de 9 h", { c: cuando(dd.reducidoAntes, now) }) : " · " + T("ya has hecho 3 reducidos: tiene que ser de 11 h")), now > (dd.reducidoAntes || dd.normalAntes))
+        : fila(T("Desde el último descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"))
+          + fila(T("Empieza el descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"));
     }
     h += fila(T("Descansos diarios reducidos"), String(c.reducidos), "3", T("desde el último descanso semanal"), c.reducidos > 3);
     if (c.semanal) {
@@ -474,7 +479,8 @@
       // Petición n.º 97 (el padre: «cálculos para todas las actividades»): también el descanso, sin abrir nada
       + (c.parado ? fila(T("Parado"), dur(now - log[log.length - 1].s), "", T("no cuenta como descanso"))
         : c.enDescanso && log.length ? fila(T("Descansando"), dur(now - log[log.length - 1].s), "", T("desde las {h}", { h: hora(log[log.length - 1].s) }))
-        : log.length ? fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(c.diario.normalAntes, now) }), "", T("para hacer 11 h"), c.diario.seguro && now > (c.diario.reducidoAntes || c.diario.normalAntes)) : "")
+        : log.length ? (c.diario.seguro ? fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(c.diario.normalAntes, now) }), "", T("para hacer 11 h"), now > (c.diario.reducidoAntes || c.diario.normalAntes))
+          : fila(T("Empieza el descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"))) : "")
       + `</div>`;
     return corto + `<details class="rg-todo"${abierto ? " open" : ""}><summary>${esc(T("Ver todos los tiempos y descansos"))}</summary><div class="rg-todo-dentro">${h}</div></details>`;
   }
@@ -952,8 +958,8 @@
       par(["Disponibilidad de la jornada", dur(c.jdisp), ASFALTO], ["Descansos diarios reducidos", c.reducidos + " / 3", c.reducidos > 3 ? ROJO : AZUL]);
       L.push(["", 4]);
       if (!c.enDescanso) {
-        L.push([T("Descanso diario: empezarlo antes del {d} a las {h} (11 h)", { d: dia(c.diario.normalAntes), h: hora(c.diario.normalAntes) }) + (c.diario.reducidoAntes ? T(", o antes del {d} a las {h} si es reducido (9 h)", { d: dia(c.diario.reducidoAntes), h: hora(c.diario.reducidoAntes) }) : "") + ".", 10, true, 0, AZUL]);
-        if (!c.diario.seguro) L.push([T("Dato dudoso: no hay ningún descanso diario apuntado antes; la jornada se cuenta desde el primer apunte."), 9, false, 0, NARANJA]);
+        if (c.diario.seguro) L.push([T("Descanso diario: empezarlo antes del {d} a las {h} (11 h)", { d: dia(c.diario.normalAntes), h: hora(c.diario.normalAntes) }) + (c.diario.reducidoAntes ? T(", o antes del {d} a las {h} si es reducido (9 h)", { d: dia(c.diario.reducidoAntes), h: hora(c.diario.reducidoAntes) }) : "") + ".", 10, true, 0, AZUL]);
+        else L.push([T("Descanso diario: sin datos. Apunta tu último descanso diario (o corrige la hora)."), 10, true, 0, NARANJA]);
       }
       L.push([c.semanalProx ? T("Descanso semanal: empezarlo antes del {d} a las {h} (seis periodos de 24 h desde el final del último).", { d: dia(c.semanalProx.antes), h: hora(c.semanalProx.antes) })
         : c.semanal ? T("Descanso semanal: en curso desde el {d} a las {h}.", { d: dia(c.semanal.s), h: hora(c.semanal.s) }) : T("Descanso semanal: sin datos (no hay ningún descanso de 24 h o más apuntado)."), 10, true, 0, AZUL], ["", 4]);

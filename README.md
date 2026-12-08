@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 323
+- Registro (arreglo de cuentas, orden de Lorena): si no hay ningún descanso diario apuntado antes, ya NO se inventa la hora de «Empieza el descanso diario antes de…». Sale «Sin datos: apunta tu último descanso diario (o corrige la hora)» en la fila corta, en «Ver todos los tiempos», sin rojo, y en el PDF. Los avisos de «más de 13 h» y «más de 15 h desde tu último descanso» solo salen cuando hay descanso o jornada apuntados. Con descanso apuntado todo sigue igual. Nada guardado cambia. Prueba fija nueva `pruebas/registro-calculos.cjs` (casos del Reglamento 561/2006: 11 h, 9 h reducido, 3 reducidos, partido 3+9, semanal 45 h y 24 h, seis períodos de 24 h, 56 h, 90 h, 4 h 30 con pausa 45 o 15+30 y «sin dato»): tiene que pasar siempre antes de publicar algo que toque el Registro.
+
 ## Versión 322
 - Mis incentivos (lo pidió Lorena): el día, la semana o el mes que se está mirando (Día, Semana, Mes, Km y Ajustes) destaca en una caja azul claro, más clara que la franja de pestañas, con borde suave; las flechas de antes y después son redondas con borde azul suave. Claro y oscuro. Solo estilo (`accion.css`, `body.ar #v-ganancias .gan-fecha` y `.gan-nav .btn-ic`), sin tocar datos.
 
