@@ -119,16 +119,28 @@
   });
 
   // ---------- Barra de abajo y «Volver» ----------
-  let prevVista = "", entraT = 0;
+  let prevVista = "", entraT = 0, pilaVolver = [];
   function marca() {
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
     const clave = BARRA.includes(v) ? v : "mas";
     document.querySelectorAll("#ar-nav [data-ar]").forEach(a => { const on = a.dataset.ar === clave; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     const g = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "");
     document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && g === a.dataset.arGrupo));
+    // v318 (Lorena: «alguna flecha para ir para atrás de donde estabas»): la flecha de arriba vuelve a la pantalla de la que
+    // venías (Inicio, Registro, Mi calendario…), no siempre a «Más». Se recuerda el camino solo mientras la app está abierta.
+    if (v !== prevVista) {
+      if (BARRA.includes(v)) pilaVolver = [];
+      else if (pilaVolver[pilaVolver.length - 1] === v) pilaVolver.pop();
+      else if (prevVista && prevVista !== v) pilaVolver = [...pilaVolver.filter(x => x !== v), prevVista].slice(-10);
+    }
     const vol = $("ar-volver"), dentro = !BARRA.includes(v);
     vol.hidden = !dentro;
-    if (dentro) vol.innerHTML = icono("izq", "p") + "Más";
+    if (dentro) {
+      const a = pilaVolver[pilaVolver.length - 1] || "mas", NOM = { inicio: "Inicio", descansos: "Descansos", ganancias: "Incentivos", aparcar: "Aparcar", mas: "Más" };
+      const h = document.querySelector("#v-" + a + " h1"), t = (h && h.textContent || "").replace(/\s+/g, " ").trim();
+      const nom = NOM[a] ? tr(NOM[a]) : t && t.length <= 26 ? t : tr("Volver");
+      vol.setAttribute("href", "#" + a); vol.innerHTML = icono("izq", "p") + esc(nom); vol.setAttribute("aria-label", tr("Volver a {sitio}", { sitio: nom }));
+    }
     if (v === "inicio") { if (prevVista !== "inicio") { document.body.classList.add("ar-entra"); clearTimeout(entraT); entraT = setTimeout(() => document.body.classList.remove("ar-entra"), 1600); } pintaInicio(); }
     prevVista = v;
     if (v === "descansos") pintaDescEscena();
@@ -342,10 +354,11 @@
     const ro = typeof miIdioma === "function" && miIdioma() === "ro", loc = ro ? "ro-RO" : "es-ES";
     const eu = (n) => n.toLocaleString(loc, { style: "currency", currency: "EUR" });
     // conducido en la jornada y lo último apuntado (Registro del conductor, también el automático si está encendido)
-    let cond = 0, u = null; const RC = window.RegistroCuentas;
+    let cond = 0, u = null, uMan = null; const RC = window.RegistroCuentas;
     { const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto"), de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && x.k && Number.isFinite(x.s)) : [];
       const log = de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
       u = log[log.length - 1] || null;
+      const man = de(reg); uMan = man[man.length - 1] || null;
       if (RC && log.length) try { cond = RC.calcula(log.filter(x => RC.K[x.k]), Date.now()).jd || 0; } catch (_) { cond = 0; } }
     const x = descanso(), g = typeof window.GananciasSemana === "function" ? window.GananciasSemana() : null, dh = g && g.dias ? g.dias.find(d => d.hoy) : null;
     const ganHoy = dh ? dh.v + (g.kmHoy ? numDe(g.kmHoyEur) : 0) : 0;
@@ -373,7 +386,8 @@
     let olv = null;
     // v316: si lo último lleva demasiado sin cambiar (mismo criterio que el Registro), la pantallita pregunta y lleva allí
     { const OLV = { c: 5 * H, ca: 8 * H, de: 8 * H, o: 8 * H, d: 8 * H }; let sigue = 0; try { sigue = +localStorage.getItem("ccoo-registro-sigue") || 0; } catch (_) { /* */ }
-      if (u && OLV[u.k] && Date.now() - u.s > OLV[u.k] && sigue !== u.s && ["conduce", "carga", "descarga", "espera"].includes(est)) {
+      // solo lo apuntado a mano (lo mismo que mira el Registro), para que allí salga la misma pregunta
+      if (u && uMan && u === uMan && OLV[u.k] && Date.now() - u.s > OLV[u.k] && sigue !== u.s && ["conduce", "carga", "descarga", "espera"].includes(est)) {
         olv = { a: tr("¿Sigues trabajando?"), b: tr("Llevas {tiempo} sin cambiar. Toca para revisarlo", { tiempo: largo(Date.now() - u.s) }) }; } }
     const testigos = est === "conduce" ? (luz === "dia" ? [] : ["luces"]) : est === "carga" || est === "descarga" ? ["rot", "p"] : est === "gasolinera" ? (pausa != null ? ["cafe", "p"] : ["p"]) : ["p"];
     const arranca = !cabPintada || document.body.classList.contains("ar-entra");

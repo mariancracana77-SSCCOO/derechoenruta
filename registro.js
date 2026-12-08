@@ -372,6 +372,8 @@
     e.detail.hecho = true;
     sincroniza(); dispatchEvent(new Event("dr-sincro"));
   });
+  // v318: si empiezas otra jornada, el «Deshacer» de la anterior ya no vale (no pisaría lo nuevo)
+  addEventListener("dr-empieza-jornada", () => { if (alDeshacer) { alDeshacer = null; const t = document.getElementById("rg-toast"); if (t) t.hidden = true; } });
   addEventListener("dr-empieza-jornada", (e) => {
     const u = st.log[st.log.length - 1];
     if (!u || TRABAJO[u.k]) return; // sin Registro usado, no se apunta nada; si ya trabajas, ya está
@@ -540,8 +542,10 @@
         const u = st.log[st.log.length - 1]; if (!u) return;
         if (e.target.closest("[data-sigo]")) { try { localStorage.setItem("ccoo-registro-sigue", String(u.s)); } catch (_) { /* */ } olvido(); dispatchEvent(new Event("dr-sincro")); }
         if (e.target.closest("[data-pare]")) {
-          const v = (c.querySelector("input").value || "").split(":"), d = new Date(); d.setHours(+v[0], +v[1], 0, 0);
-          let t = d.getTime(); if (t > Date.now()) t -= 24 * H;
+          const v = (c.querySelector("input").value || "").split(":"), d = new Date(u.s); d.setHours(+v[0], +v[1], 0, 0);
+          // la primera vez que es esa hora después de empezar (aunque fuera hace más de un día)
+          let t = d.getTime(); while (Number.isFinite(t) && t <= u.s) t += 24 * H;
+          if (t > Date.now()) t = NaN;
           const m = c.querySelector("[data-ol-msg]");
           if (!(v.length === 2 && Number.isFinite(t)) || t <= u.s) { m.textContent = T("Pon una hora después de las {a}.", { a: hora(u.s) }); return; }
           cambia("empezar " + K.r.n, () => st.log.push({ k: "r", s: t })); sincroniza();

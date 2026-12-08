@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 318
+- «Me he perdido» y la guía visual, al día con lo nuevo: en Inicio, la pantallita de «Mi día» (qué haces, el cielo según la hora y «¿Sigues trabajando?»); en el Registro, la jornada en colores, «Deshacer» abajo y «¿Sigues con…?»; en Descansos, «Deshacer» al terminar o anular la jornada. En los 6 idiomas de la guía y en rumano.
+- La flecha de arriba vuelve a la pantalla de la que venías (por ejemplo, de Mi calendario al Registro y de ahí a Inicio), no siempre a «Más».
+- Arreglos de la revisión: «No, paré a las…» pone bien el día aunque la actividad lleve más de un día abierta; Inicio solo pregunta «¿Sigues trabajando?» por lo apuntado a mano (lo mismo que mira el Registro); y al empezar otra jornada, el «Deshacer» de la anterior desaparece.
+
 ## Versión 317
 - Mis descansos: al anular o terminar la jornada sale abajo «Deshacer» durante 10 segundos, igual que en el Registro. Deja la jornada como estaba y, si el Registro cambió por eso, también lo devuelve.
 
