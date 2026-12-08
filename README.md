@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 322
+- Mis incentivos (lo pidió Lorena): el día, la semana o el mes que se está mirando (Día, Semana, Mes, Km y Ajustes) destaca en una caja azul claro, más clara que la franja de pestañas, con borde suave; las flechas de antes y después son redondas con borde azul suave. Claro y oscuro. Solo estilo (`accion.css`, `body.ar #v-ganancias .gan-fecha` y `.gan-nav .btn-ic`), sin tocar datos.
+
 ## Versión 321
 - Mis incentivos (petición n.º 81 del padre): la fila de pestañas Día · Semana · Mes · Km · Ajustes es una franja azul (el azul de Mis incentivos) con letras e iconos en blanco; la pestaña elegida lleva un subrayado blanco grueso en vez del naranja. Claro y oscuro. Solo estilo (`accion.css`, `body.ar #v-ganancias > .desc-tabs`), sin tocar datos.
 

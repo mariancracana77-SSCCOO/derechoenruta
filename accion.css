@@ -2794,3 +2794,12 @@ body.ar #v-ganancias > .desc-tabs button.activa,
 :root[data-theme="dark"] body.ar #v-ganancias > .desc-tabs button.activa { color: #fff; opacity: 1; border-bottom: 4px solid #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-ganancias > .desc-tabs button.activa { color: #fff; opacity: 1; border-bottom: 4px solid #fff; } }
 body.ar #v-ganancias > .desc-tabs button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+/* Lo pidió Lorena (08/12/2026): que destaque el día, la semana o el mes que se mira en Mis incentivos.
+   Caja azul claro (más clara que la franja de pestañas) con borde suave y flechas redondas. Solo estilo. */
+body.ar #v-ganancias .gan-fecha { background: linear-gradient(180deg, #e6f1fd, #cfe3f9); color: #0b2f57; border: 1px solid #b4d2f2; border-radius: 14px; }
+body.ar #v-ganancias .gan-fecha small, body.ar #v-ganancias .gan-fecha .gan-sem-n { color: #24507f; }
+body.ar #v-ganancias .gan-nav .btn-ic { border: 1px solid #b4d2f2; border-radius: 50%; background: var(--card); color: #2a6fb8; }
+:root[data-theme="dark"] body.ar #v-ganancias .gan-nav .btn-ic { border-color: #3d5f86; color: #9cc8f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-ganancias .gan-nav .btn-ic { border-color: #3d5f86; color: #9cc8f5; } }
+body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outline-offset: 3px; }
