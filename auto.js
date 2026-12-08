@@ -53,7 +53,7 @@
   const TRABAJA = { c: 1, ca: 1, de: 1, o: 1, d: 1 };
   function avisaJornada() {
     const u = ult();
-    if (st.on && !st.pausa && u && TRABAJA[u.k] && Date.now() - u.s < 16 * 3600000) {
+    if (st.on && !st.pausa && u && TRABAJA[u.k] && Date.now() - u.s < 10 * 3600000) {
       const ini = [...st.marcas].reverse().find(m => m.que === "inicio");
       dispatchEvent(new CustomEvent("dr-trabajo", { detail: { k: u.k, s: u.s, ini: ini && ini.t <= u.s ? ini.t : u.s } }));
     }

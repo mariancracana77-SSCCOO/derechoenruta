@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 314
+- Registro y Mis descansos, fase 1 de «conexiones sin líos» (Lorena: «me pasé el día anulando jornada… me ponía que llevaba horas»):
+  - Una actividad que se quedó abierta más de 10 h (un olvido) ya no abre sola una jornada al entrar en la app (antes 16 h; también en el registro automático).
+  - Al empezar algo, la jornada no cuenta hacia atrás por encima de una actividad de más de 10 h, ni desde antes de una jornada que anulaste.
+  - «Anular esta jornada» en Mis descansos también quita del Registro lo apuntado desde que empezó (se puede deshacer en el Registro), así Inicio deja de contar horas.
+
 ## Versión 313
 - Cabina: el coche que viene de frente ya se ve como un coche (carrocería roja y parabrisas de día; de noche, solo los faros). Lo dijo Lorena: «es un cuadrado».
 

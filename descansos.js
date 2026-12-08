@@ -397,7 +397,10 @@
     if ($("desc-hoy-partido")) $("desc-hoy-partido").onchange = () => { h.partido = $("desc-hoy-partido").checked; guarda(); };
     // v307 (Lorena: «quité la jornada y sigue en movimiento»): al anularla se recuerda cuándo (clave nueva «ccoo-jornada-anulada»),
     // para que el Registro no la vuelva a abrir sola con una actividad de antes, y el camión de Inicio se para.
-    $("desc-cancela").onclick = () => { if (!confirm(T("¿Anular la jornada de hoy? No se apuntará."))) return; DATOS.hoy = null; guarda();
+    // v314 (Lorena: «me pasé el día anulando jornada»): el Registro también quita lo apuntado desde que empezó esta jornada
+    // (con «Deshacer» allí), para que Inicio y el Registro no sigan contando horas que no has hecho.
+    $("desc-cancela").onclick = () => { if (!confirm(T("¿Anular la jornada de hoy? No se apuntará."))) return; const iniAnula = h.ini; DATOS.hoy = null; guarda();
+      dispatchEvent(new CustomEvent("dr-anula-jornada", { detail: { ini: iniAnula } }));
       try { localStorage.setItem("ccoo-jornada-anulada", String(Date.now())); } catch (_) { /* sin almacenamiento */ }
       pinta(); dispatchEvent(new Event("dr-sincro")); };
   }
@@ -1034,7 +1037,8 @@
     let anulada = 0; try { anulada = +localStorage.getItem("ccoo-jornada-anulada") || 0; } catch (_) { /* */ }
     if (anulada >= t.s) return; // v307: la anulaste tú después de empezar esa actividad
     let ini = Number.isFinite(t.ini) ? t.ini : t.s;
-    if (ini < finUlt) ini = t.s; // tras cerrar una jornada, la nueva empieza con la actividad, no con el fin de la anterior
+    if (ini < finUlt) ini = t.s;
+    if (ini < anulada) ini = t.s; // v314 (Lorena: «me ponía que llevaba horas»): nunca desde antes de una jornada que anulaste // tras cerrar una jornada, la nueva empieza con la actividad, no con el fin de la anterior
     if (Date.now() - ini > 24 * H) ini = t.s;
     if (Date.now() - ini > 24 * H || ini > Date.now() + MIN) return;
     DATOS.hoy = { ini, doble: !!DATOS.doble, partido: false }; guarda();

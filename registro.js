@@ -321,6 +321,8 @@
     if (i < 0 || !TRABAJO[L[i].k]) return null;
     let ini = L[i].s;
     for (let j = i - 1; j >= 0; j--) {
+      // v314: una actividad de más de 10 h sin tocar nada es un olvido (no la jornada de hoy): no se cuenta hacia atrás
+      if (L[j + 1].s - L[j].s > 10 * H) break;
       if (TRABAJO[L[j].k]) { ini = L[j].s; continue; }
       if (L[j + 1].s - L[j].s < 3 * H && j > 0 && TRABAJO[L[j - 1].k]) continue;
       break;
@@ -329,7 +331,8 @@
   }
   function avisaJornada() {
     const t = inicioTrabajo();
-    if (t && Date.now() - t.s < 16 * H) dispatchEvent(new CustomEvent("dr-trabajo", { detail: t }));
+    // v314: una actividad abierta hace más de 10 h es un olvido: no abre una jornada sola (antes 16 h)
+    if (t && Date.now() - t.s < 10 * H) dispatchEvent(new CustomEvent("dr-trabajo", { detail: t }));
     dispatchEvent(new Event("dr-sincro"));
   }
   addEventListener("dr-fin-jornada", (e) => {
@@ -339,6 +342,13 @@
     cambia("empezar " + K.r.n, () => st.log.push({ k: "r", s: t }));
     if (window.RegistroRuta) window.RegistroRuta.actividad("r");
     dispatchEvent(new Event("dr-sincro"));
+  });
+  // v314: «Anular esta jornada» en Mis descansos quita aquí lo apuntado desde que empezó (se puede deshacer aquí)
+  addEventListener("dr-anula-jornada", (e) => {
+    const ini = +(e.detail && e.detail.ini); if (!Number.isFinite(ini)) return;
+    if (!st.log.some(x => x.s >= ini)) return;
+    cambia("anular la jornada", () => { st.log = st.log.filter(x => x.s < ini); });
+    sincroniza(); dispatchEvent(new Event("dr-sincro"));
   });
   addEventListener("dr-empieza-jornada", (e) => {
     const u = st.log[st.log.length - 1];
