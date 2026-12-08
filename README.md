@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 321
+- Mis incentivos (petición n.º 81 del padre): la fila de pestañas Día · Semana · Mes · Km · Ajustes es una franja azul (el azul de Mis incentivos) con letras e iconos en blanco; la pestaña elegida lleva un subrayado blanco grueso en vez del naranja. Claro y oscuro. Solo estilo (`accion.css`, `body.ar #v-ganancias > .desc-tabs`), sin tocar datos.
+
 ## Versión 320
 - Registro: botón nuevo «Librando / en casa», debajo de «Me hago un descanso». Apunta Descanso (para el tacógrafo y las cuentas es descanso, con la marca nueva `casa` solo en lo que se apunte desde ahora) y, si había jornada en Mis descansos, la cierra a esa hora. «Deshacer» vuelve las dos cosas. En la lista sale como «Librando (en casa)».
 - Mi día y la animación de Mis descansos: librando, en casa (o día libre / vacaciones en Mi calendario y sin jornada), el camión está aparcado delante de casa y apagado: salpicadero apagado, sin testigos ni «zzz». La pantallita dice «Librando, en casa».

@@ -2786,3 +2786,11 @@ body.ar .ar-md-t span { hyphens: none; -webkit-hyphens: none; overflow-wrap: nor
 .esc-noche .esc-casa { background: #2a3344; }
 .esc-casa-v { position: absolute; left: 14px; top: 20px; width: 12px; height: 10px; background: #5d7d9c; border-radius: 1px; }
 .esc-noche .esc-casa-v { background: #ffcf8a; box-shadow: 0 0 8px #ffcf8a; }
+/* Petición n.º 81 (padre, 08/12/2026): en Mis incentivos, la fila de pestañas Día · Semana · Mes · Km · Ajustes en una franja azul
+   (el azul de Mis incentivos), letras e iconos en blanco y la elegida con subrayado blanco grueso. Claro y oscuro. */
+body.ar #v-ganancias > .desc-tabs { background: var(--c-inc); border: 0; border-radius: 14px; padding: 4px 4px 0; overflow: hidden; }
+body.ar #v-ganancias > .desc-tabs button, body.ar #v-ganancias > .desc-tabs button:not(.activa) { color: #fff; opacity: .85; }
+body.ar #v-ganancias > .desc-tabs button.activa,
+:root[data-theme="dark"] body.ar #v-ganancias > .desc-tabs button.activa { color: #fff; opacity: 1; border-bottom: 4px solid #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-ganancias > .desc-tabs button.activa { color: #fff; opacity: 1; border-bottom: 4px solid #fff; } }
+body.ar #v-ganancias > .desc-tabs button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
