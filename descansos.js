@@ -1043,6 +1043,23 @@
   // v305 (Lorena: «si le di a conducción, que no ponga "Empieza mi jornada"»): si el Registro dice que trabajas y no hay jornada
   // en marcha, se empieza aquí desde que empezaste a trabajar (como si pulsaras «Empiezo la jornada» a esa hora). No se hace si
   // ya terminaste una jornada después de empezar esa actividad (así no vuelve a abrir una que cerraste tú).
+  // v319: el Registro cambió la hora de la actividad con la que empezó la jornada de hoy: aquí, la misma hora
+  addEventListener("dr-cambia-hora", (e) => {
+    const x = e.detail || {}; if (!Number.isFinite(x.de) || !Number.isFinite(x.a)) return;
+    MOVIL.al(); DATOS = lee();
+    if (!DATOS.hoy || Math.abs(DATOS.hoy.ini - x.de) > MIN) return;
+    DATOS.hoy.ini = x.a; guarda(); pinta(); x.hecho = true;
+  });
+  // v319: en el Registro dijiste «No, paré a las…»: la jornada abierta se cierra a esa hora (con «Deshacer» allí)
+  addEventListener("dr-registro-para", (e) => {
+    const x = e.detail || {}; if (!Number.isFinite(x.t)) return;
+    MOVIL.al(); DATOS = lee();
+    const h = DATOS.hoy; if (!h || x.t <= h.ini) return;
+    const antesHoy = { ...h }, id = x.t - h.ini >= 10 * MIN ? Date.now().toString(36) : null;
+    if (id) DATOS.jornadas.push({ id, ini: h.ini, fin: x.t, doble: !!h.doble, partido: !!h.partido, ferry: false });
+    DATOS.hoy = null; guarda(); pinta();
+    x.deshaz = () => { MOVIL.al(); DATOS = lee(); if (id) DATOS.jornadas = DATOS.jornadas.filter(j => j.id !== id); DATOS.hoy = antesHoy; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); };
+  });
   addEventListener("dr-trabajo", (e) => {
     const t = e.detail || {}; if (!Number.isFinite(t.s)) return;
     MOVIL.al(); DATOS = lee();

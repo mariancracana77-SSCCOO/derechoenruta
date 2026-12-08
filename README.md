@@ -77,6 +77,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 319
+- Registro y Mis descansos, más unidos: si cambias en el Registro la hora de la actividad con la que empezó la jornada, en Mis descansos también cambia. Y «No, paré a las…» cierra la jornada de Mis descansos a esa hora. En los dos casos, «Deshacer» vuelve las dos cosas.
+- Guía y «Me he perdido»: el «Deshacer» de Descansos dice que dura 10 segundos.
+- Rumano: los avisos de «Hecho: …» del Registro.
+- `manifest.json`: la app instalada abre en `./` (en derechoenruta.app, `index.html` redirige a `/`). El manifest cambia, así que el móvil vuelve a mirarlo al abrir la app y pone el nombre y el icono nuevos sin reinstalar (Android; en iPhone no se puede sin volver a añadirla).
+
 ## Versión 318
 - «Me he perdido» y la guía visual, al día con lo nuevo: en Inicio, la pantallita de «Mi día» (qué haces, el cielo según la hora y «¿Sigues trabajando?»); en el Registro, la jornada en colores, «Deshacer» abajo y «¿Sigues con…?»; en Descansos, «Deshacer» al terminar o anular la jornada. En los 6 idiomas de la guía y en rumano.
 - La flecha de arriba vuelve a la pantalla de la que venías (por ejemplo, de Mi calendario al Registro y de ahí a Inicio), no siempre a «Más».

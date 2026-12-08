@@ -557,7 +557,7 @@ window.RO_MAS = {
   "hora corregida a mano": "oră corectată manual",
   "Borrar este registro": "Șterge această înregistrare",
   "Aún no hay registros.": "Încă nu există înregistrări.",
-  "Jornada anulada": "Tură anulată", "Jornada apuntada": "Tură notată", "Jornada terminada sin apuntar": "Tură încheiată fără să fie notată", "Deshacer": "Anulează",
+  "Jornada anulada": "Tură anulată", "Jornada apuntada": "Tură notată", "Jornada terminada sin apuntar": "Tură încheiată fără să fie notată", "Descanso apuntado y jornada cerrada a las {a}": "Odihnă notată și tură închisă la {a}", "cambiar la hora": "schimbarea orei", "anular la jornada": "anularea turei", "borrar todo": "ștergerea a tot", "borrar un registro": "ștergerea unei înregistrări", "corregir la hora": "corectarea orei", "recuperar de un archivo": "recuperarea dintr-un fișier", "recuperar lo borrado": "recuperarea celor șterse", "Deshacer": "Anulează",
   "¿Sigues con {a}?": "Continui cu {a}?",
   "Lo apuntaste a las {a} y llevas {b} sin cambiar.": "Ai notat-o la {a} și de {b} nu ai schimbat nimic.",
   "Sí, sigo": "Da, continui",

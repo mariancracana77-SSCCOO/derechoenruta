@@ -549,6 +549,9 @@
           const m = c.querySelector("[data-ol-msg]");
           if (!(v.length === 2 && Number.isFinite(t)) || t <= u.s) { m.textContent = T("Pon una hora después de las {a}.", { a: hora(u.s) }); return; }
           cambia("empezar " + K.r.n, () => st.log.push({ k: "r", s: t })); sincroniza();
+          // v319: si paraste, la jornada de Mis descansos se cierra a esa hora (y «Deshacer» la vuelve a abrir)
+          const det = { t }; dispatchEvent(new CustomEvent("dr-registro-para", { detail: det }));
+          if (det.deshaz) aviso(T("Descanso apuntado y jornada cerrada a las {a}", { a: hora(t) }), () => { $("rg-deshacer").click(); det.deshaz(); });
           if (window.RegistroRuta) window.RegistroRuta.actividad("r");
           dispatchEvent(new Event("dr-sincro"));
         }
@@ -609,7 +612,11 @@
       const m = q.querySelector("[data-ed-msg]");
       if (!(v.length === 2 && Number.isFinite(t))) { m.textContent = T("Pon una hora."); return; }
       if (t <= antes || t >= despues) { m.textContent = T("Esa hora se pisa con la actividad de antes o la de después. Pon una entre {a} y {b}.", { a: i > 0 ? hora(antes) : "—", b: hora(despues) }); return; }
-      cambia("cambiar la hora", () => { st.log[i] = { ...st.log[i], s: t, m: 1 }; }); sincroniza(); dispatchEvent(new Event("dr-sincro"));
+      cambia("cambiar la hora", () => { st.log[i] = { ...st.log[i], s: t, m: 1 }; }); sincroniza();
+      // v319: si con esa actividad empezó la jornada de Mis descansos, allí también cambia la hora (y «Deshacer» vuelve las dos)
+      const det = { de: x.s, a: t }; dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: det }));
+      if (det.hecho) aviso(T("Hecho: {a}", { a: T("cambiar la hora") }), () => { $("rg-deshacer").click(); dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: t, a: x.s } })); });
+      dispatchEvent(new Event("dr-sincro"));
     }
     else if (e.target.closest("[data-no]")) { pide = null; lista(); }
     else if (e.target.closest("[data-ver-mas]")) { verLista += 40; lista(); }
