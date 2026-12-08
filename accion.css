@@ -1267,6 +1267,10 @@ body.ar #desc-estado .desc-cuenta-num { font-size: clamp(2.5rem, 12vw, 3.5rem); 
 #v-registro .rg-b:active { transform: scale(.97); }
 @media (prefers-reduced-motion: no-preference) { #v-registro .rg-b { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); } }
 #v-registro .rg-rapido-b.rg-r { background: var(--act-r); border-radius: 16px; }
+/* v320: «Librando / en casa», debajo del descanso: gris pizarra (el camión apagado), más bajo para que no compita */
+#v-registro .rg-rapido { display: grid; gap: 10px; }
+#v-registro .rg-rapido-b.rg-casa { background: #3d4654; color: #fff; border-radius: 16px; min-height: 56px; font-size: 1em; }
+#v-registro .rg-rapido-b.rg-casa.on { outline: 3px solid #fff; outline-offset: -6px; }
 #v-registro .rg-bs.rg-c { background: var(--act-c); } #v-registro .rg-bs.rg-o { background: var(--act-o); }
 #v-registro .rg-bs.rg-d { background: var(--act-d); } #v-registro .rg-bs.rg-r { background: var(--act-r); }
 #v-registro .rg-b.rg-o:not(.on) .icono { color: color-mix(in srgb, var(--act-o) 50%, var(--ink)); }
@@ -2774,3 +2778,11 @@ body.ar .ar-md-t span { hyphens: none; -webkit-hyphens: none; overflow-wrap: nor
 .rg-dia-b.rg-c { background: var(--act-c); } .rg-dia-b.rg-o { background: var(--act-o); } .rg-dia-b.rg-d { background: var(--act-d); } .rg-dia-b.rg-r { background: var(--act-r); }
 .rg-dia-ya { display: none; }
 .rg-dia-h { display: flex; justify-content: space-between; font-size: .85rem; opacity: .7; margin-top: 2px; }
+
+/* v320: librando / en casa: el camión aparcado delante de casa, todo apagado (sin luces ni «zzz») */
+.esc-m-casa .esc-camion { left: 24px; }
+.esc-apagado { filter: saturate(.25) brightness(.5); }
+.esc-casa { position: absolute; right: 14%; bottom: 22px; width: 54px; height: 40px; background: #e6d8c2; clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%); }
+.esc-noche .esc-casa { background: #2a3344; }
+.esc-casa-v { position: absolute; left: 14px; top: 20px; width: 12px; height: 10px; background: #5d7d9c; border-radius: 1px; }
+.esc-noche .esc-casa-v { background: #ffcf8a; box-shadow: 0 0 8px #ffcf8a; }

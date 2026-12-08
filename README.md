@@ -77,6 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 320
+- Registro: botón nuevo «Librando / en casa», debajo de «Me hago un descanso». Apunta Descanso (para el tacógrafo y las cuentas es descanso, con la marca nueva `casa` solo en lo que se apunte desde ahora) y, si había jornada en Mis descansos, la cierra a esa hora. «Deshacer» vuelve las dos cosas. En la lista sale como «Librando (en casa)».
+- Mi día y la animación de Mis descansos: librando, en casa (o día libre / vacaciones en Mi calendario y sin jornada), el camión está aparcado delante de casa y apagado: salpicadero apagado, sin testigos ni «zzz». La pantallita dice «Librando, en casa».
+- Registro: el texto bajo «Parar» decía «El tiempo parado no cuenta. Si libras, apúntalo como Descanso». Ahora dice la verdad: «Parar» deja ese rato sin apuntar (ni trabajo ni descanso); para descansar, «Me hago un descanso»; si libras, «Librando / en casa».
+
 ## Versión 319
 - Registro y Mis descansos, más unidos: si cambias en el Registro la hora de la actividad con la que empezó la jornada, en Mis descansos también cambia. Y «No, paré a las…» cierra la jornada de Mis descansos a esa hora. En los dos casos, «Deshacer» vuelve las dos cosas.
 - Guía y «Me he perdido»: el «Deshacer» de Descansos dice que dura 10 segundos.

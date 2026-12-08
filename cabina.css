@@ -260,3 +260,18 @@ body:not([data-vista="inicio"]) .cb-cab *, body:not([data-vista="inicio"]) .cb-c
 .cb-cab .cb-r-pie { margin-top: 3px; }
 .cb-cab .cb-lcd, .cb-cab .cb-lcd-t b { color: #f3eaff; } .cb-cab .cb-lcd-t span { color: #cdb9ef; }
 .cb-cab .cb-reloj, .cb-cab .cb-reloj:hover { color: inherit; text-decoration: none; }
+
+/* v320 (Lorena: «librando / en casa: el camión todo apagado»): aparcado delante de casa, salpicadero apagado, sin testigos */
+.cb-cab[data-modo="casa"] { --amb: #5d6675; }
+.cb-cab[data-modo="casa"] .cb-esc-casa { opacity: 1; }
+.cb-cab[data-modo="casa"] .cb-relojes, .cb-cab[data-modo="casa"] .cb-testigos { filter: brightness(.32) grayscale(1); }
+.cbk-cielo { fill: #0b1426; } .cbk-suelo { fill: #141b27; } .cbk-casa { fill: #1d2534; } .cbk-tejado { fill: #2a2f3d; }
+.cbk-ventana { fill: #ffcf8a; } .cbk-puerta { fill: #2b3445; } .cbk-estrellas { fill: #dfe8ff; }
+.cbk-valla { fill: none; stroke: #2a3242; stroke-width: 3; stroke-linecap: round; } .cbk-arbol { fill: #18202c; stroke: #18202c; stroke-width: 4; stroke-linecap: round; }
+.cb-cab[data-luz="dia"] .cbk-cielo { fill: #8fc0e8; } .cb-cab[data-luz="dia"] .cbk-suelo { fill: #6f8f5a; } .cb-cab[data-luz="dia"] .cbk-casa { fill: #e6d8c2; }
+.cb-cab[data-luz="dia"] .cbk-tejado { fill: #9a4a3a; } .cb-cab[data-luz="dia"] .cbk-ventana { fill: #5d7d9c; } .cb-cab[data-luz="dia"] .cbk-puerta { fill: #6b4a35; }
+.cb-cab[data-luz="dia"] .cbk-estrellas { display: none; } .cb-cab[data-luz="dia"] .cbk-valla { stroke: #f4efe6; } .cb-cab[data-luz="dia"] .cbk-arbol { fill: #3f6b3a; stroke: #5a4632; }
+.cb-cab[data-luz="alba"] .cbk-cielo { fill: #6f6a8c; } .cb-cab[data-luz="tarde"] .cbk-cielo { fill: #b5786f; }
+.cb-cab[data-luz="alba"] .cbk-suelo, .cb-cab[data-luz="tarde"] .cbk-suelo { fill: #3a3544; }
+.cb-cab[data-luz="alba"] .cbk-casa, .cb-cab[data-luz="tarde"] .cbk-casa { fill: #4a4150; }
+.cb-cab[data-luz="alba"] .cbk-estrellas, .cb-cab[data-luz="tarde"] .cbk-estrellas { display: none; }

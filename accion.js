@@ -276,6 +276,11 @@
     const u = log[log.length - 1];
     // v307 (Lorena: «quité la jornada y sigue en movimiento… que no haya líos de conexiones entre herramientas»): manda la jornada
     // de Mis descansos. Sin jornada en marcha el camión está parado (de noche durmiendo, de día en la gasolinera), diga lo que diga el Registro.
+    // v320: librando o en casa (botón del Registro, o día libre / vacaciones en Mi calendario) y sin jornada: aparcado y apagado
+    if (!descanso()) {
+      if (u && u.k === "r" && u.casa && Date.now() - u.s < 72 * H) return "casa";
+      try { const cal = typeof window.MiCalendarioHoy === "function" ? window.MiCalendarioHoy() : null; if (cal && (cal.libre || cal.vac)) return "casa"; } catch (_) { /* */ }
+    }
     if (!descanso()) return NOCHE() ? "duerme" : "gasolinera";
     if (u && Date.now() - u.s < 16 * H) {
       if (u.k === "c") return "conduce";
@@ -298,6 +303,7 @@
     if (modo === "gasolinera") return `<span class="esc esc-noche esc-m-gas" aria-hidden="true"><span class="esc-estrellas"></span>${unico(GAS0)}<span class="esc-suelo"><i class="esc-linea"></i></span>${cam("esc-quieto")}</span>`;
     if (modo === "carga" || modo === "descarga") return `<span class="esc ${base} esc-m-carga${modo === "descarga" ? " esc-m-descarga" : ""}" aria-hidden="true">${cielo}<span class="esc-nave"><i></i></span><span class="esc-suelo"></span><span class="esc-muelle"></span><span class="esc-sentido"></span><span class="esc-carretilla">${CARRETILLA}</span>${cam("esc-quieto")}</span>`;
     if (modo === "espera") return `<span class="esc ${base} esc-m-espera" aria-hidden="true">${cielo}<span class="esc-suelo"><i class="esc-linea"></i></span><span class="esc-camion esc-quieto">${CAMION}<i class="esc-guino g-del"></i><i class="esc-guino g-tra"></i></span></span>`;
+    if (modo === "casa") return `<span class="esc ${base} esc-m-casa" aria-hidden="true">${cielo}<span class="esc-casa"><i class="esc-casa-v"></i></span><span class="esc-suelo"></span>${cam("esc-quieto esc-apagado")}</span>`;
     if (modo === "duerme") return `<span class="esc ${base} esc-m-duerme${llega ? " esc-llega" : ""}" aria-hidden="true">${cielo}<span class="esc-p"><b>P</b></span><span class="esc-suelo esc-plazas"></span>${cam("esc-quieto")}<span class="esc-zzz"><i>z</i><i>z</i><i>Z</i></span></span>`;
     return `<span class="esc ${noche ? "esc-noche esc-vuela" : "esc-dia"} esc-m-conduce" aria-hidden="true">${cielo}<span class="esc-lejos"><svg viewBox="0 0 400 40" preserveAspectRatio="none" focusable="false"><path d="M0 40V26c20-12 40-14 62-4s36 8 58-6 44-12 66 2 40 12 64-2 46-10 70 2 42 10 80-6V40z"/></svg></span><span class="esc-suelo"><i class="esc-linea"></i></span>${cam("esc-rueda")}</span>`;
   }
@@ -376,6 +382,7 @@
       if (pausa != null) { a = tr("En pausa"); b2 = tr("Llevas {tiempo}", { tiempo: largo(pausa) }); barra = Math.min(1, pausa / (45 * M)); }
       else if (x) { a = tr("Parado"); b2 = tr("Tu jornada sigue en marcha"); href = "#descansos"; }
       else { a = tr("Sin jornada"); b2 = tr("Apunta cuándo empiezas"); href = "#descansos"; }
+    } else if (est === "casa") { a = tr("Librando, en casa"); b2 = tr("El camión, aparcado y apagado"); href = "#registro";
     } else { a = tr("Descansando"); b2 = x ? tr("Tu jornada sigue en marcha") : tr("Apunta cuándo empiezas mañana"); href = "#descansos"; }
     // si hoy es festivo, de vacaciones o tu día libre, la pantallita lo dice primero
     const cal = typeof window.MiCalendarioHoy === "function" ? (() => { try { return window.MiCalendarioHoy(); } catch (_) { return null; } })() : null;
@@ -389,7 +396,7 @@
       // solo lo apuntado a mano (lo mismo que mira el Registro), para que allí salga la misma pregunta
       if (u && uMan && u === uMan && OLV[u.k] && Date.now() - u.s > OLV[u.k] && sigue !== u.s && ["conduce", "carga", "descarga", "espera"].includes(est)) {
         olv = { a: tr("¿Sigues trabajando?"), b: tr("Llevas {tiempo} sin cambiar. Toca para revisarlo", { tiempo: largo(Date.now() - u.s) }) }; } }
-    const testigos = est === "conduce" ? (luz === "dia" ? [] : ["luces"]) : est === "carga" || est === "descarga" ? ["rot", "p"] : est === "gasolinera" ? (pausa != null ? ["cafe", "p"] : ["p"]) : ["p"];
+    const testigos = est === "casa" ? [] : est === "conduce" ? (luz === "dia" ? [] : ["luces"]) : est === "carga" || est === "descarga" ? ["rot", "p"] : est === "gasolinera" ? (pausa != null ? ["cafe", "p"] : ["p"]) : ["p"];
     const arranca = !cabPintada || document.body.classList.contains("ar-entra");
     cabPintada = true;
     window.Cabina.pinta(c, {

@@ -27,6 +27,10 @@
     // v275 (Lorena: «un botón de interrumpir actividad»): parado, sin apuntar. No es botón de ORDEN: sale con «Parar»
     x: { n: "Parado (sin apuntar)", ic: "parar", t: "x" },
   };
+  // v320 (Lorena: «un apartado de librando / en casa»): un descanso con la marca casa (campo nuevo, solo en lo que se apunte desde
+  // ahora). Para el tacógrafo y las cuentas es Descanso; en la lista se ve como «Librando (en casa)» y en Mi día el camión, apagado.
+  const nom = (x) => x && x.casa && x.k === "r" ? "Librando (en casa)" : K[x.k].n;
+  const icx = (x) => x && x.casa && x.k === "r" ? "inicio" : K[x.k].ic;
   const TIPO = { c: "Conducción", o: "Otros trabajos", d: "Disponibilidad", r: "Pausa o descanso" };
   /* fin textos */
   const ORDEN = ["c", "ca", "de", "o", "d", "r"];
@@ -43,7 +47,7 @@
   const dentro = (s, e, a, b) => Math.max(0, Math.min(e, b) - Math.max(s, a));
   // Cada actividad con su fin (el inicio de la siguiente, o ahora). m = hora corregida a mano
   function tramos(log, now) {
-    return log.map((x, i) => ({ k: x.k, t: (K[x.k] || K.o).t, s: x.s, e: i + 1 < log.length ? log[i + 1].s : Math.max(x.s, now), m: !!x.m, abierta: i === log.length - 1 }));
+    return log.map((x, i) => ({ k: x.k, casa: !!x.casa, t: (K[x.k] || K.o).t, s: x.s, e: i + 1 < log.length ? log[i + 1].s : Math.max(x.s, now), m: !!x.m, abierta: i === log.length - 1 }));
   }
   // Tramos seguidos del mismo tipo (p. ej. carga y luego descarga = otros trabajos) juntos en uno, para las cuentas
   function bloques(log, now) {
@@ -154,7 +158,7 @@
       const s = Math.max(g.s, a), e = Math.min(g.e, b);
       if (e <= s && !(g.abierta && g.s >= a && g.s < b)) return;
       tot[g.t] += Math.max(0, e - s);
-      acts.push({ k: g.k, t: g.t, s, e, sReal: g.s, eReal: g.e, viene: g.s < a, sigue: g.e > b, m: g.m, abierta: g.abierta && g.e <= b, abiertaReal: g.abierta });
+      acts.push({ k: g.k, casa: g.casa, t: g.t, s, e, sReal: g.s, eReal: g.e, viene: g.s < a, sigue: g.e > b, m: g.m, abierta: g.abierta && g.e <= b, abiertaReal: g.abierta });
     });
     const desc = calcula(log, now).descansos.filter(x => x.e > a && x.s < b);
     return { a, b, tot, acts, descansos: desc };
@@ -324,7 +328,7 @@
   const sincroniza = () => { if (window.RegistroRuta && window.RegistroRuta.sincroniza) window.RegistroRuta.sincroniza(); };
   function empieza(k) {
     const u = st.log[st.log.length - 1];
-    if (u && u.k === k) return;
+    if (u && u.k === k && !(k === "r" && u.casa)) return; // v320: de «Librando, en casa» sí se puede pasar a un descanso normal
     cambia("empezar " + K[k].n, () => st.log.push({ k, s: Date.now() }));
     $("rg-fix").hidden = true;
     if (window.RegistroRuta) window.RegistroRuta.actividad(k); // v264: la ruta empieza sola con Conducción y para con lo demás
@@ -388,21 +392,22 @@
     const u = st.log[st.log.length - 1];
     // Lorena (3/12/2026): «un botón de me hago un descanso y pum, que pare». Como la tecla del tacógrafo: un toque.
     // Lorena (3/12/2026): «si los dos son lo mismo, quita uno». El descanso solo está en el botón grande; las demás, abajo.
-    const enDesc = !!(u && u.k === "r");
-    if (pideK && u && u.k === pideK) pideK = null;
+    const enCasa = !!(u && u.k === "r" && u.casa), enDesc = !!(u && u.k === "r" && !u.casa);
+    if (pideK && u && u.k === pideK && !(pideK === "r" && u.casa)) pideK = null;
     const pk = $("rg-pide-k");
     if (pk) {
       pk.hidden = !pideK;
       pk.className = "rg-pide-k" + (pideK ? " rg-" + K[pideK].t : "");
       pk.innerHTML = pideK ? `<p>${ico(K[pideK].ic)}<span>${esc(T("¿Empiezas {a} ahora?", { a: T(K[pideK].n) }))}</span></p><div class="rg-acc"><button type="button" class="btn rg-pide-si" id="rg-pide-si">${esc(T("Sí, empezar"))}</button><button type="button" class="btn sec" id="rg-pide-no">${esc(T("No"))}</button></div>` : "";
     }
-    $("rg-rapido").innerHTML = `<button type="button" class="rg-rapido-b rg-${K.r.t}${enDesc ? " on" : ""}" data-k="r" aria-pressed="${enDesc}">${ico(K.r.ic)}<span>${esc(enDesc ? T("En descanso") : T("Me hago un descanso"))}</span></button>`;
+    $("rg-rapido").innerHTML = `<button type="button" class="rg-rapido-b rg-${K.r.t}${enDesc ? " on" : ""}" data-k="r" aria-pressed="${enDesc}">${ico(K.r.ic)}<span>${esc(enDesc ? T("En descanso") : T("Me hago un descanso"))}</span></button>` +
+      `<button type="button" class="rg-rapido-b rg-casa${enCasa ? " on" : ""}" data-casa aria-pressed="${enCasa}">${ico("inicio")}<span>${esc(enCasa ? T("Librando, en casa") : T("Librando / en casa"))}</span></button>`;
     $("rg-botones").innerHTML = ORDEN.filter(k => k !== "r").map(k => `<button type="button" class="rg-b rg-${K[k].t}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}">${ico(K[k].ic)}<span>${esc(T(K[k].n))}</span></button>`).join("");
   }
   function reloj() {
     const now = Date.now(), u = st.log[st.log.length - 1];
     if (u) {
-      $("rg-que").innerHTML = ico(K[u.k].ic) + `<span>${esc(T(K[u.k].n))}</span>`;
+      $("rg-que").innerHTML = ico(icx(u)) + `<span>${esc(T(nom(u)))}</span>`;
       $("rg-desde").textContent = T("desde las {h} ({d})", { h: hora(u.s), d: dia(u.s) });
       $("rg-tiempo").textContent = dur(now - u.s, true);
     } else {
@@ -512,7 +517,7 @@
     let h = "";
     for (let i = n - 1; i >= Math.max(0, n - verLista); i--) {
       const x = g[i], ultimo = i === n - 1;
-      h += `<li class="rg-fila"><span class="rg-fq">${ico(K[x.k].ic)}<span><b>${esc(T(K[x.k].n))}</b><small>${esc(dia(x.s))} · ${esc(hora(x.s))} → ${esc(ultimo ? T("ahora") : hora(x.e))}${x.m ? ` · <span class="rg-dudoso">${esc(T("hora corregida a mano"))}</span>` : ""}</small></span></span><span class="rg-fd">${esc(dur(x.e - x.s))}<button type="button" class="rg-x" data-borra="${i}" aria-label="${esc(T("Borrar este registro"))}">${ico("borrar")}</button></span>`;
+      h += `<li class="rg-fila"><span class="rg-fq">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b><small>${esc(dia(x.s))} · ${esc(hora(x.s))} → ${esc(ultimo ? T("ahora") : hora(x.e))}${x.m ? ` · <span class="rg-dudoso">${esc(T("hora corregida a mano"))}</span>` : ""}</small></span></span><span class="rg-fd">${esc(dur(x.e - x.s))}<button type="button" class="rg-x" data-borra="${i}" aria-label="${esc(T("Borrar este registro"))}">${ico("borrar")}</button></span>`;
       if (pide && pide.que === "uno" && pide.i === i) {
         h += `<div class="rg-pregunta" role="alert"><p>${esc(T(i > 0 ? "¿Borrar este registro? Su tiempo pasa a la actividad de antes. Podrás deshacerlo." : "¿Borrar este registro? Podrás deshacerlo."))}</p><div class="rg-acc"><button type="button" class="btn rg-si" data-si-borra="${i}">${esc(T("Sí, borrar"))}</button><button type="button" class="btn sec" data-no>${esc(T("No"))}</button></div><p class="rg-ed-p"><label>${esc(T("O cambia la hora en que empezó:"))} <input type="time" class="rg-ed-h" value="${esc(hora(x.s))}"></label> <button type="button" class="btn sec" data-si-hora="${i}">${esc(T("Guardar la hora"))}</button></p><p class="msg" data-ed-msg aria-live="polite"></p></div>`;
       }
@@ -588,12 +593,26 @@
 
   const pregunta = (k) => {
     const u = st.log[st.log.length - 1];
-    if (!K[k] || (u && u.k === k)) return;
+    if (!K[k] || (u && u.k === k && !(k === "r" && u.casa))) return;
     pideK = k; pidePara = false; reloj(); botones();
     const si = $("rg-pide-si"); if (si) { si.scrollIntoView({ block: "nearest" }); si.focus(); }
   };
   $("rg-botones").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pregunta(b.dataset.k); });
-  $("rg-rapido").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && !b.classList.contains("on")) pregunta(b.dataset.k); });
+  $("rg-rapido").addEventListener("click", (e) => {
+    if (e.target.closest("[data-casa]")) { if (!e.target.closest("[data-casa]").classList.contains("on")) librar(); return; }
+    const b = e.target.closest("[data-k]"); if (b && !b.classList.contains("on")) pregunta(b.dataset.k); });
+  // v320: «Librando / en casa»: se apunta Descanso (con la marca casa) y, si había jornada en Mis descansos, se cierra ahora.
+  // Un «Deshacer» vuelve las dos cosas.
+  function librar() {
+    const u = st.log[st.log.length - 1]; if (u && u.k === "r" && u.casa) return;
+    const t = Math.max(Date.now(), u ? u.s + 1000 : 0);
+    cambia("librar", () => st.log.push({ k: "r", s: t, casa: 1 })); sincroniza();
+    pideK = null; pidePara = false; $("rg-fix").hidden = true;
+    if (window.RegistroRuta) window.RegistroRuta.actividad("r");
+    const det = { t }; dispatchEvent(new CustomEvent("dr-registro-para", { detail: det }));
+    aviso(det.deshaz ? T("Librando, en casa. Jornada cerrada a las {a}", { a: hora(t) }) : T("Librando, en casa"), () => { $("rg-deshacer").click(); if (det.deshaz) det.deshaz(); });
+    dispatchEvent(new Event("dr-sincro"));
+  }
   $("rg-pide-k").addEventListener("click", (e) => {
     if (e.target.closest("#rg-pide-si") && pideK) { const k = pideK; pideK = null; empieza(k); $("rg-ahora").scrollIntoView({ block: "nearest" }); const d = $("rg-deshacer"); if (d && !d.hidden) d.focus(); }
     else if (e.target.closest("#rg-pide-no")) { const k = pideK; pideK = null; botones(); const b = document.querySelector(`#rg-botones [data-k="${k}"], #rg-rapido [data-k="${k}"]`); if (b) b.focus(); }
@@ -725,7 +744,7 @@
     const ds = d.descansos.filter(x => !x.tipo.startsWith("pausa15"));
     if (ds.length) h += `<h3 class="rg-h3">${esc(T("Descansos y pausas"))}</h3><ul class="rg-dlista">${ds.map(x => `<li><b>${esc(T(NOMBRE_DESCANSO[x.tipo]))}</b><span>${esc(dia(x.s) + " " + hora(x.s))} → ${esc(x.abierta ? T("ahora") : dia(x.e) + " " + hora(x.e))} · ${esc(dur(x.e - x.s))}${x.abierta ? " · " + esc(T("en curso")) : ""}</span></li>`).join("")}</ul>`;
     h += `<h3 class="rg-h3">${esc(T("Actividades"))}</h3><ul class="rg-dlista">${d.acts.map(x => { const m = marcas(x);
-      return `<li class="rg-da rg-${x.t}">${ico(K[x.k].ic)}<span><b>${esc(T(K[x.k].n))}</b> ${esc(hora(x.s))} → ${esc(x.abierta && !x.sigue ? T("ahora") : (x.e === d.b ? "24:00" : hora(x.e)))} · <b>${esc(dur(x.e - x.s))}</b>${m.length ? `<small class="${x.m ? "rg-dudoso" : ""}">${esc(m.join(" · "))}</small>` : ""}</span></li>`; }).join("")}</ul>`;
+      return `<li class="rg-da rg-${x.t}">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b> ${esc(hora(x.s))} → ${esc(x.abierta && !x.sigue ? T("ahora") : (x.e === d.b ? "24:00" : hora(x.e)))} · <b>${esc(dur(x.e - x.s))}</b>${m.length ? `<small class="${x.m ? "rg-dudoso" : ""}">${esc(m.join(" · "))}</small>` : ""}</span></li>`; }).join("")}</ul>`;
     return h + `<div id="rg-dia-ruta" class="rg-dia-ruta"></div>`;
   }
   let diaVer = null; // inicio del día que se mira (null = hoy)
@@ -1059,7 +1078,7 @@
   // Añadir lo de una copia en archivo: solo lo que falte (misma hora y actividad = ya está); se puede deshacer
   function mezcla(log) {
     const ya = new Set(st.log.map(x => x.s + "|" + x.k));
-    const nuevos = (Array.isArray(log) ? log : []).filter(x => x && K[x.k] && isFinite(x.s) && x.s > 0 && !ya.has(x.s + "|" + x.k)).map(x => (x.m ? { k: x.k, s: +x.s, m: 1 } : { k: x.k, s: +x.s }));
+    const nuevos = (Array.isArray(log) ? log : []).filter(x => x && K[x.k] && isFinite(x.s) && x.s > 0 && !ya.has(x.s + "|" + x.k)).map(x => Object.assign({ k: x.k, s: +x.s }, x.m ? { m: 1 } : {}, x.casa && x.k === "r" ? { casa: 1 } : {}));
     if (nuevos.length) { cambia("recuperar de un archivo", () => { st.log = st.log.concat(nuevos).sort((a, b) => a.s - b.s); }); sincroniza(); }
     return nuevos.length;
   }
