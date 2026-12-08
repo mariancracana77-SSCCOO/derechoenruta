@@ -2803,3 +2803,14 @@ body.ar #v-ganancias .gan-nav .btn-ic { border: 1px solid #b4d2f2; border-radius
 :root[data-theme="dark"] body.ar #v-ganancias .gan-nav .btn-ic { border-color: #3d5f86; color: #9cc8f5; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-ganancias .gan-nav .btn-ic { border-color: #3d5f86; color: #9cc8f5; } }
 body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outline-offset: 3px; }
+
+/* v327 (Lorena: «que la caja del día se vea bien en oscuro»): el mismo diseño de la v322 (azul con borde suave) con sus colores en modo oscuro:
+   fondo azul noche, texto claro y borde azul apagado. Solo estilo. */
+:root[data-theme="dark"] body.ar #v-ganancias .gan-fecha { background: linear-gradient(180deg, #1d3552, #162a43); color: #e6f1fd; border: 1px solid #3d5f86; }
+:root[data-theme="dark"] body.ar #v-ganancias .gan-fecha small, :root[data-theme="dark"] body.ar #v-ganancias .gan-fecha .gan-sem-n { color: #a9c8ea; }
+:root[data-theme="dark"] body.ar #v-ganancias .gan-fecha:focus-within { outline-color: #9cc8f5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha { background: linear-gradient(180deg, #1d3552, #162a43); color: #e6f1fd; border: 1px solid #3d5f86; }
+  :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha small, :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha .gan-sem-n { color: #a9c8ea; }
+  :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha:focus-within { outline-color: #9cc8f5; }
+}
