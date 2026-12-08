@@ -2366,11 +2366,10 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 
 /* v308: cada fiesta con su dibujo. El color sale del significado, no de la fiesta: morado = no se trabaja, gris = solo informa */
 .mc-dib { display: block; flex: none; }
-.mc-dia .mc-dib-dia { position: absolute; left: 50%; bottom: 3px; width: 20px; height: 20px; transform: translateX(-50%); }
-.mc-dia .mc-dib-cel { width: 17px; height: 17px; }
-.mc-dia:has(.mc-dib-dia) .n { display: block; margin-top: -10px; }
-.mc-dia.sel .mc-dib .mc-dib-l { fill: currentColor; }
-.mc-dia.sel .mc-dib .mc-dib-f { fill: transparent; }
+.mc-dia:has(.mc-dib-dia) { overflow: visible; }
+.mc-dia .mc-dib-dia { position: absolute; right: -5px; bottom: -5px; width: 30px; height: 30px; z-index: 1; pointer-events: none; }
+.mc-dia .mc-dib-cel { width: 24px; height: 24px; right: -3px; bottom: -3px; }
+.mc-dia:has(.mc-dib-dia) .n { display: block; transform: translate(-6px, -6px); }
 .mc-dia.sel { color: #fff; }
 .mc-ftarj { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 12px; border-radius: 14px; border: 2px solid var(--mc-fest); background: var(--mc-fiesta-f); }
 .mc-ftarj > span { display: flex; flex-direction: column; gap: 2px; }
@@ -2380,8 +2379,8 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 .mc-ftarj.mc-ft-cel small, .mc-ftarj.mc-ft-reg small { color: var(--suave); }
 .mc-ftarj.mc-ft-reg { padding: 8px 10px; }
 .mc-ftarj.mc-ft-reg .mc-dib-grande { width: 34px; height: 34px; padding: 4px; }
-.mc-dib-grande { width: 52px; height: 52px; padding: 6px; border-radius: 50%; background: var(--tarjeta); }
-.mc-plogo .mc-dib-prox { width: 28px; height: 28px; }
+.mc-dib-grande { width: 64px; height: 64px; padding: 2px; border-radius: 50%; background: var(--tarjeta); }
+.mc-plogo .mc-dib-prox { width: 40px; height: 40px; }
 :root[data-theme="dark"] .mc-dia.sel { color: #0d1b2d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel { color: #0d1b2d; } }
 /* v308: al pulsar un día, la casilla se hunde un poco (se nota que la has tocado) */
@@ -2402,5 +2401,3 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
   .mc-bom1 ellipse { animation-delay: .4s; } .mc-bom2 ellipse { animation-delay: .8s; } .mc-bom3 ellipse { animation-delay: 1.2s; }
 }
 @keyframes mcBombilla { 50% { opacity: .45; } }
-.mc-adornos .mc-bom0 { fill: #d93025; } .mc-adornos .mc-bom1 { fill: #1e8e3e; } .mc-adornos .mc-bom2 { fill: var(--mc-oro); } .mc-adornos .mc-bom3 { fill: #1a73e8; }
-.mc-adornos .mc-estrella { fill: var(--mc-oro); }

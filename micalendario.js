@@ -104,15 +104,8 @@
   const estilo = (nombre) => ESTILO[nombre] || ["anonuevo", "", ""];
   // Dibujo a dos tonos (rutas de fiestas-iconos.js). El color NO lo elige cada fiesta: lo pone el CSS según lo que significa
   // (Lorena: «que cada color tenga un significado»; «rojo para sindicato»): morado = fiesta, no se trabaja; gris = solo informa.
-  // Colores propios de cada dibujo (v308; Lorena, 8/12/2026: «en el icono pequeño también, como estaban antes era mejor»). [línea, relleno]
-  const COLOR_DIB = { anonuevo: ["#6b3fa0", "#ffd75e"], reyes: ["#8a5a00", "#ffcf4d"], santo: ["#5b2a86", "#dcc6f2"], pascua: ["#2e7d32", "#ffe082"], trabajo: ["#b3261e", "#ffc9c4"],
-    sanjuan: ["#c2410c", "#ffc285"], asuncion: ["#1d5fa8", "#bfe0ff"], diada: ["#b3261e", "#ffd23f"], nacional: ["#b3261e", "#ffd23f"], santos: ["#7a4a14", "#f4b95c"],
-    constitucion: ["#1d5fa8", "#ffe9a8"], inmaculada: ["#1d5fa8", "#cfe6ff"], navidad: ["#1b6e35", "#9fdfae"], esteban: ["#b3261e", "#9fdfae"], carnaval: ["#a0297a", "#ffc6ea"],
-    corazon: ["#c2185b", "#ffc1d6"], ramos: ["#2e7d32", "#c5e8b0"], santjordi: ["#b3261e", "#ffd0d6"], castanyada: ["#c2410c", "#ffc285"], nochebuena: ["#1b6e35", "#ffd75e"],
-    inocentes: ["#6b3fa0", "#e3d4ff"], nochevieja: ["#8a5a00", "#ffe08a"], region: ["#4a5a70", "#d6dee9"] };
-  // El árbol de Navidad, con bolas y estrella (Lorena: «el árbol es soso»).
-  const ADORNOS = `<g class="mc-adornos"><circle class="mc-bom0" cx="104" cy="148" r="12"/><circle class="mc-bom3" cx="156" cy="120" r="11"/><circle class="mc-bom2" cx="150" cy="182" r="12"/><circle class="mc-bom0" cx="96" cy="198" r="11"/><path class="mc-estrella" d="M128 2l10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3z"/></g>`;
-  const dib = (n, cls) => { const p = (window.FIESTA_IC || {})[n], c = COLOR_DIB[n] || COLOR_DIB.anonuevo; return p ? `<svg class="mc-dib ${cls || ""}" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><g class="mc-dib-f" fill="${c[1]}">${p[0]}</g><g class="mc-dib-l" fill="${c[0]}">${p[1]}</g>${n === "navidad" ? ADORNOS : ""}</svg>` : ""; };
+  // Pegatinas de cada fiesta (v309, fiestas-iconos.js; Lorena: «las versiones mini son sosas, no tienen que ser iconos»).
+  const dib = (n, cls) => { const p = (window.FIESTA_IC || {})[n]; return p ? `<svg class="mc-dib ${cls || ""}" viewBox="${p[0]}" aria-hidden="true" focusable="false">${p[1]}</svg>` : ""; };
 
   // ---------- Festivos de otros países (v304, lo pidió Lorena: «las fiestas nacionales, internacionales») ----------
   // Solo los festivos de todo el país (no los de cada región), calculados en el móvil, sin internet. Cada conductor elige
