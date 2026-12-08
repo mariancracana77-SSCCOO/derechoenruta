@@ -2366,10 +2366,6 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 
 /* v308: cada fiesta con su dibujo. El color sale del significado, no de la fiesta: morado = no se trabaja, gris = solo informa */
 .mc-dib { display: block; flex: none; }
-.mc-dib .mc-dib-l { fill: var(--mc-fest); }
-.mc-dib .mc-dib-f { fill: var(--mc-fiesta-f); }
-.mc-dib.mc-dib-cel .mc-dib-l, .mc-ft-cel .mc-dib-l, .mc-ft-reg .mc-dib-l { fill: var(--mc-info); }
-.mc-dib.mc-dib-cel .mc-dib-f, .mc-ft-cel .mc-dib-f, .mc-ft-reg .mc-dib-f { fill: color-mix(in srgb, var(--mc-info) 18%, var(--tarjeta)); }
 .mc-dia .mc-dib-dia { position: absolute; left: 50%; bottom: 3px; width: 20px; height: 20px; transform: translateX(-50%); }
 .mc-dia .mc-dib-cel { width: 17px; height: 17px; }
 .mc-dia:has(.mc-dib-dia) .n { display: block; margin-top: -10px; }
