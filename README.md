@@ -77,6 +77,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 309
+- Mi calendario, un color = un significado (lo pidió Lorena): morado = fiesta sin trabajar (y los dibujos de cada fiesta), petróleo = vacaciones y días libres, azul = hoy y recordatorios, rojo = sindicato, gris = solo informa. Se quitan los colores propios de cada fiesta y las variables `--fc`/`--fl` en línea (chocaban con la de la letra). Guía, «Me he perdido» y rumano al día.
+- Animaciones con sentido: el mes se desliza al cambiar, el detalle del día aparece suave y la casilla se hunde al tocarla; con «reducir movimiento», solo fundido.
+
 ## Versión 308
 - «Normativa importante» sale abierta en «Más» la primera vez a quien ya tenía la app (clave nueva `ccoo-mas-normativa`; la lista de grupos guardada no se toca).
 - Contador de móviles reales sin robots: no cuenta navegadores automáticos (`navigator.webdriver`) ni robots que se presentan como tales, y solo cuenta cuando una persona toca la pantalla o una tecla (`ES_BOT`, `cuandoPersona` en `app.js`). Sin cambios en la base de datos.

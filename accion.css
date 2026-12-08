@@ -2025,9 +2025,11 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 
 /* v300: «Mi calendario» (micalendario.js). Hecho a mano (Figma sin créditos hoy): cuadrícula grande, festivos en rojo,
    recordatorios con un punto azul, fechas del sindicato con el logo de CCOO */
-#v-micalendario { --mc-rojo: #b3261e; --mc-azul: #1f5fa8; --mc-fuera: #0b7a68; --mc-oro: #b7860b; }
-:root[data-theme="dark"] #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; --mc-fuera: #5fd3bf; --mc-oro: #f2c94c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-rojo: #ff8a80; --mc-azul: #8ab8f0; --mc-fuera: #5fd3bf; --mc-oro: #f2c94c; } }
+/* Colores con significado en Mi calendario (Lorena, 8/12/2026: «que cada color tenga un significado», «rojo para sindicato»):
+   rojo = sindicato · morado = fiesta, no se trabaja · petróleo = tus vacaciones y días libres · azul = hoy y tus recordatorios · gris = solo informa */
+#v-micalendario { --mc-rojo: #b3261e; --mc-fest: #6a3fb5; --mc-azul: #1f5fa8; --mc-fuera: #55606e; --mc-info: #55606e; --mc-oro: #b7860b; }
+:root[data-theme="dark"] #v-micalendario { --mc-rojo: #ff8a80; --mc-fest: #c3a6ff; --mc-azul: #8ab8f0; --mc-fuera: #aab4c0; --mc-info: #aab4c0; --mc-oro: #f2c94c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-rojo: #ff8a80; --mc-fest: #c3a6ff; --mc-azul: #8ab8f0; --mc-fuera: #aab4c0; --mc-info: #aab4c0; --mc-oro: #f2c94c; } }
 .mc-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
 .mc-cab b { font-size: 1.35rem; text-align: center; flex: 1; }
 .mc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
@@ -2037,7 +2039,7 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 .mc-dsem { text-align: center; font-weight: 800; color: var(--suave); padding: 4px 0; }
 .mc-dia { position: relative; min-height: 48px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; padding: 0; }
 .mc-dia.fuera { opacity: .45; }
-.mc-dia.fest .n { color: var(--mc-rojo); }
+.mc-dia.fest .n { color: var(--mc-fest); }
 .mc-dia.hoy { box-shadow: inset 0 0 0 3px var(--mc-azul); }
 .mc-dia.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
 .mc-dia.sel .n { color: #fff; }
@@ -2049,12 +2051,12 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 .mc-ley { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 10px 0; font-size: .95rem; }
 .mc-ley li { display: flex; align-items: center; gap: 6px; }
 .mc-ley i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
-.mc-l-fest { background: var(--mc-rojo); } .mc-l-rec { background: var(--mc-azul); }
+.mc-l-fest { background: var(--mc-fest); } .mc-l-rec { background: var(--mc-azul); }
 .mc-ley .logo-ccoo { width: 22px; height: 22px; }
 .mc-detalle { margin-top: 6px; }
 .mc-dtit { font-size: 1.2rem; margin: 0 0 8px; }
 .mc-dtit::first-letter { text-transform: uppercase; }
-.mc-fest { display: flex; gap: 8px; align-items: center; color: var(--mc-rojo); margin: 6px 0; }
+.mc-fest { display: flex; gap: 8px; align-items: center; color: var(--mc-fest); margin: 6px 0; }
 .mc-sind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--linea); margin: 8px 0; }
 .mc-sind > span { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
 .mc-sind small, .mc-ptxt small { color: var(--suave); }
@@ -2078,7 +2080,7 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 .mc-pdia { display: flex; flex-direction: column; align-items: center; min-width: 40px; line-height: 1.1; }
 .mc-pdia b { font-size: 1.3rem; }
 .mc-pmarca { width: 12px; height: 12px; border-radius: 50%; flex: none; margin: 0 7px; }
-.mc-pfila.mc-p-fest .mc-pmarca { background: var(--mc-rojo); }
+.mc-pfila.mc-p-fest .mc-pmarca { background: var(--mc-fest); }
 .mc-pfila.mc-p-rec .mc-pmarca { background: var(--mc-azul); }
 .mc-ptxt { display: flex; flex-direction: column; }
 .mc-nota { color: var(--suave); font-size: .95rem; margin-top: 14px; }
@@ -2213,13 +2215,13 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
 .mc-ver { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
 .mc-etq { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--linea); background: var(--tarjeta, transparent); color: var(--tinta, inherit); font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer; }
 .mc-etq i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-.mc-etq-fest i { background: var(--mc-rojo); }
+.mc-etq-fest i { background: var(--mc-fest); }
 .mc-etq-fuera i { background: var(--mc-fuera); border-radius: 3px; }
 .mc-etq-rec i { background: var(--mc-azul); }
 .mc-etq .logo-ccoo.lc-etq { width: 20px; height: 20px; }
 .mc-etq.activo { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
 .mc-etq-todo.activo { background: var(--tinta, #14233a); color: var(--tarjeta, #fff); }
-.mc-etq-fest.activo { color: var(--mc-rojo); background: color-mix(in srgb, var(--mc-rojo) 10%, transparent); }
+.mc-etq-fest.activo { color: var(--mc-fest); background: color-mix(in srgb, var(--mc-fest) 10%, transparent); }
 .mc-etq-fuera.activo { color: var(--mc-fuera); background: color-mix(in srgb, var(--mc-fuera) 10%, transparent); }
 .mc-etq-rec.activo { color: var(--mc-azul); background: color-mix(in srgb, var(--mc-azul) 10%, transparent); }
 .mc-etq-sind.activo { color: var(--mc-rojo); background: color-mix(in srgb, var(--mc-rojo) 8%, transparent); }
@@ -2237,19 +2239,19 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
   #v-micalendario.mc-navidad .mc-cab::before { animation: mcLuces 2.4s steps(2, jump-none) infinite; }
 }
 @keyframes mcLuces { 50% { filter: brightness(1.35) saturate(1.2); } }
-#v-micalendario.mc-navidad .mc-dia-nav { box-shadow: inset 0 0 0 2px var(--mc-oro); }
-#v-micalendario.mc-navidad .mc-dia-nav::after { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; transform: translateX(-50%);
-  background: var(--mc-oro); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+
 /* v304: fiestas en las que no se trabaja, bien visibles; mis vacaciones y mis días libres fijos */
-#v-micalendario { --mc-vac: #c77700; --mc-vac-f: #fff1d6; --mc-libre-f: #e7ecf3; --mc-fiesta-f: #fde3e1; }
-:root[data-theme="dark"] #v-micalendario { --mc-vac: #ffc266; --mc-vac-f: #3d2a07; --mc-libre-f: #25303f; --mc-fiesta-f: #44201f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-vac: #ffc266; --mc-vac-f: #3d2a07; --mc-libre-f: #25303f; --mc-fiesta-f: #44201f; } }
-.mc-dia.fiesta { background: var(--mc-fiesta-f); border-color: var(--mc-rojo); border-width: 2px; }
+#v-micalendario { --mc-vac: #0b6b74; --mc-vac-f: #d5eef0; --mc-libre-f: #e9f5f6; --mc-fiesta-f: #ece3fa; }
+:root[data-theme="dark"] #v-micalendario { --mc-vac: #6fd3dc; --mc-vac-f: #10363a; --mc-libre-f: #182c2f; --mc-fiesta-f: #2d2244; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-vac: #6fd3dc; --mc-vac-f: #10363a; --mc-libre-f: #182c2f; --mc-fiesta-f: #2d2244; } }
+.mc-dia.fiesta { background: var(--mc-fiesta-f); border-color: var(--mc-fest); border-width: 2px; }
 .mc-dia.mc-vac { background: var(--mc-vac-f); border-color: var(--mc-vac); }
 .mc-dia.mc-libre { background: var(--mc-libre-f); }
-.mc-dia .mc-fiesta { position: absolute; left: 1px; right: 1px; bottom: 2px; font-size: .58rem; font-weight: 800; line-height: 1; color: var(--mc-rojo); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; overflow: hidden; }
+.mc-dia .mc-fiesta { position: absolute; left: 1px; right: 1px; bottom: 2px; font-size: .58rem; font-weight: 800; line-height: 1; color: var(--mc-fest); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; overflow: hidden; }
 .mc-dia .mc-fiesta-vac { color: var(--mc-vac); }
-.mc-dia .mc-fiesta-libre { color: var(--suave); }
+.mc-dia .mc-fiesta-libre { color: var(--mc-vac); }
+.mc-dia.mc-libre { border-color: color-mix(in srgb, var(--mc-vac) 45%, var(--linea)); }
 .mc-dia.sel .mc-fiesta { color: #fff; }
 .mc-dia:has(.mc-fiesta) .mc-rec { bottom: auto; top: 3px; left: auto; right: 3px; transform: none; }
 .mc-fest-grande { background: var(--mc-fiesta-f); border-radius: 10px; padding: 10px 12px; font-size: 1.05rem; }
@@ -2362,36 +2364,31 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 :root[data-theme="dark"] .mc-dia.sel .n, :root[data-theme="dark"] .mc-dia.sel .mc-fiesta { color: #0d1b2d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel .n, :root:not([data-theme="light"]) .mc-dia.sel .mc-fiesta { color: #0d1b2d; } }
 
-/* v308: cada fiesta con su dibujo y sus colores (Mi calendario). --fl = color de línea, --fc = color de relleno */
+/* v308: cada fiesta con su dibujo. El color sale del significado, no de la fiesta: morado = no se trabaja, gris = solo informa */
 .mc-dib { display: block; flex: none; }
-.mc-dia .mc-dib-dia { position: absolute; left: 50%; bottom: 2px; width: 20px; height: 20px; transform: translateX(-50%); }
-.mc-dia .mc-dib-cel { width: 17px; height: 17px; opacity: .95; }
-.mc-dia.fiesta { background: color-mix(in srgb, var(--fc, #ffc9c4) 42%, var(--tarjeta)); border-color: var(--fl, var(--mc-rojo)); }
-.mc-dia.fiesta .n { color: var(--fl, var(--mc-rojo)); }
-.mc-dia.fiesta.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
-.mc-dia.fiesta.sel .n { color: #fff; }
+.mc-dib .mc-dib-l { fill: var(--mc-fest); }
+.mc-dib .mc-dib-f { fill: var(--mc-fiesta-f); }
+.mc-dib.mc-dib-cel .mc-dib-l, .mc-ft-cel .mc-dib-l, .mc-ft-reg .mc-dib-l { fill: var(--mc-info); }
+.mc-dib.mc-dib-cel .mc-dib-f, .mc-ft-cel .mc-dib-f, .mc-ft-reg .mc-dib-f { fill: color-mix(in srgb, var(--mc-info) 18%, var(--tarjeta)); }
+.mc-dia .mc-dib-dia { position: absolute; left: 50%; bottom: 3px; width: 20px; height: 20px; transform: translateX(-50%); }
+.mc-dia .mc-dib-cel { width: 17px; height: 17px; }
 .mc-dia:has(.mc-dib-dia) .n { display: block; margin-top: -10px; }
-.mc-dia.sel .mc-dib-dia { background: #fff; border-radius: 50%; padding: 1px; }
-.mc-ftarj { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 12px; border-radius: 14px; border: 2px solid var(--fl); background: color-mix(in srgb, var(--fc) 38%, var(--tarjeta)); }
+.mc-dia.sel .mc-dib .mc-dib-l { fill: currentColor; }
+.mc-dia.sel .mc-dib .mc-dib-f { fill: transparent; }
+.mc-dia.sel { color: #fff; }
+.mc-ftarj { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 12px; border-radius: 14px; border: 2px solid var(--mc-fest); background: var(--mc-fiesta-f); }
 .mc-ftarj > span { display: flex; flex-direction: column; gap: 2px; }
-.mc-ftarj small { font-weight: 800; color: var(--fl); }
+.mc-ftarj small { font-weight: 800; color: var(--mc-fest); }
 .mc-ftarj b { font-size: 1.2rem; }
-.mc-ftarj.mc-ft-cel { border-style: dashed; }
-.mc-ftarj.mc-ft-reg { border-width: 1px; padding: 8px 10px; }
-.mc-ftarj.mc-ft-reg .mc-dib-grande { width: 34px; height: 34px; padding: 5px; }
-.mc-dib-grande { width: 52px; height: 52px; padding: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--fl); }
-.mc-plogo .mc-dib-prox { width: 26px; height: 26px; }
-/* Oscuro: el relleno claro hace de color de letra y borde; los dibujos van sobre un círculo claro para que se vean */
-:root[data-theme="dark"] .mc-dia.fiesta { background: color-mix(in srgb, var(--fc) 16%, var(--tarjeta)); border-color: var(--fc); }
-:root[data-theme="dark"] .mc-dia.fiesta .n, :root[data-theme="dark"] .mc-ftarj small { color: var(--fc); }
-:root[data-theme="dark"] .mc-ftarj { border-color: var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--tarjeta)); }
-:root[data-theme="dark"] .mc-dib-dia, :root[data-theme="dark"] .mc-dib-prox { background: #fff; border-radius: 50%; padding: 1px; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .mc-dia.fiesta { background: color-mix(in srgb, var(--fc) 16%, var(--tarjeta)); border-color: var(--fc); }
-  :root:not([data-theme="light"]) .mc-dia.fiesta .n, :root:not([data-theme="light"]) .mc-ftarj small { color: var(--fc); }
-  :root:not([data-theme="light"]) .mc-ftarj { border-color: var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--tarjeta)); }
-  :root:not([data-theme="light"]) .mc-dib-dia, :root:not([data-theme="light"]) .mc-dib-prox { background: #fff; border-radius: 50%; padding: 1px; }
-}
-:root[data-theme="dark"] .mc-dia.fiesta.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
-:root[data-theme="dark"] .mc-dia.fiesta.sel .n { color: #0d1b2d; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.fiesta.sel { background: var(--mc-azul); border-color: var(--mc-azul); } :root:not([data-theme="light"]) .mc-dia.fiesta.sel .n { color: #0d1b2d; } }
+.mc-ftarj.mc-ft-cel, .mc-ftarj.mc-ft-reg { border: 1px solid var(--linea); background: var(--tarjeta); }
+.mc-ftarj.mc-ft-cel small, .mc-ftarj.mc-ft-reg small { color: var(--suave); }
+.mc-ftarj.mc-ft-reg { padding: 8px 10px; }
+.mc-ftarj.mc-ft-reg .mc-dib-grande { width: 34px; height: 34px; padding: 4px; }
+.mc-dib-grande { width: 52px; height: 52px; padding: 6px; border-radius: 50%; background: var(--tarjeta); }
+.mc-plogo .mc-dib-prox { width: 28px; height: 28px; }
+:root[data-theme="dark"] .mc-dia.sel { color: #0d1b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel { color: #0d1b2d; } }
+/* v308: al pulsar un día, la casilla se hunde un poco (se nota que la has tocado) */
+.mc-dia { transition: transform 140ms cubic-bezier(.23, 1, .32, 1); }
+.mc-dia:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .mc-dia { transition: none; } .mc-dia:active { transform: none; } }

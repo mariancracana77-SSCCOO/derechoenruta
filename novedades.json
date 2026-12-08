@@ -2,6 +2,21 @@
   "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
   "versiones": [
     {
+      "v": 309,
+      "fecha": "2026-12-08",
+      "titulo": "Cada color del calendario quiere decir una cosa",
+      "cambios": [
+        {
+          "que": "En «Mi calendario» cada color significa siempre lo mismo: morado = fiesta (no se trabaja), petróleo = vacaciones y días libres, azul = hoy y tus recordatorios, rojo = sindicato, gris = solo informa.",
+          "por": "Lo pidió Lorena: que no esté todo de todos los colores."
+        },
+        {
+          "que": "Al cambiar de mes el calendario se desliza, y al tocar un día se nota que lo has pulsado.",
+          "por": "Para que se vea qué ha cambiado."
+        }
+      ]
+    },
+    {
       "v": 308,
       "fecha": "2026-12-07",
       "titulo": "Fiestas con dibujo en el calendario y contador sin robots",
