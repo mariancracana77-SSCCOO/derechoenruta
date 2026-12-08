@@ -64,6 +64,11 @@
 .cb-raya { width: 6px; height: 26px; margin-left: -3px; background: #f4f6fa; border-radius: 2px; transform-origin: 50% 0; }
 .cb-baliza { width: 4px; height: 18px; margin-top: -18px; border-radius: 1px; background: linear-gradient(#e9eef5 0 40%, var(--naranja) 40% 58%, #e9eef5 58%); transform-origin: 50% 100%; box-shadow: 0 0 6px rgba(255, 154, 74, .4); }
 .cb-coche { position: absolute; left: 47.5%; top: 52.5%; display: flex; gap: 3px; opacity: 0; transform-origin: 50% 50%; }
+/* el coche de frente tiene carrocería: de día se ve el coche, de noche casi solo los faros */
+.cb-coche { padding: 5px 2px 1.5px; border-radius: 4px 4px 1.5px 1.5px; background: linear-gradient(#2b3340 0 42%, #c63c34 42%); }
+.cb-coche::before { content: ""; position: absolute; left: 2.5px; right: 2.5px; top: 1px; height: 2.5px; border-radius: 1.5px 1.5px 0 0; background: #8fb4d6; }
+.cb-cab[data-luz="noche"] .cb-coche { background: #0b0e13; } .cb-cab[data-luz="noche"] .cb-coche::before { background: #141a22; }
+.cb-cab[data-luz="dia"] .cb-coche b { box-shadow: none; background: #f4f6fa; }
 .cb-coche b { width: 4px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(220, 235, 255, .8), 0 0 18px 6px rgba(200, 225, 255, .35); }
 .cb-piloto { position: absolute; left: 49%; top: 54%; width: 12px; height: 4px; border-radius: 2px; background: radial-gradient(circle at 2px 2px, #ff3b30 2px, transparent 2.5px) 0 0 / 8px 4px repeat-x; filter: drop-shadow(0 0 4px #ff3b30); }
 .cb-senal { position: absolute; right: 12%; top: 30%; display: grid; place-items: center; width: 34px; padding: 3px 0; border-radius: 6px; background: #0d3b66; border: 2px solid #fff; color: #fff; font: 800 .7rem/1 var(--fa); transform-origin: 50% 100%; opacity: 0; }

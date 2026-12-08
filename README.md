@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 313
+- Cabina: el coche que viene de frente ya se ve como un coche (carrocería roja y parabrisas de día; de noche, solo los faros). Lo dijo Lorena: «es un cuadrado».
+
 ## Versión 312
 - Cabina de «Mi día»: campo a los lados de la carretera (verde de día, oscuro de noche y al atardecer) y volante más abajo para que no tape los testigos. Solo dibujo.
 
