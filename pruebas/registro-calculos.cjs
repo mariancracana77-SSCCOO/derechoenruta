@@ -92,7 +92,7 @@ ok(c.diario.seguro === false, "un solo apunte de hace 30 min: dato no seguro");
 log = []; c = R.calcula(log, base);
 ok(c.diario.seguro === false, "registro vacío: dato no seguro");
 p = [["c", 240], ["r", 11 * 60], ["o", 14 * 60]]; log = L(base, ...p);
-ok(hay(log, fin(base, ...p), /Más de 13 h|Más de 15 h|más de 13 h|más de 15 h/), "con descanso apuntado y 14 h de trabajo después SÍ avisa (13 h)");
+ok(hay(log, fin(base, ...p), /Ya han pasado 13 h/), "con descanso apuntado y 14 h de trabajo después SÍ avisa (13 h)");
 p = [["c", 240], ["r", 11 * 60], ["o", 16 * 60]]; log = L(base, ...p);
 ok(hay(log, fin(base, ...p), /15 h/, "er"), "con descanso apuntado y 16 h después: error de 15 h");
 // Un parado de 9 h o más cierra la jornada y da un punto de partida seguro (no se inventa nada)
@@ -117,6 +117,25 @@ log = [{ k: "c", s: new Date(2026, 10, 22, 23, 0).getTime() }]; c = R.calcula(lo
 ok(c.semCompleta === true && c.dosCompletas === true, "primer apunte antes del lunes anterior: las dos semanas completas");
 log = []; c = R.calcula(log, mie);
 ok(c.semCompleta === false, "registro vacío: nada completo");
+
+/* ---------- v326: avisos del descanso diario a tiempo (12 h, 13 h, 15 h) ---------- */
+const trab = (h, ...pre) => { const q = pre.concat([["o", h * 60]]); const l = L(base, ...q); return [l, fin(base, ...q)]; };
+let [lg, nw] = trab(12.5, ["c", 240], ["r", 11 * 60]);
+ok(hay(lg, nw, /Te queda 1 h para empezar el descanso de 11 h/, "wa") && !hay(lg, nw, /Ya han pasado 13 h/), "a las 12 h 30 del último descanso: queda 1 h para empezar el de 11 h");
+[lg, nw] = trab(11.5, ["c", 240], ["r", 11 * 60]);
+ok(!hay(lg, nw, /Te queda 1 h|Ya han pasado 13 h|15 h/), "a las 11 h 30: todavía sin avisos de descanso diario");
+[lg, nw] = trab(13.5, ["c", 240], ["r", 11 * 60]);
+ok(hay(lg, nw, /no cabe el descanso de 11 h.*Solo cabe el reducido de 9 h/, "wa"), "a las 13 h 30: ya solo cabe el reducido de 9 h (aviso)");
+[lg, nw] = trab(13.5, ["c", 240], ["r", 9 * 60], ["c", 240], ["r", 9 * 60], ["c", 240], ["r", 9 * 60]);
+ok(hay(lg, nw, /ya hiciste 3 reducidos.*No puedes hacer otro reducido/, "er"), "a las 13 h 30 con 3 reducidos hechos: error, no cabe ninguno");
+{ // descanso partido: 3 h hechas a las 4 h del último descanso; trabajo hasta las 14 h desde el último descanso diario
+  const q = [["c", 240], ["r", 11 * 60], ["o", 240], ["r", 3 * 60], ["o", 420]]; const l = L(base, ...q), n = fin(base, ...q);
+  ok(hay(l, n, /primera parte \(3 h\) del descanso diario partido.*antes de que pasen 15 h/, "wa") && !hay(l, n, /Ya han pasado 13 h/), "con la primera parte de 3 h hecha: a las 13 h avisa de la segunda de 9 h (límite 15 h), no del reducido");
+}
+[lg, nw] = trab(3, ["c", 240], ["r", 11 * 60], ["o", 14 * 60], ["x", 9 * 60]);
+ok(!hay(lg, nw, /Ya han pasado 13 h|Te queda 1 h/), "un parado de 9 h cierra la jornada: la cuenta de 24 h empieza de cero");
+[lg, nw] = trab(16, ["c", 240], ["r", 11 * 60]);
+ok(hay(lg, nw, /más de 15 h/, "er"), "a las 16 h: error de 15 h");
 
 console.log(mal ? mal + " FALLAN" : "TODO BIEN");
 process.exit(mal ? 1 : 0);

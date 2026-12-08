@@ -115,7 +115,7 @@
     const primero = log.length ? log[0].s : now, semCompleta = primero <= sem, dosCompletas = primero <= semAnt;
     return {
       primero, semCompleta, dosCompletas,
-      cont, parte15, jd, jw, jdisp, wk, pw, dos: wk + pw, ampliadas, jIni, jIniSeguro, jornadas, descansos, reducidos, semanal, semanalProx, diario, tope,
+      cont, parte15, parte3, jd, jw, jdisp, wk, pw, dos: wk + pw, ampliadas, jIni, jIniSeguro, jornadas, descansos, reducidos, semanal, semanalProx, diario, tope,
       quedaSeguida: Math.max(0, 4.5 * H - cont), quedaDia: Math.max(0, tope - jd),
       quedaSemana: Math.max(0, Math.min(56 * H - wk, 90 * H - wk - pw)),
       abierta: ult ? Math.max(0, now - ult.s) : 0, enDescanso, parado,
@@ -142,8 +142,16 @@
     // v323: sin ningún descanso apuntado antes no se sabe desde cuándo cuentan las 24 h: ni 13 h ni 15 h (nunca un dato inventado)
     if (!c.enDescanso && !c.parado && c.jIniSeguro) {
       const desde = now - c.jIni;
+      // v326 (repaso de Lorena-web, punto 3): el descanso diario tiene que acabar dentro de las 24 h desde el último. De 11 h, tiene
+      // que EMPEZAR a las 13 h como tarde; de 9 h (reducido, máx. 3 entre semanales), a las 15 h; partido (3 h y luego 9 h), la segunda
+      // parte a las 15 h. Antes avisaba a las 13 h con «empieza pronto… 11 h», cuando ya no cabe. Textos fijos (sin horas): el aviso
+      // se da una sola vez por jornada.
       if (desde > 15 * H) a.push({ n: "er", x: "Llevas más de 15 h desde tu último descanso diario. El descanso diario (11 h, o 9 h reducido) tiene que caber dentro de las 24 h." });
-      else if (desde > 13 * H) a.push({ n: "wa", x: "Llevas más de 13 h desde tu último descanso diario. Empieza pronto el descanso: 11 h (o 9 h reducido, como mucho tres veces entre descansos semanales)." });
+      else if (desde >= 13 * H) {
+        if (c.parte3) a.push({ n: "wa", x: "Ya hiciste la primera parte (3 h) del descanso diario partido. Empieza la segunda, de 9 h, antes de que pasen 15 h desde tu último descanso." });
+        else if (c.reducidos >= 3) a.push({ n: "er", x: "Ya han pasado 13 h desde tu último descanso: no cabe el descanso de 11 h dentro de las 24 h, y ya hiciste 3 reducidos entre descansos semanales. No puedes hacer otro reducido." });
+        else a.push({ n: "wa", x: "Ya han pasado 13 h desde tu último descanso: no cabe el descanso de 11 h dentro de las 24 h. Solo cabe el reducido de 9 h, y tiene que empezar antes de que pasen 15 h." });
+      } else if (desde >= 12 * H && !c.parte3) a.push({ n: "wa", x: "Te queda 1 h para empezar el descanso de 11 h: tiene que acabar dentro de las 24 h desde tu último descanso." });
       const lim = ult.k === "c" ? 6 * H : 8 * H;
       if (c.abierta > lim) a.push({ n: "wa", x: "Llevas mucho rato en la misma actividad. Si se te olvidó cambiarla, pulsa la que toca y luego «Corregir hora de inicio»." });
     }

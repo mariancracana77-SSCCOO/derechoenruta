@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 323
 - Registro (arreglo de cuentas, orden de Lorena): si no hay ningún descanso diario apuntado antes, ya NO se inventa la hora de «Empieza el descanso diario antes de…». Sale «Sin datos: apunta tu último descanso diario (o corrige la hora)» en la fila corta, en «Ver todos los tiempos», sin rojo, y en el PDF. Los avisos de «más de 13 h» y «más de 15 h desde tu último descanso» solo salen cuando hay descanso o jornada apuntados. Con descanso apuntado todo sigue igual. Nada guardado cambia. Prueba fija nueva `pruebas/registro-calculos.cjs` (casos del Reglamento 561/2006: 11 h, 9 h reducido, 3 reducidos, partido 3+9, semanal 45 h y 24 h, seis períodos de 24 h, 56 h, 90 h, 4 h 30 con pausa 45 o 15+30 y «sin dato»): tiene que pasar siempre antes de publicar algo que toque el Registro.
 
+## Versión 326
+- Registro (repaso de Lorena-web, punto 3): los avisos del descanso diario llegan a tiempo. A las 12 h desde el último descanso: «te queda 1 h para empezar el de 11 h»; a las 13 h: «ya no cabe el de 11 h, solo el reducido de 9 h» (o error si ya hiciste 3 reducidos); con descanso partido hecho en 3 h, la segunda parte de 9 h antes de las 15 h; a las 15 h, error. Antes decía a las 13 h «empieza pronto… 11 h», cuando ya no cabía. Solo con dato seguro (descanso o jornada apuntados). Nada guardado cambia. Más casos en `pruebas/registro-calculos.cjs`.
+
 ## Versión 325
 - Registro (repaso de Lorena-web, 08/12): «Esta semana», «Esta semana y la anterior» y «Jornadas de 10 h» ya no dicen «quedan» cuando el primer apunte es posterior al lunes (o al lunes anterior): dicen «desde que apuntas (día): lo de antes no se sabe». Si ya te pasas del límite, sigue diciendo «te pasas». «Conducción hoy» pasa a «Conducción de la jornada» (puede venir de ayer). Con la semana completa, todo igual. Nada guardado cambia. Más casos en `pruebas/registro-calculos.cjs`.
 
