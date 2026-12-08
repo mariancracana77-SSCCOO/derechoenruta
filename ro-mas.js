@@ -557,7 +557,7 @@ window.RO_MAS = {
   "hora corregida a mano": "oră corectată manual",
   "Borrar este registro": "Șterge această înregistrare",
   "Aún no hay registros.": "Încă nu există înregistrări.",
-  "Deshacer": "Anulează",
+  "Jornada anulada": "Tură anulată", "Jornada apuntada": "Tură notată", "Jornada terminada sin apuntar": "Tură încheiată fără să fie notată", "Deshacer": "Anulează",
   "¿Sigues con {a}?": "Continui cu {a}?",
   "Lo apuntaste a las {a} y llevas {b} sin cambiar.": "Ai notat-o la {a} și de {b} nu ai schimbat nimic.",
   "Sí, sigo": "Da, continui",

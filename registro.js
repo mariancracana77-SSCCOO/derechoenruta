@@ -301,20 +301,25 @@
     guarda(); todo(); aviso(que);
   }
   // v315 (Lorena: «le daba sin querer a algo»): tras cada cambio, abajo durante 10 s «Has empezado… · Deshacer», un toque y vuelve
-  let tAviso = 0;
-  function aviso(que) {
+  let tAviso = 0, alDeshacer = null;
+  function aviso(que, otro) {
     let t = document.getElementById("rg-toast");
     if (!t) {
       t = document.createElement("div"); t.id = "rg-toast"; t.className = "rg-toast"; t.setAttribute("role", "status"); t.hidden = true;
       t.innerHTML = `<span></span><button type="button" class="btn">${esc(T("Deshacer"))}</button>`;
       document.body.appendChild(t);
-      t.querySelector("button").addEventListener("click", () => { t.hidden = true; clearTimeout(tAviso); $("rg-deshacer").click(); });
+      t.querySelector("button").addEventListener("click", () => { t.hidden = true; clearTimeout(tAviso); const f = alDeshacer; alDeshacer = null; if (f) f(); else $("rg-deshacer").click(); });
     }
+    alDeshacer = otro || null;
     const m = /^empezar (.+)$/.exec(que), k = m && Object.keys(K).find(x => K[x].n === m[1]);
-    t.querySelector("span").textContent = k ? T("Has empezado: {a}", { a: T(K[k].n) }) : T("Hecho: {a}", { a: T(que) });
+    t.querySelector("span").textContent = otro ? que : k ? T("Has empezado: {a}", { a: T(K[k].n) }) : T("Hecho: {a}", { a: T(que) });
     t.querySelector("button").textContent = T("Deshacer");
     t.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => { t.hidden = true; }, 10000);
   }
+  // v317 (Lorena: «que en todas partes funcione igual»): Mis descansos usa el mismo aviso con «Deshacer» al anular o terminar la
+  // jornada. texto ya traducido; alDeshacer vuelve atrás allí (y, si el Registro cambió por eso, también aquí).
+  window.DRAviso = (texto, alDeshacer) => aviso(texto, alDeshacer);
+  window.DRDeshacerRegistro = () => { if (st.deshacer) $("rg-deshacer").click(); };
   // v264: tras deshacer, borrar o recuperar, la ruta se pone de acuerdo con la última actividad
   const sincroniza = () => { if (window.RegistroRuta && window.RegistroRuta.sincroniza) window.RegistroRuta.sincroniza(); };
   function empieza(k) {
@@ -355,6 +360,7 @@
     if (!u || !TRABAJO[u.k]) return;
     const t = Math.max(+(e.detail && e.detail.t) || Date.now(), u.s + 1000);
     cambia("empezar " + K.r.n, () => st.log.push({ k: "r", s: t }));
+    if (e.detail) e.detail.hecho = true;
     if (window.RegistroRuta) window.RegistroRuta.actividad("r");
     dispatchEvent(new Event("dr-sincro"));
   });
@@ -363,6 +369,7 @@
     const ini = +(e.detail && e.detail.ini); if (!Number.isFinite(ini)) return;
     if (!st.log.some(x => x.s >= ini)) return;
     cambia("anular la jornada", () => { st.log = st.log.filter(x => x.s < ini); });
+    e.detail.hecho = true;
     sincroniza(); dispatchEvent(new Event("dr-sincro"));
   });
   addEventListener("dr-empieza-jornada", (e) => {

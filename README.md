@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 317
+- Mis descansos: al anular o terminar la jornada sale abajo «Deshacer» durante 10 segundos, igual que en el Registro. Deja la jornada como estaba y, si el Registro cambió por eso, también lo devuelve.
+
 ## Versión 316
 - Registro y Mi día: si una actividad lleva demasiado tiempo abierta (conducir más de 5 h, carga, espera u otros trabajos más de 8 h), la app pregunta «¿Sigues con…?». «Sí, sigo» la deja como está y «No, paré a las…» apunta el descanso a esa hora, así no se acumulan horas de más por olvido.
 
