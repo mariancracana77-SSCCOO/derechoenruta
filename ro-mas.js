@@ -542,6 +542,8 @@ window.RO_MAS = {
   "seis periodos de 24 h desde el final del último": "șase perioade de 24 h de la sfârșitul ultimei",
   "sin datos": "fără date",
   "Sin datos": "Fără date",
+  "Próximo descanso semanal": "Următoarea odihnă săptămânală",
+  "No sé cuándo acabó tu último descanso semanal. Apúntalo para saber cuándo toca el siguiente. Se calcula solo en cuanto pases 24 h o más sin trabajar entre dos jornadas.": "Nu știu când s-a terminat ultima ta odihnă săptămânală. Notează-o ca să știi când urmează următoarea. Se calculează singură de îndată ce ai 24 h sau mai mult fără lucru între două ture.",
   "¿Sigue en marcha tu jornada?": "Mai este în curs tura ta?",
   "Empezó el {cuando} y lleva {n} h abierta. Parece que se te olvidó terminarla. Dime a qué hora terminó de verdad, o anúlala.": "A început {cuando} și e deschisă de {n} h. Se pare că ai uitat să o închei. Spune-mi la ce oră s-a terminat de fapt, sau anuleaz-o.",
   "¿A qué hora terminó?": "La ce oră s-a terminat?",

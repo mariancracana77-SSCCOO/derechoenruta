@@ -250,7 +250,7 @@
       const ep = endpoint(); if (!ep || typeof suscrito === "undefined" || !suscrito) return;
       const lista = [], ahora = Date.now(), A = DATOS.aviso, V = DATOS.ver;
       const pon = (cuando, titulo, cuerpo) => { if (cuando > ahora + MIN) lista.push({ cuando: new Date(Math.round(cuando / MIN) * MIN).toISOString(), titulo: titulo.slice(0, 80), cuerpo: cuerpo.slice(0, 180) }); };
-      if (DATOS.avisos && V.semanal && c.prox) {
+      if (DATOS.avisos && V.semanal && c.prox && !c.prox.estimado) { // v329: sin avisos de un semanal estimado (no se sabe cuándo acabó el último)
         const fecha = fmt(c.prox.limite), cuerpo = c.prox.normal ? T("Tu descanso semanal tiene que empezar antes del {fecha} y tiene que ser normal (45 h).", { fecha }) : T("Tu descanso semanal tiene que empezar antes del {fecha}.", { fecha });
         [...new Set((A.semanal || []).map(Number).filter(n => n > 0))].slice(0, 2).forEach(n => pon(c.prox.limite - n * H, T("Descanso semanal: quedan {tiempo}", { tiempo: falta(n * H) }), cuerpo));
       }
@@ -573,9 +573,14 @@
         ? (p.casa ? TH("Tiene que ser **normal: 45 horas seguidas** o más, en tu casa o en la base de la empresa, sumando las horas que debes.") : TH("Tiene que ser **normal: 45 horas seguidas** o más."))
         : TH("Puede ser **reducido (24 horas)** o **normal (45 horas)**.") + (DATOS.internacional ? " " + esc(T("Dos reducidos seguidos solo si los dos son fuera de España.")) : "");
       // v143 (petición n.º 14, propuesta C): «Te quedan» en grande y los días que quedan
-      if (p && !c.curso) h += `${relojGrande(quedan, tarde ? T("Tenía que empezar antes del {fecha}", { fecha: fmt(p.limite) }) : T("Empieza el descanso semanal antes del {fecha}", { fecha: fmt(p.limite) }), 12 * H)}
+      // v329 (repaso del 08/12/2026, hallazgo A1): sin ningún descanso semanal apuntado ni calculado, «primera jornada + 144 h» NO es un dato:
+      // el último semanal real acabó antes de esa jornada, así que el límite verdadero es igual o más temprano. Sin dato, «Sin datos».
+      if (p && p.estimado && !c.curso) h += `<div class="desc-cuenta"><span class="desc-cuenta-et">${esc(T("Próximo descanso semanal"))}</span><b class="desc-cuenta-num">${esc(T("Sin datos"))}</b>
+        <span class="desc-cuenta-sub">${esc(T("No sé cuándo acabó tu último descanso semanal. Apúntalo para saber cuándo toca el siguiente. Se calcula solo en cuanto pases 24 h o más sin trabajar entre dos jornadas."))}</span></div>
+        <button class="btn sec" data-ir-apunte="semanal">${esc(T("Descansé antes de usar la app: apuntarlo a mano"))}</button>`;
+      else if (p && !c.curso) h += `${relojGrande(quedan, tarde ? T("Tenía que empezar antes del {fecha}", { fecha: fmt(p.limite) }) : T("Empieza el descanso semanal antes del {fecha}", { fecha: fmt(p.limite) }), 12 * H)}
         ${diasSemanal(ahora, p.limite)}
-        <p class="desc-tipo">${tipo}</p>${p.estimado ? `<p class="ayuda">${esc(T("Cuento desde que empezó tu primera jornada apuntada. Se afina en cuanto descanses 24 h seguidas."))}</p>` : ""}`;
+        <p class="desc-tipo">${tipo}</p>`;
       const total = c.pendientes.reduce((t, d) => t + d.queda, 0);
       if (c.pendientes.length) h += `<div class="desc-bloque"><h3>${esc(T("Horas por compensar"))}</h3>
         <p class="desc-total"><span>${esc(T("Total por compensar"))}</span><b>${esc(horas(total))}</b></p><ul class="desc-deudas">${c.pendientes.map(d => { const v = { horas: horas(d.queda), desde: fmt(d.de.ini), dia: fmtDia(d.plazo - 1) };
@@ -914,7 +919,8 @@
     const FONDO = [0.906, 0.941, 0.984], FONDO2 = [0.965, 0.976, 0.992];
     const min = DATOS.internacional ? 5 : 7, n12 = c.ultimos12.length, falta12 = 12 - n12;
     const tarj = [];
-    if (c.prox) tarj.push({ et: "Próximo descanso semanal, antes del", val: fmt(c.prox.limite), col: AZUL, nota: c.prox.normal ? "Tiene que ser normal: 45 h o más" : "Reducido (24 h) o normal (45 h)", ncol: c.prox.normal ? ROJO : VERDE });
+    if (c.prox && c.prox.estimado) tarj.push({ et: "Próximo descanso semanal", val: "Sin datos", col: GRIS, nota: "Apunta cuándo acabó tu último descanso semanal", ncol: GRIS });
+    else if (c.prox) tarj.push({ et: "Próximo descanso semanal, antes del", val: fmt(c.prox.limite), col: AZUL, nota: c.prox.normal ? "Tiene que ser normal: 45 h o más" : "Reducido (24 h) o normal (45 h)", ncol: c.prox.normal ? ROJO : VERDE });
     if (c.pendientes.length) { const tot = c.pendientes.reduce((t, d) => t + d.queda, 0); tarj.push({ et: "Horas por compensar", val: horas(tot), col: ROJO, nota: c.pendientes.length === 1 ? "1 descanso por compensar" : c.pendientes.length + " descansos por compensar", ncol: GRIS }); }
     if (n12) tarj.push({ et: "En casa (mínimo " + min + " de cada 12)", val: c.enCasa + " de " + n12, col: c.enCasa >= min ? VERDE : c.enCasa + falta12 >= min ? AZUL : ROJO, nota: c.findeCasa + " en fin de semana (mín. 1 cada 12 sem.)", ncol: c.findeCasa ? VERDE : falta12 > 0 ? AZUL : ROJO });
     if (tarj.length) {
