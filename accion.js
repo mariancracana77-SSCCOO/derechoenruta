@@ -186,7 +186,7 @@
   // (doble tripulación: 9 h dentro de 30 h → inicio + 21 h). Es la misma cuenta que enseña la pantalla de Mis descansos.
   function descanso() {
     const d = leeJSON("ccoo-descansos"), h = d && d.hoy;
-    if (!h || !Number.isFinite(h.ini)) return null;
+    if (!h || !Number.isFinite(h.ini) || Date.now() - h.ini > 30 * H) return null; // v328: una jornada olvidada (más de 30 h) no cuenta
     const lim = h.ini + (h.doble ? 21 : 13) * H;
     return { lim, queda: lim - Date.now(), ini: h.ini };
   }

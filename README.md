@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 323
 - Registro (arreglo de cuentas, orden de Lorena): si no hay ningún descanso diario apuntado antes, ya NO se inventa la hora de «Empieza el descanso diario antes de…». Sale «Sin datos: apunta tu último descanso diario (o corrige la hora)» en la fila corta, en «Ver todos los tiempos», sin rojo, y en el PDF. Los avisos de «más de 13 h» y «más de 15 h desde tu último descanso» solo salen cuando hay descanso o jornada apuntados. Con descanso apuntado todo sigue igual. Nada guardado cambia. Prueba fija nueva `pruebas/registro-calculos.cjs` (casos del Reglamento 561/2006: 11 h, 9 h reducido, 3 reducidos, partido 3+9, semanal 45 h y 24 h, seis períodos de 24 h, 56 h, 90 h, 4 h 30 con pausa 45 o 15+30 y «sin dato»): tiene que pasar siempre antes de publicar algo que toque el Registro.
 
+## Versión 328
+- Mis descansos (repaso de datos inventados, hallazgo A4; orden de Lorena): una jornada que se queda abierta más de 30 h es un olvido. Antes: «Te has pasado desde hace 59 h» en rojo y, al pulsar «Termino la jornada», se apuntaba una jornada de 60 h que rompía las cuentas. Ahora: Mis descansos pregunta «¿Sigue en marcha tu jornada?» con «¿A qué hora terminó?» (dentro de las 30 h de empezar, como el formulario manual) y «Terminarla a esa hora» (con «Deshacer») o «Anular la jornada»; Inicio no cuenta una jornada olvidada ni hay avisos de ella; el Registro no la cierra solo con 60 h. Una jornada normal (menos de 30 h) sigue exactamente igual. No se reescribe nada de lo guardado (`ccoo-descansos`). Prueba nueva `pruebas/descansos-olvidada.cjs`.
+
 ## Versión 327
 - Mis incentivos (lo pidió Lorena): la caja del día, la semana o el mes (v322) se ve bien en modo oscuro: mismo diseño (azul con borde suave) con fondo azul noche, texto claro y borde azul apagado. Antes en oscuro la caja seguía clara con texto oscuro. Solo estilo; el modo claro no cambia.
 

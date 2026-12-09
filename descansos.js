@@ -256,7 +256,7 @@
       }
       if (DATOS.avisos && V.semanal) c.pendientes.slice(0, 3).forEach(d => pon(d.plazo - 3 * DIA, T("Compensación de descanso pendiente"), T("Te quedan {horas} por compensar antes del {dia} a medianoche.", { horas: horas(d.queda), dia: fmtDia(d.plazo - 1) })));
       const h = DATOS.hoy;
-      if (DATOS.avisos && V.diario && h && +A.diario > 0) {
+      if (DATOS.avisos && V.diario && h && +A.diario > 0 && ahora - h.ini <= 30 * H) { // v328: sin avisos de una jornada olvidada
         const lim = h.ini + (h.doble ? 21 : 13) * H, hora = new Date(lim).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" });
         pon(lim - A.diario * H, T("Descanso diario"), h.doble ? T("Tu descanso diario de 9 h tiene que empezar antes de las {hora}.", { hora }) : T("Tu descanso diario de 11 h tiene que empezar antes de las {hora}.", { hora }));
       }
@@ -319,6 +319,37 @@
       <p class="desc-pausas-lista">${ps.map(p => esc(T("a las {hora}: {t}", { hora: hora(p.s), t: falta(p.d) }) + (p.abierta ? " (" + T("ahora") + ")" : ""))).join(" · ")}</p>
       ${larga ? `<p class="desc-pausas-ok">${icono("check", "p")}<span>${esc(T("Una de ellas es de 3 h o más: te vale como primera parte del descanso partido."))}</span></p>` : ""}</div>`;
   }
+  // v328 (repaso del 08/12/2026, hallazgo A4): una jornada que se queda abierta más de 30 h (el máximo posible es 21 h + 9 h de descanso)
+  // es un olvido, no una jornada de verdad: ya no se cuenta «Te has pasado desde hace 59 h» ni se apunta una jornada de 60 h. Se pregunta
+  // «¿a qué hora terminó?» (como en el formulario manual: dentro de las 30 h de empezar) o se anula. No se reescribe nada de lo guardado.
+  function pintaOlvidada(h) {
+    const ahora = Date.now(), abierta = Math.floor((ahora - h.ini) / H);
+    $("desc-hoy").innerHTML = `<h2 class="desc-tit">${icono("reloj", "p")}${esc(T("¿Sigue en marcha tu jornada?"))}</h2>
+      <p class="desc-vacio">${esc(T("Empezó el {cuando} y lleva {n} h abierta. Parece que se te olvidó terminarla. Dime a qué hora terminó de verdad, o anúlala.", { cuando: fmt(h.ini), n: abierta }))}</p>
+      <label class="desc-antes"><span>${esc(T("¿A qué hora terminó?"))}</span><input type="datetime-local" id="desc-olv-fin" min="${aLocal(h.ini)}" max="${aLocal(ahora)}"></label>
+      <button class="btn grande" id="desc-olv-termina">${icono("reloj", "p")}${esc(T("Terminarla a esa hora"))}</button>
+      <button class="btn sec" id="desc-olv-anula">${esc(T("Anular la jornada"))}</button>
+      <p class="msg" id="desc-hoy-msg" role="alert"></p>`;
+    $("desc-olv-termina").onclick = () => {
+      const v = $("desc-olv-fin").value, fin = v ? new Date(v).getTime() : NaN;
+      if (!Number.isFinite(fin)) return avisoHoy(T("Pon la hora a la que terminó."));
+      if (fin <= h.ini + 10 * MIN) return avisoHoy(T("Esa hora es antes de que empezara la jornada, o muy poco después."));
+      if (fin > Date.now()) return avisoHoy(T("Esa hora todavía no ha llegado."));
+      if (fin - h.ini > 30 * H) return avisoHoy(T("Una jornada no puede durar más de 30 horas. Pon la hora real de fin, o anúlala."));
+      const id = Date.now().toString(36), antesHoy = { ...h };
+      DATOS.jornadas.push({ id, ini: h.ini, fin, doble: !!h.doble, partido: !!h.partido, ferry: false });
+      DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro"));
+      if (window.DRAviso) window.DRAviso(T("Jornada apuntada"), () => { DATOS.jornadas = DATOS.jornadas.filter(j => j.id !== id); DATOS.hoy = antesHoy; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); });
+    };
+    $("desc-olv-anula").onclick = () => {
+      if (!confirm(T("¿Anular la jornada? No se apuntará."))) return;
+      const antesHoy = { ...h }; let anuladaAntes = null;
+      DATOS.hoy = null; guarda();
+      try { anuladaAntes = localStorage.getItem("ccoo-jornada-anulada"); localStorage.setItem("ccoo-jornada-anulada", String(Date.now())); } catch (_) { /* sin almacenamiento */ }
+      pinta(); dispatchEvent(new Event("dr-sincro"));
+      if (window.DRAviso) window.DRAviso(T("Jornada anulada"), () => { DATOS.hoy = antesHoy; guarda(); try { if (anuladaAntes == null) localStorage.removeItem("ccoo-jornada-anulada"); else localStorage.setItem("ccoo-jornada-anulada", anuladaAntes); } catch (_) { /* */ } pinta(); dispatchEvent(new Event("dr-sincro")); });
+    };
+  }
   function pintaHoy(dd) {
     const h = DATOS.hoy, ahora = Date.now(), quedanRed = Math.max(0, 3 - dd.reducidosAhora);
     const red = `<p class="desc-red"><span class="desc-puntos">${[0, 1, 2].map(i => `<i class="${i < dd.reducidosAhora ? "usado" : ""}"></i>`).join("")}</span>${esc(T("Descansos diarios reducidos usados: {n} de 3 (hasta el próximo descanso semanal).", { n: Math.min(3, dd.reducidosAhora) }))}</p>`;
@@ -351,6 +382,7 @@
       };
       return;
     }
+    if (ahora - h.ini > 30 * H) return pintaOlvidada(h); // v328: jornada olvidada
     const l11 = h.ini + 13 * H, l9 = h.ini + 15 * H, l30 = h.ini + 21 * H;
     const lim = h.doble ? [`<li>${TH("Tu descanso diario de **9 h** tiene que empezar antes de las **{hora}** (doble tripulación: 9 h dentro de 30 h).", { hora: fmt(l30) })}</li>`]
       : [`<li>${TH("Descanso normal de **11 h**: empieza antes de las **{hora}**.", { hora: fmt(l11) })}</li>`,
@@ -1054,7 +1086,7 @@
   addEventListener("dr-registro-para", (e) => {
     const x = e.detail || {}; if (!Number.isFinite(x.t)) return;
     MOVIL.al(); DATOS = lee();
-    const h = DATOS.hoy; if (!h || x.t <= h.ini) return;
+    const h = DATOS.hoy; if (!h || x.t <= h.ini || x.t - h.ini > 30 * H) return; // v328: una jornada olvidada (más de 30 h) no se cierra sola con 60 h: se pregunta la hora de fin en Mis descansos
     const antesHoy = { ...h }, id = x.t - h.ini >= 10 * MIN ? Date.now().toString(36) : null;
     if (id) DATOS.jornadas.push({ id, ini: h.ini, fin: x.t, doble: !!h.doble, partido: !!h.partido, ferry: false });
     DATOS.hoy = null; guarda(); pinta();
