@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 343
+- Registro de actividades (lo pidió el padre: «todo en un solo sitio»; Lorena lo aprobó): botón «Inicio de jornada» en el Registro y en la tarjeta de Inicio (pide elegir con qué actividad empiezas; no empieza nada solo) y «Terminar jornada» también dentro del Registro (antes «Empiezo / Termino la jornada»: mismo botón, nombre nuevo en toda la app y la guía). Mientras descansas, el Registro enseña a qué hora se cumple el descanso diario de 11 h y de 9 h y el semanal de 24 y 45 h (solo suma esas horas al inicio del descanso; ninguna cuenta nueva). Nada se borra. Guía y rumano al día. Prueba nueva: `pruebas/registro-inicio-jornada.cjs`.
+
 ## Versión 342
 - Mis descansos (lo pidió Lorena: «todo lo automático se puede corregir»; sin cuentas nuevas, nada se borra): en «Todo lo apuntado», cada descanso semanal calculado solo tiene el botón «No era un descanso semanal» (p. ej. un día sin apuntar que fabricó un semanal y una deuda falsos). El descanso no se borra: pasa a «Descansos que dijiste que no eran semanales» con «Volver a contarlo», y hay «Deshacer» 10 s. Guía y rumano al día. Prueba nueva: `pruebas/descansos-no-era-semanal.cjs`.
 

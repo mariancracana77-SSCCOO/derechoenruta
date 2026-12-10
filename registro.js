@@ -358,7 +358,7 @@
   }
   // v305 (Lorena: «si activo en donde sea que estoy trabajando, que todo lo ponga y se active»): el Registro y Mis descansos
   // dicen lo mismo. Con una actividad de trabajo abierta, Mis descansos empieza la jornada (si no la hay) desde que empezaste a
-  // trabajar; al pulsar «Termino la jornada» allí, aquí se pone Descanso; al pulsar «Empiezo la jornada» allí, aquí «Otros
+  // trabajar; al pulsar «Terminar jornada» allí, aquí se pone Descanso; al pulsar «Inicio de jornada» allí, aquí «Otros
   // trabajos» (si usas el Registro). Solo se añaden actividades como al tocar un botón (con «Deshacer»); nada se borra.
   const TRABAJO = { c: 1, ca: 1, de: 1, o: 1, d: 1 };
   // Desde cuándo trabajas: hacia atrás mientras sean trabajos o paradas cortas (menos de 3 h; el descanso diario es más largo)
@@ -473,6 +473,12 @@
       const ya = d >= 45 * H ? "ya vale como descanso semanal normal" : d >= 24 * H ? "ya vale como descanso semanal reducido (24 h)" : d >= 11 * H ? "ya vale como descanso diario normal (11 h)"
         : d >= 9 * H ? "ya vale como descanso diario reducido (9 h)" : d >= 45 * M ? "ya vale como pausa (45 min)" : "aún no llega a pausa (45 min)";
       h += fila(T("Descansando desde las {h}", { h: hora(u.s) }), dur(d), "", T(ya));
+      // v343 (el padre: «el descanso se calcula solo y se ve aquí»): lo mismo que ya dice la línea de arriba, con la hora a la que se cumple cada uno (solo suma 11, 9, 24 o 45 h al inicio; nada nuevo)
+      h += fila(T("Descanso diario normal (11 h)"), d >= 11 * H ? T("cumplido") : cuando(u.s + 11 * H, now), "", "");
+      // con 3 reducidos ya hechos el de 9 h no vale: no se dice «cumplido»
+      // c.reducidos ya cuenta este descanso si dura entre 9 y 11 h: los de ANTES son uno menos (si no, el 3.º reducido válido diría «ya no vale»)
+      const previos = c.reducidos - (d >= 9 * H && d < 11 * H ? 1 : 0);
+      h += fila(T("Descanso diario reducido (9 h)"), previos >= 3 ? T("ya no vale") : d >= 9 * H ? T("cumplido") : cuando(u.s + 9 * H, now), "", previos >= 3 ? T("ya hiciste 3 reducidos: tiene que ser de 11 h") : "");
     } else if (c.parado) {
       const u = log[log.length - 1];
       h += fila(T("Parado desde las {h}", { h: hora(u.s) }), dur(now - u.s), "", T("no cuenta como descanso"));

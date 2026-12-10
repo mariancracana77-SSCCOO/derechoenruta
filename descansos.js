@@ -43,7 +43,7 @@
     guiatit: T("Cómo se usa (guía rápida)"),
     tabhoy: T("Hoy"), tabapuntar: T("Apuntar"), tablista: T("Lo apuntado"), tabajustes: T("Ajustes"),
     apjornada: T("Una jornada"), apsemanal: T("Un descanso semanal"), apcomp: T("Una compensación"),
-    ayudaj: T("Desde que empezaste a trabajar después de un descanso hasta que paraste para el descanso diario. Si usas «Empiezo la jornada» en «Hoy», se apunta sola."),
+    ayudaj: T("Desde que empezaste a trabajar después de un descanso hasta que paraste para el descanso diario. Si usas «Inicio de jornada» en «Hoy», se apunta sola."),
     jini: T("Empecé a trabajar"), jfin: T("Terminé (empieza el descanso)"),
     jpartido: T("Hice el descanso partido: una parada de 3 h o más durante la jornada (y 9 h al final)"),
     jdoble: T("Fui con otro conductor (doble tripulación)"), jferry: T("El descanso se cortó por un ferry o un tren"), jguardar: T("Guardar jornada"),
@@ -60,9 +60,9 @@
   });
   // Guía rápida (plegable, traducible)
   const GUIA = () => [
-    [T("Al empezar a trabajar"), T("En «Hoy», pulsa «Empiezo la jornada» (si empezaste antes, pon antes la hora real). Te digo hasta qué hora puedes estar antes de parar para el descanso diario (11 h, 9 h reducido o partido 3 h + 9 h)."), { tab: "hoy", sel: () => document.querySelector("#desc-empieza") || document.querySelector("#desc-termina") }],
-    [T("Si empezaste antes"), T("Si ya son las 10 y empezaste a las 8, pon las 8 en el campo de la hora antes de pulsar «Empiezo la jornada». Con la jornada en marcha, también puedes cambiarla en «Cambiar la hora de inicio». Esas horas cuentan igual."), { tab: "hoy", sel: () => document.querySelector("#desc-hoy-hora") || document.querySelector("#desc-hoy-cambia") }],
-    [T("Al parar"), T("Pulsa «Termino la jornada»: se apunta sola y empieza a contar tu descanso diario."), { tab: "hoy", sel: () => document.querySelector("#desc-termina") || document.querySelector("#desc-empieza") }],
+    [T("Al empezar a trabajar"), T("En «Hoy», pulsa «Inicio de jornada» (si empezaste antes, pon antes la hora real). Te digo hasta qué hora puedes estar antes de parar para el descanso diario (11 h, 9 h reducido o partido 3 h + 9 h)."), { tab: "hoy", sel: () => document.querySelector("#desc-empieza") || document.querySelector("#desc-termina") }],
+    [T("Si empezaste antes"), T("Si ya son las 10 y empezaste a las 8, pon las 8 en el campo de la hora antes de pulsar «Inicio de jornada». Con la jornada en marcha, también puedes cambiarla en «Cambiar la hora de inicio». Esas horas cuentan igual."), { tab: "hoy", sel: () => document.querySelector("#desc-hoy-hora") || document.querySelector("#desc-hoy-cambia") }],
+    [T("Al parar"), T("Pulsa «Terminar jornada»: se apunta sola y empieza a contar tu descanso diario."), { tab: "hoy", sel: () => document.querySelector("#desc-termina") || document.querySelector("#desc-empieza") }],
     [T("El descanso semanal"), T("Cuando lo termines, ve a «Apuntar» > «Un descanso semanal» y pon cuándo empezó y acabó. Te calculo cuándo te toca el siguiente y si tienes horas que compensar."), { tab: "apuntar", apunte: "semanal", sel: '[data-form="semanal"]' }],
     [T("Si se te olvidó"), T("En «Apuntar» puedes poner a mano cualquier jornada o descanso de días pasados."), { tab: "apuntar", sel: "[data-panel=apuntar] [data-apunte]" }],
     [T("Revisar"), T("En «Lo apuntado» ves todo, con filtros (semanales, en fin de semana, entre semana o jornadas). Lo que no cumple sale marcado en rojo."), { tab: "lista", sel: () => { if (VISTA !== "todo") { VISTA = "todo"; pinta(); } return document.querySelector("#desc-filtro"); } }],
@@ -373,7 +373,7 @@
       }
       $("desc-hoy").innerHTML = `<h2 class="desc-tit">${icono("reloj", "p")}${esc(desc ? T("Estás descansando") : T("Descanso diario"))}</h2>
         ${tarjeta || `<p class="desc-vacio">${esc(T("Pulsa al empezar a trabajar y te digo hasta qué hora puedes estar antes de parar para el descanso diario."))}</p>`}
-        <button class="btn grande" id="desc-empieza">${icono("reloj", "p")}${esc(T("Empiezo la jornada"))}</button>
+        <button class="btn grande" id="desc-empieza">${icono("reloj", "p")}${esc(T("Inicio de jornada"))}</button>
         <p class="msg" id="desc-hoy-msg" role="alert"></p>
         <details class="desc-mas"><summary>${esc(T("Más opciones"))}</summary>
           <label class="desc-antes"><span>${esc(T("¿Empezaste antes? Pon la hora real (si lo dejas vacío, cuenta desde ahora)"))}</span><input type="time" id="desc-hoy-hora"></label>
@@ -417,7 +417,7 @@
         <label class="check"><input type="checkbox" id="desc-hoy-doble2" ${h.doble ? "checked" : ""}><span>${esc(T("Hoy voy con otro conductor (doble tripulación)"))}</span></label>
         <p class="msg" id="desc-hoy-msg" role="alert"></p></details>
       <div class="botones desc-hoy-bot">
-        <button class="btn grande" id="desc-termina">${esc(T("Termino la jornada"))}</button>
+        <button class="btn grande" id="desc-termina">${esc(T("Terminar jornada"))}</button>
         <button class="enlace-desact" id="desc-cancela">${esc(T("Anular esta jornada"))}</button></div>
       ${red}`;
     // v341: si la jornada se abrió sola (desde el Registro) no se pudo decir que ibas con otro conductor: ahora se cambia aquí, solo para esta jornada.
@@ -452,7 +452,7 @@
       pinta(); dispatchEvent(new Event("dr-sincro"));
       conDeshacer(T("Jornada anulada"), antesHoy, null, anuladaAntes, det.hecho); };
   }
-  // v333 (Lorena: «el registro de actividades en Inicio, con los botones»): «Termino la jornada» sale también en Inicio. Es la misma
+  // v333 (Lorena: «el registro de actividades en Inicio, con los botones»): «Terminar jornada» sale también en Inicio. Es la misma
   // cuenta que el botón de esta pantalla (antes estaba dentro de pintaHoy): misma pregunta, mismo apunte y mismo «Deshacer».
   // sinPreguntar: Inicio ya preguntó en su propia tarjeta. Solo termina si hay jornada abierta de menos de 30 h.
   function terminaJornada(sinPreguntar, conDeshacerPint) {
@@ -868,7 +868,7 @@
         det += `</div>`;
       });
       if (js.length && !MODO && SEL <= hoy) det += `<p class="dsd-otra"><button type="button" class="enlace-desact" data-dsd-nueva>${esc(T("Apuntar otra jornada este día"))}</button></p>`;
-      if (SEL === hoy && DATOS.hoy) det += `<p class="ayuda">${esc(T("Tienes una jornada en marcha desde las {hora}: se apunta sola al pulsar «Termino la jornada» en «Hoy».", { hora: hora(DATOS.hoy.ini) }))}</p>`;
+      if (SEL === hoy && DATOS.hoy) det += `<p class="ayuda">${esc(T("Tienes una jornada en marcha desde las {hora}: se apunta sola al pulsar «Terminar jornada» en «Hoy».", { hora: hora(DATOS.hoy.ini) }))}</p>`;
       h += `<section class="dsd-det" aria-live="polite">${det}</section>`;
     } else {
       h += `<div class="dsd-lista">${dias.map(d => {
@@ -1121,7 +1121,7 @@
   }
   prepara();
   // v305 (Lorena: «si le di a conducción, que no ponga "Empieza mi jornada"»): si el Registro dice que trabajas y no hay jornada
-  // en marcha, se empieza aquí desde que empezaste a trabajar (como si pulsaras «Empiezo la jornada» a esa hora). No se hace si
+  // en marcha, se empieza aquí desde que empezaste a trabajar (como si pulsaras «Inicio de jornada» a esa hora). No se hace si
   // ya terminaste una jornada después de empezar esa actividad (así no vuelve a abrir una que cerraste tú).
   // v319: el Registro cambió la hora de la actividad con la que empezó la jornada de hoy: aquí, la misma hora
   addEventListener("dr-cambia-hora", (e) => {

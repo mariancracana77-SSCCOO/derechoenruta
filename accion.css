@@ -2981,3 +2981,8 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 .rg-paso-lista { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
 .rg-paso-lista li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0 2px 4px; border-bottom: 1px solid var(--linea); font-weight: 600; }
 .rg-paso-lista li:last-child { border-bottom: 0; }
+
+/* v343 · Inicio de jornada / Terminar jornada (Inicio y Registro de actividades) */
+.ar-rini { background: linear-gradient(180deg, #ffffff, #dfe4ec); color: #14181f; flex: 1 1 100%; min-height: 52px; box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 #fff; }
+.rg-jornada { margin: 0 0 10px; } .rg-jornada .btn { width: 100%; min-height: 52px; font-weight: 800; }
+.rg-jor-msg { margin: 6px 0 0; font-weight: 600; color: var(--suave); }

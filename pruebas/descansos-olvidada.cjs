@@ -65,7 +65,7 @@ const H = 3600000;
   ({ ctx, p, ini, errs } = await abre(5));
   const t5 = await p.locator("#desc-hoy").innerText();
   ok(await p.locator("#desc-olv-termina").count() === 0 && /Te quedan|quedan/i.test(t5), "jornada de 5 h: todo igual que antes (cuenta atrás, sin pregunta de olvido)");
-  ok(await p.locator("#desc-termina").count() === 1, "jornada de 5 h: sigue el botón «Termino la jornada»");
+  ok(await p.locator("#desc-termina").count() === 1, "jornada de 5 h: sigue el botón «Terminar jornada»");
   await ctx.close();
 
   // 4) Inicio no cuenta una jornada olvidada

@@ -437,6 +437,7 @@
     const k = u && R.tipo(u.k) ? u.k : null, parado = !!u && u.k === "x";
     if (pideIn && pideIn.que === "k" && u && u.k === pideIn.k) pideIn = null;
     if (pideIn && pideIn.que === "fin" && !x) pideIn = null;
+    if (pideIn && pideIn.que === "ini" && x) pideIn = null; // la jornada ya está en marcha
     const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
     const nombre = !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : tr(R.nombre(u.k));
     const sub = !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
@@ -454,7 +455,10 @@
     const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
     let h = `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(!u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(nombre)}</b><span>${esc(sub)}</span>${sub2 ? `<span>${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente ? u.s : ""}">${u && reciente ? esc(crono(ahora - u.s)) : ""}</b></div>`
       + `<div class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></div></div>`;
-    if (pideIn) {
+    if (pideIn && pideIn.que === "ini") {
+      // v343 (el padre: «pulso Inicio de jornada y lo primero es elegir la actividad»): no empieza nada solo; la primera actividad abre la jornada como siempre
+      h += `<div class="ar-reg-pide ar-rt-n" role="alert"><p>${esc(tr("Elige con qué empiezas la jornada: toca una actividad."))}</p><div class="ar-reg-acc"><button type="button" class="ar-rno" data-ar-no>${esc(tr("No"))}</button></div></div>`;
+    } else if (pideIn) {
       const corta = x && ahora - x.ini < 10 * 60000;
       const q = pideIn.que === "k" ? tr("¿Empiezas {a} ahora?", { a: tr(R.nombre(pideIn.k)) })
         : corta ? tr("¿Terminar la jornada? Lleva menos de 10 minutos, así que no se apuntará.") : tr("¿Terminar la jornada ahora? Se apuntará y empezará tu descanso diario.");
@@ -463,8 +467,9 @@
     }
     h += `<div class="ar-reg-bot">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${k === o && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${k === o && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
     const pie = [];
+    if (!x) pie.push(`<button type="button" class="ar-rp ar-rini" data-ar-ini>${esc(tr("Inicio de jornada"))}</button>`);
     if (R.puedeDeshacer() && u && ahora - u.s < 10 * 60000) pie.push(`<button type="button" class="ar-rp" data-ar-des>${esc(tr("Deshacer"))}</button>`);
-    if (x) pie.push(`<button type="button" class="ar-rp ar-rfin" data-ar-fin>${esc(tr("Termino la jornada"))}</button>`);
+    if (x) pie.push(`<button type="button" class="ar-rp ar-rfin" data-ar-fin>${esc(tr("Terminar jornada"))}</button>`);
     if (pie.length) h += `<div class="ar-reg-pie">${pie.join("")}</div>`;
     c.innerHTML = h;
   }
@@ -474,6 +479,7 @@
       if (Date.now() - tSi < 450 && e.target.closest("[data-ar-k], [data-ar-fin]")) return; // doble toque en «Sí»: el segundo toque no abre otra pregunta
       const b = e.target.closest("[data-ar-k]");
       if (b) { if (!b.classList.contains("on")) { pideIn = { que: "k", k: b.dataset.arK }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); } return; }
+      if (e.target.closest("[data-ar-ini]")) { pideIn = { que: "ini" }; pintaRegistro(); return; }
       if (e.target.closest("[data-ar-fin]")) { pideIn = { que: "fin" }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); return; }
       if (e.target.closest("[data-ar-no]")) { pideIn = null; pintaRegistro(); return; }
       if (e.target.closest("[data-ar-des]")) { R.deshace(); return; }
@@ -484,6 +490,30 @@
       }
     });
   }
+  // v343: los mismos botones «Inicio de jornada» / «Terminar jornada» dentro de la pantalla del Registro de actividades
+  function pintaJornadaReg() {
+    const c = $("rg-jornada"); if (!c) return;
+    let x = null; try { x = descanso(); } catch (_) { x = null; }
+    const pide = c.querySelector(".rg-jor-pide");
+    if (c.dataset.x === (x ? "1" : "0") && c.firstChild && !pide) return;
+    c.dataset.x = x ? "1" : "0";
+    c.innerHTML = x ? `<button type="button" class="btn zc-btn rg-jor-fin" data-rj-fin>${icono("reloj", "p")}<span>${esc(tr("Terminar jornada"))}</span></button>`
+      : `<button type="button" class="btn zc-btn rg-jor-ini" data-rj-ini>${icono("reloj", "p")}<span>${esc(tr("Inicio de jornada"))}</span></button><p class="rg-jor-msg" id="rg-jor-msg" role="status" aria-live="polite"></p>`;
+  }
+  { const c = $("rg-jornada");
+    if (c) c.addEventListener("click", (e) => {
+      if (e.target.closest("[data-rj-ini]")) {
+        const m = $("rg-jor-msg"); if (m) m.textContent = tr("Elige con qué empiezas la jornada: toca una actividad.");
+        const b = $("rg-ahora"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (e.target.closest("[data-rj-fin]") && typeof window.DRTerminaJornada === "function") { window.DRTerminaJornada(false); setTimeout(pintaJornadaReg, 400); }
+    });
+  }
+  addEventListener("dr-sincro", () => setTimeout(pintaJornadaReg, 50));
+  addEventListener("hashchange", () => setTimeout(pintaJornadaReg, 100));
+  setInterval(() => { if (!document.hidden) pintaJornadaReg(); }, 4000);
+  setTimeout(pintaJornadaReg, 600);
   // el reloj de la tarjeta corre cada segundo mientras Inicio se ve (solo cambia el texto del tiempo)
   setInterval(() => { const t = $("ar-reg-tm"); if (t && !document.hidden && t.dataset.s && document.body.dataset.vista === "inicio") t.textContent = crono(Date.now() - (+t.dataset.s)); }, 1000);
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
