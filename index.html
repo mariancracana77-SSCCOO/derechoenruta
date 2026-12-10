@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://kdfedwcskymaitvpryvg.supabase.co https://tile.openstreetmap.org; connect-src 'self' https://kdfedwcskymaitvpryvg.supabase.co wss://kdfedwcskymaitvpryvg.supabase.co; media-src 'self' https://kdfedwcskymaitvpryvg.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://kdfedwcskymaitvpryvg.supabase.co https://tile.openstreetmap.org; connect-src 'self' https://kdfedwcskymaitvpryvg.supabase.co wss://kdfedwcskymaitvpryvg.supabase.co https://api.open-meteo.com; media-src 'self' https://kdfedwcskymaitvpryvg.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -575,6 +575,7 @@
         <li>Puede faltar alguno, haber cambiado o estar en el otro sentido de la autopista.</li>
         <li>«Abierto» sale del horario, no de si hay plazas libres. «Cerrado» sale del horario apuntado; si un aparcamiento no tiene horario, sale como «Sin horario».</li>
         <li>Para calcular la ruta, el origen y el destino pasan por el servidor de la sección sin guardarse. Mientras conduces, tu ubicación no sale del móvil.</li>
+        <li>Si enciendes el interruptor «Efectos» (viene apagado), el tiempo de la cabina se pide a Open-Meteo con tu ubicación aproximada (a unos 10 km), solo si ya has dado permiso de ubicación a la app. No se guarda y lo puedes apagar cuando quieras.</li>
         <li>El modo «Mapa» descarga el mapa de OpenStreetMap: su servidor ve la zona que miras, como cualquier mapa.</li>
       </ul></details>
     </div>
@@ -1998,6 +1999,7 @@
 <script src="guia.js?v=351"></script>
 <script src="perdido.js?v=351"></script>
 <script src="cabina.js?v=351"></script>
+<script src="tiempo-cabina.js?v=351"></script>
 <script src="accion.js?v=351"></script>
 <script src="web-pc.js?v=351"></script>
 </body>
