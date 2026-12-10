@@ -192,11 +192,15 @@
 .cb-cab[data-modo="duerme"] .cb-relojes, .cb-cab[data-modo="duerme"] .cb-testigos { filter: brightness(.55) saturate(.8); }
 
 /* testigos */
-.cb-testigos { position: absolute; z-index: 3; left: 0; right: 0; bottom: 25%; display: flex; justify-content: center; gap: 14px; transition: filter 1s; }
-.cb-t { --tc: #232c38; display: grid; place-items: center; width: 24px; height: 24px; color: var(--tc); transition: color .25s, filter .25s; }
-.cb-t svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cb-t-luces { --on: var(--azul); } .cb-t-rot { --on: var(--naranja); } .cb-t-cafe { --on: var(--morado); } .cb-t-p { --on: var(--rojo); }
-.cb-t.cb-on, .cb-cab.cb-test .cb-t { color: var(--on); filter: drop-shadow(0 0 5px var(--on)); }
+.cb-testigos { position: absolute; z-index: 3; left: 7%; right: 7%; bottom: 23.5%; display: flex; justify-content: space-between; align-items: flex-end; transition: filter 1s; }
+/* v335 (Lorena: «la dos, pero que sea más obvio para los que no sepan»): los 4 símbolos del tacógrafo con su nombre debajo;
+   el que está en marcha, más grande, en azul claro y con el nombre en negrita; los otros, apagados pero legibles */
+.cb-tq { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #8492a6; transition: color .25s; }
+.cb-tq svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: width .25s, height .25s; }
+.cb-tq em { font: 600 .64rem/1.05 var(--fa); font-style: normal; text-align: center; white-space: nowrap; }
+.cb-tq.cb-on, .cb-cab.cb-test .cb-tq { color: #fff; }
+.cb-tq.cb-on svg { width: 25px; height: 25px; stroke-width: 2; color: #9cc8f5; }
+.cb-tq.cb-on em { font-weight: 800; font-size: .7rem; }
 
 /* volante */
 .cb-volante { position: absolute; left: 0; right: 0; bottom: -13%; width: 100%; z-index: 1; pointer-events: none; }
@@ -226,7 +230,7 @@
   .cb-r-v { font-size: 1rem; } .cb-grande .cb-r-v { font-size: 1.25rem; }
   .cb-r-t { font-size: .68rem; } .cb-r-s { font-size: .6rem; }
   .cb-lcd { left: 5%; right: 5%; padding: 6px 10px; } .cb-lcd-t b { font-size: .92rem; } .cb-lcd-t span { font-size: .72rem; }
-  .cb-testigos { gap: 10px; } .cb-t { width: 20px; height: 20px; }
+  .cb-tq em { font-size: .56rem; } .cb-tq.cb-on em { font-size: .6rem; } .cb-tq svg { width: 18px; height: 18px; } .cb-tq.cb-on svg { width: 22px; height: 22px; }
 }
 /* luces desenfocadas en el cristal: de noche y conduciendo (como mirar la carretera con los ojos cansados) */
 .cb-bokeh { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1s; }
@@ -275,3 +279,27 @@ body:not([data-vista="inicio"]) .cb-cab *, body:not([data-vista="inicio"]) .cb-c
 .cb-cab[data-luz="alba"] .cbk-suelo, .cb-cab[data-luz="tarde"] .cbk-suelo { fill: #3a3544; }
 .cb-cab[data-luz="alba"] .cbk-casa, .cb-cab[data-luz="tarde"] .cbk-casa { fill: #4a4150; }
 .cb-cab[data-luz="alba"] .cbk-estrellas, .cb-cab[data-luz="tarde"] .cbk-estrellas { display: none; }
+/* v335: cabina más sobria (Lorena eligió la mejora 2): colores apagados, sin neón ni luces de adorno, pantallita oscura con el símbolo y cuánto llevas */
+.cb-cab { --morado: #cfe2f5; --azul: #9cc8f5; --verde: #8fd3ab; --naranja: #e8b27a; }
+.cb-cab-vista { filter: saturate(.6) brightness(.93); }
+.cb-cab .cb-neon { filter: none; animation: none; }
+.cb-cab .cb-bokeh, .cb-cab .cb-zzz, .cb-cab .cb-destello, .cb-cab .cb-taza { display: none; }
+.cb-cab .cb-lcd { bottom: 2%; grid-template-columns: auto 1fr auto; padding: 5px 10px; row-gap: 3px; background: #0f1620; border-color: #2a3646; box-shadow: none; }
+.cb-cab .cb-lcd-t b { color: #fff; } .cb-cab .cb-lcd-t span { color: #b3c1d1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cb-lcd-ico { display: none; width: 30px; height: 30px; fill: none; stroke: #9cc8f5; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cb-lcd.cb-con-ico .cb-lcd-ico { display: block; } .cb-lcd.cb-con-ico .cb-lcd-luz { display: none; }
+.cb-lcd-h { text-align: right; white-space: nowrap; line-height: 1.1; }
+.cb-lcd-h[hidden] { display: none; }
+.cb-lcd-h b { display: block; font: 700 1.1rem var(--fc); color: #e8f1fb; } .cb-lcd-h small { display: block; font-size: .7rem; color: #8d9bb0; }
+.cb-cab .cb-lcd-barra { background: #1e2a38; } .cb-cab .cb-lcd-barra i { box-shadow: none; }
+/* v335 (revisor severo, 10/12): (1) los nombres de los 4 símbolos NO crecen con «Letra muy grande»: van en proporción a la cabina (que es un dibujo de
+   proporción fija), así nunca se pisan ni se salen; (2) la segunda línea de la pantallita puede bajar de línea (la hora de descansar no se corta con «…»);
+   (3) de noche y en casa los nombres se leen igual (el filtro de penumbra solo oscurece los relojes) */
+.cb-cab { container-type: inline-size; }
+.cb-tq em { font-size: clamp(7px, 2.9cqw, 12px); } .cb-tq.cb-on em { font-size: clamp(7.5px, 3.2cqw, 13px); }
+.cb-cab .cb-lcd-t span { white-space: normal; overflow: visible; text-overflow: clip; }
+.cb-cab[data-modo="duerme"] .cb-testigos, .cb-cab[data-modo="casa"] .cb-testigos { filter: none; }
+/* v335 (revisor, 3.ª pasada): el cuadrito «llevas» de la pantallita también va en proporción a la cabina (no en rem), si no, con «Letra muy grande»
+   a 320 px la pantallita crece y tapa a medias los nombres de los símbolos; y los nombres, un poco más grandes (8,5 px era poco) */
+.cb-cab .cb-lcd-h b { font-size: clamp(13px, 4.4cqw, 20px); } .cb-cab .cb-lcd-h small { font-size: clamp(8px, 2.8cqw, 12px); }
+.cb-tq em { font-size: clamp(7.5px, 3.1cqw, 12px); } .cb-tq.cb-on em { font-size: clamp(8px, 3.4cqw, 13px); }

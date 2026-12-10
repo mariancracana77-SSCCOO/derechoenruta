@@ -377,16 +377,16 @@
     let a, b2, barra = null, href = "#registro";
     // v330: con cualquier actividad de la jornada (no solo conduciendo) se dice a qué hora hay que descansar; «Otros trabajos» no es «Cargando»
     const limite = x ? " · " + tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
-    if (est === "conduce") { a = tr("Conduciendo"); b2 = x ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : ""; href = "#descansos"; }
-    else if (est === "carga") { a = u && u.k === "o" ? tr("Trabajando") : tr("Cargando"); b2 = desde + limite; }
-    else if (est === "descarga") { a = tr("Descargando"); b2 = desde + limite; }
-    else if (est === "espera") { a = tr("Esperando"); b2 = desde + limite; }
+    if (est === "conduce") { a = tr("Estás conduciendo"); b2 = x ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : ""; href = "#descansos"; }
+    else if (est === "carga") { a = tr("Estás trabajando"); b2 = desde + limite; }
+    else if (est === "descarga") { a = tr("Estás trabajando"); b2 = desde + limite; }
+    else if (est === "espera") { a = tr("Estás disponible"); b2 = desde + limite; }
     else if (est === "gasolinera") {
-      if (pausa != null) { a = tr("En pausa"); b2 = tr("Llevas {tiempo}", { tiempo: largo(pausa) }); barra = Math.min(1, pausa / (45 * M)); }
+      if (pausa != null) { a = tr("Estás en pausa"); b2 = tr("Llevas {tiempo}", { tiempo: largo(pausa) }); barra = Math.min(1, pausa / (45 * M)); }
       else if (x) { a = tr("Parado"); b2 = tr("Tu jornada sigue en marcha"); href = "#descansos"; }
       else { a = tr("Sin jornada"); b2 = tr("Apunta cuándo empiezas"); href = "#descansos"; }
     } else if (est === "casa") { a = tr("Librando, en casa"); b2 = tr("El camión, aparcado y apagado"); href = "#registro";
-    } else { a = tr("Descansando"); b2 = x ? tr("Tu jornada sigue en marcha") : tr("Apunta cuándo empiezas mañana"); href = "#descansos"; }
+    } else { a = desde || x ? tr("Estás descansando") : tr("Descanso"); b2 = x ? tr("Tu jornada sigue en marcha") : tr("Apunta cuándo empiezas mañana"); href = "#descansos"; }
     // si hoy es festivo, de vacaciones o tu día libre, la pantallita lo dice primero
     const cal = typeof window.MiCalendarioHoy === "function" ? (() => { try { return window.MiCalendarioHoy(); } catch (_) { return null; } })() : null;
     if (cal && (cal.festivo || cal.vac || cal.libre)) {
@@ -399,11 +399,15 @@
       // solo lo apuntado a mano (lo mismo que mira el Registro), para que allí salga la misma pregunta
       if (u && uMan && u === uMan && OLV[u.k] && Date.now() - u.s > OLV[u.k] && sigue !== u.s && ["conduce", "carga", "descarga", "espera"].includes(est)) {
         olv = { a: tr("¿Sigues trabajando?"), b: tr("Llevas {tiempo} sin cambiar. Toca para revisarlo", { tiempo: largo(Date.now() - u.s) }) }; } }
-    const testigos = est === "casa" ? [] : est === "conduce" ? (luz === "dia" ? [] : ["luces"]) : est === "carga" || est === "descarga" ? ["rot", "p"] : est === "gasolinera" ? (pausa != null ? ["cafe", "p"] : ["p"]) : ["p"];
+    // v335 (Lorena: «la dos, pero que sea más obvio para los que no sepan»): el símbolo del tacógrafo que está en marcha y cuánto llevas
+    const tq = { conduce: "c", carga: "o", descarga: "o", espera: "d", duerme: "r" }[est] || (pausa != null ? "r" : null);
+    const lleva = tq && est !== "duerme" && pausa == null && u && Date.now() - u.s < 16 * H ? { v: largo(Date.now() - u.s), s: tr("llevas") } : null;
+    if (lleva && (est === "carga" || est === "descarga" || est === "espera")) b2 = x ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : desde; // v335: sin «Desde las…» (ya está «llevas»): la hora de descansar nunca se corta
+    const tqNom = { c: tr("Conducción"), o: tr("Otros trabajos"), d: tr("Disponibilidad"), r: tr("Descanso") };
     const arranca = !cabPintada || document.body.classList.contains("ar-entra");
     cabPintada = true;
     window.Cabina.pinta(c, {
-      modo, luz, testigos, arranca, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href },
+      modo, luz, tq, tqNom, arranca, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href, h: lleva },
       cond: { f: cond / (9 * H), v: cond > 0 ? largo(cond) : "0 min", t: tr("Conducido"), s: cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"), tope: "9 h", href: "#registro" },
       des: { f: x ? (Date.now() - x.ini) / (x.lim - x.ini) : 0, v: x ? hhmm(x.lim) : "--:--", t: tr("Descansa a las"), s: x ? (x.queda < 0 ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"), tope: tot + " h", href: "#descansos", est: x && x.queda < 0 ? "mal" : x && x.queda < H ? "pronto" : "" },
       gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },
@@ -419,10 +423,17 @@
   addEventListener("hashchange", () => { pideIn = null; }); // al irte de Inicio, la pregunta abierta se cierra
   const crono = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); };
   const svgReg = (n) => `<svg class="icono" aria-hidden="true"><use href="#i-${esc(n)}"/></svg>`;
+  // v335 (revisor): la tarjeta «Registro del conductor» y la cabina de Mi día tienen que decir lo mismo: las dos miran el Registro escrito
+  // y, si está encendido, también el automático (como hace Mi día desde la v306). Solo para MOSTRAR; los botones apuntan en el escrito.
+  function logVisto(R) {
+    const de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && R.tipo(x.k) && Number.isFinite(x.s)) : [];
+    const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto");
+    return de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
+  }
   function pintaRegistro() {
     const c = $("ar-reg-in"), R = window.RegistroInicio; if (!c) return;
     if (!R) { c.innerHTML = `<a class="ar-rb ar-rb-vacio" href="#registro">${esc(tr("Abrir el Registro"))}</a>`; return; }
-    const u = R.actual(), x = descanso(), ahora = Date.now(), reciente = u && ahora - u.s < 16 * H;
+    const visto = logVisto(R), u = visto[visto.length - 1] || null, x = descanso(), ahora = Date.now(), reciente = u && ahora - u.s < 16 * H;
     const k = u && R.tipo(u.k) ? u.k : null, parado = !!u && u.k === "x";
     if (pideIn && pideIn.que === "k" && u && u.k === pideIn.k) pideIn = null;
     if (pideIn && pideIn.que === "fin" && !x) pideIn = null;
@@ -434,8 +445,7 @@
     const RC = window.RegistroCuentas, dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;
     let cinta = "";
     try {
-      const reg = window.RegistroPantalla ? window.RegistroPantalla.log() : [];
-      if (RC && reg.length) RC.tramos(reg.filter(g => RC.K[g.k]), ahora).forEach(g => {
+      if (RC && visto.length) RC.tramos(visto.filter(g => RC.K[g.k]), ahora).forEach(g => {
         if (g.k === "x" || g.e <= dia0 || g.s >= dia0 + DIAMS) return;
         const l = Math.max(0, (g.s - dia0) / DIAMS * 100), w = Math.max(.6, (Math.min(g.e, dia0 + DIAMS) - Math.max(g.s, dia0)) / DIAMS * 100);
         cinta += `<i class="ar-ct-${esc(g.t)}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
