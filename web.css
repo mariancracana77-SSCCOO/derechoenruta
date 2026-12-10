@@ -1,0 +1,203 @@
+/* ===== web.css (v336d, lo pidió Lorena: «rehace la página, busca algo original») =====
+   SOLO la web abierta en el navegador: index.html lo enlaza con media="(display-mode: browser)", así que la app instalada
+   no lo aplica nunca (y además todo va dentro de #dw, que en la app no sale; html.es-app lo deja fuera en iPhone).
+   Idea: «La ruta en el mapa». Detrás hay un mapa de verdad fijo en la pantalla (.dw-fondo > .dw-mapa: Leaflet y
+   OpenStreetMap, como Aparcamientos) y encima pasan los apartados (.dw-cap). Al bajar, web-pc.js mueve el mapa y un
+   camión por una ruta real y pone en #dw-dia: --p (0–1 lo bajado), --velo (velo de papel de la portada) y --ro (cartel
+   de kilómetros). Cada herramienta es una nota de papel pegada con cinta. Sin JavaScript o con «reducir movimiento»
+   no hay mapa (fondo de papel) y todo se lee igual. Colores: papel, tinta, naranja de la app y azul de señal. */
+
+.dw { --dw-nar: var(--acc, #ff7a1f); --dw-papel: #f6f0e2; --dw-tinta: #1d1a14;
+  --dw-ease: cubic-bezier(.23, 1, .32, 1); --dw-muelle: cubic-bezier(.34, 1.56, .64, 1);
+  position: relative; width: 100vw; margin: -14px calc(50% - 50vw) 34px; color: var(--dw-tinta); }
+.dw .icono { width: 1.2em; height: 1.2em; flex: none; }
+
+/* Sin la animación de bienvenida en la web del navegador (lo pidió Lorena: solo en la app instalada) */
+html:not(.es-app) #bienvenida { display: none !important; }
+html:not(.es-app):not(.dw-no) .ar-web { display: none; } /* el titular repetido de debajo: la presentación ya lo dice */
+
+/* ---------- Aparecer al bajar (solo con html.dw-anim) ---------- */
+html.dw-anim .dw-r { opacity: 0; translate: 0 34px;
+  transition: opacity .8s var(--dw-ease), translate .9s var(--dw-ease); transition-delay: calc(var(--i, 0) * 110ms); }
+html.dw-anim .dw-r.dw-in { opacity: 1; translate: 0 0; }
+
+/* ---------- Botones ---------- */
+.dw-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px;
+  border-radius: 999px; font: 800 1.08rem/1.1 var(--fa); text-decoration: none; cursor: pointer; border: 2px solid transparent;
+  transition: transform 220ms var(--dw-muelle), background-color 200ms ease, border-color 200ms ease, box-shadow 220ms ease; }
+.dw-btn:active { transform: scale(.96); }
+.dw-btn-1 { background: var(--dw-nar); color: #1a0f00; box-shadow: 0 4px 0 #b44f0c; }
+.dw-btn-2 { background: var(--dw-tinta); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .dw-btn:hover { transform: translateY(-3px); }
+  .dw-btn-1:hover { background: #ff8f45; box-shadow: 0 7px 0 #b44f0c; }
+  .dw-btn-2:hover { background: #0b4f99; }
+}
+.dw-btn:focus-visible, .dw-ocultar:focus-visible, .dw-ver:focus-visible, .dw-baja:focus-visible, .dw-hoja-ir:focus-visible { outline: 3px solid #0b4f99; outline-offset: 3px; }
+#dw a.dw-btn-1 { color: #1a0f00; }
+#dw a.dw-btn-2 { color: #fff; }
+
+/* =================== El mapa: fondo fijo =================== */
+.dw-dia { position: relative; isolation: isolate; --p: 0; --velo: 0; --ro: 0; --abajo: 0px; --arriba: 0px; background: #efe9da; }
+.dw-fondo { position: sticky; top: 0; z-index: -1; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; background: #efe9da; }
+.dw-fondo .dw-mapa { position: absolute; inset: var(--arriba) 0 var(--abajo) 0; background: #e8e2d2; opacity: 0; transition: opacity .8s ease; }
+html.dw-mapa-ok .dw-mapa { opacity: 1; }
+.dw-mapa .leaflet-tile-pane { filter: grayscale(.55) sepia(.32) saturate(1.15) brightness(1.04) contrast(.94); }
+.dw-fondo .dw-mapa { transform-origin: 50% 50%; will-change: transform; --s: 1; }
+.dw-osm { position: absolute; right: 0; bottom: var(--abajo); margin: 0; padding: 1px 6px; font: 500 11px/1.5 var(--fa); background: rgba(255, 255, 255, .8); color: #333; }
+.dw-creditos { margin: 10px 0 0; font: 500 .85rem/1.4 var(--fa); color: #5a554a; }
+#dw .dw-creditos a { color: #0b4f99; }
+/* en la portada el mapa queda detrás de un velo de papel para que se lea el texto; se va al empezar la ruta */
+.dw-fondo::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--velo);
+  background: rgba(246, 240, 226, .5); }
+/* paradas: placas azules de salida de autopista con su número */
+.dw-mapa .dw-pin { display: block; background: none; border: 0; }
+.dw-pin span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 7px; background: #0b4f99; color: #fff; box-shadow: 0 0 0 2px #0b4f99, 0 6px 14px rgba(10, 20, 40, .45); border: 2.5px solid #fff;
+  box-sizing: border-box; scale: calc(1 / var(--s)); }
+.dw-pin b { font: 700 24px/1 "Barlow Condensed", sans-serif; }
+/* avisos del camino: señales pequeñas pegadas a la ruta */
+.dw-mapa .dw-aviso { overflow: visible; transition: opacity .3s ease; }
+.dw-mapa.dw-lejos .dw-aviso { opacity: 0; }
+.dw-aviso span { width: max-content; }
+.dw-aviso span { display: block; translate: 14px -50%; padding: 4px 8px 3px; border-radius: 4px; background: #fdfcf7; color: #1d1a14; border: 2px solid #1d1a14; white-space: nowrap; scale: calc(1 / var(--s)); transform-origin: 0 50%;
+  font: 700 12px/1.1 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; letter-spacing: .5px; text-transform: uppercase; box-shadow: 0 3px 8px rgba(10, 20, 40, .3); }
+.dw-aviso-i span { translate: calc(-100% - 14px) -50%; transform-origin: 100% 50%; }
+/* el camión (render de Blender, de perfil), como una pegatina que va por la ruta */
+.dw-mapa .dw-camion { opacity: calc(1 - var(--velo)); }
+.dw-mapa .dw-camion img { display: block; width: 132px !important; height: auto; scale: calc(1 / var(--s)); transform-origin: 50% 100%; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 5px 5px rgba(10, 20, 40, .45)); }
+html.dw-anim .dw-camion img { animation: dw-bache 1.3s ease-in-out infinite; }
+@keyframes dw-bache { 50% { translate: 0 -1.5px; } }
+/* por dónde va: una señal azul de autopista con el sitio, los kilómetros y la cinta del tacógrafo */
+.dw-donde { position: absolute; right: 18px; top: calc(var(--arriba) + 12px); margin: 0; display: grid; justify-items: start; gap: 2px; padding: 10px 16px 12px; border-radius: 10px;
+  background: #0b4f99; color: #fff; border: 3px solid #fff; opacity: var(--ro); box-shadow: 0 0 0 2px #0b4f99, 0 14px 30px -10px rgba(10, 20, 40, .6); pointer-events: none; }
+.dw-donde > span { order: -1; font: 700 clamp(1.5rem, 5vw, 2.2rem)/1 var(--fc); letter-spacing: .5px; text-transform: uppercase; }
+.dw-donde b { font: 600 1.15rem/1.1 var(--fc); letter-spacing: 1px; font-variant-numeric: tabular-nums; color: #ffe08a; }
+/* la cinta del tacógrafo: el día en colores, como en la app (azul conducción, ámbar otros trabajos, verde pausa y descanso) */
+.dw-donde > i { display: block; width: clamp(150px, 20vw, 240px); height: 8px; margin-top: 6px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85);
+  background: linear-gradient(90deg, #f0a020 0 4%, #2f7de1 4% 30%, #37b26c 30% 34%, #2f7de1 34% 58%, #f0a020 58% 62%, #2f7de1 62% 70%, #f0a020 70% 76%, #37b26c 76% 100%); }
+.dw-donde > i > i { display: block; height: 100%; background: #10141f; transform-origin: 100% 50%; transform: scaleX(calc(1 - var(--p))); }
+
+/* =================== Los apartados =================== */
+.dw-cap { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 150px 16px calc(var(--abajo) + 170px); }
+.dw-hoja-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 12px; font: 700 1.05rem/1.1 var(--fc); letter-spacing: 1.2px; text-transform: uppercase; }
+.dw-hoja-h time { padding: 5px 9px 4px; border-radius: 6px; background: var(--dw-tinta); color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+/* cada herramienta sale en un tique como los que imprime el tacógrafo: papel térmico, letra de máquina y bordes en zigzag */
+.dw-dia { counter-reset: tique; }
+.dw-hoja { counter-increment: tique; position: relative; width: min(100%, 480px); padding: 34px 24px 36px; background: #fdfcf7; color: var(--dw-tinta); --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace;
+  filter: drop-shadow(0 22px 26px rgba(5, 10, 25, .38)) drop-shadow(0 1px 0 rgba(29, 26, 20, .15));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x; }
+.dw-cap-a .dw-hoja { rotate: -1.2deg; } .dw-cap-b .dw-hoja { rotate: 1deg; }
+/* el tique sale de arriba abajo, a saltos, como cuando lo imprime el tacógrafo */
+html.dw-anim .dw-cap .dw-hoja, html.dw-anim .dw-cap .dw-priv-in, html.dw-anim .dw-cap .dw-final-in { opacity: 1; translate: 0 0; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s steps(16, end) .15s; }
+html.dw-anim .dw-cap.dw-cap-in .dw-hoja, html.dw-anim .dw-cap.dw-cap-in .dw-priv-in, html.dw-anim .dw-cap.dw-cap-in .dw-final-in { clip-path: inset(0 0 0 0); }
+.dw-hoja::before { content: "DERECHO EN RUTA \00B7  TIQUE " counter(tique) "/4"; display: block; margin: 0 0 12px; padding: 0 0 10px; border-bottom: 2px dashed rgba(29, 26, 20, .45);
+  font: 600 .82rem/1.2 var(--mono); letter-spacing: 1px; color: #5a554a; }
+.dw-hoja .dw-hoja-h { font: 700 .95rem/1.2 var(--mono); letter-spacing: .5px; }
+.dw-hoja .dw-hoja-h time { padding: 0; border-radius: 0; background: none; color: inherit; }
+.dw-hoja .dw-hoja-h time::after { content: " >"; }
+.dw-hoja-t { margin: 0 0 12px; font: 700 clamp(2.8rem, 12vw, 4.6rem)/.86 var(--fc); letter-spacing: -.5px; text-transform: uppercase; }
+.dw-hoja-p { margin: 0 0 18px; padding: 0 0 16px; border-bottom: 2px dashed rgba(29, 26, 20, .45); font: 500 1.02rem/1.55 var(--mono); color: #2c2820; }
+.dw-hoja-ir { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 18px; border-radius: 6px; background: var(--dw-tinta); font: 700 1rem/1 var(--mono); letter-spacing: .5px; text-transform: uppercase; text-decoration: none;
+  transition: transform 220ms var(--dw-muelle), background-color 200ms ease; }
+#dw .dw-hoja-ir { color: #fff; }
+.dw-hoja-ir .icono { transition: translate 220ms var(--dw-ease); }
+@media (hover: hover) and (pointer: fine) { .dw-hoja-ir:hover { background: #0b4f99; transform: translateY(-2px); } .dw-hoja-ir:hover .icono { translate: 5px 0; } }
+
+/* ---- 05:30 · Portada ---- */
+.dw-hero { flex-direction: column; justify-content: center; gap: 26px; padding-top: 44px; padding-bottom: calc(var(--abajo) + 150px); }
+.dw-hero-in { display: grid; gap: 30px; width: 100%; max-width: 1240px; margin: 0 auto; }
+.dw-txt { position: relative; padding: 40px 22px 42px; background: #fdfcf7; filter: drop-shadow(0 22px 26px rgba(5, 10, 25, .3));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x; }
+.dw-quien { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 0 0 12px; border-bottom: 2px dashed rgba(29, 26, 20, .45); font: 700 .9rem/1 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; letter-spacing: 1px; text-transform: uppercase; }
+.dw-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--dw-nar); color: #1a0f00; font: 800 .95rem/1 var(--fa); }
+.dw-t { margin: 0 0 18px; max-width: 13ch; font: 700 clamp(3.1rem, 6.6vw, 6.2rem)/.86 var(--fc); letter-spacing: -1px; text-wrap: balance; }
+.dw-lead { margin: 0 0 24px; max-width: 52ch; font: 500 1.02rem/1.55 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; color: #3a352b; }
+.dw-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
+.dw-hechos { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; padding: 12px 0 0; list-style: none; border-top: 2px dashed rgba(29, 26, 20, .45); max-width: 46rem;
+  font: 700 .9rem/1.3 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; letter-spacing: .5px; text-transform: uppercase; color: var(--dw-tinta); }
+.dw-hechos li { display: inline-flex; align-items: center; }
+.dw-hechos li + li::before { content: "/"; margin: 0 12px; color: var(--dw-nar); font-weight: 800; }
+.dw-hechos .icono { display: none; }
+/* el móvil, con la pantalla en blanco (aquí irá la cabina nueva) */
+.dw-escena { position: relative; width: min(38vw, 170px); margin: 0 auto; }
+.dw-movil { --rx: 0deg; --ry: 0deg; position: relative; aspect-ratio: 540 / 1168; padding: 9px; border-radius: 38px;
+  background: linear-gradient(145deg, #3a4456, #0b0f17 40%, #1f2633); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22), 0 40px 80px -20px rgba(0, 0, 0, .75);
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(-3deg); transition: transform .5s var(--dw-ease); }
+html.dw-anim .dw-movil { animation: dw-flota 6s ease-in-out infinite; }
+@keyframes dw-flota { 50% { translate: 0 -12px; } }
+.dw-pantalla { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: #fff; }
+.dw-pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dw-isla { position: absolute; left: 50%; top: 9px; width: 28%; height: 16px; border-radius: 999px; background: #0b0f17; translate: -50% 0; z-index: 1; }
+.dw-baja { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 8px 0 18px; align-self: center; border-radius: 999px; border: 0;
+  background: var(--dw-tinta); color: #fff; font: 700 1rem/1 var(--fa); cursor: pointer; }
+.dw-baja i { position: relative; width: 32px; height: 32px; border-radius: 50%; background: #fff; }
+.dw-baja i::after { content: ""; position: absolute; left: 50%; top: 44%; width: 9px; height: 9px; border-right: 3px solid #0b1a3a; border-bottom: 3px solid #0b1a3a; translate: -50% -50%; rotate: 45deg; }
+html.dw-anim .dw-baja i::after { animation: dw-gota 1.6s var(--dw-ease) infinite; }
+@keyframes dw-gota { 0% { translate: -50% -90%; opacity: 0; } 40% { opacity: 1; } 100% { translate: -50% -20%; opacity: 0; } }
+
+/* ---- 22:45 · Privacidad ---- */
+.dw-priv-in, .dw-final-in { position: relative; width: min(100%, 720px); margin: 0 auto; padding: 34px 22px 26px; text-align: center; background: #fdfcf7;
+  filter: drop-shadow(0 22px 26px rgba(5, 10, 25, .38));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 51% repeat-x; }
+.dw-priv-in .dw-hoja-h, .dw-final-in .dw-hoja-h { font: 700 .95rem/1.2 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; padding-bottom: 12px; border-bottom: 2px dashed rgba(29, 26, 20, .45); }
+.dw-priv-in .dw-hoja-h time, .dw-final-in .dw-hoja-h time { padding: 0; background: none; color: inherit; }
+.dw-priv-in .dw-hoja-h, .dw-final-in .dw-hoja-h { justify-content: center; }
+.dw-candado { position: relative; width: 120px; aspect-ratio: 240 / 306; margin: 6px auto 14px; }
+.dw-candado img { position: absolute; inset: 0; width: 100%; height: 100%; }
+html.dw-anim .dw-arco { translate: 0 -16%; transition: translate .7s var(--dw-muelle) .5s; }
+html.dw-anim .dw-in .dw-arco { translate: 0 0; }
+.dw-h { margin: 0 0 16px; font: 700 clamp(2.5rem, 10vw, 5rem)/.9 var(--fc); letter-spacing: -.5px; text-wrap: balance; }
+.dw-priv-in > p:last-child { margin: 0 auto; max-width: 52ch; font: 500 1.15rem/1.55 var(--fa); color: #3a352b; }
+
+/* ---- 06:00 · Mañana, otra vez ---- */
+.dw-final-t { margin: 0 0 26px; font: 700 clamp(3rem, 11vw, 6rem)/.86 var(--fc); letter-spacing: -1px; }
+.dw-pasos-t { margin: 0 0 12px; font: 700 1.05rem/1 var(--fc); letter-spacing: 1.2px; text-transform: uppercase; }
+.dw-pasos { counter-reset: paso; display: grid; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; text-align: left; }
+.dw-pasos li { counter-increment: paso; position: relative; padding: 14px 6px 6px 54px; background: none; color: #2c2820; font: 500 .98rem/1.5 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; border-top: 2px dashed rgba(29, 26, 20, .45); border-radius: 0; }
+.dw-pasos li b { color: var(--dw-tinta); }
+.dw-pasos li::before { content: counter(paso); position: absolute; left: 4px; top: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: #0b4f99; color: #fff; font: 700 1.3rem/1 var(--fc); border: 2px solid #fff; box-shadow: 0 0 0 2px #0b4f99; }
+.dw-fin { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 22px; }
+.dw-ocultar { min-height: 48px; padding: 0 18px; border-radius: 999px; background: none; border: 0; font: 600 1rem var(--fa); color: var(--dw-tinta); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* «Qué es Derecho en Ruta» (sale cuando la presentación está oculta) */
+.dw-ver { align-items: center; min-height: 48px; margin: 0 0 12px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--k-line); background: var(--k-surf);
+  color: var(--k-ink); font: 700 .98rem var(--fa); cursor: pointer; }
+
+/* =================== Tableta y ordenador =================== */
+@media (min-width: 760px) {
+  .dw-cap { padding: 170px 48px calc(var(--abajo) + 210px); }
+  .dw-cap-a { justify-content: flex-start; } .dw-cap-b { justify-content: flex-end; }
+  .dw-cap-a .dw-hoja { margin-left: max(0px, calc(50vw - 620px)); } .dw-cap-b .dw-hoja { margin-right: max(0px, calc(50vw - 620px)); }
+  .dw-hoja { padding: 38px 32px 40px; }
+  .dw-hero { padding-top: calc(var(--arriba, 0px) + 40px); padding-bottom: calc(var(--abajo) + 170px); }
+  .dw-hero-in { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 40px; }
+  .dw-txt { padding: 44px 40px 46px; max-width: 760px; }
+  .dw-t { font-size: clamp(3rem, 5.6vw, 5.2rem); }
+  .dw-hero { padding-top: calc(var(--arriba, 0px) + 28px); padding-bottom: calc(var(--abajo) + 60px); gap: 18px; }
+  .dw-escena { width: min(22vw, 24vh, 240px); }
+  .dw-pasos { grid-template-columns: repeat(3, 1fr); }
+  .dw-final-in { width: min(100%, 980px); }
+  .dw-candado { width: 150px; }
+  .dw-donde { right: 48px; top: calc(var(--arriba) + 22px); }
+  .dw-priv-in, .dw-final-in { padding: 44px 40px 34px; }
+}
+/* En el móvil, de pie: las notas van abajo y el mapa con el camión se ve arriba */
+@media (max-width: 759px) {
+  .dw-cap:not(.dw-hero) { align-items: flex-end; padding-top: 46vh; padding-bottom: calc(var(--abajo) + 26px); }
+  .dw-donde { padding: 8px 12px 10px; }
+  .dw-t { font-size: clamp(3.1rem, 14.5vw, 5rem); }
+}
+/* Letra muy grande: los titulares no crecen más de la cuenta */
+:root[data-letra="muy-grande"] .dw-t { font-size: clamp(2.6rem, 11vw, 6rem); }
+:root:is([data-letra="grande"], [data-letra="muy-grande"]) .dw-hoja-t { font-size: min(3rem, 9.5vw); }
+:root:is([data-letra="grande"], [data-letra="muy-grande"]) .dw-hoja-p { font-size: .95rem; }
+
+/* =================== Reducir movimiento: todo quieto =================== */
+@media (prefers-reduced-motion: reduce) {
+  .dw-donde { display: none; }
+  .dw *, .dw *::before, .dw *::after { animation: none !important; transition: none !important; }
+  .dw-movil { transform: rotateZ(-3deg); }
+}

@@ -485,7 +485,7 @@ body.ar.ar-con-viva { padding-bottom: calc(160px + env(safe-area-inset-bottom));
   body.ar.ar-con-viva { padding-bottom: 90px; }
 }
 
-/* =====================================================================================================
+/* ==============================================================================================
    v285 · Inicio con «Mis incentivos» de protagonista (estructura del diseño del zip, v4) y aspecto propio.
    Solo aspecto: ninguna cuenta ni dato cambia. Los tres aspectos (data-skin en <html>) se están comparando.
    ===================================================================================================== */
@@ -2832,101 +2832,7 @@ body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outli
   html:not(.es-app):not(.dw-no) .dw { display: block; }
   html.dw-no:not(.es-app) .dw-ver { display: inline-flex; }
 }
-.dw { --dw-noche: #0B1E3C; --dw-azul: #0E5FAE; --dw-cel: #00C6FF; --dw-ease: cubic-bezier(.23, 1, .32, 1);
-  margin: -8px -16px 26px; color: var(--k-ink); }
-.dw .icono { width: 1.2em; height: 1.2em; flex: none; }
-
-/* Portada: noche con la carretera debajo */
-.dw-hero { position: relative; overflow: hidden; background: var(--dw-noche); color: #fff; padding: 30px 20px 0;
-  background-image: radial-gradient(120% 70% at 85% 0%, rgba(14, 95, 174, .55), transparent 60%); }
-.dw-hero-in { position: relative; z-index: 1; display: grid; gap: 26px; max-width: 1160px; margin: 0 auto; }
-.dw-quien { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font: 700 1.15rem/1 var(--fc); letter-spacing: .2px; color: #cfe0f3; }
-.dw-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #fff; color: var(--dw-noche); font: 800 .95rem/1 var(--fa); }
-.dw-t { margin: 0 0 16px; font: 700 clamp(2.6rem, 11vw, 5.2rem)/.92 var(--fc); letter-spacing: -.5px; text-wrap: balance; color: #fff; }
-.dw-lead { margin: 0 0 24px; max-width: 34rem; font-size: 1.15rem; line-height: 1.55; color: #d6e2f0; }
-.dw-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
-.dw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border-radius: 14px;
-  font: 800 1.08rem/1.1 var(--fa); text-decoration: none; cursor: pointer; border: 2px solid transparent;
-  transition: transform 160ms var(--dw-ease), background-color 160ms ease, border-color 160ms ease; }
-.dw-btn:active { transform: scale(.97); }
-.dw-btn-1 { background: var(--acc, #ff7a1f); color: #1a0f00; }
-.dw-btn-2 { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
-@media (hover: hover) and (pointer: fine) {
-  .dw-btn-1:hover { background: #ff8f45; }
-  .dw-btn-2:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
-}
-.dw-btn:focus-visible, .dw-ocultar:focus-visible, .dw-ver:focus-visible, .dw-paradas a:focus-visible { outline: 3px solid var(--dw-cel); outline-offset: 3px; }
-.dw-hechos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 1rem; color: #d6e2f0; }
-.dw-hechos li { display: flex; align-items: center; gap: 8px; }
-.dw-hechos .icono { color: var(--dw-cel); }
-
-/* El móvil con la app de verdad (captura de la v331) */
-.dw-movil { justify-self: center; width: min(250px, 66vw); margin-bottom: -70px; padding: 9px; border-radius: 42px; background: #05080f;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 30px 60px rgba(0, 0, 0, .45); transform: rotate(-2deg); }
-.dw-movil img { display: block; width: 100%; height: auto; border-radius: 33px; }
-.dw-carretera { position: relative; z-index: 2; height: 54px; margin: 0 -20px; background: #1d2430; border-top: 4px solid #3a4352; }
-.dw-carretera i { position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2px;
-  background: repeating-linear-gradient(90deg, #f2f4f7 0 44px, transparent 44px 88px); animation: dw-rueda 1.6s linear infinite; }
-@keyframes dw-rueda { to { background-position: -88px 0; } }
-@media (prefers-reduced-motion: reduce) { .dw-carretera i { animation: none; } }
-
-/* Secciones */
-.dw-sec { max-width: 1160px; margin: 0 auto; padding: 38px 20px 0; }
-.dw-h { margin: 0 0 18px; font: 700 clamp(1.9rem, 7vw, 2.8rem)/1 var(--fc); color: var(--k-ink); text-wrap: balance; }
-
-/* Las cuatro herramientas como paradas de una ruta (línea discontinua que las une) */
-.dw-paradas { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 4px; }
-.dw-paradas::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 4px dashed var(--k-line); }
-.dw-paradas a { position: relative; display: grid; grid-template-columns: 58px 1fr; column-gap: 16px; row-gap: 2px; padding: 12px 8px 12px 0;
-  border-radius: 16px; color: inherit; text-decoration: none; }
-.dw-p-ic { grid-row: 1 / 3; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--dw-azul); color: #fff;
-  box-shadow: 0 0 0 6px var(--k-bg); transition: transform 160ms var(--dw-ease); }
-.dw-p-ic .icono { width: 28px; height: 28px; }
-.dw-paradas b { align-self: end; font: 700 1.5rem/1.1 var(--fc); color: var(--k-ink); }
-.dw-paradas a > span:last-child { font-size: 1.05rem; line-height: 1.5; color: var(--k-ink2); }
-@media (hover: hover) and (pointer: fine) { .dw-paradas a:hover .dw-p-ic { transform: translateY(-2px); } .dw-paradas a:hover b { text-decoration: underline; text-underline-offset: 4px; } }
-
-/* Privacidad */
-.dw-priv { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
-.dw-priv > div { padding: 22px; border-radius: 20px; background: var(--k-surf); border: 1px solid var(--k-line); }
-.dw-priv { padding-top: 34px; }
-.dw-priv-ic { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: var(--dw-noche); color: var(--dw-cel); margin-top: 4px; }
-.dw-priv-ic .icono { width: 30px; height: 30px; }
-.dw-priv .dw-h { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: 10px; }
-.dw-priv p { margin: 0; font-size: 1.08rem; line-height: 1.55; color: var(--k-ink2); max-width: 46rem; }
-
-/* Cómo empezar: tres pasos de verdad (van en orden) */
-.dw-pasos ol { list-style: none; counter-reset: dwp; margin: 0; padding: 0; display: grid; gap: 14px; }
-.dw-pasos li { counter-increment: dwp; position: relative; padding: 2px 0 0 62px; min-height: 48px; font-size: 1.08rem; line-height: 1.5; color: var(--k-ink2); }
-.dw-pasos li::before { content: counter(dwp); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px;
-  background: var(--acc, #ff7a1f); color: #1a0f00; font: 700 1.6rem/1 var(--fc); }
-.dw-pasos li b { color: var(--k-ink); }
-.dw-fin { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 26px 0 8px; padding-bottom: 26px; border-bottom: 2px solid var(--k-line); }
-.dw-ocultar { min-height: 48px; padding: 0 4px; background: none; border: 0; font: 600 1rem var(--fa); color: var(--k-ink2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.dw-ver { align-items: center; min-height: 44px; margin: 0 0 12px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--k-line); background: var(--k-surf);
-  color: var(--k-ink); font: 700 .98rem var(--fa); cursor: pointer; }
-
-/* Ordenador: texto a la izquierda y el móvil a la derecha; las paradas en fila con la carretera por arriba */
-@media (min-width: 760px) {
-  .dw { margin: -8px 0 30px; border-radius: 0 0 28px 28px; }
-  .dw-hero { padding: 56px 48px 0; border-radius: 28px 28px 0 0; }
-  .dw-hero-in { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; }
-  .dw-movil { width: 280px; margin-bottom: -110px; }
-  .dw-carretera { margin: 0 -48px; }
-  .dw-sec { padding: 52px 8px 0; }
-  .dw-paradas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-  .dw-paradas::before { left: 29px; right: 29px; top: 29px; bottom: auto; border-left: 0; border-top: 4px dashed var(--k-line); }
-  .dw-paradas a { grid-template-columns: 1fr; row-gap: 10px; padding: 0 0 8px; }
-  .dw-p-ic { grid-row: auto; }
-  .dw-paradas b { align-self: start; }
-  .dw-pasos ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-  .dw-pasos li { padding: 62px 0 0; }
-}
-@media (min-width: 1000px) { .dw-hero { padding: 72px 64px 0; } .dw-carretera { margin: 0 -64px; } .dw-t { font-size: 5.6rem; } }
-/* En oscuro los enlaces se pintan en azul claro: los botones-enlace de la presentación mantienen su color */
-#dw a.dw-btn-1 { color: #1a0f00; }
-#dw a.dw-btn-2 { color: #fff; }
-#dw .dw-paradas a { color: inherit; }
+/* v336: el diseño de la presentación (#dw) está en web.css, que solo carga el navegador (media="(display-mode: browser)"). */
 #ar-midia { scroll-margin-top: 84px; }
 /* ---- v333 · Registro de actividades en Inicio: el tacógrafo (pantallita, cinta del día en colores y teclas con relieve) ---- */
 body.ar .ar-reg { --band: var(--c-des); background: var(--c-des); color: #fff; gap: 14px; }
@@ -2984,6 +2890,20 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 @media (prefers-reduced-motion: no-preference) { .ar-rb, .ar-rsi, .ar-rno, .ar-rp { transition: transform 90ms cubic-bezier(.23, 1, .32, 1), box-shadow 90ms; } }
 /* pantallita estrecha (PC en columna, o móvil de 320 px): el reloj baja a su propia línea para que «Disponibilidad» no se parta */
 @container (max-width: 295px) { .ar-pant-fila { grid-template-columns: auto minmax(0, 1fr); } .ar-reg-tm { grid-column: 1 / -1; font-size: 1.5rem; } }
+
+/* ===== v333 (revisión de diseño, skill ui-ux-pro-max): toques que no cambian nada de lo que hace la web ===== */
+/* Letra «muy grande» en el móvil, SOLO en la web del navegador (en la app instalada no cambia nada, lo pidió Lorena):
+   los nombres de la barra de abajo («Descansos», «Incentivos») se cortaban y «Aa×1,6» se salía de su botón. */
+@media (display-mode: browser) and (max-width: 999px) {
+  :root:not(.es-app):is([data-letra="grande"], [data-letra="muy-grande"]) body.ar .ar-nav > a > span:last-child { font-size: 12.5px; letter-spacing: -.01em; }
+  :root:not(.es-app):is([data-letra="grande"], [data-letra="muy-grande"]) body.ar .ar-nav > a:not(.ar-nav-inc) .icono { padding-left: 8px; padding-right: 8px; }
+  :root:not(.es-app)[data-letra="muy-grande"] body.ar .ar-bb-i { font-size: 16px; }
+  :root:not(.es-app)[data-letra="muy-grande"] body.ar .ar-bb-aa small { font-size: 10px; }
+}
+@media (display-mode: browser) and (max-width: 349px) {
+  :root:not(.es-app):is([data-letra="grande"], [data-letra="muy-grande"]) body.ar .ar-nav > a > span:last-child { font-size: 11px; }
+}
+=======
 /* v340 · países por los que paso hoy (Registro de actividades) */
 .rg-paso-fila { display: flex; gap: 8px; align-items: center; } .rg-paso-fila select { flex: 1 1 auto; min-width: 0; } .rg-paso-fila .btn { min-height: 44px; flex: 0 0 auto; }
 .rg-paso-lista { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
