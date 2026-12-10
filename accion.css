@@ -2356,6 +2356,14 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 .ar .foro-yo { color: var(--pri); }
 .ar .foro-motivos { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
 .ar .foro-responde { margin-top: 14px; }
+/* 10/12/2026: Foro de conductores: aviso «Antigua», normas cortas y «Mi duda del día» (tarjeta en el Registro) */
+.ar .foro-antigua { background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--ink2); margin-left: 6px; }
+.ar .foro-normas { margin: 14px 0 0; line-height: 1.5; }
+.ar .foro-duda { margin: 18px 0 0; }
+.ar .foro-duda h3 { font: 800 1.2rem var(--fa); margin: 0 0 6px; }
+.ar .foro-duda textarea, .ar .foro-duda select { width: 100%; font-size: 1.05rem; }
+.ar .foro-duda .btn { margin-top: 12px; }
+#foro-form select { min-height: 48px; }
 .ar .foro-responde textarea, .ar #foro-form textarea, .ar #foro-form input, .ar #foro-form select { width: 100%; font-size: 1.05rem; }
 /* v308 (Lorena: «mejorar un poco el diseño del calendario»): «HOY» escrito en el día de hoy, «Lo que viene» separado por meses y «Ver todo» */
 .mc-dia .mc-fiesta-hoy { color: var(--mc-azul); }

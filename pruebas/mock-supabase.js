@@ -191,6 +191,22 @@
     if (n === "mercadillo_editar") { const a = SOC.anuncios.find(x => x.id === p.p_id && x.huella === p.p_token && (!x.estado || x.estado === "activo")); if (!a) return ok({ error: "no_es_tuyo" }); Object.assign(a, { tipo: p.p_tipo, titulo: p.p_titulo, texto: p.p_texto, precio: p.p_tipo === "vendo" ? p.p_precio : null, lugar: p.p_lugar, fotos: p.p_fotos }); if (p.p_telefono) a.tel = p.p_telefono; window.__EDITADO = p; return ok({ ok: true }); }
     if (n === "mercadillo_cerrar") { const a = SOC.anuncios.find(x => x.id === p.p_id && x.huella === p.p_token); if (!a) return ok({ error: "no_tuyo" }); a.estado = p.p_borrar ? "borrado" : "cerrado"; return ok({ ok: true }); }
     if (n === "mercadillo_denunciar") { window.__DEN = p; return ok({ ok: true }); }
+    // 10/12/2026: Foro de conductores. Simula foro_* con las reglas NUEVAS (etiquetas nuevas, motivo «controles»), como quedarán tras el paso F3 del servidor.
+    if (/^foro_/.test(n)) {
+      const F = window.__FORO = window.__FORO || { llamadas: [], temas: window.__FORO_TEMAS || [], resp: {} };
+      F.llamadas.push({ n, p });
+      const lim = (t) => !/(\d[\s.-]?){8,}|@[A-Za-z0-9-]+\.|https?:\/\/|www\./.test(t);
+      if (n === "foro_lista") return ok({ cerrado: false, temas: F.temas.map(t => ({ id: t.id, categoria: t.categoria, titulo: t.titulo, texto: t.texto, quien: "Compañero 5EA", mio: !!t.mio, respuestas: (F.resp[t.id] || []).length, ultima: t.creado, creado: t.creado })) });
+      if (n === "foro_tema") { const t = F.temas.find(x => x.id === p.p_id); return ok(t ? Object.assign({}, t, { quien: "Compañero 5EA", respuestas: (F.resp[t.id] || []) }) : { error: "no" }); }
+      if (n === "foro_publicar") {
+        if (!["tacografo", "descansos", "convenio", "incentivos", "otras"].includes(p.p_categoria)) return ok({ error: "categoria" });
+        if (!lim((p.p_titulo || "") + " " + (p.p_texto || ""))) return ok({ error: "datos" });
+        const id = F.temas.length + 1; F.temas.unshift({ id, categoria: p.p_categoria, titulo: p.p_titulo, texto: p.p_texto, mio: true, creado: new Date().toISOString() }); return ok({ ok: true, id });
+      }
+      if (n === "foro_responder") { if (!lim(p.p_texto || "")) return ok({ error: "datos" }); (F.resp[p.p_tema] = F.resp[p.p_tema] || []).push({ id: 100 + F.llamadas.length, texto: p.p_texto, quien: "Compañero 9K2", mio: true, autor: false, creado: new Date().toISOString() }); return ok({ ok: true }); }
+      if (n === "foro_denunciar") { if (!["ofensivo", "datos", "falso", "controles", "publicidad", "otro"].includes(p.p_motivo)) return ok({ error: "motivo" }); return ok({ ok: true }); }
+      return ok({ ok: true });
+    }
     return null;
   };
   window.supabase = {

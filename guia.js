@@ -55,8 +55,8 @@
     // v307: normativa importante y foro (lo pidió Lorena, 7/12/2026)
     { t: "Normativa importante", p: "En «Más» > «Normativa importante» salen los cambios de normas que afectan a los conductores: tiempos, tacógrafo, peajes, prohibiciones… Si activas los avisos, te llega al móvil cuando sale una nueva.",
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("convenio")}</span><b>${E("Normativa importante")}</b></div>`, "apps") },
-    { t: "Foro de compañeros", p: "En «Más» > «Entre compañeros» > «Foro de compañeros» preguntas y contestas a otros conductores, sin dar tu nombre. No se pueden poner teléfonos ni emails. Si algo está mal, toca «Denunciar».",
-      fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("grupo")}</span><b>${E("Foro de compañeros")}</b></div>`, "apps") },
+    { t: "Foro de conductores", p: "En «Inicio» o en «Más» > «Entre compañeros» > «Foro de conductores» haces preguntas sobre tacógrafo, descansos, convenio o incentivos y contestas a otros conductores, sin dar tu nombre. Elige de qué va, marca que tienes 18 años o más y publica. No se pueden poner nombres, teléfonos, matrículas ni avisos de controles. En el Registro tienes «Mi duda del día»: solo se envía el texto que escribas, nunca tus horas. Si algo está mal, toca «Denunciar».",
+      fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("grupo")}</span><b>${E("Foro de conductores")}</b></div>`, "apps") },
     { t: "Activa los avisos", p: "Así el móvil te avisa antes de la hora de parar. Solo te llegan los avisos que tú quieras y puedes quitarlos cuando quieras.",
       fig: () => tel(`<div class="gd-aviso-fig"><span class="gd-ic">${icono("campana")}</span><b>${E("Activa los avisos")}</b><i class="gd-sw"><u></u></i></div>`, "luna") },
     { t: "Todo lo demás está en «Más»", p: "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves. Abajo, los enlaces al Comité y al sindicato.",

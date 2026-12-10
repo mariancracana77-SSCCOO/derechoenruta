@@ -705,7 +705,7 @@ const TARJETAS_COND = [
   ["companeros", "grupo", "Compañeros cerca", "Enciende tu luz y mira qué compañeros del grupo están cerca, sin dar tu sitio exacto. Lo apagas cuando quieras."],
   // v307 (Lorena, 7/12/2026): normativa importante para conductores y foro entre compañeros
   ["normativa", "convenio", "Normativa importante", "Los cambios de normas que te afectan como conductor, explicados en pocas palabras. Con aviso al móvil."],
-  ["foro", "grupo", "Foro de compañeros", "Pregunta y contesta a otros conductores: sitios para dormir, clientes, dudas del camión. Sin tu nombre."],
+  ["foro", "grupo", "Foro de conductores", "Preguntas y respuestas entre conductores: tacógrafo, descansos, convenio e incentivos. Sin tu nombre."],
   ["mercadillo", "carro", "Mercadillo de compañeros", "Vende, regala, cambia o busca cosas entre conductores. Tu teléfono no se ve: solo se abre WhatsApp si alguien pulsa."],
   ["finiquito", "hoja", "Mi finiquito", "Cuánto te toca si te despiden o te vas: finiquito, pagas, vacaciones e indemnización según el convenio de Girona."],
   ["adr", "escudo", "Test de ADR", "Practica para el examen de mercancías peligrosas, descifra la placa naranja y mira cómo sacar o renovar el carnet."],

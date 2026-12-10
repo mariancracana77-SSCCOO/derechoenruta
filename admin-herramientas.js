@@ -411,7 +411,7 @@ async function pintaSocial() {
       <div class="botones"><button class="btn" id="soc-guardar" type="submit">${icono("check", "p")}Guardar</button></div>
       <p class="msg" id="m-social"></p>
     </form>
-    <h2 class="titulo-bloque" style="margin-top:28px">Foro de compañeros</h2>
+    <h2 class="titulo-bloque" style="margin-top:28px">Foro de conductores</h2>
     <div id="foro-adm"><p class="fecha-txt">Cargando…</p></div>
     <h2 class="titulo-bloque" style="margin-top:28px">Mercadillo de compañeros</h2>
     <p class="fecha-txt">Los anuncios los ponen los conductores y se quitan solos a los 30 días. El teléfono no se ve ni aquí ni en la web: solo se abre WhatsApp si alguien pulsa «Contactar». Con 3 denuncias de móviles que ya conocía la web un anuncio se oculta solo hasta que lo mires (las de móviles nuevos se ven aquí, pero no lo ocultan).</p>

@@ -197,6 +197,7 @@
         <a href="#mercadillo" data-red><span data-i="carro"></span><span>Mercadillo de compañeros</span></a>
         <a href="#companeros" data-red><span data-i="grupo"></span><span>Compañeros cerca</span></a>
       </div>
+      <a class="ar-guia ar-foro" href="#foro"><span data-i="grupo"></span><span><b>Foro de conductores</b><small>Pregunta a otros conductores y contesta</small></span><span data-i="flecha"></span></a>
       <a class="ar-guia" href="#guia"><span data-i="pregunta"></span><span><b>Guía en imágenes</b><small>Cómo se usa, paso a paso</small></span><span data-i="flecha"></span></a>
     </div>
     <div class="portada">
@@ -1412,6 +1413,16 @@
       <p class="zc-pista">La ruta empieza sola al pulsar Conducción o con el modo automático, y para con las demás actividades. Solo funciona con la pantalla encendida y esta web delante.</p>
       </details>
     </div>
+    <!-- Mi duda del día (foro.js): solo se envía el texto que se escribe aquí y la etiqueta que se elige. Nunca nada del Registro. -->
+    <form class="panel zc-caja foro-duda" id="foro-duda-form" novalidate>
+      <h3>Mi duda del día</h3>
+      <p>¿Te ha surgido una duda hoy? Escríbela y otros conductores la verán en el foro.</p>
+      <p class="zc-pista"><b>Solo se envía el texto que escribas aquí.</b> Nunca tus horas, tu Registro ni tus descansos.</p>
+      <label for="foro-duda-txt" class="sr-only">Tu duda</label><textarea id="foro-duda-txt" rows="3" maxlength="1000" placeholder="Escribe tu duda, sin nombres ni datos…"></textarea>
+      <label for="foro-duda-cat">Sobre qué es</label><select id="foro-duda-cat"></select>
+      <button class="btn zc-btn" type="submit">Preguntar en el foro</button>
+      <p class="zc-pista">Se abre el foro con tu texto para que lo revises antes de publicarlo.</p>
+    </form>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Herramienta de apoyo para cuando el tacógrafo no funciona. No sustituye al registro oficial: anota también a mano (impresión o hoja) y avisa a la empresa del fallo. Límites según el Reglamento (CE) 561/2006. Se guarda solo en este móvil.</span></p>
   </section>
   <!-- NORMATIVA IMPORTANTE (v307, lo pidió Lorena el 7/12/2026): normas que afectan a los conductores, sin nada del sindicato. La publica el padre en el panel (tabla dr_normativa, normativa.js) -->
@@ -1423,22 +1434,25 @@
     <p class="mc-nota">Es un resumen para orientarte. Lo que vale es la norma oficial: mira la fuente de cada una.</p>
   </section>
 
-  <!-- FORO ENTRE COMPAÑEROS (v307, lo pidió Lorena el 7/12/2026): temas y respuestas anónimos, sin teléfonos ni emails (foro.js, RPC foro_*). Llave anónima en «ccoo-foro» -->
+  <!-- FORO DE CONDUCTORES (v307, lo pidió Lorena el 7/12/2026; ampliado el 10/12/2026): preguntas y respuestas anónimas con etiquetas, sin teléfonos ni emails (foro.js, RPC foro_*). Llave anónima en «ccoo-foro» -->
   <section class="vista zc-herr soc-herr" id="v-foro">
-    <h1 class="titulo-vista">Foro de compañeros</h1>
-    <p class="intro-vista">Pregunta y contesta a otros conductores: sitios para dormir, clientes, dudas del camión. No sale tu nombre.</p>
-    <div class="zc-aviso"><b>Lo escriben los compañeros.</b> No pongas teléfonos, emails ni datos de nadie. Si algo está mal, pulsa «Denunciar».</div>
+    <h1 class="titulo-vista">Foro de conductores</h1>
+    <p class="intro-vista">Preguntas y respuestas entre conductores: tacógrafo, descansos, convenio e incentivos. Sin nombres ni datos personales.</p>
+    <div class="zc-aviso"><b>Lo escriben otros conductores.</b> Es su opinión, no asesoría legal. Si algo está mal, pulsa «Denunciar».</div>
     <div id="foro-msg" class="zc-ok" role="status" hidden></div>
-    <button type="button" class="btn zc-btn" id="foro-nuevo"><svg class="icono p" aria-hidden="true"><use href="#i-mas"/></svg>Abrir un tema</button>
+    <button type="button" class="btn zc-btn" id="foro-nuevo"><svg class="icono p" aria-hidden="true"><use href="#i-mas"/></svg>Hacer una pregunta</button>
     <form class="panel zc-caja" id="foro-form" hidden novalidate>
-      <h2>Abrir un tema</h2>
-      <label for="foro-cat">De qué va</label><select id="foro-cat"></select>
-      <label for="foro-titulo">Tu pregunta o el título</label><input id="foro-titulo" maxlength="120" required autocomplete="off">
-      <label for="foro-texto">Explícalo un poco más <small>(si quieres)</small></label><textarea id="foro-texto" rows="4" maxlength="1000"></textarea>
-      <p class="zc-pista">Sin teléfonos, emails ni enlaces. Sale como «Compañero» con tres letras, no con tu nombre.</p>
-      <div class="botones"><button class="btn zc-btn" type="submit">Publicar</button><button class="btn sec" type="button" id="foro-cancela">Cancelar</button></div>
+      <h2>Hacer una pregunta</h2>
+      <p class="zc-aviso"><b>No pongas nada personal.</b> Ni nombres, teléfonos, matrículas ni la empresa.</p>
+      <label for="foro-cat">Sobre qué es</label><select id="foro-cat" required></select>
+      <label for="foro-titulo">Tu pregunta, en una frase</label><input id="foro-titulo" maxlength="120" required autocomplete="off">
+      <label for="foro-texto">Explícalo un poco más <small>(si quieres)</small></label><textarea id="foro-texto" rows="4" maxlength="1000" placeholder="Qué ha pasado, qué dudas tienes. Sin datos de nadie."></textarea>
+      <p class="zc-pista"><b>Normas del foro, en corto.</b> Sin nombres, teléfonos, matrículas ni empresas. Nada de avisar de controles ni radares. Solo mayores de 18 años. Para el estado de un aparcamiento usa Aparcamientos. Lo que lees es la opinión de un compañero, no asesoría legal.</p>
+      <label class="check"><input type="checkbox" id="foro-18"> Tengo 18 años o más y he leído las normas.</label>
+      <p class="zc-pista">Sale con tres letras, no con tu nombre. Lo puedes quitar tú cuando quieras.</p>
+      <div class="botones"><button class="btn zc-btn" type="submit">Publicar pregunta</button><button class="btn sec" type="button" id="foro-cancela">Cancelar</button></div>
     </form>
-    <div class="filtros foro-cats" id="foro-cats" role="group" aria-label="Elegir de qué va"></div>
+    <div class="filtros foro-cats" id="foro-cats" role="group" aria-label="Elegir sobre qué es"></div>
     <div id="foro-lista" class="foro-lista"></div>
     <div id="foro-detalle" hidden></div>
   </section>
