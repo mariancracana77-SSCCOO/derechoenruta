@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "352",
+   "fecha": "2026-12-10",
+   "titulo": "Lluvia, nieve y niebla en la cabina de «Mi día»",
+   "cambios": [
+    {
+     "que": "Debajo de la cabina hay un interruptor «Lluvia, nieve y niebla». Viene apagado. Apagado, la cabina se ve como siempre.",
+     "ver": "inicio"
+    },
+    {
+     "que": "Si lo enciendes y ya diste permiso de ubicación a la app, la cabina pinta la lluvia, la nieve o la niebla que haya cerca de ti. La app consulta el tiempo a Open-Meteo con tu ubicación aproximada y no la guarda. Lo apagas cuando quieras.",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "351",
    "fecha": "2026-12-10",
    "titulo": "«Llevarme mis datos» no se lleva tu identidad del foro",

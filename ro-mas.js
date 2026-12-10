@@ -1005,4 +1005,7 @@ window.RO_MAS = {
   "Herramienta de apoyo para cuando el tacógrafo no funciona. No sustituye al registro oficial: anota también a mano (impresión o hoja) y avisa a la empresa del fallo. Límites según el Reglamento (CE) 561/2006. Se guarda solo en este móvil.": "Instrument de ajutor pentru când tahograful nu funcționează. Nu înlocuiește înregistrarea oficială: notează și de mână (tipăritură sau foaie) și anunță firma despre defecțiune. Limite conform Regulamentului (CE) 561/2006. Se salvează doar pe acest telefon.",
   "Cómo ver el registro": "Cum să vezi înregistrarea",
   "Resumen para copiar": "Rezumat de copiat",
+  "Lluvia, nieve y niebla": "Ploaie, ninsoare și ceață",
+  "El tiempo que hace donde estás": "Vremea de unde te afli",
+  "Si enciendes el interruptor «Lluvia, nieve y niebla» (viene apagado), el tiempo de la cabina se pide a Open-Meteo con tu ubicación aproximada (a unos 10 km), solo si ya has dado permiso de ubicación a la app. No se guarda y lo puedes apagar cuando quieras.": "Dacă pornești comutatorul «Ploaie, ninsoare și ceață» (vine oprit), vremea din cabină se cere de la Open-Meteo cu locația ta aproximativă (la circa 10 km), doar dacă ai dat deja permisiunea de locație aplicației. Nu se salvează și îl poți opri oricând.",
 };
