@@ -3030,3 +3030,8 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 #v-registro .rg-mas .ar-rb.rg-mas-b::before { display: none; }
 #v-registro .rg-mas .ar-rb.rg-mas-b .ar-rb-ic { margin-top: 0; }
 #v-registro .rg-mas .ar-rb.rg-mas-b .ar-rb-ic .icono { width: 22px; height: 22px; }
+
+/* v354: la jornada está abierta pero falta elegir qué haces (p. ej. se abrió en Mis descansos): los botones respiran suave para que los toques */
+.ar-elige .ar-rb { box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 2px color-mix(in srgb, var(--tono) 55%, transparent); }
+@keyframes ar-elige-resp { 0%, 100% { box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 2px color-mix(in srgb, var(--tono) 30%, transparent); } 50% { box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 5px color-mix(in srgb, var(--tono) 55%, transparent); } }
+@media (prefers-reduced-motion: no-preference) { .ar-elige .ar-rb { animation: ar-elige-resp 2.2s ease-in-out infinite; } }

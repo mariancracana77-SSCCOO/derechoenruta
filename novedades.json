@@ -2,6 +2,20 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "354",
+   "fecha": "2026-12-10",
+   "titulo": "Si empiezas la jornada en Mis descansos, el Registro y Inicio lo saben",
+   "cambios": [
+    {
+     "que": "Si pulsas «Inicio de jornada» en Mis descansos, Inicio y el Registro de actividades dicen «Elige qué haces» y los botones respiran suave hasta que toques uno. Antes decían «Sin actividad».",
+     "ver": "registro"
+    },
+    {
+     "que": "La app no apunta ninguna actividad por ti: la eliges tú."
+    }
+   ]
+  },
+  {
    "v": "353",
    "fecha": "2026-12-10",
    "titulo": "Los botones del Registro, iguales que los de Inicio",

@@ -433,14 +433,14 @@
   function pintaRegistro() {
     const c = $("ar-reg-in"), R = window.RegistroInicio; if (!c) return;
     if (!R) { c.innerHTML = `<a class="ar-rb ar-rb-vacio" href="#registro">${esc(tr("Abrir el Registro"))}</a>`; return; }
-    const visto = logVisto(R), u = visto[visto.length - 1] || null, x = descanso(), ahora = Date.now(), reciente = u && ahora - u.s < 16 * H;
+    const visto = logVisto(R), u = visto[visto.length - 1] || null, x = descanso(), ahora = Date.now(), reciente = u && ahora - u.s < 16 * H && !(x && u.s < x.ini - 60000); // v354: una actividad de antes de que abrieras la jornada no cuenta como lo que haces ahora
     const k = u && R.tipo(u.k) ? u.k : null, parado = !!u && u.k === "x";
     if (pideIn && pideIn.que === "k" && u && u.k === pideIn.k) pideIn = null;
     if (pideIn && pideIn.que === "fin" && !x) pideIn = null;
     if (pideIn && pideIn.que === "ini" && x) pideIn = null; // la jornada ya está en marcha
     const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
-    const nombre = !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : tr(R.nombre(u.k));
-    const sub = !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
+    const elige = !!x && (!u || !reciente), nombre = elige ? tr("Elige qué haces") : !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : tr(R.nombre(u.k));
+    const sub = elige ? tr("La jornada ya está en marcha: toca una actividad") : !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
     // v333 (Lorena: «como el tacógrafo»): una pantallita con lo que haces ahora y, debajo, la cinta del día en colores (como la hoja del
     // tacógrafo). La cinta solo dibuja lo que ya hay apuntado en el Registro (mismos tramos y colores que el Registro); nada se calcula de nuevo.
     const RC = window.RegistroCuentas, dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;
@@ -467,7 +467,7 @@
     }
     // v344 (Lorena: «Finalizar jornada, junto a Inicio»): los dos botones siempre a la vista, uno al lado del otro; el que no toca está apagado y dice por qué
     h += `<div class="ar-reg-jor"><button type="button" class="ar-rp ar-rini${x ? " off" : ""}" data-ar-ini${x ? ' disabled aria-disabled="true"' : ""}>${esc(tr("Inicio de jornada"))}</button><button type="button" class="ar-rp ar-rfin${x ? "" : " off"}" data-ar-fin${x ? "" : ' disabled aria-disabled="true"'}>${esc(tr("Finalizar jornada"))}</button></div><p class="ar-reg-jor-n">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`;
-    h += `<div class="ar-reg-bot">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${k === o && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${k === o && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
+    h += `<div class="ar-reg-bot${elige ? " ar-elige" : ""}">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${k === o && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${k === o && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
     const pie = [];
     if (R.puedeDeshacer() && u && ahora - u.s < 10 * 60000) pie.push(`<button type="button" class="ar-rp" data-ar-des>${esc(tr("Deshacer"))}</button>`);
     if (pie.length) h += `<div class="ar-reg-pie">${pie.join("")}</div>`;

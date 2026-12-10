@@ -426,11 +426,21 @@
     // Conducción, Otros trabajos, Disponibilidad y Descanso. Carga y Descarga siguen existiendo: una fila pequeña debajo, del mismo estilo.
     const boton = (k, peq) => `<button type="button" class="ar-rb ar-rb-${K[k].t}${peq ? " rg-mas-b" : ""}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}"><span class="ar-rb-ic">${ico(K[k].ic)}</span><span class="ar-rb-n">${esc(T(K[k].n))}</span></button>`;
     $("rg-botones").innerHTML = ["c", "o", "d", "r"].map(k => boton(k)).join("");
+    $("rg-botones").classList.toggle("ar-elige", sinActividad(u) !== null); // la jornada ya está abierta y falta elegir qué haces: los botones piden que los toques
     $("rg-rapido").innerHTML = ["ca", "de"].map(k => boton(k, true)).join("");
   }
+  // v354 (Lorena: «que sea automático… conexión entre herramientas»): la jornada puede abrirse en Mis descansos sin que se apunte ninguna actividad
+  // (no se sabe cuál). Entonces el Registro lo dice («Elige qué haces») en vez de «Sin actividad»; no se apunta nada inventado.
+  const jorIni = () => { try { const d = JSON.parse(localStorage.getItem("ccoo-descansos") || "null"), h = d && d.hoy; return h && Number.isFinite(h.ini) && Date.now() - h.ini <= 30 * H ? h.ini : null; } catch (_) { return null; } };
+  const sinActividad = (u) => { const j = jorIni(); return j !== null && (!u || u.s < j - 60000) ? j : null; };
   function reloj() {
-    const now = Date.now(), u = st.log[st.log.length - 1];
-    if (u) {
+    const now = Date.now(), u = st.log[st.log.length - 1], jSin = sinActividad(u);
+    $("rg-botones").classList.toggle("ar-elige", jSin !== null); // también aquí (cada segundo): si la jornada se abre o se cierra con el Registro ya abierto, los botones se enteran
+    if (jSin !== null) {
+      $("rg-que").innerHTML = ico("reloj") + `<span>${esc(T("Elige qué haces"))}</span>`;
+      $("rg-desde").textContent = T("La jornada ya está en marcha desde las {h}", { h: hora(jSin) });
+      $("rg-tiempo").textContent = "0:00:00";
+    } else if (u) {
       $("rg-que").innerHTML = ico(icx(u)) + `<span>${esc(T(nom(u)))}</span>`;
       $("rg-desde").textContent = T("desde las {h} ({d})", { h: hora(u.s), d: dia(u.s) });
       $("rg-tiempo").textContent = dur(now - u.s, true);

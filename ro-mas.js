@@ -1008,4 +1008,7 @@ window.RO_MAS = {
   "Lluvia, nieve y niebla": "Ploaie, ninsoare și ceață",
   "El tiempo que hace donde estás": "Vremea de unde te afli",
   "Si enciendes el interruptor «Lluvia, nieve y niebla» (viene apagado), el tiempo de la cabina se pide a Open-Meteo con tu ubicación aproximada (a unos 10 km), solo si ya has dado permiso de ubicación a la app. No se guarda y lo puedes apagar cuando quieras.": "Dacă pornești comutatorul «Ploaie, ninsoare și ceață» (vine oprit), vremea din cabină se cere de la Open-Meteo cu locația ta aproximativă (la circa 10 km), doar dacă ai dat deja permisiunea de locație aplicației. Nu se salvează și îl poți opri oricând.",
+  "Elige qué haces": "Alege ce faci",
+  "La jornada ya está en marcha: toca una actividad": "Tura a început deja: apasă o activitate",
+  "La jornada ya está en marcha desde las {h}": "Tura e în desfășurare de la {h}",
 };

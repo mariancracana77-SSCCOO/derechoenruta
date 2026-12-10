@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 354
+- Jornada entre herramientas (Lorena: «que sea automático… conexión entre herramientas»; «lo resuelves tú de la forma más sencilla», «alguna animación, me da igual»): si la jornada se abre en Mis descansos y aún no hay ninguna actividad apuntada, Inicio y el Registro dicen «Elige qué haces» / «La jornada ya está en marcha» (antes «Sin actividad») y los botones de actividad respiran suave (respeta «reducir movimiento»). No se apunta ninguna actividad inventada y no se toca ningún dato. Prueba nueva: pruebas/jornada-desde-mis-descansos.cjs.
+
 ## Versión 353
 - Registro de actividades (Lorena: «Que esto tiene que ser como lo del inicio» y antes «no solo en el inicio, también cambiarlos una vez le des a registro de actividad»): los botones de actividad del Registro son los mismos que los de Inicio (mismas clases .ar-rb: Conducción, Otros trabajos, Disponibilidad y Descanso, mismo orden, color, icono y tamaño, claro y oscuro). El botón verde grande «Me hago un descanso» pasa a ser el cuarto, «Descanso». Carga y Descarga siguen existiendo: una fila más pequeña debajo, del mismo estilo. No se quita ninguna función. Guía, «Me he perdido» y rumano al día. Prueba nueva: pruebas/registro-botones-como-inicio.cjs.
 
