@@ -381,3 +381,67 @@ body:not([data-vista="inicio"]) .cb-cab *, body:not([data-vista="inicio"]) .cb-c
    colgando debajo. Ahora las ruedas son más bajas y suben hasta tapar el borde de la caja (el remolque se apoya en ellas) y tienen un reborde gris. */
 .cb-esc-duerme circle[fill="#0b0d11"] { transform-box: fill-box; transform-origin: center; transform: translateY(-1.7px) scaleY(.62); stroke: #2b323d; stroke-width: .5px; }
 .cb-esc-duerme .pk-remolque { filter: drop-shadow(0 1.3px .9px rgba(0, 0, 0, .5)); }
+
+/* ===== tiempo real encima del paisaje (lluvia, niebla, nieve) ===== */
+.pkt { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.pkt > * { display: none; }
+.pkt-velo { fill: #1b2738; opacity: 0; transition: opacity 1.2s; }
+.pkt-n1 { stop-color: #d7dde6; }
+.cb-cab[data-luz="noche"] .pkt-n1 { stop-color: #7d8aa3; }
+.cb-cab[data-luz="alba"] .pkt-n1, .cb-cab[data-luz="tarde"] .pkt-n1 { stop-color: #e9c9c0; }
+.pkt-lluvia { stroke: #cfe0f5; fill: none; opacity: .55; }
+.pkt-ll1 { opacity: .75; }
+.cb-cab[data-luz="noche"] .pkt-lluvia { stroke: #9fb6d6; }
+.pkt-gotas circle { fill: #e8f2ff; fill-opacity: .28; stroke: #fff; stroke-opacity: .35; stroke-width: .5; }
+.pkt-nieve circle { fill: #fff; opacity: .85; }
+.pkt-nv0 circle { opacity: .6; }
+
+/* lluvia */
+.cb-cab[data-tiempo="lluvia"] :is(.pkt-velo, .pkt-lluvia, .pkt-gotas) { display: inline; }
+.cb-cab[data-tiempo="lluvia"] .pkt-velo { opacity: .28; }
+/* niebla */
+.cb-cab[data-tiempo="niebla"] :is(.pkt-velo, .pkt-banda) { display: inline; }
+.cb-cab[data-tiempo="niebla"] .pkt-velo { fill: #d3d9e2; opacity: .5; }
+.cb-cab[data-tiempo="niebla"][data-luz="noche"] .pkt-velo { fill: #56627a; opacity: .4; }
+/* nieve */
+.cb-cab[data-tiempo="nieve"] :is(.pkt-velo, .pkt-nieve) { display: inline; }
+.cb-cab[data-tiempo="nieve"] .pkt-velo { fill: #dfe6ef; opacity: .18; }
+.cb-cab[data-tiempo="nieve"][data-luz="noche"] .pkt-velo { fill: #3b4a63; opacity: .25; }
+/* con niebla o nieve el paisaje lejano se ve menos */
+.cb-cab:is([data-tiempo="niebla"], [data-tiempo="nieve"]) .pk :is(.pk-c1, .pk-c2) { opacity: .45; }
+.cb-cab[data-tiempo] .pk .pk-sol { opacity: .3; }
+
+@keyframes pktCae { from { transform: translate(0, 0); } to { transform: translate(-55px, 250px); } }
+@keyframes pktNieva { from { transform: translate(0, 0); } 50% { transform: translate(10px, 125px); } to { transform: translate(0, 250px); } }
+@keyframes pktDesliza { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+@keyframes pktGotas { 0%, 8% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes pktLimpia { 0%, 62% { transform: rotate(0); } 78% { transform: rotate(-82deg); } 94%, 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cb-cab:not([data-efectos="no"]) .pkt-ll0 { animation: pktCae .7s linear infinite; }
+  .cb-cab:not([data-efectos="no"]) .pkt-ll1 { animation: pktCae .45s linear infinite; }
+  .cb-cab:not([data-efectos="no"]) .pkt-gotas { animation: pktGotas 2.6s linear infinite; }
+  .cb-cab:not([data-efectos="no"]) .pkt-nv0 { animation: pktNieva 9s linear infinite; }
+  .cb-cab:not([data-efectos="no"]) .pkt-nv1 { animation: pktNieva 5.5s linear infinite; }
+  .cb-cab:not([data-efectos="no"]) .pkt-b0 { animation: pktDesliza 26s ease-in-out infinite alternate; }
+  .cb-cab:not([data-efectos="no"]) .pkt-b1 { animation: pktDesliza 34s ease-in-out infinite alternate-reverse; }
+  .cb-cab:not([data-efectos="no"]) .pkt-b2 { animation: pktDesliza 41s ease-in-out infinite alternate; }
+  /* el limpiaparabrisas barre solo con lluvia o nieve, al compás de las gotas */
+  .cb-cab:not([data-efectos="no"]):is([data-tiempo="lluvia"], [data-tiempo="nieve"]):not(.cb-barre) .cb-limpia { animation: pktLimpia 2.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .cb-cab:not([data-efectos="no"]):is([data-tiempo="lluvia"], [data-tiempo="nieve"]):not(.cb-barre) .cb-l2 { animation-delay: .06s; }
+}
+.pkt-nieve, .pkt-lluvia { transform-box: view-box; }
+.cb-cab[data-tiempo] .pk :is(.pk-estrellas, .pk-luna, .pk-luna-sombra) { opacity: .15; }
+
+
+/* Interruptor «Lluvia, nieve y niebla» debajo de la cabina (opción B que eligió Lorena) */
+.cb-efx { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 4px 0; padding: 10px 14px; min-height: 48px; border-radius: 12px; background: color-mix(in srgb, #0E5FAE 8%, var(--fondo, #fff)); color: inherit; cursor: pointer; }
+.cb-efx-t { display: flex; flex-direction: column; min-width: 0; }
+.cb-efx-t b { font-weight: 700; }
+.cb-efx-t small { opacity: .75; font-size: .85em; }
+.cb-efx input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cb-efx-i { flex: none; position: relative; width: 46px; height: 28px; border-radius: 14px; background: #8792a3; transition: background .2s; }
+.cb-efx-i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.cb-efx input:checked + .cb-efx-i { background: #0E5FAE; }
+.cb-efx input:checked + .cb-efx-i::after { transform: translateX(18px); }
+.cb-efx input:focus-visible + .cb-efx-i { outline: 3px solid #0E5FAE; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cb-efx-i, .cb-efx-i::after { transition: none; } }

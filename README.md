@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 352
+- Mi día / cabina (lo pidió Lorena: el interruptor «debajo» de la cabina, opción B; trabajo de Lorena-web): interruptor «Lluvia, nieve y niebla» debajo de la cabina, apagado al empezar (clave nueva y propia `ccoo-tiempo-efectos`, "1" encendido). Encendido, la cabina pinta en el parabrisas la lluvia, la niebla o la nieve que diga `window.CabinaTiempo` (evento «cabina-tiempo», de `tiempo-cabina.js`, sesión Foro); la tormenta se pinta como lluvia fuerte y con lluvia o nieve barre el limpiaparabrisas. Sin dato, sin permiso o apagado: escena normal, nunca un tiempo inventado. Las animaciones respetan «reducir movimiento» y `data-efectos="no"`. No toca otras claves del móvil. Guía (`guia.js`, `ro.js`, diapositiva «Inicio»).
+
 ## Versión 351
 - Foro, parte 2 (plan del foro): «Llevarme mis datos» ya no mete en el archivo las llaves del foro, de compañeros y del mercadillo (con ellas se firma lo que escribes y no deben viajar en un archivo). No se borra ni se cambia nada en el móvil; solo se deja de copiar. Consecuencia: quien pase sus datos a otro móvil no se lleva su identidad del foro. Prueba: pruebas/mudanza-foro.cjs.
 
