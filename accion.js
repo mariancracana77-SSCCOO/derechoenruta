@@ -292,7 +292,8 @@
       if (u.k === "r") return descanso() ? "gasolinera" : "duerme";
       if (u.k === "x") return descanso() ? "gasolinera" : NOCHE() ? "duerme" : "gasolinera";
     }
-    return descanso() ? "conduce" : NOCHE() ? "duerme" : "gasolinera";
+    // v330 (Lorena: «empezar la jornada no significa conducir»): con la jornada en marcha y sin una actividad reciente apuntada no se da por hecho que conduce
+    return "gasolinera";
   }
   function escena(modo, sitio) {
     const CAMION = unico(CAMIONX), noche = NOCHE(), llega = sitio && ESC_ULT[sitio] && ESC_ULT[sitio] !== modo;
@@ -374,10 +375,12 @@
     const desde = u && Date.now() - u.s < 16 * H ? tr("Desde las {hora}", { hora: hhmm(u.s) }) : "";
     const pausa = est === "gasolinera" && x && u && u.k === "r" && Date.now() - u.s < 16 * H ? Date.now() - u.s : null;
     let a, b2, barra = null, href = "#registro";
+    // v330: con cualquier actividad de la jornada (no solo conduciendo) se dice a qué hora hay que descansar; «Otros trabajos» no es «Cargando»
+    const limite = x ? " · " + tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
     if (est === "conduce") { a = tr("Conduciendo"); b2 = x ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : ""; href = "#descansos"; }
-    else if (est === "carga") { a = tr("Cargando"); b2 = desde; }
-    else if (est === "descarga") { a = tr("Descargando"); b2 = desde; }
-    else if (est === "espera") { a = tr("Esperando"); b2 = desde; }
+    else if (est === "carga") { a = u && u.k === "o" ? tr("Trabajando") : tr("Cargando"); b2 = desde + limite; }
+    else if (est === "descarga") { a = tr("Descargando"); b2 = desde + limite; }
+    else if (est === "espera") { a = tr("Esperando"); b2 = desde + limite; }
     else if (est === "gasolinera") {
       if (pausa != null) { a = tr("En pausa"); b2 = tr("Llevas {tiempo}", { tiempo: largo(pausa) }); barra = Math.min(1, pausa / (45 * M)); }
       else if (x) { a = tr("Parado"); b2 = tr("Tu jornada sigue en marcha"); href = "#descansos"; }
