@@ -87,8 +87,16 @@
     if (pasos.length && "IntersectionObserver" in window) {
       const ve = new IntersectionObserver((es) => es.forEach((e) => {
         if (!e.isIntersecting) return;
-        const n = pasos.indexOf(e.target);
+        // qué captura toca y qué franja se explica: la pantalla se acerca a esa franja y el foco la marca. En el móvil
+        // la franja se lleva a la parte de arriba, que es la que no tapa el tique.
+        const d = e.target.dataset, n = +d.img - 1, y = +d.y / 100, alto = +d.h / 100, lienzo = document.querySelector("#dw-guia .dw-lienzo");
         fotos.forEach((f, i) => f.classList.toggle("dw-on", i === n));
+        if (lienzo && alto) {
+          const ancho = innerWidth >= 900, zs = Math.min(ancho ? 1.35 : 1.28, Math.max(1.12, 0.5 / alto)), centro = y + alto / 2, meta = ancho ? 0.5 : 0.3;
+          const ty = Math.min(0, Math.max(1 - zs, meta - centro * zs));
+          lienzo.style.setProperty("--zs", zs.toFixed(3)); lienzo.style.setProperty("--ty", (ty * 100).toFixed(2) + "%");
+          lienzo.style.setProperty("--fy", (y * 100) + "%"); lienzo.style.setProperty("--fh", (alto * 100) + "%"); lienzo.style.setProperty("--fo", "1");
+        }
       }), { rootMargin: "-45% 0px -45% 0px" });
       pasos.forEach((e) => ve.observe(e));
     }

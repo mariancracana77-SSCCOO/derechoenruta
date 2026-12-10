@@ -290,14 +290,20 @@ html:not(.es-app):not(.dw-no) #v-legal { padding: 24px 16px 60px; max-width: 900
 /* v356 · La guía de «Qué hace»: móvil fijo con capturas reales que cambian con el paso que se lee */
 .dw-guia { display: grid; gap: 0; }
 .dw-guia-movil { position: sticky; top: calc(var(--dw-cab-h, 110px) + 10px); z-index: 0; display: grid; place-items: start center; height: 0; overflow: visible; pointer-events: none; }
-.dw-movil-guia { width: min(52vw, 26vh, 230px); transform: rotate(-2deg); animation: none !important; }
+.dw-movil-guia { width: min(62vw, 31vh, 260px); transform: none; animation: none !important; }
 .dw-movil-guia .dw-pantalla { background: #e8edf3; }
+.dw-lienzo { position: absolute; inset: 0; transform-origin: 50% 0; transform: translateY(var(--ty, 0%)) scale(var(--zs, 1)); transition: transform .7s cubic-bezier(.23, 1, .32, 1); }
 .dw-movil-guia .dw-pantalla img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+/* el foco: un marco naranja sobre la zona de la que se habla; lo demás queda algo apagado */
+.dw-foco { position: absolute; left: 2.5%; right: 2.5%; top: var(--fy, 0%); height: var(--fh, 0%); border: 3px solid var(--dw-nar, #ff7a1f); border-radius: 12px; opacity: var(--fo, 0);
+  box-shadow: 0 0 0 2000px rgba(10, 14, 25, .5); transition: top .6s cubic-bezier(.23, 1, .32, 1), height .6s cubic-bezier(.23, 1, .32, 1), opacity .3s ease; }
 .dw-movil-guia .dw-pantalla img.dw-on { opacity: 1; }
 .dw-guia-pasos { position: relative; z-index: 1; margin: 0; padding: 0; list-style: none; counter-reset: tique; }
 .dw-paso { min-height: 92vh; min-height: 92svh; display: flex; align-items: flex-end; padding: 0 0 26px; }
 .dw-paso .dw-hoja { width: 100%; max-width: 520px; }
-.dw-paso .dw-hoja::before { content: "DERECHO EN RUTA \00B7  " counter(tique) "/6"; }
+.dw-paso .dw-hoja::before { content: "DERECHO EN RUTA \00B7  PASO " counter(tique); }
+.dw-paso-p { margin: 0; font: 500 1.02rem/1.6 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; color: #2c2820; }
+.dw-paso .dw-hoja-t { font-size: clamp(2.2rem, 9vw, 3.4rem); }
 .dw-paso:nth-child(odd) .dw-hoja { rotate: -.7deg; } .dw-paso:nth-child(even) .dw-hoja { rotate: .6deg; }
 @media (min-width: 900px) {
   .dw-guia { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 60px; align-items: start; }
@@ -305,4 +311,4 @@ html:not(.es-app):not(.dw-no) #v-legal { padding: 24px 16px 60px; max-width: 900
   .dw-movil-guia { width: min(300px, 36vh); }
   .dw-paso { min-height: 86vh; align-items: center; padding: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .dw-movil-guia .dw-pantalla img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dw-movil-guia .dw-pantalla img, .dw-lienzo, .dw-foco { transition: none; } }

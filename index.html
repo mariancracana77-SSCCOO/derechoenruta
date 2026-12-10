@@ -29,13 +29,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=358">
-<script src="lectura.js?v=358"></script>
-<link rel="stylesheet" href="styles.css?v=358">
-<link rel="stylesheet" href="social.css?v=358">
-<link rel="stylesheet" href="accion.css?v=358">
-<link rel="stylesheet" href="web.css?v=358" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=358">
+<link rel="stylesheet" href="fuentes.css?v=359">
+<script src="lectura.js?v=359"></script>
+<link rel="stylesheet" href="styles.css?v=359">
+<link rel="stylesheet" href="social.css?v=359">
+<link rel="stylesheet" href="accion.css?v=359">
+<link rel="stylesheet" href="web.css?v=359" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=359">
 </head>
 <body class="publica ar">
 
@@ -251,40 +251,76 @@
           <p class="dw-pag-l">Cuatro herramientas para tu día en el camión. Están en la app: sin cuenta, sin anuncios y sin necesidad de cobertura.</p>
           <!-- La guía (lo pidió Lorena: «como las webs tipo iPhone, que van explicando»): el móvil se queda fijo y su pantalla
                cambia según el paso que se lee. Las pantallas son capturas de la app de verdad (dw-guia-1…6.webp, sacadas
-               con Playwright en modo app). web-pc.js marca la captura del paso visible; sin JavaScript se ve la primera. -->
+               con Playwright en modo app). web-pc.js marca la captura del paso visible, la acerca y pone un foco (.dw-foco) en la zona de la que se habla
+               (data-img, data-y y data-h de cada paso: qué captura y qué franja, en % de su alto); sin JavaScript se ve la primera. -->
           <div class="dw-guia" id="dw-guia">
-            <div class="dw-guia-movil" aria-hidden="true"><div class="dw-movil dw-movil-guia"><div class="dw-pantalla"><img src="dw-guia-1.webp" alt="" width="468" height="1012" decoding="async" class="dw-on"><img src="dw-guia-2.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-3.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-4.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-5.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-6.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"></div></div></div>
+            <div class="dw-guia-movil" aria-hidden="true"><div class="dw-movil dw-movil-guia"><div class="dw-pantalla"><div class="dw-lienzo"><img src="dw-guia-1.webp" alt="" width="468" height="1012" decoding="async" class="dw-on"><img src="dw-guia-2.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-3.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-4.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-5.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-6.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><i class="dw-foco"></i></div></div></div></div>
             <ol class="dw-guia-pasos">
-            <li class="dw-paso"><article class="dw-hoja">
-              <p class="dw-hoja-h"><span>Arrancas</span></p>
-              <h3 class="dw-hoja-t">Registro</h3>
-              <ul class="dw-lista"><li>Tocas lo que haces: conducción, otros trabajos, disponibilidad o descanso.</li><li>Son los mismos cuatro botones del tacógrafo.</li></ul>
-            </article></li>
-            <li class="dw-paso"><article class="dw-hoja">
-              <p class="dw-hoja-h"><span>Tu día, apuntado</span></p>
-              <h3 class="dw-hoja-t">Registro</h3>
-              <ul class="dw-lista"><li>Tu día queda apuntado, con sus horas.</li><li>Lo ves en colores, como en el tacógrafo.</li><li>Te llevas una copia en PDF.</li></ul>
-            </article></li>
-            <li class="dw-paso"><article class="dw-hoja">
-              <p class="dw-hoja-h"><span>Te toca parar</span></p>
-              <h3 class="dw-hoja-t">Mis descansos</h3>
-              <ul class="dw-lista"><li>Apuntas cuándo empiezas y te dice a qué hora parar.</li><li>Lo ves de un vistazo en la cabina de «Mi día».</li></ul>
-            </article></li>
-            <li class="dw-paso"><article class="dw-hoja">
-              <p class="dw-hoja-h"><span>La cuenta, hecha</span></p>
-              <h3 class="dw-hoja-t">Mis descansos</h3>
-              <ul class="dw-lista"><li>La pausa de 45 minutos.</li><li>El descanso diario y el semanal.</li><li>Cuánto te queda, sin hacer cuentas.</li></ul>
-            </article></li>
-            <li class="dw-paso"><article class="dw-hoja">
-              <p class="dw-hoja-h"><span>Lo que llevas ganado</span></p>
-              <h3 class="dw-hoja-t">Mis incentivos</h3>
-              <ul class="dw-lista"><li>Lo que ganas cada día.</li><li>La suma de la semana y del mes.</li><li>Con los precios de tu convenio.</li></ul>
-            </article></li>
-            <li class="dw-paso"><article class="dw-hoja">
-              <p class="dw-hoja-h"><span>¿Dónde duermes hoy?</span></p>
-              <h3 class="dw-hoja-t">Aparcamientos</h3>
-              <ul class="dw-lista"><li>Pones tu ruta y ves dónde parar.</li><li>En lista o en el mapa.</li><li>Cortes, peajes y prohibiciones de tu camino.</li></ul>
-            </article></li>
+              <li class="dw-paso" data-img="1" data-y="36" data-h="11"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Registro</span></p>
+                <h3 class="dw-hoja-t">Empiezas la jornada</h3>
+                <p class="dw-paso-p">Al subir al camión tocas «Inicio de jornada» y, al acabar, «Finalizar jornada». Entre medias la app sabe que tu jornada está en marcha y lo va contando todo.</p>
+              </article></li>
+              <li class="dw-paso" data-img="1" data-y="50" data-h="25"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Registro</span></p>
+                <h3 class="dw-hoja-t">Tocas lo que haces</h3>
+                <p class="dw-paso-p">Son los cuatro símbolos del tacógrafo: Conducción, Otros trabajos, Disponibilidad y Descanso. Tocas uno al cambiar de actividad y empieza a contar. No hay que escribir nada.</p>
+              </article></li>
+              <li class="dw-paso" data-img="1" data-y="18" data-h="19"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Registro</span></p>
+                <h3 class="dw-hoja-t">Ves cómo vas</h3>
+                <p class="dw-paso-p">Arriba tienes lo que estás haciendo ahora, desde qué hora y cuánto llevas. Debajo, tu día entero en una tira de 24 horas.</p>
+              </article></li>
+              <li class="dw-paso" data-img="2" data-y="70" data-h="11"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Registro</span></p>
+                <h3 class="dw-hoja-t">Tu día en colores</h3>
+                <p class="dw-paso-p">Cada actividad queda apuntada con su hora y su color. Si te equivocas, tocas el color para borrarlo o para cambiarle la hora.</p>
+              </article></li>
+              <li class="dw-paso" data-img="2" data-y="25" data-h="42"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Registro</span></p>
+                <h3 class="dw-hoja-t">Si paras de verdad</h3>
+                <p class="dw-paso-p">«Parar» deja ese rato sin apuntar: no cuenta como trabajo ni como descanso. Para descansar, tanto en ruta como en casa, tocas «Descanso».</p>
+              </article></li>
+              <li class="dw-paso" data-img="3" data-y="18" data-h="35"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Mi día</span></p>
+                <h3 class="dw-hoja-t">Una cabina que cambia</h3>
+                <p class="dw-paso-p">En Inicio tienes la cabina de «Mi día». Lo que se ve por el parabrisas cambia con lo que haces: carretera si conduces, área de servicio si descansas.</p>
+              </article></li>
+              <li class="dw-paso" data-img="3" data-y="51" data-h="20"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Mi día</span></p>
+                <h3 class="dw-hoja-t">Tres relojes</h3>
+                <p class="dw-paso-p">Lo que llevas conducido en esta jornada, la hora a la que tienes que descansar y lo ganado hoy. Todo de un vistazo, sin entrar en ningún sitio.</p>
+              </article></li>
+              <li class="dw-paso" data-img="4" data-y="42" data-h="18"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Mis descansos</span></p>
+                <h3 class="dw-hoja-t">Te dice cuándo parar</h3>
+                <p class="dw-paso-p">Con la hora a la que empezaste calcula cuánto te queda para el descanso diario y a qué hora tienes que estar parado.</p>
+              </article></li>
+              <li class="dw-paso" data-img="4" data-y="60" data-h="24"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Mis descansos</span></p>
+                <h3 class="dw-hoja-t">Las pausas, contadas</h3>
+                <p class="dw-paso-p">Las pausas que apuntas en el Registro se cuentan solas. Ves en una barra lo que llevas de jornada y lo que falta.</p>
+              </article></li>
+              <li class="dw-paso" data-img="5" data-y="7" data-h="13"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Mis incentivos</span></p>
+                <h3 class="dw-hoja-t">Hoy, semana y mes</h3>
+                <p class="dw-paso-p">Lo que llevas ganado hoy, esta semana y este mes, siempre arriba.</p>
+              </article></li>
+              <li class="dw-paso" data-img="5" data-y="19" data-h="34"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Mis incentivos</span></p>
+                <h3 class="dw-hoja-t">Apuntas el día</h3>
+                <p class="dw-paso-p">Apuntas lo que has hecho cada día y te calcula dietas, suplementos y pluses con los importes de tu convenio. Es orientativo y en bruto.</p>
+              </article></li>
+              <li class="dw-paso" data-img="6" data-y="13" data-h="26"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Aparcamientos</span></p>
+                <h3 class="dw-hoja-t">Pones tu ruta</h3>
+                <p class="dw-paso-p">Escribes de dónde sales y adónde vas y te calcula una ruta para camión.</p>
+              </article></li>
+              <li class="dw-paso" data-img="6" data-y="55" data-h="15"><article class="dw-hoja">
+                <p class="dw-hoja-h"><span>Aparcamientos</span></p>
+                <h3 class="dw-hoja-t">Te enseña dónde parar</h3>
+                <p class="dw-paso-p">Mientras conduces te enseña los aparcamientos que tienes por delante y si estarán abiertos cuando llegues. También sin destino: los que tienes más cerca.</p>
+              </article></li>
             </ol>
           </div>
           <p class="dw-pag-cta"><button type="button" class="dw-btn dw-btn-1" data-acc="instalar"><svg class="icono" aria-hidden="true"><use href="#i-movil"/></svg>Instalar en el móvil</button><a class="dw-btn dw-btn-2" href="#web-instalar">Cómo instalarla</a></p>
@@ -2107,57 +2143,57 @@
 </nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=358"></script>
-<script src="iconos.js?v=358"></script>
-<script src="config.js?v=358"></script>
-<script src="render.js?v=358"></script>
-<script src="app.js?v=358"></script>
-<script src="ro-mas.js?v=358"></script>
-<script src="ro.js?v=358"></script>
-<script src="descansos.js?v=358"></script>
-<script src="ganancias.js?v=358"></script>
-<script src="ciudades.js?v=358"></script>
-<script src="aparcar.js?v=358"></script>
-<script src="zona-idioma.js?v=358"></script>
-<script src="convenio-girona.js?v=358"></script>
-<script src="finiquito.js?v=358"></script>
-<script src="adr.js?v=358"></script>
-<script src="hora.js?v=358"></script>
-<script src="nomina-lector.js?v=358"></script>
-<script src="jubilacion.js?v=358"></script>
-<script src="baja.js?v=358"></script>
-<script src="nomina.js?v=358"></script>
-<script src="tapar.js?v=358"></script>
-<script src="diccionario.js?v=358"></script>
-<script src="carga.js?v=358"></script>
-<script src="ejes.js?v=358"></script>
-<script src="multas.js?v=358"></script>
-<script src="sobresale.js?v=358"></script>
-<script src="conversor.js?v=358"></script>
-<script src="fiestas-iconos.js?v=358"></script>
-<script src="micalendario.js?v=358"></script>
-<script src="normativa.js?v=358"></script>
-<script src="foro.js?v=358"></script>
-<script src="registro.js?v=358"></script>
-<script src="registro-copia.js?v=358"></script>
-<script src="pruebas.js?v=358"></script>
-<script src="ruta.js?v=358"></script>
-<script src="auto.js?v=358"></script>
-<script src="muelles.js?v=358"></script>
-<script src="misdocs.js?v=358"></script>
-<script src="ferry.js?v=358"></script>
-<script src="testigos-iconos.js?v=358"></script>
-<script src="testigos.js?v=358"></script>
-<script src="galibos-datos.js?v=358"></script>
-<script src="galibos.js?v=358"></script>
-<script src="companeros.js?v=358"></script>
-<script src="mercadillo.js?v=358"></script>
-<script src="mudanza.js?v=358"></script>
-<script src="guia.js?v=358"></script>
-<script src="perdido.js?v=358"></script>
-<script src="cabina.js?v=358"></script>
-<script src="tiempo-cabina.js?v=358"></script>
-<script src="accion.js?v=358"></script>
-<script src="web-pc.js?v=358"></script>
+<script src="lib/supabase.js?v=359"></script>
+<script src="iconos.js?v=359"></script>
+<script src="config.js?v=359"></script>
+<script src="render.js?v=359"></script>
+<script src="app.js?v=359"></script>
+<script src="ro-mas.js?v=359"></script>
+<script src="ro.js?v=359"></script>
+<script src="descansos.js?v=359"></script>
+<script src="ganancias.js?v=359"></script>
+<script src="ciudades.js?v=359"></script>
+<script src="aparcar.js?v=359"></script>
+<script src="zona-idioma.js?v=359"></script>
+<script src="convenio-girona.js?v=359"></script>
+<script src="finiquito.js?v=359"></script>
+<script src="adr.js?v=359"></script>
+<script src="hora.js?v=359"></script>
+<script src="nomina-lector.js?v=359"></script>
+<script src="jubilacion.js?v=359"></script>
+<script src="baja.js?v=359"></script>
+<script src="nomina.js?v=359"></script>
+<script src="tapar.js?v=359"></script>
+<script src="diccionario.js?v=359"></script>
+<script src="carga.js?v=359"></script>
+<script src="ejes.js?v=359"></script>
+<script src="multas.js?v=359"></script>
+<script src="sobresale.js?v=359"></script>
+<script src="conversor.js?v=359"></script>
+<script src="fiestas-iconos.js?v=359"></script>
+<script src="micalendario.js?v=359"></script>
+<script src="normativa.js?v=359"></script>
+<script src="foro.js?v=359"></script>
+<script src="registro.js?v=359"></script>
+<script src="registro-copia.js?v=359"></script>
+<script src="pruebas.js?v=359"></script>
+<script src="ruta.js?v=359"></script>
+<script src="auto.js?v=359"></script>
+<script src="muelles.js?v=359"></script>
+<script src="misdocs.js?v=359"></script>
+<script src="ferry.js?v=359"></script>
+<script src="testigos-iconos.js?v=359"></script>
+<script src="testigos.js?v=359"></script>
+<script src="galibos-datos.js?v=359"></script>
+<script src="galibos.js?v=359"></script>
+<script src="companeros.js?v=359"></script>
+<script src="mercadillo.js?v=359"></script>
+<script src="mudanza.js?v=359"></script>
+<script src="guia.js?v=359"></script>
+<script src="perdido.js?v=359"></script>
+<script src="cabina.js?v=359"></script>
+<script src="tiempo-cabina.js?v=359"></script>
+<script src="accion.js?v=359"></script>
+<script src="web-pc.js?v=359"></script>
 </body>
 </html>
