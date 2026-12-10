@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - Presentación: quien recorre la ruta del mapa es el logo de Derecho en Ruta dentro de una chincheta, con el punto azul de «estás aquí» (idea de Lorena: «lo de ubicación que es de la app, el logo»); se quita la imagen del camión. El móvil de la portada enseña una captura de la app con la cabina de «Mi día» en Conducción (`dw-app.webp`). Arreglo: marcador, placas y señales cambiaban de tamaño con el zoom del mapa.
 - En la app y en la web: el logo en lugar de las letras «DR» (Inicio y portada). En la app: el botón central «Incentivos» de la barra de abajo lleva las ondas verdes del billete de «Mis incentivos».
 
+## Versión 360
+- Rumano de las guías (Lorena: «sí, deberían salir también en rumano los botones, así que ponlos»): en «Me he perdido» y en las guías (guía en imágenes y «Cómo se usa» de Mis descansos) los nombres de los botones entre « » salen en rumano, tal como se llaman en la app en rumano (Începutul zilei de lucru, Termin ziua de lucru, Ce ai notat, Anulează, Acasă…), en vez de los españoles. Pruebas: pruebas/perdido-registro.cjs (tour en rumano) y pruebas/guia-hoy.cjs (ampliada).
+
 ## Versión 357
 - Guías (Lorena: «hacer las guías en base a los cambios hechos… la que se mueve, la de secciones»): «Me he perdido» > Registro explica «Inicio de jornada» junto a «Finalizar jornada», que la jornada es una sola en Inicio/Registro/Descansos («Elige qué haces»), el país de inicio y fin y otros países, la hora del descanso diario y semanal (24 h y 45 h), el reloj y la papelera de «Lo apuntado» y el PDF por días con resumen (6 idiomas); «Cómo se usa» de Mis descansos explica la jornada única, «Hoy voy con otro conductor» y «No era un descanso semanal» (español y rumano). Pruebas nuevas: pruebas/perdido-registro.cjs y pruebas/descansos-guia-hoy.cjs.
 

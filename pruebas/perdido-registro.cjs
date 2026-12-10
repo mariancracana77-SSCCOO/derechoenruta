@@ -32,6 +32,16 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
       if (!(await p.locator(".tut-txt").count())) break;
       if (vistos.length > 2 && (await p.locator(".tut-txt").innerText()).replace(/\s+/g, " ") === antes) break;
     }
+    if (tema === "light") { // v358: el tour en rumano usa los nombres de los botones EN RUMANO, como la app (no los españoles entre comillas)
+      await p.evaluate(() => window.MeHePerdido.cierra()); await p.waitForTimeout(500);
+      await p.evaluate(() => window.MeHePerdido.abre()); await p.waitForTimeout(600);
+      await p.locator('[data-tut-idioma="ro"]').click(); await p.waitForTimeout(300); await p.locator('button.tut-tema[data-tut-tema="registro"]').click(); await p.waitForTimeout(1500);
+      await p.locator('[data-tut="pausa"]').click().catch(() => {});
+      const ro = []; for (let g = 0; g < 30; g++) { await p.waitForTimeout(700); const t = (await p.locator(".tut-txt").innerText()).replace(/\s+/g, " "); ro.push(t); const sig = p.locator('[data-tut="sig"]'); if (!(await sig.isEnabled().catch(() => false))) break; await sig.click(); await p.waitForTimeout(400); if (ro.length > 2 && (await p.locator(".tut-txt").innerText()).replace(/\s+/g, " ") === t) break; }
+      const rt = ro.join(" || "), esp = (rt.match(/«[^»]+»/g) || []).filter(q => /^«(Inicio|Registro|Finalizar|Descans|Deshacer|Lo apuntado|Más|Mis datos|Elige|Ver todo|Aparcar|Incentivos|Ajustes|Semana|Mes»|Hoy|Apuntar|Letra»|Oscuro|Arreglar)/.test(q));
+      ok(ro.length >= 12 && esp.length === 0, `ro: el tour en rumano usa los nombres rumanos de los botones (${ro.length} pasos; en español: ${[...new Set(esp)].join(", ") || "ninguno"})`);
+      ok(/Începutul zilei de lucru/.test(rt) && /Termin ziua de lucru/.test(rt) && /Ce ai notat/.test(rt), "ro: salen «Începutul zilei de lucru», «Termin ziua de lucru» y «Ce ai notat»");
+    }
     const tt = vistos.map(v => v.txt).join(" || ");
     ok(/Inicio de jornada.*Finalizar jornada.*juntos|uno al lado del otro/.test(tt), `${tema}: el tour explica «Inicio de jornada» y «Finalizar jornada» juntos`);
     ok(/misma jornada que en Inicio y en Descansos/.test(tt) && /Elige qué haces/.test(tt), `${tema}: el tour explica que la jornada es una sola y «Elige qué haces»`);

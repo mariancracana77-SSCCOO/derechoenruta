@@ -26,7 +26,7 @@ const PASOS = [["Inicio: lo importante", "inicio"], ["Al empezar a trabajar", "j
       const reg = pasos.filter(x => /Registr/.test(x.t)); ok(reg.length >= 3 && !pasos.some(x => /Registro de actividades: lo básico|Registro: corregir|Registro: países/.test(x.t)), `${tema}/ro: los pasos del Registro salen en rumano (${reg.map(x => x.t).join(" | ")})`);
       ok(pasos.every(x => !/«Elige qué haces»|Finalizar jornada|Sacar en PDF/.test(x.p)), `${tema}/ro: ningún texto de la guía se queda en español`);
       // los nombres entre «» de TODOS los pasos van en rumano, como los botones (revisor: «Deshacer», «Más», «Lo apuntado»… se quedaban en español)
-      const esp = pasos.flatMap(x => (x.p.match(/«[^»]+»/g) || []).filter(q => /^«(Registro|Más|Entre compañeros|Denunciar|Deshacer|Guardar|Mis incentivos|Mis datos|Lo apuntado|Semana|Mes»|Arreglar|Oscuro|Letra»|Inicio|Finalizar|Elige|Normativa|Ver en la web|Que me avise|Mi calendario|Mi duda|Reparar|Foro de)/.test(q)));
+      const esp = pasos.flatMap(x => (x.p.match(/«[^»]+»/g) || []).filter(q => /^«(Registro|Más|Entre compañeros|Denunciar|Deshacer|Guardar|Mis incentivos|Mis datos|Lo apuntado|Semana|Mes»|Arreglar|Oscuro|Letra»|Inicio|Finalizar|Elige|Normativa|Ver en la web|Que me avise|Mi calendario|Mi duda|Reparar|Foro de|Ver todo|Descansos|Ajustes|Aparcar|Incentivos|Apuntar|Hoy)/.test(q)));
       ok(esp.length === 0, `${tema}/ro: todos los nombres entre « » de la guía están en rumano (en español: ${[...new Set(esp)].join(", ") || "ninguno"})`);
       ok(!pasos.some(x => /Încep ziua de lucru/.test(x.p)) && pasos.every(x => !(/Începutul zilei de lucru/.test(x.p) && /Încep ziua/.test(x.p))), `${tema}/ro: el botón de empezar la jornada se llama igual en toda la guía`);
     }

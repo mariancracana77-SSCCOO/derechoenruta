@@ -2,6 +2,36 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "360",
+   "fecha": "2026-12-10",
+   "titulo": "Los botones, en rumano también en las guías",
+   "cambios": [
+    {
+     "que": "En rumano, «Me he perdido» y las guías llaman a los botones como se llaman en la app (por ejemplo «Începutul zilei de lucru» y «Termin ziua de lucru»), no con los nombres en español."
+    }
+   ]
+  },
+  {
+   "v": "359",
+   "fecha": "2026-12-10",
+   "titulo": "La explicación de la web del navegador, en 13 pasos",
+   "cambios": [
+    {
+     "que": "En la web del navegador (no la app instalada), la guía «Qué hace» tiene 13 pasos, con zoom y foco en la zona de la app que se explica. En la app instalada no cambia nada."
+    }
+   ]
+  },
+  {
+   "v": "358",
+   "fecha": "2026-12-10",
+   "titulo": "La web del navegador, con explicación y cómo instalar la app",
+   "cambios": [
+    {
+     "que": "La web que se ve en el navegador (no la app instalada) es ahora una web completa: cabecera, una guía con capturas de la app, cómo instalarla y la privacidad. Las herramientas están en la app instalada, que no cambia."
+    }
+   ]
+  },
+  {
    "v": "357",
    "fecha": "2026-12-10",
    "titulo": "Las guías que se mueven explican lo nuevo",

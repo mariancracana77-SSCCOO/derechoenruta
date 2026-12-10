@@ -20,7 +20,7 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
       ok(/Hoy voy con otro conductor/.test(t), `${tema}/es: explica «Hoy voy con otro conductor»`);
       ok(/No era un descanso semanal/.test(t), `${tema}/es: explica «No era un descanso semanal»`);
     } else {
-      ok(/aceeași zi de lucru ca în Inicio/.test(t) && /alt șofer/.test(t) && /Nu a fost o odihnă săptămânală/.test(t), `${tema}/ro: los tres textos nuevos salen en rumano`);
+      ok(/aceeași zi de lucru ca în Acasă/.test(t) && /alt șofer/.test(t) && /Nu a fost o odihnă săptămânală/.test(t), `${tema}/ro: los tres textos nuevos salen en rumano`);
       ok(!/misma jornada|No era un descanso|Hoy voy con otro conductor\./.test(t), `${tema}/ro: no queda esos textos en español`);
     }
     const lado = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(lado <= 1, `${tema}/${idi}: no se sale de lado`);
