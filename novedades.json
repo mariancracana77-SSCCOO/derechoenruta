@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "357",
+   "fecha": "2026-12-10",
+   "titulo": "Las guías que se mueven explican lo nuevo",
+   "cambios": [
+    {
+     "que": "En «Me he perdido» > «Apuntar en el Registro» hay pasos nuevos: «Inicio de jornada» junto a «Finalizar jornada», el país de inicio y fin, la hora del descanso, el reloj y la papelera de «Lo apuntado» y el PDF por días. En los seis idiomas.",
+     "ver": "registro"
+    },
+    {
+     "que": "El «Cómo se usa» de Mis descansos explica que la jornada es una sola en toda la app, «Hoy voy con otro conductor» y «No era un descanso semanal».",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
    "v": "356",
    "fecha": "2026-12-10",
    "titulo": "La guía explica lo nuevo, en español y en rumano",
