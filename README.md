@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 362
+- Web del navegador (lo pidió Lorena: «haz el camión de antes, pero bien hecho… un modelo decente, no cuadraditos»): camión nuevo en 3D (`dw-camion.webp`), modelado en Blender con medidas reales y los colores de la flota vistos en fotos de internet (cabina crema arriba y azul marino abajo, calandra grande, lona azul), sin marcas ni rótulos. Sale en grande en el ticket final de la portada y arriba de «Qué hace». Entra rodando desde la izquierda con las ruedas girando (`dw-rueda-a/b/c.webp` sueltas sobre el cuerpo; solo CSS, y quieto si el móvil pide menos movimiento). El pin del mapa sigue siendo el logo. Solo `index.html`, `web.css` y la imagen; la app instalada no cambia.
+
 ## Versión 359
 - Web del navegador, «Qué hace» (lo pidió Lorena: «que se vaya marcando o haciendo zoom lo que hace cada zona… que se explique un poquito más en detalle»): la guía pasa de 6 a 13 pasos, cada uno con su explicación. Al leer cada paso, la pantalla del móvil se acerca a la zona de la que se habla y un foco naranja la marca (lo demás queda algo apagado). Cada paso dice qué captura y qué franja (`data-img`, `data-y`, `data-h` en `index.html`); lo mueve `web-pc.js`. Textos también en rumano.
 

@@ -312,3 +312,26 @@ html:not(.es-app):not(.dw-no) #v-legal { padding: 24px 16px 60px; max-width: 900
   .dw-paso { min-height: 86vh; align-items: center; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dw-movil-guia .dw-pantalla img, .dw-lienzo, .dw-foco { transition: none; } }
+
+/* Camión en grande (v362): render propio en Blender, sin marcas. En el ticket final de la portada y arriba de «Qué hace».
+   Entra rodando desde la izquierda: el cuerpo (dw-camion.webp) y las cinco ruedas sueltas (dw-rueda-a/b/c.webp) van en .dw-camion-mov;
+   las ruedas giran lo que toca para la distancia que recorre (112 % del ancho; cada rueda mide el 6 %), con la misma curva, así no patinan. */
+.dw-camion { width: min(100%, 820px); margin: 0 auto 24px; overflow: hidden; }
+.dw-final-in .dw-camion { margin-top: -8px; }
+.dw-camion-mov { position: relative; }
+.dw-camion-mov > img:first-child { display: block; width: 100%; height: auto; }
+.dw-rueda { position: absolute; height: auto; aspect-ratio: 1; }
+.dw-rueda-1 { left: 86.318%; top: 71.426%; width: 6.039%; }
+.dw-rueda-2 { left: 65.192%; top: 71.426%; width: 6.039%; }
+.dw-rueda-3 { left: 24.594%; top: 70.781%; width: 6.208%; }
+.dw-rueda-4 { left: 17.253%; top: 70.781%; width: 6.208%; }
+.dw-rueda-5 { left: 9.912%; top: 70.781%; width: 6.208%; }
+@keyframes dw-llega { from { translate: -112% 0; } to { translate: 0 0; } }
+@keyframes dw-gira { from { rotate: -2125deg; } to { rotate: 0deg; } }
+@keyframes dw-frena { 0%, 100% { rotate: 0deg; } 35% { rotate: .5deg; } 70% { rotate: -.15deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .dw-pag .dw-camion-mov, html.dw-anim .dw-final.dw-cap-in .dw-camion-mov { animation: dw-llega 2.8s cubic-bezier(.12, .62, .2, 1) .3s both; }
+  .dw-pag .dw-rueda, html.dw-anim .dw-final.dw-cap-in .dw-rueda { animation: dw-gira 2.8s cubic-bezier(.12, .62, .2, 1) .3s both; }
+  .dw-pag .dw-camion-mov > img:first-child, html.dw-anim .dw-final.dw-cap-in .dw-camion-mov > img:first-child { transform-origin: 20% 100%; animation: dw-frena .7s ease-out 2.7s both; }
+  html.dw-anim .dw-final:not(.dw-cap-in) .dw-camion-mov { translate: -112% 0; }
+}
