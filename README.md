@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 363
+- Web del navegador (lo pidió Lorena: «haz la cabina más parecida al DAF de verdad»): cabina del camión rehecha mirando las fotos (frente del techo más alto y redondo, franja negra del parabrisas y montantes, calandra en trapecio con marco cromado en U, faros en las esquinas bajas con luz de día en L, luces en el techo, moldura del paso de rueda). Sigue sin marcas. En el ticket final de la portada sale ahora de tres cuartos y quieto (`dw-camion-frente.webp`), para que se vea la cabina; el que entra rodando se queda en «Qué hace».
+
 ## Versión 362
 - Web del navegador (lo pidió Lorena: «haz el camión de antes, pero bien hecho… un modelo decente, no cuadraditos»): camión nuevo en 3D (`dw-camion.webp`), modelado en Blender con medidas reales y los colores de la flota vistos en fotos de internet (cabina crema arriba y azul marino abajo, calandra grande, lona azul), sin marcas ni rótulos. Sale en grande en el ticket final de la portada y arriba de «Qué hace». Entra rodando desde la izquierda con las ruedas girando (`dw-rueda-a/b/c.webp` sueltas sobre el cuerpo; solo CSS, y quieto si el móvil pide menos movimiento). El pin del mapa sigue siendo el logo. Solo `index.html`, `web.css` y la imagen; la app instalada no cambia.
 

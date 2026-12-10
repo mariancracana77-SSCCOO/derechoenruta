@@ -72,7 +72,10 @@ def dos_tonos():
     mix = n.new("ShaderNodeMix"); mix.data_type = "RGBA"
     l.new(crema, mix.inputs["Factor"])
     mix.inputs["A"].default_value = (0.006, 0.020, 0.15, 1); mix.inputs["B"].default_value = (0.80, 0.70, 0.46, 1)
-    l.new(mix.outputs["Result"], b.inputs["Base Color"])
+    negro = mate("MULTIPLY", mate("GREATER_THAN", sep.outputs["Z"], 1.925), mate("MULTIPLY", mate("LESS_THAN", sep.outputs["Z"], 3.03), mate("GREATER_THAN", sep.outputs["Y"], -0.40)))
+    mix2 = n.new("ShaderNodeMix"); mix2.data_type = "RGBA"
+    l.new(negro, mix2.inputs["Factor"]); l.new(mix.outputs["Result"], mix2.inputs["A"]); mix2.inputs["B"].default_value = (0.012, 0.012, 0.014, 1)
+    l.new(mix2.outputs["Result"], b.inputs["Base Color"])
     return mm
 
 
@@ -143,6 +146,19 @@ def cil(nombre, r, ancho, centro, mat, bisel=0.0, lados=48, eje="X"):
     return _fin(o, mat, nombre)
 
 
+def prisma(nombre, pts, y0, y1, mat):
+    """Polígono en el plano XZ (lista de (x, z)) estirado de y0 a y1 (para piezas del frontal)."""
+    bm = bmesh.new()
+    a = [bm.verts.new((x, y0, z)) for x, z in pts]; b = [bm.verts.new((x, y1, z)) for x, z in pts]
+    bm.faces.new(a); bm.faces.new(list(reversed(b)))
+    for i in range(len(pts)):
+        bm.faces.new((a[i], b[i], b[(i + 1) % len(pts)], a[(i + 1) % len(pts)]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(nombre); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(nombre, me); sc.collection.objects.link(o)
+    return _fin(o, mat, nombre)
+
+
 def arco(cy, cz, r, a0, a1, n=14):
     return [(cy + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 
@@ -184,44 +200,45 @@ TECHO = 3.93
 
 
 def cabina():
-    # silueta lateral: morro casi vertical, parabrisas tumbado, techo alto redondeado, paso de rueda
-    sil = [(0.02, 0.62), (0.05, 1.25), (0.035, 1.90), (-0.20, 2.96), (-0.36, 3.42), (-0.62, 3.74), (-1.05, 3.90), (-1.6, TECHO), (FIN_CAB, TECHO),
-           (FIN_CAB, 0.62)]
-    cab = perfil("Cabina", sil, -1.25, 1.25, DOS, bisel=0.17, seg=7)
+    # silueta lateral: morro algo salido, parabrisas casi de pie, frente del techo alto y redondo (cabina alta de nueva generación)
+    sil = [(0.0, 0.60), (0.07, 1.15), (0.06, 1.86), (-0.12, 2.97), (-0.22, 3.38), (-0.44, 3.70), (-0.85, 3.88), (-1.5, TECHO), (FIN_CAB, TECHO),
+           (FIN_CAB, 0.60)]
+    cab = perfil("Cabina", sil, -1.25, 1.25, DOS, bisel=0.20, seg=8)
     corta = cil("Corta paso", 0.69, 3.0, (0, EJE1, R), None, 0, 64)
     corta.hide_render = True; corta.display_type = "WIRE"
     bo = cab.modifiers.new("Paso", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = corta; bo.solver = "EXACT"
-    # parabrisas con su marco negro
-    losa("Marco parabrisas", (0.032, 1.92), (-0.196, 2.955), -1.13, 1.13, .010, NEGRO, .004)
-    losa("Parabrisas", (0.024, 1.98), (-0.185, 2.91), -1.08, 1.08, .018, CRISTAL, .006)
-    # visera
-    perfil("Visera", [(-0.19, 2.97), (0.10, 2.99), (0.12, 3.05), (-0.22, 3.10)], -1.12, 1.12, NEGRO, .02, 3)
-    # limpiaparabrisas
-    for x in (-.6, .0, .6):
-        losa("Limpia", (0.036, 1.97), (-0.028, 2.26), x, x + .022, .018, NEGRO)
-    # calandra: marco, lamas y franja superior
-    bloque("Calandra", (-.93, .93), (0.045, 0.080), (0.74, 1.74), NEGRO, .03)
+    # parabrisas (el marco y los montantes negros los pinta el material de la cabina)
+    losa("Parabrisas", (0.046, 1.965), (-0.106, 2.90), -1.06, 1.06, .016, CRISTAL, .006)
+    perfil("Visera", [(-0.13, 2.98), (0.13, 3.0), (0.15, 3.05), (-0.15, 3.13)], -1.17, 1.17, NEGRO, .02, 3)
+    for x in (-.62, -.02, .58):
+        losa("Limpia", (0.064, 1.94), (0.02, 2.21), x, x + .022, .018, NEGRO)
+    # calandra grande en trapecio (más ancha arriba) con marco cromado en U, lamas y placa lisa donde iría la marca
+    hw = lambda z: 0.80 + 0.19 * (z - 0.70) / 1.06
+    prisma("Calandra", [(-hw(.70), .70), (hw(.70), .70), (hw(1.76), 1.76), (-hw(1.76), 1.76)], 0.05, 0.088, NEGRO)
     for i in range(6):
-        z = 0.84 + i * .125
-        bloque("Lama", (-.86, .86), (0.078, 0.10), (z, z + .05), GRIS, .008)
-        bloque("Lama cromo", (-.86, .86), (0.098, 0.106), (z + .034, z + .05), CROMO, .003)
-    bloque("Placa marca", (-.80, .80), (0.078, 0.108), (1.56, 1.70), ALU, .012)
+        z = 0.80 + i * .112
+        bloque("Lama", (-hw(z) + .08, hw(z) - .08), (0.086, 0.108), (z, z + .05), GRIS, .008)
+        bloque("Lama cromo", (-hw(z) + .08, hw(z) - .08), (0.106, 0.114), (z + .032, z + .05), CROMO, .003)
+    bloque("Placa marca", (-hw(1.5) + .09, hw(1.5) - .09), (0.086, 0.116), (1.475, 1.635), ALU, .012)
     for s in (-1, 1):
-        bloque("Marco cromo lado", (s * .86, s * .93), (0.078, 0.112), (0.76, 1.72), CROMO, .012)
-        bloque("Rejilla alta", (s * .62, s * .93), (0.05, 0.082), (1.72, 1.79), NEGRO, .01)
-    bloque("Marco cromo bajo", (-.93, .93), (0.078, 0.112), (0.74, 0.80), CROMO, .012)
+        prisma("Marco cromo lado", [(s * (hw(.70) - .065), .70), (s * hw(.70), .70), (s * hw(1.70), 1.70), (s * (hw(1.70) - .065), 1.70)], 0.086, 0.12, CROMO)
+        bloque("Esquina cromo", (s * .30, s * hw(1.70)), (0.086, 0.118), (1.655, 1.70), CROMO, .006)
+    bloque("Marco cromo bajo", (-hw(.70), hw(.70)), (0.086, 0.12), (0.70, 0.765), CROMO, .012)
     # parachoques y faldón
-    perfil("Parachoques", [(0.03, 0.56), (0.10, 0.58), (0.115, 0.74), (0.05, 0.76)], -1.24, 1.24, AZUL, .03, 3)
-    perfil("Faldon", [(-0.3, 0.30), (0.09, 0.30), (0.11, 0.58), (-0.3, 0.58)], -1.22, 1.22, AZUL, .03, 3)
-    bloque("Toma baja", (-.7, .7), (0.10, 0.118), (0.36, 0.50), NEGRO, .01)
-    bloque("Matricula", (-.26, .26), (0.112, 0.124), (0.60, 0.71), BLANCO, .005)
+    perfil("Parachoques", [(0.0, 0.50), (0.10, 0.52), (0.118, 0.69), (0.04, 0.71)], -1.24, 1.24, AZUL, .03, 3)
+    perfil("Faldon", [(-0.3, 0.28), (0.08, 0.28), (0.10, 0.52), (-0.3, 0.52)], -1.22, 1.22, AZUL2, .03, 3)
+    bloque("Toma baja", (-.72, .72), (0.092, 0.11), (0.33, 0.45), NEGRO, .01)
+    bloque("Matricula", (-.26, .26), (0.116, 0.128), (0.545, 0.655), BLANCO, .005)
     for s in (-1, 1):
-        # faros finos de led y antiniebla
-        bloque("Optica", (s * .97, s * 1.17), (0.085, 0.112), (0.80, 1.0), CRISTAL, .03)
-        bloque("Led dia", (s * .99, s * 1.15), (0.108, 0.118), (0.955, 0.98), FARO, .004)
-        cil("Lente", .05, .02, (s * 1.07, 0.112, 0.87), FARO, .004, 20, eje="Y")
-        bloque("Luz techo", (s * .62, s * .98), (-0.50, -0.42), (3.52, 3.62), CRISTAL, .02)
-        bloque("Antiniebla", (s * .88, s * 1.08), (0.10, 0.115), (0.38, 0.46), FARO, .012)
+        # faros en las esquinas bajas, con la luz de día en L
+        bloque("Optica", (s * .88, s * 1.15), (0.07, 0.108), (0.745, 0.985), CRISTAL, .035)
+        bloque("Led dia", (s * .90, s * 1.13), (0.104, 0.114), (0.945, 0.968), FARO, .004)
+        bloque("Led dia v", (s * 1.105, s * 1.13), (0.104, 0.114), (0.77, 0.968), FARO, .004)
+        cil("Lente", .05, .02, (s * .98, 0.108, 0.845), FARO, .004, 20, eje="Y")
+        bloque("Antiniebla", (s * .90, s * 1.10), (0.10, 0.113), (0.56, 0.63), FARO, .012)
+        losa("Luz techo", (-0.232, 3.41), (-0.385, 3.63), s * .52, s * 1.0, .014, CRISTAL, .008)
+        bloque("Led techo", (s * .58, s * .94), (-0.335, -0.29), (3.49, 3.55), FARO, .01)
+        perfil("Moldura paso", arco(EJE1, R, 0.775, 4, 176, 20) + list(reversed(arco(EJE1, R, 0.69, 4, 176, 20))), s * 1.243, s * 1.262, NEGRO, 0)
         x = s * 1.25
         # ventanilla, marco, puerta (juntas), tirador
         vent = [(-0.26, 1.90), (-0.46, 2.88), (-1.36, 2.88), (-1.36, 2.02), (-0.78, 2.02), (-0.58, 1.90)]

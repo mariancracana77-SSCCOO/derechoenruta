@@ -335,3 +335,5 @@ html:not(.es-app):not(.dw-no) #v-legal { padding: 24px 16px 60px; max-width: 900
   .dw-pag .dw-camion-mov > img:first-child, html.dw-anim .dw-final.dw-cap-in .dw-camion-mov > img:first-child { transform-origin: 20% 100%; animation: dw-frena .7s ease-out 2.7s both; }
   html.dw-anim .dw-final:not(.dw-cap-in) .dw-camion-mov { translate: -112% 0; }
 }
+/* v363: en el ticket final de la portada, el camión de tres cuartos (se ve la cabina), quieto. El que rueda se queda en «Qué hace». */
+.dw-camion-3 { display: block; width: min(100%, 700px); height: auto; margin: -10px auto 22px; }
