@@ -303,3 +303,9 @@ body:not([data-vista="inicio"]) .cb-cab *, body:not([data-vista="inicio"]) .cb-c
    a 320 px la pantallita crece y tapa a medias los nombres de los símbolos; y los nombres, un poco más grandes (8,5 px era poco) */
 .cb-cab .cb-lcd-h b { font-size: clamp(13px, 4.4cqw, 20px); } .cb-cab .cb-lcd-h small { font-size: clamp(8px, 2.8cqw, 12px); }
 .cb-tq em { font-size: clamp(7.5px, 3.1cqw, 12px); } .cb-tq.cb-on em { font-size: clamp(8px, 3.4cqw, 13px); }
+/* v336 (orden de Lorena: «que cada botón tenga su color»): los 4 símbolos del tacógrafo de la cabina llevan el color de su actividad, el mismo
+   que en el Registro y en Inicio (Conducción azul, Otros trabajos ámbar, Disponibilidad morado, Descanso verde). Apagados, en tono suave; el activo, a todo color. */
+.cb-tq-c { --tq: #4a9bf0; } .cb-tq-o { --tq: #f5a524; } .cb-tq-d { --tq: #a478dc; } .cb-tq-r { --tq: #3fbf7a; }
+.cb-tq svg { color: color-mix(in srgb, var(--tq) 82%, #8492a6); }
+.cb-tq.cb-on svg, .cb-cab.cb-test .cb-tq svg { color: var(--tq); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tq) 70%, transparent)); }
+.cb-tq.cb-on em { color: #fff; box-shadow: 0 2px 0 var(--tq); }

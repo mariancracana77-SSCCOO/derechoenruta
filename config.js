@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "335"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "336"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -350,7 +350,7 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
     if (ln && !Array.isArray(ln) && ln.fila) { renglones.push({ fila: ln.fila, alto: ln.alto || 20, fondo: ln.fondo || null, linea: ln.linea || null, junto: ln.junto || 0 }); return; }
     // v246: { salto: true } = empezar página nueva (si la de ahora ya tiene algo); junto = alto que tiene que caber con esa fila (para que una cabecera no se quede sola al pie)
     if (ln && !Array.isArray(ln) && ln.salto) { renglones.push({ salto: true }); return; }
-    // v264 (Registro del conductor): { barra: [{ a, b, h, color }], alto } = barra de 24 h como la del tacógrafo (a y b de 0 a 1,
+    // v264 (Registro de actividades): { barra: [{ a, b, h, color }], alto } = barra de 24 h como la del tacógrafo (a y b de 0 a 1,
     // h = altura de 0 a 1); { dibujo: { trozos: [[[x, y]…]], marcas: [{ p: [x, y], color }] }, alto } = la ruta dibujada en un recuadro
     if (ln && !Array.isArray(ln) && (ln.barra || ln.dibujo)) { renglones.push({ ...ln, alto: ln.alto || 30, junto: ln.junto || 0 }); return; }
     const [t, tam = 10, neg = false, x = 0, color = null] = ln;

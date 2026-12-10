@@ -3741,7 +3741,7 @@ html.con-cab-app #cab-instalar { display: none !important; }
 .gan-pdf-idioma { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .95rem; color: var(--suave); }
 .gan-pdf-idioma select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; font: inherit; font-size: 1rem; color: var(--tinta); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); max-width: 100%; }
 
-/* v262 (petición n.º 95 del padre): «Registro del conductor» (registro.js), en el azul de Zona Conductores. Botones y hora muy grandes para leerlo de un vistazo con el móvil en el soporte */
+/* v262 (petición n.º 95 del padre): «Registro de actividades» (registro.js), en el azul de Zona Conductores. Botones y hora muy grandes para leerlo de un vistazo con el móvil en el soporte */
 .rg-ahora { border-radius: var(--radio-g); padding: 16px; margin: 0 0 12px; background: var(--tarjeta); border: 2px solid var(--linea); text-align: center; }
 .rg-ahora p { margin: 0; }
 .rg-ahora.rg-c { border-color: var(--cond-azul); }

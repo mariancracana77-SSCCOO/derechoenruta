@@ -1,4 +1,4 @@
-// Prueba fija de las CUENTAS del Registro del conductor contra el Reglamento (CE) 561/2006 y el 2020/1054:
+// Prueba fija de las CUENTAS del Registro de actividades contra el Reglamento (CE) 561/2006 y el 2020/1054:
 //   node pruebas/registro-calculos.cjs     (sin navegador ni servidor)
 // Tiene que pasar siempre antes de publicar cualquier cosa que toque el Registro (cuentas, avisos, resúmenes, PDF).
 // Cada versión nueva que toque cuentas añade aquí sus casos. Regla de oro: sin dato, «sin datos»; nunca una hora inventada.

@@ -94,7 +94,7 @@
       ]
     },
     {
-      "name": "Registro del conductor",
+      "name": "Registro de actividades",
       "short_name": "Registro",
       "description": "Apunta lo que haces: conducción, carga, pausa",
       "url": "./index.html#registro",

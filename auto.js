@@ -1,4 +1,4 @@
-// Modo automático del Registro del conductor (v265; petición n.º 96, lo pidió Lorena el 3/12/2026: «un botón de modo
+// Modo automático del Registro de actividades (v265; petición n.º 96, lo pidió Lorena el 3/12/2026: «un botón de modo
 // automático al lado del mapa que, al darle, empiece a recoger la información en otro texto nuevo debajo, como el de
 // arriba, pero que se llene solo mientras estás en ruta»).
 //  - Usa la misma ubicación que la ruta del mapa (ruta.js avisa de cada posición con el evento «rg-pos»): no abre otro GPS.

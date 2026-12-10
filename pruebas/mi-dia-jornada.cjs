@@ -79,7 +79,7 @@ const H = 3600000;
     ok(f.every(x => x === "none"), "de noche y en casa los nombres no se oscurecen con filtro (" + f.join(", ") + ")");
     await m.ctx.close(); }
   { const m = await medir(360, { log: [["ca", 1]], auto: [["c", 0.2]] });
-    ok(/Estás conduciendo/.test(m.texto) && /Conducción/.test(m.tarjeta), "con el Registro automático encendido, la cabina y la tarjeta «Registro del conductor» dicen lo mismo (" + m.texto.split("\n")[0] + " / " + m.tarjeta.split("\n")[0] + ")");
+    ok(/Estás conduciendo/.test(m.texto) && /Conducción/.test(m.tarjeta), "con el Registro automático encendido, la cabina y la tarjeta «Registro de actividades» dicen lo mismo (" + m.texto.split("\n")[0] + " / " + m.tarjeta.split("\n")[0] + ")");
     await m.ctx.close(); }
   await b.close();
   console.log(mal ? mal + " FALLAN" : "TODO BIEN");

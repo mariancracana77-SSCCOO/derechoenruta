@@ -1,4 +1,4 @@
-// Ruta por ubicación del «Registro del conductor» (v264, petición n.º 96 del padre, por Lorena y el Coordinador).
+// Ruta por ubicación del «Registro de actividades» (v264, petición n.º 96 del padre, por Lorena y el Coordinador).
 // Lo pedido: «que vaya cogiendo automáticamente en modo ruta y se apunte la información por donde pasa (aunque tenga que
 // tenerlo abierto, como emergencia sirve)», ver la ruta en el mapa con los descansos, elegir de qué hora a qué hora, cómodo.
 // Lo que hace:

@@ -302,7 +302,7 @@
       const c = limite < ahora ? "" : d.getTime() < lim0.getTime() ? "ok" : d.getTime() === lim0.getTime() ? "limite" : "";
       return `<i class="${c}">${esc(d.toLocaleDateString(LOC, { weekday: "short" }).replace(".", ""))}${c === "limite" ? `<small>${esc(hora(limite))}</small>` : ""}</i>`; }).join("")}</div>`;
   }
-  // v306 (Lorena: «que la info conecte»): las pausas que has apuntado hoy en el Registro del conductor, solo para verlas
+  // v306 (Lorena: «que la info conecte»): las pausas que has apuntado hoy en el Registro de actividades, solo para verlas
   // aquí (no se guarda nada en Mis descansos). Si una es de 3 h o más, vale como primera parte del descanso partido.
   function pausasRegistro(ini, ahora) {
     let log = [];
@@ -441,7 +441,7 @@
       pinta(); dispatchEvent(new Event("dr-sincro"));
       conDeshacer(T("Jornada anulada"), antesHoy, null, anuladaAntes, det.hecho); };
   }
-  // v333 (Lorena: «el registro del conductor en Inicio, con los botones»): «Termino la jornada» sale también en Inicio. Es la misma
+  // v333 (Lorena: «el registro de actividades en Inicio, con los botones»): «Termino la jornada» sale también en Inicio. Es la misma
   // cuenta que el botón de esta pantalla (antes estaba dentro de pintaHoy): misma pregunta, mismo apunte y mismo «Deshacer».
   // sinPreguntar: Inicio ya preguntó en su propia tarjeta. Solo termina si hay jornada abierta de menos de 30 h.
   function terminaJornada(sinPreguntar, conDeshacerPint) {

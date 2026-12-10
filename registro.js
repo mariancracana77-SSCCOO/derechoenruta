@@ -1,4 +1,4 @@
-// Registro del conductor (Zona Conductores, v262; petición n.º 95 del padre, que pasó Lorena). Es su borrador
+// Registro de actividades (Zona Conductores, v262; petición n.º 95 del padre, que pasó Lorena). Es su borrador
 // «registro-del-conductor.html» hecho pantalla de la web: botones grandes para apuntar la actividad (conducción, carga,
 // descarga, otros trabajos, disponibilidad, descanso) cuando el tacógrafo no funciona, con el tiempo que llevas y los
 // límites del Reglamento (CE) 561/2006. Cambios sobre el borrador:
@@ -951,8 +951,8 @@
   function hazPDF(now, a, b, puntos, fondos, pide) {
     const L = [], X = LOGO ? 70 : 0, conAhora = b >= now - M;
     const B = (t) => L.push({ banda: t, color: ASFALTO, tam: 12 }, ["", 4]);
-    L.push({ banda: T("Registro del conductor · Sección Sindical CCOO Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
-    L.push([T("Registro del conductor"), 22, true, X, AZMARCA]);
+    L.push({ banda: T("Registro de actividades · Sección Sindical CCOO Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
+    L.push([T("Registro de actividades"), 22, true, X, AZMARCA]);
     L.push([T("Hecho el {f} a las {h}", { f: fecha(now, LARGA), h: hora(now) }), 9, false, X, GRIS]);
     L.push([T("Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.", { a: fecha(a, LARGA), ha: hora(a), b: fecha(b, LARGA), hb: hora(b) }), 9, true, X, ASFALTO], ["", 8]);
     const par = (x, y) => L.push({ fila: [
@@ -1154,8 +1154,8 @@
   function avisoBarra(texto) {
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     const op = { body: texto, tag: "ccoo-registro", renotify: true, icon: "icon-192.png", badge: "badge-96.png", data: { url: "./#registro" } };
-    const solo = () => { try { new Notification(T("Registro del conductor"), op); } catch (_) { /* nada */ } };
-    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(T("Registro del conductor"), op)).catch(solo);
+    const solo = () => { try { new Notification(T("Registro de actividades"), op); } catch (_) { /* nada */ } };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(T("Registro de actividades"), op)).catch(solo);
     else solo();
   }
   // Mira los avisos de los dos registros y avisa de los nuevos. «de»: "a" (escrito) o "b" (automático)
@@ -1217,7 +1217,7 @@
 
   // Lorena (3/12/2026): el registro automático (auto.js) pinta sus cifras igual que las de arriba, con su propio log
   window.RegistroPantalla = { cifras: (log, now, abierto) => cifras(calcula(log, now), now, log, abierto), log: () => st.log.slice(), resumen, relee, mezcla, refresca: () => { const f = $("rg-km-form"); if (diaVer == null && !(f && !f.hidden)) rutaDia(inicioDia(Date.now()), diaSiguiente(Date.now())); }, actual: () => st.log[st.log.length - 1] || null };
-  // v333 (Lorena: «pon el registro del conductor en el inicio, con los botones»): Inicio usa EXACTAMENTE estas mismas funciones
+  // v333 (Lorena: «pon el registro de actividades en el inicio, con los botones»): Inicio usa EXACTAMENTE estas mismas funciones
   // (la misma lista de actividades, el mismo apunte, el mismo «Deshacer» y la misma ruta/jornada); no hay una segunda lógica.
   window.RegistroInicio = {
     orden: ORDEN.slice(),

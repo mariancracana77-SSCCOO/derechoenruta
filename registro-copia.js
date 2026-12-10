@@ -1,4 +1,4 @@
-// Que no se pierda nada del «Registro del conductor» (v264, petición n.º 96; lo pidió Lorena: «que todo el rato la
+// Que no se pierda nada del «Registro de actividades» (v264, petición n.º 96; lo pidió Lorena: «que todo el rato la
 // información se coja, no solo a veces, por si se elimina sola sin querer o se para y está mal»).
 //  - Segunda copia aparte en el móvil (IndexedDB «ccoo-registro-copia»): cada actividad, marca, corrección y punto de la
 //    ruta se escribe en el mismo momento en su sitio de siempre y aquí. No se manda nada a ningún servidor.
@@ -164,7 +164,7 @@
     msg(T("Preparando la copia…"));
     try {
       const d = await datos(), n = nombre();
-      await navigator.share({ files: [new File([JSON.stringify(d)], n, { type: "application/json" })], title: T("Copia del registro del conductor") });
+      await navigator.share({ files: [new File([JSON.stringify(d)], n, { type: "application/json" })], title: T("Copia del registro de actividades") });
       hecho(); msg(T("Copia enviada: {n}.", { n }));
     } catch (e) { msg(e && e.name === "AbortError" ? T("No se ha enviado.") : T("No se ha podido enviar. Usa «Guardar copia en un archivo»."), !(e && e.name === "AbortError")); }
   });
@@ -176,7 +176,7 @@
     if (!f) return;
     if (f.size > 80 * 1024 * 1024) { msg(T("El archivo es demasiado grande."), true); return; }
     let d; try { d = JSON.parse(await f.text()); } catch (_) { d = null; }
-    if (!d || d.app !== APP || d.v !== 1 || typeof d.ls !== "object" || !d.ls) { msg(T("Este archivo no es una copia del registro del conductor."), true); return; }
+    if (!d || d.app !== APP || d.v !== 1 || typeof d.ls !== "object" || !d.ls) { msg(T("Este archivo no es una copia del registro de actividades."), true); return; }
     try {
       const r = await mezcla(d);
       msg(T("Recuperado del archivo del {f}: {a} actividades, {m} marcas y {p} puntos de ruta que faltaban. Lo que ya tenías no se ha tocado.", { f: fecha(+d.creado || 0), a: r.a, m: r.m, p: r.p }));

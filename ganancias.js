@@ -640,7 +640,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     if (!(e > 0)) return `<div class="gan-total"><span>${esc(txt)}</span><b>${esc(eur(total))}</b></div>`;
     return `<div class="gan-km-bloque"><div class="gan-km-cuenta"><div><span>${esc(T("Sin kilómetros"))}</span><b>${esc(eur(total))}</b></div><div><span>${esc(T("Kilómetros"))}<small>${esc(kmTxt(kmDe(ds, "pag")))}</small></span><b>+${esc(eur(e))}</b></div></div><div class="gan-total gan-total-km"><span>${esc(T("Total con kilómetros"))}</span><b>${esc(eur(Math.round((total + e) * 100) / 100))}</b></div></div>`; };
   const kmEnlace = (f) => kmLista().length ? `<button type="button" class="gan-mini-mes gan-km-enlace" data-ir-km><span>${esc(T("Kilómetros: van aparte, en la pestaña «Km»"))}</span>${icono("der", "p")}</button>` : "";
-  // v306 (Lorena: «que la info conecte»): los km que da la ruta del Registro del conductor ese día (la misma cuenta que
+  // v306 (Lorena: «que la info conecte»): los km que da la ruta del Registro de actividades ese día (la misma cuenta que
   // sale allí, con lo corregido a mano). Solo se enseñan; «Ponerlos» los apunta en el primer concepto de km pagado si está vacío.
   function kmRegistro(f, lista) {
     const R = window.RegistroRuta, RC = window.RegistroCuentas, caja = $("gan-km-reg");

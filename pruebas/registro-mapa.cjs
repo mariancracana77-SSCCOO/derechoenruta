@@ -1,4 +1,4 @@
-// Prueba de lo del mapa del Registro del conductor (v267, Lorena 3/12/2026): salida y destino como un GPS, «Descanso» y
+// Prueba de lo del mapa del Registro de actividades (v267, Lorena 3/12/2026): salida y destino como un GPS, «Descanso» y
 // «Seguir» dentro del mapa, y «Guardar la ruta» con tres opciones (para siempre, 7 días, no guardar con dos preguntas).
 // Uso: NODE_PATH=$(npm root -g) node pruebas/registro-mapa.cjs [carpeta para las capturas]   (servidor en :8765)
 const { chromium } = require("playwright"); const fs = require("fs");

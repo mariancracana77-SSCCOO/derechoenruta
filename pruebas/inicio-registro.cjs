@@ -1,4 +1,4 @@
-// v333: el Registro del conductor en Inicio (los 4 botones del tacógrafo, pregunta antes, Deshacer, Termino la jornada) y que Mis descansos
+// v333: el Registro de actividades en Inicio (los 4 botones del tacógrafo, pregunta antes, Deshacer, Termino la jornada) y que Mis descansos
 // no pierde nada. Uso: BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/inicio-registro.cjs
 process.env.TZ = "Europe/Madrid";
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
@@ -97,7 +97,7 @@ let fallos = 0; const ok = (c, t) => { if (!c) { fallos++; console.log("FALLA: "
       const verMide = Math.round(document.querySelector(".ar-reg-ver").getBoundingClientRect().height);
       return { salen, verMide, solapa, fuera, scrollH: document.documentElement.scrollWidth > innerWidth + 1 };
     });
-    ok(!r.solapa, `a ${w} px la tarjeta «Registro del conductor» no se monta sobre otras (Aparcamientos, Incentivos, Mi día)`);
+    ok(!r.solapa, `a ${w} px la tarjeta «Registro de actividades» no se monta sobre otras (Aparcamientos, Incentivos, Mi día)`);
     ok(!r.fuera, `a ${w} px ningún texto sale de la pantallita`);
     ok(!r.scrollH, `a ${w} px${g150 ? " con letra al 150 %" : ""} no hay scroll horizontal`);
     ok(!r.salen, `a ${w} px${g150 ? " con letra al 150 %" : ""} ningún botón se sale de la tarjeta`);

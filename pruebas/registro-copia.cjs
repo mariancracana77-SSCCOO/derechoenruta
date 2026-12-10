@@ -1,4 +1,4 @@
-// Prueba de «Que no se pierda nada» del Registro del conductor (v264). Con el servidor en el 8765: NODE_PATH=$(npm root -g) node pruebas/registro-copia.cjs
+// Prueba de «Que no se pierda nada» del Registro de actividades (v264). Con el servidor en el 8765: NODE_PATH=$(npm root -g) node pruebas/registro-copia.cjs
 const { chromium } = require("playwright"); const fs = require("fs");
 const MOCK = fs.readFileSync(require("path").join(__dirname, "mock-supabase.js"), "utf8"); const OUT = process.argv[2] || require("os").tmpdir() + "/";
 let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); } else console.log("bien:", t); };

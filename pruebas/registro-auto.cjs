@@ -1,4 +1,4 @@
-// Prueba del «Modo ruta» con el mapa y el «Modo automático» del Registro del conductor (v265, Lorena 3/12/2026).
+// Prueba del «Modo ruta» con el mapa y el «Modo automático» del Registro de actividades (v265, Lorena 3/12/2026).
 // Uso: NODE_PATH=$(npm root -g) node pruebas/registro-auto.cjs [carpeta para las capturas]
 const { chromium } = require("playwright"); const fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"); const OUT = process.argv[2] || require("os").tmpdir() + "/";

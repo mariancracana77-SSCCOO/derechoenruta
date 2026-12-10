@@ -1,4 +1,4 @@
-// Prueba de las cuentas del «Registro del conductor» (v262, petición 95): node pruebas/registro-v262.cjs
+// Prueba de las cuentas del «Registro de actividades» (v262, petición 95): node pruebas/registro-v262.cjs
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const ctx = { window: {}, document: { getElementById: () => null } };
 vm.createContext(ctx);

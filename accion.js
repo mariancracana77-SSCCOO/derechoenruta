@@ -360,7 +360,7 @@
     const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
     const ro = typeof miIdioma === "function" && miIdioma() === "ro", loc = ro ? "ro-RO" : "es-ES";
     const eu = (n) => n.toLocaleString(loc, { style: "currency", currency: "EUR" });
-    // conducido en la jornada y lo último apuntado (Registro del conductor, también el automático si está encendido)
+    // conducido en la jornada y lo último apuntado (Registro de actividades, también el automático si está encendido)
     let cond = 0, u = null, uMan = null; const RC = window.RegistroCuentas;
     { const reg = leeJSON("ccoo-registro"), aut = leeJSON("ccoo-registro-auto"), de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && x.k && Number.isFinite(x.s)) : [];
       const log = de(reg).concat(aut && aut.on === true ? de(aut) : []).sort((a, b) => a.s - b.s);
@@ -413,7 +413,7 @@
       gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },
     });
   }
-  // v333 (Lorena: «quita mis descansos y pon registro del conductor en el inicio, donde puedas darle los botones»): una tarjeta con lo
+  // v333 (Lorena: «quita mis descansos y pon registro de actividades en el inicio, donde puedas darle los botones»): una tarjeta con lo
   // que haces ahora y las actividades. Usa las MISMAS funciones que el Registro (window.RegistroInicio, registro.js) y que Mis
   // descansos (window.DRTerminaJornada): nada se calcula ni se guarda aquí. Cada toque pregunta primero, con «Deshacer» después.
   // Lorena (10/12): los botones son los del tacógrafo digital real (Reglamento 165/2014, Anexo IC): conducción, otros trabajos,
@@ -423,7 +423,7 @@
   addEventListener("hashchange", () => { pideIn = null; }); // al irte de Inicio, la pregunta abierta se cierra
   const crono = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); };
   const svgReg = (n) => `<svg class="icono" aria-hidden="true"><use href="#i-${esc(n)}"/></svg>`;
-  // v335 (revisor): la tarjeta «Registro del conductor» y la cabina de Mi día tienen que decir lo mismo: las dos miran el Registro escrito
+  // v335 (revisor): la tarjeta «Registro de actividades» y la cabina de Mi día tienen que decir lo mismo: las dos miran el Registro escrito
   // y, si está encendido, también el automático (como hace Mi día desde la v306). Solo para MOSTRAR; los botones apuntan en el escrito.
   function logVisto(R) {
     const de = (g) => g && Array.isArray(g.log) ? g.log.filter(x => x && R.tipo(x.k) && Number.isFinite(x.s)) : [];

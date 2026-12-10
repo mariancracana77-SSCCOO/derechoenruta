@@ -1096,7 +1096,7 @@ body.ar .recupera-caja .btn { background: transparent; color: var(--p-ink); bord
 :root[data-theme="dark"] body.ar .desc-guia > summary .icono, :root[data-theme="dark"] body.ar .aviso-oficial .icono { color: #9cc4f5; }
 :root[data-theme="dark"] body.ar .aviso-oficial .icono { color: var(--zb); }
 
-/* v286: atajos de Inicio (lo pidió Lorena): Restricciones, Registro del conductor, Mis documentos y Peso por ejes; el simulador de carga sigue en «Más > Carga» */
+/* v286: atajos de Inicio (lo pidió Lorena): Restricciones, Registro de actividades, Mis documentos y Peso por ejes; el simulador de carga sigue en «Más > Carga» */
 body.ar .ar-atajos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 body.ar .ar-atajos a { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; padding: 12px 14px; }
 body.ar .ar-atajos a .icono { flex: none; }
@@ -2920,7 +2920,7 @@ body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outli
 #dw a.dw-btn-2 { color: #fff; }
 #dw .dw-paradas a { color: inherit; }
 #ar-midia { scroll-margin-top: 84px; }
-/* ---- v333 · Registro del conductor en Inicio: el tacógrafo (pantallita, cinta del día en colores y teclas con relieve) ---- */
+/* ---- v333 · Registro de actividades en Inicio: el tacógrafo (pantallita, cinta del día en colores y teclas con relieve) ---- */
 body.ar .ar-reg { --band: var(--c-des); background: var(--c-des); color: #fff; gap: 14px; }
 .ar-reg-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .ar-reg-cab b { font: 700 .8125rem/1.2 var(--fa); letter-spacing: .12em; text-transform: uppercase; opacity: .78; }

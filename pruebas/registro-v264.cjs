@@ -1,4 +1,4 @@
-// Prueba de las cuentas nuevas del «Registro del conductor» (v264, petición 96): node pruebas/registro-v264.cjs
+// Prueba de las cuentas nuevas del «Registro de actividades» (v264, petición 96): node pruebas/registro-v264.cjs
 process.env.TZ = "Europe/Madrid";
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const ctx = { window: {}, document: { getElementById: () => null } };

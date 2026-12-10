@@ -1,4 +1,4 @@
-// Prueba de la v269 (petición n.º 80 del panel): modo sencillo del Registro del conductor y avisos que vibran y suenan.
+// Prueba de la v269 (petición n.º 80 del panel): modo sencillo del Registro de actividades y avisos que vibran y suenan.
 // Uso: NODE_PATH=$(npm root -g) node pruebas/registro-avisos.cjs [carpeta para las capturas]   (servidor en :8765)
 const { chromium } = require("playwright"); const fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"); const OUT = process.argv[2] || require("os").tmpdir() + "/";
