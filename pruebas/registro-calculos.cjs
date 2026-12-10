@@ -137,5 +137,24 @@ ok(!hay(lg, nw, /Ya han pasado 13 h|Te queda 1 h/), "un parado de 9 h cierra la 
 [lg, nw] = trab(16, ["c", 240], ["r", 11 * 60]);
 ok(hay(lg, nw, /más de 15 h/, "er"), "a las 16 h: error de 15 h");
 
+/* ---------- v334: «Dentro de los límites» solo con los datos completos ---------- */
+{ const D = (mes, dia, h) => new Date(2026, mes, dia, h, 0).getTime(), dom = D(10, 29, 10);
+  // un solo apunte hoy, sin descanso antes ni semana entera: se dice qué falta, no «Dentro de los límites»
+  const l1 = [{ k: "c", s: mie - 2 * 3600000 }];
+  ok(!hay(l1, mie, /^Dentro de los límites/) && hay(l1, mie, /faltan datos de antes.*último descanso.*semana/, "wa"), "con un solo apunte: faltan datos (descanso y semana), no «Dentro de los límites»");
+  // semana entera (primer apunte el domingo) pero sin ningún descanso largo apuntado: solo falta el último descanso
+  const l2 = [{ k: "o", s: dom }, { k: "c", s: mie - 2 * 3600000 }];
+  ok(hay(l2, mie, /falta apuntar tu último descanso/, "wa") && !hay(l2, mie, /^Dentro de los límites/), "semana entera pero sin descanso apuntado: falta el último descanso");
+  // datos completos: semana entera y descansos largos apuntados; ahora en descanso
+  const l3 = [{ k: "o", s: dom }, { k: "r", s: D(10, 29, 11) }, { k: "c", s: D(10, 30, 6) }, { k: "o", s: D(10, 30, 10) }, { k: "r", s: D(10, 30, 13) }, { k: "c", s: D(11, 1, 6) }, { k: "o", s: D(11, 1, 10) }, { k: "r", s: D(11, 1, 14) }];
+  ok(hay(l3, mie, /^Dentro de los límites\.$/, "ok"), "con los datos completos sí dice «Dentro de los límites»");
+  // v334 (revisor): el aviso de «faltan datos» es informativo (info:true): se ve en ámbar pero NO debe vibrar, sonar ni sacar tarjeta roja
+  ok(R.avisos(l1, mie).filter(a => /faltan datos|falta apuntar|faltan días/.test(a.x)).every(a => a.n === "wa" && a.info === true), "el aviso de datos incompletos va marcado como informativo (info:true)");
+  ok(/filter\(x => x\.n !== "ok" && !x\.info\)/.test(fs.readFileSync(__dirname + "/../registro.js", "utf8")), "vigila() deja fuera los avisos informativos (no hay alarma por «faltan datos»)");
+  // solo faltan días de la semana (descanso conocido, semana a medias)
+  const l4 = [{ k: "c", s: D(11, 2, 0) + 3600000 }, { k: "r", s: D(11, 2, 5) }, { k: "o", s: D(11, 2, 6) + 1800000 }];
+  ok(hay(l4, D(11, 2, 8), /faltan días de esta semana/, "wa") || hay(l4, D(11, 2, 8), /faltan datos de antes/, "wa"), "semana a medias: dice que faltan días (informativo)");
+}
+
 console.log(mal ? mal + " FALLAN" : "TODO BIEN");
 process.exit(mal ? 1 : 0);

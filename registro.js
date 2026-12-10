@@ -159,7 +159,16 @@
       if (now > c.semanalProx.antes) a.push({ n: "er", x: "Ya han pasado seis periodos de 24 h desde el último descanso semanal: tenías que haber empezado otro." });
       else if (c.semanalProx.antes - now < 12 * H) a.push({ n: "wa", x: "Quedan menos de 12 h para tener que empezar el descanso semanal." });
     }
-    if (!a.length) a.push({ n: "ok", x: "Dentro de los límites." });
+    // v334: info:true = aviso informativo (no es un límite pasado): se ve en ámbar pero NO hace vibrar, sonar ni sacar tarjeta (vigila lo filtra).
+    // v334 (Lorena: «lo que la app calcula tiene que poder corregirse a mano», repaso del 10/12): «Dentro de los límites» solo se dice con
+    // los datos completos. Si falta el último descanso o días de la semana, no se sabe: se dice qué falta, sin cuentas nuevas.
+    if (!a.length) {
+      const faltaDescanso = !c.jIniSeguro && !c.enDescanso && !c.parado, faltaSemana = !c.semCompleta;
+      if (faltaDescanso && faltaSemana) a.push({ n: "wa", info: true, x: "Con lo que has apuntado no pasas ningún límite, pero faltan datos de antes (tu último descanso y los días de esta semana) para comprobar el descanso diario y las horas de la semana." });
+      else if (faltaDescanso) a.push({ n: "wa", info: true, x: "Con lo que has apuntado no pasas ningún límite, pero falta apuntar tu último descanso para comprobar el descanso diario." });
+      else if (faltaSemana) a.push({ n: "wa", info: true, x: "Con lo que has apuntado no pasas ningún límite, pero faltan días de esta semana por apuntar para comprobar las horas de la semana." });
+      else a.push({ n: "ok", x: "Dentro de los límites." });
+    }
     return a;
   }
   // Un día del calendario (de 00:00 a 24:00, como la impresión diaria del tacógrafo) o cualquier tramo [a, b]:
@@ -1153,7 +1162,7 @@
   function vigila(log, de, now) {
     if (!av.on || !log.length) return [];
     const ini = calcula(log, now).jIni;
-    const nuevos = avisos(log, now).filter(x => x.n !== "ok").filter(x => !av.dados[de + "|" + ini + "|" + x.x]);
+    const nuevos = avisos(log, now).filter(x => x.n !== "ok" && !x.info).filter(x => !av.dados[de + "|" + ini + "|" + x.x]);
     nuevos.forEach(x => { av.dados[de + "|" + ini + "|" + x.x] = now; });
     return nuevos;
   }
