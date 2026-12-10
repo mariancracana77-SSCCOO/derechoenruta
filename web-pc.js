@@ -15,4 +15,23 @@
   // v189 (lo pidió Lorena): sin pantalla de bienvenida en el ordenador. web-pc.css la oculta desde el principio;
   // aquí se marca como «saltada» para que app.js la quite en cuanto cargue, sin esperar a la animación ni hacer volar el logo.
   if (matchMedia("(min-width: 1000px) and (display-mode: browser)").matches && typeof quitarBienvenida === "function") quitarBienvenida.ya = true;
+  // v331: presentación de la web en el navegador (index.html #dw, accion.css). «No enseñar más» guarda ccoo-web-intro = "0"
+  // (clave nueva: no toca nada de lo que el conductor ya tiene guardado) y «Qué es Derecho en Ruta» la vuelve a enseñar.
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-dw-ocultar], [data-dw-ver], [data-dw-ir]");
+    if (!t) return;
+    const R = document.documentElement;
+    if (t.hasAttribute("data-dw-ir")) {
+      e.preventDefault();
+      const d = document.getElementById("ar-midia") || document.querySelector(".ar-inicio");
+      if (d) d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    const oculta = t.hasAttribute("data-dw-ocultar");
+    try { if (oculta) localStorage.setItem("ccoo-web-intro", "0"); else localStorage.removeItem("ccoo-web-intro"); } catch (err) {}
+    R.classList.toggle("dw-no", oculta);
+    const f = oculta ? document.querySelector("[data-dw-ver]") : document.getElementById("dw-t");
+    if (oculta) scrollTo(0, 0);
+    if (f) { if (!oculta) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: oculta }); if (!oculta) f.scrollIntoView({ block: "center" }); }
+  });
 })();

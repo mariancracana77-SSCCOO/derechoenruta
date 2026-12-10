@@ -10,6 +10,32 @@
 (function () {
   "use strict";
   const RO = {
+    // v331: presentación de la web en el navegador (index.html #dw)
+    "Tu jornada en el camión, clara y apuntada.": "Ziua ta de lucru în camion, clară și notată.",
+    "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, de la Sección Sindical de CCOO para la plantilla de Calsina Carré.": "Îți spune la ce oră trebuie să te oprești, cât ai câștigat din prime și unde poți parca pe traseul tău. Gratuit, de la Secția Sindicală CCOO pentru angajații Calsina Carré.",
+    "Instalar en el móvil": "Instalează pe telefon",
+    "Usar ya en el navegador": "Folosește acum în browser",
+    "Gratis y sin anuncios": "Gratuit și fără reclame",
+    "Sin cuenta ni contraseña": "Fără cont și fără parolă",
+    "Funciona sin cobertura": "Funcționează fără semnal",
+    "Lo que hace por ti en cada parada": "Ce face pentru tine la fiecare oprire",
+    "Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.": "Notezi când începi și îți spune la ce oră să te oprești, pauza de 45 de minute și odihna zilnică și săptămânală.",
+    "Lo que ganas cada día, semana y mes, con los precios de tu convenio.": "Cât câștigi în fiecare zi, săptămână și lună, cu prețurile din contractul tău colectiv.",
+    "Registro": "Registru",
+    "Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.": "Atingi ce faci (condus, alte munci, odihnă) și ziua ta rămâne notată, cu copie în PDF.",
+    "Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.": "Pune traseul și vezi unde să oprești, drumurile închise, taxele și interdicțiile.",
+    "Lo que apuntas se queda en tu móvil.": "Ce notezi rămâne în telefonul tău.",
+    "No hay cuenta ni registro. Tus jornadas, descansos e incentivos se guardan solo en este móvil: no los ve nadie, ni la empresa ni el sindicato. Si cambias de móvil, te los puedes llevar.": "Nu există cont și nici înregistrare. Zilele de lucru, odihnele și primele tale se păstrează doar în acest telefon: nu le vede nimeni, nici firma, nici sindicatul. Dacă schimbi telefonul, le poți lua cu tine.",
+    "Cómo empezar": "Cum începi",
+    "Instálala.": "Instaleaz-o.",
+    "En Android, con Chrome: menú y «Instalar aplicación». En iPhone, con Safari: Compartir y «Añadir a pantalla de inicio».": "Pe Android, cu Chrome: meniul și «Instalează aplicația». Pe iPhone, cu Safari: Partajează și «Adaugă pe ecranul principal».",
+    "Ábrela desde el icono,": "Deschide-o de la pictogramă,",
+    "como cualquier otra app. No hace falta internet para usarla.": "ca pe orice altă aplicație. Nu ai nevoie de internet ca s-o folosești.",
+    "Apunta cuándo empiezas la jornada.": "Notează când începi ziua de lucru.",
+    "Lo demás lo calcula ella.": "Restul îl calculează ea.",
+    "Ir a mis herramientas": "Mergi la instrumentele mele",
+    "No enseñar más esta presentación": "Nu mai arăta această prezentare",
+    "Qué es Derecho en Ruta": "Ce este Derecho en Ruta",
     // v300: leyenda de colores de «Mis incentivos» y «Mi calendario»
     "Arreglar": "Repară",
     "Año Nuevo": "Anul Nou",
@@ -359,7 +385,7 @@
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
-  const RAICES = ["#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-normativa", "#v-foro"]; // v301: también el texto fijo de las 4 pantallas principales
+  const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-normativa", "#v-foro"]; // v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const origAttr = new WeakMap();
