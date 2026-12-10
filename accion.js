@@ -205,7 +205,7 @@
       <path class="d-meta" d="M100 2 L111 20 L89 20 Z"/></svg>`;
   }
   function pintaDescanso(x) {
-    const c = $("ar-desc");
+    const c = $("ar-desc"); if (!c) return; // v333: la tarjeta «Mis descansos» ya no está en Inicio (sigue en Más y en el menú)
     if (!x) { c.innerHTML = `${escena(estadoAhora(), "inicio")}<span class="ar-dial ar-sin">${dial(null)}<span class="ar-dial-in"><b class="ar-dial-ini">${esc(tr("Empieza tu jornada"))}</b></span></span><span class="ar-gtxt ar-dial-txt">${esc(tr("Apunta cuándo empiezas y te decimos cuándo descansar."))}</span>`; return; }
     const tarde = x.queda < 0;
     c.innerHTML = `${escena(estadoAhora(), "inicio")}<span class="ar-dial${tarde ? " tarde" : ""}">${dial(x)}<span class="ar-dial-in"><span class="ar-gtxt">${esc(tarde ? tr("Te has pasado") : tr("Te quedan"))}</span><b class="ar-cifra">${esc(tarde ? largo(-x.queda) : largo(x.queda))}</b></span></span>
@@ -409,6 +409,73 @@
       gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },
     });
   }
+  // v333 (Lorena: «quita mis descansos y pon registro del conductor en el inicio, donde puedas darle los botones»): una tarjeta con lo
+  // que haces ahora y las actividades. Usa las MISMAS funciones que el Registro (window.RegistroInicio, registro.js) y que Mis
+  // descansos (window.DRTerminaJornada): nada se calcula ni se guarda aquí. Cada toque pregunta primero, con «Deshacer» después.
+  // Lorena (10/12): los botones son los del tacógrafo digital real (Reglamento 165/2014, Anexo IC): conducción, otros trabajos,
+  // disponibilidad y pausa/descanso (un solo símbolo). Carga y Descarga siguen en el Registro grande y cuentan como Otros trabajos.
+  const ACT4 = ["c", "o", "d", "r"];
+  let pideIn = null, tSi = 0; // {que: "k", k} | {que: "fin"}; tSi: cuándo se confirmó lo último (contra el doble toque)
+  addEventListener("hashchange", () => { pideIn = null; }); // al irte de Inicio, la pregunta abierta se cierra
+  const crono = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); };
+  const svgReg = (n) => `<svg class="icono" aria-hidden="true"><use href="#i-${esc(n)}"/></svg>`;
+  function pintaRegistro() {
+    const c = $("ar-reg-in"), R = window.RegistroInicio; if (!c) return;
+    if (!R) { c.innerHTML = `<a class="ar-rb ar-rb-vacio" href="#registro">${esc(tr("Abrir el Registro"))}</a>`; return; }
+    const u = R.actual(), x = descanso(), ahora = Date.now(), reciente = u && ahora - u.s < 16 * H;
+    const k = u && R.tipo(u.k) ? u.k : null, parado = !!u && u.k === "x";
+    if (pideIn && pideIn.que === "k" && u && u.k === pideIn.k) pideIn = null;
+    if (pideIn && pideIn.que === "fin" && !x) pideIn = null;
+    const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
+    const nombre = !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : tr(R.nombre(u.k));
+    const sub = !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
+    // v333 (Lorena: «como el tacógrafo»): una pantallita con lo que haces ahora y, debajo, la cinta del día en colores (como la hoja del
+    // tacógrafo). La cinta solo dibuja lo que ya hay apuntado en el Registro (mismos tramos y colores que el Registro); nada se calcula de nuevo.
+    const RC = window.RegistroCuentas, dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;
+    let cinta = "";
+    try {
+      const reg = window.RegistroPantalla ? window.RegistroPantalla.log() : [];
+      if (RC && reg.length) RC.tramos(reg.filter(g => RC.K[g.k]), ahora).forEach(g => {
+        if (g.k === "x" || g.e <= dia0 || g.s >= dia0 + DIAMS) return;
+        const l = Math.max(0, (g.s - dia0) / DIAMS * 100), w = Math.max(.6, (Math.min(g.e, dia0 + DIAMS) - Math.max(g.s, dia0)) / DIAMS * 100);
+        cinta += `<i class="ar-ct-${esc(g.t)}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
+      });
+    } catch (_) { cinta = ""; }
+    const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
+    let h = `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(!u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(nombre)}</b><span>${esc(sub)}</span>${sub2 ? `<span>${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente ? u.s : ""}">${u && reciente ? esc(crono(ahora - u.s)) : ""}</b></div>`
+      + `<div class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></div></div>`;
+    if (pideIn) {
+      const corta = x && ahora - x.ini < 10 * 60000;
+      const q = pideIn.que === "k" ? tr("¿Empiezas {a} ahora?", { a: tr(R.nombre(pideIn.k)) })
+        : corta ? tr("¿Terminar la jornada? Lleva menos de 10 minutos, así que no se apuntará.") : tr("¿Terminar la jornada ahora? Se apuntará y empezará tu descanso diario.");
+      const si = pideIn.que === "k" ? tr("Sí, empezar") : tr("Sí, terminar");
+      h += `<div class="ar-reg-pide ar-rt-${pideIn.que === "k" ? R.tipo(pideIn.k) : "n"}" role="alert"><p>${esc(q)}</p><div class="ar-reg-acc"><button type="button" class="ar-rsi" data-ar-si>${esc(si)}</button><button type="button" class="ar-rno" data-ar-no>${esc(tr("No"))}</button></div></div>`;
+    }
+    h += `<div class="ar-reg-bot">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${k === o && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${k === o && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
+    const pie = [];
+    if (R.puedeDeshacer() && u && ahora - u.s < 10 * 60000) pie.push(`<button type="button" class="ar-rp" data-ar-des>${esc(tr("Deshacer"))}</button>`);
+    if (x) pie.push(`<button type="button" class="ar-rp ar-rfin" data-ar-fin>${esc(tr("Termino la jornada"))}</button>`);
+    if (pie.length) h += `<div class="ar-reg-pie">${pie.join("")}</div>`;
+    c.innerHTML = h;
+  }
+  { const c = $("ar-reg-in");
+    if (c) c.addEventListener("click", (e) => {
+      const R = window.RegistroInicio; if (!R) return;
+      if (Date.now() - tSi < 450 && e.target.closest("[data-ar-k], [data-ar-fin]")) return; // doble toque en «Sí»: el segundo toque no abre otra pregunta
+      const b = e.target.closest("[data-ar-k]");
+      if (b) { if (!b.classList.contains("on")) { pideIn = { que: "k", k: b.dataset.arK }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); } return; }
+      if (e.target.closest("[data-ar-fin]")) { pideIn = { que: "fin" }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); return; }
+      if (e.target.closest("[data-ar-no]")) { pideIn = null; pintaRegistro(); return; }
+      if (e.target.closest("[data-ar-des]")) { R.deshace(); return; }
+      if (e.target.closest("[data-ar-si]") && pideIn) {
+        const p = pideIn; pideIn = null; tSi = Date.now();
+        if (p.que === "k") R.empieza(p.k); else if (typeof window.DRTerminaJornada === "function") window.DRTerminaJornada(true);
+        pintaRegistro(); pintaMiDia();
+      }
+    });
+  }
+  // el reloj de la tarjeta corre cada segundo mientras Inicio se ve (solo cambia el texto del tiempo)
+  setInterval(() => { const t = $("ar-reg-tm"); if (t && !document.hidden && t.dataset.s && document.body.dataset.vista === "inicio") t.textContent = crono(Date.now() - (+t.dataset.s)); }, 1000);
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
   function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }
   function pintaInicio() {
@@ -417,7 +484,7 @@
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
-      pintaDescanso(desc); pintaAparcar(); pintaIncentivos(); pintaMiDia();
+      pintaDescanso(desc); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia();
       if (!enLinea()) {
         paso.classList.add("sin-red"); paso.removeAttribute("href");
         paso.innerHTML = `${icono("nube")}<span><b>Sin conexión:</b> todo sigue funcionando</span>`;

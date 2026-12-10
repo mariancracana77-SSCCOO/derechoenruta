@@ -429,17 +429,7 @@
         pinta(); dispatchEvent(new Event("dr-sincro"));
       });
     };
-    $("desc-termina").onclick = () => {
-      const t = Date.now(), corta = t - h.ini < 10 * MIN, antesHoy = { ...h };
-      if (!confirm(corta ? T("¿Terminar la jornada? Lleva menos de 10 minutos, así que no se apuntará.") : T("¿Terminar la jornada ahora? Se apuntará y empezará tu descanso diario."))) return;
-      const det = { t }; dispatchEvent(new CustomEvent("dr-fin-jornada", { detail: det })); // v305: el Registro pasa a Descanso
-      if (corta) { DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); conDeshacer(T("Jornada terminada sin apuntar"), antesHoy, null, undefined, det.hecho); return; }
-      const id = Date.now().toString(36);
-      DATOS.jornadas.push({ id, ini: h.ini, fin: t, doble: !!h.doble, partido: !!h.partido, ferry: false });
-      DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); // v307: Inicio se entera al momento
-      const m = $("desc-j-msg"); m.textContent = T("Jornada apuntada. Tu descanso diario empieza ahora."); m.className = "msg ok";
-      conDeshacer(T("Jornada apuntada"), antesHoy, id, undefined, det.hecho);
-    };
+    $("desc-termina").onclick = () => terminaJornada(false, conDeshacer);
     if ($("desc-hoy-partido")) $("desc-hoy-partido").onchange = () => { h.partido = $("desc-hoy-partido").checked; guarda(); };
     // v307 (Lorena: «quité la jornada y sigue en movimiento»): al anularla se recuerda cuándo (clave nueva «ccoo-jornada-anulada»),
     // para que el Registro no la vuelva a abrir sola con una actividad de antes, y el camión de Inicio se para.
@@ -451,6 +441,32 @@
       pinta(); dispatchEvent(new Event("dr-sincro"));
       conDeshacer(T("Jornada anulada"), antesHoy, null, anuladaAntes, det.hecho); };
   }
+  // v333 (Lorena: «el registro del conductor en Inicio, con los botones»): «Termino la jornada» sale también en Inicio. Es la misma
+  // cuenta que el botón de esta pantalla (antes estaba dentro de pintaHoy): misma pregunta, mismo apunte y mismo «Deshacer».
+  // sinPreguntar: Inicio ya preguntó en su propia tarjeta. Solo termina si hay jornada abierta de menos de 30 h.
+  function terminaJornada(sinPreguntar, conDeshacerPint) {
+    const h = DATOS.hoy; if (!h || Date.now() - h.ini > 30 * H) return false;
+    const conDeshacer = conDeshacerPint || ((texto, antesHoy, jornadaId, anuladaAntes, reg) => {
+      if (!window.DRAviso) return;
+      window.DRAviso(texto, () => {
+        if (jornadaId) DATOS.jornadas = DATOS.jornadas.filter(j => j.id !== jornadaId);
+        DATOS.hoy = antesHoy; guarda();
+        if (reg && window.DRDeshacerRegistro) window.DRDeshacerRegistro();
+        pinta(); dispatchEvent(new Event("dr-sincro"));
+      });
+    });
+    const t = Date.now(), corta = t - h.ini < 10 * MIN, antesHoy = { ...h };
+    if (!sinPreguntar && !confirm(corta ? T("¿Terminar la jornada? Lleva menos de 10 minutos, así que no se apuntará.") : T("¿Terminar la jornada ahora? Se apuntará y empezará tu descanso diario."))) return false;
+    const det = { t }; dispatchEvent(new CustomEvent("dr-fin-jornada", { detail: det })); // v305: el Registro pasa a Descanso
+    if (corta) { DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); conDeshacer(T("Jornada terminada sin apuntar"), antesHoy, null, undefined, det.hecho); return true; }
+    const id = Date.now().toString(36);
+    DATOS.jornadas.push({ id, ini: h.ini, fin: t, doble: !!h.doble, partido: !!h.partido, ferry: false });
+    DATOS.hoy = null; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); // v307: Inicio se entera al momento
+    const m = $("desc-j-msg"); if (m) { m.textContent = T("Jornada apuntada. Tu descanso diario empieza ahora."); m.className = "msg ok"; }
+    conDeshacer(T("Jornada apuntada"), antesHoy, id, undefined, det.hecho);
+    return true;
+  }
+  window.DRTerminaJornada = (sinPreguntar) => terminaJornada(sinPreguntar === true);
   // v280 (diseño «Resultado al guardar»): al empezar la jornada, una pantalla con lo que importa: a qué hora te toca descansar,
   // cuánto te queda y la línea del día. Solo enseña lo que ya se calcula (mismas horas que «Descanso diario»): no guarda nada nuevo.
   // El interruptor de avisos es el de siempre (DATOS.avisos): se queda como lo dejes.

@@ -1208,6 +1208,16 @@
 
   // Lorena (3/12/2026): el registro automático (auto.js) pinta sus cifras igual que las de arriba, con su propio log
   window.RegistroPantalla = { cifras: (log, now, abierto) => cifras(calcula(log, now), now, log, abierto), log: () => st.log.slice(), resumen, relee, mezcla, refresca: () => { const f = $("rg-km-form"); if (diaVer == null && !(f && !f.hidden)) rutaDia(inicioDia(Date.now()), diaSiguiente(Date.now())); }, actual: () => st.log[st.log.length - 1] || null };
+  // v333 (Lorena: «pon el registro del conductor en el inicio, con los botones»): Inicio usa EXACTAMENTE estas mismas funciones
+  // (la misma lista de actividades, el mismo apunte, el mismo «Deshacer» y la misma ruta/jornada); no hay una segunda lógica.
+  window.RegistroInicio = {
+    orden: ORDEN.slice(),
+    nombre: (k) => (K[k] ? K[k].n : ""), icono: (k) => (K[k] ? K[k].ic : ""), tipo: (k) => (K[k] ? K[k].t : ""),
+    actual: () => st.log[st.log.length - 1] || null,
+    empieza: (k) => { if (K[k] && ORDEN.includes(k) || k === "x") { pideK = null; pidePara = false; empieza(k); } },
+    puedeDeshacer: () => !!st.deshacer,
+    deshace: () => { const d = $("rg-deshacer"); if (d && st.deshacer) d.click(); },
+  };
   todo();
   // v305: al abrir, si el Registro dice que trabajas y Mis descansos no tiene la jornada, que se pongan de acuerdo
   setTimeout(avisaJornada, 0);

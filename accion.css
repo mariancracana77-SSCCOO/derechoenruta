@@ -596,7 +596,7 @@ body.ar .ar-atajos a.sin-red { color: var(--k-ink2); }
 @keyframes arPulso { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.14, 1.5); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .ar-entra .ar-grande, .ar-entra .ar-atajos, .ar-entra .ar-paso { animation: arSube .5s var(--e) both; }
-  .ar-entra .ar-paso { animation-delay: 0ms; } .ar-entra .ar-inc { animation-delay: 60ms; } .ar-entra .ar-des { animation-delay: 140ms; } .ar-entra .ar-apc { animation-delay: 210ms; } .ar-entra .ar-atajos { animation-delay: 270ms; }
+  .ar-entra .ar-paso { animation-delay: 0ms; } .ar-entra .ar-inc { animation-delay: 60ms; } .ar-entra .ar-des, .ar-entra .ar-reg { animation-delay: 140ms; } .ar-entra .ar-apc { animation-delay: 210ms; } .ar-entra .ar-atajos { animation-delay: 270ms; }
   .ar-entra .ar-barras i { animation: arCrece .6s var(--e) both; animation-delay: calc(220ms + var(--i) * 55ms); }
   .ar-entra .ar-prog i { animation: arLlena .8s var(--e) both; animation-delay: 300ms; }
   .ar-cta.pulso::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--amar); animation: arPulso 1.8s ease-out infinite; pointer-events: none; }
@@ -698,7 +698,7 @@ body.ar .ar-tarj { background: var(--k-surf); border: 0; border-top: 1px solid v
   body.ar .ar-inc { grid-column: 3; grid-row: 1 / 5; justify-content: flex-start; gap: 14px; padding: 26px 26px 28px; }
   .ar-inc .ar-cifra { font-size: 5rem; }
   .ar-barras { height: 120px; } .ar-barras i { height: calc(var(--h) * 96px + 14px); }
-  body.ar .ar-des { grid-column: 1; grid-row: 3 / 5; } body.ar .ar-apc { grid-column: 2; grid-row: 3; align-self: start; }
+  body.ar .ar-des, body.ar .ar-reg { grid-column: 1; grid-row: 3 / 5; } body.ar .ar-apc { grid-column: 2; grid-row: 3; align-self: start; }
   .ar-atajos { grid-column: 2; grid-row: 4; align-self: start; }
   .ar-guia { grid-column: 1 / -1; grid-row: 5; margin: 0; }
   #v-mas { max-width: none; }
@@ -910,7 +910,7 @@ body.ar { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
   .ar-atajos { grid-column: 1; grid-row: 4; align-self: start; }
   .ar-guia { grid-column: 1; grid-row: 5; align-self: start; }
   body.ar .ar-inc { grid-column: 2; grid-row: 1 / 6; padding: 22px; align-self: start; }
-  body.ar .ar-des { grid-column: 3; grid-row: 1 / 6; padding: 24px; align-self: start; }
+  body.ar .ar-des, body.ar .ar-reg { grid-column: 3; grid-row: 1 / 6; padding: 24px; align-self: start; }
   body.ar .ar-inc .ar-barras { height: 140px; } body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 108px + 8px); }
   body.ar { padding-bottom: 0; }
 }
@@ -919,7 +919,7 @@ body.ar { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
 @keyframes eSube { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .ar-entra .ar-grande, .ar-entra .ar-atajos, .ar-entra .ar-paso { animation: eSube .45s var(--e) both; }
-  .ar-entra .ar-inc { animation-delay: 40ms; } .ar-entra .ar-des { animation-delay: 110ms; } .ar-entra .ar-apc { animation-delay: 170ms; } .ar-entra .ar-atajos { animation-delay: 220ms; }
+  .ar-entra .ar-inc { animation-delay: 40ms; } .ar-entra .ar-des, .ar-entra .ar-reg { animation-delay: 110ms; } .ar-entra .ar-apc { animation-delay: 170ms; } .ar-entra .ar-atajos { animation-delay: 220ms; }
 }
 
 /* =====================================================================================================
@@ -2920,3 +2920,59 @@ body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outli
 #dw a.dw-btn-2 { color: #fff; }
 #dw .dw-paradas a { color: inherit; }
 #ar-midia { scroll-margin-top: 84px; }
+/* ---- v333 · Registro del conductor en Inicio: el tacógrafo (pantallita, cinta del día en colores y teclas con relieve) ---- */
+body.ar .ar-reg { --band: var(--c-des); background: var(--c-des); color: #fff; gap: 14px; }
+.ar-reg-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ar-reg-cab b { font: 700 .8125rem/1.2 var(--fa); letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
+body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem; text-decoration: none; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.ar-reg-in { display: grid; gap: 12px; padding: 12px; border-radius: 20px; background: linear-gradient(180deg, #151922, #0f1219); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 2px 8px rgba(0, 0, 0, .5); }
+/* la pantallita del aparato: fondo casi negro, la actividad en su color y la cinta del día debajo */
+.ar-reg-pant { container-type: inline-size; --tono: #5b6478; display: grid; gap: 12px; padding: 12px 12px 10px; border-radius: 12px; background: #06080c; color: #f2f5fa; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 24px rgba(80, 140, 255, .06); }
+.ar-rt-c { --tono: var(--act-c); } .ar-rt-o { --tono: var(--act-o); } .ar-rt-d { --tono: var(--act-d); } .ar-rt-r { --tono: var(--act-r); } .ar-rt-x { --tono: #7a8394; }
+.ar-pant-sup { display: flex; justify-content: space-between; align-items: center; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.ar-pant-led { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
+.ar-pant-led.on { background: #3fd07f; box-shadow: 0 0 8px #3fd07f; }
+.ar-pant-hora { font: 700 .8125rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; color: rgba(255, 255, 255, .85); }
+.ar-pant-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.ar-reg-ic { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 8px; background: var(--tono); color: #fff; box-shadow: 0 0 16px -4px var(--tono); }
+.ar-rt-o .ar-reg-ic { color: var(--act-o-tx); }
+.ar-reg-ic .icono { width: 28px; height: 28px; display: block; }
+.ar-reg-tx { display: grid; gap: 1px; min-width: 0; }
+.ar-reg-tx b { font: 800 1.0625rem/1.2 var(--fa); letter-spacing: .01em; }
+.ar-reg-tx span { font-size: .8125rem; font-weight: 600; opacity: .8; overflow-wrap: anywhere; }
+.ar-reg-tx b { overflow-wrap: anywhere; }
+.ar-reg-tm { white-space: nowrap; }
+.ar-reg-tm { font: 700 1.3rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: #fff; text-shadow: 0 0 12px color-mix(in srgb, var(--tono) 60%, transparent); }
+/* la cinta del día (0 a 24 h), como la hoja del tacógrafo: un color por actividad y la hora de ahora */
+.ar-cinta { display: grid; gap: 3px; }
+.ar-cinta-pista { position: relative; display: block; height: 14px; border-radius: 3px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .08) 0 1px, transparent 1px 12.5%), rgba(255, 255, 255, .05); overflow: hidden; }
+.ar-cinta-pista i { position: absolute; top: 0; bottom: 0; background: var(--act-c); }
+.ar-cinta-pista .ar-ct-o { background: var(--act-o); } .ar-cinta-pista .ar-ct-d { background: var(--act-d); } .ar-cinta-pista .ar-ct-r { background: var(--act-r); }
+.ar-cinta-pista u { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #fff; text-decoration: none; box-shadow: 0 0 6px #fff; }
+.ar-cinta-h { position: relative; display: block; height: 12px; font-size: .625rem; color: rgba(255, 255, 255, .55); font-variant-numeric: tabular-nums; }
+.ar-cinta-h b { position: absolute; transform: translateX(-50%); font-weight: 600; }
+.ar-cinta-h b:first-child { transform: none; } .ar-cinta-h b:last-child { transform: translateX(-100%); }
+.ar-reg-pide { padding: 14px 16px; border-radius: 12px; background: #06080c; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); display: grid; gap: 10px; }
+.ar-reg-pide p { margin: 0; font: 700 1.0625rem/1.3 var(--fa); }
+.ar-reg-acc { display: flex; gap: 10px; flex-wrap: wrap; }
+.ar-rsi, .ar-rno { min-height: 48px; padding: 10px 18px; border-radius: 10px; font: 700 1rem/1.2 var(--fa); border: 0; cursor: pointer; }
+.ar-rsi { background: #fff; color: #14181f; flex: 1 1 9rem; } .ar-rno { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
+/* las teclas del aparato: relieve, el icono arriba y un piloto de color en la activa */
+.ar-reg-bot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ar-rb { --tono: var(--act-c); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 14px 8px 10px; border-radius: 10px; border: 0; background: linear-gradient(180deg, #343b4a, #262c39); box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16); color: #fff; font: 700 .9375rem/1.15 var(--fa); text-align: center; cursor: pointer; }
+.ar-rb::before { content: ""; position: absolute; top: 6px; left: 50%; width: 22px; height: 3px; margin-left: -11px; border-radius: 2px; background: rgba(255, 255, 255, .14); }
+.ar-rb-ic { display: grid; place-items: center; color: var(--tono); margin-top: 4px; }
+.ar-rb-ic .icono { width: 30px; height: 30px; }
+.ar-rb-n { overflow-wrap: anywhere; hyphens: auto; min-width: 0; }
+.ar-rb-o { --tono: var(--act-o); } .ar-rb-d { --tono: #a478dc; } .ar-rb-r { --tono: #3fbf7a; } .ar-rb-c { --tono: #4a9bf0; }
+.ar-rb.on { background: linear-gradient(180deg, #2a303d, #1f2430); box-shadow: 0 1px 0 #0a0d13, inset 0 0 0 1px color-mix(in srgb, var(--tono) 70%, transparent); transform: translateY(2px); }
+.ar-rb.on::before { background: var(--tono); box-shadow: 0 0 10px var(--tono); }
+.ar-rb:active, .ar-rsi:active, .ar-rno:active, .ar-rp:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0d13; }
+.ar-rb:focus-visible, .ar-rsi:focus-visible, .ar-rno:focus-visible, .ar-rp:focus-visible, body.ar .ar-reg .ar-reg-ver:focus-visible { outline: 3px solid #ffc266; outline-offset: 2px; }
+.ar-rb-vacio { justify-content: center; text-decoration: none; min-height: 56px; }
+.ar-reg-pie { display: flex; gap: 10px; flex-wrap: wrap; }
+.ar-rp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 10px; border: 0; background: linear-gradient(180deg, #343b4a, #262c39); box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16); color: #fff; font: 700 1rem/1.2 var(--fa); cursor: pointer; flex: 1 1 8rem; }
+.ar-rfin { background: linear-gradient(180deg, #ffffff, #dfe4ec); color: #14181f; flex: 1 1 100%; min-height: 52px; box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 #fff; }
+@media (prefers-reduced-motion: no-preference) { .ar-rb, .ar-rsi, .ar-rno, .ar-rp { transition: transform 90ms cubic-bezier(.23, 1, .32, 1), box-shadow 90ms; } }
+/* pantallita estrecha (PC en columna, o móvil de 320 px): el reloj baja a su propia línea para que «Disponibilidad» no se parta */
+@container (max-width: 295px) { .ar-pant-fila { grid-template-columns: auto minmax(0, 1fr); } .ar-reg-tm { grid-column: 1 / -1; font-size: 1.5rem; } }
