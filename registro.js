@@ -478,6 +478,7 @@
       // con 3 reducidos ya hechos el de 9 h no vale: no se dice «cumplido»
       // c.reducidos ya cuenta este descanso si dura entre 9 y 11 h: los de ANTES son uno menos (si no, el 3.º reducido válido diría «ya no vale»)
       const previos = c.reducidos - (d >= 9 * H && d < 11 * H ? 1 : 0);
+      if (d < 24 * H) h += fila(T("Descanso semanal (si llega a 24 h)"), T("reducido (24 h): {c}", { c: cuando(u.s + 24 * H, now) }), "", T("normal (45 h): {c}", { c: cuando(u.s + 45 * H, now) })); // v348 (el padre): la hora del semanal a la vista; solo suma 24 y 45 h al inicio del descanso
       h += fila(T("Descanso diario reducido (9 h)"), previos >= 3 ? T("ya no vale") : d >= 9 * H ? T("cumplido") : cuando(u.s + 9 * H, now), "", previos >= 3 ? T("ya hiciste 3 reducidos: tiene que ser de 11 h") : "");
     } else if (c.parado) {
       const u = log[log.length - 1];
@@ -493,7 +494,7 @@
     h += fila(T("Descansos diarios reducidos"), !c.semanal && c.reducidos < 3 ? T("Sin datos") : String(c.reducidos), "3", !c.semanal && c.reducidos < 3 ? T("Apunta tu último descanso semanal") : T("desde el último descanso semanal"), c.reducidos > 3);
     if (c.semanal) {
       const s = c.semanal, d = s.e - s.s;
-      h += fila(s.abierta ? T("Descanso semanal (ahora)") : T("Último descanso semanal"), dur(d), "", (s.reducido ? T("reducido (menos de 45 h)") + " · " : "") + T("del {a} al {b}", { a: dia(s.s) + " " + hora(s.s), b: s.abierta ? T("ahora") : dia(s.e) + " " + hora(s.e) }));
+      h += fila(s.abierta ? T("Descanso semanal (ahora)") : T("Último descanso semanal"), dur(d), "", (s.reducido ? T("reducido (menos de 45 h)") + " · " : "") + (s.abierta && s.reducido ? T("normal (45 h): {c}", { c: cuando(s.s + 45 * H, now) }) + " · " : "") + T("del {a} al {b}", { a: dia(s.s) + " " + hora(s.s), b: s.abierta ? T("ahora") : dia(s.e) + " " + hora(s.e) }));
       if (c.semanalProx) h += fila(T("Empieza el descanso semanal"), T("antes de {c}", { c: cuando(c.semanalProx.antes, now) }), "", T("seis periodos de 24 h desde el final del último"), now > c.semanalProx.antes);
     } else h += fila(T("Descanso semanal"), T("sin datos"), "", T("aún no hay ningún descanso de 24 h o más apuntado"));
     h += `</div></section><section class="rg-grupo rg-go"><h3>${ico("martillos")}${esc(T("Jornada"))}</h3><div class="rg-filas">`

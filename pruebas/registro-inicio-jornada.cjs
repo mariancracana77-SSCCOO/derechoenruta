@@ -80,6 +80,12 @@ const abre = async (b, claves, hash = "") => {
   ({ ctx, p, errs } = await abre(b, { "ccoo-registro": { v: 1, log: [].concat(R9.map((x) => ({ k: x.k, s: x.s })), [{ k: "c", s: n - 13 * H }, { k: "r", s: n - 10 * H }]), deshacer: null, copia: null } }, "#registro"));
   const cif3 = await p.locator("#rg-cifras").evaluate(e => e.textContent.replace(/\s+/g, " "));
   ok(/Descanso diario reducido \(9 h\)\s*ya no vale/.test(cif3) && !/Descanso diario reducido \(9 h\)\s*cumplido/.test(cif3), "con 3 reducidos ya hechos, el de 9 h dice «ya no vale» (no «cumplido») y avisa que tiene que ser de 11 h");
+  ok(/Descanso semanal \(si llega a 24 h\)\s*reducido \(24 h\): (hoy|mañana) a las \d\d:\d\d\s*normal \(45 h\): (hoy|mañana|\d+\/\d+) a las \d\d:\d\d/.test(cif), "descansando desde hace 10 h: «Descanso semanal»: la hora de las 24 h (reducido) y de las 45 h (normal) (v348, lo pidió el padre)");
+  await ctx.close();
+  ({ ctx, p, errs } = await abre(b, { "ccoo-registro": { v: 1, log: [{ k: "o", s: n - 40 * H }, { k: "c", s: n - 39 * H }, { k: "r", s: n - 30 * H }], deshacer: null, copia: null } }, "#registro"));
+  const cif30 = await p.locator("#rg-cifras").evaluate(e => e.textContent.replace(/\s+/g, " "));
+  ok(/reducido \(menos de 45 h\) · normal \(45 h\): (hoy|mañana) a las \d\d:\d\d/.test(cif30) && !/Descanso semanal \(si llega a 24 h\)/.test(cif30), "descansando desde hace 30 h (ya semanal reducido): dice a qué hora será normal (45 h) y no repite la fila de las 24 h");
+  ok(!/a las hoy|a las mañana/.test(cif30), "sin textos rotos");
   if (OUT) { await p.locator("#rg-cifras").evaluate(e => e.querySelector("details") && (e.querySelector("details").open = true)); await p.locator("#rg-cifras").screenshot({ path: OUT + "/registro-descanso-visible-390.png" }); }
   ok(errs.length === 0, "Registro: sin errores de JavaScript " + errs.join("|"));
   await ctx.close();

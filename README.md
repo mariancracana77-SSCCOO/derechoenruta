@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 348
+- Registro de actividades (lo pidió el padre: que el descanso se calcule solo y se vea en el Registro, también el semanal): mientras descansas, el Registro dice a qué hora llegas al descanso semanal reducido (24 h) y al normal (45 h), y cuando ya es semanal reducido, a qué hora pasa a normal. Solo suma 24 y 45 h al inicio del descanso; ninguna cuenta nueva. Guía y rumano al día. Prueba ampliada: `pruebas/registro-inicio-jornada.cjs`.
+
 ## Versión 347
 - Registro de actividades / «Sacar en PDF» (lo pidió Lorena: «sacar el día que quieras y/o el intervalo de días en PDF; que se entiendan bien los PDF»): nueva opción «Elegir de qué día a qué día» (de las 00:00 del primero a las 24:00 del último, máx. 3 meses), y el PDF empieza con «Resumen por días»: una fila por día con inicio y fin de la jornada (primera y última actividad de trabajo), conducción, otros trabajos, disponibilidad, descanso y países; «Sin datos» donde no hay nada (nunca se inventa). El título dice «Del 7 al 9 de diciembre, días completos». El archivo se llama «registro-de-actividades-…». Los países se escriben cortos («de E a F (por P)»; con más de 2 de paso, «+3 más»); la jornada que cruza la medianoche lleva «*» (empezó el día anterior o sigue al siguiente); los días en que no se apuntó nada dicen «Sin apuntes» (en gris lo que sigue de antes) y los vacíos «Sin datos»; las fechas salen en el idioma de la app y la cabecera se repite si la tabla salta de página. Lo de siempre (totales, día a día, ruta) no cambia. Guía y rumano al día. Prueba nueva: `pruebas/registro-pdf-dias.cjs` (baja el PDF y lee su texto).
 
