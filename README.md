@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 346
+- Registro de actividades (arreglos de la v345 que pidió el revisor; nada cambia de lo que se ve): el «Deshacer» del Registro también devuelve la hora de Mis descansos por el camino de siempre («O cambia la hora en que empezó»); al deshacer «Borrar lo automático» se juntan las marcas de antes con las nuevas (no se pierde ninguna); una fecha de hace más de dos meses se rechaza al editar («muy antigua»); y el editor abierto del registro automático se cierra si otra ventana cambia el registro. Pruebas ampliadas: `registro-editar-horas.cjs` y `registro-auto-corrige.cjs`.
+
 ## Versión 345
 - Registro de actividades (lo pidió Lorena: «lo que veas, puedas editarlo… a la hora de editar poner las horas»): cada fila de «Lo apuntado» tiene ahora un reloj para cambiar el día y la hora de inicio y de fin (con selector; avisa claro si se pisa con la actividad de antes o la siguiente, si el fin va antes del inicio o si es en el futuro) y su papelera aparte. Lo apuntado solo por el GPS ya se ve en el Registro («Lo apuntado solo (por el GPS)») y se corrige igual, con «Deshacer»; «Borrar lo automático» también se puede deshacer. Nada se borra sin poder recuperarlo: «Deshacer» del Registro automático es de varios niveles, conserva lo que el GPS apunte después, y «Borrar lo automático» vuelve con sus marcas; el «Deshacer» del Registro también devuelve la hora de Mis descansos; día y hora van en dos campos para que se lean enteros a 320 px; volver a la app con el editor abierto no borra lo escrito. Guía y rumano al día. Pruebas nuevas: `pruebas/registro-editar-horas.cjs` y `pruebas/registro-auto-corrige.cjs`.
 

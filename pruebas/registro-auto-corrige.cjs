@@ -89,6 +89,16 @@ const getDT = async (p, cl) => (await p.locator("." + cl + "-d").inputValue()) +
   await p.setViewportSize({ width: 320, height: 800 }); await p.locator('#rg-auto-lista [data-a-hora="1"]').click(); await p.waitForTimeout(400);
   const so = await p.evaluate(() => { const q = document.querySelector(".rg-a-edita"); const r = q.getBoundingClientRect(); return { d: Math.round(r.right), w: innerWidth, sc: document.documentElement.scrollWidth }; });
   ok(so.d <= so.w && so.sc <= so.w + 1, "a 320 px el editor cabe en la pantalla (derecha " + so.d + " de " + so.w + ")");
+  // revisor M2: «Borrar lo automático» → llegan marcas nuevas → Deshacer: se juntan las de antes y las nuevas (no se pierden las nuevas)
+  await p.evaluate(() => { document.getElementById("rg-auto-borra").click(); }); await p.waitForTimeout(200);
+  await p.evaluate(() => { document.getElementById("rg-auto-si-borra").click(); }); await p.waitForTimeout(500);
+  await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("ccoo-registro-auto")); g.marcas.push({ t: Date.now() - 500, que: "inicio" }); localStorage.setItem("ccoo-registro-auto", JSON.stringify(g)); window.RegistroAuto.relee(); }); await p.waitForTimeout(300);
+  await p.locator("#rg-auto-deshacer").click(); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-registro-auto")).marcas.length) === 3, "Deshacer junta las marcas de antes (2) con la nueva: 3, no se pierde ninguna");
+  // cota de antigüedad
+  await p.locator("#rg-auto-vis").evaluate(e => e.open = true); await p.locator('#rg-auto-lista [data-a-hora="0"]').click(); await p.waitForTimeout(300);
+  await setDT(p, "rg-a-ini", "0026-12-01T10:00"); const lAntes = await log(); await p.locator("[data-a-guarda]").click(); await p.waitForTimeout(300);
+  ok(JSON.stringify(await log()) === JSON.stringify(lAntes) && /muy antigua/.test(await p.locator("#rg-auto-msg").innerText()), "una fecha de hace siglos se rechaza también en lo automático");
   ok(errs.length === 0, "sin errores de JavaScript " + errs.join("|"));
   await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN"); process.exit(mal ? 1 : 0);
 })();

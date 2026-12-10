@@ -84,6 +84,22 @@ const getDT = async (p, cl) => (await p.locator("." + cl + "-d").inputValue()) +
   const med = await p.evaluate(() => [...document.querySelectorAll(".rg-edita input:not([disabled])")].map(x => ({ cl: x.className, ancho: Math.round(x.getBoundingClientRect().width), cortado: x.scrollWidth > x.clientWidth + 1 })));
   ok(med.length >= 4 && med.every(x => !x.cortado && x.ancho >= 120), "320 px + letra muy grande: día y hora no se cortan " + JSON.stringify(med));
   if (OUT) await p.locator(".rg-edita").screenshot({ path: OUT + "/editar-horas-320-muy-grande.png" });
+  // revisor M1: el camino de siempre «O cambia la hora en que empezó» también deja que el «Deshacer» devuelva la hora de Mis descansos
+  await p.setViewportSize({ width: 390, height: 900 }); await p.evaluate(() => { localStorage.removeItem("ccoo-lectura"); });
+  await p.reload(); await p.waitForTimeout(3500); await p.locator("#rg-apuntado").evaluate(e => e.open = true);
+  const b2 = await log(); const hoy0 = await p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-descansos")).hoy.ini);
+  await p.locator('#rg-lista [data-borra="1"]').click(); await p.waitForTimeout(300);
+  const hh = await p.evaluate((s) => { const d = new Date(s + 20 * 60000); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }, b2[1].s);
+  await p.locator(".rg-ed-h").fill(hh); await p.locator("[data-si-hora]").click(); await p.waitForTimeout(500);
+  const hoy1 = await p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-descansos")).hoy.ini);
+  ok(Math.abs(hoy1 - hoy0) > 60000, "(el cambio de hora por el camino de siempre mueve la jornada de Mis descansos)");
+  await p.locator("#rg-deshacer").click(); await p.waitForTimeout(500);
+  const hoy2 = await p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-descansos")).hoy.ini);
+  ok(Math.abs(hoy2 - b2[1].s) < 1000 && JSON.stringify(await log()) === JSON.stringify(b2), "«Deshacer» del Registro devuelve la hora de Mis descansos también por ese camino");
+  // cota de antigüedad: un año 0026 no se acepta
+  await p.locator('#rg-lista [data-edita="0"]').click(); await p.waitForTimeout(300);
+  await setDT(p, "rg-ed-ini", "0026-12-01T10:00"); await p.locator("[data-si-edita]").click(); await p.waitForTimeout(300);
+  ok(JSON.stringify(await log()) === JSON.stringify(b2) && /muy antigua/.test(await p.locator("[data-ed-msg]").innerText()), "una fecha de hace siglos se rechaza («muy antigua») y no cambia nada");
   ok(errs.length === 0, "sin errores de JavaScript " + errs.join("|"));
   await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN"); process.exit(mal ? 1 : 0);
 })();

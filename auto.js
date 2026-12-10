@@ -174,6 +174,7 @@
       if (iniCambia) {
         if (!Number.isFinite(t)) { msg(T("Escribe el día y la hora de inicio.")); return; }
         if (t > ahora) { msg(T("La hora no puede ser en el futuro.")); return; }
+        if (t < ahora - 62 * 86400000) { msg(T("Esa fecha es muy antigua (más de dos meses). Revisa el día.")); return; }
         if (ant && t <= ant.s) { msg(T("Esa hora es anterior al inicio de la actividad de antes ({h}).", { h: dia(ant.s) + " " + RC.hora(ant.s) })); return; }
         if (sig && !finCambia && t >= sig.s) { msg(T("Esa hora es posterior al inicio de la siguiente actividad ({h}).", { h: dia(sig.s) + " " + RC.hora(sig.s) })); return; }
       }
@@ -193,7 +194,7 @@
     const g = st.deshacer; if (!g) return;
     // vuelve lo que se quitó o cambió; lo que el GPS apuntó DESPUÉS (guardado en la foto) se conserva, sin duplicar ninguna fila
     const vistos = new Set(); st.log = g.log.concat(g.despues || []).filter(y => { const c = y.k + "|" + y.s; if (vistos.has(c)) return false; vistos.add(c); return true; }).map(y => ({ k: y.k, s: y.s })).sort((p, q) => p.s - q.s);
-    if (g.marcas) st.marcas = g.marcas.map(m => ({ ...m }));
+    if (g.marcas) { const k = new Set(); st.marcas = g.marcas.concat(st.marcas).filter(m => { const c = m.t + "|" + m.que; if (k.has(c)) return false; k.add(c); return true; }).map(m => ({ ...m })).sort((p, q) => p.t - q.t).slice(-200); } // se juntan con las nuevas, no las pisan
     const apagar = g.on === true && !st.on; if (typeof g.on === "boolean") { st.on = g.on; st.pausa = g.on && g.pausa === true; }
     (g.horas || []).forEach(h => dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: h.a, a: h.de } }))); // Mis descansos vuelve a la hora de antes
     st.deshacer = (st.pila && st.pila.length) ? st.pila.pop() : null; editaI = null; guarda(); pinta(); avisaJornada();
@@ -254,7 +255,7 @@
   addEventListener("rg-idioma", () => { if (pintaRes) pintaRes(); pinta(); });
   // Otra pestaña, o lo recuperado de la segunda copia o de un archivo
   function relee(texto) {
-    try { const g = desde(JSON.parse(texto == null ? localStorage.getItem(KEY) || "null" : texto)); if (g) { st = g; pinta(); if (window.RegistroRuta) window.RegistroRuta.sincroniza(); } } catch (_) { /* nada */ }
+    try { const g = desde(JSON.parse(texto == null ? localStorage.getItem(KEY) || "null" : texto)); if (g) { st = g; editaI = null; pintadaEdita = null; pinta(); if (window.RegistroRuta) window.RegistroRuta.sincroniza(); } } catch (_) { /* nada */ }
   }
   addEventListener("storage", (e) => { if (e.key === KEY) relee(e.newValue); });
   window.RegistroAuto = { relee, estado: () => JSON.parse(JSON.stringify(st)), posicion, apunta: (k, s) => { apunta(k, s); pinta(); } };

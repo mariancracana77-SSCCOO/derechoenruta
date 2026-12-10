@@ -667,6 +667,7 @@
       if (iniCambia) {
         if (!Number.isFinite(t)) { m.textContent = T("Escribe el día y la hora de inicio."); return; }
         if (t > ahora) { m.textContent = T("La hora no puede ser en el futuro."); return; }
+        if (t < ahora - 62 * DIA) { m.textContent = T("Esa fecha es muy antigua (más de dos meses). Revisa el día."); return; }
         if (ant && t <= ant.s) { m.textContent = T("Esa hora es anterior al inicio de la actividad de antes ({h}).", { h: cuandoT(ant) }); return; }
         if (sig && !finCambia && t >= sig.s) { m.textContent = T("Esa hora es posterior al inicio de la siguiente actividad ({h}).", { h: cuandoT(sig) }); return; }
       }
@@ -700,6 +701,7 @@
       if (!(v.length === 2 && Number.isFinite(t))) { m.textContent = T("Pon una hora."); return; }
       if (t <= antes || t >= despues) { m.textContent = T("Esa hora se pisa con la actividad de antes o la de después. Pon una entre {a} y {b}.", { a: i > 0 ? hora(antes) : "—", b: hora(despues) }); return; }
       cambia("cambiar la hora", () => { st.log[i] = { ...st.log[i], s: t, m: 1 }; }); sincroniza();
+      if (st.deshacer) { st.deshacer.horas = [{ de: x.s, a: t }]; guarda(); } // «Deshacer» del Registro también devuelve Mis descansos
       // v319: si con esa actividad empezó la jornada de Mis descansos, allí también cambia la hora (y «Deshacer» vuelve las dos)
       const det = { de: x.s, a: t }; dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: det }));
       if (det.hecho) aviso(T("Hecho: {a}", { a: T("cambiar la hora") }), () => { $("rg-deshacer").click(); dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: t, a: x.s } })); });
