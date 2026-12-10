@@ -176,7 +176,7 @@
     "Elige el día.": "Alege ziua.",
     "Ese día todavía no ha llegado.": "Ziua aceea nu a sosit încă.",
     // Barra de abajo y menú lateral
-    "Tus descansos, tus rutas y tus derechos, claros y a mano.": "Odihnele, traseele și drepturile tale, clare și la îndemână.",
+    "Tus descansos, tus incentivos y tu ruta, claros y a mano.": "Odihnele, primele și traseul tău, clare și la îndemână.",
     "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Instrumente gratuite ale Secției Sindicale CCOO pentru personalul Calsina Carré. Fără cont, fără reclame și fără nevoie de semnal.",
     // v310: «Mi día» del Inicio
     "Mi día": "Ziua mea", "Conducido": "Condus", "en esta jornada": "în această zi de lucru", "Sin apuntar": "Nenotat", "Sin jornada": "Fără zi de lucru", "Ganado hoy": "Câștigat azi", "apuntado hoy": "notat azi", "Apunta tu día": "Notează-ți ziua", "Hoy es festivo: {fiesta}": "Azi este sărbătoare: {fiesta}", "Hoy estás de vacaciones": "Azi ești în concediu", "Hoy es tu día libre": "Azi este ziua ta liberă", "Desde las {hora}": "De la {hora}", "Conduciendo": "Conduci", "Descansa a las {hora}": "Pauza la {hora}", "Cargando": "Încărcare", "Descargando": "Descărcare", "Esperando": "Aștepți", "En pausa": "În pauză", "Llevas {tiempo}": "De {tiempo}", "Tu jornada sigue en marcha": "Ziua de lucru continuă", "Apunta cuándo empiezas": "Notează când începi", "Apunta cuándo empiezas mañana": "Mâine notează când începi", "esta semana {total}": "săptămâna aceasta {total}", "¿Sigues trabajando?": "Mai lucrezi?", "Llevas {tiempo} sin cambiar. Toca para revisarlo": "De {tiempo} fără schimbare. Atinge ca să verifici",
