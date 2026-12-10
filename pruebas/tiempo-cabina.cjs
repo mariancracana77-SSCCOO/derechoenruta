@@ -13,7 +13,7 @@ const src = fs.readFileSync(path.join(__dirname, "..", "tiempo-cabina.js"), "utf
   const csp = (h) => (h.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1] || "";
   const ahora = csp(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8"));
   let antes0 = ""; try { antes0 = csp(require("child_process").execSync("git show origin/main:index.html", { cwd: path.join(__dirname, ".."), maxBuffer: 1e8 }).toString()); } catch (_) { /* sin git */ }
-  if (antes0) bien(ahora.replace(" https://api.open-meteo.com", "") === antes0 && ahora.includes("connect-src 'self' https://kdfedwcskymaitvpryvg.supabase.co wss://kdfedwcskymaitvpryvg.supabase.co https://api.open-meteo.com"), "la CSP solo añade https://api.open-meteo.com a connect-src; todo lo demás igual");
+  if (antes0) bien((antes0.includes("api.open-meteo.com") ? ahora === antes0 : ahora.replace(" https://api.open-meteo.com", "") === antes0) && ahora.includes("connect-src 'self' https://kdfedwcskymaitvpryvg.supabase.co wss://kdfedwcskymaitvpryvg.supabase.co https://api.open-meteo.com"), "la CSP solo añade https://api.open-meteo.com a connect-src; todo lo demás igual");
   const nav = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   const caso = async (nombre, { permiso, codigo, extra, off, defecto, fallo, calma }) => {
     const ctx = await nav.newContext({ viewport: { width: 360, height: 760 }, serviceWorkers: "block", permissions: permiso ? ["geolocation"] : [], geolocation: { latitude: 41.9812, longitude: 2.8231 }, reducedMotion: calma ? "reduce" : "no-preference" });

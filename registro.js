@@ -422,8 +422,11 @@
       pk.className = "rg-pide-k" + (pideK ? " rg-" + K[pideK].t : "");
       pk.innerHTML = pideK ? `<p>${ico(K[pideK].ic)}<span>${esc(T("¿Empiezas {a} ahora?", { a: T(K[pideK].n) }))}</span></p><div class="rg-acc"><button type="button" class="btn rg-pide-si" id="rg-pide-si">${esc(T("Sí, empezar"))}</button><button type="button" class="btn sec" id="rg-pide-no">${esc(T("No"))}</button></div>` : "";
     }
-    $("rg-rapido").innerHTML = `<button type="button" class="rg-rapido-b rg-${K.r.t}${enDesc ? " on" : ""}" data-k="r" aria-pressed="${enDesc}">${ico(K.r.ic)}<span>${esc(enDesc ? T("En descanso") : T("Me hago un descanso"))}</span></button>` ;
-    $("rg-botones").innerHTML = ORDEN.filter(k => k !== "r").map(k => `<button type="button" class="rg-b rg-${K[k].t}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}">${ico(K[k].ic)}<span>${esc(T(K[k].n))}</span></button>`).join("");
+    // v353 (Lorena: «que esto tiene que ser como lo del inicio»): los mismos cuatro botones sobrios que en Inicio (clases .ar-rb de accion.css):
+    // Conducción, Otros trabajos, Disponibilidad y Descanso. Carga y Descarga siguen existiendo: una fila pequeña debajo, del mismo estilo.
+    const boton = (k, peq) => `<button type="button" class="ar-rb ar-rb-${K[k].t}${peq ? " rg-mas-b" : ""}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}"><span class="ar-rb-ic">${ico(K[k].ic)}</span><span class="ar-rb-n">${esc(T(K[k].n))}</span></button>`;
+    $("rg-botones").innerHTML = ["c", "o", "d", "r"].map(k => boton(k)).join("");
+    $("rg-rapido").innerHTML = ["ca", "de"].map(k => boton(k, true)).join("");
   }
   function reloj() {
     const now = Date.now(), u = st.log[st.log.length - 1];

@@ -2,6 +2,20 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "353",
+   "fecha": "2026-12-10",
+   "titulo": "Los botones del Registro, iguales que los de Inicio",
+   "cambios": [
+    {
+     "que": "En el «Registro de actividades» los botones de Conducción, Otros trabajos, Disponibilidad y Descanso se ven igual que en Inicio: mismo orden, colores, iconos y tamaño, en claro y oscuro.",
+     "ver": "registro"
+    },
+    {
+     "que": "El botón verde grande «Me hago un descanso» ahora es el botón «Descanso». Carga y Descarga siguen en el Registro, en una fila más pequeña debajo."
+    }
+   ]
+  },
+  {
    "v": "352",
    "fecha": "2026-12-10",
    "titulo": "Lluvia, nieve y niebla en la cabina de «Mi día»",

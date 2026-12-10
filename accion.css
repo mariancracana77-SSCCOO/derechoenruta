@@ -3022,3 +3022,11 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 .rg-dt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 4px; }
 .rg-dt input { display: block; width: 100%; min-width: 0; min-height: 44px; font: inherit; box-sizing: border-box; }
 .rg-a-edita .msg, .rg-edita .msg { margin: 6px 0 0; font-weight: 700; }
+
+/* v353 (Lorena: «que esto tiene que ser como lo del inicio»): en el Registro, los mismos botones .ar-rb que en Inicio; Carga y Descarga, una fila más pequeña debajo */
+#v-registro .rg-botones.ar-reg-bot { margin: 4px 0 10px; }
+#v-registro .rg-mas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; }
+#v-registro .rg-mas .ar-rb.rg-mas-b { min-height: 52px; flex-direction: row; gap: 8px; padding: 10px 8px; }
+#v-registro .rg-mas .ar-rb.rg-mas-b::before { display: none; }
+#v-registro .rg-mas .ar-rb.rg-mas-b .ar-rb-ic { margin-top: 0; }
+#v-registro .rg-mas .ar-rb.rg-mas-b .ar-rb-ic .icono { width: 22px; height: 22px; }

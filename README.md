@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 353
+- Registro de actividades (Lorena: «Que esto tiene que ser como lo del inicio» y antes «no solo en el inicio, también cambiarlos una vez le des a registro de actividad»): los botones de actividad del Registro son los mismos que los de Inicio (mismas clases .ar-rb: Conducción, Otros trabajos, Disponibilidad y Descanso, mismo orden, color, icono y tamaño, claro y oscuro). El botón verde grande «Me hago un descanso» pasa a ser el cuarto, «Descanso». Carga y Descarga siguen existiendo: una fila más pequeña debajo, del mismo estilo. No se quita ninguna función. Guía, «Me he perdido» y rumano al día. Prueba nueva: pruebas/registro-botones-como-inicio.cjs.
+
 ## Versión 352
 - Mi día / cabina (lo pidió Lorena: el interruptor «debajo» de la cabina, opción B; trabajo de Lorena-web): interruptor «Lluvia, nieve y niebla» debajo de la cabina, apagado al empezar (clave nueva y propia `ccoo-tiempo-efectos`, "1" encendido). Encendido, la cabina pinta en el parabrisas la lluvia, la niebla o la nieve que diga `window.CabinaTiempo` (evento «cabina-tiempo», de `tiempo-cabina.js`, sesión Foro); la tormenta se pinta como lluvia fuerte y con lluvia o nieve barre el limpiaparabrisas. Sin dato, sin permiso o apagado: escena normal, nunca un tiempo inventado. Las animaciones respetan «reducir movimiento» y `data-efectos="no"`. No toca otras claves del móvil. Guía (`guia.js`, `ro.js`, diapositiva «Inicio»).
 
