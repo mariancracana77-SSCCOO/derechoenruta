@@ -546,14 +546,27 @@
   }
   const pintaResumen = resumen($("rg-resumen"), () => st.log);
 
+  // v345: día y hora en dos campos (date + time): un solo «datetime-local» corta los minutos a 320 px con «Letra muy grande»
+  const aF = (t) => aLocalDT(t).slice(0, 10), aH = (t) => aLocalDT(t).slice(11, 16);
+  const campoDT = (cl, t, off) => `<span class="rg-dt"><input type="date" class="${cl}-d" value="${t == null ? "" : aF(t)}" ${off ? "disabled" : ""} aria-label="${esc(T("Día"))}"><input type="time" class="${cl}-h" value="${t == null ? "" : aH(t)}" ${off ? "disabled" : ""} aria-label="${esc(T("Hora"))}"></span>`;
+  const leeDT = (q, cl) => { const d = q.querySelector("." + cl + "-d"), h = q.querySelector("." + cl + "-h"); return d && h && d.value && h.value ? d.value + "T" + h.value : ""; };
+  let pintadaEdM = null; // el editor abierto no se repinta (volver a la app tras bloquear el móvil borraba lo escrito)
+  const aLocalDT = (t) => { const d = new Date(t - new Date(t).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); };
   let verLista = 40; // v289: «borrar lo que me dé la gana»: se pueden ver (y borrar) también los más antiguos, de 40 en 40
   function lista() {
+    const claveE = pide && pide.que === "edita" ? pide.i : null;
+    if (claveE != null && claveE === pintadaEdM && $("rg-lista").querySelector(".rg-edita")) return; // editor abierto: no se repinta (borraría lo que escribes)
+    pintadaEdM = claveE;
     const now = Date.now(), g = tramos(st.log, now), n = st.log.length;
     let h = "";
     for (let i = n - 1; i >= Math.max(0, n - verLista); i--) {
       const x = g[i], ultimo = i === n - 1;
-      h += `<li class="rg-fila"><span class="rg-fq">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b><small>${esc(dia(x.s))} · ${esc(hora(x.s))} → ${esc(ultimo ? T("ahora") : hora(x.e))}${x.m ? ` · <span class="rg-dudoso">${esc(T("hora corregida a mano"))}</span>` : ""}</small></span></span><span class="rg-fd">${esc(dur(x.e - x.s))}<button type="button" class="rg-x" data-borra="${i}" aria-label="${esc(T("Borrar este registro"))}">${ico("borrar")}</button></span>`;
-      if (pide && pide.que === "uno" && pide.i === i) {
+      h += `<li class="rg-fila"><span class="rg-fq">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b><small>${esc(dia(x.s))} · ${esc(hora(x.s))} → ${esc(ultimo ? T("ahora") : hora(x.e))}${x.m ? ` · <span class="rg-dudoso">${esc(T("hora corregida a mano"))}</span>` : ""}</small></span></span><span class="rg-fd">${esc(dur(x.e - x.s))}<button type="button" class="rg-x rg-xh" data-edita="${i}" aria-label="${esc(T("Cambiar las horas de este registro"))}">${ico("reloj")}</button><button type="button" class="rg-x" data-borra="${i}" aria-label="${esc(T("Borrar este registro"))}">${ico("borrar")}</button></span>`;
+      if (pide && pide.que === "edita" && pide.i === i) {
+        // v344 (Lorena: «a la hora de editar poner las horas y eso»): día y hora de inicio y de fin, con selector; se valida que no se pisen con lo de antes ni lo de después
+        const ult2 = i === n - 1, sig = ult2 ? null : st.log[i + 1];
+        h += `<div class="rg-pregunta rg-edita" role="group"><p><b>${esc(T("Cambiar las horas de este registro"))}</b></p><label class="rg-ed-et">${esc(T("Empezó"))} ${campoDT("rg-ed-ini", x.s, false)}</label><label class="rg-ed-et">${esc(T("Acabó"))} ${campoDT("rg-ed-fin", ult2 ? null : x.e, ult2)}</label>${ult2 ? `<small>${esc(T("Sigue en marcha: acaba cuando empiece otra actividad."))}</small>` : ""}<div class="rg-acc"><button type="button" class="btn" data-si-edita="${i}">${esc(T("Guardar"))}</button><button type="button" class="btn sec" data-no>${esc(T("No"))}</button></div><p class="msg" data-ed-msg aria-live="polite"></p></div>`;
+      } else if (pide && pide.que === "uno" && pide.i === i) {
         h += `<div class="rg-pregunta" role="alert"><p>${esc(T(i > 0 ? "¿Borrar este registro? Su tiempo pasa a la actividad de antes. Podrás deshacerlo." : "¿Borrar este registro? Podrás deshacerlo."))}</p><div class="rg-acc"><button type="button" class="btn rg-si" data-si-borra="${i}">${esc(T("Sí, borrar"))}</button><button type="button" class="btn sec" data-no>${esc(T("No"))}</button></div><p class="rg-ed-p"><label>${esc(T("O cambia la hora en que empezó:"))} <input type="time" class="rg-ed-h" value="${esc(hora(x.s))}"></label> <button type="button" class="btn sec" data-si-hora="${i}">${esc(T("Guardar la hora"))}</button></p><p class="msg" data-ed-msg aria-live="polite"></p></div>`;
       }
       h += "</li>";
@@ -641,6 +654,39 @@
   });
   $("rg-lista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-borra]"), si = e.target.closest("[data-si-borra]");
+    if (e.target.closest("[data-edita]")) { pide = { que: "edita", i: +e.target.closest("[data-edita]").dataset.edita }; lista(); const f = $("rg-lista").querySelector(".rg-ed-ini"); if (f) f.focus(); return; }
+    if (e.target.closest("[data-si-edita]")) {
+      const i = +e.target.closest("[data-si-edita]").dataset.siEdita, x = st.log[i], q = e.target.closest(".rg-pregunta"), m = q.querySelector("[data-ed-msg]"); if (!x) return;
+      const iniV = leeDT(q, "rg-ed-ini"), finV = leeDT(q, "rg-ed-fin"), finOff = !!q.querySelector(".rg-ed-fin-d").disabled, ahora = Date.now();
+      const ant = i > 0 ? st.log[i - 1] : null, sig = i < st.log.length - 1 ? st.log[i + 1] : null, sig2 = i < st.log.length - 2 ? st.log[i + 2] : null;
+      const cuandoT = (y) => dia(y.s) + " " + hora(y.s);
+      // Lo que no se toca no se cambia: el campo solo cuenta si su texto es distinto del que tenía al abrir (el selector redondea a minutos y la hora repetida del cambio horario es ambigua)
+      const iniCambia = iniV !== aLocalDT(x.s), finCambia = !!(sig && !finOff && finV !== aLocalDT(sig.s));
+      if (!iniCambia && !finCambia) { m.textContent = T("No has cambiado nada."); return; }
+      const t = iniCambia ? new Date(iniV).getTime() : x.s;
+      if (iniCambia) {
+        if (!Number.isFinite(t)) { m.textContent = T("Escribe el día y la hora de inicio."); return; }
+        if (t > ahora) { m.textContent = T("La hora no puede ser en el futuro."); return; }
+        if (ant && t <= ant.s) { m.textContent = T("Esa hora es anterior al inicio de la actividad de antes ({h}).", { h: cuandoT(ant) }); return; }
+        if (sig && !finCambia && t >= sig.s) { m.textContent = T("Esa hora es posterior al inicio de la siguiente actividad ({h}).", { h: cuandoT(sig) }); return; }
+      }
+      let te = null;
+      if (finCambia) {
+        te = new Date(finV).getTime();
+        if (!Number.isFinite(te)) { m.textContent = T("Escribe el día y la hora en que acabó."); return; }
+        if (te <= t) { m.textContent = T("La hora de fin tiene que ser después de la de inicio."); return; }
+        if (te > ahora) { m.textContent = T("La hora no puede ser en el futuro."); return; }
+        if (sig2 && te >= sig2.s) { m.textContent = T("La hora de fin se pisa con la actividad siguiente ({h}).", { h: cuandoT(sig2) }); return; }
+      }
+      const deX = x.s, deS = sig ? sig.s : null;
+      cambia("Cambiar las horas", () => { if (iniCambia) st.log[i] = { ...st.log[i], s: t, m: 1 }; if (te != null) st.log[i + 1] = { ...st.log[i + 1], s: te, m: 1 }; }); sincroniza();
+      // si con alguna de esas horas empezó la jornada de Mis descansos, allí también cambia (y «Deshacer» vuelve las dos)
+      const movs = []; if (iniCambia) movs.push([deX, t]); if (te != null) movs.push([deS, te]);
+      if (st.deshacer) { st.deshacer.horas = movs.map(([de, a]) => ({ de, a })); guarda(); }
+      movs.forEach(([de, a]) => { const det = { de, a }; dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: det }));
+        if (det.hecho) aviso(T("Hecho: {a}", { a: T("cambiar la hora") }), () => { $("rg-deshacer").click(); dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: a, a: de } })); }); });
+      dispatchEvent(new Event("dr-sincro")); return;
+    }
     if (si) {
       const i = +si.dataset.siBorra;
       cambia("borrar un registro", () => { st.copia = { log: st.log.map(x => ({ ...x })), cuando: Date.now() }; st.log.splice(i, 1); }); sincroniza();
@@ -669,7 +715,9 @@
   $("rg-parar-deshacer").addEventListener("click", () => $("rg-deshacer").click());
   $("rg-deshacer").addEventListener("click", () => {
     if (!st.deshacer) return;
+    const horasV = Array.isArray(st.deshacer.horas) ? st.deshacer.horas : [];
     st.log = st.deshacer.log; st.deshacer = (st.pila && st.pila.length) ? st.pila.pop() : null; pide = null;
+    horasV.forEach(h => { if (Number.isFinite(h.de) && Number.isFinite(h.a)) dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: h.a, a: h.de } })); }); // Mis descansos vuelve a la hora de antes
     guarda(); todo(); sincroniza(); dispatchEvent(new Event("dr-sincro")); // v315: Inicio se entera
     const ta = document.getElementById("rg-toast"); if (ta) ta.hidden = true;
   });

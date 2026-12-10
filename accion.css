@@ -3002,3 +3002,15 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 #v-registro .rg-jornada .ar-reg-jor .off, #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .6; filter: grayscale(1); box-shadow: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-registro .rg-jornada .ar-reg-jor .off, :root:not([data-theme="light"]) #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .65; } }
 :root[data-theme="dark"] #v-registro .rg-jornada .ar-reg-jor .off, :root[data-theme="dark"] #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .65; }
+/* v344 · editor de horas (Registro y lo apuntado solo): ocupa el ancho de la fila sin salirse a 320 px y sin el aspecto rojo de «borrar» */
+.rg-edita, .rg-a-edita { box-sizing: border-box; max-width: 100%; min-width: 0; border-color: var(--linea); background: var(--tarjeta); color: inherit; }
+.rg-edita *, .rg-a-edita * { box-sizing: border-box; max-width: 100%; }
+.rg-edita label, .rg-a-edita label { display: block; margin: 6px 0; font-weight: 700; }
+.rg-edita input[type="datetime-local"], .rg-a-edita input[type="datetime-local"] { display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: 4px; font: inherit; }
+.rg-edita .rg-acc, .rg-a-edita .rg-acc { flex-wrap: wrap; }
+.rg-fila .rg-xh { color: var(--texto, currentColor); }
+
+/* v345 · día y hora en dos campos, uno debajo del otro: caben enteros a 320 px con «Letra muy grande» */
+.rg-dt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 4px; }
+.rg-dt input { display: block; width: 100%; min-width: 0; min-height: 44px; font: inherit; box-sizing: border-box; }
+.rg-a-edita .msg, .rg-edita .msg { margin: 6px 0 0; font-weight: 700; }

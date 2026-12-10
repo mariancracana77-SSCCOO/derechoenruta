@@ -21,7 +21,11 @@
   const PARADO = ["r", "o", "d"];
   const ANDA = 10, QUIETO = 5, ANDA_MS = M, QUIETO_MS = 2 * M; // km/h y cuánto rato seguido
 
-  const nuevo = () => ({ v: 1, on: false, pausa: false, parado: "r", log: [], marcas: [] });
+  const nuevo = () => ({ v: 1, on: false, pausa: false, parado: "r", log: [], marcas: [], deshacer: null, pila: [] });
+  const PILA = 9;
+  const limpiaLog = (l) => (Array.isArray(l) ? l : []).filter(x => x && RC.K[x.k] && isFinite(x.s) && x.s > 0).map(x => ({ k: x.k, s: +x.s }));
+  // una «foto» para Deshacer: lo que había antes, lo que el GPS apuntó después (no se pierde) y, si hace falta, las marcas y si estaba encendido
+  const limpiaSnap = (g) => g && Array.isArray(g.log) ? { que: String(g.que || "").slice(0, 80), log: limpiaLog(g.log), despues: limpiaLog(g.despues), horas: (Array.isArray(g.horas) ? g.horas : []).filter(h => h && isFinite(h.de) && isFinite(h.a)).map(h => ({ de: +h.de, a: +h.a })), marcas: Array.isArray(g.marcas) ? g.marcas.filter(m => m && isFinite(m.t) && ["inicio", "fin", "descanso", "sigue"].includes(m.que)).slice(-200) : null, on: typeof g.on === "boolean" ? g.on : null, pausa: g.pausa === true } : null;
   function desde(g) {
     if (!g || typeof g !== "object") return null;
     const st = nuevo();
@@ -29,6 +33,8 @@
     st.pausa = st.on && g.pausa === true;
     st.parado = PARADO.includes(g.parado) ? g.parado : "r";
     st.log = (Array.isArray(g.log) ? g.log : []).filter(x => x && RC.K[x.k] && isFinite(x.s) && x.s > 0).map(x => ({ k: x.k, s: +x.s })).sort((a, b) => a.s - b.s);
+    // v340: lo último que se quitó o cambió a mano se guarda entero para poder recuperarlo («Deshacer»); nada se pierde
+    st.deshacer = limpiaSnap(g.deshacer); st.pila = (Array.isArray(g.pila) ? g.pila : []).map(limpiaSnap).filter(Boolean).slice(-PILA);
     st.marcas = (Array.isArray(g.marcas) ? g.marcas : []).filter(m => m && isFinite(m.t) && ["inicio", "fin", "descanso", "sigue"].includes(m.que)).slice(-200);
     return st;
   }
@@ -39,14 +45,16 @@
     if (window.RegistroCopia) window.RegistroCopia.guarda(KEY, t);
     try { localStorage.setItem(KEY, t); } catch (_) { msg(T("No se ha podido guardar en el móvil (¿memoria llena o modo privado?).")); }
   }
-  const msg = (t) => { $("rg-auto-msg").textContent = t; };
+  const msg = (t) => { $("rg-auto-msg").textContent = t; const e = document.querySelector("[data-a-msg]"); if (e) e.textContent = t; };
   const ult = () => st.log[st.log.length - 1] || null;
   // Apunta una actividad que empezó a las «s» (nunca antes de la última ya apuntada)
   function apunta(k, s) {
     const u = ult();
     if (u && u.k === k) return;
     s = Math.min(Date.now(), Math.max(s, u ? u.s + 1000 : s));
-    st.log.push({ k, s }); guarda(); avisaJornada();
+    st.log.push({ k, s });
+    [st.deshacer].concat(st.pila || []).forEach(sn => { if (sn) sn.despues = (sn.despues || []).concat([{ k, s }]); }); // lo nuevo del GPS no se pierde al deshacer
+    guarda(); avisaJornada();
   }
   // v306 (Lorena: «que todas las herramientas tengan conexión»): como el registro escrito (v305), si lo automático está
   // trabajando, Mis descansos empieza la jornada a la hora en que se encendió (solo si allí no hay ninguna en marcha).
@@ -132,13 +140,73 @@
   $("rg-auto-borra").addEventListener("click", () => { $("rg-auto-pide-borra").hidden = false; $("rg-auto-si-borra").focus(); });
   $("rg-auto-no-borra").addEventListener("click", () => { $("rg-auto-pide-borra").hidden = true; });
   $("rg-auto-si-borra").addEventListener("click", () => {
-    const on = st.on; st = nuevo(); st.on = false; guarda(); $("rg-auto-pide-borra").hidden = true;
+    const on = st.on, antes = st.log.map(y => ({ k: y.k, s: y.s })), viejaPila = (st.pila || []).concat(st.deshacer ? [st.deshacer] : []).slice(-PILA);
+    const foto = { que: "Borrar lo automático", log: antes, despues: [], horas: [], marcas: st.marcas.map(m => ({ ...m })), on: st.on, pausa: st.pausa };
+    st = nuevo(); st.on = false;
+    if (antes.length || foto.marcas.length) { st.deshacer = foto; st.pila = viejaPila; } // nada se pierde: «Deshacer» lo vuelve a traer todo (registro, marcas y si estaba encendido)
+    guarda(); $("rg-auto-pide-borra").hidden = true;
     if (on && window.RegistroRuta) window.RegistroRuta.sincroniza();
-    msg(T("Registro automático borrado. Lo escrito de arriba no se ha tocado.")); pinta();
+    msg(T("Registro automático borrado. Lo escrito de arriba no se ha tocado. Con «Deshacer» lo recuperas.")); pinta();
+  });
+
+  // ---------- v340: borrar o cambiar la hora de cada fila (todo lo automático se puede corregir a mano; nada se pierde: «Deshacer») ----------
+  function cambia(que, fn, horas) {
+    const foto = { que, log: st.log.map(x => ({ k: x.k, s: x.s })), despues: [], horas: horas || [], marcas: null, on: null, pausa: false };
+    fn();
+    if (st.deshacer) st.pila = (st.pila || []).concat([st.deshacer]).slice(-PILA);
+    st.deshacer = foto; editaI = null;
+    guarda(); pinta(); avisaJornada();
+    (horas || []).forEach(h => dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: h.de, a: h.a } }))); // Mis descansos sigue la hora si la jornada empezó ahí
+    if (window.RegistroRuta) window.RegistroRuta.sincroniza();
+    msg(T("Hecho. Si no querías, pulsa «Deshacer» (abajo)."));
+  }
+  $("rg-auto-lista").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.aBorra != null) { const i = +b.dataset.aBorra; if (st.log[i]) cambia("Quitar este registro", () => st.log.splice(i, 1)); return; }
+    if (b.dataset.aHora != null) { editaI = editaI === +b.dataset.aHora ? null : +b.dataset.aHora; pinta(); const inp = $("rg-auto-lista").querySelector(".rg-a-hora"); if (inp) inp.focus(); return; }
+    if (b.hasAttribute("data-a-cancela")) { editaI = null; pinta(); return; }
+    if (b.dataset.aGuarda != null) {
+      const i = +b.dataset.aGuarda, x = st.log[i], L = $("rg-auto-lista"), iniV = leeDT(L, "rg-a-ini"), finV = leeDT(L, "rg-a-fin"), finOff = !!(L.querySelector(".rg-a-fin-d") || { disabled: true }).disabled; if (!x || !L.querySelector(".rg-a-ini-d")) return;
+      const ant = st.log[i - 1], sig = st.log[i + 1], sig2 = st.log[i + 2], ahora = Date.now();
+      const iniCambia = iniV !== aLocal(x.s), finCambia = !!(sig && !finOff && finV !== aLocal(sig.s));
+      if (!iniCambia && !finCambia) { msg(T("No has cambiado nada.")); return; }
+      const t = iniCambia ? new Date(iniV).getTime() : x.s;
+      if (iniCambia) {
+        if (!Number.isFinite(t)) { msg(T("Escribe el día y la hora de inicio.")); return; }
+        if (t > ahora) { msg(T("La hora no puede ser en el futuro.")); return; }
+        if (ant && t <= ant.s) { msg(T("Esa hora es anterior al inicio de la actividad de antes ({h}).", { h: dia(ant.s) + " " + RC.hora(ant.s) })); return; }
+        if (sig && !finCambia && t >= sig.s) { msg(T("Esa hora es posterior al inicio de la siguiente actividad ({h}).", { h: dia(sig.s) + " " + RC.hora(sig.s) })); return; }
+      }
+      let te = null;
+      if (finCambia) {
+        te = new Date(finV).getTime();
+        if (!Number.isFinite(te)) { msg(T("Escribe el día y la hora en que acabó.")); return; }
+        if (te <= t) { msg(T("La hora de fin tiene que ser después de la de inicio.")); return; }
+        if (te > ahora) { msg(T("La hora no puede ser en el futuro.")); return; }
+        if (sig2 && te >= sig2.s) { msg(T("La hora de fin se pisa con la actividad siguiente ({h}).", { h: dia(sig2.s) + " " + RC.hora(sig2.s) })); return; }
+      }
+      const deX = x.s, deS = sig ? sig.s : null, movs = []; if (iniCambia) movs.push({ de: deX, a: t }); if (te != null) movs.push({ de: deS, a: te });
+      cambia("Cambiar las horas", () => { if (iniCambia) x.s = t; if (te != null) sig.s = te; }, movs);
+    }
+  });
+  $("rg-auto-deshacer").addEventListener("click", () => {
+    const g = st.deshacer; if (!g) return;
+    // vuelve lo que se quitó o cambió; lo que el GPS apuntó DESPUÉS (guardado en la foto) se conserva, sin duplicar ninguna fila
+    const vistos = new Set(); st.log = g.log.concat(g.despues || []).filter(y => { const c = y.k + "|" + y.s; if (vistos.has(c)) return false; vistos.add(c); return true; }).map(y => ({ k: y.k, s: y.s })).sort((p, q) => p.s - q.s);
+    if (g.marcas) st.marcas = g.marcas.map(m => ({ ...m }));
+    const apagar = g.on === true && !st.on; if (typeof g.on === "boolean") { st.on = g.on; st.pausa = g.on && g.pausa === true; }
+    (g.horas || []).forEach(h => dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: h.a, a: h.de } }))); // Mis descansos vuelve a la hora de antes
+    st.deshacer = (st.pila && st.pila.length) ? st.pila.pop() : null; editaI = null; guarda(); pinta(); avisaJornada();
+    if (window.RegistroRuta) window.RegistroRuta.sincroniza();
+    msg(T("Recuperado.") + (apagar ? " " + T("El registro automático vuelve a estar encendido.") : ""));
   });
 
   // ---------- Pantalla ----------
-  let pintaRes = null;
+  let pintaRes = null, editaI = null, pintadaEdita = null;
+  const aLocal = (t) => { const d = new Date(t - new Date(t).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); };
+  // día y hora en dos campos: un solo «datetime-local» corta los minutos a 320 px con «Letra muy grande»
+  const campoDT = (cl, t, off) => `<span class="rg-dt"><input type="date" class="${cl}-d" value="${t == null ? "" : aLocal(t).slice(0, 10)}" ${off ? "disabled" : ""} aria-label="${esc(T("Día"))}"><input type="time" class="${cl}-h" value="${t == null ? "" : aLocal(t).slice(11, 16)}" ${off ? "disabled" : ""} aria-label="${esc(T("Hora"))}"></span>`;
+  const leeDT = (q, cl) => { const d = q.querySelector("." + cl + "-d"), h = q.querySelector("." + cl + "-h"); return d && h && d.value && h.value ? d.value + "T" + h.value : ""; };
   function pinta() {
     const now = Date.now(), u = ult(), b = $("rg-auto-btn");
     b.setAttribute("aria-pressed", String(st.on));
@@ -146,8 +214,14 @@
     const d = $("rg-auto-desc"); d.hidden = !st.on; d.setAttribute("aria-pressed", String(st.pausa));
     d.querySelector("span").textContent = T(st.pausa ? "Seguir (acabar el descanso)" : "Descanso");
     $("rg-auto-parado").value = st.parado;
+    const vis = $("rg-auto-vis"); if (vis) vis.hidden = !st.log.length && !(st.deshacer && st.deshacer.log && st.deshacer.log.length); // v344: la lista de lo apuntado solo se ve (y se corrige) aunque el modo detallado siga escondido
     const caja = $("rg-auto"); caja.hidden = !st.on && !st.log.length;
-    if (caja.hidden) return;
+    if (caja.hidden) { // sin nada apuntado: la lista queda vacía, pero «Deshacer» sigue a la vista si acabas de quitar algo
+      const L0 = $("rg-auto-lista"); if (L0 && !L0.querySelector(".zc-pista")) L0.innerHTML = `<li class="zc-pista">${esc(T("Aún no hay nada apuntado."))}</li>`;
+      $("rg-auto-pasa").disabled = true; const d0 = $("rg-auto-deshacer"); d0.hidden = !(st.deshacer && st.deshacer.que);
+      if (!d0.hidden) d0.querySelector("span").textContent = T("Deshacer: {que}", { que: T(st.deshacer.que) });
+      return;
+    }
     const e = $("rg-auto-estado");
     if (!st.on) { e.textContent = T("Apagado. Lo de abajo es lo que se apuntó solo."); e.className = "rg-auto-estado"; }
     else if (st.pausa) { e.textContent = T("En descanso. La ruta está parada hasta que pulses «Seguir»."); e.className = "rg-auto-estado rg-wa"; }
@@ -166,10 +240,14 @@
     let h = "";
     for (let i = n - 1; i >= Math.max(0, n - 40); i--) {
       const x = g[i], abierta = st.on && i === n - 1;
-      h += `<li class="rg-fila"><span class="rg-fq">${ico(RC.K[x.k].ic)}<span><b>${esc(T(RC.K[x.k].n))}</b><small>${esc(dia(x.s))} · ${esc(RC.hora(x.s))} → ${esc(abierta ? T("ahora") : RC.hora(x.e))}</small></span></span><span class="rg-fd">${esc(RC.dur(x.e - x.s))}</span></li>`;
+      h += `<li class="rg-fila"><span class="rg-fq">${ico(RC.K[x.k].ic)}<span><b>${esc(T(RC.K[x.k].n))}</b><small>${esc(dia(x.s))} · ${esc(RC.hora(x.s))} → ${esc(abierta ? T("ahora") : RC.hora(x.e))}</small></span></span><span class="rg-fd">${esc(RC.dur(x.e - x.s))}<button type="button" class="rg-x rg-xh" data-a-hora="${i}" aria-label="${esc(T("Cambiar la hora de este registro"))}">${ico("reloj")}</button><button type="button" class="rg-x" data-a-borra="${i}" aria-label="${esc(T("Quitar este registro"))}">${ico("borrar")}</button></span>${editaI === i ? `<div class="rg-pregunta rg-a-edita" role="group"><p><b>${esc(T("Cambiar las horas de este registro"))}</b></p><label class="rg-a-et">${esc(T("Empezó"))} ${campoDT("rg-a-ini", x.s, false)}</label><label class="rg-a-et">${esc(T("Acabó"))} ${campoDT("rg-a-fin", abierta || i === n - 1 ? null : x.e, abierta || i === n - 1)}</label>${abierta || i === n - 1 ? `<small>${esc(T("Sigue en marcha: acaba cuando empiece otra actividad."))}</small>` : ""}<div class="rg-acc"><button type="button" class="btn" data-a-guarda="${i}">${esc(T("Guardar"))}</button><button type="button" class="btn sec" data-a-cancela>${esc(T("No"))}</button></div><p class="msg" data-a-msg role="status" aria-live="polite"></p></div>` : ""}</li>`;
     }
-    $("rg-auto-lista").innerHTML = h || `<li class="zc-pista">${esc(T("Aún no hay nada apuntado."))}</li>`;
+    const L = $("rg-auto-lista");
+    // mientras el editor de una fila está abierto no se repinta la lista (borraría lo que escribes); al abrir, cerrar o cambiar de fila sí
+    if (editaI == null || editaI !== pintadaEdita) { pintadaEdita = editaI; L.innerHTML = h || `<li class="zc-pista">${esc(T("Aún no hay nada apuntado."))}</li>`; }
     $("rg-auto-pasa").disabled = !st.log.length;
+    const de = $("rg-auto-deshacer"); de.hidden = !(st.deshacer && st.deshacer.que);
+    if (!de.hidden) de.querySelector("span").textContent = T("Deshacer: {que}", { que: T(st.deshacer.que) });
   }
   setInterval(() => { if (!document.hidden && $("v-registro") && $("v-registro").classList.contains("activa")) pinta(); }, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pinta(); });
@@ -179,7 +257,7 @@
     try { const g = desde(JSON.parse(texto == null ? localStorage.getItem(KEY) || "null" : texto)); if (g) { st = g; pinta(); if (window.RegistroRuta) window.RegistroRuta.sincroniza(); } } catch (_) { /* nada */ }
   }
   addEventListener("storage", (e) => { if (e.key === KEY) relee(e.newValue); });
-  window.RegistroAuto = { relee, estado: () => JSON.parse(JSON.stringify(st)), posicion };
+  window.RegistroAuto = { relee, estado: () => JSON.parse(JSON.stringify(st)), posicion, apunta: (k, s) => { apunta(k, s); pinta(); } };
   // Al abrir la web con el modo encendido, la ruta sigue grabando (ruta.js lo mira con «ccoo-registro-auto»)
   pinta();
   setTimeout(avisaJornada, 0);

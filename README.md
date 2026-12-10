@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 345
+- Registro de actividades (lo pidió Lorena: «lo que veas, puedas editarlo… a la hora de editar poner las horas»): cada fila de «Lo apuntado» tiene ahora un reloj para cambiar el día y la hora de inicio y de fin (con selector; avisa claro si se pisa con la actividad de antes o la siguiente, si el fin va antes del inicio o si es en el futuro) y su papelera aparte. Lo apuntado solo por el GPS ya se ve en el Registro («Lo apuntado solo (por el GPS)») y se corrige igual, con «Deshacer»; «Borrar lo automático» también se puede deshacer. Nada se borra sin poder recuperarlo: «Deshacer» del Registro automático es de varios niveles, conserva lo que el GPS apunte después, y «Borrar lo automático» vuelve con sus marcas; el «Deshacer» del Registro también devuelve la hora de Mis descansos; día y hora van en dos campos para que se lean enteros a 320 px; volver a la app con el editor abierto no borra lo escrito. Guía y rumano al día. Pruebas nuevas: `pruebas/registro-editar-horas.cjs` y `pruebas/registro-auto-corrige.cjs`.
+
 ## Versión 344
 - Registro de actividades (urgente, Lorena: «Finalizar jornada, JUNTO A INICIO»): en la tarjeta de Inicio y en el Registro, «Inicio de jornada» y «Finalizar jornada» salen siempre uno al lado del otro (mismo alto y ancho); el que no toca sale apagado, con una línea («Empieza la jornada primero» o «La jornada está en marcha»). Lo que hace cada botón no cambia. El botón se llama «Finalizar jornada» (antes «Terminar jornada») en toda la app, la guía y el rumano. Prueba ampliada: `pruebas/registro-inicio-jornada.cjs` (mide que están juntos).
 
