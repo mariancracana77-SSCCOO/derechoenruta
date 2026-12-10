@@ -137,7 +137,7 @@
         }
       }
       // v301: en rumano, lo de ro-mas.js va siempre (sin internet también) y manda sobre lo de Gemini
-      if (idi === "ro" && window.RO_MAS) { mapa = Object.assign({}, mapa, window.RO_MAS); if (msg.className === "msg err") { msg.textContent = ""; msg.className = "msg"; } }
+      if (window.TIENE_MANO && window.TIENE_MANO(idi) && window.MAS_MANO(idi)) { mapa = Object.assign({}, mapa, window.MAS_MANO(idi)); if (msg.className === "msg err") { msg.textContent = ""; msg.className = "msg"; } }
       if (mio !== turno || miIdioma() !== idi) return;
       quita(); MAPA = mapa; cargado = idi || "";
       if (!idi) vista.removeAttribute("dir");

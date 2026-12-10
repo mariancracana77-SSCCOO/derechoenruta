@@ -1117,7 +1117,7 @@
       if (!d.acts.length) continue;
       L.push({ fila: [{ t: fechaLarga(d0), x: 8, tam: 11, neg: true, color: ASFALTO }, (a > d0 || b < d1) ? { t: T("de {a} a {b}", { a: hora(d.a), b: d.b === d1 ? "24:00" : hora(d.b) }), x: 507, a: "r", tam: 9, color: GRIS } : null], alto: 20, fondo: CLARO, junto: 90 });
       L.push({ barra: d.acts.map(x => ({ a: (x.s - d0) / largo, b: (x.e - d0) / largo, h: ALTO[x.t] / 100, color: COLOR[x.t] })), alto: 34 }, ["", 2]);
-      L.push({ fila: [{ t: T("Inicio"), x: 8, tam: 8, color: GRIS }, { t: T("Fin"), x: 62, tam: 8, color: GRIS }, { t: T("Actividad"), x: 116, tam: 8, color: GRIS }, { t: T("Duración"), x: 507, a: "r", tam: 8, color: GRIS }], alto: 14 });
+      L.push({ fila: [{ t: T("Empieza"), x: 8, tam: 8, color: GRIS }, { t: T("Acaba"), x: 62, tam: 8, color: GRIS }, { t: T("Actividad"), x: 116, tam: 8, color: GRIS }, { t: T("Duración"), x: 507, a: "r", tam: 8, color: GRIS }], alto: 14 });
       d.acts.forEach(x => {
         const m = marcas(x), fin = x.abierta && !x.sigue ? T("ahora") : x.e === d1 ? "24:00" : hora(x.e);
         L.push({ fila: [{ t: hora(x.s), x: 8, tam: 10 }, { t: fin, x: 62, tam: 10 }, { t: T(K[x.k].n), x: 116, tam: 10, neg: true, color: COLOR[x.t] }, m.length ? { t: m.join(" · "), x: 220, tam: 8, color: x.m ? NARANJA : GRIS } : null, { t: dur(x.e - x.s), x: 507, a: "r", tam: 10, neg: true }], alto: 16, linea: RAYA });

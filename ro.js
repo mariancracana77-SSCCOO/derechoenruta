@@ -519,15 +519,27 @@
   ];
   const idioma = () => { try { return typeof miIdioma === "function" ? miIdioma() : ""; } catch (_) { return ""; } };
   const huecos = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s);
-  // Texto en rumano (sin mirar el idioma elegido); null si no está
-  const aRo = (s) => {
-    if (Object.prototype.hasOwnProperty.call(RO, s)) return RO[s];
-    // v301: el rumano de Descansos, Incentivos, Aparcar y Registro está en ro-mas.js (window.RO_MAS), también sin internet
-    const M = window.RO_MAS; if (M && Object.prototype.hasOwnProperty.call(M, s)) return M[s];
-    for (const [re, r] of PAT) if (re.test(s)) return s.replace(re, r);
+  // v361 (Lorena: «completos a mano» para inglés, alemán, portugués y serbio): el mismo mecanismo que el rumano sirve para cualquier idioma
+  // con diccionario propio y sin internet. Cada idioma se registra con window.registraIdiomaMano(codigo, { M: diccionario, MAS: () => diccionario2, PAT: [[regex, texto]], loc: "en-GB" }).
+  // El rumano se registra aquí; los demás, en su archivo (en.js…), que va después de ro-mas.js.
+  const DICC = {};
+  window.registraIdiomaMano = (cod, d) => { DICC[cod] = d; };
+  window.TIENE_MANO = (cod) => !!DICC[cod];
+  window.MAS_MANO = (cod) => (DICC[cod] && DICC[cod].MAS && DICC[cod].MAS()) || null;
+  window.LOC_MANO = (cod) => (DICC[cod] && DICC[cod].loc) || "es-ES";
+  registraRO();
+  function registraRO() { DICC.ro = { M: RO, MAS: () => window.RO_MAS, PAT, loc: "ro-RO" }; }
+  // Texto en el idioma elegido (cod) sin mirar nada más; null si no está
+  const aMano = (s, cod) => {
+    const D = DICC[cod || idioma()]; if (!D) return null;
+    if (Object.prototype.hasOwnProperty.call(D.M, s)) return D.M[s];
+    // v301: el diccionario de Descansos, Incentivos, Aparcar y Registro va en un segundo archivo (ro-mas.js → window.RO_MAS), también sin internet
+    const M = D.MAS && D.MAS(); if (M && Object.prototype.hasOwnProperty.call(M, s)) return M[s];
+    for (const [re, r] of D.PAT || []) if (re.test(s)) return s.replace(re, r);
     return null;
   };
-  window.RO_T = (s, v) => { if (idioma() !== "ro") return null; const t = aRo(s); return t == null ? null : huecos(t, v); };
+  const aRo = (s) => aMano(s, "ro");
+  window.RO_T = (s, v) => { if (!DICC[idioma()]) return null; const t = aMano(s); return t == null ? null : huecos(t, v); };
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
@@ -537,8 +549,8 @@
   const origAttr = new WeakMap();
   const norm = (t) => t.replace(/\s+/g, " ").trim();
   function aplica() {
-    const ro = idioma() === "ro";
-    if (!ro) { // volver al español
+    const act = !!DICC[idioma()];
+    if (!act) { // volver al español
       guardado.forEach((orig, n) => { if (n.nodeType === 3 && n.isConnected) n.nodeValue = orig; });
       guardado.clear();
       document.querySelectorAll("[data-ro-orig]").forEach(el => { try { const o = JSON.parse(el.dataset.roOrig); Object.keys(o).forEach(k => el.setAttribute(k, o[k])); } catch (_) {} el.removeAttribute("data-ro-orig"); });
@@ -552,12 +564,12 @@
           const par = n.parentNode && n.parentNode.nodeName;
           if (par === "SCRIPT" || par === "STYLE" || par === "OPTION") continue;
           const t = norm(n.nodeValue); if (!t) continue;
-          const r = aRo(t); if (r == null || r === t) continue;
+          const r = aMano(t); if (r == null || r === t) continue;
           if (!guardado.has(n)) guardado.set(n, n.nodeValue);
           n.nodeValue = n.nodeValue.replace(t, r);
         }
         raiz.querySelectorAll("[aria-label], [placeholder], [title]").forEach(el => {
-          const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aRo(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
+          const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
           if (Object.keys(o).length && !el.dataset.roOrig) el.dataset.roOrig = JSON.stringify(o);
         });
       }));
@@ -565,12 +577,12 @@
   }
   let obs = null, pendiente = 0;
   function observa() {
-    if (!obs || idioma() !== "ro") return;
+    if (!obs || !DICC[idioma()]) return;
     RAICES.forEach(sel => document.querySelectorAll(sel).forEach(r => obs.observe(r, { childList: true, subtree: true, characterData: true })));
   }
   function programa() { if (pendiente) return; pendiente = requestAnimationFrame(() => { pendiente = 0; aplica(); }); }
   if (typeof MutationObserver === "function") obs = new MutationObserver(programa);
-  addEventListener("mi-idioma", () => { obs && obs.disconnect(); aplica(); if (idioma() === "ro") { document.documentElement.setAttribute("lang", "ro"); observa(); } else document.documentElement.setAttribute("lang", "es"); });
+  addEventListener("mi-idioma", () => { obs && obs.disconnect(); aplica(); if (DICC[idioma()]) { document.documentElement.setAttribute("lang", idioma()); observa(); } else document.documentElement.setAttribute("lang", "es"); });
   addEventListener("hashchange", () => setTimeout(programa, 50));
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => { aplica(); observa(); }, 0)); else setTimeout(() => { aplica(); observa(); }, 0);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => { aplica(); observa(); if (DICC[idioma()]) document.documentElement.setAttribute("lang", idioma()); }, 0)); else setTimeout(() => { aplica(); observa(); if (DICC[idioma()]) document.documentElement.setAttribute("lang", idioma()); }, 0);
 })();

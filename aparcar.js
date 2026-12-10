@@ -1588,7 +1588,7 @@
       if (miIdioma() !== idi) return;
       MAPA_APC = data.textos; if (m) m.textContent = "";
       try { localStorage.setItem(CACHE, JSON.stringify({ idioma: idi, v: VERSION_WEB, t: Date.now(), mapa: MAPA_APC })); } catch (_) {}
-    } catch (_) { MAPA_APC = {}; ERR_TRAD_APC = idi === "ro" && window.RO_MAS ? "" : "La traducción no está disponible ahora mismo. Prueba más tarde."; if (m && ERR_TRAD_APC) { m.textContent = ERR_TRAD_APC; m.className = "msg err"; } }
+    } catch (_) { MAPA_APC = {}; ERR_TRAD_APC = window.TIENE_MANO && window.TIENE_MANO(idi) ? "" : "La traducción no está disponible ahora mismo. Prueba más tarde."; if (m && ERR_TRAD_APC) { m.textContent = ERR_TRAD_APC; m.className = "msg err"; } }
   }
   function pintaGuiaApc() {
     const caja = $("apc-guia-cuerpo"); if (!caja) return;

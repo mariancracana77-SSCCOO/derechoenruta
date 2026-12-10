@@ -314,7 +314,7 @@
     // la cifra «sube» hasta el total (solo al entrar en Inicio y si no se ha pedido reducir movimiento)
     cancelAnimationFrame(cuentaFrame);
     if (!document.body.classList.contains("ar-entra") || matchMedia("(prefers-reduced-motion: reduce)").matches || !(hasta > 0)) { el.textContent = texto; return; }
-    const t0 = performance.now(), dur = 900, fmt = (n) => n.toLocaleString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { style: "currency", currency: "EUR" });
+    const t0 = performance.now(), dur = 900, fmt = (n) => n.toLocaleString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { style: "currency", currency: "EUR" });
     const paso = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? fmt(hasta * e) : texto; if (k < 1) cuentaFrame = requestAnimationFrame(paso); };
     cuentaFrame = requestAnimationFrame(paso);
   }
@@ -326,7 +326,7 @@
         <span class="ar-cta pulso">${esc(tr("Apunta tu primer día"))}</span>`;
       return;
     }
-    const max = Math.max(1, ...g.dias.map(d => d.v)), loc = (typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES";
+    const max = Math.max(1, ...g.dias.map(d => d.v)), loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
     const nKm = (n) => Math.round(n).toLocaleString(loc);
     const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${d.v ? "" : " ar-sin"}" style="--h:${Math.max(.1, d.v / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span></i>`; }).join("");
     // los kilómetros de hoy, a la vista: una carretera con el camión; el camión avanza según los km (tope 800 km, solo para el dibujo)
@@ -358,7 +358,7 @@
   let cabPintada = false;
   function pintaMiDia() {
     const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
-    const ro = typeof miIdioma === "function" && miIdioma() === "ro", loc = ro ? "ro-RO" : "es-ES";
+    const loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
     const eu = (n) => n.toLocaleString(loc, { style: "currency", currency: "EUR" });
     // conducido en la jornada y lo último apuntado (Registro de actividades, también el automático si está encendido)
     let cond = 0, u = null, uMan = null; const RC = window.RegistroCuentas;
@@ -519,7 +519,7 @@
   function pintaInicio() {
     pintaDescEscena();
     try {
-      const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && miIdioma() === "ro") ? "ro-RO" : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
+      const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
       pintaDescanso(desc); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia();
