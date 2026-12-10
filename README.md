@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 349
+- Panel «Qué ha cambiado» (lo pidió el padre: ver lo que se ha ido cambiando; Lorena: «las últimas 10» y «Ver más»): novedades.json al día de la 311 a la 349 (una entrada por versión, con frases sencillas) y el panel enseña las 10 últimas con el botón «Ver más (N)» para el resto; cada versión nueva añade su entrada. Prueba nueva: pruebas/panel-novedades.cjs.
+
 ## Versión 348
 - Registro de actividades (lo pidió el padre: que el descanso se calcule solo y se vea en el Registro, también el semanal): mientras descansas, el Registro dice a qué hora llegas al descanso semanal reducido (24 h) y al normal (45 h), y cuando ya es semanal reducido, a qué hora pasa a normal. Solo suma 24 y 45 h al inicio del descanso; ninguna cuenta nueva. Guía y rumano al día. Prueba ampliada: `pruebas/registro-inicio-jornada.cjs`.
 

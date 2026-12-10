@@ -1,162 +1,527 @@
 {
-  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
-  "versiones": [
+ "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
+ "versiones": [
+  {
+   "v": "349",
+   "fecha": "2026-12-10",
+   "titulo": "«Qué ha cambiado» al día, con las últimas 10 y «Ver más»",
+   "cambios": [
     {
-      "v": 310,
-      "fecha": "2026-12-08",
-      "titulo": "«Mi día» es la cabina del camión",
-      "cambios": [
-        {
-          "que": "Arriba del Inicio, «Mi día» es ahora la cabina de un camión: por el parabrisas se ve lo que estás haciendo (conducir, cargar, la pausa o dormir) y la luz cambia con la hora del día."
-        },
-        {
-          "que": "En el salpicadero hay tres relojes: lo conducido, a qué hora toca descansar y lo ganado hoy. Al tocar cada uno vas a su herramienta. La pantallita de abajo dice si hoy es fiesta."
-        },
-        {
-          "que": "El modo oscuro parece el tablero de un camión de noche: cifras que brillan y botones como los del salpicadero."
-        }
-      ]
+     "que": "En el panel, «Qué ha cambiado» está al día hasta esta versión: las mejoras principales explicadas con palabras sencillas, la más reciente primero."
     },
     {
-      "v": 309,
-      "fecha": "2026-12-08",
-      "titulo": "Cada color del calendario quiere decir una cosa",
-      "cambios": [
-        {
-          "que": "En «Mi calendario» cada color significa siempre lo mismo: morado = fiesta (no se trabaja), petróleo = vacaciones y días libres, azul = hoy y tus recordatorios, rojo = sindicato, gris = solo informa.",
-          "por": "Lo pidió Lorena: que no esté todo de todos los colores."
-        },
-        {
-          "que": "Al cambiar de mes el calendario se desliza, y al tocar un día se nota que lo has pulsado.",
-          "por": "Para que se vea qué ha cambiado."
-        },
-        {
-          "que": "En el calendario el día de cada fiesta tiene su forma: un huevo en Pascua, un árbol en Navidad, una corona en Reyes, un corazón, una hoguera en San Juan… Y en Navidad la tarjeta del día lleva luces que parpadean.",
-          "por": "Lo pidió Lorena: los dibujos pequeños eran sosos."
-        },
-        {
-          "que": "Más herramientas tienen el título con la forma de su cosa: la calculadora, el reloj, la báscula, la emisora, la caja de herramientas, la agenda…",
-          "por": "Para reconocer cada herramienta de un vistazo."
-        }
-      ]
-    },
-    {
-      "v": 308,
-      "fecha": "2026-12-07",
-      "titulo": "Fiestas con dibujo en el calendario y contador sin robots",
-      "cambios": [
-        {
-          "que": "«Mi calendario» tiene todas las fiestas de España, cada una con su dibujo y su color: un huevo en Pascua, un árbol en Navidad, una corona en Reyes, un libro en Sant Jordi… Al tocar el día sale si es fiesta o si se trabaja.",
-          "ver": "micalendario"
-        },
-        {
-          "que": "«Normativa importante» sale abierta en «Más» para que la vean también quienes ya tenían la app.",
-          "ver": "mas"
-        },
-        {
-          "que": "En «Mi calendario», el día de hoy dice «HOY», «Ir a hoy» solo sale cuando estás en otro mes y «Lo que viene» va por meses, con los 8 primeros y un botón «Ver todo».",
-          "ver": "micalendario"
-        },
-        {
-          "que": "El contador de visitas del panel ya no cuenta robots ni programas: solo móviles de personas que tocan la pantalla."
-        }
-      ]
-    },
-    {
-      "v": 307,
-      "fecha": "2026-12-07",
-      "titulo": "Normativa importante, foro y avisos solo de la app",
-      "cambios": [
-        {
-          "que": "Nueva sección «Normativa importante» en «Más». Ahí sale lo que publiques desde el panel con «Publicar normativa»: cambios de normas que afectan a los conductores. Si marcas «Avisar», les llega al móvil.",
-          "ver": "normativa",
-          "despues": "novedades/307-normativa.png"
-        },
-        {
-          "que": "Nuevo «Foro de compañeros» dentro de «Entre compañeros». Los conductores preguntan y contestan sin dar su nombre. No se dejan poner teléfonos ni emails. Si algo está mal, lo puedes ocultar en el panel, en «Foro y mercadillo».",
-          "ver": "foro",
-          "despues": "novedades/307-foro.png"
-        },
-        {
-          "que": "Los avisos al móvil van separados: los que tienen Derecho en Ruta ya no reciben los comunicados del sindicato. Solo reciben los de Mis descansos y la normativa que tú publiques."
-        },
-        {
-          "que": "El camión de Inicio ya no sigue andando si se anula la jornada: sin jornada en Mis descansos sale parado (de día en la gasolinera, de noche durmiendo).",
-          "ver": "inicio",
-          "antes": "novedades/307-camion-antes.png",
-          "despues": "novedades/307-camion-despues.png"
-        },
-        {
-          "que": "En el dibujo del camión, la carga y la descarga ya son distintas: al cargar, la carretilla lleva el palé de la nave al camión; al descargar, lo saca del camión. Una flecha en el suelo dice hacia dónde va.",
-          "ver": "inicio"
-        },
-        {
-          "que": "En el panel, la página «Qué ha cambiado» (esta) para ver las mejoras de cada versión."
-        }
-      ]
-    },
-    {
-      "v": 306,
-      "fecha": "2026-12-07",
-      "titulo": "Las herramientas hablan entre ellas",
-      "cambios": [
-        {
-          "que": "Mis descansos enseña las pausas que se apuntan en el Registro y avisa si una de 3 horas o más vale para el descanso partido.",
-          "ver": "descansos"
-        },
-        {
-          "que": "Mis incentivos avisa de los festivos, las vacaciones y los días libres de «Mi calendario», con un botón para marcar el día como libre.",
-          "ver": "ganancias"
-        },
-        {
-          "que": "En Mis incentivos, los kilómetros que da la ruta del Registro ese día, con un botón para ponerlos.",
-          "ver": "ganancias"
-        },
-        {
-          "que": "Al mantener pulsado el icono de la app salen accesos directos a Incentivos, Descansos, Registro y Aparcar."
-        },
-        {
-          "que": "Se quitó de «Más» todo lo que era del sindicato (avisos, buzón, carpetas). En la web del sindicato sigue todo igual."
-        }
-      ]
-    },
-    {
-      "v": 305,
-      "fecha": "2026-12-07",
-      "titulo": "Registro y Mis descansos dicen lo mismo",
-      "cambios": [
-        {
-          "que": "Si el conductor toca «Conducción» en el Registro, la jornada empieza sola en Mis descansos. Al terminar la jornada, el Registro pasa a descanso.",
-          "ver": "registro"
-        },
-        {
-          "que": "Botón «Avisos» arriba a la derecha, con un punto naranja hasta que se activan."
-        },
-        {
-          "que": "Pantalla de entrada nueva con el camión de Calsina Carré."
-        }
-      ]
-    },
-    {
-      "v": 304,
-      "fecha": "2026-12-07",
-      "titulo": "Mi calendario más completo",
-      "cambios": [
-        {
-          "que": "En «Mi calendario» cada conductor apunta sus vacaciones y días libres fijos, y puede ver los festivos de otros países.",
-          "ver": "micalendario"
-        }
-      ]
-    },
-    {
-      "v": 303,
-      "fecha": "2026-12-07",
-      "titulo": "Panel nuevo para ti",
-      "cambios": [
-        {
-          "que": "Inicio del panel más sencillo, con «Pedir un cambio a Claude» grande arriba. Lo que pidas se hace y se publica solo, siempre con copia para poder volver atrás."
-        }
-      ]
+     "que": "Se ven las 10 últimas y, con «Ver más», salen las anteriores."
     }
-  ]
+   ]
+  },
+  {
+   "v": "348",
+   "fecha": "2026-12-10",
+   "titulo": "El Registro dice a qué hora llegas al descanso semanal",
+   "cambios": [
+    {
+     "que": "Mientras descansas, el Registro te dice a qué hora llegas a 24 h (descanso semanal reducido) y a 45 h (normal). Es solo sumar esas horas al principio del descanso."
+    }
+   ]
+  },
+  {
+   "v": "347",
+   "fecha": "2026-12-10",
+   "titulo": "PDF de un día o de varios días seguidos",
+   "cambios": [
+    {
+     "que": "En «Sacar en PDF» (Registro de actividades) puedes elegir «de qué día a qué día» (hasta 3 meses seguidos)."
+    },
+    {
+     "que": "El PDF trae un «Resumen por días»: una fila por día con cuándo empieza y acaba, conducción, otros trabajos, disponibilidad, descanso y países. Donde no hay nada pone «Sin datos» o «Sin apuntes»."
+    }
+   ]
+  },
+  {
+   "v": "346",
+   "fecha": "2026-12-10",
+   "titulo": "Arreglos al corregir horas en el Registro",
+   "cambios": [
+    {
+     "que": "«Deshacer» al cambiar una hora también devuelve «Mis descansos» a como estaba."
+    },
+    {
+     "que": "Al deshacer lo apuntado por el GPS no se pierden los puntos de la ruta que apunta el GPS. Y si pones una fecha muy antigua (más de dos meses), la app lo dice y no la guarda."
+    }
+   ]
+  },
+  {
+   "v": "345",
+   "fecha": "2026-12-10",
+   "titulo": "Corregir las horas exactas en el Registro",
+   "cambios": [
+    {
+     "que": "Cada fila de «Lo apuntado» tiene un reloj: cambias el día y la hora de inicio y de fin. Si se pisa con otra actividad, te avisa. Con la papelera la quitas."
+    },
+    {
+     "que": "Lo que apunta solo el GPS ahora se ve en el Registro («Lo apuntado solo (por el GPS)») y se corrige igual. «Deshacer» devuelve hasta 10 cambios, uno detrás de otro."
+    }
+   ]
+  },
+  {
+   "v": "344",
+   "fecha": "2026-12-10",
+   "titulo": "«Inicio de jornada» y «Finalizar jornada» juntos",
+   "cambios": [
+    {
+     "que": "En Inicio y en el Registro, los botones «Inicio de jornada» y «Finalizar jornada» están uno al lado del otro y del mismo tamaño. El que no toca aparece apagado y dice por qué."
+    }
+   ]
+  },
+  {
+   "v": "343",
+   "fecha": "2026-12-10",
+   "titulo": "Botones de jornada y descansos en el Registro",
+   "cambios": [
+    {
+     "que": "El Registro de actividades tiene «Inicio de jornada» y «Terminar jornada» (después se llamó «Finalizar jornada»), para llevarlo todo en un sitio."
+    },
+    {
+     "que": "El Registro enseña el descanso diario de 11 h o 9 h con la hora a la que lo cumples."
+    }
+   ]
+  },
+  {
+   "v": "342",
+   "fecha": "2026-12-10",
+   "titulo": "Puedes decir que un descanso no era semanal",
+   "cambios": [
+    {
+     "que": "Si la app calcula un descanso semanal que no era, pulsas «No era un descanso semanal». No se borra: queda en una lista aparte, con «Volver a contarlo» y «Deshacer».",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "341",
+   "fecha": "2026-12-10",
+   "titulo": "«Hoy voy con otro conductor» también con la jornada empezada",
+   "cambios": [
+    {
+     "que": "Ahora puedes marcarlo o quitarlo aunque la jornada ya esté abierta, dentro de «Cambiar la hora de inicio».",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "340",
+   "fecha": "2026-12-10",
+   "titulo": "País de inicio, país final y otros países",
+   "cambios": [
+    {
+     "que": "En el Registro de actividades sale a la vista «País de inicio y país final de hoy». Debajo puedes añadir o quitar «Otros países por los que paso».",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "338–339",
+   "fecha": "2026-12-10",
+   "titulo": "Escenas nuevas en la cabina de «Mi día»",
+   "cambios": [
+    {
+     "que": "Las escenas de fuera del parabrisas están rehechas (carga y descarga, café, descanso y casa) y cambian con la hora. En la de dormir, los remolques aparcados ya no parecen flotar."
+    }
+   ]
+  },
+  {
+   "v": "337",
+   "fecha": "2026-12-10",
+   "titulo": "«Sin datos» en descansos reducidos y jornadas de 10 h",
+   "cambios": [
+    {
+     "que": "Si no hay descanso semanal apuntado, o la semana está a medias, la app dice «Sin datos» en vez de «0 de 3» y no inventa cifras.",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "336",
+   "fecha": "2026-12-10",
+   "titulo": "El Registro ahora se llama Registro de actividades",
+   "cambios": [
+    {
+     "que": "Lo que antes se llamaba «Registro del conductor» es ahora «Registro de actividades» en toda la app. Los 4 símbolos de la cabina de «Mi día» llevan el color de su actividad (azul, ámbar, morado y verde).",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "335",
+   "fecha": "2026-12-10",
+   "titulo": "La cabina de «Mi día» enseña los 4 símbolos con su nombre",
+   "cambios": [
+    {
+     "que": "Salen Conducción, Otros trabajos, Disponibilidad y Descanso, y se enciende el de lo que haces. La pantallita dice «Estás…» y cuánto llevas."
+    }
+   ]
+  },
+  {
+   "v": "334",
+   "fecha": "2026-12-10",
+   "titulo": "El Registro avisa de lo que falta apuntar",
+   "cambios": [
+    {
+     "que": "«Dentro de los límites» solo sale con los datos completos. Si falta el último descanso o días de la semana, lo dice con un aviso ámbar, sin alarma.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "333",
+   "fecha": "2026-12-10",
+   "titulo": "El Inicio trae el Registro con aspecto de tacógrafo",
+   "cambios": [
+    {
+     "que": "La tarjeta «Mis descansos» del Inicio se cambia por una con pantallita, cinta del día y cuatro botones de actividad, más «Termino la jornada» y «Deshacer».",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "331–332",
+   "fecha": "2026-12-10",
+   "titulo": "La web en el navegador explica qué hace la app",
+   "cambios": [
+    {
+     "que": "Arriba del Inicio, solo en el navegador, hay una presentación con las herramientas, la privacidad y cómo empezar. El titular en el ordenador ahora es «Tus descansos, tus incentivos y tu ruta, claros y a mano»."
+    }
+   ]
+  },
+  {
+   "v": "330",
+   "fecha": "2026-12-10",
+   "titulo": "«Mi día» ya no dice «Conduciendo» sin motivo",
+   "cambios": [
+    {
+     "que": "Con la jornada en marcha pero sin actividad apuntada pone «Parado». en la pantallita de «Mi día», «Otros trabajos» se llama «Trabajando» y la hora de descansar sale con cualquier actividad."
+    }
+   ]
+  },
+  {
+   "v": "329",
+   "fecha": "2026-12-10",
+   "titulo": "El descanso semanal ya no se inventa",
+   "cambios": [
+    {
+     "que": "Sin descanso semanal conocido, Mis descansos dice «Sin datos» y te deja apuntarlo a mano. Tampoco manda aviso de ese descanso.",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "328",
+   "fecha": "2026-12-10",
+   "titulo": "Jornada olvidada: te pregunta a qué hora acabó",
+   "cambios": [
+    {
+     "que": "Si una jornada lleva abierta más de 30 horas, te pregunta la hora de fin o te deja anularla. Ya no sale «Te has pasado desde hace 59 h».",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "327",
+   "fecha": "2026-12-08",
+   "titulo": "La caja de Mis incentivos se ve bien en modo oscuro",
+   "cambios": [
+    {
+     "que": "La caja del día, la semana o el mes tiene el mismo diseño con colores oscuros.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
+   "v": "326",
+   "fecha": "2026-12-08",
+   "titulo": "Avisos del descanso diario a tiempo",
+   "cambios": [
+    {
+     "que": "El Registro avisa a las 12 h, a las 13 h (ya solo cabe el reducido de 9 h) y a las 15 h desde tu último descanso.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "325",
+   "fecha": "2026-12-08",
+   "titulo": "El Registro no dice «quedan» si no sabe",
+   "cambios": [
+    {
+     "que": "Si empezaste a apuntar a mitad de semana, pone «desde que apuntas» en vez de un «quedan» falso. «Conducción hoy» pasa a «Conducción de la jornada».",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "320–324",
+   "fecha": "2026-12-08",
+   "titulo": "Se probó «Librando / en casa» y se quitó",
+   "cambios": [
+    {
+     "que": "Un rato hubo en el Registro un botón «Librando / en casa». Se quitó: descansar, en ruta o en casa, es «Me hago un descanso». Lo que ya estaba apuntado se sigue viendo como descanso.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "323",
+   "fecha": "2026-12-08",
+   "titulo": "Sin hora inventada en el descanso diario",
+   "cambios": [
+    {
+     "que": "Si no hay descanso apuntado, el Registro dice «Sin datos» y no inventa la hora ni los avisos de 13 h y 15 h.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "321–322",
+   "fecha": "2026-12-08",
+   "titulo": "Mis incentivos con pestañas azules y caja del día",
+   "cambios": [
+    {
+     "que": "Las pestañas Día, Semana, Mes, Km y Ajustes van en una franja azul. El día, la semana o el mes que miras sale en una caja azul clara.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
+   "v": "319",
+   "fecha": "2026-12-08",
+   "titulo": "Registro y Mis descansos van de la mano",
+   "cambios": [
+    {
+     "que": "Si cambias en el Registro la hora con la que empezó la jornada, también cambia en Mis descansos. «No, paré a las…» cierra allí la jornada, y «Deshacer» devuelve las dos cosas.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "318",
+   "fecha": "2026-12-08",
+   "titulo": "La guía y la flecha de atrás, al día",
+   "cambios": [
+    {
+     "que": "«Me he perdido» y la guía explican lo nuevo. La flecha de arriba vuelve a la pantalla de la que venías."
+    }
+   ]
+  },
+  {
+   "v": "317",
+   "fecha": "2026-12-08",
+   "titulo": "«Deshacer» en Mis descansos",
+   "cambios": [
+    {
+     "que": "Al anular o terminar la jornada sale «Deshacer» durante 10 segundos.",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "316",
+   "fecha": "2026-12-08",
+   "titulo": "«¿Sigues con…?» si olvidas una actividad abierta",
+   "cambios": [
+    {
+     "que": "Si conduces más de 5 h, o cargas, esperas o trabajas más de 8 h seguidas, la app pregunta. «No, paré a las…» apunta el descanso a esa hora.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "315",
+   "fecha": "2026-12-08",
+   "titulo": "Registro con «Deshacer» y jornada en colores",
+   "cambios": [
+    {
+     "que": "Tras cada cambio sale «Deshacer» 10 segundos. Tu jornada se ve en colores y, al tocar uno, puedes borrarlo o cambiar la hora.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": "314",
+   "fecha": "2026-12-08",
+   "titulo": "Fuera las horas fantasma",
+   "cambios": [
+    {
+     "que": "Una actividad olvidada de más de 10 h ya no abre jornada sola. Anular la jornada en Mis descansos también limpia el Registro.",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
+   "v": "311–313",
+   "fecha": "2026-12-08",
+   "titulo": "La cabina de «Mi día» se ve mejor",
+   "cambios": [
+    {
+     "que": "Noche más oscura con faros, luces del pueblo, campo a los lados y el coche de frente que ya parece un coche. Relojes con aro metálico y volante con costura."
+    }
+   ]
+  },
+  {
+   "v": 310,
+   "fecha": "2026-12-08",
+   "titulo": "«Mi día» es la cabina del camión",
+   "cambios": [
+    {
+     "que": "Arriba del Inicio, «Mi día» es ahora la cabina de un camión: por el parabrisas se ve lo que estás haciendo (conducir, cargar, la pausa o dormir) y la luz cambia con la hora del día."
+    },
+    {
+     "que": "En el salpicadero hay tres relojes: lo conducido, a qué hora toca descansar y lo ganado hoy. Al tocar cada uno vas a su herramienta. La pantallita de abajo dice si hoy es fiesta."
+    },
+    {
+     "que": "El modo oscuro parece el tablero de un camión de noche: cifras que brillan y botones como los del salpicadero."
+    }
+   ]
+  },
+  {
+   "v": 309,
+   "fecha": "2026-12-08",
+   "titulo": "Cada color del calendario quiere decir una cosa",
+   "cambios": [
+    {
+     "que": "En «Mi calendario» cada color significa siempre lo mismo: morado = fiesta (no se trabaja), petróleo = vacaciones y días libres, azul = hoy y tus recordatorios, rojo = sindicato, gris = solo informa.",
+     "por": "Lo pidió Lorena: que no esté todo de todos los colores."
+    },
+    {
+     "que": "Al cambiar de mes el calendario se desliza, y al tocar un día se nota que lo has pulsado.",
+     "por": "Para que se vea qué ha cambiado."
+    },
+    {
+     "que": "En el calendario el día de cada fiesta tiene su forma: un huevo en Pascua, un árbol en Navidad, una corona en Reyes, un corazón, una hoguera en San Juan… Y en Navidad la tarjeta del día lleva luces que parpadean.",
+     "por": "Lo pidió Lorena: los dibujos pequeños eran sosos."
+    },
+    {
+     "que": "Más herramientas tienen el título con la forma de su cosa: la calculadora, el reloj, la báscula, la emisora, la caja de herramientas, la agenda…",
+     "por": "Para reconocer cada herramienta de un vistazo."
+    }
+   ]
+  },
+  {
+   "v": 308,
+   "fecha": "2026-12-07",
+   "titulo": "Fiestas con dibujo en el calendario y contador sin robots",
+   "cambios": [
+    {
+     "que": "«Mi calendario» tiene todas las fiestas de España, cada una con su dibujo y su color: un huevo en Pascua, un árbol en Navidad, una corona en Reyes, un libro en Sant Jordi… Al tocar el día sale si es fiesta o si se trabaja.",
+     "ver": "micalendario"
+    },
+    {
+     "que": "«Normativa importante» sale abierta en «Más» para que la vean también quienes ya tenían la app.",
+     "ver": "mas"
+    },
+    {
+     "que": "En «Mi calendario», el día de hoy dice «HOY», «Ir a hoy» solo sale cuando estás en otro mes y «Lo que viene» va por meses, con los 8 primeros y un botón «Ver todo».",
+     "ver": "micalendario"
+    },
+    {
+     "que": "El contador de visitas del panel ya no cuenta robots ni programas: solo móviles de personas que tocan la pantalla."
+    }
+   ]
+  },
+  {
+   "v": 307,
+   "fecha": "2026-12-07",
+   "titulo": "Normativa importante, foro y avisos solo de la app",
+   "cambios": [
+    {
+     "que": "Nueva sección «Normativa importante» en «Más». Ahí sale lo que publiques desde el panel con «Publicar normativa»: cambios de normas que afectan a los conductores. Si marcas «Avisar», les llega al móvil.",
+     "ver": "normativa",
+     "despues": "novedades/307-normativa.png"
+    },
+    {
+     "que": "Nuevo «Foro de compañeros» dentro de «Entre compañeros». Los conductores preguntan y contestan sin dar su nombre. No se dejan poner teléfonos ni emails. Si algo está mal, lo puedes ocultar en el panel, en «Foro y mercadillo».",
+     "ver": "foro",
+     "despues": "novedades/307-foro.png"
+    },
+    {
+     "que": "Los avisos al móvil van separados: los que tienen Derecho en Ruta ya no reciben los comunicados del sindicato. Solo reciben los de Mis descansos y la normativa que tú publiques."
+    },
+    {
+     "que": "El camión de Inicio ya no sigue andando si se anula la jornada: sin jornada en Mis descansos sale parado (de día en la gasolinera, de noche durmiendo).",
+     "ver": "inicio",
+     "antes": "novedades/307-camion-antes.png",
+     "despues": "novedades/307-camion-despues.png"
+    },
+    {
+     "que": "En el dibujo del camión, la carga y la descarga ya son distintas: al cargar, la carretilla lleva el palé de la nave al camión; al descargar, lo saca del camión. Una flecha en el suelo dice hacia dónde va.",
+     "ver": "inicio"
+    },
+    {
+     "que": "En el panel, la página «Qué ha cambiado» (esta) para ver las mejoras de cada versión."
+    }
+   ]
+  },
+  {
+   "v": 306,
+   "fecha": "2026-12-07",
+   "titulo": "Las herramientas hablan entre ellas",
+   "cambios": [
+    {
+     "que": "Mis descansos enseña las pausas que se apuntan en el Registro y avisa si una de 3 horas o más vale para el descanso partido.",
+     "ver": "descansos"
+    },
+    {
+     "que": "Mis incentivos avisa de los festivos, las vacaciones y los días libres de «Mi calendario», con un botón para marcar el día como libre.",
+     "ver": "ganancias"
+    },
+    {
+     "que": "En Mis incentivos, los kilómetros que da la ruta del Registro ese día, con un botón para ponerlos.",
+     "ver": "ganancias"
+    },
+    {
+     "que": "Al mantener pulsado el icono de la app salen accesos directos a Incentivos, Descansos, Registro y Aparcar."
+    },
+    {
+     "que": "Se quitó de «Más» todo lo que era del sindicato (avisos, buzón, carpetas). En la web del sindicato sigue todo igual."
+    }
+   ]
+  },
+  {
+   "v": 305,
+   "fecha": "2026-12-07",
+   "titulo": "Registro y Mis descansos dicen lo mismo",
+   "cambios": [
+    {
+     "que": "Si el conductor toca «Conducción» en el Registro, la jornada empieza sola en Mis descansos. Al terminar la jornada, el Registro pasa a descanso.",
+     "ver": "registro"
+    },
+    {
+     "que": "Botón «Avisos» arriba a la derecha, con un punto naranja hasta que se activan."
+    },
+    {
+     "que": "Pantalla de entrada nueva con el camión de Calsina Carré."
+    }
+   ]
+  },
+  {
+   "v": 304,
+   "fecha": "2026-12-07",
+   "titulo": "Mi calendario más completo",
+   "cambios": [
+    {
+     "que": "En «Mi calendario» cada conductor apunta sus vacaciones y días libres fijos, y puede ver los festivos de otros países.",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
+   "v": 303,
+   "fecha": "2026-12-07",
+   "titulo": "Panel nuevo para ti",
+   "cambios": [
+    {
+     "que": "Inicio del panel más sencillo, con «Pedir un cambio a Claude» grande arriba. Lo que pidas se hace y se publica solo, siempre con copia para poder volver atrás."
+    }
+   ]
+  }
+ ]
 }

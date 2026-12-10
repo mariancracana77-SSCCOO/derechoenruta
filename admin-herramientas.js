@@ -1043,7 +1043,14 @@ async function pintaNovedades() {
   const foto = (u, t) => /^novedades\/[\w.-]+\.(png|jpg|webp)$/.test(u || "") ? `<figure class="nov-foto"><figcaption>${esc(t)}</figcaption><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(t)}" loading="lazy"></a></figure>` : "";
   const fecha = (f) => { try { return new Date(f + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); } catch (_) { return f; } };
   const vs = Array.isArray(d && d.versiones) ? d.versiones : [];
-  z.innerHTML = vs.map((v, i) => `<details class="panel nov-v"${i === 0 ? " open" : ""}><summary><b>Versión ${esc(String(v.v))}: ${esc(v.titulo || "")}</b><small class="fecha-txt">${esc(fecha(v.fecha))}</small></summary>
+  // v349 (Lorena: «las últimas 10»): por defecto las 10 últimas (la más reciente primero) y «Ver más» para el resto; no se borra nada
+  const POR = 10; let ver = POR;
+  const pinta = () => { const abiertas = [...z.querySelectorAll("details.nov-v")].map(x => x.open); z.innerHTML = vs.slice(0, ver).map((v, i) => `<details class="panel nov-v"${i === 0 ? " open" : ""}><summary><b>${esc(v.titulo || "")}</b><small class="fecha-txt">${esc(fecha(v.fecha))} · versión ${esc(String(v.v))}</small></summary>
     <ol class="nov-cambios">${(v.cambios || []).map(c => `<li><p>${esc(c.que || "")}</p>${/^[a-z-]+$/.test(c.ver || "") ? `<a class="btn sec peq" href="index.html#${esc(c.ver)}" target="_blank" rel="noopener">${icono("der", "p")}Verlo en la app</a>` : ""}
       ${c.antes || c.despues ? `<div class="nov-fotos">${foto(c.antes, "Antes")}${foto(c.despues, c.antes ? "Después" : "Así se ve")}</div>` : ""}</li>`).join("")}</ol></details>`).join("") || `<div class="panel vacio">Todavía no hay nada apuntado.</div>`;
+    if (vs.length > ver) z.insertAdjacentHTML("beforeend", `<button type="button" class="btn sec" id="nov-mas">Ver más (${vs.length - ver})</button>`);
+    if (abiertas.length) z.querySelectorAll("details.nov-v").forEach((x, i) => { if (i < abiertas.length) x.open = abiertas[i]; }); // «Ver más» no cierra lo que ya tenías abierto
+    const m = $("nov-mas"); if (m) m.onclick = () => { ver += POR; pinta(); };
+  };
+  pinta();
 }
