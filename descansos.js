@@ -236,7 +236,8 @@
     const red = {};
     js.forEach(j => { if (j.clase !== "reducido") return; const k = periodo(j.ini); red[k] = (red[k] || 0) + 1; if (red[k] > 3) j.demasiados = true; });
     const reducidosAhora = red[periodo(Date.now())] || 0;
-    return { js, reducidosAhora };
+    // v336: sin ningún descanso semanal apuntado no se sabe desde cuándo se cuentan los reducidos: «Sin datos», nunca un número inventado
+    return { js, reducidosAhora, sinSemanal: !c.validos.length };
   }
 
   // ---------- Avisos al móvil ----------
@@ -352,7 +353,8 @@
   }
   function pintaHoy(dd) {
     const h = DATOS.hoy, ahora = Date.now(), quedanRed = Math.max(0, 3 - dd.reducidosAhora);
-    const red = `<p class="desc-red"><span class="desc-puntos">${[0, 1, 2].map(i => `<i class="${i < dd.reducidosAhora ? "usado" : ""}"></i>`).join("")}</span>${esc(T("Descansos diarios reducidos usados: {n} de 3 (hasta el próximo descanso semanal).", { n: Math.min(3, dd.reducidosAhora) }))}</p>`;
+    const sinRed = dd.sinSemanal && dd.reducidosAhora < 3;
+    const red = `<p class="desc-red"><span class="desc-puntos">${[0, 1, 2].map(i => `<i class="${!sinRed && i < dd.reducidosAhora ? "usado" : ""}"></i>`).join("")}</span>${esc(sinRed ? T("Descansos diarios reducidos usados: sin datos (apunta tu último descanso semanal).") : T("Descansos diarios reducidos usados: {n} de 3 (hasta el próximo descanso semanal).", { n: Math.min(3, dd.reducidosAhora) }))}</p>`;
     if (!h) {
       // v288 («es un lío», dijo el padre): una sola cosa grande (lo que llevas descansando, o el botón de empezar) y lo demás plegado
       const ult = dd.js[dd.js.length - 1], desc = ult && ult.enCurso && !ult.semanal ? ult : null, llevas = desc ? ahora - desc.fin : 0;
@@ -386,14 +388,14 @@
     const l11 = h.ini + 13 * H, l9 = h.ini + 15 * H, l30 = h.ini + 21 * H;
     const lim = h.doble ? [`<li>${TH("Tu descanso diario de **9 h** tiene que empezar antes de las **{hora}** (doble tripulación: 9 h dentro de 30 h).", { hora: fmt(l30) })}</li>`]
       : [`<li>${TH("Descanso normal de **11 h**: empieza antes de las **{hora}**.", { hora: fmt(l11) })}</li>`,
-        quedanRed ? `<li>${TH("O reducido de **9 h**: antes de las **{hora}** (te quedan {n} de 3 hasta el próximo descanso semanal).", { hora: fmt(l9), n: quedanRed })}</li>` : `<li>${esc(T("Ya has usado los 3 descansos reducidos: hasta el próximo semanal tienen que ser de 11 h."))}</li>`,
+        quedanRed ? `<li>${dd.sinSemanal && dd.reducidosAhora < 3 ? TH("O reducido de **9 h**: antes de las **{hora}** (no sé cuántos reducidos te quedan: apunta tu último descanso semanal).", { hora: fmt(l9) }) : TH("O reducido de **9 h**: antes de las **{hora}** (te quedan {n} de 3 hasta el próximo descanso semanal).", { hora: fmt(l9), n: quedanRed })}</li>` : `<li>${esc(T("Ya has usado los 3 descansos reducidos: hasta el próximo semanal tienen que ser de 11 h."))}</li>`,
         `<li>${TH("O partido: una parada de **3 h** durante la jornada y **9 h** al final, antes de las **{hora}**.", { hora: fmt(l9) })}</li>`];
     const limActual = h.doble ? l30 : l11, tarde = ahora > (h.doble ? l30 : l9), queda = limActual - ahora;
     // v143 (petición n.º 14 del padre, propuesta C «Línea del día»): «Te quedan» en grande y una línea desde que empezó hasta la hora límite
     const conRed = !h.doble && quedanRed > 0, ult = h.doble ? l30 : conRed ? l9 : l11;
     const tramos = h.doble ? [[l30, "ok"]] : conRed ? [[l11, "ok"], [l9, "red"]] : [[l11, "ok"]];
     const chips = h.doble ? [["ok", T("Doble tripulación, 9 h: para antes de las {hora}", { hora: hora(l30) })]]
-      : [["ok", T("Normal, 11 h: para antes de las {hora}", { hora: hora(l11) })], conRed ? ["red", T("Reducido, 9 h: antes de las {hora} (te quedan {n} de 3)", { hora: hora(l9), n: quedanRed })] : ["no", T("Reducido de 9 h: ya has usado los 3")]];
+      : [["ok", T("Normal, 11 h: para antes de las {hora}", { hora: hora(l11) })], conRed ? ["red", dd.sinSemanal && dd.reducidosAhora < 3 ? T("Reducido, 9 h: antes de las {hora} (sin datos de cuántos te quedan)", { hora: hora(l9) }) : T("Reducido, 9 h: antes de las {hora} (te quedan {n} de 3)", { hora: hora(l9), n: quedanRed })] : ["no", T("Reducido de 9 h: ya has usado los 3")]];
     $("desc-hoy").innerHTML = `<h2 class="desc-tit">${icono("reloj", "p")}${esc(T("Descanso diario"))}</h2>
       ${(() => { // pasado el de 11 h pero aún a tiempo del reducido: cuenta hasta el de 9 h (en naranja)
         if (!h.doble && conRed && ahora > l11 && ahora <= l9) return relojGrande(l9 - ahora, T("Ya solo te queda el reducido de 9 h: para antes de las {hora}", { hora: hora(l9) }), Infinity);
@@ -486,7 +488,7 @@
     const leyenda = [["previo", T("Descanso")], ["hecho", T("Jornada hecha")], [queda < 0 ? "tarde" : "queda", queda < 0 ? T("Te has pasado") : T("Te queda")], ["previsto", T("Descanso previsto")]];
     const carta = queda < 0 ? [T("Te has pasado de hora"), T("Para y descansa en cuanto puedas."), T("Cuando termines, apunta la jornada para ver cómo queda.")]
       : h.doble ? [T("Con doble tripulación"), T("Descanso de 9 h: empieza antes de las {hora}", { hora: hora(l30) }), T("Con dos conductores valen 9 h dentro de las 30 h.")]
-      : conRed ? [T("Reducido, si lo necesitas"), T("Empieza antes de las {hora}", { hora: hora(l9) }), quedanRed === 1 ? T("Te queda 1 reducido hasta el próximo descanso semanal.") : T("Te quedan {n} reducidos hasta el próximo descanso semanal.", { n: quedanRed })]
+      : conRed ? [T("Reducido, si lo necesitas"), T("Empieza antes de las {hora}", { hora: hora(l9) }), dd.sinSemanal && dd.reducidosAhora < 3 ? T("No sé cuántos reducidos te quedan: apunta tu último descanso semanal.") : quedanRed === 1 ? T("Te queda 1 reducido hasta el próximo descanso semanal.") : T("Te quedan {n} reducidos hasta el próximo descanso semanal.", { n: quedanRed })]
       : [T("Sin reducidos"), T("Ya has usado los 3."), T("Hasta el próximo descanso semanal, el descanso tiene que ser de 11 h.")];
     const A = DATOS.aviso, avisoHora = +A.diario > 0 && DATOS.ver.diario ? hora(lim - A.diario * H) : "";
     const previo = document.activeElement;
@@ -860,7 +862,7 @@
     // Total de la semana
     const deSemana = dd.js.filter(j => j.ini >= lun && j.ini < masDias(lun, 7));
     const trab = deSemana.reduce((t, j) => t + (j.fin - j.ini) / H, 0);
-    const red = lun === lunes(hoy) ? T("{n} reducidos libres", { n: Math.max(0, 3 - dd.reducidosAhora) }) : T("{n} reducidos", { n: deSemana.filter(j => j.clase === "reducido").length });
+    const red = lun === lunes(hoy) ? (dd.sinSemanal && dd.reducidosAhora < 3 ? T("reducidos: sin datos") : T("{n} reducidos libres", { n: Math.max(0, 3 - dd.reducidosAhora) })) : T("{n} reducidos", { n: deSemana.filter(j => j.clase === "reducido").length });
     h += `<p class="dsd-total"><span>${esc(T("Esta semana"))}</span><span><b><bdi>${esc(hc(trab))}</bdi></b> · ${esc(red)}</span></p>
       <p class="dsd-leyenda"><span><i class="dsd-p v"></i>${esc(T("normal"))}</span><span><i class="dsd-p a"></i>${esc(T("reducido"))}</span><span><i class="dsd-p r"></i>${esc(T("no llega"))}</span><span><i class="dsd-p p"></i>${esc(T("descansando"))}</span></p>`;
     caja.innerHTML = h;

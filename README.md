@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 337
+- Mis descansos y Registro (lo pidió Lorena: «todo lo automático se puede corregir»; solo texto, sin cuentas nuevas, nada se borra): si no hay ningún descanso semanal apuntado, «Descansos diarios reducidos» (Registro y Mis descansos) dice «Sin datos» y pide apuntar el último descanso semanal, en vez de «0 de 3» y «te quedan 3»; si la semana está a medias, «Jornadas de 10 h esta semana» dice «Sin datos». Con datos completos todo sigue igual. Guía y rumano al día. Además, restos del nombre antiguo que quedaban en 6 idiomas (aviso «Ya tienes datos en este móvil», banda del PDF en rumano). Prueba nueva: `pruebas/sin-datos-reducidos.cjs` (falla con el código anterior).
+
 ## Versión 336
 - Tacógrafo (orden de Lorena y su padre): los 4 símbolos de la cabina de Mi día (Conducción, Otros trabajos, Disponibilidad, Descanso) ya llevan el color de su actividad, el mismo que los botones del Registro (azul, ámbar, morado, verde); el activo se enciende. Y «Registro del conductor» pasa a llamarse «Registro de actividades» en toda la app, la guía y el rumano. No cambia ningún dato guardado ni clave del móvil.
 

@@ -29,5 +29,6 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     ok(errs.length === 0, "sin errores de JavaScript " + errs.join("|"));
     await ctx.close();
   }
+  { const arch = ["mudanza.js", "ro-mas.js", "ro.js", "perdido.js", "guia.js", "registro.js", "index.html", "manifest.json"]; const mal2 = arch.filter(f => /Registrul șoferului|Înregistrarea șoferului|سجل السائق|Registre du conducteur|Registo do condutor|Fahrerprotokoll|Driver log|Registro del conductor/.test(fs.readFileSync(__dirname + "/../" + f, "utf8").replace(/\/\/[^\n]*/g, ""))); ok(mal2.length === 0, "ningún texto con el nombre antiguo del Registro en ningún idioma " + mal2.join(",")); }
   await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN"); process.exit(mal ? 1 : 0);
 })();

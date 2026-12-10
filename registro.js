@@ -464,7 +464,7 @@
       + fila(T("En la jornada"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope) + (c.ampliadas < 2 && c.jd <= 9 * H ? " · " + T("hasta 10 h si te quedan jornadas de 10 h") : ""), c.jd > c.tope)
       + fila(T("Esta semana (desde el lunes)"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H)
       + fila(T("Esta semana y la anterior"), dur(c.dos), "90:00", quedaSem(c.dos, 90 * H, c.dosCompletas), c.dos > 90 * H)
-      + fila(T("Jornadas de 10 h esta semana"), String(c.ampliadas), "2", c.ampliadas >= 2 ? T("ya no quedan: hoy, 9 h como mucho") : c.semCompleta ? T("quedan {n}", { n: 2 - c.ampliadas }) : desdeQue, c.ampliadas > 2)
+      + fila(T("Jornadas de 10 h esta semana"), !c.semCompleta && c.ampliadas < 2 ? T("Sin datos") : String(c.ampliadas), "2", c.ampliadas >= 2 ? T("ya no quedan: hoy, 9 h como mucho") : c.semCompleta ? T("quedan {n}", { n: 2 - c.ampliadas }) : desdeQue, c.ampliadas > 2)
       + `</div></section>`;
     const dd = c.diario;
     h += `<section class="rg-grupo rg-gr"><h3>${ico("cama")}${esc(T("Descansos"))}</h3><div class="rg-filas">`;
@@ -484,7 +484,7 @@
         : fila(T("Desde el último descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"))
           + fila(T("Empieza el descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"));
     }
-    h += fila(T("Descansos diarios reducidos"), String(c.reducidos), "3", T("desde el último descanso semanal"), c.reducidos > 3);
+    h += fila(T("Descansos diarios reducidos"), !c.semanal && c.reducidos < 3 ? T("Sin datos") : String(c.reducidos), "3", !c.semanal && c.reducidos < 3 ? T("Apunta tu último descanso semanal") : T("desde el último descanso semanal"), c.reducidos > 3);
     if (c.semanal) {
       const s = c.semanal, d = s.e - s.s;
       h += fila(s.abierta ? T("Descanso semanal (ahora)") : T("Último descanso semanal"), dur(d), "", (s.reducido ? T("reducido (menos de 45 h)") + " · " : "") + T("del {a} al {b}", { a: dia(s.s) + " " + hora(s.s), b: s.abierta ? T("ahora") : dia(s.e) + " " + hora(s.e) }));
@@ -964,8 +964,8 @@
       B(T("Situación ahora"));
       par(["Conducción seguida", dur(c.cont) + " / 4:30", col(c.cont, 4.5 * H)], ["Conducción de la jornada", dur(c.jd) + " / " + c.tope / H + ":00", col(c.jd, c.tope)]);
       par(["Conducción esta semana", dur(c.wk) + " / 56:00", col(c.wk, 56 * H)], ["Esta semana y la anterior", dur(c.dos) + " / 90:00", col(c.dos, 90 * H)]);
-      par(["Trabajo de la jornada", dur(c.jw), ASFALTO], ["Jornadas de 10 h esta semana", c.ampliadas + " / 2", c.ampliadas > 2 ? ROJO : AZUL]);
-      par(["Disponibilidad de la jornada", dur(c.jdisp), ASFALTO], ["Descansos diarios reducidos", c.reducidos + " / 3", c.reducidos > 3 ? ROJO : AZUL]);
+      par(["Trabajo de la jornada", dur(c.jw), ASFALTO], ["Jornadas de 10 h esta semana", !c.semCompleta && c.ampliadas < 2 ? "Sin datos" : c.ampliadas + " / 2", c.ampliadas > 2 ? ROJO : AZUL]);
+      par(["Disponibilidad de la jornada", dur(c.jdisp), ASFALTO], ["Descansos diarios reducidos", !c.semanal && c.reducidos < 3 ? "Sin datos" : c.reducidos + " / 3", c.reducidos > 3 ? ROJO : AZUL]);
       L.push(["", 4]);
       if (!c.enDescanso) {
         if (c.diario.seguro) L.push([T("Descanso diario: empezarlo antes del {d} a las {h} (11 h)", { d: dia(c.diario.normalAntes), h: hora(c.diario.normalAntes) }) + (c.diario.reducidoAntes ? T(", o antes del {d} a las {h} si es reducido (9 h)", { d: dia(c.diario.reducidoAntes), h: hora(c.diario.reducidoAntes) }) : "") + ".", 10, true, 0, AZUL]);
