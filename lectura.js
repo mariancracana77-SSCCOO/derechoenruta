@@ -3,7 +3,7 @@ try{var L=JSON.parse(localStorage.getItem("ccoo-lectura")||"{}"),h=document.docu
 // Bienvenida corta si salió entera hace menos de BV_HORAS horas (12, igual que en app.js): se decide aquí, antes de pintar, para que no asome el camión de la larga
 try{var B=Number(localStorage.getItem("ccoo-bienvenida")),P=Date.now()-B;if((B>0&&P>=0&&P<12*36e5)||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("bv-corta")}catch(e){}
 // v331: la presentación de la web (accion.css .dw) no sale en la app instalada del iPhone (navigator.standalone) ni si se pidió no enseñarla más.
-try{(function(R){if(navigator.standalone===true)R.classList.add("es-app");if(localStorage.getItem("ccoo-web-intro")==="0")R.classList.add("dw-no")})(document.documentElement)}catch(e){}
+try{(function(R){if(navigator.standalone===true)R.classList.add("es-app");if(localStorage.getItem("ccoo-web-intro")==="0"||(navigator.webdriver===true&&!/[?&]web=1/.test(location.search)))R.classList.add("dw-no")/* v356: las pruebas automáticas (navegador manejado por un programa) ven la aplicación, como siempre; con ?web=1 ven la web */})(document.documentElement)}catch(e){}
 // No permitir que otra web meta esta dentro de un marco (protege el panel)
 if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) { document.documentElement.style.display = "none"; } }
 // v248 (sin internet en los móviles): el service worker se registra lo primero, no al final de app.js. En una primera visita

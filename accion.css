@@ -2827,7 +2827,7 @@ body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outli
    Solo con display-mode: browser. En la app instalada (standalone/fullscreen/minimal-ui, o navigator.standalone en iPhone:
    html.es-app, lo pone lectura.js) no sale nada de esto. «No enseñar más» = html.dw-no (localStorage ccoo-web-intro = "0").
    Colores de la marca: noche #0B1E3C, azul #0E5FAE, celeste #00C6FF (solo sobre oscuro); botón principal en el naranja de la app. */
-.dw, .dw-ver { display: none; }
+.dw, .dw-ver, .dw-cab, .dw-pie { display: none; }
 @media (display-mode: browser) {
   html:not(.es-app):not(.dw-no) .dw { display: block; }
   html.dw-no:not(.es-app) .dw-ver { display: inline-flex; }
@@ -2955,3 +2955,15 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 .ar-elige .ar-rb { box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 2px color-mix(in srgb, var(--tono) 55%, transparent); }
 @keyframes ar-elige-resp { 0%, 100% { box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 2px color-mix(in srgb, var(--tono) 30%, transparent); } 50% { box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 5px color-mix(in srgb, var(--tono) 55%, transparent); } }
 @media (prefers-reduced-motion: no-preference) { .ar-elige .ar-rb { animation: ar-elige-resp 2.2s ease-in-out infinite; } }
+
+/* v356 (lo pidió Lorena): el logo de la app en lugar de las letras «DR» */
+img.ar-logo { background: none !important; box-shadow: none !important; object-fit: cover; padding: 0; }
+/* v356 (lo pidió Lorena: «el punto azul de Mis incentivos, que sea como billete, como lo verde del billete»): el botón del
+   centro de la barra de abajo lleva las ondas verdes del billete de «Mis incentivos» (mismos dibujos: billete-onda.svg) */
+@media (max-width: 999px) {
+  body.ar .ar-nav-inc .icono, body.ar .ar-nav > a.ar-nav-inc.on .icono,
+  :root[data-theme="dark"] body.ar .ar-nav-inc .icono, :root[data-theme="dark"] body.ar .ar-nav > a.ar-nav-inc.on .icono,
+  :root:not([data-theme="light"]) body.ar .ar-nav-inc .icono, :root:not([data-theme="light"]) body.ar .ar-nav > a.ar-nav-inc.on .icono {
+    background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #cfe6b8); color: #1f5a22;
+    box-shadow: 0 0 0 2px #5f8f3e, inset 0 0 0 2px rgba(238, 246, 228, .9); }
+}

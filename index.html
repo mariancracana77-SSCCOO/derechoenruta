@@ -29,13 +29,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=357">
-<script src="lectura.js?v=357"></script>
-<link rel="stylesheet" href="styles.css?v=357">
-<link rel="stylesheet" href="social.css?v=357">
-<link rel="stylesheet" href="accion.css?v=357">
-<link rel="stylesheet" href="web.css?v=357" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=357">
+<link rel="stylesheet" href="fuentes.css?v=358">
+<script src="lectura.js?v=358"></script>
+<link rel="stylesheet" href="styles.css?v=358">
+<link rel="stylesheet" href="social.css?v=358">
+<link rel="stylesheet" href="accion.css?v=358">
+<link rel="stylesheet" href="web.css?v=358" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=358">
 </head>
 <body class="publica ar">
 
@@ -105,6 +105,20 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<!-- v356 (lo pidió Lorena: «que la web sea una web de verdad, no la aplicación»): cabecera de la WEB. Solo sale en el
+     navegador y sin instalar (web.css); en la app instalada, o si alguien sigue usando las herramientas en el navegador
+     (html.dw-no), no se ve. Las páginas «web-…» están dentro de #dw y las cambia web-pc.js. -->
+<header class="dw-cab" id="dw-cab">
+  <a class="dw-cab-marca" href="#inicio"><img src="dr-icon-192.png" alt="" width="40" height="40"><b>Derecho en Ruta</b></a>
+  <nav class="dw-cab-nav" aria-label="Secciones de la web">
+    <a href="#inicio" data-dw-pag="">Inicio</a>
+    <a href="#web-que" data-dw-pag="web-que">Qué hace</a>
+    <a href="#web-instalar" data-dw-pag="web-instalar">Cómo instalarla</a>
+    <a href="#web-datos" data-dw-pag="web-datos">Privacidad</a>
+  </nav>
+  <button type="button" class="dw-btn dw-btn-1 dw-cab-inst" data-acc="instalar">Instalar</button>
+</header>
+
 <main class="contenedor" id="principal" tabindex="-1">
   <!-- v290 (Lorena): siempre arriba, en todas las pantallas: «Me he perdido» a la izquierda; letra, claro/oscuro y «Mis datos» a la derecha (v297: el contraste ya no está arriba, Lorena; sigue en «Aa») -->
   <div class="ar-barra" id="ar-barra">
@@ -143,12 +157,12 @@
         <section class="dw-cap dw-hero" data-r="0" data-z="0" aria-labelledby="dw-t">
           <div class="dw-hero-in">
             <div class="dw-txt">
-              <p class="dw-quien dw-r"><span class="dw-logo" aria-hidden="true">DR</span>Derecho en Ruta</p>
+              <p class="dw-quien dw-r"><img class="dw-logo" src="dr-icon-192.png" alt="" width="34" height="34">Derecho en Ruta</p>
               <h2 class="dw-t dw-r" id="dw-t">Tu jornada en el camión, clara y apuntada.</h2>
               <p class="dw-lead dw-r">Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, y hecha por un camionero de Calsina Carré para sus compañeros.</p>
               <div class="dw-btns dw-r">
                 <button type="button" class="dw-btn dw-btn-1" data-acc="instalar"><svg class="icono" aria-hidden="true"><use href="#i-movil"/></svg>Instalar en el móvil</button>
-                <a class="dw-btn dw-btn-2" href="#inicio" data-dw-ir>Usar ya en el navegador</a>
+                <a class="dw-btn dw-btn-2" href="#web-que">Ver qué hace</a>
               </div>
               <ul class="dw-hechos dw-r">
                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Gratis y sin anuncios</li>
@@ -158,9 +172,10 @@
             </div>
             <div class="dw-escena" aria-hidden="true">
               <div class="dw-movil" id="dw-movil">
-                <!-- Pantalla en blanco a propósito (lo pidió Lorena): aquí irá la cabina nueva de «Mi día» cuando esté terminada.
-                     Para ponerla: una imagen (etiqueta img, alt vacío, 540 x 1168) dentro de .dw-pantalla; web.css ya la encaja. -->
-                <div class="dw-pantalla"><span class="dw-isla"></span></div>
+                <!-- v356 (lo pidió Lorena): captura de la app de verdad, con la cabina de «Mi día» en Conducción. Se saca con
+                     Playwright de la propia app (modo app, reloj a media mañana y 2 h 35 conducidas); para cambiarla,
+                     sustituir dw-app.webp (540 x 1168). -->
+                <div class="dw-pantalla"><img src="dw-app.webp" alt="" width="540" height="1168" decoding="async"></div>
               </div>
             </div>
           </div>
@@ -173,7 +188,7 @@
             <p class="dw-hoja-h"><time>06:00</time><span>Arrancas</span></p>
             <h3 class="dw-hoja-t">Registro</h3>
             <p class="dw-hoja-p">Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.</p>
-            <a class="dw-hoja-ir" href="#registro"><span>Abrir Registro</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            <a class="dw-hoja-ir" href="#web-que"><span>Ver qué hace</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
           </article>
         </section>
         <section class="dw-cap dw-cap-b" data-r="0.6" data-z="10">
@@ -181,7 +196,7 @@
             <p class="dw-hoja-h"><time>10:30</time><span>Te toca parar</span></p>
             <h3 class="dw-hoja-t">Mis descansos</h3>
             <p class="dw-hoja-p">Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.</p>
-            <a class="dw-hoja-ir" href="#descansos"><span>Abrir Mis descansos</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            <a class="dw-hoja-ir" href="#web-que"><span>Ver qué hace</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
           </article>
         </section>
         <section class="dw-cap dw-cap-a" data-r="0.805" data-z="10">
@@ -189,7 +204,7 @@
             <p class="dw-hoja-h"><time>17:00</time><span>Lo que llevas ganado</span></p>
             <h3 class="dw-hoja-t">Mis incentivos</h3>
             <p class="dw-hoja-p">Lo que ganas cada día, semana y mes, con los precios de tu convenio.</p>
-            <a class="dw-hoja-ir" href="#ganancias"><span>Abrir Mis incentivos</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            <a class="dw-hoja-ir" href="#web-que"><span>Ver qué hace</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
           </article>
         </section>
         <section class="dw-cap dw-cap-b" data-r="1" data-z="10">
@@ -197,7 +212,7 @@
             <p class="dw-hoja-h"><time>19:30</time><span>¿Dónde duermes hoy?</span></p>
             <h3 class="dw-hoja-t">Aparcamientos</h3>
             <p class="dw-hoja-p">Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.</p>
-            <a class="dw-hoja-ir" href="#aparcar"><span>Abrir Aparcamientos</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            <a class="dw-hoja-ir" href="#web-que"><span>Ver qué hace</span><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></a>
           </article>
         </section>
 
@@ -222,20 +237,105 @@
             </ol>
             <div class="dw-fin">
               <button type="button" class="dw-btn dw-btn-1" data-acc="instalar"><svg class="icono" aria-hidden="true"><use href="#i-movil"/></svg>Instalar en el móvil</button>
-              <a class="dw-btn dw-btn-2" href="#inicio" data-dw-ir>Ir a mis herramientas</a>
+              <a class="dw-btn dw-btn-2" href="#web-instalar">Cómo instalarla</a>
             </div>
-            <button type="button" class="dw-ocultar" data-dw-ocultar>No enseñar más esta presentación</button>
-            <p class="dw-creditos">Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
           </div>
         </section>
       </div>
+
+      <!-- Páginas de la web (v356): se ven una a una según la dirección (#web-que, #web-instalar, #web-datos); web-pc.js
+           esconde el mapa y enseña la que toca. Sin JavaScript se ven todas seguidas, debajo del mapa. -->
+      <section class="dw-pag" id="dw-web-que" aria-labelledby="dw-web-que-t">
+        <div class="dw-pag-in">
+          <h2 class="dw-pag-t" id="dw-web-que-t">Qué hace</h2>
+          <p class="dw-pag-l">Cuatro herramientas para tu día en el camión. Están en la app: sin cuenta, sin anuncios y sin necesidad de cobertura.</p>
+          <!-- La guía (lo pidió Lorena: «como las webs tipo iPhone, que van explicando»): el móvil se queda fijo y su pantalla
+               cambia según el paso que se lee. Las pantallas son capturas de la app de verdad (dw-guia-1…6.webp, sacadas
+               con Playwright en modo app). web-pc.js marca la captura del paso visible; sin JavaScript se ve la primera. -->
+          <div class="dw-guia" id="dw-guia">
+            <div class="dw-guia-movil" aria-hidden="true"><div class="dw-movil dw-movil-guia"><div class="dw-pantalla"><img src="dw-guia-1.webp" alt="" width="468" height="1012" decoding="async" class="dw-on"><img src="dw-guia-2.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-3.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-4.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-5.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"><img src="dw-guia-6.webp" alt="" width="468" height="1012" decoding="async" loading="lazy"></div></div></div>
+            <ol class="dw-guia-pasos">
+            <li class="dw-paso"><article class="dw-hoja">
+              <p class="dw-hoja-h"><span>Arrancas</span></p>
+              <h3 class="dw-hoja-t">Registro</h3>
+              <ul class="dw-lista"><li>Tocas lo que haces: conducción, otros trabajos, disponibilidad o descanso.</li><li>Son los mismos cuatro botones del tacógrafo.</li></ul>
+            </article></li>
+            <li class="dw-paso"><article class="dw-hoja">
+              <p class="dw-hoja-h"><span>Tu día, apuntado</span></p>
+              <h3 class="dw-hoja-t">Registro</h3>
+              <ul class="dw-lista"><li>Tu día queda apuntado, con sus horas.</li><li>Lo ves en colores, como en el tacógrafo.</li><li>Te llevas una copia en PDF.</li></ul>
+            </article></li>
+            <li class="dw-paso"><article class="dw-hoja">
+              <p class="dw-hoja-h"><span>Te toca parar</span></p>
+              <h3 class="dw-hoja-t">Mis descansos</h3>
+              <ul class="dw-lista"><li>Apuntas cuándo empiezas y te dice a qué hora parar.</li><li>Lo ves de un vistazo en la cabina de «Mi día».</li></ul>
+            </article></li>
+            <li class="dw-paso"><article class="dw-hoja">
+              <p class="dw-hoja-h"><span>La cuenta, hecha</span></p>
+              <h3 class="dw-hoja-t">Mis descansos</h3>
+              <ul class="dw-lista"><li>La pausa de 45 minutos.</li><li>El descanso diario y el semanal.</li><li>Cuánto te queda, sin hacer cuentas.</li></ul>
+            </article></li>
+            <li class="dw-paso"><article class="dw-hoja">
+              <p class="dw-hoja-h"><span>Lo que llevas ganado</span></p>
+              <h3 class="dw-hoja-t">Mis incentivos</h3>
+              <ul class="dw-lista"><li>Lo que ganas cada día.</li><li>La suma de la semana y del mes.</li><li>Con los precios de tu convenio.</li></ul>
+            </article></li>
+            <li class="dw-paso"><article class="dw-hoja">
+              <p class="dw-hoja-h"><span>¿Dónde duermes hoy?</span></p>
+              <h3 class="dw-hoja-t">Aparcamientos</h3>
+              <ul class="dw-lista"><li>Pones tu ruta y ves dónde parar.</li><li>En lista o en el mapa.</li><li>Cortes, peajes y prohibiciones de tu camino.</li></ul>
+            </article></li>
+            </ol>
+          </div>
+          <p class="dw-pag-cta"><button type="button" class="dw-btn dw-btn-1" data-acc="instalar"><svg class="icono" aria-hidden="true"><use href="#i-movil"/></svg>Instalar en el móvil</button><a class="dw-btn dw-btn-2" href="#web-instalar">Cómo instalarla</a></p>
+        </div>
+      </section>
+
+      <section class="dw-pag" id="dw-web-instalar" aria-labelledby="dw-web-instalar-t">
+        <div class="dw-pag-in">
+          <h2 class="dw-pag-t" id="dw-web-instalar-t">Cómo instalarla</h2>
+          <p class="dw-pag-l">Es gratis y no pasa por ninguna tienda de aplicaciones. Se instala desde esta misma web, en menos de un minuto.</p>
+          <div class="dw-rejilla dw-rejilla-3">
+            <article class="dw-hoja">
+              <p class="dw-hoja-h"><span>Android</span></p>
+              <h3 class="dw-hoja-t">Con Chrome</h3>
+              <ol class="dw-lista dw-lista-n"><li>Abre esta web con Chrome.</li><li>Toca los tres puntos de arriba a la derecha.</li><li>Toca «Instalar aplicación» o «Añadir a pantalla de inicio».</li></ol>
+            </article>
+            <article class="dw-hoja">
+              <p class="dw-hoja-h"><span>iPhone</span></p>
+              <h3 class="dw-hoja-t">Con Safari</h3>
+              <ol class="dw-lista dw-lista-n"><li>Abre esta web con Safari.</li><li>Toca el botón de compartir: el cuadrado con la flecha hacia arriba.</li><li>Toca «Añadir a pantalla de inicio».</li></ol>
+            </article>
+            <article class="dw-hoja">
+              <p class="dw-hoja-h"><span>Ordenador</span></p>
+              <h3 class="dw-hoja-t">Con Chrome o Edge</h3>
+              <ol class="dw-lista dw-lista-n"><li>Abre esta web.</li><li>Pulsa el icono de instalar que sale en la barra de direcciones.</li><li>Ábrela desde su icono, como cualquier programa.</li></ol>
+            </article>
+          </div>
+          <p class="dw-pag-l dw-pag-nota">Después ábrela desde su icono, como cualquier otra app. No hace falta internet para usarla.</p>
+          <p class="dw-pag-cta"><button type="button" class="dw-btn dw-btn-1" data-acc="instalar"><svg class="icono" aria-hidden="true"><use href="#i-movil"/></svg>Instalar en el móvil</button></p>
+        </div>
+      </section>
+
+      <section class="dw-pag" id="dw-web-datos" aria-labelledby="dw-web-datos-t">
+        <div class="dw-pag-in">
+          <h2 class="dw-pag-t" id="dw-web-datos-t">Tus datos se quedan en tu móvil</h2>
+          <div class="dw-rejilla dw-rejilla-1">
+            <article class="dw-hoja">
+              <div class="dw-candado" aria-hidden="true"><img class="dw-arco" src="dw-candado-arco.webp" alt="" width="240" height="306" loading="lazy" decoding="async"><img class="dw-cuerpo" src="dw-candado.webp" alt="" width="240" height="306" loading="lazy" decoding="async"></div>
+              <ul class="dw-lista"><li>No hay cuenta ni registro.</li><li>Tus jornadas, descansos e incentivos se guardan solo en tu móvil.</li><li>No los ve nadie: ni la empresa ni el sindicato.</li><li>Si cambias de móvil, te los puedes llevar.</li><li>Los mapas se piden a OpenStreetMap, que ve la zona del mapa que miras.</li></ul>
+              <p class="dw-pag-enl"><a href="#privacidad">Leer la política de privacidad</a><a href="#aviso-legal">Aviso legal</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
     <button type="button" class="dw-ver" data-dw-ver>Qué es Derecho en Ruta</button>
     <!-- Acción rápida (7/12/2026, diseño de Claude Design que eligió Lorena): tres tarjetas enormes con el dato dentro y tres
          atajos. Lo rellena accion.js; aquí va lo que se ve si aún no ha cargado (y sin conexión). -->
     <div class="ar-inicio">
       <div class="ar-web"><h2>Tus descansos, tus incentivos y tu ruta, claros y a mano.</h2><p>Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.</p></div>
-      <div class="ar-marca"><span class="ar-logo" aria-hidden="true">DR</span><b>Derecho en Ruta</b><span id="ar-fecha" class="ar-fecha"></span></div>
+      <div class="ar-marca"><img class="ar-logo" src="dr-icon-192.png" alt="" width="40" height="40"><b>Derecho en Ruta</b><span id="ar-fecha" class="ar-fecha"></span></div>
       <section class="ar-midia" id="ar-midia" aria-labelledby="ar-midia-t"><h2 class="ar-midia-t" id="ar-midia-t">Mi día</h2><div class="ar-midia-in" id="ar-midia-in"></div></section>
       <a class="ar-paso" id="ar-paso" href="#descansos"><span data-i="siguiente"></span><span id="ar-paso-txt">Siguiente paso: apunta cuándo empiezas la jornada</span></a>
       <div class="ar-grandes">
@@ -1984,6 +2084,11 @@
     <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad y cookies</a> · <a href="admin.html">Acceso para publicar</a> · <span id="version-web"></span>
   </footer>
 </main>
+<footer class="dw-pie" id="dw-pie">
+  <p class="dw-puerta" id="dw-puerta" hidden>¿Ya la usabas en este navegador? <button type="button" data-dw-ocultar>Seguir usándola aquí</button></p>
+  <p>Derecho en Ruta. Hecha por un camionero de Calsina Carré para sus compañeros.</p>
+  <p><a href="#aviso-legal">Aviso legal</a><a href="#privacidad">Privacidad y cookies</a><span>Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span></p>
+</footer>
 
 <div class="aviso-privacidad oculto" id="aviso-privacidad" role="region" aria-label="Aviso de privacidad">
   <p><span id="aviso-privacidad-txt">Esta web usa solo lo necesario para funcionar.</span> Puedes leer cómo tratamos tus datos en <a href="#privacidad">Privacidad</a> y en el <a href="#aviso-legal">Aviso legal</a>.</p>
@@ -2002,57 +2107,57 @@
 </nav>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=357"></script>
-<script src="iconos.js?v=357"></script>
-<script src="config.js?v=357"></script>
-<script src="render.js?v=357"></script>
-<script src="app.js?v=357"></script>
-<script src="ro-mas.js?v=357"></script>
-<script src="ro.js?v=357"></script>
-<script src="descansos.js?v=357"></script>
-<script src="ganancias.js?v=357"></script>
-<script src="ciudades.js?v=357"></script>
-<script src="aparcar.js?v=357"></script>
-<script src="zona-idioma.js?v=357"></script>
-<script src="convenio-girona.js?v=357"></script>
-<script src="finiquito.js?v=357"></script>
-<script src="adr.js?v=357"></script>
-<script src="hora.js?v=357"></script>
-<script src="nomina-lector.js?v=357"></script>
-<script src="jubilacion.js?v=357"></script>
-<script src="baja.js?v=357"></script>
-<script src="nomina.js?v=357"></script>
-<script src="tapar.js?v=357"></script>
-<script src="diccionario.js?v=357"></script>
-<script src="carga.js?v=357"></script>
-<script src="ejes.js?v=357"></script>
-<script src="multas.js?v=357"></script>
-<script src="sobresale.js?v=357"></script>
-<script src="conversor.js?v=357"></script>
-<script src="fiestas-iconos.js?v=357"></script>
-<script src="micalendario.js?v=357"></script>
-<script src="normativa.js?v=357"></script>
-<script src="foro.js?v=357"></script>
-<script src="registro.js?v=357"></script>
-<script src="registro-copia.js?v=357"></script>
-<script src="pruebas.js?v=357"></script>
-<script src="ruta.js?v=357"></script>
-<script src="auto.js?v=357"></script>
-<script src="muelles.js?v=357"></script>
-<script src="misdocs.js?v=357"></script>
-<script src="ferry.js?v=357"></script>
-<script src="testigos-iconos.js?v=357"></script>
-<script src="testigos.js?v=357"></script>
-<script src="galibos-datos.js?v=357"></script>
-<script src="galibos.js?v=357"></script>
-<script src="companeros.js?v=357"></script>
-<script src="mercadillo.js?v=357"></script>
-<script src="mudanza.js?v=357"></script>
-<script src="guia.js?v=357"></script>
-<script src="perdido.js?v=357"></script>
-<script src="cabina.js?v=357"></script>
-<script src="tiempo-cabina.js?v=357"></script>
-<script src="accion.js?v=357"></script>
-<script src="web-pc.js?v=357"></script>
+<script src="lib/supabase.js?v=358"></script>
+<script src="iconos.js?v=358"></script>
+<script src="config.js?v=358"></script>
+<script src="render.js?v=358"></script>
+<script src="app.js?v=358"></script>
+<script src="ro-mas.js?v=358"></script>
+<script src="ro.js?v=358"></script>
+<script src="descansos.js?v=358"></script>
+<script src="ganancias.js?v=358"></script>
+<script src="ciudades.js?v=358"></script>
+<script src="aparcar.js?v=358"></script>
+<script src="zona-idioma.js?v=358"></script>
+<script src="convenio-girona.js?v=358"></script>
+<script src="finiquito.js?v=358"></script>
+<script src="adr.js?v=358"></script>
+<script src="hora.js?v=358"></script>
+<script src="nomina-lector.js?v=358"></script>
+<script src="jubilacion.js?v=358"></script>
+<script src="baja.js?v=358"></script>
+<script src="nomina.js?v=358"></script>
+<script src="tapar.js?v=358"></script>
+<script src="diccionario.js?v=358"></script>
+<script src="carga.js?v=358"></script>
+<script src="ejes.js?v=358"></script>
+<script src="multas.js?v=358"></script>
+<script src="sobresale.js?v=358"></script>
+<script src="conversor.js?v=358"></script>
+<script src="fiestas-iconos.js?v=358"></script>
+<script src="micalendario.js?v=358"></script>
+<script src="normativa.js?v=358"></script>
+<script src="foro.js?v=358"></script>
+<script src="registro.js?v=358"></script>
+<script src="registro-copia.js?v=358"></script>
+<script src="pruebas.js?v=358"></script>
+<script src="ruta.js?v=358"></script>
+<script src="auto.js?v=358"></script>
+<script src="muelles.js?v=358"></script>
+<script src="misdocs.js?v=358"></script>
+<script src="ferry.js?v=358"></script>
+<script src="testigos-iconos.js?v=358"></script>
+<script src="testigos.js?v=358"></script>
+<script src="galibos-datos.js?v=358"></script>
+<script src="galibos.js?v=358"></script>
+<script src="companeros.js?v=358"></script>
+<script src="mercadillo.js?v=358"></script>
+<script src="mudanza.js?v=358"></script>
+<script src="guia.js?v=358"></script>
+<script src="perdido.js?v=358"></script>
+<script src="cabina.js?v=358"></script>
+<script src="tiempo-cabina.js?v=358"></script>
+<script src="accion.js?v=358"></script>
+<script src="web-pc.js?v=358"></script>
 </body>
 </html>

@@ -30,8 +30,13 @@
     }
     if (t.hasAttribute("data-dw-ir")) {
       e.preventDefault();
-      const d = document.getElementById("ar-midia") || document.querySelector(".ar-inicio");
-      if (d) d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      // v356 (Lorena: «abajo del todo no hace falta poner lo de la aplicación»): mientras se ve la presentación, el
+      // Inicio de la app no sale debajo. «Usar ya en el navegador» e «Ir a mis herramientas» quitan la presentación
+      // solo por esta vez (no guardan nada) y enseñan el Inicio; «Qué es Derecho en Ruta» la vuelve a poner.
+      R.classList.add("dw-no");
+      scrollTo(0, 0);
+      const v = document.querySelector("[data-dw-ver]");
+      if (v) v.focus({ preventScroll: true });
       return;
     }
     const oculta = t.hasAttribute("data-dw-ocultar");
@@ -41,6 +46,53 @@
     if (oculta) scrollTo(0, 0);
     if (f) { if (!oculta) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: oculta }); if (!oculta) f.scrollIntoView({ block: "center" }); }
   });
+  // v356 (lo pidió Lorena: «que la web sea una web de verdad, no la aplicación»): en el navegador y sin instalar se ve
+  // la web (cabecera .dw-cab, el mapa y tres páginas) y no las herramientas, que son de la app. Aquí se cambia de
+  // página según la dirección. Quien ya usaba las herramientas en este navegador (tiene datos guardados; solo se mira
+  // si existen, no se tocan) ve en el pie «Seguir usándola aquí» y sus enlaces directos siguen funcionando.
+  (function () {
+    const R = document.documentElement;
+    if (R.classList.contains("es-app") || !matchMedia("(display-mode: browser)").matches) return;
+    const PAGS = { "web-que": "dw-web-que", "web-instalar": "dw-web-instalar", "web-datos": "dw-web-datos" };
+    const WEB = ["", "inicio", "privacidad", "aviso-legal"];
+    const dia = document.getElementById("dw-dia"), puerta = document.getElementById("dw-puerta");
+    const tieneDatos = () => { try { return ["ccoo-descansos", "ccoo-ganancias", "ccoo-registro", "ccoo-registro-auto", "ccoo-aparcar-mios", "ccoo-micalendario-mio", "ccoo-misdocs"].some((k) => localStorage.getItem(k) !== null); } catch (e) { return false; } };
+    if (puerta) puerta.hidden = !tieneDatos();
+    let antes = null;
+    function pagina() {
+      if (R.classList.contains("dw-no")) return; // usando las herramientas en el navegador: todo como siempre
+      const h = location.hash.slice(1);
+      if (!(h in PAGS) && !WEB.includes(h)) {
+        // un enlace a algo de la aplicación: lo compartido (un aviso, una publicación…) y quien ya tiene datos entran
+        // a la aplicación por esta vez, sin guardar nada; los demás van a la página que lo explica
+        if (/^(aviso|pub|ap|anuncio|encuesta|norma)-/.test(h) || h === "delegados" || h === "buzon" || tieneDatos()) { R.classList.add("dw-no"); return; }
+        history.replaceState(null, "", "#web-que");
+        return pagina();
+      }
+      const p = h in PAGS ? h : "";
+      if (dia) dia.hidden = !!p;
+      Object.keys(PAGS).forEach((k) => { const e = document.getElementById(PAGS[k]); if (e) e.hidden = k !== p; });
+      document.querySelectorAll(".dw-cab-nav a").forEach((a) => { if (a.dataset.dwPag === p && !["privacidad", "aviso-legal"].includes(h)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      if (antes !== null && antes !== h) scrollTo(0, 0);
+      antes = h;
+      dispatchEvent(new Event("scroll")); // el mapa se recoloca al volver a Inicio
+    }
+    addEventListener("hashchange", pagina);
+    pagina();
+    // La guía de «Qué hace»: la pantalla del móvil enseña la captura del paso que está en medio de la pantalla
+    const pasos = Array.from(document.querySelectorAll("#dw-guia .dw-paso")), fotos = Array.from(document.querySelectorAll("#dw-guia .dw-pantalla img"));
+    const cab = document.getElementById("dw-cab");
+    const altoCab = () => { if (cab && cab.offsetHeight) R.style.setProperty("--dw-cab-h", cab.offsetHeight + "px"); };
+    altoCab(); addEventListener("resize", altoCab);
+    if (pasos.length && "IntersectionObserver" in window) {
+      const ve = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const n = pasos.indexOf(e.target);
+        fotos.forEach((f, i) => f.classList.toggle("dw-on", i === n));
+      }), { rootMargin: "-45% 0px -45% 0px" });
+      pasos.forEach((e) => ve.observe(e));
+    }
+  })();
   // v336e (idea que eligió Lorena): «La ruta en el mapa». Detrás de la presentación hay un mapa de verdad (Leaflet y
   // OpenStreetMap, los mismos de Aparcamientos); al bajar, un camión recorre una ruta real y en cada parada sale una
   // herramienta (index.html #dw-dia, web.css). Solo en el navegador y sin «reducir movimiento». No guarda nada.
@@ -100,12 +152,13 @@
       PARADAS.forEach(([t, ic], n) => L.marker(punto(t).ll, { interactive: false, keyboard: false, zIndexOffset: 400,
         icon: L.divIcon({ className: "dw-pin", iconSize: [40, 40], iconAnchor: [20, 20],
           html: "<span><b>" + (n + 1) + "</b></span>" }) }).addTo(mapa));
+      // (el que recorre la ruta es el logo de la app, que ya es un marcador de ubicación con el camión dentro: idea de Lorena)
       // avisos del camino (frontera, peajes, áreas): señales pequeñas al lado de la ruta; el texto sale de index.html
       const limpia = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
       dw.querySelectorAll(".dw-avisos li").forEach((li, n) => L.marker(punto(+li.dataset.r).ll, { interactive: false, keyboard: false, zIndexOffset: 200,
         icon: L.divIcon({ className: "dw-aviso" + (n % 2 ? " dw-aviso-i" : ""), iconSize: [0, 0], iconAnchor: [0, 0], html: "<span>" + limpia(li.textContent) + "</span>" }) }).addTo(mapa));
       camion = L.marker(RUTA[0], { interactive: false, keyboard: false, zIndexOffset: 900,
-        icon: L.divIcon({ className: "dw-camion", iconSize: [132, 36], iconAnchor: [66, 60], html: '<img src="dw-camion-lado.webp" alt="" width="132" height="36">' }) }).addTo(mapa);
+        icon: L.divIcon({ className: "dw-yo", iconSize: [0, 0], iconAnchor: [0, 0], html: '<span class="dw-yo-in"><i class="dw-yo-pulso"></i><span class="dw-yo-pin"><img src="dr-icon-192.png" alt="" width="60" height="60"></span></span>' }) }).addTo(mapa);
       zTodo = mapa.getBoundsZoom(L.latLngBounds(RUTA), false, [40, 90]);
       R.classList.add("dw-mapa-ok");
       pide();
