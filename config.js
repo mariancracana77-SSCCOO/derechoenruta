@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "346"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "347"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -347,7 +347,7 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
     if (ln && !Array.isArray(ln) && ln.banda != null) { renglones.push({ banda: String(ln.banda), color: ln.color, tam: ln.tam || 14, x: ln.x || 0 }); return; }
     // v243: fila con varias columnas (para tablas y tarjetas): { fila: [{ t, x, a: "l"|"r", tam, neg, color }], alto, fondo, linea }
     // x en puntos desde el margen (0–515); con a: "r", x es donde acaba el texto. fondo = recuadro de color detrás; linea = raya fina debajo
-    if (ln && !Array.isArray(ln) && ln.fila) { renglones.push({ fila: ln.fila, alto: ln.alto || 20, fondo: ln.fondo || null, linea: ln.linea || null, junto: ln.junto || 0 }); return; }
+    if (ln && !Array.isArray(ln) && ln.fila) { renglones.push({ fila: ln.fila, alto: ln.alto || 20, fondo: ln.fondo || null, linea: ln.linea || null, junto: ln.junto || 0, cab: !!ln.cab, tabla: ln.tabla || null }); return; }
     // v246: { salto: true } = empezar página nueva (si la de ahora ya tiene algo); junto = alto que tiene que caber con esa fila (para que una cabecera no se quede sola al pie)
     if (ln && !Array.isArray(ln) && ln.salto) { renglones.push({ salto: true }); return; }
     // v264 (Registro de actividades): { barra: [{ a, b, h, color }], alto } = barra de 24 h como la del tacógrafo (a y b de 0 a 1,
@@ -359,9 +359,12 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
     while (resto.length > max) { let i = resto.lastIndexOf(" ", max); if (i < max * 0.5) i = max; renglones.push([resto.slice(0, i), tam, neg, x, color]); resto = resto.slice(i).trimStart(); }
     renglones.push([resto, tam, neg, x, color]);
   });
-  const paginas = [[]]; let y = 800;
+  const paginas = [[]]; let y = 800, cabTabla = null;
   renglones.forEach(r => { if (r.salto) { if (paginas[paginas.length - 1].length) { paginas.push([]); y = 800; } return; }
-    const alto = r.fila || r.barra || r.dibujo ? r.alto : r.banda ? r.tam * 2.2 : r[1] * 1.45; if (y - Math.max(alto, r.junto || 0) < 50) { paginas.push([]); y = 800; } y -= alto; paginas[paginas.length - 1].push(r.banda || r.fila || r.barra || r.dibujo ? { ...r, y } : [...r, y]); });
+    const alto = r.fila || r.barra || r.dibujo ? r.alto : r.banda ? r.tam * 2.2 : r[1] * 1.45; if (y - Math.max(alto, r.junto || 0) < 50) { paginas.push([]); y = 800;
+      // v347: una fila de una tabla con cabecera ({ cab: true, tabla }) que salta de página: la cabecera se repite arriba de la página nueva
+      if (cabTabla && r.fila && !r.cab && r.tabla && r.tabla === cabTabla.tabla) { y -= cabTabla.alto; paginas[paginas.length - 1].push({ ...cabTabla, y }); } }
+    y -= alto; paginas[paginas.length - 1].push(r.banda || r.fila || r.barra || r.dibujo ? { ...r, y } : [...r, y]); if (r.fila && r.cab) cabTabla = r; });
   // Ancho aproximado de un texto en Helvetica (para alinear a la derecha los importes): cifras 0,556 em; espacio, coma y punto 0,278
   const LT = op.letra && op.letra.regular && op.letra.bold ? op.letra : null; // v244: letra metida en el PDF (ver letraPDF)
   const ancho = (t, tam, neg) => LT ? [...cp(String(t)).replace(/\\([0-7]{3})/g, (m, o) => String.fromCharCode(parseInt(o, 8))).replace(/\\([\\()])/g, "$1")].reduce((s, ch) => s + (LT[neg ? "bold" : "regular"].anchos[ch.charCodeAt(0)] || 0), 0) / 1000 * tam

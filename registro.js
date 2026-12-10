@@ -906,7 +906,7 @@
   const AZMARCA = [0.055, 0.373, 0.682], ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], NARANJA = [0.78, 0.42, 0], AZUL = [0.118, 0.31, 0.612],
     GRIS = [0.42, 0.42, 0.42], MORADO = [0.42, 0.29, 0.6], ASFALTO = [0.082, 0.098, 0.118], CLARO = [0.94, 0.94, 0.95], RAYA = [0.85, 0.85, 0.87];
   const COLOR = { c: AZUL, o: NARANJA, d: MORADO, r: VERDE };
-  const fecha = (t, op) => new Date(t).toLocaleDateString("es-ES", op);
+  const fecha = (t, op) => { try { return new Date(t).toLocaleDateString((typeof miIdioma === "function" && miIdioma()) || "es-ES", op); } catch (_) { return new Date(t).toLocaleDateString("es-ES", op); } }; // v347: en el idioma de la app (el PDF salía en español con la app en rumano)
   const LARGA = { day: "numeric", month: "long", year: "numeric" };
   // Qué sacar: [a, b] según lo elegido. Devuelve {a, b} o {error}
   function rangoPDF(que, now) {
@@ -922,6 +922,16 @@
       if (!m) return { error: "Elige el día." };
       const a = new Date(+m[1], +m[2] - 1, +m[3]).getTime(), sig = new Date(+m[1], +m[2] - 1, +m[3] + 1).getTime();
       if (a > now) return { error: "Ese día todavía no ha llegado." };
+      return { a, b: Math.min(sig, now) };
+    }
+    if (que === "dias") { // v346 (Lorena: «poner el intervalo de días que quieras sacar en PDF»): de las 00:00 del primer día a las 24:00 del último (si es hoy, hasta ahora)
+      const f = (id) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($(id).value || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN; };
+      const a = f("rg-pdf-d1"), u = f("rg-pdf-d2");
+      if (!isFinite(a) || !isFinite(u)) return { error: "Elige el primer día y el último." };
+      if (u < a) return { error: "El último día tiene que ser el mismo o después del primero." };
+      if (a > now) return { error: "Ese día todavía no ha llegado." };
+      const sig = new Date(new Date(u).getFullYear(), new Date(u).getMonth(), new Date(u).getDate() + 1).getTime();
+      if (Math.round((Math.min(sig, now) - a) / DIA) > 93) return { error: "Como mucho 3 meses seguidos. Elige menos días." };
       return { a, b: Math.min(sig, now) };
     }
     const a = new Date($("rg-pdf-a").value).getTime(), b = new Date($("rg-pdf-b").value).getTime();
@@ -1010,7 +1020,10 @@
     L.push({ banda: T("Registro de actividades · Sección Sindical CCOO Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
     L.push([T("Registro de actividades"), 22, true, X, AZMARCA]);
     L.push([T("Hecho el {f} a las {h}", { f: fecha(now, LARGA), h: hora(now) }), 9, false, X, GRIS]);
-    L.push([T("Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.", { a: fecha(a, LARGA), ha: hora(a), b: fecha(b, LARGA), hb: hora(b) }), 9, true, X, ASFALTO], ["", 8]);
+    // días enteros (de las 00:00 a las 24:00): «Del 7 al 9 de diciembre» y no «al 10 a las 00:00» (que se leía raro)
+    if (a === inicioDia(a) && b === diaSiguiente(a)) L.push([T("{a}, día completo. Apuntado a mano en este móvil.", { a: fecha(a, LARGA) }), 9, true, X, ASFALTO], ["", 8]);
+    else if (a === inicioDia(a) && b === inicioDia(b) && b > a) L.push([T("Del {a} al {b}, días completos. Apuntado a mano en este móvil.", { a: fecha(a, LARGA), b: fecha(b - 1, LARGA) }), 9, true, X, ASFALTO], ["", 8]);
+    else     L.push([T("Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.", { a: fecha(a, LARGA), ha: hora(a), b: fecha(b, LARGA), hb: hora(b) }), 9, true, X, ASFALTO], ["", 8]);
     const par = (x, y) => L.push({ fila: [
       { t: T(x[0]), x: 8, tam: 9, color: GRIS }, { t: x[1], x: 250, a: "r", tam: 12, neg: true, color: x[2] },
       y && { t: T(y[0]), x: 272, tam: 9, color: GRIS }, y && { t: y[1], x: 507, a: "r", tam: 12, neg: true, color: y[2] },
@@ -1044,6 +1057,44 @@
       L.push([T("Ruta: {km} km ({m}), {n} puntos{h}. Velocidad media {v}, máxima {x} (calculado).", { km: fkm(kmT), m: mano ? T("con distancias modificadas a mano") : T("calculado"), n: puntos.length, h: r.huecos.length ? ", " + huecosTxt(r.huecos.length) : "", v: fvel(r.media), x: fvel(r.vmax) }), 10, true, 0, ASFALTO]);
     }
     L.push(["", 8]);
+    // v347 (Lorena: «que se entiendan bien los PDF»): arriba, una tabla con UNA FILA POR DÍA (inicio y fin de la jornada, los cuatro tiempos y los países);
+    // donde no hay nada apuntado dice «Sin datos» / «Sin apuntes». Todo sale de lo ya apuntado: no se calcula ni se inventa nada.
+    {
+      B(T("Resumen por días"));
+      const pm = (window.RegistroRuta && window.RegistroRuta.marcas ? window.RegistroRuta.marcas() : []) || [];
+      const crudos = tramos(st.log, now); // los tramos sin recortar por día: para saber si una actividad empezó el día anterior o sigue al siguiente
+      const cab = (x, t, al) => ({ t: T(t), x, tam: 9, neg: true, color: GRIS, a: al });
+      const cabecera = () => L.push({ fila: [cab(8, "Día"), cab(94, "Empieza"), cab(138, "Acaba"), cab(236, "Conducción", "r"), cab(292, "Otros", "r"), cab(350, "Disponib.", "r"), cab(404, "Descanso", "r"), cab(412, "Países")], alto: 15, junto: 45, cab: true, tabla: "dias" });
+      const fechaCorta = (t) => { const o = { weekday: "short", day: "numeric", month: "short" }; let f; try { f = new Date(t).toLocaleDateString((typeof miIdioma === "function" && miIdioma()) || "es-ES", o); } catch (_) { f = new Date(t).toLocaleDateString("es-ES", o); } return f.replace(/\./g, ""); };
+      let n = 0, nota = false, sinAp = false;
+      cabecera();
+      const i0 = L.length; // las filas de esta tabla se marcan al acabar: si salta de página, pdfSencillo repite la cabecera arriba de cada página
+      for (let d0 = inicioDia(a); d0 < b; d0 = diaSiguiente(d0), n++) {
+        const d1 = diaSiguiente(d0), d = tramo(st.log, Math.max(a, d0), Math.min(b, d1), now), fondo = n % 2 ? CLARO : undefined;
+        const f = fechaCorta(d0);
+        if (!d.acts.length) { L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, { t: T("Sin datos"), x: 94, tam: 10, color: GRIS }], alto: 17, fondo }); continue; }
+        // un día sin ningún apunte propio (solo sigue lo del día anterior): los tiempos son de esa actividad que continúa; se dice «Sin apuntes», no se presenta como jornada
+        const apuntes = st.log.some(x => x.s >= d0 && x.s < d1);
+        const dm = pm.filter(m => m && m.t >= d0 && m.t < d1), p1 = dm.find(m => m.que === "inicio" && m.pais), p2 = [...dm].reverse().find(m => m.que === "fin" && m.pais), pasos = [...new Set(dm.filter(m => m.que === "frontera" && m.pais).map(m => m.pais))];
+        // países en letras normales (el PDF no dibuja flechas) y cortos para que quepan: «de E a F (por P)»; con más de 2 países de paso, «(+3 más)»
+        const por = pasos.length === 0 ? "" : pasos.length <= 2 ? " " + T("(por {p})", { p: pasos.join(", ") }) : " " + T("(+{n} más)", { n: pasos.length });
+        const paises = p1 && p2 ? T("de {a} a {b}", { a: p1.pais, b: p2.pais }) + por : p1 ? T("sale de {a}", { a: p1.pais }) + por : p2 ? T("llega a {b}", { b: p2.pais }) + por : pasos.length ? T("por {p}", { p: pasos.length <= 2 ? pasos.join(", ") : pasos.slice(0, 2).join(", ") + " +" + (pasos.length - 2) }) : "";
+        // empieza/acaba de la JORNADA = primera y última actividad de trabajo del día (no el descanso que sigue o viene de ayer); «*» si empezó el día anterior o sigue al día siguiente
+        const tr = d.acts.filter(x => x.t !== "r" && x.t !== "x");
+        let ini = null, fin = null;
+        if (tr.length && apuntes) {
+          const p = tr.reduce((m, x) => (x.s < m.s ? x : m), tr[0]), u = tr.reduce((m, x) => (x.e > m.e ? x : m), tr[0]);
+          const antes = crudos.some(g => g.s < p.s && g.e > p.s - 1 && g.s < d0 && p.s <= d0), sigue = !(u.abierta && !u.sigue) && crudos.some(g => g.s <= u.e - 1 && g.e > d1 && u.e >= d1);
+          ini = hora(p.s) + (antes ? "*" : ""); fin = (u.abierta && !u.sigue ? T("ahora") : u.e >= d1 ? "24:00" : hora(u.e)) + (sigue ? "*" : ""); if (antes || sigue) nota = true;
+        }
+        const gris = !apuntes; if (!apuntes) sinAp = true;
+        L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, ini ? { t: ini, x: 94, tam: 10 } : { t: apuntes ? T("Sin trabajo") : T("Sin apuntes"), x: 94, tam: 9, color: GRIS }, ini && { t: fin, x: 138, tam: 10 }, { t: dur(d.tot.c), x: 236, a: "r", tam: 10, color: gris ? GRIS : AZUL, neg: true }, { t: dur(d.tot.o), x: 292, a: "r", tam: 10, color: gris ? GRIS : NARANJA, neg: true }, { t: dur(d.tot.d), x: 350, a: "r", tam: 10, color: gris ? GRIS : MORADO, neg: true }, { t: dur(d.tot.r), x: 404, a: "r", tam: 10, color: gris ? GRIS : VERDE, neg: true }, { t: paises || T("Sin datos"), x: 412, tam: 9, color: paises ? ASFALTO : GRIS }].filter(Boolean), alto: 17, fondo });
+      }
+      L.slice(i0).forEach(o => { if (o && o.fila) o.tabla = "dias"; });
+      if (nota) L.push([T("* La actividad empezó el día anterior o sigue al día siguiente."), 8, false, 8, GRIS]);
+      if (sinAp) L.push([T("Sin apuntes: ese día no se apuntó nada; en gris, lo que sigue de la actividad anterior."), 8, false, 8, GRIS]);
+      L.push(["", 8]);
+    }
     // Día a día
     B(T("Día a día"));
     L.push([T("Barra de 24 h como la del tacógrafo: azul alto = conducción · naranja = otros trabajos (carga, descarga) · morado = disponibilidad · verde bajo = pausa o descanso."), 8, false, 0, GRIS], ["", 4]);
@@ -1089,12 +1140,14 @@
     L.push([T("Los datos solo están en tu móvil: nadie más los ve. Herramienta de la Sección Sindical CCOO Calsina Carré · derechoenruta.app"), 9, false, 0, GRIS]);
     return pdfSencillo(L, null, { logo: LOGO });
   }
-  const nombrePDF = (a, b) => { const f = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); }; return "registro-del-conductor-" + f(a) + (f(a) === f(b) ? "" : "-al-" + f(b - 1)) + ".pdf"; };
+  const nombrePDF = (a, b) => { const f = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); }; return "registro-de-actividades-" + f(a) + (f(a) === f(b - 1) ? "" : "-al-" + f(b - 1)) + ".pdf"; };
   const puedeMandar = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.pdf", { type: "application/pdf" })] })); } catch (_) { return false; } };
   $("rg-pdf-mandar").hidden = !puedeMandar();
   $("rg-pdf-que").addEventListener("change", () => {
-    const elegir = $("rg-pdf-que").value === "elegir", dia = $("rg-pdf-que").value === "dia";
-    $("rg-pdf-entre").hidden = !elegir; $("rg-pdf-dia-caja").hidden = !dia;
+    const elegir = $("rg-pdf-que").value === "elegir", dia = $("rg-pdf-que").value === "dia", dias = $("rg-pdf-que").value === "dias";
+    $("rg-pdf-entre").hidden = !elegir; $("rg-pdf-dia-caja").hidden = !dia; $("rg-pdf-dias-caja").hidden = !dias;
+    if (dias) { const hoyS = (x) => { const d = new Date(x); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); }; const n = Date.now();
+      if (!$("rg-pdf-d2").value) $("rg-pdf-d2").value = hoyS(n); if (!$("rg-pdf-d1").value) $("rg-pdf-d1").value = hoyS(n - 6 * 86400000); $("rg-pdf-d1").max = $("rg-pdf-d2").max = hoyS(n); }
     if (dia && !$("rg-pdf-dia").value) { const d = new Date(); $("rg-pdf-dia").value = d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); $("rg-pdf-dia").max = $("rg-pdf-dia").value; }
     if (elegir && !$("rg-pdf-a").value) { const t = (x) => { const d = new Date(x); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) + "T" + hora(x); }; const now = Date.now(); $("rg-pdf-a").value = t(inicioDia(now)); $("rg-pdf-b").value = t(now); }
   });
