@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 350
+- Foro de conductores, fase 1 (lo pidió Lorena: «ejecuta el servidor del foro» y «cuanto más mejor en el tema foro»; el servidor ya está aplicado desde las 17:22 del 10/12): el foro se llama «Foro de conductores»; etiquetas Tacógrafo, Descansos, Convenio, Incentivos y Otras (las antiguas se siguen leyendo); normas cortas; casilla «Tengo 18 años o más»; aviso «Antigua: puede estar desactualizada» a los 90 días; motivos de denuncia «Avisa de controles o radares» y «Tiene datos personales»; entrada en Inicio; «Mi duda del día» en el Registro abre el foro con el texto escrito para revisarlo (no publica solo); guía y rumano al día. Prueba nueva: pruebas/foro.cjs.
+
 ## Versión 349
 - Panel «Qué ha cambiado» (lo pidió el padre: ver lo que se ha ido cambiando; Lorena: «las últimas 10» y «Ver más»): novedades.json al día de la 311 a la 349 (una entrada por versión, con frases sencillas) y el panel enseña las 10 últimas con el botón «Ver más (N)» para el resto; cada versión nueva añade su entrada. Prueba nueva: pruebas/panel-novedades.cjs.
 

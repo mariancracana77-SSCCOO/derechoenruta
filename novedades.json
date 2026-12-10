@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "350",
+   "fecha": "2026-12-10",
+   "titulo": "Foro de conductores: preguntas y respuestas entre compañeros",
+   "cambios": [
+    {
+     "que": "El foro se llama «Foro de conductores» y tiene temas de Tacógrafo, Descansos, Convenio, Incentivos y Otras. Sale una entrada en Inicio.",
+     "ver": "foro"
+    },
+    {
+     "que": "Antes de preguntar hay unas normas cortas y una casilla «Tengo 18 años o más». Las preguntas de más de 90 días avisan de que pueden estar desactualizadas.",
+     "ver": "foro"
+    },
+    {
+     "que": "Se puede denunciar algo por avisar de controles o radares, o por tener datos personales. No se publican teléfonos, correos, enlaces ni matrículas.",
+     "ver": "foro"
+    }
+   ]
+  },
+  {
    "v": "349",
    "fecha": "2026-12-10",
    "titulo": "«Qué ha cambiado» al día, con las últimas 10 y «Ver más»",
