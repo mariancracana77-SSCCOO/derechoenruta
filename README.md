@@ -77,6 +77,8 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 341
+- Mis descansos (lo pidió Lorena: «todo lo automático se puede corregir»; misma cuenta de siempre, nada se borra): con la jornada ya abierta —por ejemplo la que se abre sola desde el Registro— ahora se puede marcar «Hoy voy con otro conductor (doble tripulación)» dentro de «Cambiar la hora de inicio», y volver a quitarlo. Antes solo se podía al empezar la jornada a mano. Guía y rumano al día. Prueba nueva: `pruebas/descansos-doble-hoy.cjs`.
 ## Versión 340
 - Registro de actividades (lo pidió Lorena: «aquí país inicio, país final» y «poder llegar a poner varias opciones»): el apartado se llama «País de inicio y país final de hoy» y sale desplegado de entrada (ya tenía los dos campos, pero plegado no se veían). Debajo, «Otros países por los que paso»: los que quieras, se añaden y se quitan a mano (cruce de frontera en el PDF). Lo ya apuntado como país de inicio y de fin no se toca. Sin cálculos nuevos. Guía y rumano al día. Prueba nueva: `pruebas/registro-pais-paso.cjs`.
 

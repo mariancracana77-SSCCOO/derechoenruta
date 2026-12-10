@@ -409,11 +409,15 @@
       <details class="desc-mas"><summary>${esc(T("Cambiar la hora de inicio"))}</summary>
         <label class="desc-antes"><span>${esc(T("Hora a la que empezaste de verdad"))}</span><input type="time" id="desc-hoy-cambia" value="${horaInput(h.ini)}"></label>
         <button class="btn" id="desc-cambia-ok">${esc(T("Cambiar la hora"))}</button>
+        <label class="check"><input type="checkbox" id="desc-hoy-doble2" ${h.doble ? "checked" : ""}><span>${esc(T("Hoy voy con otro conductor (doble tripulación)"))}</span></label>
         <p class="msg" id="desc-hoy-msg" role="alert"></p></details>
       <div class="botones desc-hoy-bot">
         <button class="btn grande" id="desc-termina">${esc(T("Termino la jornada"))}</button>
         <button class="enlace-desact" id="desc-cancela">${esc(T("Anular esta jornada"))}</button></div>
       ${red}`;
+    // v341: si la jornada se abrió sola (desde el Registro) no se pudo decir que ibas con otro conductor: ahora se cambia aquí, solo para esta jornada.
+    // Es la misma cuenta de siempre (30 h y 9 h con doble tripulación); no se borra nada y se puede volver a quitar.
+    $("desc-hoy-doble2").onchange = (e) => { h.doble = e.target.checked; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); };
     $("desc-cambia-ok").onclick = () => {
       const ini = horaAMs($("desc-hoy-cambia").value);
       if (ini == null || Date.now() - ini > 30 * H) return avisoHoy(T("Esa hora es de hace más de 30 horas. Si fue antes, apúntala en «Apuntar» > «Una jornada»."));
