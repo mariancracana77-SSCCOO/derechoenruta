@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 339
+- Cabina de Mi día, escena de dormir (lo señaló Lorena en una captura: «eso queda feo»): los remolques aparcados parecían cajas flotando con las ruedas como manchas negras debajo. Ahora las ruedas son más bajas y se pegan a la caja, con un reborde y sombra de contacto. Solo estilo (cabina.css), nada de datos.
+
 ## Versión 338
 - Mi día / cabina de Inicio (lo pidió Lorena: «me gustan, retócala y sube ya»; escenas de Lorena-web): las cuatro escenas de fuera del parabrisas se rehacen en perspectiva y sin pegatinas. Carga y descarga: muelles con persiana, semáforo, focos, remolques aparcados y una carretilla que va y viene con un palé. Café: gasolinera con marquesina, surtidores, coche y la tienda con su rótulo. Descanso: aparcamiento de camiones con farola, pilotos y la luna. En casa: casa con chimenea que humea, valla y buzón. Cada escena cambia con la hora (amanecer, día, tarde y noche). Quitadas la carretilla, la caja, la taza, la luna y las «zzz» de antes. Las animaciones respetan «reducir movimiento» y `data-efectos="no"`. Solo dibujo: no toca datos del móvil ni cuentas. Guiones de las escenas en `herramientas/cabina-escenas/`. Guía actualizada (`guia.js` y `ro.js`, diapositiva «Inicio»).
 
