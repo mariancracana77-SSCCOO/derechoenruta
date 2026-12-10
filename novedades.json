@@ -2,6 +2,30 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "356",
+   "fecha": "2026-12-10",
+   "titulo": "La guía explica lo nuevo, en español y en rumano",
+   "cambios": [
+    {
+     "que": "La guía del Registro de actividades ahora son tres pasos cortos: lo básico, corregir lo apuntado, y países, descanso y PDF.",
+     "ver": "guia"
+    },
+    {
+     "que": "La guía explica que la jornada es una sola en toda la app, lo de «Lluvia, nieve y niebla» (solo con permiso de ubicación) y que la clave del foro no viaja en la copia de «Mis datos»."
+    }
+   ]
+  },
+  {
+   "v": "355",
+   "fecha": "2026-12-10",
+   "titulo": "Nueva presentación de la web en el navegador",
+   "cambios": [
+    {
+     "que": "Si abres la web desde el navegador (no la app instalada), la presentación es nueva: un mapa con un camión que recorre una ruta y, en cada parada, una herramienta de la app en un tique como los del tacógrafo. En la app instalada no cambia nada."
+    }
+   ]
+  },
+  {
    "v": "354",
    "fecha": "2026-12-10",
    "titulo": "Si empiezas la jornada en Mis descansos, el Registro y Inicio lo saben",
