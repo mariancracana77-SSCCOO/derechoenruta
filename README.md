@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 340
+- Registro de actividades (lo pidió Lorena: «aquí país inicio, país final» y «poder llegar a poner varias opciones»): el apartado se llama «País de inicio y país final de hoy» y sale desplegado de entrada (ya tenía los dos campos, pero plegado no se veían). Debajo, «Otros países por los que paso»: los que quieras, se añaden y se quitan a mano (cruce de frontera en el PDF). Lo ya apuntado como país de inicio y de fin no se toca. Sin cálculos nuevos. Guía y rumano al día. Prueba nueva: `pruebas/registro-pais-paso.cjs`.
+
 ## Versión 339
 - Cabina de Mi día, escena de dormir (lo señaló Lorena en una captura: «eso queda feo»): los remolques aparcados parecían cajas flotando con las ruedas como manchas negras debajo. Ahora las ruedas son más bajas y se pegan a la caja, con un reborde y sombra de contacto. Solo estilo (cabina.css), nada de datos.
 

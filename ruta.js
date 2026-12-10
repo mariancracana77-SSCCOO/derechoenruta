@@ -15,6 +15,7 @@
 // Ajuste en localStorage «ccoo-registro-ruta» {on: true | false} (sin él, se pregunta la primera vez).
 (function () {
   const RC = window.RegistroCuentas, $ = (i) => document.getElementById(i);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   if (!RC || !$("v-registro")) return;
   const { hora, dur, inicioDia, diaSiguiente, diaAnterior, trozosRuta, km, tramo, NOMBRE_DESCANSO, K, distancias, lugares, lugarTxt, QUE_LUGAR } = RC;
   const H = 3600000, M = 60000, AJ_KEY = "ccoo-registro-ruta", T = (x, o) => window.RegistroT ? window.RegistroT(x, o) : o ? String(x).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m)) : x;
@@ -219,9 +220,35 @@
     msgMarca(!nom ? T("Quitado.") : q === "inicio" ? T("Apuntado: empiezas la jornada en {p}.", { p: nom }) : T("Apuntado: acabas la jornada en {p}.", { p: nom }));
     if (window.RegistroPantalla) window.RegistroPantalla.refresca();
   });
-  pintaPais();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) pintaPais(); });
-  addEventListener("rg-idioma", () => { pinta(); pintaPais(); }); // al día siguiente, vacío otra vez
+  // v340: otros países por los que paso hoy (varios). Cada uno es una marca «frontera» con su país y la hora a la que se añadió; sale en el PDF como cruce de frontera
+  // apuntado a mano. Quitar uno solo borra esa marca (con «Deshacer»); inicio y fin no se tocan.
+  const pasosHoy = (l) => l.map((m, n) => ({ m, n })).filter(x => x.m.que === "frontera" && x.m.paso === true && x.m.t >= inicioDia(Date.now()));
+  function pintaPasos() {
+    const ul = $("rg-paso-lista"); if (!ul) return;
+    const xs = pasosHoy(marcas());
+    ul.innerHTML = xs.map(x => `<li><span>${esc(T(typeof RC.PAISES[x.m.pais] === "string" ? RC.PAISES[x.m.pais] : ""))}${typeof RC.PAISES[x.m.pais] === "string" ? " (" + esc(x.m.pais) + ")" : ""}</span><button type="button" class="rg-x" data-paso-quita="${x.n}" aria-label="${esc(T("Quitar este país"))}"><svg class="icono" aria-hidden="true"><use href="#i-borrar"/></svg></button></li>`).join("");
+  }
+  $("rg-paso-ok").addEventListener("click", () => {
+    const s = $("rg-pais-paso"), p = typeof RC.PAISES[s.value] === "string" ? s.value : "";
+    if (!p) { msgMarca(T("Elige un país."), true); return; }
+    const l = marcas();
+    if (pasosHoy(l).some(x => x.m.pais === p)) { msgMarca(T("Ese país ya está en la lista de hoy."), true); return; }
+    l.push({ t: Date.now(), que: "frontera", pais: p, paso: true }); l.sort((a, b) => a.t - b.t);
+    if (!guardaMarcas(l)) { msgMarca(T("No se ha podido guardar en este móvil."), true); return; }
+    s.value = ""; msgMarca(T("Apuntado: pasas por {p}.", { p: T(RC.PAISES[p]) })); pintaPasos();
+    if (window.RegistroPantalla) window.RegistroPantalla.refresca();
+  });
+  $("rg-paso-lista").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-paso-quita]"); if (!b) return;
+    const l = marcas(), n = +b.dataset.pasoQuita, quitada = l[n]; if (!quitada || quitada.que !== "frontera" || quitada.paso !== true) return;
+    l.splice(n, 1); if (!guardaMarcas(l)) { msgMarca(T("No se ha podido guardar en este móvil."), true); return; }
+    msgMarca(T("Quitado: {p}.", { p: T(typeof RC.PAISES[quitada.pais] === "string" ? RC.PAISES[quitada.pais] : "") })); pintaPasos();
+    if (window.RegistroPantalla) window.RegistroPantalla.refresca();
+    if (window.DRAviso) window.DRAviso(T("País quitado"), () => { const m2 = marcas(); m2.push(quitada); m2.sort((a, b) => a.t - b.t); guardaMarcas(m2); pintaPasos(); if (window.RegistroPantalla) window.RegistroPantalla.refresca(); });
+  });
+  pintaPais(); pintaPasos();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { pintaPais(); pintaPasos(); } });
+  addEventListener("rg-idioma", () => { pinta(); pintaPais(); pintaPasos(); }); // al día siguiente, vacío otra vez
 
   // ---------- Mapa a pantalla completa ----------
   let LEAFLET = null;
