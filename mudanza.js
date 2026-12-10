@@ -14,8 +14,9 @@
 (function () {
   const VIEJA = "mariancracana77-ssccoo.github.io", NUEVA = "derechoenruta.app", URL_NUEVA = "https://derechoenruta.app/";
   const APP = "ccoo-calsina-carre", FORMATO = 1, MAX_ARCHIVO = 80 * 1024 * 1024, MAX_VALOR = 8 * 1024 * 1024;
-  // Lo que no se lleva: solo sirve en esta dirección (push), es del panel, son contadores o cachés que se rehacen solos
-  const FUERA = /^ccoo-(push|adm-|borrador-|olvido|revisado|sem-|mes-|dia-|contad|textos-|copia$|v$|recupera-oculto-|aviso-dominio|aviso-nueva|aviso-cond-|tarifas$|bienvenida$|desc-aviso$|ultima-visita$)/;
+  // Lo que no se lleva: solo sirve en esta dirección (push), es del panel, son contadores o cachés que se rehacen solos,
+  // y la llave anónima del foro, de compañeros y del mercadillo (con ella se firma lo que escribes: no debe viajar en un archivo)
+  const FUERA = /^ccoo-(push|adm-|borrador-|olvido|revisado|sem-|mes-|dia-|contad|textos-|copia$|v$|recupera-oculto-|aviso-dominio|aviso-nueva|aviso-cond-|tarifas$|bienvenida$|desc-aviso$|ultima-visita$|foro$|companeros$|mercadillo$)/;
   // Ajustes que las herramientas guardan solas al abrirlas (valores por defecto): no cuentan para preguntar «juntar o sustituir»
   const AJUSTES = /^ccoo-(ejes|ferry|sobresale|conversor|galibos|remolque|lectura|mi-idioma|idioma|ultimo-idioma|vista-cal|aviso-privacidad)$/;
   const CLAVE = /^ccoo-[a-z0-9_.-]{1,80}$/i;

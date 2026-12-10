@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 351
+- Foro, parte 2 (plan del foro): «Llevarme mis datos» ya no mete en el archivo las llaves del foro, de compañeros y del mercadillo (con ellas se firma lo que escribes y no deben viajar en un archivo). No se borra ni se cambia nada en el móvil; solo se deja de copiar. Consecuencia: quien pase sus datos a otro móvil no se lleva su identidad del foro. Prueba: pruebas/mudanza-foro.cjs.
+
 ## Versión 350
 - Foro de conductores, fase 1 (lo pidió Lorena: «ejecuta el servidor del foro» y «cuanto más mejor en el tema foro»; el servidor ya está aplicado desde las 17:22 del 10/12): el foro se llama «Foro de conductores»; etiquetas Tacógrafo, Descansos, Convenio, Incentivos y Otras (las antiguas se siguen leyendo); normas cortas; casilla «Tengo 18 años o más»; aviso «Antigua: puede estar desactualizada» a los 90 días; motivos de denuncia «Avisa de controles o radares» y «Tiene datos personales»; entrada en Inicio; «Mi duda del día» en el Registro abre el foro con el texto escrito para revisarlo (no publica solo); guía y rumano al día. Prueba nueva: pruebas/foro.cjs.
 

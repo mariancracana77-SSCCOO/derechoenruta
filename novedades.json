@@ -2,6 +2,16 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "351",
+   "fecha": "2026-12-10",
+   "titulo": "«Llevarme mis datos» no se lleva tu identidad del foro",
+   "cambios": [
+    {
+     "que": "Al pasar tus datos a otro móvil, el archivo ya no lleva la clave con la que firmas lo que escribes en el foro. En el móvil de siempre no se cambia ni se borra nada. En el móvil nuevo, tus preguntas viejas del foro no salen como tuyas."
+    }
+   ]
+  },
+  {
    "v": "350",
    "fecha": "2026-12-10",
    "titulo": "Foro de conductores: preguntas y respuestas entre compañeros",
