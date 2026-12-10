@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 342
+- Mis descansos (lo pidió Lorena: «todo lo automático se puede corregir»; sin cuentas nuevas, nada se borra): en «Todo lo apuntado», cada descanso semanal calculado solo tiene el botón «No era un descanso semanal» (p. ej. un día sin apuntar que fabricó un semanal y una deuda falsos). El descanso no se borra: pasa a «Descansos que dijiste que no eran semanales» con «Volver a contarlo», y hay «Deshacer» 10 s. Guía y rumano al día. Prueba nueva: `pruebas/descansos-no-era-semanal.cjs`.
+
 ## Versión 341
 - Mis descansos (lo pidió Lorena: «todo lo automático se puede corregir»; misma cuenta de siempre, nada se borra): con la jornada ya abierta —por ejemplo la que se abre sola desde el Registro— ahora se puede marcar «Hoy voy con otro conductor (doble tripulación)» dentro de «Cambiar la hora de inicio», y volver a quitarlo. Antes solo se podía al empezar la jornada a mano. Guía y rumano al día. Prueba nueva: `pruebas/descansos-doble-hoy.cjs`.
 ## Versión 340

@@ -148,15 +148,20 @@
   // empieza al terminar la jornada y acaba al empezar la siguiente. Si todavía no has empezado otra, está «en curso» y crece con el reloj.
   // Lo que ya tenías apuntado a mano manda: si se cruza con una de estas franjas, esa franja no se crea. No se guarda nada nuevo
   // (se calcula cada vez), salvo la casilla «en casa» de cada descanso (DATOS.casaAuto).
+  // v342 (lo pidió Lorena: «todo lo automático se puede corregir»): «No era un descanso semanal» (p. ej. un día que no apuntaste y fabricó un semanal falso).
+  // Se guarda solo la marca (DATOS.noSem); el descanso no se borra ni se pierde: sale en «Descansos que dijiste que no eran semanales» con «Volver a contarlo».
+  let DESCARTADOS = [];
   function autoSemanales() {
-    const ahora = Date.now(), man = DATOS.lista.filter(x => x.tipo !== "comp"), res = [];
+    const ahora = Date.now(), man = DATOS.lista.filter(x => x.tipo !== "comp"), res = []; DESCARTADOS = [];
     const js = DATOS.jornadas.filter(j => Number.isFinite(j.ini) && Number.isFinite(j.fin) && j.fin > j.ini).sort((a, b) => a.ini - b.ini);
     js.forEach((j, i) => {
       const nj = js[i + 1], sigue = nj && nj.ini >= j.fin - MIN ? nj.ini : (!nj && DATOS.hoy && DATOS.hoy.ini >= j.fin - MIN ? DATOS.hoy.ini : null);
       const curso = sigue == null, fin = curso ? ahora : sigue;
       if (fin - j.fin < 24 * H || (curso && fin - j.fin > 14 * DIA)) return;
       if (man.some(x => x.ini < fin && x.fin > j.fin)) return;
-      res.push({ id: "auto-" + j.id, ini: j.fin, fin, auto: true, curso, casa: !!(DATOS.casaAuto || {})["auto-" + j.id] });
+      const x = { id: "auto-" + j.id, ini: j.fin, fin, auto: true, curso, casa: !!(DATOS.casaAuto || {})["auto-" + j.id] };
+      if ((DATOS.noSem || {})[x.id] && !curso) { DESCARTADOS.push(x); return; } // en curso no se descarta: aún no se sabe cuánto durará
+      res.push(x);
     });
     return res;
   }
@@ -693,7 +698,7 @@
         <small>${esc(diaH(x.ini))} → ${esc(diaH(x.fin))}</small>
         ${notas.length ? `<div class="desc-pills">${notas.map(t => `<i>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</i>`).join("")}</div>` : ""}
         ${malas.map(m => `<span class="desc-mal">${icono("alerta", "p")}${esc(m)}</span>`).join("")}
-        ${x.auto ? `<label class="check ds-casa"><input type="checkbox" data-casa-auto="${esc(x.id)}" ${x.casa ? "checked" : ""}><span>${esc(T("Lo hice en casa (o en la base de la empresa)"))}</span></label>`
+        ${x.auto ? `<label class="check ds-casa"><input type="checkbox" data-casa-auto="${esc(x.id)}" ${x.casa ? "checked" : ""}><span>${esc(T("Lo hice en casa (o en la base de la empresa)"))}</span></label>${x.curso ? "" : `<button type="button" class="btn sec ds-nosem" data-no-sem="${esc(x.id)}">${esc(T("No era un descanso semanal"))}</button>`}`
           : `<span class="ds-bots">${quitar(x.id, T("Quitar este descanso"), 1)}</span>`}</div>`;
     };
     $("desc-lista").innerHTML = claves.length ? claves.map((k, i) => {
@@ -715,6 +720,18 @@
       d.dataset.tocada = "1"; ABIERTAS.clear(); ABIERTAS.add(-1); // -1: ya has tocado algo, no vuelve a abrir sola la primera
       $("desc-lista").querySelectorAll("details[data-sem-k][open]").forEach(o => ABIERTAS.add(+o.dataset.semK));
     }));
+    { // v342: lo descartado no se pierde: aquí se puede volver a contar
+      let z = $("desc-nosem");
+      if (!z) { z = document.createElement("details"); z.id = "desc-nosem"; z.className = "desc-mas"; $("desc-lista").insertAdjacentElement("afterend", z);
+        z.addEventListener("click", (e) => { const b = e.target.closest("[data-vuelve-sem]"); if (!b) return; const n = { ...(DATOS.noSem || {}) }; delete n[b.dataset.vuelveSem]; DATOS.noSem = n; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); }); }
+      c.descartados = DESCARTADOS;
+      z.hidden = !DESCARTADOS.length;
+      const tenia = z.open, foco = z.contains(document.activeElement);
+      if (DESCARTADOS.length) z.innerHTML = `<summary>${esc(T("Descansos que dijiste que no eran semanales ({n})", { n: DESCARTADOS.length }))}</summary><ul class="desc-lista">${DESCARTADOS.map(x => `<li class="desc-sem"><span>${esc(diaH(x.ini))} → ${esc(diaH(x.fin))} · ${esc(hCorta((x.fin - x.ini) / H))}</span> <button type="button" class="btn sec" data-vuelve-sem="${esc(x.id)}">${esc(T("Volver a contarlo"))}</button></li>`).join("")}</ul>`;
+      if (tenia) z.open = true; if (foco && DESCARTADOS.length) { const sm = z.querySelector("summary"); if (sm) sm.focus(); }
+    }
+    $("desc-lista").querySelectorAll("[data-no-sem]").forEach(b => b.onclick = () => { DATOS.noSem = { ...(DATOS.noSem || {}), [b.dataset.noSem]: true }; guarda(); pinta(); dispatchEvent(new Event("dr-sincro"));
+      if (window.DRAviso) window.DRAviso(T("Ya no cuenta como descanso semanal (si tenía horas por compensar, también dejan de contarse)"), () => { const n = { ...(DATOS.noSem || {}) }; delete n[b.dataset.noSem]; DATOS.noSem = n; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); }); });
     $("desc-lista").querySelectorAll("[data-casa-auto]").forEach(i => i.onchange = () => { DATOS.casaAuto = { ...(DATOS.casaAuto || {}), [i.dataset.casaAuto]: i.checked }; if (!i.checked) delete DATOS.casaAuto[i.dataset.casaAuto]; guarda(); pinta(); });
     $("desc-lista").querySelectorAll("[data-quita]").forEach(b => b.onclick = () => {
       if (!confirm(T("¿Quitarlo de tu lista?"))) return;
@@ -1066,8 +1083,11 @@
         if (!nl.length && !nj.length) { aviso(T("Esa copia no tiene apuntes nuevos: ya los tienes todos en este móvil.")); return; }
         if (!confirm(vacio ? T("La copia tiene {n} apuntes. ¿Recuperarlos en este móvil?", { n: nl.length + nj.length })
           : T("La copia tiene {n} apuntes que no están en este móvil. Se añaden a los que ya tienes (no se borra nada). ¿Seguir?", { n: nl.length + nj.length }))) return;
-        if (vacio) DATOS = completa({ lista: nl, jornadas: nj, internacional: !!d.internacional, doble: !!d.doble, avisos: d.avisos !== false, ver: d.ver || {}, aviso: d.aviso || {} });
-        else { DATOS.lista.push(...nl); DATOS.jornadas.push(...nj); DATOS = completa(DATOS); }
+        // v342: las marcas «No era un descanso semanal» y «en casa» de la copia también se recuperan (las del móvil mandan)
+        const mapaDe = (o) => (o && typeof o === "object" && !Array.isArray(o)) ? Object.fromEntries(Object.entries(o).filter(([k, v]) => typeof k === "string" && k.length < 80 && v === true)) : {};
+        const noSemC = mapaDe(d.noSem), casaC = mapaDe(d.casaAuto);
+        if (vacio) DATOS = completa({ lista: nl, jornadas: nj, internacional: !!d.internacional, doble: !!d.doble, avisos: d.avisos !== false, ver: d.ver || {}, aviso: d.aviso || {}, noSem: noSemC, casaAuto: casaC });
+        else { DATOS.lista.push(...nl); DATOS.jornadas.push(...nj); DATOS.noSem = { ...noSemC, ...(DATOS.noSem || {}) }; DATOS.casaAuto = { ...casaC, ...(DATOS.casaAuto || {}) }; DATOS = completa(DATOS); }
         guarda(); pinta();
         ok(T("Copia recuperada."));
       } catch (_) { aviso(T("Ese archivo no es una copia de «Mis descansos». Elige el PDF (o el .json antiguo) que guardaste con «Guardar una copia».")); }

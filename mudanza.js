@@ -169,7 +169,7 @@
   const REALES = {
     "ccoo-ganancias": { u: "u_gan", mapas: ["dias", "libres", "precio", "oculto", "fijo"],
       cuenta: (d) => new Set([...Object.keys(d?.dias || {}).filter(f => lleno(d.dias[f])), ...Object.keys(d?.libres || {}).filter(f => d.libres[f])]).size },
-    "ccoo-descansos": { u: "u_desc", listas: ["lista", "jornadas"], cuenta: (d) => na(d?.lista) + na(d?.jornadas) },
+    "ccoo-descansos": { u: "u_desc", listas: ["lista", "jornadas"], mapas: ["noSem", "casaAuto"], cuenta: (d) => na(d?.lista) + na(d?.jornadas) },
     "ccoo-aparcar-mios": { u: "u_apar", raiz: true, cuenta: (d) => na(d) },
     "ccoo-muelles": { u: "u_mue", listas: ["fichas"], cuenta: (d) => na(d?.fichas) },
     "ccoo-nominas": { u: "u_nom", listas: ["lista"], cuenta: (d) => na(d?.lista) },
