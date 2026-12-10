@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 344
+- Registro de actividades (urgente, Lorena: «Finalizar jornada, JUNTO A INICIO»): en la tarjeta de Inicio y en el Registro, «Inicio de jornada» y «Finalizar jornada» salen siempre uno al lado del otro (mismo alto y ancho); el que no toca sale apagado, con una línea («Empieza la jornada primero» o «La jornada está en marcha»). Lo que hace cada botón no cambia. El botón se llama «Finalizar jornada» (antes «Terminar jornada») en toda la app, la guía y el rumano. Prueba ampliada: `pruebas/registro-inicio-jornada.cjs` (mide que están juntos).
+
 ## Versión 343
 - Registro de actividades (lo pidió el padre: «todo en un solo sitio»; Lorena lo aprobó): botón «Inicio de jornada» en el Registro y en la tarjeta de Inicio (pide elegir con qué actividad empiezas; no empieza nada solo) y «Terminar jornada» también dentro del Registro (antes «Empiezo / Termino la jornada»: mismo botón, nombre nuevo en toda la app y la guía). Mientras descansas, el Registro enseña a qué hora se cumple el descanso diario de 11 h y de 9 h y el semanal de 24 y 45 h (solo suma esas horas al inicio del descanso; ninguna cuenta nueva). Nada se borra. Guía y rumano al día. Prueba nueva: `pruebas/registro-inicio-jornada.cjs`.
 

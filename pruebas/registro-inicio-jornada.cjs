@@ -1,4 +1,4 @@
-// v343 (el padre: todo en «Registro de actividades»): botón «Inicio de jornada» (Inicio y Registro), «Terminar jornada» también en el Registro,
+// v343 (el padre: todo en «Registro de actividades»): botón «Inicio de jornada» (Inicio y Registro), «Finalizar jornada» también en el Registro,
 // y el descanso diario/semanal visible en el Registro. Nada se calcula de nuevo ni se guarda aparte.
 //   BASE=http://localhost:8801/ NODE_PATH=$(npm root -g) node pruebas/registro-inicio-jornada.cjs [carpeta capturas]
 process.env.TZ = "Europe/Madrid";
@@ -21,6 +21,14 @@ const abre = async (b, claves, hash = "") => {
   // 1) Inicio sin jornada
   let { ctx, p, errs } = await abre(b, {});
   ok(await p.locator("#ar-reg [data-ar-ini]").count() === 1, "Inicio, sin jornada: hay botón «Inicio de jornada» en la tarjeta del Registro de actividades");
+  // v344 (Lorena: «Finalizar jornada, JUNTO A INICIO»): los dos botones a la vista, uno al lado del otro, misma altura y ancho; «Finalizar» apagado sin jornada
+  const juntos = async (sel) => p.evaluate((sel) => { const a = document.querySelector(sel + " [data-ar-ini], " + sel + " [data-rj-ini]"), f = document.querySelector(sel + " [data-ar-fin], " + sel + " [data-rj-fin]"); if (!a || !f) return null; const A = a.getBoundingClientRect(), F = f.getBoundingClientRect();
+    return { mismaFila: Math.abs(A.top - F.top) < 2, mismoAlto: Math.abs(A.height - F.height) < 2, mismoAncho: Math.abs(A.width - F.width) < 3, juntos: F.left >= A.right - 1 && F.left - A.right < 24, dentro: A.left >= 0 && F.right <= innerWidth + 1, aOff: a.disabled, fOff: f.disabled, aTxt: a.innerText.trim(), fTxt: f.innerText.trim() }; }, sel);
+  let J = await juntos("#ar-reg");
+  ok(J && J.mismaFila && J.mismoAlto && J.mismoAncho && J.juntos && J.dentro, "Inicio y Finalizar se ven JUNTOS, en la misma fila, mismo alto y ancho, dentro de la pantalla " + JSON.stringify(J));
+  ok(J && J.aTxt === "Inicio de jornada" && J.fTxt === "Finalizar jornada" && !J.aOff && J.fOff, "se llaman «Inicio de jornada» y «Finalizar jornada»; sin jornada, «Finalizar» está apagado");
+  ok(/Empieza la jornada primero/.test(await p.locator("#ar-reg").innerText()), "y dice «Empieza la jornada primero»");
+  if (OUT) await p.locator("#ar-reg").screenshot({ path: OUT + "/inicio-y-finalizar-juntos-sin-jornada-390.png" });
   await p.locator("#ar-reg [data-ar-ini]").click(); await p.waitForTimeout(300);
   ok(/Elige con qué empiezas la jornada/.test(await p.locator("#ar-reg").innerText()), "al pulsarlo pide elegir la actividad primero");
   const antes = await p.evaluate(() => localStorage.getItem("ccoo-registro"));
@@ -29,23 +37,30 @@ const abre = async (b, claves, hash = "") => {
   await p.locator('#ar-reg [data-ar-k="c"]').click(); await p.waitForTimeout(300);
   ok(/¿Empiezas Conducción ahora\?/.test(await p.locator("#ar-reg").innerText()), "la actividad elegida pide confirmar como siempre");
   await p.waitForTimeout(500); await p.locator("#ar-reg [data-ar-si]").click(); await p.waitForTimeout(800);
-  ok(await p.locator("#ar-reg [data-ar-fin]").count() === 1 && /Terminar jornada/.test(await p.locator("#ar-reg [data-ar-fin]").innerText()), "con la jornada en marcha el botón es «Terminar jornada»");
-  ok(await p.locator("#ar-reg [data-ar-ini]").count() === 0, "y ya no sale «Inicio de jornada»");
+  ok(await p.locator("#ar-reg [data-ar-fin]").count() === 1 && /Finalizar jornada/.test(await p.locator("#ar-reg [data-ar-fin]").innerText()), "con la jornada en marcha el botón es «Finalizar jornada»");
+  J = await juntos("#ar-reg");
+  ok(J && J.aOff && !J.fOff && J.mismaFila, "con la jornada en marcha, «Inicio de jornada» queda apagado y «Finalizar jornada» activo, juntos");
+  if (OUT) await p.locator("#ar-reg").screenshot({ path: OUT + "/inicio-y-finalizar-juntos-con-jornada-390.png" });
   ok(errs.length === 0, "sin errores de JavaScript " + errs.join("|"));
   await ctx.close();
   // 2) Pantalla del Registro
   ({ ctx, p, errs } = await abre(b, {}, "#registro"));
   ok(/Inicio de jornada/.test(await p.locator("#rg-jornada").innerText()), "Registro, sin jornada: «Inicio de jornada» arriba");
+  J = await juntos("#rg-jornada");
+  ok(J && J.mismaFila && J.mismoAlto && J.mismoAncho && J.juntos && J.dentro && J.fOff && !J.aOff && J.fTxt === "Finalizar jornada", "Registro: Inicio y Finalizar juntos (Finalizar apagado sin jornada) " + JSON.stringify(J));
   await p.locator("#rg-jornada [data-rj-ini]").click(); await p.waitForTimeout(300);
   ok(/Elige con qué empiezas/.test(await p.locator("#rg-jor-msg").innerText()), "al pulsarlo dice qué hacer (elegir actividad)");
   if (OUT) await p.screenshot({ path: OUT + "/registro-inicio-de-jornada-390.png" });
   await p.locator("#rg-botones [data-k=\"c\"], #rg-botones button").first().click().catch(() => {}); await p.waitForTimeout(300);
   await ctx.close();
-  // 3) Jornada abierta -> «Terminar jornada» en el Registro; y descanso visible
+  // 3) Jornada abierta -> «Finalizar jornada» en el Registro; y descanso visible
   const n = Date.now();
   ({ ctx, p, errs } = await abre(b, { "ccoo-descansos": { lista: [], jornadas: [], hoy: { ini: n - 2 * H, doble: false, partido: false } } }, "#registro"));
   await p.waitForTimeout(1500);
-  ok(/Terminar jornada/.test(await p.locator("#rg-jornada").innerText()), "Registro, con jornada abierta: «Terminar jornada» arriba");
+  ok(/Finalizar jornada/.test(await p.locator("#rg-jornada").innerText()), "Registro, con jornada abierta: «Finalizar jornada» arriba");
+  J = await juntos("#rg-jornada");
+  ok(J && J.aOff && !J.fOff && J.juntos, "Registro, con jornada: «Inicio» apagado y «Finalizar» activo, juntos");
+  if (OUT) await p.screenshot({ path: OUT + "/registro-inicio-y-finalizar-juntos-390.png" });
   await ctx.close();
   ({ ctx, p, errs } = await abre(b, { "ccoo-registro": { v: 1, log: [{ k: "o", s: n - 14 * H }, { k: "c", s: n - 13 * H }, { k: "r", s: n - 10 * H }], deshacer: null, copia: null } }, "#registro"));
   const cif = await p.locator("#rg-cifras").evaluate(e => e.textContent.replace(/\s+/g, " "));
@@ -68,5 +83,16 @@ const abre = async (b, claves, hash = "") => {
   if (OUT) { await p.locator("#rg-cifras").evaluate(e => e.querySelector("details") && (e.querySelector("details").open = true)); await p.locator("#rg-cifras").screenshot({ path: OUT + "/registro-descanso-visible-390.png" }); }
   ok(errs.length === 0, "Registro: sin errores de JavaScript " + errs.join("|"));
   await ctx.close();
+  // revisor v344: a 320 px con «Letra muy grande» los nombres no se parten a media palabra (como mucho 2 líneas) y el botón activo es claro como el de Inicio
+  for (const j of [false, true]) {
+    ({ ctx, p, errs } = await abre(b, Object.assign({ "ccoo-lectura": { letra: "muy-grande" } }, j ? { "ccoo-descansos": { lista: [], jornadas: [], hoy: { ini: n - 3 * H, doble: false, partido: false } } } : {}), "#registro"));
+    await p.setViewportSize({ width: 320, height: 800 }); await p.waitForTimeout(1500);
+    const r = await p.evaluate(() => [...document.querySelectorAll("#rg-jornada .btn")].map(x => { const sp = x.querySelector("span"), rg = document.createRange(); rg.selectNodeContents(sp);
+      return { lineas: new Set([...rg.getClientRects()].map(q => Math.round(q.top))).size, sobra: x.scrollWidth > x.clientWidth + 1, claro: /255, 255, 255/.test(getComputedStyle(x).backgroundImage), ancho: Math.round(x.getBoundingClientRect().width) }; }));
+    ok(r.length === 2 && r.every(x => x.lineas <= 2 && !x.sobra && x.ancho >= 100), "320 px + letra muy grande (" + (j ? "con" : "sin") + " jornada): los dos botones caben y no se parten a media palabra " + JSON.stringify(r));
+    ok(r.every(x => x.claro), "y son claros como los de Inicio (también el activo)");
+    if (OUT) await p.locator("#rg-jornada").screenshot({ path: OUT + "/registro-320-muy-grande-" + (j ? "con" : "sin") + "-jornada.png" });
+    await ctx.close();
+  }
   await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN"); process.exit(mal ? 1 : 0);
 })();

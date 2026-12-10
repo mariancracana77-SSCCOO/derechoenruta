@@ -358,7 +358,7 @@
   }
   // v305 (Lorena: «si activo en donde sea que estoy trabajando, que todo lo ponga y se active»): el Registro y Mis descansos
   // dicen lo mismo. Con una actividad de trabajo abierta, Mis descansos empieza la jornada (si no la hay) desde que empezaste a
-  // trabajar; al pulsar «Terminar jornada» allí, aquí se pone Descanso; al pulsar «Inicio de jornada» allí, aquí «Otros
+  // trabajar; al pulsar «Finalizar jornada» allí, aquí se pone Descanso; al pulsar «Inicio de jornada» allí, aquí «Otros
   // trabajos» (si usas el Registro). Solo se añaden actividades como al tocar un botón (con «Deshacer»); nada se borra.
   const TRABAJO = { c: 1, ca: 1, de: 1, o: 1, d: 1 };
   // Desde cuándo trabajas: hacia atrás mientras sean trabajos o paradas cortas (menos de 3 h; el descanso diario es más largo)

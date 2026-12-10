@@ -465,11 +465,11 @@
       const si = pideIn.que === "k" ? tr("Sí, empezar") : tr("Sí, terminar");
       h += `<div class="ar-reg-pide ar-rt-${pideIn.que === "k" ? R.tipo(pideIn.k) : "n"}" role="alert"><p>${esc(q)}</p><div class="ar-reg-acc"><button type="button" class="ar-rsi" data-ar-si>${esc(si)}</button><button type="button" class="ar-rno" data-ar-no>${esc(tr("No"))}</button></div></div>`;
     }
+    // v344 (Lorena: «Finalizar jornada, junto a Inicio»): los dos botones siempre a la vista, uno al lado del otro; el que no toca está apagado y dice por qué
+    h += `<div class="ar-reg-jor"><button type="button" class="ar-rp ar-rini${x ? " off" : ""}" data-ar-ini${x ? ' disabled aria-disabled="true"' : ""}>${esc(tr("Inicio de jornada"))}</button><button type="button" class="ar-rp ar-rfin${x ? "" : " off"}" data-ar-fin${x ? "" : ' disabled aria-disabled="true"'}>${esc(tr("Finalizar jornada"))}</button></div><p class="ar-reg-jor-n">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`;
     h += `<div class="ar-reg-bot">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${k === o && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${k === o && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
     const pie = [];
-    if (!x) pie.push(`<button type="button" class="ar-rp ar-rini" data-ar-ini>${esc(tr("Inicio de jornada"))}</button>`);
     if (R.puedeDeshacer() && u && ahora - u.s < 10 * 60000) pie.push(`<button type="button" class="ar-rp" data-ar-des>${esc(tr("Deshacer"))}</button>`);
-    if (x) pie.push(`<button type="button" class="ar-rp ar-rfin" data-ar-fin>${esc(tr("Terminar jornada"))}</button>`);
     if (pie.length) h += `<div class="ar-reg-pie">${pie.join("")}</div>`;
     c.innerHTML = h;
   }
@@ -490,15 +490,13 @@
       }
     });
   }
-  // v343: los mismos botones «Inicio de jornada» / «Terminar jornada» dentro de la pantalla del Registro de actividades
+  // v343: los mismos botones «Inicio de jornada» / «Finalizar jornada» dentro de la pantalla del Registro de actividades
   function pintaJornadaReg() {
     const c = $("rg-jornada"); if (!c) return;
     let x = null; try { x = descanso(); } catch (_) { x = null; }
-    const pide = c.querySelector(".rg-jor-pide");
-    if (c.dataset.x === (x ? "1" : "0") && c.firstChild && !pide) return;
+    if (c.dataset.x === (x ? "1" : "0") && c.firstChild) return;
     c.dataset.x = x ? "1" : "0";
-    c.innerHTML = x ? `<button type="button" class="btn zc-btn rg-jor-fin" data-rj-fin>${icono("reloj", "p")}<span>${esc(tr("Terminar jornada"))}</span></button>`
-      : `<button type="button" class="btn zc-btn rg-jor-ini" data-rj-ini>${icono("reloj", "p")}<span>${esc(tr("Inicio de jornada"))}</span></button><p class="rg-jor-msg" id="rg-jor-msg" role="status" aria-live="polite"></p>`;
+    c.innerHTML = `<div class="ar-reg-jor"><button type="button" class="btn zc-btn rg-jor-ini${x ? " off" : ""}" data-rj-ini${x ? ' disabled aria-disabled="true"' : ""}>${icono("reloj", "p")}<span>${esc(tr("Inicio de jornada"))}</span></button><button type="button" class="btn zc-btn rg-jor-fin${x ? "" : " off"}" data-rj-fin${x ? "" : ' disabled aria-disabled="true"'}>${icono("reloj", "p")}<span>${esc(tr("Finalizar jornada"))}</span></button></div><p class="rg-jor-msg" id="rg-jor-msg" role="status" aria-live="polite">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`;
   }
   { const c = $("rg-jornada");
     if (c) c.addEventListener("click", (e) => {

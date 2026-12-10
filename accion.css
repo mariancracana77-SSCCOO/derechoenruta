@@ -2986,3 +2986,19 @@ body.ar .ar-reg .ar-reg-ver { color: #fff; font-weight: 700; font-size: .875rem;
 .ar-rini { background: linear-gradient(180deg, #ffffff, #dfe4ec); color: #14181f; flex: 1 1 100%; min-height: 52px; box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 #fff; }
 .rg-jornada { margin: 0 0 10px; } .rg-jornada .btn { width: 100%; min-height: 52px; font-weight: 800; }
 .rg-jor-msg { margin: 6px 0 0; font-weight: 600; color: var(--suave); }
+
+/* v344 · Inicio de jornada | Finalizar jornada, siempre juntos (Inicio y Registro de actividades); el que no toca, apagado */
+.ar-reg-jor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 6px; }
+.ar-reg-jor .ar-rp { width: 100%; min-height: 56px; flex: none; justify-content: center; text-align: center; line-height: 1.15; }
+.ar-reg-jor .ar-rini, .ar-reg-jor .ar-rfin { background: linear-gradient(180deg, #ffffff, #dfe4ec); color: #14181f; box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 #fff; font-weight: 800; }
+.ar-reg-jor .off, .ar-reg-jor [disabled] { opacity: .5; filter: grayscale(1); cursor: not-allowed; box-shadow: none; transform: none; }
+.ar-reg-jor-n { margin: 0 0 10px; font-size: .875rem; font-weight: 600; opacity: .85; text-align: center; }
+.rg-jornada .ar-reg-jor .btn { min-height: 56px; font-weight: 800; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.rg-jornada .ar-reg-jor .off, .rg-jornada .ar-reg-jor [disabled] { opacity: .5; filter: grayscale(1); cursor: not-allowed; }
+/* v344 (revisor): en el Registro los dos botones son claros como los de Inicio y a 320 px con letra muy grande el nombre no se parte a media palabra */
+#v-registro .rg-jornada .ar-reg-jor .btn { background: linear-gradient(180deg, #ffffff, #dfe4ec) !important; color: #14181f !important; border: 0; box-shadow: 0 3px 0 #0a0d13, inset 0 1px 0 #fff; padding: 8px 6px; min-width: 0; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: center; font-size: clamp(.8125rem, 3.6vw, 1rem); }
+#v-registro .rg-jornada .ar-reg-jor .btn span { overflow-wrap: normal; word-break: normal; hyphens: none; min-width: 0; }
+#v-registro .rg-jornada .ar-reg-jor .btn .icono { display: none; }
+#v-registro .rg-jornada .ar-reg-jor .off, #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .6; filter: grayscale(1); box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-registro .rg-jornada .ar-reg-jor .off, :root:not([data-theme="light"]) #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .65; } }
+:root[data-theme="dark"] #v-registro .rg-jornada .ar-reg-jor .off, :root[data-theme="dark"] #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .65; }

@@ -1,4 +1,4 @@
-// v333: el Registro de actividades en Inicio (los 4 botones del tacógrafo, pregunta antes, Deshacer, Terminar jornada) y que Mis descansos
+// v333: el Registro de actividades en Inicio (los 4 botones del tacógrafo, pregunta antes, Deshacer, Finalizar jornada) y que Mis descansos
 // no pierde nada. Uso: BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/inicio-registro.cjs
 process.env.TZ = "Europe/Madrid";
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
@@ -27,7 +27,7 @@ let fallos = 0; const ok = (c, t) => { if (!c) { fallos++; console.log("FALLA: "
     ok(await p.locator("#ar-reg [data-ar-para]").count() === 0, "sin Parar en la tarjeta de Inicio");
     ok(await p.locator("#ar-reg [data-ar-k]").count() === 4, "cuatro actividades del tacógrafo en Inicio");
     ok(/Pulsa una actividad/.test(await p.locator("#ar-reg-ahora").innerText()), "sin actividad dice que pulses una");
-    ok(await p.locator("#ar-reg [data-ar-fin]").count() === 0, "sin jornada no hay «Terminar jornada»");
+    ok(await p.locator("#ar-reg [data-ar-fin]").count() === 1 && await p.locator("#ar-reg [data-ar-fin]").isDisabled(), "sin jornada «Finalizar jornada» sale apagado, junto a «Inicio de jornada» (v344)");
     // pregunta antes y «No» no cambia nada
     await p.locator('#ar-reg [data-ar-k="o"]').click();
     ok(/Empiezas Otros trabajos ahora/.test(await p.locator(".ar-reg-pide").innerText()), "pregunta «¿Empiezas Otros trabajos ahora?»");
@@ -38,7 +38,7 @@ let fallos = 0; const ok = (c, t) => { if (!c) { fallos++; console.log("FALLA: "
     let r = await reg(p); ok(r && r.log.length === 1 && r.log[0].k === "o", "«Sí» apunta Otros trabajos en ccoo-registro");
     let d = await des(p); ok(d && d.hoy && Number.isFinite(d.hoy.ini), "la jornada de Mis descansos empieza sola");
     ok(/Otros trabajos/.test(await p.locator("#ar-reg-ahora").innerText()), "la tarjeta enseña Otros trabajos");
-    ok(await p.locator("#ar-reg [data-ar-fin]").count() === 1, "ahora sí sale «Terminar jornada»");
+    ok(await p.locator("#ar-reg [data-ar-fin]").count() === 1, "ahora sí sale «Finalizar jornada»");
     // otra actividad y descanso: el descanso NO cierra la jornada
     await p.locator('#ar-reg [data-ar-k="c"]').click(); await p.locator("[data-ar-si]").click(); await p.waitForTimeout(650);
     await p.locator('#ar-reg [data-ar-k="r"]').click(); await p.locator("[data-ar-si]").click(); await p.waitForTimeout(650);
@@ -50,7 +50,7 @@ let fallos = 0; const ok = (c, t) => { if (!c) { fallos++; console.log("FALLA: "
     r = await reg(p); ok(r.log.map(x => x.k).join() === "o,c", "«Deshacer» quita el descanso");
     ok(errs.length === 0, "sin errores de JavaScript: " + errs.join("|"));
     await ctx.close(); }
-  // 2) Jornada de 3 h: «Terminar jornada» apunta la jornada, pasa el Registro a Descanso y se puede deshacer
+  // 2) Jornada de 3 h: «Finalizar jornada» apunta la jornada, pasa el Registro a Descanso y se puede deshacer
   { const { p, ctx, errs } = await pagina({ "ccoo-descansos": { lista: [], jornadas: [], hoy: { ini: n - 3 * 3600000, doble: false, partido: false } }, "ccoo-registro": { v: 1, log: [{ k: "o", s: n - 3 * 3600000 + 60000 }], deshacer: null, copia: null } });
     await p.locator("[data-ar-fin]").click();
     ok(/Terminar la jornada ahora/.test(await p.locator(".ar-reg-pide").innerText()), "pregunta antes de terminar");
