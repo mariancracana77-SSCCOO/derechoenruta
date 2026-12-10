@@ -77,7 +77,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 338
+- Mi día / cabina de Inicio (lo pidió Lorena: «me gustan, retócala y sube ya»; escenas de Lorena-web): las cuatro escenas de fuera del parabrisas se rehacen en perspectiva y sin pegatinas. Carga y descarga: muelles con persiana, semáforo, focos, remolques aparcados y una carretilla que va y viene con un palé. Café: gasolinera con marquesina, surtidores, coche y la tienda con su rótulo. Descanso: aparcamiento de camiones con farola, pilotos y la luna. En casa: casa con chimenea que humea, valla y buzón. Cada escena cambia con la hora (amanecer, día, tarde y noche). Quitadas la carretilla, la caja, la taza, la luna y las «zzz» de antes. Las animaciones respetan «reducir movimiento» y `data-efectos="no"`. Solo dibujo: no toca datos del móvil ni cuentas. Guiones de las escenas en `herramientas/cabina-escenas/`. Guía actualizada (`guia.js` y `ro.js`, diapositiva «Inicio»).
+
 ## Versión 337
+
 - Mis descansos y Registro (lo pidió Lorena: «todo lo automático se puede corregir»; solo texto, sin cuentas nuevas, nada se borra): si no hay ningún descanso semanal apuntado, «Descansos diarios reducidos» (Registro y Mis descansos) dice «Sin datos» y pide apuntar el último descanso semanal, en vez de «0 de 3» y «te quedan 3»; si la semana está a medias, «Jornadas de 10 h esta semana» dice «Sin datos». Con datos completos todo sigue igual. Guía y rumano al día. Además, restos del nombre antiguo que quedaban en 6 idiomas (aviso «Ya tienes datos en este móvil», banda del PDF en rumano). Prueba nueva: `pruebas/sin-datos-reducidos.cjs` (falla con el código anterior).
 
 ## Versión 336
