@@ -99,16 +99,22 @@ window.banderaPais = (p, extra) => {
 // esta ventana leyó: si no, no se guarda, se relee y se avisa; (3) cada vez que se guarda algo con datos, una copia de seguridad
 // en otra clave del móvil («ccoo-seguridad-…»), y si la herramienta está vacía y hay copia, un cuadro para recuperarla;
 // (4) se pide almacenamiento persistente. No cambia ni mueve las claves de siempre.
-// Borrador (11/12/2026, el tío de Lorena): cuando el móvil no deja guardar, qué ocupa la memoria de la app. SOLO LEE (no escribe ni borra nada).
-window.almacenResumen = () => {
+// Borrador (11/12/2026, el tío de Lorena): cuando el móvil no deja guardar, el motivo exacto y qué ocupa la memoria de la app. SOLO LEE (no escribe ni borra nada).
+// e: el error que lanzó el navegador (su nombre dice la causa: QuotaExceededError = memoria llena; SecurityError = almacenamiento bloqueado).
+window.almacenResumen = async (e) => {
+  const mb = (n) => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MB";
+  const p = [];
+  try { if (e) p.push("Error del navegador: " + (e.name || "desconocido") + (e.name === "QuotaExceededError" ? " (memoria llena)" : e.name === "SecurityError" ? " (almacenamiento bloqueado)" : "") + "."); } catch (_) {}
   try {
     const NOM = { "ccoo-registro": "Registro de actividades", "ccoo-registro-auto": "Registro automático", "ccoo-registro-km": "Registro (km)", "ccoo-registro-ruta": "Ruta del Registro", "ccoo-registro-copia": "Copia del Registro", "ccoo-ganancias": "Mis incentivos", "ccoo-descansos": "Mis descansos", "ccoo-misdocs": "Mis documentos", "ccoo-aparcar-mios": "Mis aparcamientos" };
     const f = []; let tot = 0;
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), n = (k.length + (localStorage.getItem(k) || "").length) * 2; tot += n; f.push([k, n]); }
     f.sort((a, b) => b[1] - a[1]);
-    const mb = (n) => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MB";
-    return { total: tot, texto: mb(tot) + " (lo que más ocupa: " + f.slice(0, 3).map(([k, n]) => (NOM[k] || k.replace(/^ccoo-/, "")) + " " + mb(n)).join(", ") + ")" };
-  } catch (_) { return null; }
+    p.push("La memoria de la app ocupa " + mb(tot) + " (lo que más ocupa: " + f.slice(0, 3).map(([k, n]) => (NOM[k] || k.replace(/^ccoo-/, "")) + " " + mb(n)).join(", ") + ").");
+  } catch (er) { p.push("No se puede leer la memoria de la app (" + (er && er.name || "error") + ")."); }
+  try { if (navigator.storage && navigator.storage.estimate) { const st = await navigator.storage.estimate(); p.push("Espacio del aparato para la app: usa " + mb(st.usage || 0) + " de " + mb(st.quota || 0) + "."); } } catch (_) {}
+  try { if (navigator.storage && navigator.storage.persisted) p.push("Guardado protegido: " + ((await navigator.storage.persisted()) ? "sí" : "no") + "."); } catch (_) {}
+  return p.join(" ");
 };
 window.datosMovil = (clave, o) => {
   const crudo = () => { try { return localStorage.getItem(clave); } catch (_) { return null; } };

@@ -24,7 +24,7 @@
     recarga: () => { DATOS = lee(); if ($("v-descansos")?.classList.contains("activa")) pinta(); },
     aviso: (t, bien) => (bien ? ok : aviso)(T(t)) });
   const guarda = () => {
-    try { MOVIL.guarda(DATOS); } catch (_) { aviso(T("No se ha podido guardar en este móvil (¿modo incógnito?). Haz una copia.")); }
+    try { MOVIL.guarda(DATOS); } catch (e) { const base = T("No se ha podido guardar en este móvil (¿modo incógnito?). Haz una copia."); aviso(base); if (typeof window.almacenResumen === "function") window.almacenResumen(e).then(t => { if (t) aviso(base + " " + t); }).catch(() => {}); }
   };
   const aviso = (t) => { const m = $("desc-msg"); if (m) { m.textContent = t; m.className = "msg err"; } };
   const ok = (t) => { const m = $("desc-msg"); if (m) { m.textContent = t; m.className = "msg ok"; } };

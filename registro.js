@@ -313,7 +313,7 @@
     st.seq = (st.seq || 0) + 1;
     const texto = JSON.stringify(st);
     try { localStorage.setItem(KEY, texto); fallo = ""; }
-    catch (e) { fallo = "No se ha podido guardar en el móvil (¿memoria llena?). Queda en la segunda copia; guarda también una copia en un archivo."; }
+    catch (e) { fallo = "No se ha podido guardar en el móvil (¿memoria llena?). Queda en la segunda copia; guarda también una copia en un archivo."; if (typeof window.almacenResumen === "function") window.almacenResumen(e).then(t => { if (t) { fallo += " " + t; if (typeof todo === "function") todo(); } }).catch(() => {}); }
     copia(KEY, texto); // en el mismo momento, aparte
     if (window.RegistroCopia) window.RegistroCopia.estado();
   }

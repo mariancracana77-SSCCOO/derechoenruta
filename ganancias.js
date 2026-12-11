@@ -20,7 +20,7 @@
     recarga: () => { DATOS = lee(); if ($("v-ganancias")?.classList.contains("activa")) pinta(); },
     aviso: (t, bien) => msg(T(t), !bien) });
   const guarda = () => {
-    try { MOVIL.guarda(DATOS); } catch (_) { const al = typeof window.almacenResumen === "function" ? window.almacenResumen() : null; msg(T("No se ha podido guardar en este móvil (¿modo incógnito?). Haz una copia.") + (al ? " " + T("La memoria de la app ocupa") + " " + al.texto + ". " + T("Si está llena, haz una copia y borra lo que ya no necesites.") : ""), true); }
+    try { MOVIL.guarda(DATOS); } catch (e) { const base = T("No se ha podido guardar en este móvil (¿modo incógnito?). Haz una copia."); msg(base, true); if (typeof window.almacenResumen === "function") window.almacenResumen(e).then(t => { if (t) msg(base + " " + t, true); }).catch(() => {}); }
   };
   const msg = (t, mal) => { const m = $("gan-msg"); if (m) { m.textContent = t; m.className = "msg " + (mal ? "err" : "ok"); } };
   let TARIFAS = (() => { try { return JSON.parse(localStorage.getItem(CACHE_TARIFAS) || "[]"); } catch (_) { return []; } })();
