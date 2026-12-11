@@ -280,7 +280,11 @@
       // v241: si no hay importes guardados y no hay internet, decirlo claro (antes se quedaba en «Cargando…» y no calculaba nada)
       const sin = TAR_ESTADO === "sinred";
       const t = sin ? T("Este móvil aún no tiene los importes guardados y ahora no hay internet, así que todavía no puedo calcular. Abre «Mis incentivos» una vez con internet: se guardan en el móvil y desde entonces funciona sin conexión.") : T("Cargando los importes…");
-      ["gan-dia", "gan-semana", "gan-mes", "gan-km"].forEach(id => $(id).innerHTML = `<p class="${sin ? "gan-sinimportes" : "desc-vacio"}">${esc(t)}</p>`); $("gan-tira").innerHTML = ""; pintaAjustes(); return;
+      // borrador (11/12/2026, el tío de Lorena sin importes en el camión): botón «Reintentar» para volver a pedir los importes en cuanto haya internet, sin recargar ni tocar nada guardado
+      const reint = sin ? `<button type="button" class="btn sec" data-gan-reintenta>${esc(T("Reintentar"))}</button><p class="ayuda">${esc(T("Si sigue igual: abre Mis incentivos una vez con internet, sin modo privado o incógnito. Mejor con la app instalada (Más > Instalar)."))}</p>` : "";
+      ["gan-dia", "gan-semana", "gan-mes", "gan-km"].forEach(id => $(id).innerHTML = `<p class="${sin ? "gan-sinimportes" : "desc-vacio"}">${esc(t)}</p>${reint}`); $("gan-tira").innerHTML = ""; pintaAjustes();
+      document.querySelectorAll("[data-gan-reintenta]").forEach(bt => { bt.onclick = async () => { bt.disabled = true; TAR_ESTADO = "cargando"; await cargaTarifas(); pinta(); }; });
+      return;
     }
     const c = calcula();
     pintaTira(c);
