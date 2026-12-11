@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 374
+- Mis descansos > Hoy: «¿Sigues trabajando?» (Lorena, 11/12/2026: «me llegó un aviso de descanso cuando yo no estoy trabajando»). Si la jornada sigue abierta y lo último apuntado en el Registro es «Descanso» desde hace 30 min o más, sale arriba con «Finalizar jornada» y «Sí, sigo con la jornada» (la segunda lo quita 3 h, solo mientras la página está abierta). Mientras lo último apuntado sea Descanso no se programa el aviso del descanso diario (se reprograma solo al apuntar otra actividad). Solo LEE el Registro: no cambia jornadas ni nada guardado. Prueba nueva `pruebas/descansos-sigues-trabajando.cjs`. (El enlace del aviso, que llevaba a la web antigua, ya se arregló en el servidor.) Vuelta atrás: `git revert`.
+
 ## Versión 373
 - Panel (Visitas): una línea nueva que explica por qué las cifras bajaron (Lorena, 11/12/2026: «La a» y «Publica lo de los robots»): «Desde el 8 de diciembre no se cuentan los robots… ni las veces que alguien abre la app y no toca la pantalla. Antes sí se contaban… mira la cifra de la semana y la de la app instalada». Solo texto en `admin-calendario.js`: no cambia ninguna cifra, tabla, función ni dato guardado ni el contador de la app. Vuelta atrás: `git revert`.
 

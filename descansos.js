@@ -262,7 +262,7 @@
       }
       if (DATOS.avisos && V.semanal) c.pendientes.slice(0, 3).forEach(d => pon(d.plazo - 3 * DIA, T("Compensación de descanso pendiente"), T("Te quedan {horas} por compensar antes del {dia} a medianoche.", { horas: horas(d.queda), dia: fmtDia(d.plazo - 1) })));
       const h = DATOS.hoy;
-      if (DATOS.avisos && V.diario && h && +A.diario > 0 && ahora - h.ini <= 30 * H) { // v328: sin avisos de una jornada olvidada
+      if (DATOS.avisos && V.diario && h && +A.diario > 0 && ahora - h.ini <= 30 * H && !descansandoConJornada(h)) { // v328: sin avisos de una jornada olvidada
         const lim = h.ini + (h.doble ? 21 : 13) * H, hora = new Date(lim).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" });
         pon(lim - A.diario * H, T("Descanso diario"), h.doble ? T("Tu descanso diario de 9 h tiene que empezar antes de las {hora}.", { hora }) : T("Tu descanso diario de 11 h tiene que empezar antes de las {hora}.", { hora }));
       }
@@ -307,6 +307,19 @@
     return `<div class="desc-dias" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(hoy0); d.setDate(hoy0.getDate() + i);
       const c = limite < ahora ? "" : d.getTime() < lim0.getTime() ? "ok" : d.getTime() === lim0.getTime() ? "limite" : "";
       return `<i class="${c}">${esc(d.toLocaleDateString(LOC, { weekday: "short" }).replace(".", ""))}${c === "limite" ? `<small>${esc(hora(limite))}</small>` : ""}</i>`; }).join("")}</div>`;
+  }
+  // v374 (queja de Lorena, 11/12/2026: «me llegó un aviso de descanso cuando yo no estoy trabajando»): una jornada que sigue ABIERTA aunque lo último
+  // apuntado en el Registro sea «Descanso» (se olvidó pulsar «Finalizar jornada»). Solo LEE el Registro; no cambia jornadas ni nada guardado.
+  // 1) No se programa el aviso del descanso diario (ya estás descansando). 2) En «Mis descansos > Hoy» se pregunta «¿Sigues trabajando?».
+  let sigueHasta = 0; // «Sí, sigo»: no se vuelve a preguntar en 3 h (solo mientras la página está abierta; no se guarda)
+  function ultimoApunteRegistro() {
+    try { const g = JSON.parse(localStorage.getItem("ccoo-registro") || "null"); const l = g && Array.isArray(g.log) ? g.log.filter(x => x && x.k && Number.isFinite(+x.s)).map(x => ({ k: x.k, s: +x.s })).sort((a, b) => a.s - b.s) : []; return l[l.length - 1] || null; } catch (_) { return null; }
+  }
+  const descansandoConJornada = (h) => { const u = h && ultimoApunteRegistro(); return !!(u && u.k === "r" && u.s >= h.ini); };
+  function jornadaDudosa(h, ahora) {
+    if (!h || ahora - h.ini < 4 * H || ahora < sigueHasta) return null;
+    const u = ultimoApunteRegistro();
+    return u && u.k === "r" && u.s >= h.ini && ahora - u.s >= 30 * 60000 ? { desde: u.s } : null;
   }
   // v306 (Lorena: «que la info conecte»): las pausas que has apuntado hoy en el Registro de actividades, solo para verlas
   // aquí (no se guarda nada en Mis descansos). Si una es de 3 h o más, vale como primera parte del descanso partido.
@@ -401,7 +414,8 @@
     const tramos = h.doble ? [[l30, "ok"]] : conRed ? [[l11, "ok"], [l9, "red"]] : [[l11, "ok"]];
     const chips = h.doble ? [["ok", T("Doble tripulación, 9 h: para antes de las {hora}", { hora: hora(l30) })]]
       : [["ok", T("Normal, 11 h: para antes de las {hora}", { hora: hora(l11) })], conRed ? ["red", dd.sinSemanal && dd.reducidosAhora < 3 ? T("Reducido, 9 h: antes de las {hora} (sin datos de cuántos te quedan)", { hora: hora(l9) }) : T("Reducido, 9 h: antes de las {hora} (te quedan {n} de 3)", { hora: hora(l9), n: quedanRed })] : ["no", T("Reducido de 9 h: ya has usado los 3")]];
-    $("desc-hoy").innerHTML = `<h2 class="desc-tit">${icono("reloj", "p")}${esc(T("Descanso diario"))}</h2>
+    const dud = jornadaDudosa(h, ahora);
+    $("desc-hoy").innerHTML = `${dud ? `<div class="desc-dudosa" role="status"><p><b>${esc(T("¿Sigues trabajando?"))}</b></p><p>${esc(T("Tu jornada empezó a las {ini}, pero lo último que apuntaste en el Registro es «Descanso» desde las {desde}. Si ya terminaste, finaliza la jornada.", { ini: hora(h.ini), desde: hora(dud.desde) }))}</p><div class="botones"><button class="btn" id="desc-dud-fin">${esc(T("Finalizar jornada"))}</button><button class="btn sec" id="desc-dud-sigo">${esc(T("Sí, sigo con la jornada"))}</button></div></div>` : ""}<h2 class="desc-tit">${icono("reloj", "p")}${esc(T("Descanso diario"))}</h2>
       ${(() => { // pasado el de 11 h pero aún a tiempo del reducido: cuenta hasta el de 9 h (en naranja)
         if (!h.doble && conRed && ahora > l11 && ahora <= l9) return relojGrande(l9 - ahora, T("Ya solo te queda el reducido de 9 h: para antes de las {hora}", { hora: hora(l9) }), Infinity);
         return relojGrande(queda, queda < 0 ? T("Tenías que parar antes de las {hora}", { hora: hora(limActual) }) : T("Para el descanso antes de las {hora}", { hora: hora(limActual) }), H);
@@ -422,6 +436,7 @@
       ${red}`;
     // v341: si la jornada se abrió sola (desde el Registro) no se pudo decir que ibas con otro conductor: ahora se cambia aquí, solo para esta jornada.
     // Es la misma cuenta de siempre (30 h y 9 h con doble tripulación); no se borra nada y se puede volver a quitar.
+    if (dud) { $("desc-dud-fin").onclick = () => $("desc-termina").click(); $("desc-dud-sigo").onclick = () => { sigueHasta = Date.now() + 3 * H; pinta(); }; }
     $("desc-hoy-doble2").onchange = (e) => { h.doble = e.target.checked; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); };
     $("desc-cambia-ok").onclick = () => {
       const ini = horaAMs($("desc-hoy-cambia").value);

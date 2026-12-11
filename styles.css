@@ -4222,3 +4222,8 @@ body.pr-visor-abierto { overflow: hidden; }
 .btn.pr-rojo { background: var(--peligro); border-color: var(--peligro); }
 .md-doc.md-rojo { border-left-color: var(--peligro); }
 .md-resumen.md-rojo { background: var(--peligro-suave); }
+
+/* v374: «¿Sigues trabajando?» en Mis descansos > Hoy cuando la jornada sigue abierta y lo último apuntado es Descanso */
+.desc-dudosa { margin: 0 0 14px; padding: 12px 14px; border: 2px solid var(--ambar, #c77700); border-radius: 12px; background: var(--ambar-suave, rgba(199,119,0,.1)); }
+.desc-dudosa p { margin: 0 0 8px; }
+.desc-dudosa .botones { display: flex; gap: 8px; flex-wrap: wrap; }

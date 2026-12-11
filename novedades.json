@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "374",
+   "fecha": "2026-12-11",
+   "titulo": "«¿Sigues trabajando?» si la jornada sigue abierta",
+   "cambios": [
+    {
+     "que": "Si tu jornada sigue abierta pero lo último que apuntaste es «Descanso», en Mis descansos sale «¿Sigues trabajando?» para que la finalices o la sigas. Y la app ya no te manda el aviso de descansar si ya estás descansando. No se borra ni cambia nada de lo que tienes guardado.",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
    "v": "373",
    "fecha": "2026-12-11",
    "titulo": "El panel explica por qué bajan las visitas",
