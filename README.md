@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 379
+- Cuando el móvil no deja guardar (Mis incentivos, Mis descansos, Registro), el aviso rojo ahora dice el motivo exacto del navegador, cuánto ocupa la memoria de la app y qué es lo que más ocupa, el espacio del aparato y si el guardado está protegido; termina con «Haz una copia y avísanos (manda una foto de este aviso)». Solo lee, no borra nada (el tío de Lorena: «no puede registrar ninguna info»). En Mis incentivos, si no hay importes guardados y no hay internet, botón «Reintentar» y ayuda. En el Inicio, la cifra de la semana y «Hoy llevas» en verde también en modo claro y «Hoy llevas» destacado (Lorena). Importes y cálculos sin tocar.
+
 ## Versión 378
 - Inicio y Mis incentivos (el padre, vía Lorena, 11/12/2026: «que se vea la cantidad de dinero ganado ese día y quita lo del camión de arriba»; «que se vea lo ganado en el día»; «este lenguaje no es profesional, que se vea solo "Ver en detalle"»): en la tarjeta de incentivos del Inicio, «Hoy llevas X €» bajo la cifra de la semana y el importe de cada día encima de su barra (lo ganado ese día con kilómetros, el «Total del día» del PDF); sin el dibujo del camión y la gasolinera (oculto con `VER_ESCENA_INC = false` en accion.js, reversible). En Mis incentivos > Semana el plegable pasa a «Ver en detalle» y se quita la frase de debajo. Solo lee los importes que ya calcula Mis incentivos. Textos del PDF sin cambiar.
 

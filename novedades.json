@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "379",
+   "fecha": "2026-12-11",
+   "titulo": "Aviso de «no se ha podido guardar» más claro",
+   "cambios": [
+    {
+     "que": "Si tu móvil no deja guardar, el aviso ahora dice por qué y cuánto espacio ocupa la app, y te pide una copia y que nos avises. No se borra nada. En Mis incentivos, si aún no hay importes y no hay internet, tienes un botón «Reintentar». En el Inicio, tu total de la semana y «Hoy llevas» salen en verde también con el fondo claro.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": "378",
    "fecha": "2026-12-11",
    "titulo": "Inicio: lo ganado hoy y cada día",

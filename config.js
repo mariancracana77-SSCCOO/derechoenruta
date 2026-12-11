@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "378"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "379"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -114,6 +114,7 @@ window.almacenResumen = async (e) => {
   } catch (er) { p.push("No se puede leer la memoria de la app (" + (er && er.name || "error") + ")."); }
   try { if (navigator.storage && navigator.storage.estimate) { const st = await navigator.storage.estimate(); p.push("Espacio del aparato para la app: usa " + mb(st.usage || 0) + " de " + mb(st.quota || 0) + "."); } } catch (_) {}
   try { if (navigator.storage && navigator.storage.persisted) p.push("Guardado protegido: " + ((await navigator.storage.persisted()) ? "sí" : "no") + "."); } catch (_) {}
+  p.push("Haz una copia y avísanos (manda una foto de este aviso).");
   return p.join(" ");
 };
 window.datosMovil = (clave, o) => {
