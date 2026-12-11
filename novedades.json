@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "376",
+   "fecha": "2026-12-11",
+   "titulo": "PDF de la semana: con detalles o resumen",
+   "cambios": [
+    {
+     "que": "Al descargar el PDF de la semana en Mis incentivos puedes elegir el «Tipo de PDF»: «Con detalles» (como hasta ahora) o «Resumen de la semana» (una línea por día con lo que has ganado, los totales y la tabla como la liquidación). No cambia ningún importe ni se borra nada.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": "375",
    "fecha": "2026-12-11",
    "titulo": "PDF de Mis incentivos con lo aparte en detalle",

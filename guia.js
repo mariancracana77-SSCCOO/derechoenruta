@@ -54,7 +54,7 @@
       fig: () => tel(`<div class="gd-barra-arr"><span>Aa</span><span><i class="ar-tema-ic"><i></i><i></i></i></span><span><i class="ar-contr-ic"></i></span></div>`, "inicio") },
     { t: "¿Te has perdido? Mira el vídeo", p: "Arriba a la izquierda, «Me he perdido». Eliges qué quieres hacer y la app se mueve sola: te lleva al sitio, lo ilumina y te lo explica con voz, en tu idioma (español, rumano, portugués, francés, inglés o árabe).",
       fig: () => tel(`<div class="gd-perdido"><span>${icono("pregunta")}</span><b>${E("Me he perdido")}</b></div>`, "inicio") },
-    { t: "Guarda un PDF de lo apuntado", p: "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF. Sirve para enseñarlo o para recuperar tus datos en otro móvil.",
+    { t: "Guarda un PDF de lo apuntado", p: "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.",
       fig: () => tel(`<div class="gd-pdf"><i></i><b>PDF</b><u></u><u></u><u></u></div>`, "euro") },
     // v307: normativa importante y foro (lo pidió Lorena, 7/12/2026)
     { t: "Normativa importante", p: "En «Más» > «Normativa importante» salen los cambios de normas que afectan a los conductores: tiempos, tacógrafo, peajes, prohibiciones… Si activas los avisos, te llega al móvil cuando sale una nueva.",
