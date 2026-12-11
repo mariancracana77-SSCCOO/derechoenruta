@@ -239,7 +239,7 @@
     if (!hay) return "";
     const total = Math.round(COLS_APARTE.reduce((a, k) => a + tt[k], 0) * 100) / 100;
     return `<details class="gan-aparte" id="gan-aparte"><summary>${esc(T("Ver el detalle de lo aparte"))}</summary>
-      <p class="ayuda">${esc(T("Lo que cobras aparte, como en la liquidación de gastos de viaje: dietas, plus ADR, kilómetros, productividad y varios."))}</p>${dias}
+      <p class="ayuda">${esc(T("Lo que cobras aparte, como en la liquidación de gastos de viaje: dietas, plus ADR, kilómetros, productividad y varios."))}</p>${window.__GAN_MODO === "A" ? "" : dias}
       ${tablaLiquidacion(c, ds, tt)}
       ${sind > 0 ? `<p class="gan-ap-sind">${esc(T("Asuntos sindicales (dentro de Dietas)"))}: <b>${esc(eur(sind))}</b></p>` : ""}
       <p class="gan-ap-tot">${esc(T("Total EUR:"))} <b>${esc(eur(total))}</b></p></details>`;
@@ -916,6 +916,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
       const AZMARCA = [0.055, 0.373, 0.682], ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], AZUL = [0.118, 0.31, 0.612], GRIS = [0.42, 0.42, 0.42], OSCURO = [0.27, 0.27, 0.27], NEGRO = [0.082, 0.098, 0.118];
       const ROSA = [0.984, 0.925, 0.925], CLARO = [0.957, 0.953, 0.937], VERDE_S = [0.91, 0.961, 0.925], RAYA = [0.85, 0.84, 0.82];
       const X = LOGO ? 70 : 0;
+      const MODO_A = window.__GAN_MODO === "A"; // borrador A: solo la tabla (todos los días de la semana), sin «Más»
       const APARTE = false, MAS = !op.mes; // v372 (borrador 6, Lorena): ARRIBA queda lo de siempre; después «Más» (el detalle de lo aparte) y la tabla como la liquidación; solo en el PDF por semanas
       // Cuentas de unos días: sem = cobro semanal (sin la nómina), e = dinero de los km, km = todos los km, kp = pagados, kc = Cataluña
       const tot = (ds, nom) => { const r = resumen(c, ds), e = kmEur(ds); return { sem: r.semanal, e, con: Math.round((r.semanal + e) * 100) / 100, km: kmDe(ds), kp: kmDe(ds, "pag"), kc: kmDe(ds, "cat"), nom: nom ?? r.mensual, n: r.apuntados }; };
@@ -998,11 +999,11 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
           ds.forEach(f => { const x = apDe(f); if (!(x.total > 0)) return; const det = detalleAparte(c, f);
             L.push({ fila: [{ t: fDia(f, true).replace(/^./, ch => ch.toUpperCase()), x: 10, tam: 9.5, neg: true, color: NEGRO }, { t: P("ap_diaaparte") + ": " + f2(x.total), a: "r", x: XI, tam: 9, neg: true, color: VERDE }], alto: 20, fondo: CLARO, linea: RAYA, junto: 20 + 15 * 2 });
             COLS_APARTE.forEach(k => det[k].forEach(it => { const sin = esSind(it.t), cas = ["dia", "noche", "finde", "vez"].includes(it.t.unidad), q = it.t.unidad === "km" ? kmTxt(it.n) : cas ? (it.n > 1 ? "× " + it.n : "") : uni(it.t, it.n);
-              L.push({ fila: [{ t: (sin ? "Sindicato · " : "") + cortaT(nomPDF(it.t), 44) + (q ? "  " + q : ""), x: 18, tam: 8.5, color: sin ? ROJO_C : null }, { t: P("ap_" + k), x: 300, tam: 7.5, color: GRIS }, { t: f2(it.imp), a: "r", x: XI, tam: 8.5, neg: sin, color: sin ? ROJO_C : null }], alto: 15 }); }));
+              L.push({ fila: [{ t: (sin ? "Sindicato · " : "") + cortaT(nomPDF(it.t), 44) + (q ? "  " + q : ""), x: 18, tam: 9, color: sin ? ROJO_C : null }, { t: P("ap_" + k), x: 300, tam: 8, color: GRIS }, { t: f2(it.imp), a: "r", x: XI, tam: 9, neg: sin, color: sin ? ROJO_C : null }], alto: 16 }); }));
             hueco(6); });
           hueco(4); };
         const bloqueTabla = (s) => {
-          const ds = diasDe(s.l).filter(f => s.ds.includes(f)), tt = sumAp(ds);
+          const ds = MODO_A ? diasDe(s.l) : diasDe(s.l).filter(f => s.ds.includes(f)), tt = sumAp(ds);
           if (!(tt.total > 0)) return;
           const cols = COLS_AP, PASO = 72, xc = cols.map((_, i) => XI - PASO * (cols.length - i));
           L.push({ fila: [{ t: P("ap_tit"), x: 10, tam: 10, neg: true, color: NEGRO }], alto: 24, fondo: DIA_F, linea: PIZARRA, junto: 24 + 33 + 18 * 3 + 40 });
@@ -1011,7 +1012,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
             if (!hay) continue;
             L.push({ fila: [{ t: n === 0 ? P("ap_fecha") : "", x: 10, tam: 8, neg: true, color: OSCURO }, ...cols.map(([k, ls], i) => ({ t: ls[n] || "", a: "r", x: xc[i], tam: 7.5, neg: n === 0, color: OSCURO })), { t: n === 0 ? P("ap_total") : "", a: "r", x: XI, tam: 8, neg: true, color: OSCURO }], alto: n === 0 ? 14 : 10, fondo: CAB }); }
           const ROJO_S = [0.784, 0.145, 0.157];
-          ds.forEach((f, i) => { const x = apDe(f); if (!(x.total > 0)) return;
+          ds.forEach((f, i) => { const x = apDe(f); if (!(x.total > 0) && !MODO_A) return;
             const celdas = cols.map(([k], j) => { const o = [{ t: x[k] > 0 ? f2(x[k]) : "", a: "r", x: xc[j], tam: 9 }];
               // asuntos sindicales: dentro de Dietas, en rojo y con la marca del sindicato
               if (k === "dietas" && x.sind > 0) o.push({ t: "Sind. " + f2(x.sind), a: "r", x: xc[j] - 40, tam: 7, neg: true, color: ROJO_S });
@@ -1045,7 +1046,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
           if (semanas.length === 1 && !op.mes) franja(APARTE ? colsAp(s.t, s.ds) : colsDe(s.t, true)); else verde(APARTE ? colsAp(s.t, s.ds) : colsDe(s.t));
           hueco(6);
           if (!op.mes) nomBloque([], s.t.nom, "nomina");
-          if (MAS) { bloqueDetalle(s); bloqueTabla(s); }
+          if (MAS) { if (!MODO_A) bloqueDetalle(s); bloqueTabla(s); }
           hueco(18);
         });
         // Resumen de todo el periodo (si hay más de una semana, o es el mes)
