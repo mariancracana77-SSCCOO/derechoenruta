@@ -89,7 +89,7 @@ let fallos = 0; const ok = (c, t) => { if (!c) { fallos++; console.log("FALLA: "
     if (g150) { await p.evaluate(() => { document.documentElement.style.fontSize = "150%"; }); await p.waitForTimeout(400); } // letra del sistema al 150 % (revisor)
     const r = await p.evaluate(() => {
       const caja = (s) => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + scrollX, y: q.top + scrollY, w: q.width, h: q.height }; };
-      const a = caja("#ar-reg"), o = ["#ar-apc-card", "#ar-inc", "#ar-midia", "#ar-paso"].map(caja).filter(Boolean);
+      const a = caja("#ar-reg"), o = ["#ar-apc-card", "#ar-inc", "#ar-midia", "#ar-paso"].filter(q => !(q === "#ar-midia" && document.querySelector("#ar-midia")?.contains(document.querySelector("#ar-reg")))).map(caja).filter(Boolean); // 11/12: con REGISTRO_EN_MIDIA la tarjeta va DENTRO de Mi día (no es un solape)
       const solapa = o.some(c => a && a.x < c.x + c.w - 2 && c.x < a.x + a.w - 2 && a.y < c.y + c.h - 2 && c.y < a.y + a.h - 2);
       const pant = document.querySelector(".ar-reg-pant"), pr = pant && pant.getBoundingClientRect();
       const fuera = pant ? [...pant.querySelectorAll("*")].some(e => { const q = e.getBoundingClientRect(); return (q.width > 0 && (q.right > pr.right + 1 || q.left < pr.left - 1)) || (e.matches(".ar-reg-tx, .ar-reg-tx *") && e.scrollWidth > e.clientWidth + 1); }) : true;
