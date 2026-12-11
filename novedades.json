@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "378",
+   "fecha": "2026-12-11",
+   "titulo": "Inicio: lo ganado hoy y cada día",
+   "cambios": [
+    {
+     "que": "En el Inicio, la tarjeta de incentivos dice «Hoy llevas…» debajo de lo de la semana y muestra el dinero ganado cada día encima de su barra. Se quita el dibujo del camión y la gasolinera. En Mis incentivos, el plegable de la semana pasa a llamarse «Ver en detalle». No cambia ningún importe ni se borra nada.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": "377",
    "fecha": "2026-12-11",
    "titulo": "Los PDF ya no llevan las siglas CCOO",

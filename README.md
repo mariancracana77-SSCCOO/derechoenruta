@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 378
+- Inicio y Mis incentivos (el padre, vía Lorena, 11/12/2026: «que se vea la cantidad de dinero ganado ese día y quita lo del camión de arriba»; «que se vea lo ganado en el día»; «este lenguaje no es profesional, que se vea solo "Ver en detalle"»): en la tarjeta de incentivos del Inicio, «Hoy llevas X €» bajo la cifra de la semana y el importe de cada día encima de su barra (lo ganado ese día con kilómetros, el «Total del día» del PDF); sin el dibujo del camión y la gasolinera (oculto con `VER_ESCENA_INC = false` en accion.js, reversible). En Mis incentivos > Semana el plegable pasa a «Ver en detalle» y se quita la frase de debajo. Solo lee los importes que ya calcula Mis incentivos. Textos del PDF sin cambiar.
+
 ## Versión 377
 - PDF sin las siglas «CCOO» (Lorena, 11/12/2026: «Quítalo, obvio… no todos son de CCOO»): la cabecera de los PDF de Mis incentivos, Mis descansos, Registro y Mis aparcamientos dice «Sección Sindical Calsina Carré» (y el pie del Registro, también); traducciones de en/de/pt/sr/ro ajustadas. No cambia nada más de la app. Las marcas internas «%CCOO-…» que usan los PDF para «Recuperar una copia» se dejan igual a propósito (si no, no se podrían cargar las copias antiguas). Importes y cálculos sin tocar.
 
