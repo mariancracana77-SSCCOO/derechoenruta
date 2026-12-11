@@ -2,6 +2,16 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "366",
+   "fecha": "2026-12-11",
+   "titulo": "Inglés completo también en el calendario y en los PDF",
+   "cambios": [
+    {
+     "que": "En inglés, el calendario (fiestas, países, meses y días) y el PDF del Registro salen en inglés, con «Page 1 of 4» (la copia de Mis descansos va siempre en español, para poder recuperarla en cualquier móvil). Se quitan los últimos textos en español de Inicio, Más, el Registro y la ruta."
+    }
+   ]
+  },
+  {
    "v": "365",
    "fecha": "2026-12-11",
    "titulo": "La cabina de Mi día, más ligera",

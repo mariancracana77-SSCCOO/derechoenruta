@@ -1374,7 +1374,7 @@
     });
     L.push(["Para recuperarlos: en «Aparcamientos en mi ruta», abre «Mis aparcamientos» y toca «Recuperar una copia».", 9, false, 0, [0.4, 0.4, 0.4]]);
     const datos = { app: "ccoo-aparcamientos", mios: MIOS };
-    const pdf = pdfSencillo(L, MARCA_MIOS + btoa(unescape(encodeURIComponent(JSON.stringify(datos)))), { logo });
+    const pdf = pdfSencillo(L, MARCA_MIOS + btoa(unescape(encodeURIComponent(JSON.stringify(datos)))), { logo, pagina: (i, t) => T("Página {i} de {t}", { i, t }) });
     const nom = "mis-aparcamientos-" + new Date().toISOString().slice(0, 10) + ".pdf";
     try { const f = new File([pdf], nom, { type: "application/pdf" }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: nom }); return; } } catch (e) { if (e?.name === "AbortError") return; }
     const a = document.createElement("a"); a.href = URL.createObjectURL(pdf); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);

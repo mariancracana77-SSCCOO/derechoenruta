@@ -280,7 +280,7 @@
     (marcas || []).filter(m => m && m.t >= a && m.t < b && QUE_LUGAR[m.que]).forEach(m => out.push({ t: m.t, k: kEn(m.t), que: m.que, mano: true, pais: m.pais || "", zona: typeof m.zona === "string" ? m.zona.slice(0, 60) : "", p: isFinite(m.la) && isFinite(m.lo) ? { t: m.t, la: m.la, lo: m.lo, ac: m.ac } : null }));
     return out.sort((x, y) => x.t - y.t);
   }
-  const lugarTxt = (x) => QUE_LUGAR[x.que] + (x.mano ? " (apuntado a mano)" : "") + (x.pais ? " · " + (PAISES[x.pais] || x.pais) : "") + (x.zona ? " · " + x.zona : "") + (x.k && K[x.k] && !x.mano ? " · " + K[x.k].n : "");
+  const lugarTxt = (x, t) => { t = t || ((z) => z); return t(QUE_LUGAR[x.que]) + (x.mano ? " (" + t("apuntado a mano") + ")" : "") + (x.pais ? " · " + t(PAISES[x.pais] || x.pais) : "") + (x.zona ? " · " + x.zona : "") + (x.k && K[x.k] && !x.mano ? " · " + t(K[x.k].n) : ""); }; // v366: con t, cada trozo se traduce por separado
   // Países con su símbolo del tacógrafo (el conductor apunta dónde empieza y acaba la jornada y a qué país entra)
   const PAISES = { E: "España", AND: "Andorra", F: "Francia", P: "Portugal", I: "Italia", D: "Alemania", B: "Bélgica", NL: "Países Bajos", L: "Luxemburgo", CH: "Suiza", A: "Austria", UK: "Reino Unido", IRL: "Irlanda", MC: "Mónaco", PL: "Polonia", CZ: "Chequia", SK: "Eslovaquia", H: "Hungría", SLO: "Eslovenia", HR: "Croacia", RO: "Rumanía", BG: "Bulgaria", DK: "Dinamarca", S: "Suecia", FIN: "Finlandia", N: "Noruega", GR: "Grecia", MA: "Marruecos" };
   const QUE_LUGAR = { inicio: "Inicio de jornada", fin: "Fin de jornada", sale: "Sale (conducción)", para: "Parada", tres: "3 h de conducción acumulada", frontera: "Cruce de frontera" };
@@ -870,7 +870,7 @@
           + `<details class="rg-tramos"${abierto ? " open" : ""}><summary>${esc(T("Tramos con ubicación ({n})", { n: r.trozos.filter(t => t.puntos > 1 || t.mano).length }))}</summary><ul class="rg-dlista">${r.trozos.filter(t => t.puntos > 1 || t.mano).map(t => `<li><b>${esc(hora(t.s))} – ${esc(hora(t.e))} · ${esc(fkm(t.km))} km</b><span>${esc(T("media {m} · máxima {x}", { m: fvel(t.media), x: fvel(t.vmax) }))} · <span class="${t.mano ? "rg-dudoso" : "rg-calc"}">${esc(marcaKm(t))}</span></span><span class="rg-km-bot"><button type="button" class="btn zc-btn" data-km="t" data-km-id="${t.s}" data-km-val="${fkm(t.km)}">${esc(T("Corregir"))}</button>${t.mano ? `<button type="button" class="btn zc-btn" data-km-quita="t" data-km-id="${t.s}">${esc(T("Volver al calculado"))}</button>` : ""}</span></li>`).join("")}</ul></details>`
           + `<form class="rg-km-form" id="rg-km-form" hidden><label for="rg-km-in" id="rg-km-lab"></label><input id="rg-km-in" inputmode="decimal" autocomplete="off"><button type="submit" class="btn zc-btn">${esc(T("Guardar"))}</button><button type="button" class="btn zc-btn" id="rg-km-no">${esc(T("Cancelar"))}</button><p class="zc-error" id="rg-km-msg" role="alert"></p></form>`;
       }
-      if (lu.length) h += `<h3 class="rg-h3">${esc(T("Lugares"))}</h3><ul class="rg-dlista rg-lugares">${lu.map(x => `<li class="rg-l-${x.que}"><b>${esc(hora(x.t))} · ${esc(T(lugarTxt(x)))}</b><span>${x.p ? esc(coord(x.p)) + (x.p.ac > 50 ? ` · <span class="rg-dudoso">${esc(T("ubicación imprecisa"))}</span>` : "") : `<span class="rg-dudoso">${esc(T("sin ubicación"))}</span>`}</span></li>`).join("")}</ul>`;
+      if (lu.length) h += `<h3 class="rg-h3">${esc(T("Lugares"))}</h3><ul class="rg-dlista rg-lugares">${lu.map(x => `<li class="rg-l-${x.que}"><b>${esc(hora(x.t))} · ${esc(lugarTxt(x, T))}</b><span>${x.p ? esc(coord(x.p)) + (x.p.ac > 50 ? ` · <span class="rg-dudoso">${esc(T("ubicación imprecisa"))}</span>` : "") : `<span class="rg-dudoso">${esc(T("sin ubicación"))}</span>`}</span></li>`).join("")}</ul>`;
       if (p.length) h += `<button type="button" class="btn zc-btn" data-mapa-dia="${a}">${ico("mapa")}<span>${esc(T("Ver la ruta de este día en el mapa"))}</span></button>`;
       caja.innerHTML = h;
     }, () => { caja.innerHTML = `<p class="zc-error">${esc(T("No se ha podido leer la ruta guardada."))}</p>`; });
@@ -1128,7 +1128,7 @@
       const lu = lugares(st.log, d.a, d.b, p, now, window.RegistroRuta && window.RegistroRuta.marcas ? window.RegistroRuta.marcas() : []);
       if (lu.some(x => x.p || x.mano)) {
         L.push([T("Lugares (hora · qué · coordenadas), como los apunta el tacógrafo:"), 8, true, 8, ASFALTO]);
-        lu.forEach(x => L.push([hora(x.t) + " · " + T(lugarTxt(x)) + " · " + (x.p ? coord(x.p) + (x.p.ac > 50 ? " (" + T("ubicación imprecisa") + ")" : "") : T("sin ubicación")), 8, x.que === "inicio" || x.que === "fin", 16, x.p ? ASFALTO : NARANJA]));
+        lu.forEach(x => L.push([hora(x.t) + " · " + lugarTxt(x, T) + " · " + (x.p ? coord(x.p) + (x.p.ac > 50 ? " (" + T("ubicación imprecisa") + ")" : "") : T("sin ubicación")), 8, x.que === "inicio" || x.que === "fin", 16, x.p ? ASFALTO : NARANJA]));
       }
       if (p.length) {
         const entero = d.a === d0 && d.b === d1, r = distancias(p, entero ? d0 : null, entero ? corr : {}, st.log, now);
@@ -1152,7 +1152,7 @@
     L.push([T("Los tiempos salen del reloj de este móvil. Lo dudoso va marcado: hora corregida a mano, jornada sin descanso anterior apuntado y huecos de la ruta. La ruta es la del GPS del móvil, solo con la pantalla encendida y la web abierta; no es un dato oficial."), 9, false, 0, GRIS]);
     L.push([T("Límites del Reglamento (CE) 561/2006: 4 h 30 de conducción seguida y pausa de 45 min (o 15 + 30); 9 h de conducción al día (10 h dos veces por semana); 56 h a la semana; 90 h en dos semanas seguidas; descanso diario de 11 h (9 h reducido, tres veces entre dos semanales; o 3 h + 9 h) dentro de las 24 h; descanso semanal de 45 h (24 h reducido) como tarde al acabar seis periodos de 24 h."), 9, false, 0, GRIS]);
     L.push([T("Los datos solo están en tu móvil: nadie más los ve. Herramienta de la Sección Sindical CCOO Calsina Carré · derechoenruta.app"), 9, false, 0, GRIS]);
-    return pdfSencillo(L, null, { logo: LOGO });
+    return pdfSencillo(L, null, { logo: LOGO, pagina: (i, t) => T("Página {i} de {t}", { i, t }) });
   }
   const nombrePDF = (a, b) => { const f = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); }; return "registro-de-actividades-" + f(a) + (f(a) === f(b - 1) ? "" : "-al-" + f(b - 1)) + ".pdf"; };
   const puedeMandar = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.pdf", { type: "application/pdf" })] })); } catch (_) { return false; } };

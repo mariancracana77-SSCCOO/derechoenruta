@@ -548,14 +548,14 @@
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const origAttr = new WeakMap();
   const norm = (t) => t.replace(/\s+/g, " ").trim();
+  function restaura() {
+    guardado.forEach((orig, n) => { if (n.nodeType === 3 && n.isConnected) n.nodeValue = orig; });
+    guardado.clear();
+    document.querySelectorAll("[data-ro-orig]").forEach(el => { try { const o = JSON.parse(el.dataset.roOrig); Object.keys(o).forEach(k => el.setAttribute(k, o[k])); } catch (_) {} el.removeAttribute("data-ro-orig"); });
+  }
   function aplica() {
     const act = !!DICC[idioma()];
-    if (!act) { // volver al español
-      guardado.forEach((orig, n) => { if (n.nodeType === 3 && n.isConnected) n.nodeValue = orig; });
-      guardado.clear();
-      document.querySelectorAll("[data-ro-orig]").forEach(el => { try { const o = JSON.parse(el.dataset.roOrig); Object.keys(o).forEach(k => el.setAttribute(k, o[k])); } catch (_) {} el.removeAttribute("data-ro-orig"); });
-      return;
-    }
+    if (!act) { restaura(); return; } // volver al español
     obs && obs.disconnect();
     try {
       RAICES.forEach(sel => document.querySelectorAll(sel).forEach(raiz => {
@@ -582,7 +582,7 @@
   }
   function programa() { if (pendiente) return; pendiente = requestAnimationFrame(() => { pendiente = 0; aplica(); }); }
   if (typeof MutationObserver === "function") obs = new MutationObserver(programa);
-  addEventListener("mi-idioma", () => { obs && obs.disconnect(); aplica(); if (DICC[idioma()]) { document.documentElement.setAttribute("lang", idioma()); observa(); } else document.documentElement.setAttribute("lang", "es"); });
+  addEventListener("mi-idioma", () => { obs && obs.disconnect(); restaura(); aplica(); if (DICC[idioma()]) { document.documentElement.setAttribute("lang", idioma()); observa(); } else document.documentElement.setAttribute("lang", "es"); });
   addEventListener("hashchange", () => setTimeout(programa, 50));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => { aplica(); observa(); if (DICC[idioma()]) document.documentElement.setAttribute("lang", idioma()); }, 0)); else setTimeout(() => { aplica(); observa(); if (DICC[idioma()]) document.documentElement.setAttribute("lang", idioma()); }, 0);
 })();

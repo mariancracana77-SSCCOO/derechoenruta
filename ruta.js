@@ -372,7 +372,7 @@
       lu.forEach(x => {
         if (!x.p) return;
         const grande = x.que === "inicio" || x.que === "fin";
-        L.circleMarker([x.p.la, x.p.lo], { radius: grande ? 12 : 8, color: grande || x.que === "tres" ? "#111" : "#fff", fillColor: x.k === "r" && !grande ? "#1b7f3b" : COL[x.que], fillOpacity: 1, weight: 3 }).bindTooltip(`${hora(x.t)} · ${esc(T(lugarTxt(x)))}`).addTo(g);
+        L.circleMarker([x.p.la, x.p.lo], { radius: grande ? 12 : 8, color: grande || x.que === "tres" ? "#111" : "#fff", fillColor: x.k === "r" && !grande ? "#1b7f3b" : COL[x.que], fillOpacity: 1, weight: 3 }).bindTooltip(`${hora(x.t)} · ${esc(lugarTxt(x, T))}`).addTo(g);
       });
       if (p.length) {
         L.circleMarker([p[0].la, p[0].lo], { radius: 8, color: "#fff", fillColor: "#1b7f3b", fillOpacity: 1, weight: 3 }).bindTooltip(T("Primer punto ({h})", { h: hora(p[0].t) })).addTo(g);
@@ -386,7 +386,7 @@
       const fk = (x) => x.toFixed(1).replace(".", ","), fv = (v) => v == null ? "–" : Math.round(v) + " km/h";
       this.capa.querySelector(".rg-mapa-res").innerHTML = `<p><b>${p.length ? T("{km} km", { km: fk(ds.km) }) + " (" + (ds.mano || ds.manoTrozos ? T("modificado a mano") : T("calculado")) + ") · " + T("media {m} · máxima {x}", { m: fv(ds.media), x: fv(ds.vmax) }) : T("Sin ruta apuntada en estas horas.")}</b>${ds.huecos.length ? ` · <span class="rg-dudoso">${(ds.huecos.length === 1 ? T("1 hueco sin datos") : T("{n} huecos sin datos", { n: ds.huecos.length }))}: ${ds.huecos.map(h => hora(h.s) + "–" + hora(h.e)).join(", ")}</span>` : ""}</p>`
         + (desc.length ? `<ul>${desc.map(x => `<li class="rg-r">${esc(T(NOMBRE_DESCANSO[x.tipo]))}: ${esc(hora(x.s))} – ${esc(x.abierta ? T("ahora") : hora(x.e))} (${esc(dur(x.e - x.s))})</li>`).join("")}</ul>` : "")
-        + (lu.length ? `<ul>${lu.map(x => `<li class="rg-l-${x.que}">${esc(hora(x.t) + " · " + T(lugarTxt(x)))}${x.p ? "" : ` · <span class="rg-dudoso">${esc(T("sin ubicación"))}</span>`}</li>`).join("")}</ul>` : "");
+        + (lu.length ? `<ul>${lu.map(x => `<li class="rg-l-${x.que}">${esc(hora(x.t) + " · " + lugarTxt(x, T))}${x.p ? "" : ` · <span class="rg-dudoso">${esc(T("sin ubicación"))}</span>`}</li>`).join("")}</ul>` : "");
       if (!p.length) this.msg(this.dia === inicioDia(Date.now()) && AJ.on !== true ? T("La ruta está apagada. Enciéndela con «Apuntar la ruta al conducir».") : "");
       this.viaje();
       this.yo();
