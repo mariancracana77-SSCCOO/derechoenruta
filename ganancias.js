@@ -620,7 +620,7 @@
       ${aparteHTML(c, dias)}
       <p class="ayuda">${esc(T("Cobro semanal: dietas, suplementos, cargas, festivos, ADR por minuto y horas sindicales (te los pagan por semanas). En la nómina: nocturnidad y el ADR fijo (van con el salario a fin de mes, en «Mes»)."))}</p>
       <div class="gan-hoja" id="gan-hoja"></div>
-      ${idiomaPDF()}<div class="botones"><button class="btn sec" id="gan-pdf-semana">${icono("descargar", "p")}${esc(T("Descargar esta semana (PDF)"))}</button>${botonEnviar("gan-env-semana")}</div>
+      ${tipoPDF()}${idiomaPDF()}<div class="botones"><button class="btn sec" id="gan-pdf-semana">${icono("descargar", "p")}${esc(T("Descargar esta semana (PDF)"))}</button>${botonEnviar("gan-env-semana")}</div>
       <div class="borra-sem" id="gan-borra-sem"></div>`;
     const v = $("gan-semana"); pintaHoja(w);
     // v152 (lo pidió Lorena): «Borrar toda la semana» con dos pasos en la página y «Deshacer» unos segundos.
@@ -640,9 +640,9 @@
         } });
     })();
     // v142 (petición n.º 13): la semana con la hoja de trabajo detrás, y pregunta dónde guardarlo
-    $("gan-pdf-semana").onclick = async () => { const nom = "mis-incentivos-" + nombreSem(l) + ".pdf"; let pdf; try { pdf = await pdfSemana(dias, l); } catch (_) { pdf = hazPDF(dias); } preguntaDonde(pdf, nom); };
+    $("gan-pdf-semana").onclick = async () => { const nom = "mis-incentivos-" + nombreSem(l) + ".pdf"; let pdf; try { pdf = await pdfSemana(dias, l); } catch (_) { pdf = hazPDF(dias, { tipo: TIPO_PDF }); } preguntaDonde(pdf, nom); };
     if ($("gan-env-semana")) $("gan-env-semana").onclick = async () => {
-      const nom = "mis-incentivos-" + nombreSem(l) + ".pdf"; let pdf; try { pdf = await pdfSemana(dias, l); } catch (_) { pdf = hazPDF(dias); }
+      const nom = "mis-incentivos-" + nombreSem(l) + ".pdf"; let pdf; try { pdf = await pdfSemana(dias, l); } catch (_) { pdf = hazPDF(dias, { tipo: TIPO_PDF }); }
       try { await navigator.share({ files: [new File([pdf], nom, { type: "application/pdf" })], title: nom }); } catch (e) { if (e && e.name !== "AbortError") bajaArchivo(pdf, nom); }
     };
     v.querySelectorAll("[data-sem]").forEach(b => b.onclick = () => { DATOS.semana = b.dataset.sem === "hoy" ? esta : suma(l, +b.dataset.sem); guarda(); pinta(); });
@@ -902,6 +902,9 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
   };
   const pdfIdi = () => PDF_IDI || (PDF_TXT[miIdioma()] ? miIdioma() : "es");
   const pdfT = (idi, k, v) => ((PDF_TXT[idi] || PDF_TXT.es)[k] || PDF_TXT.es[k]).replace(/\{(\w+)\}/g, (m, x) => v && v[x] != null ? v[x] : m);
+  // Tipo de PDF de la semana: «detalle» (lo de siempre) o «resumen» (lo ganado por día + lo aparte, como la liquidación)
+  let TIPO_PDF = "detalle";
+  const tipoPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Tipo de PDF"))}</span><select data-pdf-tipo><option value="detalle"${TIPO_PDF === "detalle" ? " selected" : ""}>${esc(T("Con detalles"))}</option><option value="resumen"${TIPO_PDF === "resumen" ? " selected" : ""}>${esc(T("Resumen de la semana"))}</option></select></label>`;
   const idiomaPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Idioma del PDF"))}</span><select data-pdf-idioma>${Object.entries(PDF_NOMBRE).map(([k, n]) => `<option value="${k}" lang="${k}"${k === pdfIdi() ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>${PDF_TXT[miIdioma() || "es"] ? "" : `<p class="ayuda">${esc(T("En árabe y en serbio no se puede: la letra del PDF no tiene esas letras."))}</p>`}`;
   // op.titulo: encabezado grande propio; op.mes: «AAAA-MM» para las cuentas del mes; op.fotos: la hoja de trabajo
   function hazPDF(elegidos, op = {}) {
@@ -917,6 +920,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
       const ROSA = [0.984, 0.925, 0.925], CLARO = [0.957, 0.953, 0.937], VERDE_S = [0.91, 0.961, 0.925], RAYA = [0.85, 0.84, 0.82];
       const X = LOGO ? 70 : 0;
       const MODO_A = window.__GAN_MODO === "A"; // borrador A: solo la tabla (todos los días de la semana), sin «Más»
+      const RES = !op.mes && op.tipo === "resumen"; // PDF «Resumen de la semana»
       const APARTE = false, MAS = !op.mes; // v372 (borrador 6, Lorena): ARRIBA queda lo de siempre; después «Más» (el detalle de lo aparte) y la tabla como la liquidación; solo en el PDF por semanas
       // Cuentas de unos días: sem = cobro semanal (sin la nómina), e = dinero de los km, km = todos los km, kp = pagados, kc = Cataluña
       const tot = (ds, nom) => { const r = resumen(c, ds), e = kmEur(ds); return { sem: r.semanal, e, con: Math.round((r.semanal + e) * 100) / 100, km: kmDe(ds), kp: kmDe(ds, "pag"), kc: kmDe(ds, "cat"), nom: nom ?? r.mensual, n: r.apuntados }; };
@@ -986,6 +990,12 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
           if (kc && !APARTE) L.push({ fila: [{ t: P("cat", { c: kmTxt(kc) }), x: 10, tam: 8.5, color: GRIS }], alto: 16 });
           hueco(12);
         };
+        // Resumen de la semana: una línea por día con lo ganado ese día (mismos importes que «Total del día»)
+        const resumenDias = (s) => {
+          L.push({ fila: [{ t: P("ap_fecha"), x: 10, tam: 8.5, neg: true, color: OSCURO }, { t: P("totdia"), a: "r", x: XI, tam: 8.5, neg: true, color: OSCURO }], alto: 19, fondo: CAB });
+          diasSem(s).forEach((f, i) => { const r = c[f], ok = r && r.lineas.length;
+            L.push({ fila: [{ t: fDia(f, true).replace(/^./, ch => ch.toUpperCase()), x: 10, tam: 9.5, color: ok ? NEGRO : GRIS }, { t: ok ? eur(Math.round((r.semanal + kmEur([f])) * 100) / 100) : P("libre"), a: "r", x: XI, tam: 9.5, neg: !!ok, color: ok ? VERDE : GRIS }], alto: 19, fondo: i % 2 ? CLARO : null }); });
+          hueco(6); };
         const sumAp = (ds) => ds.reduce((a, f) => { const x = apDe(f); a.dietas += x.dietas; a.adr += x.adr; a.prod += x.prod; a.varios += x.varios; a.sind += x.sind; a.km += x.km; a.total += x.total; return a; }, { dietas: 0, adr: 0, prod: 0, varios: 0, sind: 0, km: 0, total: 0 });
         // Columnas de lo aparte: solo las que tienen algo (la tabla de la empresa tiene más: productividad, teléfono, autopistas, multas y varios, que la app no lleva)
         // Columnas como la tabla de la empresa (el padre, borrador 4): Dietas, Plus ADR, Incentivo a la conducción (kilómetros), Productividad (carga-descarga), Varios
@@ -1032,9 +1042,10 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
         semanas.forEach(s => {
           const r = resumen(c, s.ds), sem = orden(r.por.filter(p => p.t.pago !== "Mensual"));
           bandaSem(s, P("sem", { n: s.w.n, a: s.w.a }));
-          cab();
+          if (!RES) cab();
           // El día a día solo en el PDF de la semana: el del mes sigue con las cuentas por conceptos (lo pidió Lorena)
-          if (!op.mes) { diasSem(s).forEach(unDia); }
+          if (!op.mes && RES) { resumenDias(s); }
+          else if (!op.mes) { diasSem(s).forEach(unDia); }
           else {
             sem.forEach((p, i) => fila(p, s.ds, i)); kmFila(s.ds, sem.length);
             if (s.t.kc) L.push({ fila: [{ t: P("cat", { c: kmTxt(s.t.kc) }), x: 10, tam: 8.5, color: GRIS }], alto: 16 });
@@ -1046,7 +1057,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
           if (semanas.length === 1 && !op.mes) franja(APARTE ? colsAp(s.t, s.ds) : colsDe(s.t, true)); else verde(APARTE ? colsAp(s.t, s.ds) : colsDe(s.t));
           hueco(6);
           if (!op.mes) nomBloque([], s.t.nom, "nomina");
-          if (MAS) { if (!MODO_A) bloqueDetalle(s); bloqueTabla(s); }
+          if (MAS) { if (!MODO_A && !RES) bloqueDetalle(s); bloqueTabla(s); }
           hueco(18);
         });
         // Resumen de todo el periodo (si hay más de una semana, o es el mes)
@@ -1081,7 +1092,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     await tradPDF(pdfIdi());
     const w = semDe(l), pag = await hojaLee(w), fotos = [];
     for (let i = 0; i < pag.length; i++) fotos.push({ jpeg: await binario(pag[i].blob), w: pag[i].w, h: pag[i].h, titulo: pdfT(pdfIdi(), "hoja", { n: w.n, a: w.a }) + (pag.length > 1 ? pdfT(pdfIdi(), "hojapag", { i: i + 1, t: pag.length }) : "") });
-    return hazPDF(dias, { fotos });
+    return hazPDF(dias, { fotos, tipo: TIPO_PDF });
   }
   function bajaArchivo(blob, nombre) {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre;
@@ -1131,7 +1142,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     document.querySelectorAll("#v-ganancias [data-gtab]").forEach(b => b.onclick = () => { DATOS.tab = b.dataset.gtab; guarda(); pinta(); });
     $("gan-copia").onclick = () => descarga(null, "copia-" + hoy());
     // v242: el idioma del PDF que se elige al descargar (Semana, Mes y Ajustes van a la vez; no se guarda en el móvil)
-    $("v-ganancias").addEventListener("change", (e) => { const s = e.target.closest("[data-pdf-idioma]"); if (!s || !PDF_TXT[s.value]) return; PDF_IDI = s.value; document.querySelectorAll("[data-pdf-idioma]").forEach(x => { x.value = s.value; }); tradPDF(s.value); });
+    $("v-ganancias").addEventListener("change", (e) => { const q = e.target.closest("[data-pdf-tipo]"); if (q) { TIPO_PDF = q.value === "resumen" ? "resumen" : "detalle"; return; } const s = e.target.closest("[data-pdf-idioma]"); if (!s || !PDF_TXT[s.value]) return; PDF_IDI = s.value; document.querySelectorAll("[data-pdf-idioma]").forEach(x => { x.value = s.value; }); tradPDF(s.value); });
     $("gan-recupera").onchange = async () => {
       const f = $("gan-recupera").files[0]; $("gan-recupera").value = ""; if (!f) return;
       try {
