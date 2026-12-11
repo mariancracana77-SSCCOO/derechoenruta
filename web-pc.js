@@ -193,7 +193,7 @@
       for (let i = 1; i < c.length; i++) if (medio <= c[i]) return i - 1 + (medio - c[i - 1]) / (c[i] - c[i - 1]);
       return c.length - 1;
     }
-    let fSuave = -1, pendiente = false, ultKm = -1, ultLugar = "", cam3 = null, rem3 = null, giro = null, giroR = null, gira = false, tGiro = 0;
+    let fSuave = -1, pendiente = false, ultKm = -1, ultLugar = "", cam3 = null, rem3 = null, giro = null, giroR = null, gira = false, tGiro = 0, tMapa = 0;
     function pinta() {
       pendiente = false;
       if (!dw.offsetParent) return;
@@ -201,7 +201,11 @@
       if (b.bottom < -50 || b.top > innerHeight + 50) return;
       barras();
       const objetivo = donde();
-      fSuave = fSuave < 0 || Math.abs(objetivo - fSuave) < 0.002 ? objetivo : fSuave + (objetivo - fSuave) * 0.14;
+      // El mapa no salta a donde está el dedo: va hacia allí con calma (más despacio que antes y contando el tiempo de verdad
+      // entre fotogramas) y con tope de velocidad, para que un deslizamiento rápido en el móvil no lo mueva de golpe.
+      const tAhora = performance.now(), nF = Math.max(0.5, Math.min(4, (tAhora - (tMapa || tAhora - 16.7)) / 16.7)); tMapa = tAhora;
+      const falta = objetivo - fSuave, pasoF = Math.max(-0.016 * nF, Math.min(0.016 * nF, falta * (1 - Math.pow(1 - 0.075, nF))));
+      fSuave = fSuave < 0 || Math.abs(falta) < 0.002 ? objetivo : fSuave + pasoF;
       const f = fSuave, i = Math.min(caps.length - 2, Math.floor(f)), t = f - i;
       const suave = t * t * (3 - 2 * t), A = caps[i].dataset, B = caps[i + 1].dataset;
       const r = +A.r + (+B.r - +A.r) * suave, zA = +A.z || zTodo, zB = +B.z || zTodo;

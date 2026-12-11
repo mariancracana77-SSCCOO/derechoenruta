@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 368
+- Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
+
 ## Versión 367
 - «Grabar mi ruta»: el mapa de OpenStreetMap ya no se queda en blanco (Lorena, 11/12/2026: «el mapa de openstreet a veces desaparece»). Causa: Leaflet solo se entera de que el mapa cambia de tamaño con la ventana; si el móvil suelta las imágenes del fondo (pantalla bloqueada, app en segundo plano, otra pantalla, girar el móvil) o el mapa estaba oculto, quedaba vacío hasta tocarlo (comprobado: antes 0 imágenes tras volver, ahora todas). Ahora, al volver a verse, recalcula el tamaño y vuelve a pedir el fondo sin mover el mapa; el aviso «Sin internet no se ve el fondo» se quita solo cuando el fondo vuelve; y al irte de Registro con el mapa en grande, el mapa grande se cierra (antes quedaba la página con el desplazamiento bloqueado). Solo `ruta.js`; no toca datos guardados. Vuelta atrás: `git revert`.
 
