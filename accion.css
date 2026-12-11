@@ -2979,3 +2979,9 @@ body.ar .ar-inc .ar-barras { padding-top: 18px; height: 108px; }
 .ar-hoy { display: block; margin-top: 6px; font: 600 1.125rem/1.2 var(--fa); }
 .ar-hoy b { font-weight: 800; font-variant-numeric: tabular-nums; }
 body.ar .ar-inc .ar-hoy { color: var(--p-ink2); } body.ar .ar-inc .ar-hoy b { color: var(--p-ink); }
+
+/* 11/12/2026 (Lorena: «el num de Mis incentivos en verde también en modo claro»): la cifra de dinero de la tarjeta de incentivos, en verde oscuro legible en claro; en oscuro sigue el verde de siempre */
+body.ar .ar-inc .ar-cifra { color: #14703a; }
+body.ar .ar-inc .ar-hoy b { color: #14703a; }
+:root[data-theme="dark"] body.ar .ar-inc .ar-hoy b { color: var(--luz-verde); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-hoy b { color: var(--luz-verde); } }
