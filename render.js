@@ -196,7 +196,7 @@ window.preguntaHTML = (p, qr = "", abierta = false) => `<details class="panel ap
     <div class="pie-tarjeta" style="margin-top:12px">${p.actualizado ? `<span class="fechas">Actualizado ${haceTxt(p.actualizado)}</span>` : "<span></span>"}<span class="acciones-tarjeta">${botonTraducir()}</span></div></div></details>`;
 
 // ---------- Traducir ----------
-window.IDIOMAS = { ca: "Català", en: "English", ro: "Română", ar: "العربية", fr: "Français", pt: "Português", de: "Deutsch", pl: "Polski", sr: "Српски" };
+window.IDIOMAS = { ca: "Català", en: "English", ro: "Română", ar: "العربية", fr: "Français", pt: "Português", de: "Deutsch", pl: "Polski", sr: "Srpski" };
 // WhatsApp y Compartir (lo que sea: aviso, acta, publicación). «Compartir» usa el menú del móvil (app.js, data-compartir).
 window.botonesCompartir = (tipo, id, titulo, cuerpo, ancla) => `<a class="accion wa" href="${enlaceWhatsApp(textoCompartir(titulo, cuerpo || "", ancla))}" target="_blank" rel="noopener">${icono("whatsapp", "p")}WhatsApp</a>
   <button class="accion" data-compartir="${tipo}" data-id="${id}">${icono("compartir", "p")}Compartir</button>`;

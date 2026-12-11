@@ -810,7 +810,9 @@
   });
   // ---------- Día a día (v264, petición n.º 96: «registrar por días en un sitio y ver lo que has hecho») ----------
   // Un día de 00:00 a 24:00, como la impresión diaria del tacógrafo: barra de 24 h, totales, descansos, actividades y ruta.
-  const fechaLarga = (t) => { const o = { weekday: "long", day: "numeric", month: "long", year: "numeric" }; let s; try { s = new Date(t).toLocaleDateString((typeof miIdioma === "function" && miIdioma()) || "es-ES", o); } catch (_) { s = new Date(t).toLocaleDateString("es-ES", o); } return s.charAt(0).toUpperCase() + s.slice(1); };
+  // v371: el idioma de las fechas es el del diccionario propio (en-GB, sr-Latn-RS…) y no el código suelto («sr» daba meses en cirílico; «en», formato de EE. UU.)
+  const locIdi = () => { try { const i = typeof miIdioma === "function" ? miIdioma() : ""; return (i && window.TIENE_MANO && window.TIENE_MANO(i) && window.LOC_MANO && window.LOC_MANO(i)) || i || "es-ES"; } catch (_) { return "es-ES"; } };
+  const fechaLarga = (t) => { const o = { weekday: "long", day: "numeric", month: "long", year: "numeric" }; let s; try { s = new Date(t).toLocaleDateString(locIdi(), o); } catch (_) { s = new Date(t).toLocaleDateString("es-ES", o); } return s.charAt(0).toUpperCase() + s.slice(1); };
   const ALTO = { c: 100, o: 75, d: 50, r: 25 }; // en la barra, como en el tacógrafo: conducción la más alta, descanso la más baja
   // Marcas de lo dudoso o recortado de cada actividad (la pantalla y el PDF dicen lo mismo)
   function marcas(x) {
@@ -920,7 +922,7 @@
   const AZMARCA = [0.055, 0.373, 0.682], ROJO = [0.671, 0.063, 0.071], VERDE = [0.106, 0.498, 0.231], NARANJA = [0.78, 0.42, 0], AZUL = [0.118, 0.31, 0.612],
     GRIS = [0.42, 0.42, 0.42], MORADO = [0.42, 0.29, 0.6], ASFALTO = [0.082, 0.098, 0.118], CLARO = [0.94, 0.94, 0.95], RAYA = [0.85, 0.85, 0.87];
   const COLOR = { c: AZUL, o: NARANJA, d: MORADO, r: VERDE };
-  const fecha = (t, op) => { try { return new Date(t).toLocaleDateString((typeof miIdioma === "function" && miIdioma()) || "es-ES", op); } catch (_) { return new Date(t).toLocaleDateString("es-ES", op); } }; // v347: en el idioma de la app (el PDF salía en español con la app en rumano)
+  const fecha = (t, op) => { try { return new Date(t).toLocaleDateString(locIdi(), op); } catch (_) { return new Date(t).toLocaleDateString("es-ES", op); } }; // v347: en el idioma de la app (el PDF salía en español con la app en rumano)
   const LARGA = { day: "numeric", month: "long", year: "numeric" };
   // Qué sacar: [a, b] según lo elegido. Devuelve {a, b} o {error}
   function rangoPDF(que, now) {
@@ -1079,7 +1081,7 @@
       const crudos = tramos(st.log, now); // los tramos sin recortar por día: para saber si una actividad empezó el día anterior o sigue al siguiente
       const cab = (x, t, al) => ({ t: T(t), x, tam: 9, neg: true, color: GRIS, a: al });
       const cabecera = () => L.push({ fila: [cab(8, "Día"), cab(94, "Empieza"), cab(138, "Acaba"), cab(236, "Conducción", "r"), cab(292, "Otros", "r"), cab(350, "Disponib.", "r"), cab(404, "Descanso", "r"), cab(412, "Países")], alto: 15, junto: 45, cab: true, tabla: "dias" });
-      const fechaCorta = (t) => { const o = { weekday: "short", day: "numeric", month: "short" }; let f; try { f = new Date(t).toLocaleDateString((typeof miIdioma === "function" && miIdioma()) || "es-ES", o); } catch (_) { f = new Date(t).toLocaleDateString("es-ES", o); } return f.replace(/\./g, ""); };
+      const fechaCorta = (t) => { const o = { weekday: "short", day: "numeric", month: "short" }; let f; try { f = new Date(t).toLocaleDateString(locIdi(), o); } catch (_) { f = new Date(t).toLocaleDateString("es-ES", o); } return f.replace(/\./g, ""); };
       let n = 0, nota = false, sinAp = false;
       cabecera();
       const i0 = L.length; // las filas de esta tabla se marcan al acabar: si salta de página, pdfSencillo repite la cabecera arriba de cada página

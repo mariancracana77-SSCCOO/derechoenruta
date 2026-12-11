@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "370"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "371"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -374,8 +374,8 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
   // v244: la Helvetica que pone el lector (Chrome y Android, PDFium) NO las tiene y salían en blanco. Por eso, con op.letra, va
   // metida en el PDF una letra con todas ellas (fuentes/pdf, Liberation Sans recortada). Sin op.letra, esas letras se cambian
   // por la normal (ă → a, ł → l), para que nunca salgan en blanco. Se escriben como \ooo para no meter bytes raros.
-  const EXTRA = "ăĂșȘțȚşŞţŢąĄćĆęĘłŁńŃśŚźŹżŻ", LLANA = "aAsStTsStTaAcCeElLnNsSzZzZ", GLIFOS = "abreve Abreve scommaaccent Scommaaccent tcommaaccent Tcommaaccent scedilla Scedilla tcedilla Tcedilla aogonek Aogonek cacute Cacute eogonek Eogonek lslash Lslash nacute Nacute sacute Sacute zacute Zacute zdotaccent Zdotaccent";
-  const cp = (t) => [...t].map(ch => { const n = ch.charCodeAt(0), e = EXTRA.indexOf(ch); if (e >= 0) return LT ? "\x00" + String.fromCharCode(e + 1) : LLANA[e]; return n < 256 ? ch : ({ "–": "\x96", "—": "\x97", "‘": "'", "’": "'", "“": '"', "”": '"', "€": "\x80", "…": "..." }[ch] || "?"); }).join("")
+  const EXTRA = "ăĂșȘțȚşŞţŢąĄćĆęĘłŁńŃśŚźŹżŻčČđĐ", LLANA = "aAsStTsStTaAcCeElLnNsSzZzZcCdD", GLIFOS = "abreve Abreve scommaaccent Scommaaccent tcommaaccent Tcommaaccent scedilla Scedilla tcedilla Tcedilla aogonek Aogonek cacute Cacute eogonek Eogonek lslash Lslash nacute Nacute sacute Sacute zacute Zacute zdotaccent Zdotaccent ccaron Ccaron dcroat Dcroat";
+  const cp = (t) => [...t].map(ch => { const n = ch.charCodeAt(0), e = EXTRA.indexOf(ch); if (e >= 0) return LT ? "\x00" + String.fromCharCode(e + 1) : LLANA[e]; return n < 256 ? ch : ({ "š": "\x9a", "Š": "\x8a", "ž": "\x9e", "Ž": "\x8e", "–": "\x96", "—": "\x97", "‘": "'", "’": "'", "“": '"', "”": '"', "€": "\x80", "…": "..." }[ch] || "?"); }).join("")
     .replace(/[\\()]/g, m => "\\" + m).replace(/\x00([\s\S])/g, (m, c) => "\\" + c.charCodeAt(0).toString(8).padStart(3, "0"));
   const ENC = `<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [1 ${GLIFOS.split(" ").map(g => "/" + g).join(" ")}] >>`;
   const objs = [], pag = [];
@@ -468,7 +468,7 @@ window.letraTTF = (bin) => {
   const seg = v.getUint16(sub + 6) / 2, fin = sub + 14, ini = fin + seg * 2 + 2, del = ini + seg * 2, rng = del + seg * 2;
   const glifo = (c) => { for (let i = 0; i < seg; i++) { const e = v.getUint16(fin + i * 2); if (c > e) continue; const s = v.getUint16(ini + i * 2); if (c < s) return 0;
     const r = v.getUint16(rng + i * 2); if (!r) return (c + v.getInt16(del + i * 2)) & 0xffff; const g = v.getUint16(rng + i * 2 + r + (c - s) * 2); return g ? (g + v.getInt16(del + i * 2)) & 0xffff : 0; } return 0; };
-  const EXTRA = "ăĂșȘțȚşŞţŢąĄćĆęĘłŁńŃśŚźŹżŻ", W = new TextDecoder("windows-1252"), anchos = new Array(256).fill(0);
+  const EXTRA = "ăĂșȘțȚşŞţŢąĄćĆęĘłŁńŃśŚźŹżŻčČđĐ", W = new TextDecoder("windows-1252"), anchos = new Array(256).fill(0);
   for (let c = 1; c < 256; c++) { const ch = c <= EXTRA.length ? EXTRA[c - 1] : c >= 32 ? W.decode(new Uint8Array([c])) : ""; const g = ch && glifo(ch.charCodeAt(0)); anchos[c] = g ? k(adv(g)) : 0; }
   return { bin, anchos, tiene: (ch) => glifo(ch.charCodeAt(0)) > 0, caja: [36, 38, 40, 42].map(o => k(v.getInt16(h + o))), sube: k(v.getInt16(hh + 4)), baja: k(v.getInt16(hh + 6)), alta: k(v.getInt16(hh + 4)) * 0.72 | 0 };
 };
