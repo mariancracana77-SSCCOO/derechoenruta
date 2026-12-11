@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 372
+- Arreglo de la v371 (lo vio la prueba `letra-pdf`): al añadir el serbio, las letras č Č đ Đ se metieron en la lista de letras especiales del PDF, pero la letra que va dentro del PDF de Mis incentivos no las trae y saldrían como cuadro. Ahora, como antes con otras letras, salen como c C d D (š y ž salen bien). Solo `config.js`; no toca datos ni importes. Vuelta atrás: `git revert`.
+
 ## Versión 371
 - Serbio en alfabeto latino, completo, hecho a mano y sin internet (Lorena: «serbio en latino»; «completos a mano»): mismo mecanismo que el rumano, el inglés, el alemán y el portugués (`sr.js` y `sr-mas.js`, 1 986 textos, ekavski, trato de «ti»): Inicio, barra de abajo, Más, Registro, Mis descansos, Mis incentivos, Aparcar, Foro, Normativa, guía en imágenes, Mi calendario («14. decembar 2026») y PDF del Registro («Strana 1 od 4»; las letras č, ć, đ salen como c, d en el PDF, como ya pasa con el rumano; š y ž salen bien). El selector dice ahora «Srpski» (antes «Српски», en cirílico). «Me he perdido» tiene ahora la explicación en serbio (voz del móvil si trae voz en serbio; si no, se lee el texto). Nombres del tacógrafo: Vožnja, Ostali poslovi, Pripravnost, Pauza/Odmor. **Pendiente de revisión por una persona nativa** (nota del vault «Serbio: dudas de traducción»). Lo que no está en el diccionario sigue yendo al servidor de traducción, que puede devolver cirílico. Prueba nueva: `pruebas/idioma-serbio.cjs`.
 

@@ -2,6 +2,16 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "372",
+   "fecha": "2026-12-11",
+   "titulo": "Arreglo de las letras del serbio en los PDF",
+   "cambios": [
+    {
+     "que": "En los PDF, las letras č, đ del serbio salían mal en «Mis incentivos»; ahora salen como c, d (y š, ž salen bien). No cambia nada más."
+    }
+   ]
+  },
+  {
    "v": "371",
    "fecha": "2026-12-11",
    "titulo": "La app, también en serbio (latino)",
