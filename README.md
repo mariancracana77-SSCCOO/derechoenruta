@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 377
+- PDF sin las siglas «CCOO» (Lorena, 11/12/2026: «Quítalo, obvio… no todos son de CCOO»): la cabecera de los PDF de Mis incentivos, Mis descansos, Registro y Mis aparcamientos dice «Sección Sindical Calsina Carré» (y el pie del Registro, también); traducciones de en/de/pt/sr/ro ajustadas. No cambia nada más de la app. Las marcas internas «%CCOO-…» que usan los PDF para «Recuperar una copia» se dejan igual a propósito (si no, no se podrían cargar las copias antiguas). Importes y cálculos sin tocar.
+
 ## Versión 376
 - Mis incentivos, PDF de la semana: selector «Tipo de PDF» (Lorena y su padre, 11/12/2026: «poder elegir PDF con detalles y también resumen de la semana»). «Con detalles» = lo de la v375 (lo de siempre, «Más» y la tabla de la liquidación); «Resumen de la semana» = una línea por día con lo ganado, los totales y la tabla de la liquidación. Solo la semana (el mes y los días elegidos no cambian). No se guarda: al recargar vuelve a «Con detalles». Importes y cálculos sin tocar. Guía actualizada.
 

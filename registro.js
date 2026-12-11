@@ -1033,7 +1033,7 @@
   function hazPDF(now, a, b, puntos, fondos, pide) {
     const L = [], X = LOGO ? 70 : 0, conAhora = b >= now - M;
     const B = (t) => L.push({ banda: t, color: ASFALTO, tam: 12 }, ["", 4]);
-    L.push({ banda: T("Registro de actividades · Sección Sindical CCOO Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
+    L.push({ banda: T("Registro de actividades · Sección Sindical Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
     L.push([T("Registro de actividades"), 22, true, X, AZMARCA]);
     L.push([T("Hecho el {f} a las {h}", { f: fecha(now, LARGA), h: hora(now) }), 9, false, X, GRIS]);
     // días enteros (de las 00:00 a las 24:00): «Del 7 al 9 de diciembre» y no «al 10 a las 00:00» (que se leía raro)
@@ -1153,7 +1153,7 @@
     L.push([T("No sustituye al registro oficial (tacógrafo, hoja de registro o certificado de actividades). Es una ayuda para apuntar tus tiempos mientras el tacógrafo no funciona o para tenerlos a mano."), 10, true, 0, ASFALTO]);
     L.push([T("Los tiempos salen del reloj de este móvil. Lo dudoso va marcado: hora corregida a mano, jornada sin descanso anterior apuntado y huecos de la ruta. La ruta es la del GPS del móvil, solo con la pantalla encendida y la web abierta; no es un dato oficial."), 9, false, 0, GRIS]);
     L.push([T("Límites del Reglamento (CE) 561/2006: 4 h 30 de conducción seguida y pausa de 45 min (o 15 + 30); 9 h de conducción al día (10 h dos veces por semana); 56 h a la semana; 90 h en dos semanas seguidas; descanso diario de 11 h (9 h reducido, tres veces entre dos semanales; o 3 h + 9 h) dentro de las 24 h; descanso semanal de 45 h (24 h reducido) como tarde al acabar seis periodos de 24 h."), 9, false, 0, GRIS]);
-    L.push([T("Los datos solo están en tu móvil: nadie más los ve. Herramienta de la Sección Sindical CCOO Calsina Carré · derechoenruta.app"), 9, false, 0, GRIS]);
+    L.push([T("Los datos solo están en tu móvil: nadie más los ve. Herramienta de la Sección Sindical Calsina Carré · derechoenruta.app"), 9, false, 0, GRIS]);
     return pdfSencillo(L, null, { logo: LOGO, pagina: (i, t) => T("Página {i} de {t}", { i, t }) });
   }
   const nombrePDF = (a, b) => { const f = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()); }; return "registro-de-actividades-" + f(a) + (f(a) === f(b - 1) ? "" : "-al-" + f(b - 1)) + ".pdf"; };

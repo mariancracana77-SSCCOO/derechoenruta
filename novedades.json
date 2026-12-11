@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "377",
+   "fecha": "2026-12-11",
+   "titulo": "Los PDF ya no llevan las siglas CCOO",
+   "cambios": [
+    {
+     "que": "La cabecera de los PDF (incentivos, descansos, registro y aparcamientos) dice ahora «Sección Sindical Calsina Carré», sin las siglas CCOO, porque no todos los compañeros son de CCOO. No cambia ningún importe ni se borra nada, y las copias antiguas se siguen pudiendo recuperar.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": "376",
    "fecha": "2026-12-11",
    "titulo": "PDF de la semana: con detalles o resumen",

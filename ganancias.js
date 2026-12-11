@@ -927,7 +927,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
       const T0 = op.mes ? tot(dias, cuentasMes(c, op.mes).nomina) : tot(dias);
       const corto = (f) => fDia(f), rango = (l) => fDia(l) + " – " + fDia(suma(l, 6));
       // ----- Cabecera -----
-      L.push({ banda: P("app") + " · Sección Sindical CCOO Calsina Carré", color: AZMARCA, tam: 13, x: X }, ["", 4]);
+      L.push({ banda: P("app") + " · Sección Sindical Calsina Carré", color: AZMARCA, tam: 13, x: X }, ["", 4]);
       const ws = [...new Set(dias.map(f => { const w = semDe(f); return w.n + "|" + w.a; }))];
       if (op.mes) L.push([fMes(op.mes).replace(/^./, ch => ch.toUpperCase()), 22, true, X, AZMARCA]);
       else if (op.titulo) L.push([op.titulo, 22, true, X, AZMARCA]);

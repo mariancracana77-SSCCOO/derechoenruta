@@ -964,7 +964,7 @@
     const L = (t, tam = 10, neg = false, x = 0, color) => lineas.push([t, tam, neg, x, color]);
     const B = (t) => lineas.push({ banda: t, color: ASFALTO, tam: 12 }, ["", 3]);
     const X = LOGO ? 70 : 0; // con el logo a la izquierda (v88)
-    lineas.push({ banda: "Mis descansos · Sección Sindical CCOO Calsina Carré", color: AZMARCA, tam: 13, x: X }, ["", 4]);
+    lineas.push({ banda: "Mis descansos · Sección Sindical Calsina Carré", color: AZMARCA, tam: 13, x: X }, ["", 4]);
     L("Mis descansos", 22, true, X, AZMARCA);
     L("Copia hecha el " + new Date().toLocaleString("es-ES", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " · Transporte " + (DATOS.internacional ? "internacional" : "nacional"), 9, false, X, GRIS);
     L("Colores: azul = tiempos de descanso · verde = bien · naranja = reducido · rojo = atención o por compensar", 9, true, X, GRIS); L("", 6);

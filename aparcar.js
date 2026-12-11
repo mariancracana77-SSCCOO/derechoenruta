@@ -1362,7 +1362,7 @@
   async function copiaMios() {
     if (!MIOS.length) { avisoMios("Todavía no tienes ningún aparcamiento guardado."); return; }
     const logo = typeof logoParaPDF === "function" ? await logoParaPDF() : null, X = logo ? 70 : 0, ROJO = [0.055, 0.373, 0.682]; /* v286: el azul de la marca (antes rojo) */
-    const L = [{ banda: "CCOO Calsina Carré · Mis aparcamientos", color: ROJO, tam: 13, x: X }, ["", 6],
+    const L = [{ banda: "Mis aparcamientos · Sección Sindical Calsina Carré", color: ROJO, tam: 13, x: X }, ["", 6],
       [`${MIOS.length === 1 ? "1 aparcamiento" : MIOS.length + " aparcamientos"} · Hecho el ${new Date().toLocaleString("es-ES", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}`, 10, false, X], ["", 10]];
     MIOS.forEach(m => {
       L.push([m.nombre, 13, true]);
