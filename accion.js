@@ -389,6 +389,13 @@
   // arriba del Inicio, la cabina del camión (cabina.js). Por el parabrisas, lo que estás haciendo (estadoAhora); en el salpicadero,
   // lo conducido, la hora de descansar y lo ganado hoy; en la pantallita, si es festivo o lo que toca. Solo lee lo guardado.
   let cabPintada = false;
+  // 11/12/2026 (Lorena: «que en Mi día se vea como en lo de actividades»): el Registro de actividades (hora, qué haces y la barra 0–24 del día) se
+  // coloca DENTRO de «Mi día», justo debajo de la cabina. Es la misma tarjeta (se mueve, no se copia): no se quita ningún dato ni botón.
+  // Para volver a como estaba, poner false.
+  const REGISTRO_EN_MIDIA = true;
+  function juntaRegistroEnMiDia() {
+    try { if (!REGISTRO_EN_MIDIA) return; const m = $("ar-midia"), r = $("ar-reg"); if (m && r && r.parentElement !== m) m.appendChild(r); } catch (_) {}
+  }
   function pintaMiDia() {
     const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
     const loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
@@ -519,7 +526,7 @@
       if (e.target.closest("[data-ar-si]") && pideIn) {
         const p = pideIn; pideIn = null; tSi = Date.now();
         if (p.que === "k") R.empieza(p.k); else if (typeof window.DRTerminaJornada === "function") window.DRTerminaJornada(true);
-        pintaRegistro(); pintaMiDia();
+        juntaRegistroEnMiDia(); pintaRegistro(); pintaMiDia();
       }
     });
   }
@@ -555,7 +562,7 @@
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
-      pintaDescanso(desc); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia(); window.recuerdoCopia && window.recuerdoCopia();
+      pintaDescanso(desc); juntaRegistroEnMiDia(); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia(); window.recuerdoCopia && window.recuerdoCopia();
       if (!enLinea()) {
         paso.classList.add("sin-red"); paso.removeAttribute("href");
         paso.innerHTML = `${icono("nube")}<span><b>Sin conexión:</b> todo sigue funcionando</span>`;
