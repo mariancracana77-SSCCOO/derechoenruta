@@ -23,8 +23,16 @@
   function borraIDB(k) { idb(function (db) { var t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); }); }
 
   // ---- el aviso con «Hacer copia en archivo» ----
+  // La causa REAL según el error del navegador (no siempre «¿modo incógnito?»)
+  function causa(n) {
+    if (n === "QuotaExceededError" || n === "NS_ERROR_DOM_QUOTA_REACHED") return "La memoria que el aparato da a la app está llena.";
+    if (n === "SecurityError") return "El navegador bloquea el almacenamiento de la app (un ajuste del navegador, el modo privado, o la app abierta dentro de otra app como WhatsApp o Telegram).";
+    return "El aparato no deja guardar de la forma normal.";
+  }
+  window.almacenCausa = causa;
   var avisado = false;
   function todo() { var o = {}, i, k; try { if (LSreal) for (i = 0; i < LSreal.length; i++) { k = LSreal.key(i); if (k && /^ccoo-/.test(k)) { try { o[k] = orig.get ? orig.get.call(LSreal, k) : LSreal.getItem(k); } catch (e) {} } } } catch (e) {} for (k in ram) if (propio(ram, k) && /^ccoo-/.test(k)) o[k] = ram[k]; return o; }
+  window.__almacenTodo = todo;
   function copia() {
     var d = { app: "ccoo-calsina-carre", formato: 1, creado: new Date().toISOString(), desde: location.hostname, ls: todo(), idb: {}, marcas: {} };
     var nombre = "derechoenruta-copia-" + new Date().toISOString().slice(0, 10) + ".json", blob = new Blob([JSON.stringify(d)], { type: "application/json" });
@@ -39,8 +47,8 @@
         var d = document.createElement("div"); d.id = "al-aviso"; d.setAttribute("role", "status");
         d.style.cssText = "position:fixed;left:8px;right:8px;bottom:76px;z-index:2147483000;background:#7a1c14;color:#fff;border-radius:12px;padding:12px 14px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)";
         var t = document.createElement("div");
-        t.textContent = "Este aparato no deja guardar de la forma normal (" + (AL.error || "almacenamiento bloqueado o lleno") + "). Lo que apuntes se guarda en una memoria de reserva y no se pierde. Haz una copia en archivo de vez en cuando.";
-        var b = document.createElement("button"); b.type = "button"; b.textContent = "Hacer copia en archivo"; b.style.cssText = "margin:10px 8px 0 0;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:#7a1c14;font:700 15px system-ui,sans-serif;min-height:44px";
+        t.textContent = causa(AL.error) + " Lo que apuntes se guarda en una memoria de reserva y no se pierde, pero guárdalo también en un archivo. Si puedes, abre derechoenruta.app en Chrome o instala la app.";
+        var b = document.createElement("button"); b.type = "button"; b.textContent = "Guardar mis datos en un archivo"; b.style.cssText = "margin:10px 8px 0 0;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:#7a1c14;font:700 15px system-ui,sans-serif;min-height:44px";
         b.onclick = copia;
         var c = document.createElement("button"); c.type = "button"; c.textContent = "Cerrar"; c.style.cssText = "margin-top:10px;padding:10px 14px;border:2px solid #fff;border-radius:10px;background:transparent;color:#fff;font:700 15px system-ui,sans-serif;min-height:44px";
         c.onclick = function () { d.remove(); };

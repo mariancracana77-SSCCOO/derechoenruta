@@ -117,6 +117,22 @@ window.almacenResumen = async (e) => {
   p.push("Haz una copia y avísanos (manda una foto de este aviso).");
   return p.join(" ");
 };
+// v380 (Lorena: «que se vaya registrando»): cuenta de forma ANÓNIMA los aparatos que no pueden guardar: +1 al día con el tipo de error y un tramo
+// de tamaño. Sin identificador, sin datos personales, una vez al día por aparato. Si la función del servidor no existe, no pasa nada.
+window.cuentaFalloAlmacen = () => {
+  try {
+    const A = window.__ALMACEN; if (!A || A.modo === "normal" || window.cuentaFalloAlmacen.hecho) return;
+    if ((typeof ES_ADMIN !== "undefined" && ES_ADMIN) || typeof sb === "undefined" || !sb) return;
+    const hoy = new Date().toISOString().slice(0, 10); let ya = ""; try { ya = localStorage.getItem("ccoo-fallo-contado") || ""; } catch (_) {}
+    window.cuentaFalloAlmacen.hecho = true; if (ya === hoy) return;
+    const tipo = A.error === "SecurityError" || A.error === "QuotaExceededError" ? A.error : "otro";
+    let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += (k.length + (localStorage.getItem(k) || "").length) * 2; } } catch (_) { n = -1; }
+    const tramo = n < 0 ? "sin-dato" : n < 1048576 ? "menos-1mb" : n < 3145728 ? "1-3mb" : n < 5242880 ? "3-5mb" : "mas-5mb";
+    sb.rpc("registrar_fallo_guardado", { p_tipo: tipo, p_tramo: tramo }).then(() => { try { localStorage.setItem("ccoo-fallo-contado", hoy); } catch (_) {} }, () => {});
+  } catch (_) {}
+};
+addEventListener("dr-almacen", () => setTimeout(window.cuentaFalloAlmacen, 1500));
+addEventListener("load", () => setTimeout(window.cuentaFalloAlmacen, 3000));
 window.datosMovil = (clave, o) => {
   const crudo = () => { try { return localStorage.getItem(clave); } catch (_) { return null; } };
   const SEG = "ccoo-seguridad-" + clave.replace(/^ccoo-/, ""), NO = "ccoo-seguridad-no-" + clave.replace(/^ccoo-/, "");

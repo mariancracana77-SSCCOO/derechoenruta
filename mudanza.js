@@ -464,7 +464,21 @@
   window.addEventListener("appinstalled", quitaInstalar);
 
   document.addEventListener("click", (e) => { if (e.target.closest?.("[data-mudanza]")) { e.preventDefault(); abrir(ES_VIEJA ? "llevar" : "traer"); } });
-  window.Mudanza = { abrir, ES_VIEJA, ES_NUEVA, _valida: valida, instalarApp };
+  // v380 (Lorena: «que los datos no se pierdan»): «Guardar mis datos en un archivo» en un toque, sin ventanas: abre el menú de compartir
+  // (Descargas, Drive, WhatsApp…) y, si el aparato no lo tiene, lo baja a Descargas. Solo lee; apunta la fecha para el recordatorio semanal.
+  async function guardarArchivo() {
+    const d = await junta();
+    try { const r = typeof window.__almacenTodo === "function" ? window.__almacenTodo() : {}; Object.keys(r).forEach(k => { if (CLAVE.test(k) && !FUERA.test(k)) d.ls[k] = r[k]; }); } catch (_) {}
+    if (!Object.keys(d.ls).length && !Object.keys(d.idb).length) return "vacio";
+    const hoy = new Date(), f = `mis-datos-${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}.json`;
+    const blob = new Blob([JSON.stringify(d)], { type: "application/json" });
+    let hecho = false;
+    try { const fl = new File([blob], f, { type: "application/json" }); if (navigator.canShare && navigator.canShare({ files: [fl] })) { await navigator.share({ files: [fl], title: f }); hecho = true; } } catch (e) { if (e && e.name === "AbortError") return "cancelado"; }
+    if (!hecho) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+    try { localStorage.setItem("ccoo-copia-archivo", String(Date.now())); } catch (_) {}
+    return "ok";
+  }
+  window.Mudanza = { guardarArchivo, abrir, ES_VIEJA, ES_NUEVA, _valida: valida, instalarApp };
   const arranca = () => { banda(); bandaNueva(); botonCab(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();

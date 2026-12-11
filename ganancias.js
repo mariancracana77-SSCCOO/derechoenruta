@@ -20,14 +20,14 @@
     recarga: () => { DATOS = lee(); if ($("v-ganancias")?.classList.contains("activa")) pinta(); },
     aviso: (t, bien) => msg(T(t), !bien) });
   const guarda = () => {
-    try { MOVIL.guarda(DATOS); } catch (e) { const base = T("No se ha podido guardar en este móvil (¿modo incógnito?). Haz una copia."); msg(base, true); if (typeof window.almacenResumen === "function") window.almacenResumen(e).then(t => { if (t) msg(base + " " + t, true); }).catch(() => {}); }
+    try { MOVIL.guarda(DATOS); } catch (e) { const base = T("No se ha podido guardar en este móvil.") + " " + (typeof window.almacenCausa === "function" ? window.almacenCausa(e && e.name) : "") + " " + T("Haz una copia y avísanos."); msg(base, true); if (typeof window.almacenResumen === "function") window.almacenResumen(e).then(t => { if (t) msg(base + " " + t, true); }).catch(() => {}); }
   };
   const msg = (t, mal) => { const m = $("gan-msg"); if (m) { m.textContent = t; m.className = "msg " + (mal ? "err" : "ok"); } };
   let TARIFAS = (() => { try { return JSON.parse(localStorage.getItem(CACHE_TARIFAS) || "[]"); } catch (_) { return []; } })();
   // v241 (lo pidió Lorena: «que vaya sin internet»): la fecha en que se bajaron los importes (ccoo-tarifas-fecha, aaaa-mm-dd)
   // y cómo fue la última vez: "cargando" | "ok" | "sinred". Sin red se calcula con los guardados y se dice de qué día son.
   let TAR_FECHA = (() => { try { return localStorage.getItem(CACHE_TARIFAS + "-fecha") || ""; } catch (_) { return ""; } })();
-  let TAR_ESTADO = "cargando";
+  let TAR_ESTADO = "cargando", TAR_GUARDA = true; // TAR_GUARDA: si el aparato deja guardar los importes (no confundir «no deja guardar» con «no hay internet»)
 
   // ---------- Idioma (como «Mis descansos») ----------
   // Textos con T("...") literal: la función «traducir» (modo textos, grupo ganancias) los saca de este archivo publicado
@@ -99,11 +99,12 @@
       if (error || !Array.isArray(data)) { TAR_ESTADO = "sinred"; return; }
       TARIFAS = data.filter(t => t.visible !== false).map(t => ({ id: t.id, grupo: t.grupo || "", concepto: t.concepto, importe: +t.importe || 0, unidad: t.unidad, pago: t.pago, sin_pagar: +t.sin_pagar || 0, max_mes: +t.max_mes > 0 ? +t.max_mes : null, /* 0 o vacío = sin tope */ nota: t.nota || "", nuevo: +t.importe_nuevo > 0 ? +t.importe_nuevo : null, desde: /^\d{4}-\d\d-\d\d$/.test(t.desde || "") ? t.desde : null }));
       TAR_ESTADO = "ok"; TAR_FECHA = hoy();
-      try { localStorage.setItem(CACHE_TARIFAS, JSON.stringify(TARIFAS)); localStorage.setItem(CACHE_TARIFAS + "-fecha", TAR_FECHA); } catch (_) {}
+      try { localStorage.setItem(CACHE_TARIFAS, JSON.stringify(TARIFAS)); localStorage.setItem(CACHE_TARIFAS + "-fecha", TAR_FECHA); } catch (_) { TAR_GUARDA = false; }
     } catch (_) { TAR_ESTADO = "sinred"; /* sin conexión: los de la última vez */ }
   }
   // Aviso discreto arriba cuando no se han podido poner al día los importes
   function notaTarifas() {
+    if (TARIFAS.length && (!TAR_GUARDA || (window.__ALMACEN && window.__ALMACEN.modo !== "normal"))) return `<p class="gan-sinred" role="status">${icono("alerta", "p")}<span>${esc(T("Este aparato no deja guardar los importes: se bajan cada vez que abres Mis incentivos con internet."))}</span></p>`;
     if (TAR_ESTADO !== "sinred" || !TARIFAS.length) return "";
     const f = /^\d{4}-\d\d-\d\d$/.test(TAR_FECHA) ? new Date(TAR_FECHA + "T12:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }) : "";
     const t = f ? T("Sin conexión: importes del {f}. Se calcula con ellos y se ponen al día solos cuando vuelva internet.", { f }) : T("Sin conexión: importes de la última vez que entraste con internet. Se ponen al día solos cuando vuelva.");
@@ -278,8 +279,8 @@
     $("gan-app").insertAdjacentHTML("afterbegin", notaTarifas());
     if (!TARIFAS.length) {
       // v241: si no hay importes guardados y no hay internet, decirlo claro (antes se quedaba en «Cargando…» y no calculaba nada)
-      const sin = TAR_ESTADO === "sinred";
-      const t = sin ? T("Este móvil aún no tiene los importes guardados y ahora no hay internet, así que todavía no puedo calcular. Abre «Mis incentivos» una vez con internet: se guardan en el móvil y desde entonces funciona sin conexión.") : T("Cargando los importes…");
+      const sin = TAR_ESTADO === "sinred", noGuarda = !TAR_GUARDA || (window.__ALMACEN && window.__ALMACEN.modo !== "normal");
+      const t = sin && noGuarda ? T("Este aparato no deja guardar los importes y ahora no hay internet, así que todavía no puedo calcular. Abre «Mis incentivos» con internet: mientras la app esté abierta calcula, pero al cerrarla hay que volver a bajarlos. En Chrome sí se guardan.") : sin ? T("Este móvil aún no tiene los importes guardados y ahora no hay internet, así que todavía no puedo calcular. Abre «Mis incentivos» una vez con internet: se guardan en el móvil y desde entonces funciona sin conexión.") : T("Cargando los importes…");
       // borrador (11/12/2026, el tío de Lorena sin importes en el camión): botón «Reintentar» para volver a pedir los importes en cuanto haya internet, sin recargar ni tocar nada guardado
       const reint = sin ? `<button type="button" class="btn sec" data-gan-reintenta>${esc(T("Reintentar"))}</button><p class="ayuda">${esc(T("Si sigue igual: abre Mis incentivos una vez con internet, sin modo privado o incógnito. Mejor con la app instalada (Más > Instalar)."))}</p>` : "";
       ["gan-dia", "gan-semana", "gan-mes", "gan-km"].forEach(id => $(id).innerHTML = `<p class="${sin ? "gan-sinimportes" : "desc-vacio"}">${esc(t)}</p>${reint}`); $("gan-tira").innerHTML = ""; pintaAjustes();

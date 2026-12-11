@@ -97,9 +97,39 @@
   // Idioma (el mismo de todas las herramientas: «ccoo-mi-idioma»), letra y colores, y mis datos
   const IDI = typeof IDIOMAS === "object" ? IDIOMAS : {};
   $("ar-ajustes").innerHTML = `<label class="ar-tarj">${icono("idioma")}<span><b>Idioma · Language</b><select id="ar-idioma" aria-label="Idioma · Language"><option value="">Español</option>${Object.entries(IDI).map(([k, n]) => `<option value="${esc(k)}" lang="${esc(k)}">${esc(n)}</option>`).join("")}</select></span></label>
+    <button type="button" class="ar-tarj" data-guarda-archivo>${icono("copia")}<span><b>Guardar mis datos en un archivo</b><small id="ar-ga-msg">Un toque: a Descargas, Drive o WhatsApp</small></span></button>
     <button type="button" class="ar-tarj" data-mudanza>${icono("copia")}<span><b>Mis datos</b><small>Hacer copia o traerla de otro móvil</small></span></button>
     <button type="button" class="ar-tarj" data-aa>${icono("ajustes")}<span><b>Letra y colores</b><small>Tamaño, modo oscuro y sin conexión</small></span></button>
     <button type="button" class="ar-tarj" data-reparar>${icono("recuperar")}<span><b>Reparar la app</b><small>Si se ve rara o rota. Tus datos no se borran</small></span></button>`;
+  // v380: «Guardar mis datos en un archivo» (un toque) y el recordatorio de una vez por semana en el Inicio. Solo lee lo guardado.
+  const guardaArchivo = async (btn, msg) => {
+    if (!window.Mudanza || !window.Mudanza.guardarArchivo) return;
+    if (btn) btn.disabled = true;
+    let r = "error"; try { r = await window.Mudanza.guardarArchivo(); } catch (_) {}
+    if (btn) btn.disabled = false;
+    if (msg) msg.textContent = r === "ok" ? "Guardado. Guárdalo también en Drive o mándatelo por WhatsApp." : r === "vacio" ? "Todavía no hay nada apuntado que guardar." : r === "cancelado" ? "No se ha guardado." : "No se ha podido. Prueba otra vez.";
+    return r;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest?.("[data-guarda-archivo]"); if (!b) return;
+    e.preventDefault(); guardaArchivo(b, document.getElementById(b.dataset.guardaMsg || "ar-ga-msg")).then(r => { if (r === "ok") { const rc = document.getElementById("ar-recuerdo"); if (rc) rc.hidden = true; } });
+  });
+  window.recuerdoCopia = () => {
+    try {
+      const lee = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
+      const g = lee("ccoo-ganancias"), r = lee("ccoo-registro"), de = lee("ccoo-descansos");
+      const hay = !!((g && g.dias && Object.keys(g.dias).length) || (r && Array.isArray(r.log) && r.log.length) || (de && Object.keys(de).length > 3));
+      const ult = +(localStorage.getItem("ccoo-copia-archivo") || 0), hoy = new Date().toISOString().slice(0, 10), visto = localStorage.getItem("ccoo-copia-recuerdo") || "";
+      let el = document.getElementById("ar-recuerdo");
+      if (!hay || !window.Mudanza || !window.Mudanza.guardarArchivo || Date.now() - ult < 7 * 86400000 || visto === hoy) { if (el) el.hidden = true; return; }
+      const paso = document.getElementById("ar-paso"); if (!paso) return;
+      if (!el) { el = document.createElement("div"); el.id = "ar-recuerdo"; el.className = "ar-recuerdo"; paso.insertAdjacentElement("afterend", el); }
+      const dias = ult ? Math.floor((Date.now() - ult) / 86400000) : 0;
+      el.hidden = false;
+      el.innerHTML = `<p id="ar-rc-msg">${ult ? "Hace " + dias + " días que no guardas tus datos en un archivo." : "Guarda tus datos en un archivo por si le pasa algo al móvil."}</p><div class="ar-rc-b"><button type="button" class="btn" data-guarda-archivo data-guarda-msg="ar-rc-msg">Guardar mis datos en un archivo</button><button type="button" class="btn sec" data-rc-luego>Luego</button></div>`;
+      el.querySelector("[data-rc-luego]").onclick = () => { try { localStorage.setItem("ccoo-copia-recuerdo", hoy); } catch (_) {} el.hidden = true; };
+    } catch (_) {}
+  };
   const idiomaSel = () => { const s = $("ar-idioma"); if (s && typeof miIdioma === "function") s.value = miIdioma(); };
   $("ar-idioma").addEventListener("change", (e) => { if (typeof ponMiIdioma === "function") ponMiIdioma(e.target.value); });
   addEventListener("mi-idioma", idiomaSel); idiomaSel();
@@ -525,7 +555,7 @@
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
-      pintaDescanso(desc); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia();
+      pintaDescanso(desc); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia(); window.recuerdoCopia && window.recuerdoCopia();
       if (!enLinea()) {
         paso.classList.add("sin-red"); paso.removeAttribute("href");
         paso.innerHTML = `${icono("nube")}<span><b>Sin conexión:</b> todo sigue funcionando</span>`;

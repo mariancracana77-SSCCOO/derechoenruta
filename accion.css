@@ -2989,3 +2989,9 @@ body.ar .ar-inc .ar-hoy b { color: #14703a; }
 /* «Hoy llevas X €» destaca un poco más (Lorena, 11/12/2026) */
 body.ar .ar-inc .ar-hoy { font-size: 1.3125rem; }
 body.ar .ar-inc .ar-hoy b { font-size: 1.625rem; }
+
+/* v380: recordatorio suave de «Guardar mis datos en un archivo» (una vez por semana) */
+.ar-recuerdo { margin: 10px 14px; padding: 12px 14px; border-radius: var(--r-f, 14px); background: var(--card); box-shadow: var(--sh); border-left: 6px solid #0d4f96; }
+.ar-recuerdo[hidden] { display: none; }
+.ar-recuerdo p { margin: 0 0 8px; font-weight: 600; }
+.ar-rc-b { display: flex; flex-wrap: wrap; gap: 8px; }
