@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 364
+- Web del navegador, mapa de la portada (lo pidió Lorena: «algo más guay que quede bien»): quien recorre la ruta ya no es el pin con el logo, sino el camión visto desde arriba (la placa de cada parada se apaga mientras lo tiene encima; render propio con el techo en azul para que se lea), articulado como uno de verdad: la cabeza (`dw-mapa-tractora.webp`) y el remolque (`dw-mapa-remolque.webp`) giran en la quinta rueda, y en las curvas el remolque entra más tarde y corta por dentro (`web-pc.js` mira la carretera por delante para la cabeza y por detrás, donde van los ejes, para el remolque; giran poco a poco, con tope de grados por fotograma y de 22 grados entre cabeza y remolque, y el giro no depende del zoom del mapa). Sigue el punto azul que late debajo.
+
 ## Versión 363
 - Web del navegador (lo pidió Lorena: «haz la cabina más parecida al DAF de verdad»): cabina del camión rehecha mirando las fotos (frente del techo más alto y redondo, franja negra del parabrisas y montantes, calandra en trapecio con marco cromado en U, faros en las esquinas bajas con luz de día en L, luces en el techo, moldura del paso de rueda). Sigue sin marcas. En el ticket final de la portada sale ahora de tres cuartos y quieto (`dw-camion-frente.webp`), para que se vea la cabina; el que entra rodando se queda en «Qué hace».
 

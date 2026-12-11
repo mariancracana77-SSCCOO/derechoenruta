@@ -370,7 +370,7 @@ def remolque():
     bloque("Travesano tras", (-A, A), (Y1, Y1 + .12), (0.84, SUELO), GRIS, .01)
 
 
-cabina(); chasis_tractora(); remolque()
+cabina(); chasis_tractora(); N_TRACTORA = len(OBJ); remolque()
 
 raiz = bpy.data.objects.new("Camion", None); sc.collection.objects.link(raiz)
 for o in OBJ:
@@ -388,9 +388,23 @@ VISTAS = {
     "atras":  ((8.5, -27.5, 4.4), (0, -10.5, 1.9), 42),
     "arriba": ((10, 4, 22), (0, -8.4, 1.0), 50),
     "frente": ((0, 14, 2.3), (0, 0, 2.1), 60),
+    "cenital": ((0, -8.38, 40), (0, -8.38, 0), 50),
 }
 pos, mir, foc = VISTAS[VISTA]
 camara(pos, mir, focal=foc)
+if VISTA == "cenital":
+    # desde arriba y sin perspectiva, con el morro hacia arriba de la imagen: es el camión que recorre la ruta en el mapa
+    cam_o = sc.camera
+    for c in list(cam_o.constraints): cam_o.constraints.remove(c)
+    cam_o.rotation_euler = (0, 0, 0); cam_o.data.type = "ORTHO"; cam_o.data.ortho_scale = 17.6
+    # en el mapa el techo va en azul (con sus arquillos) para que desde arriba se lea como el camión azul y no como una caja blanca
+    techo_azul = material("Techo azul", (0.012, 0.045, 0.30), .5)
+    bpy.data.objects["Techo"].data.materials[0] = techo_azul
+    for i in range(11):
+        yy = Y0 - .7 - i * (LARGO - 1.4) / 10
+        bloque("Arquillo", (-1.24, 1.24), (yy - .03, yy + .03), (ALTO_T, ALTO_T + .012), material("Arquillo", (0.03, 0.10, 0.42), .5))
+    suelo.hide_render = True
+    sol.rotation_euler = (math.radians(18), 0, math.radians(20)); sol.data.energy = 2.5
 CAPA = os.environ.get("CAPA", "")
 if CAPA:
     from bpy_extras.object_utils import world_to_camera_view as w2c
@@ -398,7 +412,10 @@ if CAPA:
     for nombre, y, r in (("del", EJE1, R), ("motriz", EJE2, R), ("rem1", EJES_R[0], RR), ("rem2", EJES_R[1], RR), ("rem3", EJES_R[2], RR)):
         c = w2c(sc, cam, Vector((1.26, y, r))); t = w2c(sc, cam, Vector((1.26, y, 2 * r)))
         print("RUEDA", nombre, round(c.x, 5), round(1 - c.y, 5), round(t.y - c.y, 5))
-    for o in OBJ:
+    for k, o in enumerate(OBJ):
+        if CAPA in ("tractora", "remolque"):   # para el mapa: la cabeza y el remolque por separado, que se articulan en la quinta rueda
+            o.hide_render = ((k >= N_TRACTORA) if CAPA == "tractora" else (k < N_TRACTORA)) or o.hide_render
+            continue
         es = o.name.startswith("Rueda")
         o.hide_render = (es if CAPA == "cuerpo" else not es) or o.hide_render
     if CAPA == "ruedas": suelo.hide_render = True

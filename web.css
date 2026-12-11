@@ -66,19 +66,17 @@ html.dw-mapa-ok .dw-mapa { opacity: 1; }
 .dw-aviso span { display: block; translate: 14px -50%; padding: 4px 8px 3px; border-radius: 4px; background: #fdfcf7; color: #1d1a14; border: 2px solid #1d1a14; white-space: nowrap; scale: calc(1 / var(--s)); transform-origin: 0 50%;
   font: 700 12px/1.1 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; letter-spacing: .5px; text-transform: uppercase; box-shadow: 0 3px 8px rgba(10, 20, 40, .3); }
 .dw-aviso-i span { translate: calc(-100% - 14px) -50%; transform-origin: 100% 50%; }
-/* quien recorre la ruta: el logo de la app (un marcador de ubicación con el camión dentro) y, en su punta, el punto
-   azul de «estás aquí» que late */
+/* quien recorre la ruta (v364): el camión visto desde arriba en dos piezas (dw-mapa-tractora.webp y dw-mapa-remolque.webp, render propio)
+   que giran en la quinta rueda (web-pc.js les pone rotate a cada una), sobre el punto azul de «estás aquí» que late */
 .dw-mapa .dw-yo { overflow: visible; opacity: calc(1 - var(--velo)); }
 .dw-yo-in { position: absolute; left: 0; top: 0; width: 0; height: 0; scale: calc(1 / var(--s)); }
-.dw-yo-pin { position: absolute; left: -33px; bottom: 9px; width: 66px; height: 66px; border-radius: 50% 50% 50% 4px; rotate: -45deg; overflow: hidden; background: #0b1e3c;
-  border: 4px solid #fff; box-shadow: -4px 6px 12px rgba(10, 20, 40, .45), 0 0 0 2px #0b1e3c; box-sizing: border-box; }
-.dw-yo-pin img { display: block; width: 122%; height: 122%; margin: -11% 0 0 -11%; rotate: 45deg; }
-.dw-yo-pulso { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #2f7de1; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(10, 20, 40, .5); box-sizing: border-box; }
-.dw-yo-pulso::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: rgba(47, 125, 225, .35); }
+.dw-yo-cab, .dw-yo-rem { position: absolute; max-width: none !important; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 4px 5px rgba(10, 20, 40, .55)); }
+.dw-yo-cab { left: -12px; top: -38.9px; width: 24px !important; height: 48.7px !important; transform-origin: 12px 38.9px; }
+.dw-yo-rem { left: -10.6px; top: -13.1px; width: 21.3px !important; height: 105.3px !important; transform-origin: 10.6px 13.1px; }
+.dw-yo-pulso { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: rgba(47, 125, 225, .28); }
+.dw-yo-pulso::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(47, 125, 225, .4); }
 html.dw-anim .dw-yo-pulso::after { animation: dw-late 1.8s ease-out infinite; }
 @keyframes dw-late { from { scale: 1; opacity: .8; } to { scale: 3.4; opacity: 0; } }
-html.dw-anim .dw-yo-pin { animation: dw-bota 2.4s ease-in-out infinite; }
-@keyframes dw-bota { 50% { translate: 0 -5px; } }
 /* por dónde va: una señal azul de autopista con el sitio, los kilómetros y la cinta del tacógrafo */
 .dw-donde { position: absolute; right: 18px; top: calc(var(--arriba) + 12px); margin: 0; display: grid; justify-items: start; gap: 2px; padding: 10px 16px 12px; border-radius: 10px;
   background: #0b4f99; color: #fff; border: 3px solid #fff; opacity: var(--ro); box-shadow: 0 0 0 2px #0b4f99, 0 14px 30px -10px rgba(10, 20, 40, .6); pointer-events: none; }

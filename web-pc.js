@@ -144,7 +144,7 @@
       return { ll: [RUTA[i - 1][0] + (RUTA[i][0] - RUTA[i - 1][0]) * k, RUTA[i - 1][1] + (RUTA[i][1] - RUTA[i - 1][1]) * k], i, k };
     }
     // El mapa se carga cuando la presentación está a la vista (Leaflet alojado aquí, como en Aparcamientos)
-    let mapa = null, hecha = null, camion = null, zTodo = 7, lineas = [], sAnt = 0;
+    let placas = [], mapa = null, hecha = null, camion = null, zTodo = 7, lineas = [], sAnt = 0;
     function monta() {
       const L = window.L;
       mapa = L.map(caja, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false,
@@ -157,16 +157,15 @@
         [L.polyline(RUTA, { color: "#0b4f99", weight: 5, opacity: 0.55, lineCap: "round", interactive: false }).addTo(mapa), 5]];
       hecha = L.polyline([RUTA[0]], { color: "#ff7a1f", weight: 6, lineJoin: "round", lineCap: "round", interactive: false }).addTo(mapa);
       lineas.push([hecha, 6]);
-      PARADAS.forEach(([t, ic], n) => L.marker(punto(t).ll, { interactive: false, keyboard: false, zIndexOffset: 400,
+      placas = PARADAS.map(([t, ic], n) => [t, L.marker(punto(t).ll, { interactive: false, keyboard: false, zIndexOffset: 400,
         icon: L.divIcon({ className: "dw-pin", iconSize: [40, 40], iconAnchor: [20, 20],
-          html: "<span><b>" + (n + 1) + "</b></span>" }) }).addTo(mapa));
-      // (el que recorre la ruta es el logo de la app, que ya es un marcador de ubicación con el camión dentro: idea de Lorena)
+          html: "<span><b>" + (n + 1) + "</b></span>" }) }).addTo(mapa)]);
       // avisos del camino (frontera, peajes, áreas): señales pequeñas al lado de la ruta; el texto sale de index.html
       const limpia = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
       dw.querySelectorAll(".dw-avisos li").forEach((li, n) => L.marker(punto(+li.dataset.r).ll, { interactive: false, keyboard: false, zIndexOffset: 200,
         icon: L.divIcon({ className: "dw-aviso" + (n % 2 ? " dw-aviso-i" : ""), iconSize: [0, 0], iconAnchor: [0, 0], html: "<span>" + limpia(li.textContent) + "</span>" }) }).addTo(mapa));
       camion = L.marker(RUTA[0], { interactive: false, keyboard: false, zIndexOffset: 900,
-        icon: L.divIcon({ className: "dw-yo", iconSize: [0, 0], iconAnchor: [0, 0], html: '<span class="dw-yo-in"><i class="dw-yo-pulso"></i><span class="dw-yo-pin"><img src="dr-icon-192.png" alt="" width="60" height="60"></span></span>' }) }).addTo(mapa);
+        icon: L.divIcon({ className: "dw-yo", iconSize: [0, 0], iconAnchor: [0, 0], html: '<span class="dw-yo-in"><i class="dw-yo-pulso"></i><img class="dw-yo-cab" src="dw-mapa-tractora.webp" alt="" width="24" height="49"><img class="dw-yo-rem" src="dw-mapa-remolque.webp" alt="" width="21" height="105"></span>' }) }).addTo(mapa);
       zTodo = mapa.getBoundsZoom(L.latLngBounds(RUTA), false, [40, 90]);
       R.classList.add("dw-mapa-ok");
       pide();
@@ -194,7 +193,7 @@
       for (let i = 1; i < c.length; i++) if (medio <= c[i]) return i - 1 + (medio - c[i - 1]) / (c[i] - c[i - 1]);
       return c.length - 1;
     }
-    let fSuave = -1, pendiente = false, ultKm = -1, ultLugar = "";
+    let fSuave = -1, pendiente = false, ultKm = -1, ultLugar = "", cam3 = null, rem3 = null, giro = null, giroR = null, gira = false, tGiro = 0;
     function pinta() {
       pendiente = false;
       if (!dw.offsetParent) return;
@@ -229,12 +228,40 @@
         if (Math.abs(sc - sAnt) > 0.01) { sAnt = sc; st.setProperty("--s", sc.toFixed(3)); lineas.forEach(([l, w]) => l.setStyle({ weight: w / sc })); }
         caja.classList.toggle("dw-lejos", z < 8.7); // de lejos no se ven los avisos pequeños
         camion.setLatLng(q.ll);
+        // la placa de una parada se apaga mientras el camión está encima (si no, asoma por los lados del camión)
+        placas.forEach(([t, m]) => m.setOpacity(Math.max(0, Math.min(1, (Math.abs(r - t) - 0.006) / 0.02))));
+        // El camión visto desde arriba va articulado, como uno de verdad: el punto de la ruta es la quinta rueda. La cabeza mira
+        // de un poco antes a un poco después en la carretera, y el remolque, desde donde van sus ejes (más atrás) hacia la quinta
+        // rueda: por eso en las curvas el remolque entra más tarde y corta por dentro. Las distancias son trozos fijos de la
+        // carretera (no píxeles): así el giro solo depende de por dónde va y no cambia al acercarse o alejarse el mapa. Antes
+        // de la salida y después de la llegada la carretera se alarga en línea recta, para que no haya saltos en los extremos.
+        const pr = (t) => {
+          if (t >= 0 && t <= 1) return mapa.project(punto(t).ll, zi);
+          const a = mapa.project(punto(t < 0 ? 0 : 1).ll, zi), b = mapa.project(punto(t < 0 ? 0.004 : 0.996).ll, zi), m = (t < 0 ? -t : t - 1) / 0.004;
+          return { x: a.x + (a.x - b.x) * m, y: a.y + (a.y - b.y) * m };
+        };
+        const ang = (a, b) => Math.atan2(b.x - a.x, a.y - b.y) * 180 / Math.PI;
+        // Rumbos a los que tienden: la cabeza mira un tramo largo de carretera (así no da bandazos en los enlaces y curvas
+        // cerradas) y el remolque todavía más atrás. Entre los dos no se pasa de 22 grados, como un camión que no hace la tijera.
+        const dif = (a, b) => ((a - b + 540) % 360) - 180;
+        const mc = ang(pr(r - 0.008), pr(r + 0.012));
+        const mr = mc - Math.max(-22, Math.min(22, dif(mc, ang(pr(r - 0.034), pr(r)))));
+        // Giran poco a poco (la cabeza antes, el remolque la sigue con retraso) y con tope de grados por fotograma; mientras
+        // les falte por girar se sigue pintando, para que nunca se queden a medias.
+        // (se cuenta el tiempo de verdad entre fotogramas: en un móvil lento gira igual de deprisa, no más despacio)
+        const ahora = performance.now(), nf = Math.max(0.5, Math.min(4, (ahora - (tGiro || ahora - 16.7)) / 16.7)); tGiro = ahora;
+        const hacia = (v, m, k, tope) => v === null ? m : v + Math.max(-tope * nf, Math.min(tope * nf, dif(m, v) * (1 - Math.pow(1 - k, nf))));
+        giro = hacia(giro, mc, 0.16, 3.2); giroR = hacia(giroR, mr, 0.09, 2.4);
+        gira = Math.abs(dif(mc, giro)) > 0.25 || Math.abs(dif(mr, giroR)) > 0.25;
+        if (!cam3) { cam3 = caja.querySelector(".dw-yo-cab"); rem3 = caja.querySelector(".dw-yo-rem"); }
+        if (cam3) cam3.style.rotate = giro.toFixed(2) + "deg";
+        if (rem3) rem3.style.rotate = giroR.toFixed(2) + "deg";
         hecha.setLatLngs(RUTA.slice(0, q.i).concat([q.ll]));
       }
       const km = Math.round(r * KM / 5) * 5, lugar = LUGARES.filter((l) => l[0] <= r + 0.001).pop()[1];
       if (kmB && km !== ultKm) { ultKm = km; kmB.textContent = km; }
       if (lugarB && lugar !== ultLugar) { ultLugar = lugar; lugarB.textContent = lugar; }
-      if (f !== objetivo) pide();
+      if (f !== objetivo || gira) pide();
     }
     function pide() { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }
     addEventListener("scroll", pide, { passive: true });
