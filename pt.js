@@ -325,6 +325,7 @@
   "Derecho en Ruta": "Derecho en Ruta",
   "Volver arriba": "Voltar ao topo",
   "Estás en": "Estás em",
+  "Hoy llevas": "Hoje tens",
   "Esta semana llevas": "Esta semana já fizeste",
   "Apuntar mi día": "Registar o meu dia",
   "Apunta tu primer día": "Regista o teu primeiro dia",

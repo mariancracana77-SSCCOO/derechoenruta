@@ -238,8 +238,8 @@
           return `<li><span>${esSind(it.t) ? `<small class="gan-ap-sind">${esc(T("Sindicato"))}</small> ` : ""}${esc(TD(it.t.concepto))}${q ? ` <small>${esc(q)}</small>` : ""}</span><b${esSind(it.t) ? ' class="gan-ap-sind"' : ""}>${esc(eur(it.imp))}</b></li>`; }).join("")}</ul>`; }).join("")}</section>`; }).join("");
     if (!hay) return "";
     const total = Math.round(COLS_APARTE.reduce((a, k) => a + tt[k], 0) * 100) / 100;
-    return `<details class="gan-aparte" id="gan-aparte"><summary>${esc(T("Ver el detalle de lo aparte"))}</summary>
-      <p class="ayuda">${esc(T("Lo que cobras aparte, como en la liquidación de gastos de viaje: dietas, plus ADR, kilómetros, productividad y varios."))}</p>${dias}
+    return `<details class="gan-aparte" id="gan-aparte"><summary>${esc(T("Ver en detalle"))}</summary>
+      ${dias}
       ${tablaLiquidacion(c, ds, tt)}
       ${sind > 0 ? `<p class="gan-ap-sind">${esc(T("Asuntos sindicales (dentro de Dietas)"))}: <b>${esc(eur(sind))}</b></p>` : ""}
       <p class="gan-ap-tot">${esc(T("Total EUR:"))} <b>${esc(eur(total))}</b></p></details>`;

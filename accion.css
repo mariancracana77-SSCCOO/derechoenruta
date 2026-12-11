@@ -2974,3 +2974,8 @@ body.ar .ar-inc .ar-barras i .ar-bd { color: var(--p-ink2); font-size: .8125rem;
 body.ar .ar-inc .ar-barras i.hoy .ar-bd { color: var(--p-ink); }
 .ar-barras { padding-top: 18px; }
 body.ar .ar-inc .ar-barras { padding-top: 18px; height: 108px; }
+
+/* «Hoy llevas X €»: lo ganado hoy, justo debajo de la cifra de la semana */
+.ar-hoy { display: block; margin-top: 6px; font: 600 1.125rem/1.2 var(--fa); }
+.ar-hoy b { font-weight: 800; font-variant-numeric: tabular-nums; }
+body.ar .ar-inc .ar-hoy { color: var(--p-ink2); } body.ar .ar-inc .ar-hoy b { color: var(--p-ink); }

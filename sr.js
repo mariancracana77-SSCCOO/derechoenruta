@@ -325,6 +325,7 @@
   "Derecho en Ruta": "Derecho en Ruta",
   "Volver arriba": "Nazad na vrh",
   "Estás en": "Nalaziš se u",
+  "Hoy llevas": "Danas imaš",
   "Esta semana llevas": "Ove nedelje imaš iza sebe",
   "Apuntar mi día": "Upiši moj dan",
   "Apunta tu primer día": "Upiši svoj prvi dan",

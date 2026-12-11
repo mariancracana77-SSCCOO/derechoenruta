@@ -325,6 +325,7 @@
   "Derecho en Ruta": "Derecho en Ruta",
   "Volver arriba": "Nach oben",
   "Estás en": "Du bist in",
+  "Hoy llevas": "Heute hast du",
   "Esta semana llevas": "Diese Woche hast du",
   "Apuntar mi día": "Meinen Tag eintragen",
   "Apunta tu primer día": "Trag deinen ersten Tag ein",
