@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "379"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "380"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -119,9 +119,11 @@ window.almacenResumen = async (e) => {
 };
 // v380 (Lorena: «que se vaya registrando»): cuenta de forma ANÓNIMA los aparatos que no pueden guardar: +1 al día con el tipo de error y un tramo
 // de tamaño. Sin identificador, sin datos personales, una vez al día por aparato. Si la función del servidor no existe, no pasa nada.
+// Encendido el 11/12/2026 (Lorena: «Lo del contador»): la función registrar_fallo_guardado ya existe en el servidor. Para apagarlo: false.
+const CONTADOR_FALLOS = true;
 window.cuentaFalloAlmacen = () => {
   try {
-    const A = window.__ALMACEN; if (!A || A.modo === "normal" || window.cuentaFalloAlmacen.hecho) return;
+    const A = window.__ALMACEN; if (!CONTADOR_FALLOS || !A || A.modo === "normal" || window.cuentaFalloAlmacen.hecho) return;
     if ((typeof ES_ADMIN !== "undefined" && ES_ADMIN) || typeof sb === "undefined" || !sb) return;
     const hoy = new Date().toISOString().slice(0, 10); let ya = ""; try { ya = localStorage.getItem("ccoo-fallo-contado") || ""; } catch (_) {}
     window.cuentaFalloAlmacen.hecho = true; if (ya === hoy) return;
