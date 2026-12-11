@@ -392,10 +392,34 @@
   // 11/12/2026 (Lorena: «que en Mi día se vea como en lo de actividades»): el Registro de actividades (hora, qué haces y la barra 0–24 del día) se
   // coloca DENTRO de «Mi día», justo debajo de la cabina. Es la misma tarjeta (se mueve, no se copia): no se quita ningún dato ni botón.
   // Para volver a como estaba, poner false.
-  const REGISTRO_EN_MIDIA = true;
+  const REGISTRO_EN_MIDIA = false; // Lorena vio el borrador y no quería la tarjeta entera dentro de Mi día: solo la barra del día (ver pintaBarraMiDia)
   function juntaRegistroEnMiDia() {
     try { if (!REGISTRO_EN_MIDIA) return; const m = $("ar-midia"), r = $("ar-reg"); if (m && r && r.parentElement !== m) m.appendChild(r); } catch (_) {}
   }
+  // 11/12/2026 (Lorena: «la actividad del día pero la barra con la hora»): en «Mi día», entre la cabina y el interruptor del tiempo, la barra del día de
+  // 0 a 24 con lo apuntado pintado y la marca del momento actual, con la hora. SOLO LECTURA: lee el Registro como la tarjeta del Registro; al tocarla va al
+  // Registro. Se actualiza sola (cada vez que se pinta el Inicio y cada minuto). Para quitarla: BARRA_EN_MIDIA = false.
+  const BARRA_EN_MIDIA = true;
+  function pintaBarraMiDia() {
+    try {
+      const m = $("ar-midia-in"); let el = $("ar-md-barra");
+      const R = window.RegistroInicio, RC = window.RegistroCuentas;
+      if (!BARRA_EN_MIDIA || !m || !R || !RC) { if (el) el.remove(); return; }
+      const visto = logVisto(R), ahora = Date.now(), dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;
+      let cinta = "";
+      if (visto.length) RC.tramos(visto.filter(g => RC.K[g.k]), ahora).forEach(g => {
+        if (g.k === "x" || g.e <= dia0 || g.s >= dia0 + DIAMS) return;
+        const l = Math.max(0, (g.s - dia0) / DIAMS * 100), w = Math.max(.6, (Math.min(g.e, dia0 + DIAMS) - Math.max(g.s, dia0)) / DIAMS * 100);
+        cinta += `<i class="ar-ct-${esc(g.t)}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
+      });
+      const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
+      const x = descanso();
+      const h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span><b class="ar-md-hora">${esc(hhmm(ahora))}</b></span><span class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></span><span class="ar-md-pie">${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))} · ${esc(tr("Ver el Registro"))}</span>`;
+      if (!el) { el = document.createElement("a"); el.id = "ar-md-barra"; el.className = "ar-md-barra"; el.href = "#registro"; const cab = $("cb-cab"); if (cab && cab.parentElement === m) cab.insertAdjacentElement("afterend", el); else m.prepend(el); }
+      if (el.innerHTML !== h) el.innerHTML = h;
+    } catch (_) {}
+  }
+  setInterval(() => { try { if (document.visibilityState === "visible") pintaBarraMiDia(); } catch (_) {} }, 60000);
   function pintaMiDia() {
     const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
     const loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
@@ -526,7 +550,7 @@
       if (e.target.closest("[data-ar-si]") && pideIn) {
         const p = pideIn; pideIn = null; tSi = Date.now();
         if (p.que === "k") R.empieza(p.k); else if (typeof window.DRTerminaJornada === "function") window.DRTerminaJornada(true);
-        juntaRegistroEnMiDia(); pintaRegistro(); pintaMiDia();
+        juntaRegistroEnMiDia(); pintaRegistro(); pintaMiDia(); pintaBarraMiDia();
       }
     });
   }
@@ -562,7 +586,7 @@
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
       const desc = descanso(), paso = $("ar-paso");
-      pintaDescanso(desc); juntaRegistroEnMiDia(); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia(); window.recuerdoCopia && window.recuerdoCopia();
+      pintaDescanso(desc); juntaRegistroEnMiDia(); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia(); pintaBarraMiDia(); window.recuerdoCopia && window.recuerdoCopia();
       if (!enLinea()) {
         paso.classList.add("sin-red"); paso.removeAttribute("href");
         paso.innerHTML = `${icono("nube")}<span><b>Sin conexión:</b> todo sigue funcionando</span>`;

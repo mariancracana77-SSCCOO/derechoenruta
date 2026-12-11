@@ -2995,3 +2995,12 @@ body.ar .ar-inc .ar-hoy b { font-size: 1.625rem; }
 .ar-recuerdo[hidden] { display: none; }
 .ar-recuerdo p { margin: 0 0 8px; font-weight: 600; }
 .ar-rc-b { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* «Mi día»: la barra del día con la hora (solo lectura; toca para ir al Registro) */
+body.ar .ar-md-barra { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #06080c; color: #f2f5fa; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+body.ar .ar-md-sup { display: flex; justify-content: space-between; align-items: baseline; font: 700 .875rem/1.1 var(--fa); letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+body.ar .ar-md-hora { font: 700 1.5rem/1 var(--fc, var(--fa)); font-variant-numeric: tabular-nums; color: #fff; letter-spacing: 0; text-transform: none; }
+body.ar .ar-md-pie { font: 600 .8125rem/1.1 var(--fa); color: rgba(255, 255, 255, .7); }
+body.ar .ar-md-barra .ar-cinta-pista { height: 18px; }
+body.ar .ar-md-barra:focus-visible { outline: 3px solid var(--luz-azul, #4cc3ff); outline-offset: 2px; }
+body.ar .ar-md-barra .ar-cinta-h b { white-space: nowrap; }

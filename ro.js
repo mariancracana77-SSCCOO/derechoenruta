@@ -288,7 +288,7 @@
     "Derecho en Ruta": "Derecho en Ruta", "Volver arriba": "Înapoi sus", "Estás en": "Te afli la",
     // Inicio
     // v285: Inicio con Mis incentivos de protagonista
-    "Esta semana llevas": "Săptămâna aceasta ai strâns", "Hoy llevas": "Azi ai strâns", "Apuntar mi día": "Notează ziua mea", "Apunta tu primer día": "Notează prima ta zi",
+    "Esta semana llevas": "Săptămâna aceasta ai strâns", "Hoy llevas": "Azi ai strâns", "Tu día": "Ziua ta", "Ver el Registro": "Vezi registrul", "Apuntar mi día": "Notează ziua mea", "Apunta tu primer día": "Notează prima ta zi",
     "Apunta lo que haces cada día y mira lo que llevas ganado.": "Notează ce faci în fiecare zi și vezi cât ai câștigat.",
     "Toca aquí": "Atinge aici", "Marca lo que has hecho hoy": "Bifează ce ai făcut azi", "Mira lo que llevas": "Vezi cât ai strâns",
     "Semana": "Săptămână", "A fin de mes": "La sfârșit de lună", "Empezar mi jornada": "Începe ziua de lucru", "Atención": "Atenție",

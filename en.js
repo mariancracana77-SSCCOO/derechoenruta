@@ -326,6 +326,7 @@
   "Derecho en Ruta": "Derecho en Ruta",
   "Volver arriba": "Back to top",
   "Estás en": "You are in",
+  "Tu día": "Your day", "Ver el Registro": "See the log",
   "Hoy llevas": "Today you have earned",
   "Esta semana llevas": "This week you have done",
   "Apuntar mi día": "Log my day",
