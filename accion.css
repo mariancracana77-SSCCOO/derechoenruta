@@ -2985,3 +2985,7 @@ body.ar .ar-inc .ar-cifra { color: #14703a; }
 body.ar .ar-inc .ar-hoy b { color: #14703a; }
 :root[data-theme="dark"] body.ar .ar-inc .ar-hoy b { color: var(--luz-verde); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-hoy b { color: var(--luz-verde); } }
+
+/* «Hoy llevas X €» destaca un poco más (Lorena, 11/12/2026) */
+body.ar .ar-inc .ar-hoy { font-size: 1.3125rem; }
+body.ar .ar-inc .ar-hoy b { font-size: 1.625rem; }

@@ -99,6 +99,17 @@ window.banderaPais = (p, extra) => {
 // esta ventana leyó: si no, no se guarda, se relee y se avisa; (3) cada vez que se guarda algo con datos, una copia de seguridad
 // en otra clave del móvil («ccoo-seguridad-…»), y si la herramienta está vacía y hay copia, un cuadro para recuperarla;
 // (4) se pide almacenamiento persistente. No cambia ni mueve las claves de siempre.
+// Borrador (11/12/2026, el tío de Lorena): cuando el móvil no deja guardar, qué ocupa la memoria de la app. SOLO LEE (no escribe ni borra nada).
+window.almacenResumen = () => {
+  try {
+    const NOM = { "ccoo-registro": "Registro de actividades", "ccoo-registro-auto": "Registro automático", "ccoo-registro-km": "Registro (km)", "ccoo-registro-ruta": "Ruta del Registro", "ccoo-registro-copia": "Copia del Registro", "ccoo-ganancias": "Mis incentivos", "ccoo-descansos": "Mis descansos", "ccoo-misdocs": "Mis documentos", "ccoo-aparcar-mios": "Mis aparcamientos" };
+    const f = []; let tot = 0;
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), n = (k.length + (localStorage.getItem(k) || "").length) * 2; tot += n; f.push([k, n]); }
+    f.sort((a, b) => b[1] - a[1]);
+    const mb = (n) => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MB";
+    return { total: tot, texto: mb(tot) + " (lo que más ocupa: " + f.slice(0, 3).map(([k, n]) => (NOM[k] || k.replace(/^ccoo-/, "")) + " " + mb(n)).join(", ") + ")" };
+  } catch (_) { return null; }
+};
 window.datosMovil = (clave, o) => {
   const crudo = () => { try { return localStorage.getItem(clave); } catch (_) { return null; } };
   const SEG = "ccoo-seguridad-" + clave.replace(/^ccoo-/, ""), NO = "ccoo-seguridad-no-" + clave.replace(/^ccoo-/, "");
