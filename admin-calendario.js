@@ -231,7 +231,8 @@ async function pintaVisitas() {
     }).join("")}</div>
     ${origenHTML(ori.data || [])}
     ${sitiosHTML(sit && !sit.error ? sit.data : null, mud && !mud.error ? mud.data : null, { hoy: hoy.dispositivos, sem: unicos["S" + lunes], mes: unicos["M" + mes], veces7 }, lunes, mes)}
-    <p class="ayuda">Cuenta de forma anónima: no se sabe quién entra, solo cuántos. «Móviles distintos» cuenta cada móvil una sola vez en ese día, semana o mes, aunque entre muchas veces; «veces abierta» suma todas las veces que se abre. La semana y el mes se cuentan desde la versión 42 («–» si aún no hay datos). No cuenta el navegador donde está abierto este panel.</p>`;
+    <p class="ayuda">Cuenta de forma anónima: no se sabe quién entra, solo cuántos. «Móviles distintos» cuenta cada móvil una sola vez en ese día, semana o mes, aunque entre muchas veces; «veces abierta» suma todas las veces que se abre. La semana y el mes se cuentan desde la versión 42 («–» si aún no hay datos). No cuenta el navegador donde está abierto este panel.</p>
+    <p class="ayuda"><b>Desde el 8 de diciembre</b> no se cuentan los robots (buscadores, vistas previas de WhatsApp o Telegram, pruebas automáticas) ni las veces que alguien abre la app y no toca la pantalla. Antes sí se contaban, por eso las cifras de antes de esa fecha son más altas: no es que ahora entre menos gente. Para comparar, mira la cifra de la semana y la de la app instalada.</p>`;
 }
 
 // Selector de color: el recuadro toma el color elegido

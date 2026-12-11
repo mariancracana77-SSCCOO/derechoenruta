@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 373
+- Panel (Visitas): una línea nueva que explica por qué las cifras bajaron (Lorena, 11/12/2026: «La a» y «Publica lo de los robots»): «Desde el 8 de diciembre no se cuentan los robots… ni las veces que alguien abre la app y no toca la pantalla. Antes sí se contaban… mira la cifra de la semana y la de la app instalada». Solo texto en `admin-calendario.js`: no cambia ninguna cifra, tabla, función ni dato guardado ni el contador de la app. Vuelta atrás: `git revert`.
+
 ## Versión 372
 - Arreglo de la v371 (lo vio la prueba `letra-pdf`): al añadir el serbio, las letras č Č đ Đ se metieron en la lista de letras especiales del PDF, pero la letra que va dentro del PDF de Mis incentivos no las trae y saldrían como cuadro. Ahora, como antes con otras letras, salen como c C d D (š y ž salen bien). Solo `config.js`; no toca datos ni importes. Vuelta atrás: `git revert`.
 
