@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "381",
+   "fecha": "2026-12-11",
+   "titulo": "Tira hacia abajo para actualizar",
+   "cambios": [
+    {
+     "que": "Ahora puedes actualizar la app tirando de la pantalla hacia abajo cuando estás arriba del todo: sale «Tira para actualizar» y, al soltar, se recarga. No se pierde nada de lo que has apuntado, y no funciona mientras escribes o con una ventana abierta, para que no se recargue sin querer.",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "380",
    "fecha": "2026-12-11",
    "titulo": "La app sigue funcionando aunque el móvil no deje guardar",

@@ -32,6 +32,7 @@
   window.almacenCausa = causa;
   function todo() { var o = {}, i, k; try { if (LSreal) for (i = 0; i < LSreal.length; i++) { k = LSreal.key(i); if (k && /^ccoo-/.test(k)) { try { o[k] = orig.get ? orig.get.call(LSreal, k) : LSreal.getItem(k); } catch (e) {} } } } catch (e) {} for (k in ram) if (propio(ram, k) && /^ccoo-/.test(k)) o[k] = ram[k]; return o; }
   window.__almacenTodo = todo;
+  window.__almacenVolcar = function () { try { clearTimeout(timer); aVentana(); } catch (e) {} };
   function copia() {
     var d = { app: "ccoo-calsina-carre", formato: 1, creado: new Date().toISOString(), desde: location.hostname, ls: todo(), idb: {}, marcas: {} };
     var nombre = "derechoenruta-copia-" + new Date().toISOString().slice(0, 10) + ".json", blob = new Blob([JSON.stringify(d)], { type: "application/json" });
