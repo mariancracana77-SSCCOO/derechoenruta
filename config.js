@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "374"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "375"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -346,8 +346,8 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
   lineas.forEach((ln) => {
     if (ln && !Array.isArray(ln) && ln.banda != null) { renglones.push({ banda: String(ln.banda), color: ln.color, tam: ln.tam || 14, x: ln.x || 0 }); return; }
     // v243: fila con varias columnas (para tablas y tarjetas): { fila: [{ t, x, a: "l"|"r", tam, neg, color }], alto, fondo, linea }
-    // x en puntos desde el margen (0–515); con a: "r", x es donde acaba el texto. fondo = recuadro de color detrás; linea = raya fina debajo
-    if (ln && !Array.isArray(ln) && ln.fila) { renglones.push({ fila: ln.fila, alto: ln.alto || 20, fondo: ln.fondo || null, linea: ln.linea || null, junto: ln.junto || 0, cab: !!ln.cab, tabla: ln.tabla || null }); return; }
+    // x en puntos desde el margen (0–515); con a: "r", x es donde acaba el texto. fondo = recuadro de color detrás; linea = raya fina debajo; caja = { x, w, borde, fondo } un cuadro con borde en esa parte de la fila (v372: «Total EUR:»)
+    if (ln && !Array.isArray(ln) && ln.fila) { renglones.push({ fila: ln.fila, caja: ln.caja || null, alto: ln.alto || 20, fondo: ln.fondo || null, linea: ln.linea || null, junto: ln.junto || 0, cab: !!ln.cab, tabla: ln.tabla || null }); return; }
     // v246: { salto: true } = empezar página nueva (si la de ahora ya tiene algo); junto = alto que tiene que caber con esa fila (para que una cabecera no se quede sola al pie)
     if (ln && !Array.isArray(ln) && ln.salto) { renglones.push({ salto: true }); return; }
     // v264 (Registro de actividades): { barra: [{ a, b, h, color }], alto } = barra de 24 h como la del tacógrafo (a y b de 0 a 1,
@@ -395,7 +395,7 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
   paginas.forEach((ls, i) => {
     const usa = [];
     const n = base + i * 2, cont = (logo && i === 0 ? "q 58 0 0 58 40 744 cm /Im1 Do Q\n" : "") + ls.map(r => {
-      if (r.fila) return (r.fondo ? `q ${rgb(r.fondo)} rg 40 ${r.y.toFixed(1)} ${ANCHO} ${r.alto} re f Q\n` : "") + (r.linea ? `q ${rgb(r.linea)} RG 0.6 w 40 ${r.y.toFixed(1)} m ${40 + ANCHO} ${r.y.toFixed(1)} l S Q\n` : "")
+      if (r.fila) return (r.caja ? `q ${rgb(r.caja.fondo || [1, 1, 1])} rg ${rgb(r.caja.borde || [0, 0, 0])} RG 1.1 w ${40 + r.caja.x} ${(r.y + 2).toFixed(1)} ${r.caja.w} ${r.alto - 4} re B Q\n` : "") + (r.fondo ? `q ${rgb(r.fondo)} rg 40 ${r.y.toFixed(1)} ${ANCHO} ${r.alto} re f Q\n` : "") + (r.linea ? `q ${rgb(r.linea)} RG 0.6 w 40 ${r.y.toFixed(1)} m ${40 + ANCHO} ${r.y.toFixed(1)} l S Q\n` : "")
         + r.fila.filter(k => k && k.t).map(k => { const tam = k.tam || 10, x = 40 + (k.a === "r" ? (k.x ?? ANCHO) - ancho(k.t, tam, k.neg) : (k.x || 0)) ; return `BT /${k.neg ? "F2" : "F1"} ${tam} Tf ${k.blanco ? "1 1 1" : rgb(k.color)} rg ${x.toFixed(1)} ${(r.y + (r.alto - tam * 0.72) / 2).toFixed(1)} Td (${cp(k.t)}) Tj ET`; }).join("\n");
       if (r.barra) { // fondo gris, cada actividad con su alto y color, y las marcas de 0, 6, 12, 18 y 24 h debajo
         const x0 = 48, W = ANCHO - 16, y0 = r.y + 10, h = r.alto - 12;

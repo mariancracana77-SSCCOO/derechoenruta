@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "375",
+   "fecha": "2026-12-11",
+   "titulo": "PDF de Mis incentivos con lo aparte en detalle",
+   "cambios": [
+    {
+     "que": "El PDF de la semana lleva arriba lo de siempre; debajo, «Más», con todo lo que has cobrado aparte día por día (dietas, kilómetros, carga y descarga…), y al final una tabla como la liquidación de gastos con «Total EUR:». Las horas sindicales van dentro de Dietas, marcadas «Sindicato». En la pantalla de la semana hay un botón plegable «Ver el detalle de lo aparte». No se cambia ni se borra nada de lo apuntado.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": "374",
    "fecha": "2026-12-11",
    "titulo": "«¿Sigues trabajando?» si la jornada sigue abierta",
