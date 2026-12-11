@@ -279,8 +279,13 @@
         this.m = L.map(this.capa.querySelector(".rg-mapa"), { zoomControl: false, attributionControl: true });
         this.m.attributionControl.setPrefix(false);
         const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(this.m);
-        let avisado = false;
-        t.on("tileerror", () => { if (!avisado) { avisado = true; this.msg(sencillo() ? T("Sin internet no se ve el fondo del mapa.") : T("Sin internet no se ve el fondo del mapa, pero la ruta sí, y se sigue guardando.")); } });
+        let avisado = false, textoAviso = "";
+        this.t = t;
+        let conError = false; t.on("loading", () => { conError = false; });
+        t.on("tileerror", () => { conError = true; if (!avisado) { avisado = true; textoAviso = sencillo() ? T("Sin internet no se ve el fondo del mapa.") : T("Sin internet no se ve el fondo del mapa, pero la ruta sí, y se sigue guardando."); this.msg(textoAviso); } });
+        // v367: si el fondo vuelve (otra vez hay red), el aviso se quita y se vuelve a poder avisar
+        t.on("load", () => { if (avisado && !conError) { avisado = false; if (this.capa && this.capa.querySelector(".rg-mapa-msg").textContent === textoAviso) this.msg(""); } });
+        this.vigila();
         this.m.on("dragstart", () => { this.seguir = false; });
         this.m.on("click", (e) => { if (TOCA) ponPunto(TOCA, e.latlng.lat, e.latlng.lng, T("tocado en el mapa")); });
         this.capa.classList.toggle("rg-tocando", !!TOCA);
@@ -302,6 +307,22 @@
       const g = c.querySelector("[data-m=grande]"); g.setAttribute("aria-pressed", String(on)); g.setAttribute("aria-label", on ? T("Ver el mapa más pequeño") : T("Ver el mapa en grande"));
       (on ? c.querySelector(".rg-mapa-x") : g).focus();
       setTimeout(() => { if (this.m) { this.m.invalidateSize(); this.encuadra(); } }, 80);
+    },
+    // v367 (Lorena: «el mapa de OpenStreetMap a veces desaparece»): Leaflet solo se entera de que cambia de tamaño con la ventana; si la pantalla
+    // estaba oculta (otra pantalla, móvil bloqueado, app en segundo plano) o el móvil suelta las imágenes del fondo, el mapa quedaba en blanco
+    // hasta tocarlo. Ahora, al volver a verse, se recalcula el tamaño y se vuelve a pedir el fondo (el punto de vista no se mueve).
+    refresca() {
+      if (!this.m || !this.abierto || !this.capa || this.capa.hidden) return;
+      const c = this.capa.querySelector(".rg-mapa"); if (!c || !c.offsetWidth || !c.offsetHeight) return;
+      try { this.m.invalidateSize({ animate: false }); if (this.t) this.t.redraw(); } catch (_) { /* sin esto, el mapa sigue como antes */ }
+    },
+    vigila() {
+      if (this.vigiaPuesto) return; this.vigiaPuesto = true;
+      const r = () => { clearTimeout(this.tr); this.tr = setTimeout(() => this.refresca(), 120); };
+      try { if (window.ResizeObserver) new ResizeObserver(r).observe(this.capa.querySelector(".rg-mapa")); } catch (_) { /* nada */ }
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) r(); });
+      addEventListener("pageshow", r); addEventListener("orientationchange", r);
+      addEventListener("hashchange", () => setTimeout(() => { r(); if (this.capa && this.capa.classList.contains("rg-mapa-grande") && document.body.dataset.vista && document.body.dataset.vista !== "registro") this.grande(false); }, 200)); // al irte de Registro, el mapa grande se cierra (si no, la página quedaba sin poder moverse)
     },
     msg(t) { if (this.capa) this.capa.querySelector(".rg-mapa-msg").textContent = t; },
     monta() {

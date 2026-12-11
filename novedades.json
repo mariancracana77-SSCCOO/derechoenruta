@@ -2,6 +2,16 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "367",
+   "fecha": "2026-12-11",
+   "titulo": "El mapa de «Grabar mi ruta» ya no se queda en blanco",
+   "cambios": [
+    {
+     "que": "Si el mapa se quedaba vacío al volver de otra pantalla, al desbloquear el móvil o al girarlo, ahora se vuelve a dibujar solo. El aviso de «Sin internet» se quita cuando vuelve la conexión."
+    }
+   ]
+  },
+  {
    "v": "366",
    "fecha": "2026-12-11",
    "titulo": "Inglés completo también en el calendario y en los PDF",
