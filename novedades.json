@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "370",
+   "fecha": "2026-12-11",
+   "titulo": "La app, también en portugués",
+   "cambios": [
+    {
+     "que": "Si eliges «Português», la app sale en portugués de Portugal hecho a mano y sin internet: Inicio, la barra de abajo, Más, el Registro, Mis descansos, Mis incentivos, Aparcar, el Foro, las Normas, la guía en imágenes, el calendario y el PDF del Registro. Las herramientas largas siguen con traducción automática. Una persona nativa debería revisar los textos.",
+     "ver": "mas"
+    }
+   ]
+  },
+  {
    "v": "369",
    "fecha": "2026-12-11",
    "titulo": "La app, también en alemán",
