@@ -77,6 +77,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 - **Buscar en toda la web**: lupa arriba a la derecha.
 - **Delegados** y **Enlaces útiles**: salen en «Quiénes somos»; se editan en el panel. Publica teléfono o email solo si la persona está de acuerdo.
 
+## Versión 365
+- Cabina de «Mi día» más ligera (Lorena, 11/12/2026: «al darle iniciar sesión la pantalla parpadea y desaparecen cosas por partes»; Android, Chrome, modo oscuro): la escena del parabrisas tenía un filtro de color (`filter: saturate .6 brightness .93`) sobre unas 150 cosas moviéndose a la vez, y además temblaba entera; en móviles modestos eso obliga a redibujarlo todo en cada fotograma y el dibujo se rompe. Ahora el tono apagado es una capa fija sin filtro, la escena ya no tiembla entera, las estrellas no titilan, los avisos de gálibo no pulsan (de 154 a 61 animaciones) y todo se para solo si la cabina no se ve (otra pantalla, más abajo o app en segundo plano). Solo `cabina.css` y `cabina.js`; no toca datos guardados. Vuelta atrás: `git revert` de esta versión.
+
 ## Versión 364
 - Web del navegador, mapa de la portada (lo pidió Lorena: «algo más guay que quede bien»): quien recorre la ruta ya no es el pin con el logo, sino el camión visto desde arriba (la placa de cada parada se apaga mientras lo tiene encima; render propio con el techo en azul para que se lea), articulado como uno de verdad: la cabeza (`dw-mapa-tractora.webp`) y el remolque (`dw-mapa-remolque.webp`) giran en la quinta rueda, y en las curvas el remolque entra más tarde y corta por dentro (`web-pc.js` mira la carretera por delante para la cabeza y por detrás, donde van los ejes, para el remolque; giran poco a poco, con tope de grados por fotograma y de 22 grados entre cabeza y remolque, y el giro no depende del zoom del mapa). Sigue el punto azul que late debajo.
 

@@ -445,3 +445,12 @@ body:not([data-vista="inicio"]) .cb-cab *, body:not([data-vista="inicio"]) .cb-c
 .cb-efx input:checked + .cb-efx-i::after { transform: translateX(18px); }
 .cb-efx input:focus-visible + .cb-efx-i { outline: 3px solid #0E5FAE; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .cb-efx-i, .cb-efx-i::after { transition: none; } }
+/* v365 (Lorena, 11/12: «la pantalla parpadea, desaparecen cosas»): en móviles modestos el filtro de color sobre una escena con ~150 cosas moviéndose
+   y el temblor de toda la escena obligaban a redibujarlo todo en cada fotograma. Ahora: el tono apagado es una capa fija (sin filtro),
+   no tiembla toda la escena, las estrellas no titilan y los avisos de gálibo no pulsan, y todo se pausa si la cabina no se ve. */
+.cb-cab-vista { filter: none; }
+.cb-cab-vista::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 20; pointer-events: none; background: rgba(14, 20, 32, .16); }
+.cb-cab[data-modo="conduce"] .cb-esc-conduce { animation: none; }
+.cb-cab .pk .pk-estrellas circle { animation: none !important; }
+.cb-cab .pk .pk-galibo { animation: none; }
+.cb-cab.cb-quieta, .cb-cab.cb-quieta * { animation-play-state: paused !important; }

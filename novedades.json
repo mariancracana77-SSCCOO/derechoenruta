@@ -2,6 +2,16 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "365",
+   "fecha": "2026-12-11",
+   "titulo": "La cabina de Mi día, más ligera",
+   "cambios": [
+    {
+     "que": "Arreglo para móviles que se quedaban con la pantalla parpadeando o con trozos que desaparecían al empezar la jornada: el dibujo de la cabina se mueve menos (las estrellas ya no titilan y la escena no tiembla entera) y se queda quieto cuando no lo estás viendo. Se ve igual."
+    }
+   ]
+  },
+  {
    "v": "361",
    "fecha": "2026-12-10",
    "titulo": "La app, en inglés completo",
