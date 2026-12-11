@@ -318,6 +318,8 @@
     const paso = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? fmt(hasta * e) : texto; if (k < 1) cuentaFrame = requestAnimationFrame(paso); };
     cuentaFrame = requestAnimationFrame(paso);
   }
+  // 11/12/2026 (el padre, vía Lorena: «quita lo del camión de arriba»): la escena del camión y la gasolinera de la tarjeta de incentivos se oculta; para volver a verla, poner true
+  const VER_ESCENA_INC = false;
   function pintaIncentivos() {
     const c = $("ar-gan"), g = typeof window.GananciasSemana === "function" ? window.GananciasSemana() : null;
     if (!(g && g.apuntados)) {
@@ -326,11 +328,11 @@
         <span class="ar-cta pulso">${esc(tr("Apunta tu primer día"))}</span>`;
       return;
     }
-    const max = Math.max(1, ...g.dias.map(d => d.v)), loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
+    const max = Math.max(1, ...g.dias.map(d => d.t || d.v)), loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
     const nKm = (n) => Math.round(n).toLocaleString(loc);
-    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${d.v ? "" : " ar-sin"}" style="--h:${Math.max(.1, d.v / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span></i>`; }).join("");
+    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${(d.t || d.v) ? "" : " ar-sin"}" style="--h:${Math.max(.1, (d.t || d.v) / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span>${d.t > 0 ? `<b class="ar-bd">${esc(d.t.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</b>` : ""}</i>`; }).join("");
     // los kilómetros de hoy, a la vista: una carretera con el camión; el camión avanza según los km (tope 800 km, solo para el dibujo)
-    const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" style="--km:${Math.min(1, g.kmHoy / 800).toFixed(2)}">${escena(g.kmHoy ? estadoAhora() : (estadoAhora() === "conduce" ? "gasolinera" : estadoAhora()), "incentivos")}<span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><span>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</span></span></span>`;
+    const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" style="--km:${Math.min(1, g.kmHoy / 800).toFixed(2)}">${VER_ESCENA_INC ? escena(g.kmHoy ? estadoAhora() : (estadoAhora() === "conduce" ? "gasolinera" : estadoAhora()), "incentivos") : ""}<span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><span>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</span></span></span>`;
     c.innerHTML = `<span class="ar-sello" aria-hidden="true"><b>Calsina</b><b>Carré</b></span><span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>
       <span class="ar-corte" aria-hidden="true"></span>
       ${ruta}

@@ -1183,5 +1183,5 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     // v285: además del total, lo que lo compone y lo de cada día de la semana (solo lectura, para las barras del Inicio)
     return { total: tot, apuntados: r.apuntados, eur: eur(tot), semanal: eur(Math.round(r.semanal * 100) / 100), km: kmDe(ds), kmEur: eur(km), mensual: eur(Math.round(r.mensual * 100) / 100), mensualN: r.mensual, semanalN: r.semanal, kmN: km, pSem: (r.semanal + km) ? r.semanal / (r.semanal + km) : 1, pKm: (r.semanal + km) ? km / (r.semanal + km) : 0,
       kmHoy: kmDe([hoy()]), kmHoyEur: eur(kmEur([hoy()])),
-      dias: ds.map(f => ({ f, v: (c[f] && c[f].semanal) || 0, k: kmDe([f]), hoy: f === hoy() })) }; };
+      dias: ds.map(f => ({ f, v: (c[f] && c[f].semanal) || 0, k: kmDe([f]), t: Math.round((((c[f] && c[f].semanal) || 0) + kmEur([f])) * 100) / 100, hoy: f === hoy() })) }; }; // t = lo ganado ese día con los kilómetros (como «Total del día» del PDF)
 })();

@@ -2967,3 +2967,10 @@ img.ar-logo { background: none !important; box-shadow: none !important; object-f
     background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #cfe6b8); color: #1f5a22;
     box-shadow: 0 0 0 2px #5f8f3e, inset 0 0 0 2px rgba(238, 246, 228, .9); }
 }
+
+/* 11/12/2026 (el padre, vía Lorena: «que se vea la cantidad de dinero ganado ese día»): importe de cada día sobre su barra */
+.ar-barras i .ar-bd { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 3px; white-space: nowrap; font: 700 .8125rem/1 var(--fa); font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .92); }
+body.ar .ar-inc .ar-barras i .ar-bd { color: var(--p-ink2); font-size: .8125rem; }
+body.ar .ar-inc .ar-barras i.hoy .ar-bd { color: var(--p-ink); }
+.ar-barras { padding-top: 18px; }
+body.ar .ar-inc .ar-barras { padding-top: 18px; height: 108px; }
