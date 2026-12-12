@@ -65,6 +65,8 @@ const GRUPOS: Record<string, { archivo: string; tema: string; mas?: string[]; vi
   registro: { archivo: "registro.js", mas: ["ruta.js", "auto.js", "registro-copia.js"], vista: "v-registro", tema: "un registro de la actividad del conductor de camión para cuando el tacógrafo no funciona (conducción, otros trabajos, carga, descarga, disponibilidad, pausas y descansos diarios y semanales del Reglamento CE 561/2006, país de inicio y fin de jornada, ruta en el mapa y PDF). Usa las palabras del tacógrafo en ese idioma" },
   // v266 (Lorena y el padre, 3/12/2026): Mis documentos
   misdocs: { archivo: "misdocs.js", vista: "v-misdocs", tema: "una libreta del móvil para conductores de camión con las fechas de caducidad de sus documentos (carnet de conducir C y C+E, CAP, tarjeta de tacógrafo, reconocimiento médico, carnet ADR, DNI, pasaporte, ITV del camión y revisión del tacógrafo), con avisos antes de que caduquen, foto o PDF de cada documento y copia en archivo. Deja igual las siglas CAP, ADR, DNI, ITV y PDF" },
+  // v391 (12/12/2026, el padre y Lorena: «hazlo si»): Ruta segura (tiempo y avisos en la ruta). Copia de antes: este archivo en git (commit 37c07c8).
+  rutasegura: { archivo: "rutasegura.js", vista: "v-rutasegura", tema: "una herramienta para conductores de camión que enseña el tiempo previsto (viento, rachas, lluvia, nieve, hielo, niebla) a la hora a la que pasarán por cada punto de su ruta, con un semáforo verde, naranja y rojo, y los avisos de accidentes, cortes y obras de la carretera. Usa las palabras habituales del tráfico en ese idioma. Open-Meteo, DGT y CC BY 4.0 se dejan igual" },
 };
 const CORS = {
   "Access-Control-Allow-Origin": "*",
