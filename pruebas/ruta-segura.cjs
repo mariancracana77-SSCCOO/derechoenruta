@@ -7,6 +7,11 @@ MOCK = MOCK.replace("cortes: [", `cortes: [
       { id: "t:1", pais: "ES", fuente: "dgt", tipo: "accidente", via: "AP-7", lat: 42.34, lon: 2.86, lat2: null, lon2: null, rumbo: null, texto: "km 40 · Figueres", inicio: null, fin: null, actualizado: new Date(Date.now() - 600000).toISOString() },
       { id: "t:2", pais: "ES", fuente: "dgt", tipo: "obras", via: "AP-7", lat: 43.0, lon: 3.2333, lat2: null, lon2: null, rumbo: null, texto: "carril derecho", inicio: null, fin: null, actualizado: new Date(Date.now() - 600000).toISOString() },
       { id: "t:3", pais: "ES", fuente: "dgt", tipo: "cortada", via: "GI-555", lat: 42.30, lon: 2.95, lat2: null, lon2: null, rumbo: null, texto: "otra carretera: no debe salir", inicio: null, fin: null, actualizado: new Date().toISOString() },`);
+MOCK = MOCK.replace("avisos_aparcamiento:", `camaras: [
+      { id: "dgt:11", via: "AP-7", km: 40.2, lat: 42.34, lon: 2.86, url: "https://etraffic.dgt.es/camarasEtraffic/11.jpg", actualizado: new Date().toISOString() },
+      { id: "dgt:12", via: "N-II", km: 12, lat: 42.34, lon: 2.99, url: "https://etraffic.dgt.es/camarasEtraffic/12.jpg", actualizado: new Date().toISOString() },
+      { id: "dgt:13", via: "AP-7", km: 90, lat: 43.0, lon: 3.2333, url: "https://otro-sitio.example/13.jpg", actualizado: new Date().toISOString() }],
+    avisos_aparcamiento:`);
 let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m); if (!c) mal++; };
 const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [44.5, 4.7, 300, 240], [45.76, 4.83, 420, 330]];
 (async () => {
@@ -23,6 +28,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
       const n = new URL(ultima).searchParams.get("latitude").split(",").length;
       r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(n === 1 ? { hourly: h(0, v[0]) } : v.slice(0, n).map((x) => ({ hourly: h(0, x) }))) });
     });
+    await ctx.route("https://etraffic.dgt.es/**", r => r.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAgqcOLwAAAABJRU5ErkJggg==", "base64") }));
     await ctx.addInitScript((r) => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
       localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: "Girona" }, hasta: { nombre: "Lyon" }, km: 420, min: 330, puntos: r } })); }, pts);
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
@@ -48,8 +54,14 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(!/no debe salir/.test(tx), tema + ": no enseña lo que está en otra carretera");
     ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales de la DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
     await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
-    await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(200);
-    ok(/Próximamente/.test(await p.locator("#rs-camaras").innerText()), tema + ": Cámaras dice «Próximamente»");
+    await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(800);
+    const tc = await p.locator("#rs-camaras").innerText();
+    ok(/1 cámaras en tu ruta|1 cámara/.test(tc) && /AP-7/.test(tc) && !/N-II/.test(tc), tema + ": Cámaras enseña la de la ruta, no la de otra carretera ni la de otro servidor (" + tc.replace(/\n/g, " | ").slice(0, 120) + ")");
+    ok(await p.locator("#rs-camaras img").count() === 0, tema + ": la imagen no se pide hasta tocar");
+    await p.click("[data-rs-cam]"); await p.waitForTimeout(800);
+    ok(await p.locator("#rs-camaras img").count() === 1 && /Imagen pedida a las/.test(await p.locator("#rs-camaras").innerText()), tema + ": al tocar sale la imagen con la hora a la que se pidió");
+    ok(/Creative Commons/.test(await p.locator("#rs-camaras").innerText()), tema + ": cita la fuente de las cámaras");
+    await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-camaras-" + tema + ".png" });
     // sin internet
     await ctx.route("https://api.open-meteo.com/**", r => r.abort());
     await p.click("[data-rs-tab=tiempo]"); await p.click("#rs-ver"); await p.waitForTimeout(1200);

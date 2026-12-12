@@ -14,7 +14,7 @@
   // Textos que se escriben sin T("...") directo (los traduce la función «traducir», grupo «rutasegura»)
   /* textos */
   const TEXTOS_EXTRA = ["Verde", "Naranja", "Rojo", "Tormenta", "Nieve", "Lluvia helada", "Rachas de viento muy fuertes", "Lluvia muy fuerte", "Casi sin visibilidad", "Rachas de viento fuertes", "Lluvia fuerte", "Posible hielo", "Niebla o poca visibilidad",
-    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso"];
+    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Cámara"];
   /* fin textos */
   const UMBRALES = { rachaRoja: 80, rachaNaranja: 60, lluviaNaranja: 2.5, lluviaRoja: 8, hielo: 1, nieblaVis: 1000, ciegoVis: 200 };
   const $ = (id) => document.getElementById(id);
@@ -86,7 +86,7 @@
   window.RutaSeguraCuentas = { elegirPuntos, horaMasCercana, nivel, peor, distRuta, nivelAvisos, UMBRALES };
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = ""; // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}; // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; } catch (_) { return null; } };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
@@ -146,6 +146,45 @@
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
   }
 
+  // ---------- Cámaras (DGT) ----------
+  async function cargaCamaras() {
+    const u = leeRuta(); if (!u) return;
+    const r = u.r, clave = (u.t || "") + "|" + r.puntos.length;
+    if (CAM !== undefined && CAM_CLAVE === clave) return;
+    CAM_CLAVE = clave; CAM = undefined; CAM_N = 8; CAM_VER = {}; pinta();
+    try {
+      const pts = r.puntos, fina = r.fina || pts.map((q) => [q[0], q[1]]);
+      const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
+      const { data, error } = await window.sb.from("camaras").select("id,via,km,lat,lon,url,actualizado")
+        .gte("lat", c[0] - 0.05).lte("lat", c[1] + 0.05).gte("lon", c[2] - 0.07).lte("lon", c[3] + 0.07).limit(5000);
+      if (error) throw error;
+      const lista = [];
+      for (const x of data || []) {
+        if (!/^https:\/\/etraffic\.dgt\.es\//.test(x.url || "")) continue; // solo imágenes de la DGT
+        if (distRuta(x.lat, x.lon, fina) > 0.12) continue; // en la carretera de la ruta
+        let mejor = 1e9, idx = 0;
+        pts.forEach((q, i) => { const d = Math.hypot(q[0] - x.lat, (q[1] - x.lon) * Math.cos(x.lat * Math.PI / 180)); if (d < mejor) { mejor = d; idx = i; } });
+        lista.push({ ...x, kmRuta: Number(pts[idx][2]) || 0, minRuta: Number(pts[idx][3]) || 0 });
+      }
+      lista.sort((a, b) => a.kmRuta - b.kmRuta);
+      CAM = { lista, consultado: Date.now() };
+    } catch (_) { CAM = null; }
+    pinta();
+  }
+  function pintaCamaras() {
+    const c = $("rs-camaras-res"); if (!c) return;
+    if (!leeRuta()) { c.innerHTML = ""; return; }
+    if (CAM === undefined) { c.innerHTML = `<p>${esc(T("Buscando cámaras en tu ruta…"))}</p>`; return; }
+    if (CAM === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar las cámaras. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
+    const ver = CAM.lista.slice(0, CAM_N);
+    c.innerHTML = `${CAM.lista.length ? `<p>${esc(CAM.lista.length === 1 ? T("Hay 1 cámara en tu ruta. Tócala para ver la imagen.") : T("{n} cámaras en tu ruta, por orden. Toca una para ver la imagen.", { n: CAM.lista.length }))}</p>
+      <ul class="rs-cams">${ver.map((x) => `<li class="rs-cam"><button type="button" class="btn sec" data-rs-cam="${esc(x.id)}" aria-expanded="${CAM_VER[x.id] ? "true" : "false"}"><b>${esc(x.via || T("Cámara"))}${x.km != null ? " · km " + esc(String(x.km).replace(".", ",")) : ""}</b><small>${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small></button>
+        ${CAM_VER[x.id] ? `<figure><img src="${esc(x.url)}?t=${CAM_VER[x.id]}" alt="${esc(T("Imagen de la cámara de {via}", { via: x.via || "" }))}" loading="lazy" referrerpolicy="no-referrer" data-rs-img="1"><figcaption>${esc(T("Imagen pedida a las {h}. Puede tener unos minutos de retraso.", { h: hhmm(CAM_VER[x.id]) }))}</figcaption></figure>` : ""}</li>`).join("")}</ul>
+      ${CAM.lista.length > CAM_N ? `<button type="button" class="btn sec" id="rs-cam-mas">${esc(T("Ver más cámaras"))}</button>` : ""}`
+      : `<p>${esc(T("No hay cámaras de la DGT en tu ruta."))}</p>`}
+      <p class="rs-pie">${esc(T("Cámaras de la DGT (Creative Commons Attribution). Solo hay de España, menos Cataluña y el País Vasco. De otros países todavía no."))}</p>`;
+  }
+
   async function consulta() {
     const r = leeRuta()?.r; if (!r || CARGANDO) return;
     const salida = new Date($("rs-salida").value).getTime();
@@ -189,7 +228,7 @@
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
     $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-camaras").hidden = TAB !== "camaras";
     $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;
-    pintaAvisos();
+    pintaAvisos(); pintaCamaras();
     const out = $("rs-res");
     if (!RES) { out.innerHTML = ""; return; }
     const todos = RES.filas.map((f) => f.v.n).concat(AV && AV.lista ? [nivelAvisos(AV.lista)] : []), g = peor(todos);
@@ -202,7 +241,16 @@
   function inicia() {
     if (!$("v-rutasegura")) return;
     $("rs-ver").addEventListener("click", consulta);
-    $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); } });
+    $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "camaras") cargaCamaras(); } });
+    $("rs-camaras").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rs-cam]");
+      if (b) { const id = b.dataset.rsCam; CAM_VER[id] = CAM_VER[id] ? 0 : Date.now(); pinta(); return; }
+      if (e.target.closest("#rs-cam-mas")) { CAM_N += 8; pinta(); }
+    });
+    $("rs-camaras").addEventListener("error", (e) => { // la imagen no carga (sin cobertura o la DGT no la sirve): se dice, sin inventar nada
+      const im = e.target; if (!im || !im.matches || !im.matches("[data-rs-img]")) return;
+      const f = im.closest("figure"); if (f) f.innerHTML = `<figcaption>${esc(T("No se ha podido cargar la imagen de esta cámara."))}</figcaption>`;
+    }, true);
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
     addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; pinta(); } });
     pinta();
