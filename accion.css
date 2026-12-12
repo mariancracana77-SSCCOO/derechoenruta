@@ -3050,3 +3050,13 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
   :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i:not(.ar-sin) { background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #cfe6b8); border: 2px solid #5f8f3e; border-bottom: 0; box-shadow: none; }
   :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin) { background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #dcecc8, #b6d896); border-color: #3f6e27; box-shadow: 0 0 0 2px rgba(95, 143, 62, .35); }
 }
+
+/* 12/12/2026 (el padre, seguimiento de D-082: «cuando activo otros países que sea más distintivo, dale algún color»; Lorena eligió la propuesta C): en la cuadrícula del mes,
+   el día con fiesta de otro país lleva un fondo suave, las banderitas de los países en la esquina y una franja de color abajo. La lista de países y el detalle del día no cambian. Solo aspecto. */
+#v-micalendario { --mc-pais: #0a7a8a; --mc-pais-f: rgba(10, 122, 138, .16); }
+:root[data-theme="dark"] #v-micalendario { --mc-pais: #1fb6cc; --mc-pais-f: rgba(31, 182, 204, .22); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-pais: #1fb6cc; --mc-pais-f: rgba(31, 182, 204, .22); } }
+.mc-mini { display: inline-block; width: 15px; height: 10px; border-radius: 2px; margin-right: 2px; vertical-align: top; box-shadow: 0 0 0 1px rgb(0 0 0 / .3); }
+.mc-dia.mc-hay-fuera:not(.sel) { background: var(--mc-pais-f); }
+.mc-fuera { right: 2px; white-space: nowrap; }
+.mc-dia.mc-hay-fuera:not(.sel)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 0 0 9px 9px; background: var(--mc-pais); }

@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 389
+- Mi calendario, cuadrícula del mes: los días con fiesta de otro país se ven mejor (el padre, 12/12/2026, seguimiento de D-082: «dale algún color para que se vea mejor»; Lorena eligió la propuesta C: «cuando acabes súbelo»). Fondo suave, banderitas de los países en la esquina del día y una franja de color abajo, en claro y oscuro. La lista de países y el detalle del día no cambian. Solo aspecto.
+
 ## Versión 388
 - Inicio, barras de Mis incentivos: el verde suave con ondas del botón del euro (el padre, 12/12/2026, D-084: el verde de la v386 le parecía demasiado fuerte); hoy algo más marcado; días libres y cifras sin cambio. Solo color. Orden de Lorena: «publica la v388».
 

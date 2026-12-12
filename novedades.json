@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "389",
+   "fecha": "2026-12-12",
+   "titulo": "Fiestas de otros países más visibles en el mes",
+   "cambios": [
+    {
+     "que": "En Mi calendario, los días con fiesta de otro país salen con un fondo suave, las banderitas del país y una franja de color abajo, para que se vean mejor.",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
    "v": "388",
    "fecha": "2026-12-12",
    "titulo": "Barras de incentivos en verde suave",
