@@ -899,7 +899,10 @@ async function pintaHechas() {
       </div>
     </details>`; };
   const porGrupo = {}; filas.forEach(x => (porGrupo[petGrupo(x)] = porGrupo[petGrupo(x)] || []).push(x));
-  z.innerHTML = filas.length ? cabecera + PET_GRUPOS.filter(([g]) => porGrupo[g]?.length).map(([g, t, ab]) => {
+  // 12/12/2026 (idea de Lorena: «¿tienes algo nuevo? mira esto»): arriba, las peticiones donde Claude ha escrito algo que aún no has visto, con un botón que abre ese chat
+  const sinVer = filas.filter(x => !["lorena", "quitadas"].includes(petGrupo(x)) && !abiertas.has(x.id) && !petAccion(x) && deClaude(x) - (vistos[x.id] ?? 0) > 0);
+  const bloqueNuevo = sinVer.length ? `<section class="pet-algo-nuevo" aria-label="Tienes algo nuevo"><h3>${icono("campana", "p")}Tienes algo nuevo</h3><p class="ayuda">Claude te ha escrito en ${sinVer.length === 1 ? "esta petición" : "estas peticiones"}:</p><ul>${sinVer.map(x => `<li><span><b>N.º ${esc(x.id)}</b> ${esc(petTitulo(x))}</span><button type="button" class="btn" data-ver-nuevo="${esc(x.id)}">${icono("ver", "p")}Abrir y leer</button></li>`).join("")}</ul></section>` : "";
+  z.innerHTML = filas.length ? bloqueNuevo + cabecera + PET_GRUPOS.filter(([g]) => porGrupo[g]?.length).map(([g, t, ab]) => {
     const abierto = gruposAb[g] ?? ab;
     return `<details class="pet-grupo g-${g}" data-pet-grupo="${g}"${abierto ? " open" : ""}><summary><span>${esc(t)}</span><span class="pet-grupo-n">${porGrupo[g].length}</span></summary>${porGrupo[g].map(itemHTML).join("")}</details>`;
   }).join("") + (filas.length >= PET_LIMITE ? `<button type="button" class="btn sec pet-mas" id="pet-mas">${icono("abajo", "p")}Ver las más antiguas</button>` : "") : `<div class="panel vacio">${icono("magia")}Todavía no has pedido nada.</div>`;
@@ -926,6 +929,7 @@ async function pintaHechas() {
     else ab.delete(id);
     petGuarda("ccoo-adm-pet-abiertas", [...ab].slice(-40));
   }));
+  z.querySelectorAll("[data-ver-nuevo]").forEach(b => b.onclick = () => { const d = z.querySelector(`details.pet-item[data-pet="${b.dataset.verNuevo}"]`); if (!d) return; d.closest("details.pet-grupo")?.setAttribute("open", ""); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
   aplica();
   // v134: «Que lo siga Lorena» (con confirmación en la propia página) y «Quitar de mi lista» (no borra nada: la guarda aparte)
   z.querySelectorAll("[data-pasar]").forEach(b => b.onclick = () => { const c = z.querySelector(`[data-pasar-confirma="${b.dataset.pasar}"]`); c.hidden = false; b.hidden = true; c.querySelector("[data-pasar-si]").focus(); });

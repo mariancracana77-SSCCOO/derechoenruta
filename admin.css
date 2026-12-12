@@ -877,3 +877,9 @@ details.pet-item > summary:focus-visible { outline: 3px solid var(--rojo-ic, var
 .nov-foto { margin: 0; }
 .nov-foto figcaption { font-weight: 700; margin: 0 0 6px; }
 .nov-foto img { width: 100%; max-height: 520px; object-fit: contain; border: 1px solid var(--linea); border-radius: 10px; background: var(--tarjeta); }
+
+/* 12/12/2026 (idea de Lorena): bloque «Tienes algo nuevo» arriba de «Lo que has pedido» */
+.pet-algo-nuevo { margin: 0 0 16px; padding: 14px; border: 3px solid var(--rojo); border-radius: 14px; background: var(--panel, #fff); display: grid; gap: 10px; }
+.pet-algo-nuevo h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--cond); font-size: 1.35rem; color: var(--rojo); }
+.pet-algo-nuevo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pet-algo-nuevo li { display: grid; gap: 8px; }
