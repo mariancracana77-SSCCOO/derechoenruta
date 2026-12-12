@@ -14,7 +14,7 @@
   // Textos que se escriben sin T("...") directo (los traduce la función «traducir», grupo «rutasegura»)
   /* textos */
   const TEXTOS_EXTRA = ["Verde", "Naranja", "Rojo", "Tormenta", "Nieve", "Lluvia helada", "Rachas de viento muy fuertes", "Lluvia muy fuerte", "Casi sin visibilidad", "Rachas de viento fuertes", "Lluvia fuerte", "Posible hielo", "Niebla o poca visibilidad",
-    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Cámara"];
+    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Cámara", "Viento fuerte", "Lluvia fuerte o nieve", "Posible hielo", "Niebla", "Accidentes y carreteras cortadas en mi ruta"];
   /* fin textos */
   const UMBRALES = { rachaRoja: 80, rachaNaranja: 60, lluviaNaranja: 2.5, lluviaRoja: 8, hielo: 1, nieblaVis: 1000, ciegoVis: 200 };
   const $ = (id) => document.getElementById(id);
@@ -85,8 +85,45 @@
   const nivelAvisos = (lista) => (lista || []).some((x) => ROJO_AV.includes(x.tipo)) ? 2 : (lista || []).some((x) => GRAVE.includes(x.tipo)) ? 1 : 0;
   window.RutaSeguraCuentas = { elegirPuntos, horaMasCercana, nivel, peor, distRuta, nivelAvisos, UMBRALES };
 
+  // ---------- Avisos al móvil durante el viaje (mismos avisos que «Mis descansos»: el permiso de avisos del móvil) ----------
+  const endpointPush = () => { try { return localStorage.getItem("ccoo-push") || ""; } catch (_) { return ""; } };
+  const avisosPosibles = () => typeof suscrito !== "undefined" && suscrito && !!endpointPush();
+  const OPC_PUSH = [["viento", "Viento fuerte"], ["lluvia", "Lluvia fuerte o nieve"], ["hielo", "Posible hielo"], ["niebla", "Niebla"], ["cortes", "Accidentes y carreteras cortadas en mi ruta"]];
+  function pushHTML() {
+    if (!RES) return "";
+    if (!avisosPosibles()) return `<section class="rs-push"><h3>${esc(T("Avisarme durante el viaje"))}</h3><p>${esc(T("Para recibir avisos con el móvil bloqueado, activa antes los avisos en este móvil (la campana de arriba)."))}</p></section>`;
+    return `<section class="rs-push"><h3>${esc(T("Avisarme durante el viaje"))}</h3>
+      ${PUSH === "ok" ? `<p class="rs-push-ok">${esc(T("Avisos pedidos. Te avisaré de lo que marques, una vez por cada cosa, hasta 2 horas después de llegar."))}</p>
+        <button type="button" class="btn sec" id="rs-push-quita">${esc(T("Quitar los avisos de esta ruta"))}</button>`
+      : `<p>${esc(T("Elige de qué quieres que te avise:"))}</p>
+        ${OPC_PUSH.map(([k, t]) => `<label class="check"><input type="checkbox" data-rs-op="${k}" checked><span>${esc(T(t))}</span></label>`).join("")}
+        <p class="zc-pista">${esc(T("Para avisarte, el servidor guarda la ruta muy redondeada (unos 10 km en el tiempo y unos 1 km para ver los cortes) junto al permiso de avisos de este móvil, sin nombre, y la borra 2 horas después de llegar. Es orientativo."))}</p>
+        <button type="button" class="btn" id="rs-push-pon">${esc(T("Avisarme"))}</button>`}
+      <p class="msg" id="rs-push-msg" role="status" aria-live="polite"></p></section>`;
+  }
+  async function ponPush() {
+    const r = leeRuta()?.r; if (!r || !RES || !avisosPosibles()) return;
+    const msg = $("rs-push-msg"), op = {};
+    document.querySelectorAll("[data-rs-op]").forEach((i) => { op[i.dataset.rsOp] = i.checked; });
+    if (!Object.values(op).some(Boolean)) { msg.textContent = T("Marca al menos una cosa."); return; }
+    const puntos = RES.filas.map((f) => ({ lat: Math.round(f.p.lat * 10) / 10, lon: Math.round(f.p.lon * 10) / 10, ms: Math.round(f.ms) }));
+    const base = r.fina || r.puntos.map((q) => [q[0], q[1]]), paso = Math.max(1, Math.ceil(base.length / 80));
+    const fina = base.filter((_, i) => i % paso === 0 || i === base.length - 1).slice(0, 80).map((q) => [Math.round(q[0] * 100) / 100, Math.round(q[1] * 100) / 100]);
+    msg.textContent = T("Pidiendo los avisos…");
+    try {
+      const { error } = await window.sb.rpc("programar_aviso_ruta", { p_endpoint: endpointPush(), p_puntos: puntos, p_fina: fina, p_opciones: op });
+      if (error) throw error;
+      PUSH = "ok"; pinta();
+    } catch (_) { msg.textContent = T("No se han podido pedir los avisos. Prueba otra vez con internet."); }
+  }
+  async function quitaPush() {
+    const msg = $("rs-push-msg");
+    try { await window.sb.rpc("quitar_aviso_ruta", { p_endpoint: endpointPush() }); PUSH = ""; pinta(); }
+    catch (_) { if (msg) msg.textContent = T("No se han podido quitar. Prueba otra vez con internet."); }
+  }
+
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}; // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}, PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; } catch (_) { return null; } };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
@@ -191,7 +228,7 @@
     if (!Number.isFinite(salida)) { MSG = T("Pon el día y la hora de salida."); pinta(); return; }
     const pts = elegirPuntos(r.puntos, r.min);
     if (pts.length < 2) { MSG = T("No se ha podido elegir puntos de la ruta."); pinta(); return; }
-    CARGANDO = true; MSG = T("Mirando el tiempo…"); RES = null; pinta();
+    CARGANDO = true; MSG = T("Mirando el tiempo…"); RES = null; PUSH = ""; pinta();
     try {
       await cargaAvisos(); // los avisos de la ruta también cuentan en el semáforo de arriba
       const la = pts.map((p) => Math.round(p.lat * 10) / 10), lo = pts.map((p) => Math.round(p.lon * 10) / 10); // redondeada; no se guarda
@@ -235,13 +272,15 @@
     out.innerHTML = `<div class="rs-global ${g < 0 ? "sin" : CLS[g]}" role="status"><span class="rs-semaf"></span><div><b>${esc(g < 0 ? T("No hay datos para esa hora") : T("Tu ruta: {nivel}", { nivel: T(NOM[g]) }))}</b>
         <span>${esc(g === 0 ? T("Sin avisos de tiempo en los puntos mirados.") : g < 0 ? "" : T("Mira los puntos de abajo."))}</span></div></div>
       <ol class="rs-puntos">${RES.filas.map((f, i) => fila(f, i, RES.filas.length, RES)).join("")}</ol>
-      <p class="rs-pie">${esc(T("Datos del tiempo: Open-Meteo.com (CC BY 4.0). Consultado a las {h}. Hora de salida {s}.", { h: hhmm(RES.consultado), s: diaHora(RES.salida) }))}</p>`;
+      <p class="rs-pie">${esc(T("Datos del tiempo: Open-Meteo.com (CC BY 4.0). Consultado a las {h}. Hora de salida {s}.", { h: hhmm(RES.consultado), s: diaHora(RES.salida) }))}</p>
+      ${pushHTML()}`;
   }
 
   function inicia() {
     if (!$("v-rutasegura")) return;
     $("rs-ver").addEventListener("click", consulta);
     $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "camaras") cargaCamaras(); } });
+    $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
     $("rs-camaras").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-cam]");
       if (b) { const id = b.dataset.rsCam; CAM_VER[id] = CAM_VER[id] ? 0 : Date.now(); pinta(); return; }

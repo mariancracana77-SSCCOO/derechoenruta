@@ -29,10 +29,12 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
       r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(n === 1 ? { hourly: h(0, v[0]) } : v.slice(0, n).map((x) => ({ hourly: h(0, x) }))) });
     });
     await ctx.route("https://etraffic.dgt.es/**", r => r.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAgqcOLwAAAABJRU5ErkJggg==", "base64") }));
+    await ctx.addInitScript(() => { try { localStorage.setItem("ccoo-push", "https://push.example/ep-prueba"); } catch (_) {} });
     await ctx.addInitScript((r) => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
       localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: "Girona" }, hasta: { nombre: "Lyon" }, km: 420, min: 330, puntos: r } })); }, pts);
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
     await p.goto(BASE + "#rutasegura"); await p.waitForTimeout(2500);
+    await p.evaluate(() => { window.__RPC = []; const o = window.sb.rpc.bind(window.sb); window.sb.rpc = (n, q) => { if (n === "programar_aviso_ruta" || n === "quitar_aviso_ruta") { window.__RPC.push({ n, p: q }); return Promise.resolve({ data: 1, error: null }); } return o(n, q); }; });
     const C = await p.evaluate(() => window.RutaSeguraCuentas);
     ok(!!C, tema + ": cargan las cuentas");
     const cu = await p.evaluate(() => { const c = window.RutaSeguraCuentas; return [c.nivel({ temp: 12, lluvia: 0, nieve: 0, codigo: 1, racha: 30, vis: 20000 }).n, c.nivel({ temp: 9, lluvia: 3, codigo: 61, racha: 65, vis: 9000 }).n, c.nivel({ temp: -1, lluvia: 0, nieve: 0.3, codigo: 71, racha: 20, vis: 1000 }).n, c.nivel({ temp: 0, lluvia: 0, codigo: 3, racha: 10, vis: 20000 }).n, c.nivel(null).n, c.nivel({ racha: 85, vis: 20000, temp: 10 }).n, c.elegirPuntos([[1, 1, 0, 0], [1, 2, 50, 30], [1, 3, 80, 60]], 60).length, c.peor([0, 1, -1]), c.peor([-1])]; });
@@ -48,6 +50,20 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.locator(".rs-global.naranja").count() === 1, tema + ": el global es el peor entre puntos y avisos (naranja)");
     ok(/Open-Meteo/.test(await p.locator("#rs-res .rs-pie").innerText()) && /Consultado/.test(await p.locator("#rs-res .rs-pie").innerText()), tema + ": cita la fuente y la hora del dato");
     await p.locator("#v-rutasegura").scrollIntoViewIfNeeded(); await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-" + tema + ".png" });
+    // avisos al móvil
+    ok(/Avisarme durante el viaje/.test(await p.locator("#rs-res").innerText()) && /campana/.test(await p.locator("#rs-res").innerText()), tema + ": sin avisos activados en el móvil, dice cómo activarlos");
+    await p.evaluate(() => { suscrito = true; }); await p.click("#rs-ver"); await p.waitForTimeout(1500);
+    ok(await p.locator("[data-rs-op]").count() === 5, tema + ": salen las 5 casillas (" + await p.locator("[data-rs-op]").count() + ")");
+    await p.uncheck("[data-rs-op=niebla]"); await p.click("#rs-push-pon"); await p.waitForTimeout(700);
+    const rpc = await p.evaluate(() => window.__RPC);
+    ok(rpc.length === 1 && rpc[0].n === "programar_aviso_ruta" && rpc[0].p.p_endpoint === "https://push.example/ep-prueba", tema + ": pide los avisos con el permiso de este móvil");
+    ok(rpc[0].p.p_puntos.length === 4 && rpc[0].p.p_puntos.every(x => /^-?\d+(\.\d)?$/.test(String(x.lat)) && /^-?\d+(\.\d)?$/.test(String(x.lon))), tema + ": 4 puntos a 0,1° (" + JSON.stringify(rpc[0].p.p_puntos[1]) + ")");
+    ok(rpc[0].p.p_fina.length <= 80 && rpc[0].p.p_fina.every(q => String(q[0]).replace("-", "").split(".")[1]?.length <= 2 || Number.isInteger(q[0])), tema + ": la ruta fina a 0,01°");
+    ok(rpc[0].p.p_opciones.niebla === false && rpc[0].p.p_opciones.viento === true, tema + ": manda lo que se marcó (" + JSON.stringify(rpc[0].p.p_opciones) + ")");
+    ok(/Avisos pedidos/.test(await p.locator("#rs-res").innerText()), tema + ": dice que los avisos están pedidos");
+    await p.click("#rs-push-quita"); await p.waitForTimeout(500);
+    ok((await p.evaluate(() => window.__RPC)).some(x => x.n === "quitar_aviso_ruta") && await p.locator("#rs-push-pon").count() === 1, tema + ": se pueden quitar los avisos");
+    await p.evaluate(() => { suscrito = false; });
     await p.click("[data-rs-tab=avisos]"); await p.waitForTimeout(800);
     const tx = await p.locator("#rs-avisos").innerText();
     ok(/Accidente/.test(tx) && /AP-7/.test(tx) && /Figueres/.test(tx), tema + ": Avisos enseña el accidente que está en la ruta");

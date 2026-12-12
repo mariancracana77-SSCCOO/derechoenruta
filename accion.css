@@ -3090,3 +3090,7 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 #v-rutasegura .rs-cam figure { margin: 8px 0 0; }
 #v-rutasegura .rs-cam img { width: 100%; height: auto; border-radius: 10px; background: #1b2128; min-height: 120px; }
 #v-rutasegura .rs-cam figcaption { font-size: .85rem; color: var(--suave); margin-top: 4px; }
+#v-rutasegura .rs-push { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--linea); }
+#v-rutasegura .rs-push h3 { margin: 0 0 8px; }
+#v-rutasegura .rs-push .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+#v-rutasegura .rs-push .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }
