@@ -3060,3 +3060,7 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 .mc-dia.mc-hay-fuera:not(.sel) { background: var(--mc-pais-f); }
 .mc-fuera { right: 2px; white-space: nowrap; }
 .mc-dia.mc-hay-fuera:not(.sel)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 0 0 9px 9px; background: var(--mc-pais); }
+/* 12/12/2026: en «Apuntar algo a mano», lo escondido (casilla «Sigue en marcha» y el fin) se esconde de verdad aunque otras reglas le den display */
+#rg-mano [hidden] { display: none !important; }
+#rg-mano .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+#rg-mano .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }

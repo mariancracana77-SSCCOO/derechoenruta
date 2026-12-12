@@ -1423,8 +1423,9 @@
       <form class="rg-mano" id="rg-mano" hidden>
         <label for="rg-mano-k">Qué hiciste</label>
         <select id="rg-mano-k"><option value="c">Conducción</option><option value="ca">Carga</option><option value="de">Descarga</option><option value="o">Otros trabajos</option><option value="d">Disponibilidad</option><option value="r">Descanso</option></select>
-        <label for="rg-mano-a">Hora de inicio</label><input id="rg-mano-a" type="datetime-local" required>
-        <label for="rg-mano-b">Hora de fin</label><input id="rg-mano-b" type="datetime-local" required>
+        <label for="rg-mano-a">Día y hora de inicio</label><input id="rg-mano-a" type="datetime-local" required>
+        <label class="check" id="rg-mano-ab-l" hidden><input type="checkbox" id="rg-mano-ab"><span>Sigue en marcha: no pongo el fin</span></label>
+        <label for="rg-mano-b" id="rg-mano-b-l">Día y hora de fin</label><input id="rg-mano-b" type="datetime-local" required>
         <p class="zc-error" id="rg-mano-msg" role="alert"></p>
         <div class="rg-acc"><button type="submit" class="btn" id="rg-mano-ok">Guardar</button><button type="button" class="btn sec" id="rg-mano-no">Cancelar</button></div>
       </form>

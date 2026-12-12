@@ -751,12 +751,29 @@
   const aLocalRg = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) + "T" + dos(d.getHours()) + ":" + dos(d.getMinutes()); };
   $("rg-mano-abre").addEventListener("click", () => {
     const f = $("rg-mano"), now = Date.now(); f.hidden = !f.hidden; $("rg-mano-msg").textContent = "";
-    if (!f.hidden) { $("rg-mano-a").value = aLocalRg(now - H); $("rg-mano-b").value = aLocalRg(now); $("rg-mano-a").max = $("rg-mano-b").max = aLocalRg(now); $("rg-mano-k").focus(); }
+    if (!f.hidden) { $("rg-mano-ab").checked = false; rgMuestraAb(); $("rg-mano-a").value = aLocalRg(now - H); $("rg-mano-b").value = aLocalRg(now); $("rg-mano-a").max = $("rg-mano-b").max = aLocalRg(now); $("rg-mano-k").focus(); }
   });
   $("rg-mano-no").addEventListener("click", () => { $("rg-mano").hidden = true; $("rg-mano-abre").focus(); });
+  // 12/12/2026 (el padre, vía Lorena: «poder apuntar un descanso que empezó ayer y dejarlo abierto hasta que lo termine»; Lorena: «sí a los descansos abiertos»):
+  // en un Descanso se puede marcar «Sigue en marcha: no pongo el fin». Se apunta solo el inicio (día y hora) y el descanso queda en marcha hasta que se pulse otra
+  // actividad. Solo si no hay nada apuntado después de esa hora (no se pisa nada). El tope de 24 h para lo demás sigue igual.
+  const rgAbierto = () => $("rg-mano-k").value === "r" && $("rg-mano-ab").checked;
+  const rgMuestraAb = () => { const r = $("rg-mano-k").value === "r"; $("rg-mano-ab-l").hidden = !r; if (!r) $("rg-mano-ab").checked = false; const ab = rgAbierto(); $("rg-mano-b").hidden = $("rg-mano-b-l").hidden = ab; $("rg-mano-b").required = !ab; };
+  $("rg-mano-k").addEventListener("change", rgMuestraAb); $("rg-mano-ab").addEventListener("change", rgMuestraAb);
   $("rg-mano").addEventListener("submit", (e) => {
     e.preventDefault();
     const k = $("rg-mano-k").value, a = new Date($("rg-mano-a").value).getTime(), b = new Date($("rg-mano-b").value).getTime(), now = Date.now(), msg = $("rg-mano-msg");
+    if (rgAbierto()) {
+      if (!isFinite(a)) { msg.textContent = T("Pon el inicio y el fin."); return; }
+      if (a > now + M) { msg.textContent = T("El inicio no puede ser en el futuro."); return; }
+      if (st.log.some(x => x.s >= a)) { msg.textContent = T("Ya hay algo apuntado después de esa hora. Pon también el fin."); return; }
+      const ult = st.log[st.log.length - 1];
+      if (ult && ult.k === "r") { msg.textContent = T("Ya tienes un descanso en marcha."); return; }
+      cambia("empezar Descanso", () => { st.log = [...st.log.map(x => ({ ...x })), { k: "r", s: a, m: true }].sort((x, y) => x.s - y.s); });
+      sincroniza();
+      $("rg-mano").hidden = true; msg.textContent = "";
+      return;
+    }
     if (!K[k] || !isFinite(a) || !isFinite(b)) { msg.textContent = T("Pon el inicio y el fin."); return; }
     if (b <= a) { msg.textContent = T("El fin tiene que ser después del inicio."); return; }
     if (b > now + M) { msg.textContent = T("El fin no puede ser en el futuro."); return; }
