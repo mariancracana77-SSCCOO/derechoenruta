@@ -168,10 +168,28 @@
     } catch (_) { AV = null; }
     pinta();
   }
+  // Señales de tráfico por tipo de problema (dibujadas aquí, sin imágenes de fuera; el padre, 13/12/2026: «que sean originales y no soso»).
+  // Triángulo con borde rojo = peligro; círculo rojo = prohibición. Cada tipo con su dibujo y su color de fondo.
+  const TRI = (dentro, fondo = "#fff") => `<svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M28 5 L52 49 H4 Z" fill="${fondo}" stroke="#d6001c" stroke-width="5" stroke-linejoin="round"/>${dentro}</svg>`;
+  const CIRC = (dentro) => `<svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="23" fill="#fff" stroke="#d6001c" stroke-width="6"/>${dentro}</svg>`;
+  const COCHE = (x, y, giro = 0, esc = 1, c = "#15191e") => `<g transform="translate(${x} ${y}) rotate(${giro}) scale(${esc})"><path d="M-8 4 v-4 q0-1.5 1.5-1.8 l2-4.2 h9 l2 4.2 q1.5 .3 1.5 1.8 v4z" fill="${c}"/><rect x="-4.4" y="-4.6" width="3.8" height="2.8" fill="#fff"/><rect x="0.6" y="-4.6" width="3.8" height="2.8" fill="#fff"/><circle cx="-4.6" cy="4.6" r="2.3" fill="${c}"/><circle cx="4.6" cy="4.6" r="2.3" fill="${c}"/></g>`;
+  const ESTRELLA = (cx, cy, r1, r2, n = 8) => Array.from({ length: n * 2 }, (_, i) => { const r = i % 2 ? r2 : r1, an = Math.PI * i / n - Math.PI / 2; return (cx + r * Math.cos(an)).toFixed(1) + "," + (cy + r * Math.sin(an)).toFixed(1); }).join(" ");
+  const SIGNO = {
+    obras: TRI('<g fill="#15191e"><circle cx="22" cy="24" r="3.4"/><path d="M17 41 l3-13 h5 l3 9 h-4 l-1-4 -2 8z"/><path d="M33 40 l3-8 6 8z"/><path d="M26 29 l9 7" stroke="#15191e" stroke-width="2.4" stroke-linecap="round"/></g>', "#ffe9a8"),
+    accidente: TRI(`${COCHE(19.5, 42, -9, 1.05)}${COCHE(36.5, 42, 9, 1.05)}<polygon points="${ESTRELLA(28, 29, 8.5, 3.6)}" fill="#d6001c" stroke="#fff" stroke-width="1"/>`, "#ffd9d9"),
+    obstaculo: TRI('<path d="M17 43 l4-13 8-6 9 6 3 13z" fill="#15191e"/><path d="M24 31 l3 5 M33 33 l-3 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>', "#ffe0c2"),
+    retencion: TRI(`${COCHE(20.5, 40, 0, 1.05)}${COCHE(37, 40, 0, 1.05)}<path d="M20 30 h5 M31 30 h5" stroke="#d6001c" stroke-width="2.4" stroke-linecap="round"/>`, "#fff1b8"),
+    carril: TRI('<g fill="none" stroke="#15191e" stroke-width="2.6" stroke-linecap="round"><path d="M21 44 V27 M35 44 V27"/><path d="M28 44 v-3 M28 38 v-3 M28 32 v-3" stroke-width="2.2"/></g><path d="M23.4 31 l-1 0 m-1-0 M22.6 33 l9 9 M31.6 33 l-9 9" stroke="#d6001c" stroke-width="3.4" stroke-linecap="round" transform="translate(.9 -1.2)"/>', "#dff0ff"),
+    cortada: CIRC('<rect x="11" y="24" width="34" height="8" rx="1.5" fill="#d6001c"/>'),
+    sentido: CIRC('<path d="M28 41 V16 M19 25 l9-9 9 9" fill="none" stroke="#15191e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 42 L42 14" stroke="#d6001c" stroke-width="5" stroke-linecap="round"/>'),
+    restriccion: CIRC('<g fill="#15191e"><path d="M13 35 v-9 h12 v9z"/><path d="M26 35 v-6 l4-4 h7 v10z"/><circle cx="18" cy="37" r="3" stroke="#fff" stroke-width="1.4"/><circle cx="34" cy="37" r="3" stroke="#fff" stroke-width="1.4"/></g>'),
+    aviso: TRI('<path d="M28 20 v13" stroke="#15191e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="40" r="3" fill="#15191e"/>'),
+  };
+  const COLOR_AV = { obras: "#e8a317", accidente: "#d6001c", obstaculo: "#e8650a", retencion: "#c9a400", carril: "#1e6fb8", cortada: "#d6001c", sentido: "#d6001c", restriccion: "#7a3fb0", aviso: "#5e646c" };
   // Un aviso se toca y enseña en un mapa el TRAMO afectado, de dónde a dónde (el padre, 13/12/2026: «cuando toque, que me enseñe en el mapa de dónde a dónde está el problema»)
   const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
   const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
-    return `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
+    return `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}" style="--tipo:${COLOR_AV[x.tipo] || COLOR_AV.aviso}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
     <span>${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${x.texto ? " · " + esc(x.texto) : ""}</span>
     ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}
     <small class="rs-ver-mapa">${esc(abierto ? T("Ocultar el mapa") : T("Toca para ver el tramo en el mapa"))}</small></button>
@@ -214,10 +232,12 @@
       L.polyline(tramo, { color: "#c8102e", weight: 9, opacity: .95, className: "rs-tramo" }).addTo(MAPA);
       L.circleMarker(a, { radius: 9, color: "#fff", weight: 3, fillColor: "#c8102e", fillOpacity: 1 }).bindTooltip(T("Desde aquí"), { permanent: true, direction: "top" }).addTo(MAPA);
       L.circleMarker(b, { radius: 9, color: "#fff", weight: 3, fillColor: "#7a0a1c", fillOpacity: 1 }).bindTooltip(T("Hasta aquí"), { permanent: true, direction: "bottom" }).addTo(MAPA);
+      const mid = tramo[Math.floor(tramo.length / 2)];
+      L.marker(mid, { icon: L.divIcon({ className: "rs-pin-signo", html: SIGNO[x.tipo] || SIGNO.aviso, iconSize: [52, 52], iconAnchor: [26, 46] }), zIndexOffset: 800 }).addTo(MAPA);
       acotar = L.latLngBounds(tramo);
       const pie = $("rs-mapa-pie"); if (pie && !pie.textContent) pie.textContent = T("Tramo afectado: unos {km} km", { km: Math.max(0.1, Math.round(kmLinea(tramo) * 10) / 10).toString().replace(".", ",") });
     } else {
-      L.marker(a, { icon: L.divIcon({ className: "rs-pin-aviso", html: "<span>!</span>", iconSize: [34, 34], iconAnchor: [17, 17] }) }).addTo(MAPA);
+      L.marker(a, { icon: L.divIcon({ className: "rs-pin-signo", html: SIGNO[x.tipo] || SIGNO.aviso, iconSize: [52, 52], iconAnchor: [26, 46] }) }).addTo(MAPA);
       acotar = L.latLngBounds([a, a]);
     }
     MAPA.fitBounds(acotar, { padding: [40, 40], maxZoom: 14 });
