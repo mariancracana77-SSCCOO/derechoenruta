@@ -3040,13 +3040,13 @@ body.ar .ar-inc .ar-barras i.ar-sin { height: 40px; border-radius: 6px; border: 
 .mc-pchip .mc-band { width: 1.9em; height: 1.28em; border-radius: 3px; margin-right: 10px; }
 .mc-fest-fuera .mc-band { width: 1.7em; height: 1.15em; margin-right: 10px; align-self: center; }
 
-/* 12/12/2026 (el padre, petición 84: «pon el verde de Mis incentivos en las barras cuando hay ganancias»): las barras de los días con importe en verde, como la cifra;
-   los días libres y los vacíos no cambian. Solo color. */
-body.ar .ar-inc .ar-barras i:not(.ar-sin) { background: #2c9a5b; }
-body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin) { background: #14703a; box-shadow: 0 0 0 2px rgba(20, 112, 58, .25); }
-:root[data-theme="dark"] body.ar .ar-inc .ar-barras i:not(.ar-sin) { background: #2f8f5a; box-shadow: none; }
-:root[data-theme="dark"] body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin) { background: var(--luz-verde); box-shadow: 0 0 14px rgba(80, 220, 140, .45); }
+/* 12/12/2026 (el padre, petición 84, segunda vuelta: el verde fuerte le parece «chillón»): las barras de los días con ganancias llevan el verde SUAVE con ondas del botón del euro
+   (billete-onda.svg), en claro y en oscuro; hoy, un poco más marcado. Los días libres y vacíos no cambian. Solo color. */
+body.ar .ar-inc .ar-barras i:not(.ar-sin),
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras i:not(.ar-sin) { background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #cfe6b8); border: 2px solid #5f8f3e; border-bottom: 0; box-shadow: none; }
+body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin) { background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #dcecc8, #b6d896); border-color: #3f6e27; box-shadow: 0 0 0 2px rgba(95, 143, 62, .35); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i:not(.ar-sin) { background: #2f8f5a; box-shadow: none; }
-  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin) { background: var(--luz-verde); box-shadow: 0 0 14px rgba(80, 220, 140, .45); }
+  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i:not(.ar-sin) { background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #cfe6b8); border: 2px solid #5f8f3e; border-bottom: 0; box-shadow: none; }
+  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin) { background: url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #dcecc8, #b6d896); border-color: #3f6e27; box-shadow: 0 0 0 2px rgba(95, 143, 62, .35); }
 }
