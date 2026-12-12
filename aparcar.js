@@ -550,7 +550,7 @@
       <small class="apc-corte-fuente">${cuando ? esc(cuando) + " · " : ""}Fuente: ${esc(FUENTE_CORTE[x.fuente] || x.fuente)}</small></li>`;
   }
   function cortesHTML() {
-    const nota = `<p class="apc-nota">Datos oficiales de la DGT, el Servei Català de Trànsit y las autopistas de Alemania, renovados cada 15 minutos. De Francia, Italia y otros países todavía no.</p>`;
+    const nota = `<p class="apc-nota">Datos oficiales de la DGT, el Servei Català de Trànsit, las autopistas de Alemania y las carreteras nacionales de Francia sin peaje (Bison Futé), renovados cada 15 minutos. De las autopistas de peaje de Francia, de Italia y de otros países todavía no.</p>`;
     if (CORTES == null) return `<section class="apc-cortes-sec apc-sec" id="apc-sec-cortes"><h2>Cortes y avisos en tu ruta</h2><p class="msg err">No se han podido consultar los cortes. Comprueba que tienes internet.</p></section>`;
     const graves = CORTES.filter(x => GRAVE.includes(x.tipo)), otros = CORTES.filter(x => !GRAVE.includes(x.tipo));
     return `<section class="apc-cortes-sec apc-sec" id="apc-sec-cortes" aria-labelledby="apc-cortes-tit"><h2 id="apc-cortes-tit">Cortes y avisos en tu ruta</h2>

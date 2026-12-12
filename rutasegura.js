@@ -179,7 +179,7 @@
     const graves = AV.lista.filter((x) => GRAVE.includes(x.tipo)), otros = AV.lista.filter((x) => !GRAVE.includes(x.tipo));
     c.innerHTML = `${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
       ${otros.length ? `<details class="rs-mas"><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
-      <p class="rs-pie">${esc(T("Datos oficiales de la DGT, el Servei Català de Trànsit y las autopistas de Alemania, renovados cada 15 minutos. De Francia, Italia y otros países todavía no."))}
+      <p class="rs-pie">${esc(T("Datos oficiales de la DGT, el Servei Català de Trànsit, las autopistas de Alemania y las carreteras nacionales de Francia sin peaje (Bison Futé), renovados cada 15 minutos. De las autopistas de peaje de Francia, de Italia y de otros países todavía no."))}
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
   }
 

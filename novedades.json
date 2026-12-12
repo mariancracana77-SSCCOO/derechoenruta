@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "392",
+   "fecha": "2026-12-13",
+   "titulo": "Ruta segura con Francia y en tu idioma",
+   "cambios": [
+    {
+     "que": "Los accidentes, cortes y obras de las carreteras nacionales de Francia (sin peaje) ya salen en Ruta segura y en Aparcamientos en mi ruta, y se renuevan cada 15 minutos. Las autopistas de peaje francesas todavía no. Además, Ruta segura sale traducida al inglés, alemán, portugués, rumano y serbio.",
+     "ver": "rutasegura"
+    }
+   ]
+  },
+  {
    "v": "391",
    "fecha": "2026-12-12",
    "titulo": "Ruta segura: tiempo, avisos y cámaras en tu ruta",
