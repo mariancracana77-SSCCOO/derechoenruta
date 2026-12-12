@@ -3080,3 +3080,8 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 #v-rutasegura .rojo { border-color: #c8102e; } #v-rutasegura .rojo .rs-semaf { background: #d9263f; }
 #v-rutasegura .rs-nivel { font-weight: 800; }
 #v-rutasegura .rs-pie { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }
+#v-rutasegura .rs-avisos { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+#v-rutasegura .rs-aviso { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
+#v-rutasegura .rs-aviso.grave { border-color: #c8102e; }
+#v-rutasegura .rs-mas { margin: 8px 0; }
+#v-rutasegura .rs-mas > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }

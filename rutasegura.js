@@ -5,7 +5,8 @@
 //   la ruta, con la posición redondeada a 0,1° (unos 10 km), sin guardar nada. Sin internet o con un dato que no se entiende: «sin dato», nunca un tiempo inventado.
 // - Hora de paso = hora de salida + minutos de conducción hasta ese punto (los de la ruta); NO cuenta las pausas ni los descansos: es una hora aproximada.
 // - Semáforo con reglas fijas y sencillas (abajo, UMBRALES): es orientativo y no sustituye a los avisos oficiales.
-// - Avisos de accidentes/obras y cámaras: «próximamente» (necesitan permitir dominios de la DGT / Bison Futé: zona protegida). No se enseña ningún dato de ejemplo.
+// - Avisos de accidentes y obras: los MISMOS datos oficiales que ya usa «Aparcamientos en mi ruta» (tabla «cortes» del servidor: DGT, Servei Català de Trànsit y las autopistas de
+//   Alemania, renovados cada 15 min; Francia, Italia y otros países todavía no). Solo los que están EN la carretera de la ruta. Cámaras: «próximamente». Nunca datos de ejemplo.
 // Sin nada en línea (CSP), textos con esc(). Cuentas sin pantalla en «RutaSeguraCuentas» (las prueba pruebas/ruta-segura.cjs).
 (function () {
   "use strict";
@@ -61,10 +62,26 @@
     return rojo.length ? { n: 2, motivos: rojo.concat(naranja) } : naranja.length ? { n: 1, motivos: naranja } : { n: 0, motivos: [] };
   }
   const peor = (niveles) => { const v = niveles.filter((n) => n >= 0); return v.length ? Math.max(...v) : -1; };
-  window.RutaSeguraCuentas = { elegirPuntos, horaMasCercana, nivel, peor, UMBRALES };
+  // Distancia (km) de un punto a la ruta (lista de [lat, lon, …]); como en «Aparcamientos en mi ruta»
+  function distRuta(lat, lon, fina) {
+    const k = Math.cos(lat * Math.PI / 180) * 111.32, m = 110.54; let mejor = 1e9;
+    for (let i = 0; i < fina.length - 1; i++) {
+      const [a1, o1] = fina[i], [a2, o2] = fina[i + 1];
+      if (Math.min(a1, a2) > lat + 0.02 || Math.max(a1, a2) < lat - 0.02 || Math.min(o1, o2) > lon + 0.03 || Math.max(o1, o2) < lon - 0.03) continue;
+      const dx = (o2 - o1) * k, dy = (a2 - a1) * m, px = (lon - o1) * k, py = (lat - a1) * m, l2 = dx * dx + dy * dy;
+      const t = l2 ? Math.max(0, Math.min(1, (px * dx + py * dy) / l2)) : 0, d = Math.hypot(px - t * dx, py - t * dy);
+      if (d < mejor) mejor = d;
+    }
+    return mejor;
+  }
+  const GRAVE = ["cortada", "sentido", "accidente", "restriccion"], ROJO_AV = ["cortada", "sentido"];
+  const TIPO_AV = { cortada: "Carretera cortada", sentido: "Un sentido cortado", accidente: "Accidente", restriccion: "Restricción para camiones", carril: "Carril cortado", obstaculo: "Obstáculo en la vía", retencion: "Retención", obras: "Obras", aviso: "Aviso" };
+  // Nivel de los avisos: cortada o un sentido cortado = rojo; accidente o restricción = naranja; el resto, solo se enseña (0)
+  const nivelAvisos = (lista) => (lista || []).some((x) => ROJO_AV.includes(x.tipo)) ? 2 : (lista || []).some((x) => GRAVE.includes(x.tipo)) ? 1 : 0;
+  window.RutaSeguraCuentas = { elegirPuntos, horaMasCercana, nivel, peor, distRuta, nivelAvisos, UMBRALES };
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "";
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = ""; // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; } catch (_) { return null; } };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
@@ -83,6 +100,47 @@
     return r;
   }
 
+  async function cargaAvisos() {
+    const u = leeRuta(); if (!u) return;
+    const r = u.r, clave = (u.t || "") + "|" + r.puntos.length;
+    if (AV !== undefined && AV_CLAVE === clave) return;
+    AV_CLAVE = clave; AV = undefined; pinta();
+    try {
+      const pts = r.puntos, fina = r.fina || pts.map((q) => [q[0], q[1]]);
+      const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
+      const { data, error } = await window.sb.from("cortes").select("id,pais,fuente,tipo,via,lat,lon,lat2,lon2,texto,inicio,fin,actualizado")
+        .gte("lat", c[0] - 0.05).lte("lat", c[1] + 0.05).gte("lon", c[2] - 0.07).lte("lon", c[3] + 0.07).limit(5000);
+      if (error) throw error;
+      const lista = []; let ult = 0;
+      for (const x of data || []) {
+        if (x.fin && Date.parse(x.fin) < Date.now()) continue;
+        const d1 = distRuta(x.lat, x.lon, fina), d2 = x.lat2 != null ? distRuta(x.lat2, x.lon2, fina) : null;
+        if (!(d1 <= 0.08 || (d2 != null && d1 <= 0.15 && d2 <= 0.15))) continue; // en la carretera de la ruta, no en una que la cruza
+        let mejor = 1e9, idx = 0;
+        pts.forEach((q, i) => { const d = Math.hypot(q[0] - x.lat, (q[1] - x.lon) * Math.cos(x.lat * Math.PI / 180)); if (d < mejor) { mejor = d; idx = i; } });
+        lista.push({ ...x, kmRuta: Number(pts[idx][2]) || 0, minRuta: Number(pts[idx][3]) || 0 });
+        ult = Math.max(ult, Date.parse(x.actualizado) || 0);
+      }
+      lista.sort((a, b) => a.kmRuta - b.kmRuta);
+      AV = { lista, ult: ult || null, consultado: Date.now() };
+    } catch (_) { AV = null; }
+    pinta();
+  }
+  const avisoHTML = (x) => `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}"><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
+    <span>${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${x.texto ? " · " + esc(x.texto) : ""}</span>
+    ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}</li>`;
+  function pintaAvisos() {
+    const c = $("rs-avisos-res"); if (!c) return;
+    if (!leeRuta()) { c.innerHTML = ""; return; }
+    if (AV === undefined) { c.innerHTML = `<p>${esc(T("Mirando los avisos…"))}</p>`; return; }
+    if (AV === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar los avisos. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
+    const graves = AV.lista.filter((x) => GRAVE.includes(x.tipo)), otros = AV.lista.filter((x) => !GRAVE.includes(x.tipo));
+    c.innerHTML = `${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
+      ${otros.length ? `<details class="rs-mas"><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
+      <p class="rs-pie">${esc(T("Datos oficiales de la DGT, el Servei Català de Trànsit y las autopistas de Alemania, renovados cada 15 minutos. De Francia, Italia y otros países todavía no."))}
+      ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
+  }
+
   async function consulta() {
     const r = leeRuta()?.r; if (!r || CARGANDO) return;
     const salida = new Date($("rs-salida").value).getTime();
@@ -91,6 +149,7 @@
     if (pts.length < 2) { MSG = T("No se ha podido elegir puntos de la ruta."); pinta(); return; }
     CARGANDO = true; MSG = T("Mirando el tiempo…"); RES = null; pinta();
     try {
+      await cargaAvisos(); // los avisos de la ruta también cuentan en el semáforo de arriba
       const la = pts.map((p) => Math.round(p.lat * 10) / 10), lo = pts.map((p) => Math.round(p.lon * 10) / 10); // redondeada; no se guarda
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
       const q = `${URL}?latitude=${la.join(",")}&longitude=${lo.join(",")}&hourly=temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,visibility&timeformat=unixtime&forecast_days=5&wind_speed_unit=kmh`;
@@ -125,9 +184,10 @@
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
     $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-camaras").hidden = TAB !== "camaras";
     $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;
+    pintaAvisos();
     const out = $("rs-res");
     if (!RES) { out.innerHTML = ""; return; }
-    const todos = RES.filas.map((f) => f.v.n), g = peor(todos);
+    const todos = RES.filas.map((f) => f.v.n).concat(AV && AV.lista ? [nivelAvisos(AV.lista)] : []), g = peor(todos);
     out.innerHTML = `<div class="rs-global ${g < 0 ? "sin" : CLS[g]}" role="status"><span class="rs-semaf"></span><div><b>${esc(g < 0 ? T("No hay datos para esa hora") : T("Tu ruta: {nivel}", { nivel: T(NOM[g]) }))}</b>
         <span>${esc(g === 0 ? T("Sin avisos de tiempo en los puntos mirados.") : g < 0 ? "" : T("Mira los puntos de abajo."))}</span></div></div>
       <ol class="rs-puntos">${RES.filas.map((f, i) => fila(f, i, RES.filas.length, RES)).join("")}</ol>
@@ -137,7 +197,7 @@
   function inicia() {
     if (!$("v-rutasegura")) return;
     $("rs-ver").addEventListener("click", consulta);
-    $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); } });
+    $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); } });
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
     addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; pinta(); } });
     pinta();

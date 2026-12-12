@@ -2,7 +2,11 @@
 //   BASE=http://localhost:8806/ NODE_PATH=$(npm root -g) node pruebas/ruta-segura.cjs [carpeta capturas]
 process.env.TZ = "Europe/Madrid";
 const { chromium } = require("playwright"), fs = require("fs");
-const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = process.env.BASE || "http://localhost:8806/", OUT = process.argv[2] || "/tmp";
+let MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = process.env.BASE || "http://localhost:8806/", OUT = process.argv[2] || "/tmp";
+MOCK = MOCK.replace("cortes: [", `cortes: [
+      { id: "t:1", pais: "ES", fuente: "dgt", tipo: "accidente", via: "AP-7", lat: 42.34, lon: 2.86, lat2: null, lon2: null, rumbo: null, texto: "km 40 · Figueres", inicio: null, fin: null, actualizado: new Date(Date.now() - 600000).toISOString() },
+      { id: "t:2", pais: "ES", fuente: "dgt", tipo: "obras", via: "AP-7", lat: 43.0, lon: 3.2333, lat2: null, lon2: null, rumbo: null, texto: "carril derecho", inicio: null, fin: null, actualizado: new Date(Date.now() - 600000).toISOString() },
+      { id: "t:3", pais: "ES", fuente: "dgt", tipo: "cortada", via: "GI-555", lat: 42.30, lon: 2.95, lat2: null, lon2: null, rumbo: null, texto: "otra carretera: no debe salir", inicio: null, fin: null, actualizado: new Date().toISOString() },`);
 let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m); if (!c) mal++; };
 const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [44.5, 4.7, 300, 240], [45.76, 4.83, 420, 330]];
 (async () => {
@@ -35,11 +39,17 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(q.get("latitude").split(",").every(x => /^-?\d+(\.\d)?$/.test(x)), tema + ": posiciones redondeadas a 0,1° (" + q.get("latitude") + ")");
     ok(await p.locator(".rs-punto").count() === 4, tema + ": 4 puntos (" + await p.locator(".rs-punto").count() + ")");
     ok(await p.locator(".rs-punto.naranja").count() === 3 || await p.locator(".rs-punto.naranja").count() >= 2, tema + ": naranja donde toca");
-    ok(await p.locator(".rs-global.naranja").count() === 1, tema + ": el global es el peor punto (naranja)");
-    ok(/Open-Meteo/.test(await p.locator(".rs-pie").innerText()) && /Consultado/.test(await p.locator(".rs-pie").innerText()), tema + ": cita la fuente y la hora del dato");
+    ok(await p.locator(".rs-global.naranja").count() === 1, tema + ": el global es el peor entre puntos y avisos (naranja)");
+    ok(/Open-Meteo/.test(await p.locator("#rs-res .rs-pie").innerText()) && /Consultado/.test(await p.locator("#rs-res .rs-pie").innerText()), tema + ": cita la fuente y la hora del dato");
     await p.locator("#v-rutasegura").scrollIntoViewIfNeeded(); await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-" + tema + ".png" });
-    await p.click("[data-rs-tab=avisos]"); await p.waitForTimeout(200);
-    ok(/Próximamente/.test(await p.locator("#rs-avisos").innerText()) && !/accidente en|obras en/i.test(await p.locator("#rs-avisos").innerText().then(t => t.replace(/Accidentes y obras|accidentes ni obras/gi, ""))), tema + ": Avisos dice «Próximamente» y no enseña datos de ejemplo");
+    await p.click("[data-rs-tab=avisos]"); await p.waitForTimeout(800);
+    const tx = await p.locator("#rs-avisos").innerText();
+    ok(/Accidente/.test(tx) && /AP-7/.test(tx) && /Figueres/.test(tx), tema + ": Avisos enseña el accidente que está en la ruta");
+    ok(!/no debe salir/.test(tx), tema + ": no enseña lo que está en otra carretera");
+    ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales de la DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
+    await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
+    await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(200);
+    ok(/Próximamente/.test(await p.locator("#rs-camaras").innerText()), tema + ": Cámaras dice «Próximamente»");
     // sin internet
     await ctx.route("https://api.open-meteo.com/**", r => r.abort());
     await p.click("[data-rs-tab=tiempo]"); await p.click("#rs-ver"); await p.waitForTimeout(1200);
