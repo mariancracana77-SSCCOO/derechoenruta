@@ -3151,3 +3151,8 @@ body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 #v-rutasegura .rs-aviso-b .rs-signo svg { width: 100%; height: 100%; display: block; }
 @media (prefers-reduced-motion: no-preference) { #v-rutasegura .rs-aviso-b:active .rs-signo { transform: scale(1.12) rotate(-4deg); } }
 .rs-pin-signo svg { width: 52px; height: 52px; display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
+#v-rutasegura .rs-sindatos { display: grid; gap: 4px; margin: 0 0 12px; padding: 12px; border-radius: 12px; border: 2px solid #8a6d00; background: #fff4c2; color: #3a2e00; }
+:root[data-theme="dark"] #v-rutasegura .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-rutasegura .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; } }
+#v-rutasegura .rs-sindatos b { font-size: 1.05rem; }
+#v-rutasegura .rs-global.sin { border-color: #6b7078; } #v-rutasegura .rs-global.sin .rs-semaf { background: #9aa5b1; }

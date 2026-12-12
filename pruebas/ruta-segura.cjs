@@ -50,6 +50,11 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.locator(".rs-global.naranja").count() === 1, tema + ": el global es el peor entre puntos y avisos (naranja)");
     ok(/Open-Meteo/.test(await p.locator("#rs-res .rs-pie").innerText()) && /Consultado/.test(await p.locator("#rs-res .rs-pie").innerText()), tema + ": cita la fuente y la hora del dato");
     await p.locator("#v-rutasegura").scrollIntoViewIfNeeded(); await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-" + tema + ".png" });
+    // cobertura: la ruta pasa por Francia → aviso de «faltan datos» en Avisos y en Tiempo, y nunca verde
+    await p.click("[data-rs-tab=avisos]"); await p.waitForTimeout(500);
+    ok(/Faltan datos en parte de tu ruta/.test(await p.locator("#rs-avisos").innerText()) && /autopistas de peaje francesas no hay datos/.test(await p.locator("#rs-avisos").innerText()), tema + ": en Avisos, ruta por Francia: dice que faltan datos de las autopistas de peaje");
+    await p.click("[data-rs-tab=tiempo]");
+    ok(/Faltan datos en parte de tu ruta/.test(await p.locator("#rs-res").innerText()), tema + ": en Tiempo también lo dice");
     // avisos al móvil
     ok(/Avisarme durante el viaje/.test(await p.locator("#rs-res").innerText()) && /campana/.test(await p.locator("#rs-res").innerText()), tema + ": sin avisos activados en el móvil, dice cómo activarlos");
     await p.evaluate(() => { suscrito = true; }); await p.click("#rs-ver"); await p.waitForTimeout(1500);

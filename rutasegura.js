@@ -186,6 +186,25 @@
     aviso: TRI('<path d="M28 20 v13" stroke="#15191e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="40" r="3" fill="#15191e"/>'),
   };
   const COLOR_AV = { obras: "#e8a317", accidente: "#d6001c", obstaculo: "#e8650a", retencion: "#c9a400", carril: "#1e6fb8", cortada: "#d6001c", sentido: "#d6001c", restriccion: "#7a3fb0", aviso: "#5e646c" };
+  // ---------- Cobertura de los avisos: por dónde pasa la ruta y de dónde NO hay datos (nunca decir «todo despejado» donde no se mira) ----------
+  // Hay avisos de: España (DGT y Servei Català de Trànsit; el País Vasco no), Alemania y las carreteras nacionales de Francia SIN peaje. Las autopistas de peaje de Francia y los demás países, no.
+  const enFrancia = (la, lo) => lo >= -5.2 && lo <= 9.6 && la <= 51.2 && la >= (lo < -0.8 ? 43.35 : lo < 1.7 ? 42.85 : 42.45);
+  function cobertura(r) {
+    const pts = (r && (r.fina || r.puntos)) || [], paso = Math.max(1, Math.floor(pts.length / 80)); let fr = 0, otro = 0, n = 0;
+    for (let i = 0; i < pts.length; i += paso) {
+      const la = pts[i][0], lo = pts[i][1]; n++;
+      if (enFrancia(la, lo)) fr++;
+      else if (la >= 47.2 && la <= 55.1 && lo >= 5.8 && lo <= 15.1) continue; // Alemania
+      else if (la >= 35.9 && la <= 43.9 && lo >= -9.4 && lo <= 4.4 && !(lo < -6.1 && la >= 36.9 && la <= 42.2)) continue; // España
+      else otro++;
+    }
+    const min = Math.max(2, Math.round(n * 0.04));
+    return { fr: fr >= min, otro: otro >= min, incompleto: fr >= min || otro >= min };
+  }
+  function avisoCobertura(cb) {
+    if (!cb.incompleto) return "";
+    return `<div class="rs-sindatos" role="note"><b>${esc(T("Faltan datos en parte de tu ruta"))}</b>${cb.fr ? `<span>${esc(T("Francia: solo hay avisos de las carreteras nacionales sin peaje. De las autopistas de peaje francesas no hay datos."))}</span>` : ""}${cb.otro ? `<span>${esc(T("En otros países de tu ruta todavía no hay avisos de tráfico."))}</span>` : ""}<span>${esc(T("Que no salga ningún aviso NO significa que no haya problemas."))}</span></div>`;
+  }
   // Un aviso se toca y enseña en un mapa el TRAMO afectado, de dónde a dónde (el padre, 13/12/2026: «cuando toque, que me enseñe en el mapa de dónde a dónde está el problema»)
   const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
   const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
@@ -250,7 +269,8 @@
     if (AV === undefined) { c.innerHTML = `<p>${esc(T("Mirando los avisos…"))}</p>`; return; }
     if (AV === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar los avisos. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
     const graves = AV.lista.filter((x) => GRAVE.includes(x.tipo)), otros = AV.lista.filter((x) => !GRAVE.includes(x.tipo));
-    c.innerHTML = `${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
+    const cb = cobertura(leeRuta()?.r);
+    c.innerHTML = `${avisoCobertura(cb)}${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(cb.incompleto ? T("En los datos que tengo no hay carreteras cortadas ni accidentes en tu ruta.") : T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
       ${otros.length ? `<details class="rs-mas"><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
       <p class="rs-pie">${esc(T("Datos oficiales de la DGT, el Servei Català de Trànsit, las autopistas de Alemania y las carreteras nacionales de Francia sin peaje (Bison Futé), renovados cada 15 minutos. De las autopistas de peaje de Francia, de Italia y de otros países todavía no."))}
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
@@ -342,8 +362,9 @@
     const out = $("rs-res");
     if (!RES) { out.innerHTML = ""; return; }
     const todos = RES.filas.map((f) => f.v.n).concat(AV && AV.lista ? [nivelAvisos(AV.lista)] : []), g = peor(todos);
-    out.innerHTML = `<div class="rs-global ${g < 0 ? "sin" : CLS[g]}" role="status"><span class="rs-semaf"></span><div><b>${esc(g < 0 ? T("No hay datos para esa hora") : T("Tu ruta: {nivel}", { nivel: T(NOM[g]) }))}</b>
-        <span>${esc(g === 0 ? T("Sin avisos de tiempo en los puntos mirados.") : g < 0 ? "" : T("Mira los puntos de abajo."))}</span></div></div>
+    const cbT = cobertura(leeRuta()?.r), gris = g === 0 && cbT.incompleto; // con datos incompletos nunca sale verde
+    out.innerHTML = `${avisoCobertura(cbT)}<div class="rs-global ${g < 0 || gris ? "sin" : CLS[g]}" role="status"><span class="rs-semaf"></span><div><b>${esc(g < 0 ? T("No hay datos para esa hora") : gris ? T("Tu ruta: sin datos completos") : T("Tu ruta: {nivel}", { nivel: T(NOM[g]) }))}</b>
+        <span>${esc(gris ? T("El tiempo no avisa de nada, pero faltan avisos de tráfico de parte de tu ruta.") : g === 0 ? T("Sin avisos de tiempo en los puntos mirados.") : g < 0 ? "" : T("Mira los puntos de abajo."))}</span></div></div>
       <ol class="rs-puntos">${RES.filas.map((f, i) => fila(f, i, RES.filas.length, RES)).join("")}</ol>
       <p class="rs-pie">${esc(T("Datos del tiempo: Open-Meteo.com (CC BY 4.0). Consultado a las {h}. Hora de salida {s}.", { h: hhmm(RES.consultado), s: diaHora(RES.salida) }))}</p>
       ${pushHTML()}`;
