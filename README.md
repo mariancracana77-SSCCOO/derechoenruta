@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 390
+- Registro de actividades, «Apuntar algo a mano»: se puede apuntar un descanso que empezó ayer (o antes) y dejarlo abierto (el padre, 12/12/2026; Lorena: «publica los descansos abiertos»). Las etiquetas dicen «Día y hora de inicio / de fin» y, con «Descanso», sale la casilla «Sigue en marcha: no pongo el fin»: solo se apunta el inicio y el descanso queda en marcha hasta que se pulse otra actividad. Solo si no hay nada apuntado después de esa hora y no hay ya un descanso en marcha; el tope de 24 h de lo cerrado sigue igual. Traducido (en, de, pt, ro, sr). No toca lo ya apuntado ni los cálculos.
+
 ## Versión 389
 - Mi calendario, cuadrícula del mes: los días con fiesta de otro país se ven mejor (el padre, 12/12/2026, seguimiento de D-082: «dale algún color para que se vea mejor»; Lorena eligió la propuesta C: «cuando acabes súbelo»). Fondo suave, banderitas de los países en la esquina del día y una franja de color abajo, en claro y oscuro. La lista de países y el detalle del día no cambian. Solo aspecto.
 
