@@ -3064,3 +3064,19 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 #rg-mano [hidden] { display: none !important; }
 #rg-mano .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
 #rg-mano .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }
+
+/* 12/12/2026 (Ruta segura, borrador): semáforo del tiempo en los puntos de la ruta */
+#v-rutasegura .rs-caja { margin-bottom: 12px; }
+#v-rutasegura .rs-trayecto { display: grid; gap: 2px; margin: 0 0 10px; }
+#v-rutasegura .rs-trayecto span { color: var(--suave); }
+#v-rutasegura .rs-tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
+#v-rutasegura .rs-puntos { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+#v-rutasegura .rs-punto, #v-rutasegura .rs-global { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
+#v-rutasegura .rs-global { align-items: center; margin-top: 12px; font-size: 1.1rem; }
+#v-rutasegura .rs-punto > div, #v-rutasegura .rs-global > div { display: grid; gap: 2px; }
+#v-rutasegura .rs-semaf { width: 30px; height: 30px; border-radius: 50%; background: #9aa5b1; border: 3px solid rgba(0, 0, 0, .25); }
+#v-rutasegura .verde { border-color: #2f8f55; } #v-rutasegura .verde .rs-semaf { background: #2f9e5b; }
+#v-rutasegura .naranja { border-color: #d98200; } #v-rutasegura .naranja .rs-semaf { background: #f09a1a; }
+#v-rutasegura .rojo { border-color: #c8102e; } #v-rutasegura .rojo .rs-semaf { background: #d9263f; }
+#v-rutasegura .rs-nivel { font-weight: 800; }
+#v-rutasegura .rs-pie { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }

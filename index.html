@@ -1976,6 +1976,34 @@
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Los avisos rojos y los testigos del cuadro son los del manual DAF (XF, XG, XG+ y CF), con la página donde salen. El dibujo puede cambiar algo según el año y el equipamiento: ante la duda, mira el manual de tu camión o llama al taller. Si se enciende uno rojo o la luz STOP, para en cuanto puedas hacerlo con seguridad.</span></p>
   </section>
 
+  <!-- RUTA SEGURA (Zona Conductores > Utilidades en ruta; petición del padre, 12/12/2026): BORRADOR. Lee la última ruta de «Aparcamientos en mi ruta» y enseña el tiempo previsto a la hora de paso en 3-4 puntos (Open-Meteo) con un semáforo orientativo. Avisos y cámaras: próximamente (zona protegida). -->
+  <section class="vista zc-herr" id="v-rutasegura">
+    <h1 class="titulo-vista">Ruta segura</h1>
+    <p class="intro-vista">El tiempo previsto en tu ruta, a la hora a la que pasarás por cada punto.</p>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Información orientativa. No sustituye a los avisos oficiales ni a lo que veas en la carretera. La hora de paso no cuenta tus pausas ni descansos.</span></p>
+    <div class="panel zc-caja rs-caja"><div id="rs-ruta"></div></div>
+    <div class="rs-tabs" role="tablist" aria-label="Ruta segura">
+      <button type="button" class="filtro activo" role="tab" data-rs-tab="tiempo" aria-selected="true">Tiempo</button>
+      <button type="button" class="filtro" role="tab" data-rs-tab="avisos" aria-selected="false">Avisos</button>
+      <button type="button" class="filtro" role="tab" data-rs-tab="camaras" aria-selected="false">Cámaras</button>
+    </div>
+    <div id="rs-tiempo" class="panel zc-caja rs-caja">
+      <div id="rs-formu"><label for="rs-salida">Día y hora de salida</label><input id="rs-salida" type="datetime-local">
+        <div class="botones"><button type="button" class="btn" id="rs-ver">Ver el tiempo en mi ruta</button></div></div>
+      <p class="msg" id="rs-msg" role="status" aria-live="polite"></p>
+      <div id="rs-res"></div>
+    </div>
+    <div id="rs-avisos" class="panel zc-caja rs-caja" hidden>
+      <h2>Accidentes y obras</h2>
+      <p><b>Próximamente.</b> Todavía no hay avisos reales de accidentes ni obras: no te enseño nada de ejemplo como si fuera de verdad.</p>
+      <p class="zc-pista">Para España y Francia hay datos oficiales (DGT y Bison Futé), pero para usarlos hay que habilitarlos en la aplicación y lo decide Lorena.</p>
+    </div>
+    <div id="rs-camaras" class="panel zc-caja rs-caja" hidden>
+      <h2>Cámaras de carretera</h2>
+      <p><b>Próximamente.</b> Todavía no hay cámaras reales.</p>
+    </div>
+  </section>
+
   <!-- GÁLIBOS Y TÚNELES (Zona Conductores > Utilidades en ruta, petición n.º 66, v199): lo primero, la información de cada túnel (galibos-datos.js); «¿Puedo pasar con mi carga?» con el código de túnel ADR y, plegado, la altura del camión; guarda {codigo, cisterna, mucho, alto} en «ccoo-galibos» (galibos.js) -->
   <section class="vista zc-herr" id="v-galibos">
     <h1 class="titulo-vista">Gálibos y túneles</h1>
@@ -2195,6 +2223,7 @@
 <script src="muelles.js?v=390"></script>
 <script src="misdocs.js?v=390"></script>
 <script src="ferry.js?v=390"></script>
+<script src="rutasegura.js?v=390"></script>
 <script src="testigos-iconos.js?v=390"></script>
 <script src="testigos.js?v=390"></script>
 <script src="galibos-datos.js?v=390"></script>

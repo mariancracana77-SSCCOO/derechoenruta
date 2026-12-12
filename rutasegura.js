@@ -1,0 +1,146 @@
+// Ruta segura (Zona Conductores > Utilidades en ruta). Petición del padre (12/12/2026, vía Lorena): elegir una ruta, un semáforo verde/naranja/rojo y el
+// tiempo previsto A LA HORA DE PASO por cada punto. BORRADOR de la parte REAL y segura: solo la pestaña «Tiempo».
+// - La ruta es la ÚLTIMA que calculó «Aparcamientos en mi ruta» (clave «ccoo-aparcar-ruta»): aquí solo se LEE, no se cambia ni se guarda nada.
+// - Tiempo: Open-Meteo (gratis, sin clave, datos CC BY 4.0; la CSP ya lo permite por la cabina del tiempo). Se pide UNA vez por consulta y para 4 puntos de
+//   la ruta, con la posición redondeada a 0,1° (unos 10 km), sin guardar nada. Sin internet o con un dato que no se entiende: «sin dato», nunca un tiempo inventado.
+// - Hora de paso = hora de salida + minutos de conducción hasta ese punto (los de la ruta); NO cuenta las pausas ni los descansos: es una hora aproximada.
+// - Semáforo con reglas fijas y sencillas (abajo, UMBRALES): es orientativo y no sustituye a los avisos oficiales.
+// - Avisos de accidentes/obras y cámaras: «próximamente» (necesitan permitir dominios de la DGT / Bison Futé: zona protegida). No se enseña ningún dato de ejemplo.
+// Sin nada en línea (CSP), textos con esc(). Cuentas sin pantalla en «RutaSeguraCuentas» (las prueba pruebas/ruta-segura.cjs).
+(function () {
+  "use strict";
+  const URL = "https://api.open-meteo.com/v1/forecast", CLAVE_RUTA = "ccoo-aparcar-ruta";
+  const UMBRALES = { rachaRoja: 80, rachaNaranja: 60, lluviaNaranja: 2.5, lluviaRoja: 8, hielo: 1, nieblaVis: 1000, ciegoVis: 200 };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const Z = typeof ZonaIdioma === "function" ? ZonaIdioma("rutasegura", "v-rutasegura", () => pinta()) : { T: (x, v) => (v ? String(x).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : x) };
+  const T = Z.T;
+  const hhmm = (ms) => new Date(ms).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  const diaHora = (ms) => new Date(ms).toLocaleString("es-ES", { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+
+  // ---------- Cuentas (sin pantalla) ----------
+  // Los puntos: salida, ~1/3, ~2/3 y llegada, por minutos de conducción (si la ruta es corta, menos). pts = [[lat, lon, km, min], …]
+  function elegirPuntos(pts, total) {
+    if (!Array.isArray(pts) || pts.length < 2) return [];
+    const fin = Number(total) > 0 ? Number(total) : Number(pts[pts.length - 1][3]) || 0;
+    const objetivos = fin < 90 ? [0, 1] : fin < 240 ? [0, .5, 1] : [0, 1 / 3, 2 / 3, 1];
+    const res = [];
+    for (const f of objetivos) {
+      const m = fin * f; let mejor = 0, dm = Infinity;
+      pts.forEach((p, i) => { const d = Math.abs((Number(p[3]) || 0) - m); if (d < dm) { dm = d; mejor = i; } });
+      const p = pts[mejor];
+      if (!res.some((x) => x.i === mejor)) res.push({ i: mejor, lat: Number(p[0]), lon: Number(p[1]), km: Number(p[2]) || 0, min: Number(p[3]) || 0 });
+    }
+    return res.filter((x) => Number.isFinite(x.lat) && Number.isFinite(x.lon));
+  }
+  // El valor de la hora más cercana a la de paso (a 90 min o menos); si no hay, null (sin dato).
+  function horaMasCercana(tiempos, ms) {
+    if (!Array.isArray(tiempos)) return -1;
+    let mejor = -1, dm = Infinity;
+    tiempos.forEach((t, i) => { const d = Math.abs(Number(t) * 1000 - ms); if (d < dm) { dm = d; mejor = i; } });
+    return dm <= 90 * 60000 ? mejor : -1;
+  }
+  // nivel: 0 verde, 1 naranja, 2 rojo, -1 sin dato. h: { temp, lluvia, nieve, codigo, viento, racha, vis }
+  function nivel(h) {
+    if (!h) return { n: -1, motivos: [] };
+    const num = (x) => (x == null || x === "" ? NaN : Number(x));
+    const temp = num(h.temp), lluvia = num(h.lluvia), nieve = num(h.nieve), cod = num(h.codigo), racha = num(h.racha), vis = num(h.vis);
+    const rojo = [], naranja = [];
+    if ([95, 96, 99].includes(cod)) rojo.push("Tormenta");
+    if (nieve > 0 || [71, 73, 75, 77, 85, 86].includes(cod)) rojo.push("Nieve");
+    if ([56, 57, 66, 67].includes(cod)) rojo.push("Lluvia helada");
+    if (racha >= UMBRALES.rachaRoja) rojo.push("Rachas de viento muy fuertes");
+    if (lluvia >= UMBRALES.lluviaRoja) rojo.push("Lluvia muy fuerte");
+    if (vis < UMBRALES.ciegoVis) rojo.push("Casi sin visibilidad");
+    if (racha >= UMBRALES.rachaNaranja && racha < UMBRALES.rachaRoja) naranja.push("Rachas de viento fuertes");
+    if (lluvia >= UMBRALES.lluviaNaranja && lluvia < UMBRALES.lluviaRoja) naranja.push("Lluvia fuerte");
+    if (temp <= UMBRALES.hielo && !rojo.includes("Nieve")) naranja.push("Posible hielo");
+    if ([45, 48].includes(cod) || (vis >= UMBRALES.ciegoVis && vis < UMBRALES.nieblaVis)) naranja.push("Niebla o poca visibilidad");
+    const sinNada = [temp, lluvia, nieve, cod, racha, vis].every((x) => !Number.isFinite(x));
+    if (sinNada) return { n: -1, motivos: [] };
+    return rojo.length ? { n: 2, motivos: rojo.concat(naranja) } : naranja.length ? { n: 1, motivos: naranja } : { n: 0, motivos: [] };
+  }
+  const peor = (niveles) => { const v = niveles.filter((n) => n >= 0); return v.length ? Math.max(...v) : -1; };
+  window.RutaSeguraCuentas = { elegirPuntos, horaMasCercana, nivel, peor, UMBRALES };
+
+  // ---------- Pantalla ----------
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "";
+  const leeRuta = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; } catch (_) { return null; } };
+  const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
+  const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
+
+  function cabecera() {
+    const u = leeRuta(), caja = $("rs-ruta");
+    if (!u) {
+      caja.innerHTML = `<p>${esc(T("Todavía no has calculado ninguna ruta."))}</p><a class="btn" href="#aparcar">${esc(T("Calcular una ruta"))}</a>`;
+      $("rs-formu").hidden = true; return null;
+    }
+    const r = u.r;
+    caja.innerHTML = `<p class="rs-trayecto"><b>${esc(r.desde?.nombre || "")} → ${esc(r.hasta?.nombre || "")}</b><span>${esc(r.km)} km · ${esc(Math.floor((r.min || 0) / 60))} h ${esc(String((r.min || 0) % 60).padStart(2, "0"))} ${esc(T("conduciendo"))}</span></p>
+      <a class="btn sec" href="#aparcar">${esc(T("Elegir otra ruta"))}</a>`;
+    $("rs-formu").hidden = false;
+    const s = $("rs-salida"); if (!s.value) s.value = aLocal(Math.ceil(Date.now() / 900000) * 900000);
+    return r;
+  }
+
+  async function consulta() {
+    const r = leeRuta()?.r; if (!r || CARGANDO) return;
+    const salida = new Date($("rs-salida").value).getTime();
+    if (!Number.isFinite(salida)) { MSG = T("Pon el día y la hora de salida."); pinta(); return; }
+    const pts = elegirPuntos(r.puntos, r.min);
+    if (pts.length < 2) { MSG = T("No se ha podido elegir puntos de la ruta."); pinta(); return; }
+    CARGANDO = true; MSG = T("Mirando el tiempo…"); RES = null; pinta();
+    try {
+      const la = pts.map((p) => Math.round(p.lat * 10) / 10), lo = pts.map((p) => Math.round(p.lon * 10) / 10); // redondeada; no se guarda
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+      const q = `${URL}?latitude=${la.join(",")}&longitude=${lo.join(",")}&hourly=temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,visibility&timeformat=unixtime&forecast_days=5&wind_speed_unit=kmh`;
+      const resp = await fetch(q, { signal: ctl.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+      clearTimeout(t);
+      if (!resp.ok) throw new Error("http");
+      const j = await resp.json(), lista = Array.isArray(j) ? j : [j];
+      const filas = pts.map((p, k) => {
+        const ms = salida + p.min * 60000, d = lista[k] && lista[k].hourly, i = d ? horaMasCercana(d.time, ms) : -1;
+        const h = i < 0 ? null : { temp: d.temperature_2m?.[i], lluvia: d.precipitation?.[i], nieve: d.snowfall?.[i], codigo: d.weather_code?.[i], viento: d.wind_speed_10m?.[i], racha: d.wind_gusts_10m?.[i], vis: d.visibility?.[i] };
+        return { p, ms, h, v: nivel(h), horaDato: i < 0 ? null : Number(d.time[i]) * 1000 };
+      });
+      RES = { filas, consultado: Date.now(), salida, desde: r.desde?.nombre || "", hasta: r.hasta?.nombre || "" };
+      MSG = "";
+    } catch (_) { RES = null; MSG = T("No se ha podido mirar el tiempo. Sin internet no puedo darte datos, y no te enseño nada inventado."); }
+    finally { CARGANDO = false; pinta(); }
+  }
+
+  const nombrePunto = (f, i, n, res) => i === 0 ? T("Salida: {sitio}", { sitio: res.desde }) : i === n - 1 ? T("Llegada: {sitio}", { sitio: res.hasta }) : T("Km {km}", { km: Math.round(f.p.km) });
+  function fila(f, i, n, res) {
+    const nv = f.v.n, cls = nv < 0 ? "sin" : CLS[nv];
+    const dato = f.h ? `${Number.isFinite(+f.h.temp) ? Math.round(f.h.temp) + " °C" : ""}${Number.isFinite(+f.h.viento) ? " · " + T("viento {v} km/h", { v: Math.round(f.h.viento) }) : ""}${Number.isFinite(+f.h.racha) ? " (" + T("rachas {v}", { v: Math.round(f.h.racha) }) + ")" : ""}${Number.isFinite(+f.h.lluvia) && f.h.lluvia > 0 ? " · " + T("lluvia {v} mm/h", { v: String(Math.round(f.h.lluvia * 10) / 10).replace(".", ",") }) : ""}` : "";
+    return `<li class="rs-punto ${cls}"><span class="rs-semaf" role="img" aria-label="${esc(nv < 0 ? T("Sin dato") : T(NOM[nv]))}"></span>
+      <div><b>${esc(nombrePunto(f, i, n, res))}</b><span class="rs-hora">${esc(T("Pasarás sobre las {h}", { h: diaHora(f.ms) }))}</span>
+      <span class="rs-nivel">${esc(nv < 0 ? T("Sin dato para esa hora") : T(NOM[nv]) + (f.v.motivos.length ? ": " + f.v.motivos.map((m) => T(m)).join(", ") : ""))}</span>
+      ${dato ? `<small>${esc(dato)}</small>` : ""}</div></li>`;
+  }
+
+  function pinta() {
+    const v = $("v-rutasegura"); if (!v) return;
+    const r = cabecera();
+    v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
+    $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-camaras").hidden = TAB !== "camaras";
+    $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;
+    const out = $("rs-res");
+    if (!RES) { out.innerHTML = ""; return; }
+    const todos = RES.filas.map((f) => f.v.n), g = peor(todos);
+    out.innerHTML = `<div class="rs-global ${g < 0 ? "sin" : CLS[g]}" role="status"><span class="rs-semaf"></span><div><b>${esc(g < 0 ? T("No hay datos para esa hora") : T("Tu ruta: {nivel}", { nivel: T(NOM[g]) }))}</b>
+        <span>${esc(g === 0 ? T("Sin avisos de tiempo en los puntos mirados.") : g < 0 ? "" : T("Mira los puntos de abajo."))}</span></div></div>
+      <ol class="rs-puntos">${RES.filas.map((f, i) => fila(f, i, RES.filas.length, RES)).join("")}</ol>
+      <p class="rs-pie">${esc(T("Datos del tiempo: Open-Meteo.com (CC BY 4.0). Consultado a las {h}. Hora de salida {s}.", { h: hhmm(RES.consultado), s: diaHora(RES.salida) }))}</p>`;
+  }
+
+  function inicia() {
+    if (!$("v-rutasegura")) return;
+    $("rs-ver").addEventListener("click", consulta);
+    $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); } });
+    $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
+    addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; pinta(); } });
+    pinta();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia); else inicia();
+})();
