@@ -596,7 +596,7 @@ body.ar .ar-atajos a.sin-red { color: var(--k-ink2); }
 @keyframes arPulso { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.14, 1.5); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .ar-entra .ar-grande, .ar-entra .ar-atajos, .ar-entra .ar-paso { animation: arSube .5s var(--e) both; }
-  .ar-entra .ar-paso { animation-delay: 0ms; } .ar-entra .ar-inc { animation-delay: 60ms; } .ar-entra .ar-des, .ar-entra .ar-reg { animation-delay: 140ms; } .ar-entra .ar-apc { animation-delay: 210ms; } .ar-entra .ar-atajos { animation-delay: 270ms; }
+  .ar-entra .ar-paso { animation-delay: 0ms; } .ar-entra .ar-inc { animation-delay: 60ms; } .ar-entra .ar-des, .ar-entra .ar-reg { animation-delay: 140ms; } .ar-entra .ar-apc, .ar-entra .ar-rsc { animation-delay: 210ms; } .ar-entra .ar-atajos { animation-delay: 270ms; }
   .ar-entra .ar-barras i { animation: arCrece .6s var(--e) both; animation-delay: calc(220ms + var(--i) * 55ms); }
   .ar-entra .ar-prog i { animation: arLlena .8s var(--e) both; animation-delay: 300ms; }
   .ar-cta.pulso::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--amar); animation: arPulso 1.8s ease-out infinite; pointer-events: none; }
@@ -698,7 +698,7 @@ body.ar .ar-tarj { background: var(--k-surf); border: 0; border-top: 1px solid v
   body.ar .ar-inc { grid-column: 3; grid-row: 1 / 5; justify-content: flex-start; gap: 14px; padding: 26px 26px 28px; }
   .ar-inc .ar-cifra { font-size: 5rem; }
   .ar-barras { height: 120px; } .ar-barras i { height: calc(var(--h) * 96px + 14px); }
-  body.ar .ar-des, body.ar .ar-reg { grid-column: 1; grid-row: 3 / 5; } body.ar .ar-apc { grid-column: 2; grid-row: 3; align-self: start; }
+  body.ar .ar-des, body.ar .ar-reg { grid-column: 1; grid-row: 3 / 5; } body.ar .ar-apc, body.ar .ar-rsc { grid-column: 2; grid-row: 3; align-self: start; }
   .ar-atajos { grid-column: 2; grid-row: 4; align-self: start; }
   .ar-guia { grid-column: 1 / -1; grid-row: 5; margin: 0; }
   #v-mas { max-width: none; }
@@ -906,7 +906,7 @@ body.ar { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
   .ar-web h2 { font: 700 3rem/.98 var(--fc); letter-spacing: 0; max-width: 11ch; margin: 0 0 12px; color: var(--k-ink); }
   .ar-web p { font-size: 1.0625rem; line-height: 1.5; max-width: none; color: var(--k-ink2); }
   .ar-paso { grid-column: 1; grid-row: 2; }
-  body.ar .ar-apc { grid-column: 1; grid-row: 3; }
+  body.ar .ar-apc, body.ar .ar-rsc { grid-column: 1; grid-row: 3; }
   .ar-atajos { grid-column: 1; grid-row: 4; align-self: start; }
   .ar-guia { grid-column: 1; grid-row: 5; align-self: start; }
   body.ar .ar-inc { grid-column: 2; grid-row: 1 / 6; padding: 22px; align-self: start; }
@@ -919,7 +919,7 @@ body.ar { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
 @keyframes eSube { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .ar-entra .ar-grande, .ar-entra .ar-atajos, .ar-entra .ar-paso { animation: eSube .45s var(--e) both; }
-  .ar-entra .ar-inc { animation-delay: 40ms; } .ar-entra .ar-des, .ar-entra .ar-reg { animation-delay: 110ms; } .ar-entra .ar-apc { animation-delay: 170ms; } .ar-entra .ar-atajos { animation-delay: 220ms; }
+  .ar-entra .ar-inc { animation-delay: 40ms; } .ar-entra .ar-des, .ar-entra .ar-reg { animation-delay: 110ms; } .ar-entra .ar-apc, .ar-entra .ar-rsc { animation-delay: 170ms; } .ar-entra .ar-atajos { animation-delay: 220ms; }
 }
 
 /* =====================================================================================================
@@ -2760,7 +2760,7 @@ body.ar .ar-md-hoy > .icono:first-child { flex: none; width: 26px; height: 26px;
 }
 @media (min-width: 1000px) {
   body.ar .ar-midia { grid-column: 1; grid-row: 2; }
-  .ar-paso { grid-row: 3; } body.ar .ar-apc { grid-row: 4; } .ar-atajos { grid-row: 5; } .ar-guia { grid-row: 6; }
+  .ar-paso { grid-row: 3; } body.ar .ar-apc, body.ar .ar-rsc { grid-row: 4; } .ar-atajos { grid-row: 5; } .ar-guia { grid-row: 6; }
   body.ar .ar-inc, body.ar .ar-des { grid-row: 1 / 7; }
 }
 /* v310: el icono va en la esquina para que la palabra quepa entera (sin «Condu-cido») */
@@ -3094,3 +3094,39 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 #v-rutasegura .rs-push h3 { margin: 0 0 8px; }
 #v-rutasegura .rs-push .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
 #v-rutasegura .rs-push .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }
+
+/* 12/12/2026: «Ruta segura» como apartado propio: tarjeta en el Inicio y entrada directa en «Más» */
+.ar-guia.ar-rutasegura { border-left: 8px solid #0a7a8a; }
+:root[data-theme="dark"] .ar-guia.ar-rutasegura { border-left-color: #1fb6cc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ar-guia.ar-rutasegura { border-left-color: #1fb6cc; } }
+body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button small, body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button .ar-plega { display: none; }
+body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button > .icono:first-child { color: #0a7a8a; }
+
+/* 12/12/2026 (el padre y Lorena: «quitar del inicio lo de aparcamientos y poner lo de Ruta segura… una tarjeta bonita»): tarjeta de Ruta segura en el Inicio.
+   Un mapa con la ruta, cuatro puntos con semáforo y los iconos del tiempo; encima el título y tres etiquetas. Solo aspecto. */
+body.ar .ar-rsc { position: relative; display: block; overflow: hidden; padding: 0; min-height: 132px; border: 0; border-radius: 16px; color: #fff; background: #053b46; box-shadow: 0 6px 18px rgba(5, 59, 70, .35); text-decoration: none; }
+body.ar .ar-rsc .ar-rsc-mapa { position: absolute; inset: 0; width: 100%; height: 100%; }
+body.ar .ar-rsc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 59, 70, .86) 0 42%, rgba(5, 59, 70, 0) 80%); pointer-events: none; }
+body.ar .ar-rsc .ar-rsc-cuerpo { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 18px 16px 8px; }
+body.ar .ar-rsc .ar-gic { flex: none; width: 48px; height: 48px; margin: 0; border-radius: 12px; background: #fff; color: #0a7a8a; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); display: grid; place-items: center; }
+body.ar .ar-rsc .ar-gic .icono { width: 30px; height: 30px; }
+body.ar .ar-rsc .ar-gdato { flex: 1; min-width: 0; gap: 2px; padding: 0; background: none; border: 0; }
+body.ar .ar-rsc .ar-gdato::before { content: none; }
+body.ar .ar-rsc .ar-rsc-t { display: block; font: 800 1.5rem/1.1 var(--fa); letter-spacing: -.3px; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+body.ar .ar-rsc .ar-gsub { display: block; color: #e6f6f8; font-size: .9375rem; max-width: 15em; overflow-wrap: anywhere; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+body.ar .ar-rsc .ar-rsc-cuerpo > .icono { flex: none; box-sizing: content-box; width: 24px; height: 24px; padding: 11px; border-radius: 50%; background: #ff7a1a; color: #1a1a1a; }
+body.ar .ar-rsc .ar-rsc-chips { position: relative; z-index: 1; display: flex; gap: 6px; padding: 4px 16px 14px 76px; flex-wrap: wrap; }
+body.ar .ar-rsc .ar-rsc-chips i { font-style: normal; font-weight: 700; font-size: .8125rem; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .45); backdrop-filter: blur(2px); }
+body.ar .ar-rsc.sin-red { filter: grayscale(.6); }
+@media (prefers-reduced-motion: no-preference) { body.ar .ar-rsc:active { transform: scale(.985); } }
+/* Ruta segura (Inicio): colores y colocación definitivos (por encima de las reglas de las otras tarjetas) */
+body.ar .ar-rsc { min-height: 150px; }
+body.ar .ar-rsc::after { background: linear-gradient(90deg, rgba(5, 59, 70, .92) 0 46%, rgba(5, 59, 70, .55) 62%, rgba(5, 59, 70, 0) 88%); }
+body.ar .ar-rsc .ar-gdato { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff !important; padding: 0 !important; }
+body.ar .ar-rsc .ar-rsc-t { color: #fff !important; }
+body.ar .ar-rsc .ar-gsub { color: #e6f6f8 !important; max-width: 12.5em; }
+body.ar .ar-rsc .ar-rsc-cuerpo > .icono { position: absolute; right: 14px; bottom: 14px; z-index: 2; }
+body.ar .ar-rsc .ar-rsc-chips { padding-right: 70px; }
+body.ar .ar-rsc .ar-rsc-cuerpo { position: static; }
+body.ar .ar-rsc .ar-gic, body.ar .ar-rsc .ar-gdato { position: relative; z-index: 1; }
+body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }

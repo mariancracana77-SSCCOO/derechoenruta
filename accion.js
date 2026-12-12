@@ -16,7 +16,7 @@
 
   // ---------- Grupos de «Más» (orden del mapa de la app del diseño) ----------
   const GRUPOS = [
-    ["enruta", "ruta", "En ruta", ["restricciones", "muelles", "galibos", "rutasegura", "ferry", "testigos", "multas"]],
+    ["enruta", "ruta", "En ruta", ["restricciones", "muelles", "galibos", "ferry", "testigos", "multas"]],
     ["trabajo", "trabajo", "Trabajo diario", ["registro", "misdocs", "pruebas"]],
     ["carga", "caja", "Carga", ["carga", "ejes", "sobresale", "conversor"]],
     ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar"]],
@@ -26,7 +26,10 @@
     ["companeros", "grupo", "Entre compañeros", ["foro", "companeros", "mercadillo"]],
     // v300 (lo pidió Lorena, 7/12/2026): calendario propio de Derecho en Ruta, en el hueco al lado de «Avisos y publicaciones»
     ["micalendario", "calendario", "Mi calendario", ["micalendario"]],
+    // 12/12/2026 (el padre y Lorena: «lo de Ruta segura es un apartado nuevo»): apartado propio, va directo como «Mi calendario»
+    ["rutasegura", "escudo", "Ruta segura", ["rutasegura"]],
   ];
+  const DIRECTOS = ["micalendario", "rutasegura"]; // grupos sin lista: van directo a su pantalla
   const BARRA = ["inicio", "descansos", "aparcar", "ganancias", "mas"];
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
   const ENLACES = [
@@ -79,9 +82,9 @@
     let hay = 0;
     $("ar-grupos").innerHTML = grupos().map(([id, gi, tit, l]) => {
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
-      const open = id === "micalendario" ? false : q ? true : abiertos.includes(id);
+      const open = DIRECTOS.includes(id) ? false : q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
-        <h2><button type="button" data-grupo="${id}"${id === "micalendario" ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
+        <h2><button type="button" data-grupo="${id}"${DIRECTOS.includes(id) ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     }).join("");
     $("ar-nada").hidden = !q || hay > 0;
@@ -89,7 +92,7 @@
   $("ar-busca").addEventListener("input", pintaMas);
   $("ar-grupos").addEventListener("click", (e) => {
     const b = e.target.closest("[data-grupo]"); if (!b) return;
-    if (b.dataset.grupo === "micalendario") { location.hash = "micalendario"; return; } // v300: va directo, no tiene lista
+    if (DIRECTOS.includes(b.dataset.grupo)) { location.hash = b.dataset.grupo; return; } // v300: va directo, no tiene lista
     if ($("ar-busca").value.trim()) return;
     const id = b.dataset.grupo; abiertos = abiertos.includes(id) ? abiertos.filter(x => x !== id) : abiertos.concat(id);
     guardaAbiertos(); pintaMas(); $("ar-g-" + id)?.querySelector("[data-grupo]")?.focus();
@@ -138,7 +141,7 @@
   pintaMas();
 
   // Ordenador: grupos en el menú lateral (llevan a «Más» con ese grupo abierto) y, al fondo, idioma, mis datos y otras apps
-  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${grupos().map(([id, gi, tit]) => id === "micalendario" ? `<a href="#micalendario" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>` : `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
+  $("ar-nav-pc").innerHTML = `<p class="ar-nav-tit">Más herramientas</p>${grupos().map(([id, gi, tit]) => DIRECTOS.includes(id) ? `<a href="#${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>` : `<a href="#mas" data-ar-grupo="${id}" class="z-${id}">${icono(gi)}<span>${esc(tit)}</span></a>`).join("")}
     <div class="ar-nav-pie"><a href="#mas" data-ar-grupo="">${icono("idioma", "p")}<span>Idioma · Mis datos</span></a>${otras}</div>`;
   $("ar-nav-pc").addEventListener("click", (e) => {
     const a = e.target.closest("[data-ar-grupo]"); if (!a) return;
@@ -262,17 +265,18 @@
   }
   setInterval(() => { if (!document.hidden) pintaViva(); }, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pintaViva(); });
+  // 12/12/2026 (el padre y Lorena): en el Inicio, esta tarjeta ahora es «Ruta segura» (apartado nuevo); «Aparcamientos en mi ruta» sigue en la barra de abajo («Aparcar»).
+  // Se conservan los mismos «id» (ar-apc-card, ar-apc, ar-apc-ic) porque otras partes del Inicio los usan.
   function pintaAparcar() {
     const card = $("ar-apc-card"), c = $("ar-apc"), u = leeJSON("ccoo-aparcar-ruta"), r = u && u.r && u.r.puntos && u.r.puntos.length ? u.r : null;
     const fuera = !enLinea();
     card.classList.toggle("sin-red", fuera);
-    $("ar-apc-ic").innerHTML = icono(fuera ? "nube" : "aparca");
+    $("ar-apc-ic").innerHTML = icono(fuera ? "nube" : "escudo");
     const ruta = r ? `${esc((r.desde && r.desde.nombre) || "")} → ${esc((r.hasta && r.hasta.nombre) || "")}` : "";
-    const tit = `<b class="ar-apc-t">${esc(tr("Aparcamientos en mi ruta"))}</b>`;
+    const tit = `<b class="ar-rsc-t">${esc(tr("Ruta segura"))}</b>`;
     if (fuera) { c.innerHTML = `${tit}<span class="ar-gsub">${esc(tr("Sin conexión: se verá cuando vuelvas a tener cobertura."))}${r ? " " + esc(tr("Guardada:")) + " " + ruta : ""}</span>`; return; }
-    // v306: si la ruta guardada no es de hoy, se dice de qué día es (para no fiarse de una ruta vieja)
     const vieja = r && Number.isFinite(u.t) && new Date(u.t).toDateString() !== new Date().toDateString() ? " (" + new Date(u.t).getDate() + "/" + (new Date(u.t).getMonth() + 1) + ")" : "";
-    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Pon tu ruta y mira dónde parar."))}</span>`;
+    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Mira el tiempo y los avisos de tu ruta."))}</span>`;
   }
   // Mis incentivos es lo más usado: cifra grande de la semana, las barras de cada día y lo que la compone. Sin nada apuntado, un paso a paso.
   // el camión de la pestaña de Zona Conductores (el de Calsina Carré: remolque azul, cabina crema), para la carretera de los km de hoy

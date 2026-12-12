@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "391",
+   "fecha": "2026-12-12",
+   "titulo": "Ruta segura: tiempo, avisos y cámaras en tu ruta",
+   "cambios": [
+    {
+     "que": "Nueva pantalla «Ruta segura» (Más > En ruta). Eliges la hora de salida y te enseña el tiempo previsto a la hora a la que pasarás por cada punto de tu ruta, con semáforo; los accidentes, cortes y obras que hay en tu ruta; y las cámaras de la DGT. Y puedes pedir que te avise el móvil durante el viaje. Es orientativo.",
+     "ver": "rutasegura"
+    }
+   ]
+  },
+  {
    "v": "390",
    "fecha": "2026-12-12",
    "titulo": "Descansos abiertos al apuntar a mano",

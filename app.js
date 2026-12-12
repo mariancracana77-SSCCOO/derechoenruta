@@ -110,7 +110,7 @@ const NOMBRE_FIJO = { inicio: "Inicio", avisos: "Avisos", calendario: "Calendari
 // v215 (petición n.º 71 del padre): «Aparcamientos en mi ruta» también va dentro, la tercera y en marrón.
 // v187 (petición n.º 56 del padre): estas 8 herramientas van dentro de «Utilidades en ruta» (#utilidades, tarjeta amarilla).
 // Siguen siendo de Zona Conductores (enlaces directos, buscador y miga), pero no salen en su segunda fila ni en los accesos de Inicio.
-const UTIL = ["registro", "pruebas", "restricciones", "muelles", "aparcar", "adr", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "ferry", "testigos", "galibos", "rutasegura", "companeros", "mercadillo"]; // v254 (petición 78 del padre): el mercadillo también dentro de «Utilidades en ruta», en amarillo
+const UTIL = ["registro", "pruebas", "restricciones", "muelles", "aparcar", "adr", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "ferry", "testigos", "galibos", "companeros", "mercadillo"]; // v254 (petición 78 del padre): el mercadillo también dentro de «Utilidades en ruta», en amarillo
 let GRUPOS = [], GRUPO_DE = {};
 const padreValido = (a) => !!a.padre_id && D.apartados.some(p => p.id === a.padre_id && !p.padre_id);
 function montaGrupos() {
