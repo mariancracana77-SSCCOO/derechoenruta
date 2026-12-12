@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "383",
+   "fecha": "2026-12-12",
+   "titulo": "Fiestas de todos los países europeos en Mi calendario",
+   "cambios": [
+    {
+     "que": "En «Mi calendario > Festivos de otros países» ahora puedes activar 30 países europeos, con sus fiestas nacionales: se suman Luxemburgo, Suiza, Irlanda, Dinamarca, Suecia, Noruega, Finlandia, Chequia, Eslovaquia, Hungría, Eslovenia, Croacia, Bulgaria, Grecia, Lituania, Letonia, Estonia, Serbia, Malta y Chipre. Funcionan sin internet. Las fechas son de referencia: confírmalas en la fuente oficial del país. No cambia nada de lo que ya tenías elegido.",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
    "v": "382",
    "fecha": "2026-12-12",
    "titulo": "Tu día, con la hora, en el Inicio",
