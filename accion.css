@@ -3020,3 +3020,47 @@ body.ar .ar-md-fase i { width: 10px; height: 10px; border-radius: 50%; backgroun
 body.ar .ar-md-f-c i { background: var(--act-c); color: var(--act-c); } body.ar .ar-md-f-o i { background: var(--act-o); color: var(--act-o); }
 body.ar .ar-md-f-d i { background: var(--act-d); color: var(--act-d); } body.ar .ar-md-f-r i { background: var(--act-r); color: var(--act-r); }
 body.ar .ar-md-ver { opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 12/12/2026 (el padre, D-083: «en días libres pon algo… de color distinto para que se vea fácil que es día sin trabajo… 3-4 propuestas»): borrador con 4 propuestas A–D
+   (data-libre en las barras del Inicio). Los días sin nada apuntado llevan «Libre»; cada propuesta lo dibuja distinto. Solo aspecto. */
+.ar-barras i .ar-lb { display: none; }
+body.ar .ar-inc .ar-barras i .ar-lb { display: block; text-decoration: none; position: absolute; left: 0; right: 0; bottom: 0; top: 0; font-style: normal; }
+body.ar .ar-inc .ar-barras i .ar-lb small { position: absolute; left: 50%; font-style: normal; font: 800 .75rem/1 var(--fa); white-space: nowrap; transform: translateX(-50%); }
+body.ar .ar-inc .ar-barras { --lb: #b45f06; --lb-f: rgba(245, 165, 36, .26); --lb-t: #5a3200; }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras { --lb: #f5a524; --lb-f: rgba(245, 165, 36, .22); --lb-t: #ffd48a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras { --lb: #f5a524; --lb-f: rgba(245, 165, 36, .22); --lb-t: #ffd48a; } }
+/* A · Columna de color: el día libre es una columna ámbar tenue, de lado a lado, con «Libre» dentro */
+body.ar .ar-inc .ar-barras[data-libre="A"] i.ar-sin { height: 62px; border-radius: 6px; border: 2px dashed var(--lb); background: var(--lb-f); opacity: 1; }
+body.ar .ar-inc .ar-barras[data-libre="A"] i.ar-sin .ar-lb small { top: 8px; color: var(--lb-t); }
+/* B · Barra corta violeta, como las fiestas: una barra gruesa de color con «Libre» encima */
+body.ar .ar-inc .ar-barras[data-libre="B"] { --lb: #7a4cb3; --lb-t: #6a3fa0; }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="B"] { --lb: #a98be0; --lb-t: #d4c2ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="B"] { --lb: #a98be0; --lb-t: #d4c2ff; } }
+body.ar .ar-inc .ar-barras[data-libre="B"] i.ar-sin { height: 26px; border-radius: 6px 6px 0 0; border: 0; background: var(--lb); opacity: 1; }
+body.ar .ar-inc .ar-barras[data-libre="B"] i.ar-sin .ar-lb small { bottom: calc(100% + 4px); top: auto; color: var(--lb-t); }
+/* C · Etiqueta: la raya de puntos sigue, y debajo del día una píldora verde-azulada con «Libre» */
+body.ar .ar-inc .ar-barras[data-libre="C"] { --lb: #0a7a8a; --lb-t: #fff; margin-bottom: 40px; }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="C"] { --lb: #14a3b8; --lb-t: #04222a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="C"] { --lb: #14a3b8; --lb-t: #04222a; } }
+body.ar .ar-inc .ar-barras[data-libre="C"] i.ar-sin { border-top-color: var(--lb); opacity: 1; }
+body.ar .ar-inc .ar-barras[data-libre="C"] i.ar-sin .ar-lb { top: auto; bottom: -50px; height: 22px; background: var(--lb); border-radius: 999px; }
+body.ar .ar-inc .ar-barras[data-libre="C"] i.ar-sin .ar-lb small { top: 4px; color: var(--lb-t); }
+/* D · Rayas azules: una columna con rayas en diagonal y marco azul, con «Libre» dentro */
+body.ar .ar-inc .ar-barras[data-libre="D"] { --lb: #1f5fbf; --lb-t: #123e80; }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="D"] { --lb: #5aa2ff; --lb-t: #cfe3ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="D"] { --lb: #5aa2ff; --lb-t: #cfe3ff; } }
+body.ar .ar-inc .ar-barras[data-libre="D"] i.ar-sin { height: 40px; border-radius: 6px; border: 2px solid var(--lb); opacity: 1; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--lb) 28%, transparent) 0 5px, transparent 5px 10px); }
+body.ar .ar-inc .ar-barras[data-libre="D"] i.ar-sin .ar-lb small { top: 50%; transform: translate(-50%, -50%); padding: 2px 4px; border-radius: 4px; background: var(--p-card, #fff); color: var(--lb-t); }
+/* oscuro: los fondos y bordes de las propuestas ganan a la regla de «día sin nada» del modo oscuro */
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="A"] i.ar-sin { background: var(--lb-f); border-top-color: var(--lb); }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="B"] i.ar-sin { background: var(--lb); border-top-color: transparent; }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="C"] i.ar-sin { border-top-color: var(--lb); }
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="D"] i.ar-sin { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--lb) 28%, transparent) 0 5px, transparent 5px 10px); border-top-color: var(--lb); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="A"] i.ar-sin { background: var(--lb-f); border-top-color: var(--lb); }
+  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="B"] i.ar-sin { background: var(--lb); border-top-color: transparent; }
+  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="C"] i.ar-sin { border-top-color: var(--lb); }
+  :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="D"] i.ar-sin { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--lb) 28%, transparent) 0 5px, transparent 5px 10px); border-top-color: var(--lb); }
+}
+:root[data-theme="dark"] body.ar .ar-inc .ar-barras[data-libre="D"] i.ar-sin .ar-lb small { background: #0f1722; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras[data-libre="D"] i.ar-sin .ar-lb small { background: #0f1722; } }

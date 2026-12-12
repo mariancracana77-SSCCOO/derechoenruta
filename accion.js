@@ -361,13 +361,13 @@
     const max = Math.max(1, ...g.dias.map(d => d.t || d.v)), loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
     const hoyD = g.dias.find(d => d.hoy), hoyT = (hoyD && hoyD.t) || 0; // lo ganado hoy (con kilómetros), solo lectura
     const nKm = (n) => Math.round(n).toLocaleString(loc);
-    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${(d.t || d.v) ? "" : " ar-sin"}" style="--h:${Math.max(.1, (d.t || d.v) / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span>${d.t > 0 ? `<b class="ar-bd">${esc(d.t.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</b>` : ""}</i>`; }).join("");
+    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${(d.t || d.v) ? "" : " ar-sin"}" style="--h:${Math.max(.1, (d.t || d.v) / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span>${d.t > 0 ? `<b class="ar-bd">${esc(d.t.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</b>` : (d.t || d.v) ? "" : `<s class="ar-lb"><small>${esc(tr("Libre"))}</small></s>`}</i>`; }).join("");
     // los kilómetros de hoy, a la vista: una carretera con el camión; el camión avanza según los km (tope 800 km, solo para el dibujo)
     const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" style="--km:${Math.min(1, g.kmHoy / 800).toFixed(2)}">${VER_ESCENA_INC ? escena(g.kmHoy ? estadoAhora() : (estadoAhora() === "conduce" ? "gasolinera" : estadoAhora()), "incentivos") : ""}<span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><span>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</span></span></span>`;
     c.innerHTML = `<span class="ar-sello" aria-hidden="true"><b>Calsina</b><b>Carré</b></span><span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>${hoyT > 0 ? `<span class="ar-hoy">${esc(tr("Hoy llevas"))} <b>${esc(hoyT.toLocaleString(loc, { style: "currency", currency: "EUR" }))}</b></span>` : ""}
       <span class="ar-corte" aria-hidden="true"></span>
       ${ruta}
-      <span class="ar-barras" aria-hidden="true">${barras}</span>
+      <span class="ar-barras" data-libre="${esc(window.__INI_LIBRE || "A")}" aria-hidden="true">${barras}</span>
       <span class="ar-cta">${esc(tr("Apuntar mi día"))}</span>`;
     cuenta($("ar-cifra"), g.total, g.eur);
   }
