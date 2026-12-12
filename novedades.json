@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "387",
+   "fecha": "2026-12-12",
+   "titulo": "Aviso de mensajes nuevos de Claude",
+   "cambios": [
+    {
+     "que": "En «Pedir un cambio a Claude», arriba sale «Tienes algo nuevo» cuando Claude te ha escrito, con un botón para abrir y leer. Y la lista se actualiza sola al volver a la app.",
+     "ver": "peticiones"
+    }
+   ]
+  },
+  {
    "v": "386",
    "fecha": "2026-12-12",
    "titulo": "Barras verdes y botón Mi calendario",

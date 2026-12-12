@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 387
+- Panel «Pedir un cambio»: el padre no veía los mensajes de Claude hasta salir y volver a entrar (12/12/2026). Ahora la lista se recarga sola al volver a la app (como mucho cada 20 s, sin perder lo que esté escribiendo) y arriba sale un bloque «Tienes algo nuevo» con las peticiones donde Claude ha escrito algo sin leer y un botón «Abrir y leer» que lleva a ese chat (idea de Lorena). Lo leído se guarda en el aparato. No toca servidor ni datos.
+
 ## Versión 386
 - Inicio: las barras de la semana con ganancias en verde (el padre, 12/12/2026, D-084: «pon el color verde de Mis incentivos en las barras cuando hay ganancias»), como la cifra; hoy en verde más fuerte; días libres sin cambio (claro y oscuro). Y el primer botón de los atajos de abajo del Inicio pasa de «Registro de actividades» a «Mi calendario» (orden de Lorena: «sustitúyelo por calendario»); el Registro sigue en su tarjeta del Inicio, en «Tu día» y en «Más». Solo aspecto y un enlace; no toca datos ni cálculos. Publicado con el sí del padre, relayado por Lorena.
 
