@@ -1,0 +1,9 @@
+-- Ruta segura (12/12/2026, el padre y Lorena: «hazlo si»). Lo que se creó en el servidor (todo nuevo; no toca nada de lo que había):
+-- 1) public.camaras (lectura pública) + función «camaras» (herramientas/funciones/camaras.ts) + tarea «camaras» (cada hora, minuto 12).
+-- 2) public.avisos_ruta (sin acceso directo) + public.programar_aviso_ruta / public.quitar_aviso_ruta (security definer) + función «avisos-ruta»
+--    (herramientas/funciones/avisos-ruta.ts) + tarea «avisos-ruta» (cada 15 min, solo si hay rutas activas).
+-- Para DESHACER todo:
+--   select cron.unschedule('camaras'); select cron.unschedule('avisos-ruta');
+--   drop function public.programar_aviso_ruta(text, jsonb, jsonb, jsonb); drop function public.quitar_aviso_ruta(text);
+--   drop table public.avisos_ruta; drop table public.camaras;   -- y borrar las funciones «camaras» y «avisos-ruta» en Supabase
+-- Cuerpo completo de las tablas y funciones: ver la historia de esta sesión (Timbres v4) y las notas de Proyecto/Capturas/borrador-ruta-segura-tiempo.

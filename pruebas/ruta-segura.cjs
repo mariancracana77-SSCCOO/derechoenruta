@@ -54,6 +54,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(/Avisarme durante el viaje/.test(await p.locator("#rs-res").innerText()) && /campana/.test(await p.locator("#rs-res").innerText()), tema + ": sin avisos activados en el móvil, dice cómo activarlos");
     await p.evaluate(() => { suscrito = true; }); await p.click("#rs-ver"); await p.waitForTimeout(1500);
     ok(await p.locator("[data-rs-op]").count() === 5, tema + ": salen las 5 casillas (" + await p.locator("[data-rs-op]").count() + ")");
+    await p.locator("#rs-push-pon").scrollIntoViewIfNeeded(); await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-push-" + tema + ".png" });
     await p.uncheck("[data-rs-op=niebla]"); await p.click("#rs-push-pon"); await p.waitForTimeout(700);
     const rpc = await p.evaluate(() => window.__RPC);
     ok(rpc.length === 1 && rpc[0].n === "programar_aviso_ruta" && rpc[0].p.p_endpoint === "https://push.example/ep-prueba", tema + ": pide los avisos con el permiso de este móvil");
