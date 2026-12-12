@@ -754,6 +754,11 @@ async function pintaPeticiones() {
     b.disabled = false;
   };
   pintaHechas();
+  // 12/12/2026 (el padre no veía los mensajes de Claude hasta salir y volver a entrar): al volver a la aplicación (o al volver a la pestaña) se vuelve a cargar la lista;
+  // lo que está escribiendo no se pierde (pintaHechas ya guarda los borradores). No más de una vez cada 20 s y solo si la lista está a la vista.
+  let ultimaCarga = Date.now();
+  const recarga = () => { const z = $("pet-hechas"); if (document.hidden || !z || !z.offsetParent || Date.now() - ultimaCarga < 20000) return; ultimaCarga = Date.now(); pintaHechas(); };
+  document.addEventListener("visibilitychange", recarga); window.addEventListener("focus", recarga);
   // Si hay algo escrito sin enviar (la petición nueva o «Añadir algo»), se pregunta antes de ir a otra parte del panel
   PENDIENTE = () => ($("pet-texto")?.value.trim() || PET_ARCH.length || [...document.querySelectorAll("form[data-anade] textarea")].some(x => x.value.trim()) || Object.values(PET_ANADE).some(a => a.length))
     ? "Has escrito una petición o has elegido fotos y todavía no lo has enviado. ¿Salir sin enviarlo?" : "";
