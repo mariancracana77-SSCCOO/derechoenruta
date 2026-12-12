@@ -416,6 +416,7 @@
       const x = descanso();
       const h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span><b class="ar-md-hora">${esc(hhmm(ahora))}</b></span><span class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></span><span class="ar-md-pie">${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))} · ${esc(tr("Ver el Registro"))}</span>`;
       if (!el) { el = document.createElement("a"); el.id = "ar-md-barra"; el.className = "ar-md-barra"; el.href = "#registro"; const cab = $("cb-cab"); if (cab && cab.parentElement === m) cab.insertAdjacentElement("afterend", el); else m.prepend(el); }
+      { const cab = $("cb-cab"); if (cab && el.previousElementSibling === cab) cab.classList.add("cb-unida"); } // cabina y barra, una sola pieza: sin esquinas redondas entre las dos
       if (el.innerHTML !== h) el.innerHTML = h;
     } catch (_) {}
   }

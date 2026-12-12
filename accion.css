@@ -3004,3 +3004,8 @@ body.ar .ar-md-pie { font: 600 .8125rem/1.1 var(--fa); color: rgba(255, 255, 255
 body.ar .ar-md-barra .ar-cinta-pista { height: 18px; }
 body.ar .ar-md-barra:focus-visible { outline: 3px solid var(--luz-azul, #4cc3ff); outline-offset: 2px; }
 body.ar .ar-md-barra .ar-cinta-h b { white-space: nowrap; }
+/* cabina y barra «Tu día» pegadas como una sola pieza: esquinas redondas solo arriba de la cabina y abajo de la barra */
+#ar-midia-in .cb-cab.cb-unida { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+body.ar .ar-md-barra { border-radius: 0 0 24px 24px; max-width: 460px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 12px 16px 14px; }
+body.ar .ar-md-sup { gap: 12px; }
+body.ar .ar-md-sup > span { white-space: nowrap; }
