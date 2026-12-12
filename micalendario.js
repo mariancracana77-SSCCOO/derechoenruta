@@ -211,6 +211,8 @@
     return (cacheX[clave] = out);
   }
   window.MiCalendarioFuera = festivosFuera; // para las pruebas
+  // bandera del país (CSS, sin internet); la de España/Cataluña no se usa aquí. 12/12/2026: «y los países pon sus banderas»
+  const bandPais = (p) => `<span class="bandera b-${String(p).toLowerCase()} mc-band" role="img" aria-label="${ES(X("Bandera de ", "Steagul ") + nomPais(p))}"></span>`;
   const nomPais = (p) => (RO() ? PAISES[p].n[1] : EN() ? L(PAISES[p].n[0]) : PAISES[p].n[0]);
   const nomFest = (x) => (RO() ? x.ro : EN() ? L(x.es) : x.es);
 
@@ -301,7 +303,7 @@
     const mioD = ver && ver !== "mio" ? { vac: [], libres: [] } : leeMio();
     if (enVac(sel, mioD)) h += `<p class="mc-fest mc-mio-d mc-mio-vac">${ic("check", "p")}<span><b>${ES(X("De vacaciones", "Concediu"))}</b></span></p>`;
     else if (mioD.libres.includes(d.getDay())) h += `<p class="mc-fest mc-mio-d mc-mio-libre">${ic("check", "p")}<span><b>${ES(X("Tu día libre fijo", "Zi liberă fixă"))}</b></span></p>`;
-    fx.forEach(x => { h += `<p class="mc-fest mc-fest-fuera"><span class="mc-pais" aria-hidden="true">${ES(x.p)}</span><span><b>${ES(nomPais(x.p))}</b> ${ES(nomFest(x))}</span></p>`; });
+    fx.forEach(x => { h += `<p class="mc-fest mc-fest-fuera">${bandPais(x.p)}<span><b>${ES(nomPais(x.p))}</b> ${ES(nomFest(x))}</span></p>`; });
     (ver && ver !== "sind" ? [] : s).forEach(e => { h += `<div class="mc-sind">${logo("lc-ev")}<span><b>${ES(e.titulo || e.tipo)}</b><small>${ES(e.tipo)}${e.hora ? " · " + ES(String(e.hora).slice(0, 5)) : ""}${e.lugar ? " · " + ES(e.lugar) : ""}</small></span>
       <a class="mc-btn mc-ccoo" href="${ES(typeof urlSegura === "function" ? urlSegura(WEB_CCOO) : WEB_CCOO)}" target="_blank" rel="noopener">${ES(L("Ver en la web de CCOO"))} ${ic("enlace", "p")}</a></div>`; });
     if (r.length && (!ver || ver === "rec")) h += `<ul class="mc-lista">${r.map(x => `<li><span class="mc-hora">${x.h ? ES(x.h) : L("Todo el día")}</span><span class="mc-txt">${ES(x.t)}</span>
@@ -365,7 +367,7 @@
     const c = $("mc-paises"); if (!c) return;
     const abierto = c.querySelector("details")?.open;
     c.innerHTML = `<details class="mc-paises"${abierto ? " open" : ""}><summary><b>${ES(X("Festivos de otros países", "Sărbători din alte țări"))}</b> <small>${ES(elegidos.length ? elegidos.map(nomPais).join(", ") : X("Elige los países por donde pasas", "Alege țările prin care treci"))}</small></summary>
-      <div class="mc-paises-l">${ORDEN_PAISES.map(p => `<label class="mc-pchip"><input type="checkbox" data-mc-pais="${p}"${elegidos.includes(p) ? " checked" : ""}><span class="mc-pais" aria-hidden="true">${p}</span>${ES(nomPais(p))}</label>`).join("")}</div>
+      <div class="mc-paises-l">${ORDEN_PAISES.map(p => `<label class="mc-pchip"><input type="checkbox" data-mc-pais="${p}"${elegidos.includes(p) ? " checked" : ""}>${bandPais(p)}<span class="mc-pnom">${ES(nomPais(p))}</span></label>`).join("")}</div>
       <p class="mc-nota">${ES(X("Solo los festivos de todo el país. En muchos países los camiones no pueden circular en festivo: míralo en Prohibiciones. Las fechas son de referencia: confírmalas en la fuente oficial del país.", "Doar sărbătorile naționale. În multe țări camioanele nu pot circula în zilele de sărbătoare: uită-te la Interdicții. Datele sunt orientative: verifică-le la sursa oficială a țării."))}</p></details>`;
   }
   V.addEventListener("change", (e) => {

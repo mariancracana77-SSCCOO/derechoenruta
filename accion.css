@@ -3036,3 +3036,6 @@ body.ar .ar-inc .ar-barras i.ar-sin { height: 40px; border-radius: 6px; border: 
   :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i.ar-sin { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--lb) 28%, transparent) 0 5px, transparent 5px 10px); border-top-color: var(--lb); }
   :root:not([data-theme="light"]) body.ar .ar-inc .ar-barras i.ar-sin .ar-lb small { background: #0f1722; }
 }
+/* banderas en Mi calendario (países) */
+.mc-pchip .mc-band { width: 1.9em; height: 1.28em; border-radius: 3px; margin-right: 10px; }
+.mc-fest-fuera .mc-band { width: 1.7em; height: 1.15em; margin-right: 10px; align-self: center; }
