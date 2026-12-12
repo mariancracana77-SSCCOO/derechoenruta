@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "386",
+   "fecha": "2026-12-12",
+   "titulo": "Barras verdes y botón Mi calendario",
+   "cambios": [
+    {
+     "que": "En el Inicio, las barras de los días con ganancias ahora son verdes, como la cifra de Mis incentivos. Y el primer botón de abajo ahora es «Mi calendario»; el Registro sigue en su tarjeta y en «Tu día».",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "385",
    "fecha": "2026-12-12",
    "titulo": "Banderas en los festivos de otros países",
