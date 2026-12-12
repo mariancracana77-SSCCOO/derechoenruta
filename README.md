@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 382
+- Inicio, «Mi día»: barra «Tu día» unida a la cabina (Lorena, 11 y 12/12/2026: «quería la actividad del día pero la barra con la hora»; «así sí, que se vaya rellenando… que se ilumine la fase»). Entre la cabina y el interruptor del tiempo: la hora actual, la barra del día de 0 a 24 con lo apuntado pintado y la marca del momento actual; el relleno desde que empezó la jornada crece solo (cada 30 s), el tramo de la actividad en curso brilla y debajo sale la fase y desde cuándo; al tocarla va al Registro. Solo lee el Registro. La tarjeta «Registro de actividades» se queda donde estaba (REGISTRO_EN_MIDIA = false); quitar la barra: BARRA_EN_MIDIA = false (accion.js). Textos «Tu día» y «Ver el Registro» traducidos (en, de, pt, sr, ro). Datos, importes y cálculos sin tocar.
+
 ## Versión 381
 - Tirar para actualizar (Lorena, 11/12/2026: «¿tiene la app opción de, al tirar para abajo, que se reinicie/recargue?»; «sí»). Nuevo `tirar.js`: si estás arriba del todo y tiras del dedo hacia abajo más de 80 px sale «Tira para actualizar» / «Suelta para actualizar» (es, ro, en, pt, fr, de) y al soltar la app se recarga. No actúa con un campo de texto con el foco, un diálogo abierto, un mapa, un lienzo o una lista con su propio scroll ya bajado, ni con el scroll de la página bajado, ni si el gesto es más lateral que vertical. Recargar no borra lo apuntado. Solo lee; sin red.
 
