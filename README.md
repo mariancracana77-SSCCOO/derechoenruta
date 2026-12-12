@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 385
+- Mi calendario: banderas de los países (Lorena, 12/12/2026: «y los países pon sus banderas»; «súbelo»). En «Festivos de otros países» cada uno de los 30 países lleva su bandera junto al nombre, y la fiesta de otro país en el detalle de un día también. Banderas dibujadas como SVG pequeños dentro del CSS (sin internet; no salen como letras en Windows); las 13 de antes se reutilizan y 17 nuevas (DK, SE, NO, FI, CZ, SK, HU, SI, HR, BG, GR, LT, LV, EE, RS, MT, CY) con escudos simplificados. No toca datos ni cálculos.
+
 ## Versión 384
 - Inicio, barras de la semana: los días libres con color (el padre, 12/12/2026, D-083: «en días libres pon algo de color distinto para que se vea fácil que es día sin trabajo»; eligió la opción D). Los días sin nada apuntado salen como una columna con rayas azules en diagonal, marco azul y la palabra «Libre» (claro y oscuro), en lugar de la raya de puntos gris. «Libre» traducido (en, de, pt, sr, ro). Solo aspecto; no toca cifras ni lo apuntado. Orden de Lorena: «si mi padre eligió y le gustó, usa ese y publica sin mí».
 

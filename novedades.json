@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "385",
+   "fecha": "2026-12-12",
+   "titulo": "Banderas en los festivos de otros países",
+   "cambios": [
+    {
+     "que": "En «Mi calendario > Festivos de otros países», cada país ahora lleva su bandera junto al nombre, y también la fiesta de ese país cuando miras un día. Las banderas están dentro de la app: se ven sin internet. No cambia nada de lo que ya tenías elegido.",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
    "v": "384",
    "fecha": "2026-12-12",
    "titulo": "Los días libres se ven en azul en el Inicio",
