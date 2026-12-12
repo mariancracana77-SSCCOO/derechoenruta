@@ -3130,3 +3130,14 @@ body.ar .ar-rsc .ar-rsc-chips { padding-right: 70px; }
 body.ar .ar-rsc .ar-rsc-cuerpo { position: static; }
 body.ar .ar-rsc .ar-gic, body.ar .ar-rsc .ar-gdato { position: relative; z-index: 1; }
 body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
+/* Ruta segura: al tocar un aviso se ve el tramo en el mapa (el padre, 13/12/2026) */
+#v-rutasegura .rs-aviso { padding: 0; overflow: hidden; }
+#v-rutasegura .rs-aviso-b { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; padding: 10px 12px; cursor: pointer; }
+#v-rutasegura .rs-aviso-b:focus-visible { outline: 3px solid #1e4f9c; outline-offset: -3px; }
+#v-rutasegura .rs-ver-mapa { color: #0a5f73; font-weight: 700; }
+:root[data-theme="dark"] #v-rutasegura .rs-ver-mapa { color: #5fd3e6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-rutasegura .rs-ver-mapa { color: #5fd3e6; } }
+#v-rutasegura .rs-mapa-caja { padding: 0 12px 12px; }
+#v-rutasegura .rs-mapa { height: 280px; border-radius: 12px; border: 2px solid #c7ced6; background: #dfe6ec; z-index: 0; }
+#v-rutasegura .rs-mapa-pie { margin: 6px 0 0; font-weight: 700; }
+#v-rutasegura .rs-pin-aviso span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #c8102e; color: #fff; font: 800 1.25rem/1 var(--fa); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }

@@ -14,7 +14,7 @@
   // Textos que se escriben sin T("...") directo (los traduce la función «traducir», grupo «rutasegura»)
   /* textos */
   const TEXTOS_EXTRA = ["Verde", "Naranja", "Rojo", "Tormenta", "Nieve", "Lluvia helada", "Rachas de viento muy fuertes", "Lluvia muy fuerte", "Casi sin visibilidad", "Rachas de viento fuertes", "Lluvia fuerte", "Posible hielo", "Niebla o poca visibilidad",
-    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Cámara", "Viento fuerte", "Lluvia fuerte o nieve", "Posible hielo", "Niebla", "Accidentes y carreteras cortadas en mi ruta"];
+    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Cámara", "Viento fuerte", "Lluvia fuerte o nieve", "Posible hielo", "Niebla", "Accidentes y carreteras cortadas en mi ruta", "Desde aquí", "Hasta aquí"];
   /* fin textos */
   const UMBRALES = { rachaRoja: 80, rachaNaranja: 60, lluviaNaranja: 2.5, lluviaRoja: 8, hielo: 1, nieblaVis: 1000, ciegoVis: 200 };
   const $ = (id) => document.getElementById(id);
@@ -123,7 +123,7 @@
   }
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}, PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}, AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; } catch (_) { return null; } };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
@@ -168,9 +168,62 @@
     } catch (_) { AV = null; }
     pinta();
   }
-  const avisoHTML = (x) => `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}"><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
+  // Un aviso se toca y enseña en un mapa el TRAMO afectado, de dónde a dónde (el padre, 13/12/2026: «cuando toque, que me enseñe en el mapa de dónde a dónde está el problema»)
+  const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
+  const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
+    return `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
     <span>${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${x.texto ? " · " + esc(x.texto) : ""}</span>
-    ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}</li>`;
+    ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}
+    <small class="rs-ver-mapa">${esc(abierto ? T("Ocultar el mapa") : T("Toca para ver el tramo en el mapa"))}</small></button>
+    ${abierto ? `<div class="rs-mapa-caja"><div class="rs-mapa" id="rs-mapa" role="img" aria-label="${esc(T("Mapa del tramo afectado"))}"></div>
+      <p class="rs-mapa-pie" id="rs-mapa-pie">${esc(kt ? (kt[1] ? T("Tramo afectado: del km {a} al km {b}", { a: kt[0], b: kt[1] }) : T("Aviso en el km {a}", { a: kt[0] })) : "")}</p></div>` : ""}</li>`; };
+  // ---------- Mapa del tramo (Leaflet alojado en lib/, mapa de OpenStreetMap: ambos ya permitidos) ----------
+  let LEAFLET = null, MAPA = null;
+  function cargaLeaflet() {
+    if (LEAFLET) return LEAFLET;
+    return (LEAFLET = new Promise((ok, mal) => {
+      if (window.L && window.L.map) return ok(window.L);
+      const v = typeof VERSION_WEB !== "undefined" ? VERSION_WEB : "";
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "lib/leaflet.css?v=" + v; document.head.appendChild(css);
+      const js = document.createElement("script"); js.src = "lib/leaflet.js?v=" + v;
+      js.onload = () => ok(window.L); js.onerror = () => { LEAFLET = null; js.remove(); mal(new Error("mapa")); };
+      document.head.appendChild(js);
+    }));
+  }
+  // Los puntos de la línea de la ruta entre dos posiciones (para pintar el tramo siguiendo la carretera, no en recta)
+  function tramoEnRuta(fina, a, b) {
+    const cerca = (p) => { let m = 1e9, k = 0; fina.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], (q[1] - p[1]) * Math.cos(p[0] * Math.PI / 180)); if (d < m) { m = d; k = i; } }); return k; };
+    const i = cerca(a), j = cerca(b), lo = Math.min(i, j), hi = Math.max(i, j);
+    return [a, ...fina.slice(lo, hi + 1).map((q) => [q[0], q[1]]), b];
+  }
+  const kmLinea = (l) => { let t = 0; for (let i = 1; i < l.length; i++) { const dx = (l[i][1] - l[i - 1][1]) * Math.cos(l[i][0] * Math.PI / 180) * 111.32, dy = (l[i][0] - l[i - 1][0]) * 110.54; t += Math.hypot(dx, dy); } return t; };
+  async function pintaMapaAviso() {
+    const caja = $("rs-mapa"); if (!caja) return;
+    const x = (AV && AV.lista || []).find((y) => y.id === AV_ABIERTO), r = leeRuta()?.r; if (!x || !r) return;
+    let L; try { L = await cargaLeaflet(); } catch (_) { caja.innerHTML = `<p class="msg err">${esc(T("No se ha podido cargar el mapa. Comprueba que tienes internet."))}</p>`; return; }
+    if (MAPA) { try { MAPA.remove(); } catch (_) { /* */ } MAPA = null; }
+    const tactil = matchMedia("(pointer: coarse)").matches;
+    MAPA = L.map(caja, { zoomControl: true, dragging: !tactil, tap: false, scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA);
+    const fina = (r.fina || r.puntos.map((q) => [q[0], q[1]])).map((q) => [q[0], q[1]]);
+    L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(MAPA);
+    const a = [x.lat, x.lon], b = x.lat2 != null ? [x.lat2, x.lon2] : null;
+    let acotar;
+    if (b) {
+      const tramo = tramoEnRuta(fina, a, b);
+      L.polyline(tramo, { color: "#c8102e", weight: 9, opacity: .95, className: "rs-tramo" }).addTo(MAPA);
+      L.circleMarker(a, { radius: 9, color: "#fff", weight: 3, fillColor: "#c8102e", fillOpacity: 1 }).bindTooltip(T("Desde aquí"), { permanent: true, direction: "top" }).addTo(MAPA);
+      L.circleMarker(b, { radius: 9, color: "#fff", weight: 3, fillColor: "#7a0a1c", fillOpacity: 1 }).bindTooltip(T("Hasta aquí"), { permanent: true, direction: "bottom" }).addTo(MAPA);
+      acotar = L.latLngBounds(tramo);
+      const pie = $("rs-mapa-pie"); if (pie && !pie.textContent) pie.textContent = T("Tramo afectado: unos {km} km", { km: Math.max(0.1, Math.round(kmLinea(tramo) * 10) / 10).toString().replace(".", ",") });
+    } else {
+      L.marker(a, { icon: L.divIcon({ className: "rs-pin-aviso", html: "<span>!</span>", iconSize: [34, 34], iconAnchor: [17, 17] }) }).addTo(MAPA);
+      acotar = L.latLngBounds([a, a]);
+    }
+    MAPA.fitBounds(acotar, { padding: [40, 40], maxZoom: 14 });
+    setTimeout(() => MAPA && MAPA.invalidateSize(), 80);
+    caja.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
   function pintaAvisos() {
     const c = $("rs-avisos-res"); if (!c) return;
     if (!leeRuta()) { c.innerHTML = ""; return; }
@@ -281,6 +334,10 @@
     $("rs-ver").addEventListener("click", consulta);
     $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "camaras") cargaCamaras(); } });
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
+    $("rs-avisos").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rs-av]"); if (!b) return;
+      AV_ABIERTO = AV_ABIERTO === b.dataset.rsAv ? "" : b.dataset.rsAv; pinta(); pintaMapaAviso();
+    });
     $("rs-camaras").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-cam]");
       if (b) { const id = b.dataset.rsCam; CAM_VER[id] = CAM_VER[id] ? 0 : Date.now(); pinta(); return; }
