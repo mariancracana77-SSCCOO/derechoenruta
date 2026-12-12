@@ -326,6 +326,7 @@
   "Volver arriba": "Voltar ao topo",
   "Estás en": "Estás em",
   "Tu día": "O teu dia", "Ver el Registro": "Ver o Registo",
+  "Libre": "Folga",
   "Hoy llevas": "Hoje tens",
   "Esta semana llevas": "Esta semana já fizeste",
   "Apuntar mi día": "Registar o meu dia",

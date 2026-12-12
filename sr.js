@@ -326,6 +326,7 @@
   "Volver arriba": "Nazad na vrh",
   "Estás en": "Nalaziš se u",
   "Tu día": "Tvoj dan", "Ver el Registro": "Vidi evidenciju",
+  "Libre": "Slobodno",
   "Hoy llevas": "Danas imaš",
   "Esta semana llevas": "Ove nedelje imaš iza sebe",
   "Apuntar mi día": "Upiši moj dan",

@@ -367,7 +367,7 @@
     c.innerHTML = `<span class="ar-sello" aria-hidden="true"><b>Calsina</b><b>Carré</b></span><span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>${hoyT > 0 ? `<span class="ar-hoy">${esc(tr("Hoy llevas"))} <b>${esc(hoyT.toLocaleString(loc, { style: "currency", currency: "EUR" }))}</b></span>` : ""}
       <span class="ar-corte" aria-hidden="true"></span>
       ${ruta}
-      <span class="ar-barras" data-libre="${esc(window.__INI_LIBRE || "A")}" aria-hidden="true">${barras}</span>
+      <span class="ar-barras" aria-hidden="true">${barras}</span>
       <span class="ar-cta">${esc(tr("Apuntar mi día"))}</span>`;
     cuenta($("ar-cifra"), g.total, g.eur);
   }

@@ -326,6 +326,7 @@
   "Volver arriba": "Nach oben",
   "Estás en": "Du bist in",
   "Tu día": "Dein Tag", "Ver el Registro": "Protokoll ansehen",
+  "Libre": "Frei",
   "Hoy llevas": "Heute hast du",
   "Esta semana llevas": "Diese Woche hast du",
   "Apuntar mi día": "Meinen Tag eintragen",

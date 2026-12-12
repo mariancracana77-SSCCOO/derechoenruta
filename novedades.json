@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "384",
+   "fecha": "2026-12-12",
+   "titulo": "Los días libres se ven en azul en el Inicio",
+   "cambios": [
+    {
+     "que": "En las barras de la semana del Inicio, los días sin nada apuntado ahora salen como una columna con rayas azules y la palabra «Libre», para que se vea fácil que es un día sin trabajo. No cambia ninguna cifra ni nada de lo que has apuntado.",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "383",
    "fecha": "2026-12-12",
    "titulo": "Fiestas de todos los países europeos en Mi calendario",
