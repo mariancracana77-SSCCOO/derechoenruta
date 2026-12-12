@@ -410,17 +410,23 @@
       if (visto.length) RC.tramos(visto.filter(g => RC.K[g.k]), ahora).forEach(g => {
         if (g.k === "x" || g.e <= dia0 || g.s >= dia0 + DIAMS) return;
         const l = Math.max(0, (g.s - dia0) / DIAMS * 100), w = Math.max(.6, (Math.min(g.e, dia0 + DIAMS) - Math.max(g.s, dia0)) / DIAMS * 100);
-        cinta += `<i class="ar-ct-${esc(g.t)}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
+        const viva = g.abierta && ahora - g.s < 16 * H;
+        cinta += `<i class="ar-ct-${esc(g.t)}${viva ? " ar-ct-ahora" : ""}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
       });
       const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
       const x = descanso();
-      const h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span><b class="ar-md-hora">${esc(hhmm(ahora))}</b></span><span class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></span><span class="ar-md-pie">${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))} · ${esc(tr("Ver el Registro"))}</span>`;
+      // el tramo desde que empezó la jornada hasta ahora se va rellenando solo (tenue, por detrás de las actividades)
+      let prog = ""; if (x && x.ini < ahora) { const pi = Math.max(0, (x.ini - dia0) / DIAMS * 100), pf = Math.min(100, (ahora - dia0) / DIAMS * 100); if (pf > pi) prog = `<em class="ar-md-prog" style="left:${pi.toFixed(2)}%;width:${(pf - pi).toFixed(2)}%"></em>`; }
+      // la fase en la que estás ahora (solo se muestra; nada se escribe)
+      const ult = visto[visto.length - 1], viva = ult && R.tipo(ult.k) && ahora - ult.s < 16 * H && ult.k !== "x" && !(x && ult.s < x.ini - 60000);
+      const fase = viva ? `<span class="ar-md-fase ar-md-f-${esc(R.tipo(ult.k))}"><i></i>${esc(tr(R.nombre(ult.k)))} · ${esc(tr("Desde las {hora}", { hora: hhmm(ult.s) }))}</span>` : `<span class="ar-md-fase">${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span>`;
+      const h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span><b class="ar-md-hora">${esc(hhmm(ahora))}</b></span><span class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${prog}${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></span><span class="ar-md-pie">${fase}<span class="ar-md-ver">${esc(tr("Ver el Registro"))}</span></span>`;
       if (!el) { el = document.createElement("a"); el.id = "ar-md-barra"; el.className = "ar-md-barra"; el.href = "#registro"; const cab = $("cb-cab"); if (cab && cab.parentElement === m) cab.insertAdjacentElement("afterend", el); else m.prepend(el); }
       { const cab = $("cb-cab"); if (cab && el.previousElementSibling === cab) cab.classList.add("cb-unida"); } // cabina y barra, una sola pieza: sin esquinas redondas entre las dos
       if (el.innerHTML !== h) el.innerHTML = h;
     } catch (_) {}
   }
-  setInterval(() => { try { if (document.visibilityState === "visible") pintaBarraMiDia(); } catch (_) {} }, 60000);
+  setInterval(() => { try { if (document.visibilityState === "visible") pintaBarraMiDia(); } catch (_) {} }, 30000);
   function pintaMiDia() {
     const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
     const loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";

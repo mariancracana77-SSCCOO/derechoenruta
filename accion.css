@@ -3009,3 +3009,14 @@ body.ar .ar-md-barra .ar-cinta-h b { white-space: nowrap; }
 body.ar .ar-md-barra { border-radius: 0 0 24px 24px; max-width: 460px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 12px 16px 14px; }
 body.ar .ar-md-sup { gap: 12px; }
 body.ar .ar-md-sup > span { white-space: nowrap; }
+/* «Tu día»: se rellena sola y se ilumina la fase en la que estás */
+body.ar .ar-md-prog { position: absolute; top: 0; bottom: 0; background: rgba(255, 255, 255, .13); border-radius: 2px; }
+body.ar .ar-md-barra .ar-ct-ahora { box-shadow: 0 0 10px 1px rgba(255, 255, 255, .55); filter: brightness(1.25); z-index: 1; }
+@media (prefers-reduced-motion: no-preference) { body.ar .ar-md-barra .ar-ct-ahora { animation: arMdLate 2.4s ease-in-out infinite; } }
+@keyframes arMdLate { 50% { filter: brightness(1.55); box-shadow: 0 0 14px 3px rgba(255, 255, 255, .75); } }
+body.ar .ar-md-pie { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+body.ar .ar-md-fase { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; color: #fff; }
+body.ar .ar-md-fase i { width: 10px; height: 10px; border-radius: 50%; background: #8a93a3; box-shadow: 0 0 8px currentColor; }
+body.ar .ar-md-f-c i { background: var(--act-c); color: var(--act-c); } body.ar .ar-md-f-o i { background: var(--act-o); color: var(--act-o); }
+body.ar .ar-md-f-d i { background: var(--act-d); color: var(--act-d); } body.ar .ar-md-f-r i { background: var(--act-r); color: var(--act-r); }
+body.ar .ar-md-ver { opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
