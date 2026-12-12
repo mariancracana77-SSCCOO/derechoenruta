@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "388",
+   "fecha": "2026-12-12",
+   "titulo": "Barras de incentivos en verde suave",
+   "cambios": [
+    {
+     "que": "Las barras de la semana en Mis incentivos ahora llevan un verde suave con ondas, como el botón del euro. Antes era un verde más fuerte.",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "387",
    "fecha": "2026-12-12",
    "titulo": "Aviso de mensajes nuevos de Claude",
