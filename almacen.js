@@ -278,16 +278,15 @@
     idb(function (db) {
       var t = db.transaction("kv", "readonly"), r = t.objectStore("kv").getAll();
       r.onsuccess = function () {
-        var a = r.result || [], i, n = 0, mig = 0, poner = [], quitar = [], ahora = Date.now();
+        var a = r.result || [], i, n = 0, mig = 0, cand = [], previos = [], quitar = [], ahora = Date.now();
         for (i = 0; i < a.length; i++) {
           var it = a[i]; if (!it || typeof it.k !== "string" || !/^ccoo-/.test(it.k) || it.k === "ccoo-al-prueba" || typeof it.v !== "string") continue;
           if (propio(ram, it.k)) continue;
-          var usable = !!(LSreal && !activo), cur = null, ok = false;
+          var usable = !!(LSreal && !activo), cur = null;
           if (usable) { try { cur = orig.get ? orig.get.call(LSreal, it.k) : LSreal.getItem(it.k); } catch (e) {} }
           if (it.mig && LSreal) { // ya pasado en una carga anterior: aquí solo se limpia (si localStorage está en reserva, el dato ya está allí)
             if (usable) {
-              if (cur !== it.v && !CHURN.test(it.k)) poner.push({ k: "previo:" + it.k + ":" + ahora, v: it.v });
-              if (cur !== it.v) AL.conflictos++;
+              if (cur !== it.v) { AL.conflictos++; if (!CHURN.test(it.k)) previos.push({ k: "previo:" + it.k + ":" + ahora, v: it.v }); }
               quitar.push({ k: it.k, v: it.v });
             }
             continue;
@@ -295,30 +294,53 @@
           // (it.mig sin localStorage: el dato se ve como cualquier otro de la reserva, para no hacerlo desaparecer mientras dure el bloqueo)
           if (usable) {
             if (cur === it.v) { quitar.push({ k: it.k, v: it.v }); continue; }
-            try { orig.set.call(LSreal, it.k, it.v); ok = (orig.get.call(LSreal, it.k) === it.v); } catch (e) { ok = false; }
-            if (ok) { if (cur !== null) { AL.conflictos++; if (!CHURN.test(it.k)) poner.push({ k: "previo:" + it.k + ":" + ahora, v: cur }); } poner.push({ k: it.k, v: it.v, mig: 1 }); mig++; AL.migradas++; continue; }
-            try { if (cur !== null) orig.set.call(LSreal, it.k, cur); } catch (e) {}
-            activa("QuotaExceededError");
+            cand.push({ k: it.k, v: it.v, cur: cur });
+            if (cur !== null && !CHURN.test(it.k)) previos.push({ k: "previo:" + it.k + ":" + ahora, v: cur });
+            continue;
           }
           ram[it.k] = it.v; sup[it.k] = it.v; n++;
         }
+        var terminado = false;
         var fin = function () {
+          if (terminado) return; terminado = true;
           if (!n && !mig) return;
           AL.claves = Object.keys(ram).length; if (n) aVentana();
-          // Reserva traída a la memoria: la carga siguiente la arranca desde el nombre de la ventana (ahí no se vuelve a entrar aquí, no hay bucle).
+          // Hay reserva en memoria: la carga siguiente la arranca desde el nombre de la ventana (ahí no se vuelve a entrar aquí, no hay bucle).
           // Solo se recarga si ese nombre quedó escrito de verdad.
-          if (n && !mig) { if (!desdeNombre && typeof window.name === "string" && window.name.indexOf(PRE) === 0) { try { location.reload(); } catch (e) {} } return; }
+          if (n) { if (!desdeNombre && typeof window.name === "string" && window.name.indexOf(PRE) === 0) { try { location.reload(); } catch (e) {} } return; }
           unaRecarga();
         };
-        if (poner.length || quitar.length) {
-          try {
-            // Todo en UNA operación y sin pisar lo que otra pestaña haya escrito entretanto: solo se pasa/borra si la entrada sigue igual
-            var w = db.transaction("kv", "readwrite"), st = w.objectStore("kv"), q;
-            poner.forEach(function (e) { if (e.mig) { var g = st.get(e.k); g.onsuccess = function () { if (g.result && g.result.v === e.v && !g.result.mig) st.put(e); }; } else st.put(e); });
+        // Una operación sobre IndexedDB con su función de «terminada» (o de «no se pudo»: no se toca nada y se vuelve a intentar en la carga siguiente)
+        var escribe = function (ops, bien, mal) {
+          if (!ops) return bien();
+          var w, hecho = false, ok = function () { if (!hecho) { hecho = true; bien(); } }, ko = function () { if (!hecho) { hecho = true; mal(); } };
+          try { w = db.transaction("kv", "readwrite"); w.oncomplete = ok; w.onerror = w.onabort = ko; ops(w.objectStore("kv")); } catch (e) { try { w.abort(); } catch (x) {} ko(); }
+        };
+        // FASE 2: pasar a localStorage (ya con lo viejo apartado a salvo en IndexedDB), marcar lo pasado y limpiar lo que ya estaba igual
+        var fase2 = function () {
+          var marcar = [];
+          cand.forEach(function (c) {
+            var ok = false;
+            try { orig.set.call(LSreal, c.k, c.v); ok = (orig.get.call(LSreal, c.k) === c.v); } catch (e) { ok = false; }
+            if (ok) { marcar.push(c); mig++; AL.migradas++; if (c.cur !== null) AL.conflictos++; return; }
+            try { if (c.cur !== null) orig.set.call(LSreal, c.k, c.cur); } catch (e) {}
+            activa("QuotaExceededError"); ram[c.k] = c.v; sup[c.k] = c.v; n++;
+          });
+          // sin pisar lo que otra pestaña haya escrito entretanto: solo se marca/borra si la entrada sigue igual
+          var ops = (marcar.length || quitar.length) ? (function (st) {
+            marcar.forEach(function (c) { var g = st.get(c.k); g.onsuccess = function () { if (g.result && g.result.v === c.v && !g.result.mig) st.put({ k: c.k, v: c.v, mig: 1 }); }; });
             quitar.forEach(function (e) { var g = st.get(e.k); g.onsuccess = function () { if (g.result && g.result.v === e.v) st.delete(e.k); }; });
-            w.oncomplete = fin; w.onerror = w.onabort = fin;
-          } catch (e) { fin(); }
-        } else fin();
+          }) : null;
+          escribe(ops, fin, fin);
+        };
+        // FASE 1: apartar lo viejo («previo:…») ANTES de tocar localStorage; si esa escritura falla, no se toca nada
+        if (!cand.length && !previos.length && !quitar.length && !n) return;
+        if (previos.length) escribe(function (st) { previos.forEach(function (e) { st.put(e); }); }, fase2, function () {
+          // no se pudo apartar lo viejo: localStorage NO se toca; lo de IndexedDB se ve desde la reserva (así lo más nuevo no queda escondido) y se reintenta más adelante
+          if (cand.length) { activa("QuotaExceededError"); cand.forEach(function (c) { ram[c.k] = c.v; sup[c.k] = c.v; n++; }); }
+          fin();
+        });
+        else fase2();
       };
     });
   }

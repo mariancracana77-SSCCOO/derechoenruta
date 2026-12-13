@@ -17,6 +17,7 @@ const INIT = () => {
   if (m.includes("lleno")) { const o = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException("llena", "QuotaExceededError"); }; }
   if (m.includes("bloqss")) dbg("sessionStorage", { configurable: true, get() { throw new DOMException("denegado", "SecurityError"); } });
   if (m.includes("lento")) { const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 1500)); } }); return r; }; }
+  if (m.includes("noprevio")) { const pp = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (v) { if (v && typeof v.k === "string" && v.k.indexOf("previo:") === 0) throw new DOMException("llena", "QuotaExceededError"); return pp.apply(this, arguments); }; }
   if (m.includes("sindb")) dbg("indexedDB", { configurable: true, get() { return undefined; } });
   if (m.includes("movilfull")) { try { navigator.storage.estimate = () => Promise.resolve({ usage: 95, quota: 100 }); } catch (e) {} }
   if (!m.includes("bloq")) try { if (!localStorage.getItem("ccoo-aviso-privacidad")) Object.getPrototypeOf(localStorage).constructor; } catch (e) {}
@@ -119,6 +120,14 @@ const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = ind
     const f = await abre(ctx, "lleno"); await f.p.evaluate(() => { localStorage.setItem("ccoo-copia", "c1"); localStorage.setItem("ccoo-ultima-visita", "u1"); }); await f.p.waitForTimeout(700); await f.p.close();
     const v = await abre(ctx, "normal"); await v.p.waitForTimeout(2500); const idb = (await idbTodo(v.p)) || [];
     ok(!idb.some(i => /^previo:ccoo-(copia|ultima-visita)/.test(i.k)), "12 sin «previo» de claves que la app reescribe en cada arranque"); await ctx.close(); }
+  // 13 si NO se puede apartar lo viejo (IndexedDB llena), localStorage no se pisa: no se pierde el valor viejo
+  { const ctx = await ctxNuevo(nav); const n0 = await abre(ctx, "normal"); await n0.p.evaluate(() => localStorage.setItem("ccoo-y", "viejo-v0")); await n0.p.close();
+    const f = await abre(ctx, "lleno"); await f.p.evaluate(() => localStorage.setItem("ccoo-y", "nuevo-v1")); await f.p.waitForTimeout(700); await f.p.close();
+    const v = await abre(ctx, "normal-noprevio"); await v.p.waitForTimeout(2500);
+    const ls = await v.p.evaluate(() => localStorage.getItem("ccoo-y")); const idb = (await idbTodo(v.p)) || [];
+    ok(ls === "nuevo-v1" && idb.some(i => i.k === "ccoo-y" && i.v === "nuevo-v1") && !idb.some(i => /^previo:/.test(i.k)), "13 sin poder apartar lo viejo: no se toca localStorage, lo nuevo se ve desde la reserva y sigue en IndexedDB (" + ls + ")");
+    const v2 = await abre(ctx, "normal"); await v2.p.waitForTimeout(2500); const l2 = await v2.p.evaluate(() => localStorage.getItem("ccoo-y")); const i2 = (await idbTodo(v2.p)) || [];
+    ok(l2 === "nuevo-v1" && i2.some(i => /^previo:ccoo-y:/.test(i.k) && i.v === "viejo-v0"), "13 al poder, pasa lo nuevo y aparta lo viejo (" + l2 + ")"); await ctx.close(); }
   // 10 la copia en archivo lleva los «previo» (en «previos»)
   { const ctx = await ctxNuevo(nav); await ctx.addInitScript(() => { window.__blobs = []; const o = URL.createObjectURL; URL.createObjectURL = function (b) { window.__blobs.push(b); return o.call(URL, b); }; HTMLAnchorElement.prototype.click = function () {}; });
     const n0 = await abre(ctx, "normal"); await n0.p.evaluate(() => localStorage.setItem("ccoo-y", "viejo")); await n0.p.close();
