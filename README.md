@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 401
+- Inicio (Lorena, 13/12/2026: «esos botones no harán falta»): en el móvil sale siempre la vista sencilla de la v394 (tique de Registro y 4 teclas). Ya no sale el botón «Ver la cabina / Vista sencilla», y con él tampoco «Lluvia, nieve y niebla», que era de la cabina. No se borra nada: el código de la cabina sigue, y la clave `ccoo-inicio-vista` no se toca (solo deja de leerse). En el PC (1000 px o más) sigue la cabina. Además, las 4 teclas del Registro (Más > Registro) se ven igual que las de Inicio (regla de Lorena de la v353; desde la v394 se habían quedado distintas). Deshacer: `git revert` de esta versión.
+
 ## Versión 400
 - «Todas las semanas» en un selector de una línea (el padre, petición n.º 85: «como en idiomas… tiras mucho pa\' abajo, algo más útil»): en Mis incentivos > Semana, en vez de la lista larga hay un selector con todas las semanas apuntadas (semana, fechas e importe) y la que estás viendo marcada; al elegir otra, se abre. Solo cambia cómo se ve: ningún importe ni dato guardado.
 

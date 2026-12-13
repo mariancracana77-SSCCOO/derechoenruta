@@ -6,7 +6,9 @@
   const CLAVE = "ccoo-inicio-vista", h = document.documentElement;
   const lee = () => { try { return localStorage.getItem(CLAVE) === "cabina" ? "cabina" : "simple"; } catch (_) { return "simple"; } };
   const pon = (v) => h.classList.toggle("ini-simple", v === "simple");
-  pon(lee()); // antes de pintar, para que no parpadee
+  // v401 (Lorena: «esos botones no harán falta»): en el móvil siempre la vista sencilla. La clave «ccoo-inicio-vista» no se
+  // borra ni se cambia: solo deja de leerse aquí. Para volver a dejar elegir, poner otra vez pon(lee()) y quitar el display:none de .ini-vista.
+  pon("simple"); // antes de pintar, para que no parpadee
   const tr = (t) => typeof window.trRO === "function" ? window.trRO(t) : t;
   document.addEventListener("DOMContentLoaded", () => {
     const b = document.getElementById("ini-vista"); if (!b) return;
