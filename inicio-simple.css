@@ -1,0 +1,104 @@
+/* «Mi día» sencillo (propuesta; ver inicio-simple.js). Todo va bajo html.ini-simple y solo en el móvil: al quitar esa clase
+   (botón «Ver la cabina») el Inicio queda exactamente como antes. No se toca cabina.css ni cabina.js. */
+.ini-vista { align-self: flex-end; margin: 8px 2px 0 auto; padding: 8px 14px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line, #c8d5e5);
+  background: transparent; color: var(--ink2, #44587a); font: 600 .9rem/1 var(--fa, "Archivo", system-ui, sans-serif); cursor: pointer; display: block; }
+.ini-vista:focus-visible { outline: 3px solid #0E5FAE; outline-offset: 2px; }
+@media (min-width: 1000px) { .ini-vista { display: none; } }
+@media (max-width: 999px) {
+  /* 1. primero los botones de la jornada: la tarjeta de Registro sube arriba del todo */
+  html.ini-simple body.ar .ar-grandes { display: contents; }
+  html.ini-simple body.ar .ar-grandes > * { margin-inline: -14px; }
+  html.ini-simple .ar-inicio > .ar-marca { order: -5; }
+  html.ini-simple #ar-reg { order: -4; }
+  html.ini-simple #ar-midia { order: -3; }
+  html.ini-simple #ar-paso { order: -2; }
+  /* 2. «Mi día»: tres datos grandes en vez del dibujo */
+  html.ini-simple .cb-cab { aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; box-shadow: none; isolation: auto; color: var(--ink, #0b1e3c); }
+  html.ini-simple .cb-cab > :not(.cb-cab-salpi), html.ini-simple .cb-cab-salpi > :not(.cb-relojes), html.ini-simple .cb-efx, html.ini-simple .cb-reloj svg { display: none !important; }
+  html.ini-simple .cb-cab::before, html.ini-simple .cb-cab::after, html.ini-simple .cb-cab-salpi::before, html.ini-simple .cb-cab-salpi::after,
+  html.ini-simple .cb-relojes::before, html.ini-simple .cb-relojes::after, html.ini-simple .cb-reloj::before, html.ini-simple .cb-reloj::after { display: none !important; }
+  html.ini-simple .cb-cab-salpi { position: static; height: auto; }
+  html.ini-simple .cb-relojes { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; filter: none; }
+  html.ini-simple .cb-cab .cb-reloj { align-content: center; gap: 4px; min-height: 96px; padding: 12px 4px; border-radius: 12px; background: var(--card, #fff);
+    border: 1px solid var(--line, #c8d5e5); box-shadow: var(--sh, none); color: var(--ink, #0b1e3c); transform: none; margin: 0; top: auto; }
+  html.ini-simple .cb-cab .cb-r-txt { position: static; }
+  html.ini-simple .cb-cab .cb-r-v, html.ini-simple .cb-cab .cb-grande .cb-r-v { font: 700 1.7rem/1 var(--fc, "Barlow Condensed", sans-serif); color: var(--ink, #0b1e3c); text-shadow: none; }
+  html.ini-simple .cb-cab .cb-r-gan .cb-r-v { color: var(--ok, #17703a); }
+  html.ini-simple .cb-cab .cb-pronto .cb-r-v { color: var(--warn, #9e4700); }
+  html.ini-simple .cb-cab .cb-mal .cb-r-v { color: var(--bad, #b42318); }
+  html.ini-simple .cb-cab .cb-r-t { font: 700 .86rem/1.15 var(--fa, "Archivo", sans-serif); color: var(--ink, #0b1e3c); }
+  html.ini-simple .cb-cab .cb-r-s { font-size: .76rem; color: var(--ink2, #44587a); white-space: normal; }
+  html.ini-simple .cb-cab .cb-r-pie { margin-top: 0; }
+  /* 3. La tarjeta de la jornada, hermana de «Mis incentivos» (Lorena: «el estilo tiques como Mis incentivos y la web me mola»;
+        tras varias pruebas: «el diseño en general no me gusta, mejóralo»). Misma receta que aquella: una franja de color con
+        su título y, dentro, un tique de papel con el borde de arriba troquelado; letra grande de rótulo para lo importante,
+        una raya doble, UN botón naranja para lo que toca hacer y las actividades como líneas del tique separadas por puntos
+        (sin cajas ni sombras duras). Usa el papel y la tinta del Inicio (--papel, --p-ink), que cambian solos en oscuro. */
+  html.ini-simple body.ar #ar-reg { --band: var(--c-des); gap: 12px; padding: 16px 18px 20px; background: var(--c-des); color: #fff; }
+  html.ini-simple #ar-reg .ar-reg-cab b { font: 700 1.6rem/1 var(--fc, "Barlow Condensed", sans-serif); letter-spacing: .01em; text-transform: none; opacity: 1; }
+  html.ini-simple body.ar #ar-reg .ar-reg-ver { background: none; color: #fff; padding: 0 2px; min-height: 44px; border-radius: 0; font: 600 1rem/1 var(--fa, "Archivo", sans-serif); text-decoration: underline; text-underline-offset: 4px; }
+  html.ini-simple #ar-reg .ar-reg-in { position: relative; gap: 12px; padding: 22px 16px 10px; border-radius: 14px; background: var(--papel); color: var(--p-ink); box-shadow: none; }
+  html.ini-simple #ar-reg .ar-reg-in::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 10px; pointer-events: none;
+    background: radial-gradient(circle at 8px 0, var(--band) 5px, transparent 5.6px) 0 0 / 16px 10px repeat-x; }
+  /* lo que haces ahora */
+  html.ini-simple #ar-reg .ar-reg-pant { gap: 10px; padding: 0 0 14px; border-radius: 0; background: none; color: var(--p-ink); box-shadow: none; border-bottom: 4px double var(--p-ink); }
+  html.ini-simple #ar-reg .ar-pant-sup { color: var(--p-ink2); font: 700 .78rem/1.2 ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace; }
+  html.ini-simple #ar-reg .ar-pant-led { background: none; box-shadow: inset 0 0 0 2px var(--p-ink2); }
+  html.ini-simple #ar-reg .ar-pant-led.on { background: #1f9d57; box-shadow: none; }
+  html.ini-simple #ar-reg .ar-pant-hora { color: var(--p-ink); font-size: .95rem; }
+  html.ini-simple #ar-reg .ar-reg-tx b { font: 700 2.1rem/.95 var(--fc, "Barlow Condensed", sans-serif); letter-spacing: 0; }
+  html.ini-simple #ar-reg .ar-reg-tx span { color: var(--p-ink2); opacity: 1; font: 600 .95rem/1.3 var(--fa, "Archivo", sans-serif); }
+  html.ini-simple #ar-reg .ar-reg-tm { color: var(--p-ink); text-shadow: none; font: 700 1.9rem/1 var(--fc, "Barlow Condensed", sans-serif); letter-spacing: .01em; }
+  html.ini-simple #ar-reg .ar-cinta-pista { height: 12px; border-radius: 6px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--p-ink) 22%, transparent) 0 1px, transparent 1px 12.5%), color-mix(in srgb, var(--p-ink) 9%, transparent); }
+  html.ini-simple #ar-reg .ar-cinta-pista u { background: var(--p-ink); box-shadow: none; width: 3px; }
+  html.ini-simple #ar-reg .ar-cinta-h { color: var(--p-ink2); }
+  /* la jornada: un solo botón naranja, el que toca; el otro, discreto */
+  html.ini-simple #ar-reg .ar-reg-jor { margin: 2px 0 0; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  html.ini-simple #ar-reg .ar-reg-jor:has(.ar-rini.off) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  html.ini-simple #ar-reg .ar-reg-jor .ar-rini, html.ini-simple #ar-reg .ar-reg-jor .ar-rfin { min-height: 56px; border-radius: 12px; background: var(--acc, #ff7a1f); color: var(--acc-tx, #1a1208); box-shadow: none; font: 700 1.15rem/1.1 var(--fa, "Archivo", sans-serif); }
+  html.ini-simple #ar-reg .ar-reg-jor .off, html.ini-simple #ar-reg .ar-reg-jor [disabled] { background: none; color: var(--p-ink2); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p-ink) 28%, transparent); opacity: 1; filter: none; font-weight: 600; font-size: .95rem; }
+  html.ini-simple #ar-reg .ar-reg-jor-n { margin: -4px 0 0; color: var(--p-ink2); opacity: 1; font: 600 .9rem/1.3 var(--fa, "Archivo", sans-serif); text-align: left; }
+  html.ini-simple #ar-reg .ar-rp:active { transform: translateY(2px); box-shadow: none; }
+  /* las cuatro actividades: 4 teclas de salpicadero, como antes (Lorena), con la luz de arriba que se enciende en su color */
+  html.ini-simple #ar-reg .ar-reg-bot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html.ini-simple #ar-reg .ar-rb { flex-direction: column; justify-content: center; gap: 8px; min-height: 104px; padding: 20px 8px 12px; border-radius: 14px; text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f4f8 60%, #e6ebf1 100%); color: #1a1914; border: 0;
+    box-shadow: 0 4px 0 #b9c2ce, 0 6px 12px rgba(20, 30, 45, .16), inset 0 1px 0 #fff, inset 0 0 0 1px rgba(20, 30, 45, .08); transform: none; }
+  html.ini-simple #ar-reg .ar-rb::before { display: block; top: 8px; width: 44px; height: 7px; margin-left: -22px; border-radius: 4px;
+    background: linear-gradient(180deg, #9aa4b1, #c4ccd6); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .25), 0 1px 0 #fff; }
+  /* símbolos macizos de Phosphor Icons (licencia MIT), guardados aquí y puestos como máscara; planos, cada uno en su color */
+  html.ini-simple #ar-reg .ar-rb-ic, html.ini-simple #ar-reg .ar-reg-ic { position: relative; flex: none; width: 40px; height: 40px; margin: 0; border-radius: 0; background: none; box-shadow: none; color: var(--tono); }
+  html.ini-simple #ar-reg .ar-reg-ic { width: 46px; height: 46px; }
+  html.ini-simple #ar-reg .ar-rb-ic .icono, html.ini-simple #ar-reg .ar-rt-c .ar-reg-ic .icono, html.ini-simple #ar-reg .ar-rt-o .ar-reg-ic .icono,
+  html.ini-simple #ar-reg .ar-rt-d .ar-reg-ic .icono, html.ini-simple #ar-reg .ar-rt-r .ar-reg-ic .icono { display: none; }
+  html.ini-simple #ar-reg .ar-rb-ic::before, html.ini-simple #ar-reg .ar-rt-c .ar-reg-ic::before, html.ini-simple #ar-reg .ar-rt-o .ar-reg-ic::before,
+  html.ini-simple #ar-reg .ar-rt-d .ar-reg-ic::before, html.ini-simple #ar-reg .ar-rt-r .ar-reg-ic::before { content: ""; position: absolute; inset: 1px; background: currentColor;
+    -webkit-mask: var(--pic) center / contain no-repeat; mask: var(--pic) center / contain no-repeat; }
+  html.ini-simple #ar-reg .ar-rb-c, html.ini-simple #ar-reg .ar-rt-c { --pic: url(ini-volante.svg); --tono: #0e5fae; --luz: #58b0ff; }
+  html.ini-simple #ar-reg .ar-rb-o, html.ini-simple #ar-reg .ar-rt-o { --pic: url(ini-martillo.svg); --tono: #d97a00; --luz: #ffb238; }
+  html.ini-simple #ar-reg .ar-rb-d, html.ini-simple #ar-reg .ar-rt-d { --pic: url(ini-espera.svg); --tono: #6b3fa0; --luz: #c095f5; }
+  html.ini-simple #ar-reg .ar-rb-r, html.ini-simple #ar-reg .ar-rt-r { --pic: url(ini-cama.svg); --tono: #17733f; --luz: #4fe091; }
+  html.ini-simple #ar-reg .ar-rt-n, html.ini-simple #ar-reg .ar-rt-x { --tono: var(--p-ink2); }
+  html.ini-simple #ar-reg .ar-rt-n .ar-reg-ic .icono, html.ini-simple #ar-reg .ar-rt-x .ar-reg-ic .icono { width: 34px; height: 34px; }
+  html.ini-simple #ar-reg .ar-rb-ic { width: 38px; height: 38px; }
+  html.ini-simple #ar-reg .ar-rb-n { font: 700 1.05rem/1.15 var(--fa, "Archivo", sans-serif); letter-spacing: 0; text-transform: none; hyphens: none; overflow-wrap: anywhere; }
+  /* encendida: la tecla se hunde, la luz de arriba se enciende en su color y el borde se tiñe un poco */
+  html.ini-simple #ar-reg .ar-rb.on { background: linear-gradient(180deg, #eef2f7, #e3e9f0); transform: translateY(3px);
+    box-shadow: 0 1px 0 #b9c2ce, 0 2px 6px rgba(20, 30, 45, .12), inset 0 2px 4px rgba(20, 30, 45, .12), inset 0 0 0 1px rgba(20, 30, 45, .1); }
+  html.ini-simple #ar-reg .ar-rb.on::before { background: linear-gradient(180deg, #fff 0%, var(--luz) 45%, var(--tono) 100%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tono) 70%, #000), 0 0 8px 2px var(--luz), 0 0 20px 6px color-mix(in srgb, var(--luz) 55%, transparent); }
+  html.ini-simple #ar-reg .ar-rb:active { transform: translateY(3px); box-shadow: 0 1px 0 #b9c2ce, inset 0 0 0 1px rgba(20, 30, 45, .1); }
+  html.ini-simple #ar-reg .ar-reg-pide { border-radius: 12px; background: var(--p-ink); color: var(--papel); box-shadow: none; }
+}
+@keyframes ini-testigo { 50% { filter: brightness(1.12); } }
+@keyframes ini-enciende { 0% { opacity: .2; filter: brightness(.5); } 16% { opacity: 1; filter: brightness(1.6); } 30% { opacity: .45; filter: brightness(.8); } 48% { opacity: 1; filter: brightness(1.3); } 100% { opacity: 1; filter: brightness(1); } }
+@media (max-width: 999px) and (prefers-reduced-motion: no-preference) {
+  html.ini-simple #ar-reg .ar-rb.on::before { animation: ini-enciende .7s ease-out both, ini-testigo 2.6s ease-in-out .9s infinite; }
+  html.ini-simple #ar-reg .ar-rb { transition: transform 90ms cubic-bezier(.23, 1, .32, 1), box-shadow 90ms; }
+}
+/* el tique es de papel claro también en modo oscuro, como Mis incentivos (Lorena: «el mismo diseño») */
+@media (max-width: 999px) {
+  :root[data-theme="dark"].ini-simple #ar-reg .ar-reg-in { --papel: #e1e6ee; --p-ink: #1a1914; --p-ink2: #4b4a43; }
+}
+@media (max-width: 999px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]).ini-simple #ar-reg .ar-reg-in { --papel: #e1e6ee; --p-ink: #1a1914; --p-ink2: #4b4a43; }
+}
