@@ -3156,3 +3156,12 @@ body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-rutasegura .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; } }
 #v-rutasegura .rs-sindatos b { font-size: 1.05rem; }
 #v-rutasegura .rs-global.sin { border-color: #6b7078; } #v-rutasegura .rs-global.sin .rs-semaf { background: #9aa5b1; }
+
+/* v396 (el padre: «mételos en una pestaña, ocupa mucho y se ve horrible»): el idioma de las guías es una lista desplegable de una línea */
+.tut-idi-lista, body.ar .tut-ver-idi { display: flex; align-items: center; gap: 8px; }
+.tut-idi-lista select, body.ar .tut-ver-idi select { min-height: 44px; max-width: 100%; padding: 0 14px; border: 2px solid var(--k-line, var(--line)); border-radius: 999px; background: var(--k-card, var(--card)); color: inherit; font: inherit; font-weight: 700; }
+.tut-idi-lista select:focus-visible, body.ar .tut-ver-idi select:focus-visible { outline: 3px solid var(--hi, var(--ink)); outline-offset: 2px; }
+body.ar .tut-ver-idi-t { width: auto; }
+
+/* v397: la escena del camión de Mis descansos se oculta (no se borra) */
+.ar-desc-escena { display: none !important; }

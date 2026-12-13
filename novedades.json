@@ -2,6 +2,20 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "397",
+   "fecha": "2026-12-13",
+   "titulo": "El idioma de las guías, en una lista",
+   "cambios": [
+    {
+     "que": "En las guías (Mis incentivos, Descansos y demás) y en «Me he perdido», el idioma de la explicación ya no son 8 botones grandes: es una lista desplegable de una línea. Eliges el idioma y se guarda igual que antes."
+    },
+    {
+     "que": "En Mis descansos ya no sale la animación del camión en la gasolinera. La cabina de Inicio sigue igual.",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
    "v": "395",
    "fecha": "2026-12-13",
    "titulo": "El descanso largo se ve como descanso semanal",

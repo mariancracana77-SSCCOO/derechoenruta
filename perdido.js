@@ -180,7 +180,7 @@
     menu.innerHTML = `<div class="tut-menu" role="dialog" aria-modal="true" aria-labelledby="tut-tit" lang="${lang}" dir="${ar ? "rtl" : "ltr"}">
       <div class="tut-menu-cab"><span class="tut-menu-ic">${ico("pregunta")}</span><h2 id="tut-tit">${ec(u().tit)}</h2><button type="button" class="tut-x" data-tut="cerrar" aria-label="${ec(u().cerrar)}">${ico("cerrar")}</button></div>
       <p class="tut-idi-tit">${ico("idioma", "p")}<span>${ec(u().idioma)}</span></p>
-      <div class="tut-idiomas" role="group" aria-label="${ec(u().idioma)}">${IDIOMAS.map(([k, n]) => `<button type="button" data-tut-idioma="${k}" lang="${k}" aria-pressed="${k === lang}"${k === "ar" ? ' dir="rtl"' : ""}>${ec(n)}</button>`).join("")}</div>
+      <div class="tut-idiomas tut-idi-lista"><select data-tut-idioma-sel aria-label="${ec(u().idioma)}">${IDIOMAS.map(([k, n]) => `<option value="${k}" lang="${k}"${k === lang ? " selected" : ""}>${ec(n)}</option>`).join("")}</select></div>
       <h3 class="tut-que">${ec(u().que)}</h3><p class="tut-sub">${ec(u().sub)}</p>
       <div class="tut-temas">
         <button type="button" class="tut-tema tut-todo" data-tut-tema="todo"><span class="tut-tema-ic">${ico("siguiente")}</span><b>${ec(u().todo)}</b></button>
@@ -319,13 +319,19 @@
       b.lang = l; b.dir = l === "ar" ? "rtl" : "ltr";
       b.innerHTML = `<span class="tut-ver-play" aria-hidden="true"></span><span>${ec(U.ver)}</span>`;
       g.setAttribute("aria-label", U.idioma); g.lang = l;
-      g.innerHTML = `<span class="tut-ver-idi-t">${ico("idioma", "p")}<span>${ec(U.idioma)}</span></span>` + IDIOMAS.map(([k, n]) => `<button type="button" data-tut-idi-aqui="${k}" data-vista="${vista}" lang="${k}" aria-pressed="${k === l}"${k === "ar" ? ' dir="rtl"' : ""}>${ec(n)}</button>`).join("");
+      g.innerHTML = `<span class="tut-ver-idi-t">${ico("idioma", "p")}<span>${ec(U.idioma)}</span></span>` + `<select data-tut-idi-aqui-sel data-vista="${vista}" aria-label="${ec(U.idioma)}">${IDIOMAS.map(([k, n]) => `<option value="${k}" lang="${k}"${k === l ? " selected" : ""}>${ec(n)}</option>`).join("")}</select>`; // v396 (el padre: «mételos en una pestaña, ocupa mucho»): lista desplegable en vez de 8 botones
     }
   }
   ponVideos();
 
   // ---------- Botones ----------
   btn.addEventListener("click", abreMenu);
+  document.addEventListener("change", (e) => {
+    const m = e.target.closest && e.target.closest("[data-tut-idioma-sel]");
+    if (m) { lang = m.value; pon("ccoo-tut-idioma", lang); pintaMenu(); ponVideos(); const x = menu.querySelector("[data-tut-idioma-sel]"); if (x) x.focus(); return; }
+    const q = e.target.closest && e.target.closest("[data-tut-idi-aqui-sel]");
+    if (q) { aqui[q.dataset.vista] = q.value; pon("ccoo-tut-idiomas", JSON.stringify(aqui)); ponVideos(); const x = document.querySelector(`[data-tut-idi-aqui-sel][data-vista="${q.dataset.vista}"]`); if (x) x.focus(); }
+  });
   document.addEventListener("click", (e) => {
     const idi = e.target.closest("[data-tut-idioma]"), tema = e.target.closest("[data-tut-tema]"), b = e.target.closest("[data-tut]");
     if (idi) { lang = idi.dataset.tutIdioma; pon("ccoo-tut-idioma", lang); pintaMenu(); ponVideos(); const x = menu.querySelector(`[data-tut-idioma="${lang}"]`); if (x) x.focus(); return; }

@@ -590,7 +590,7 @@
   // el reloj de la tarjeta corre cada segundo mientras Inicio se ve (solo cambia el texto del tiempo)
   setInterval(() => { const t = $("ar-reg-tm"); if (t && !document.hidden && t.dataset.s && document.body.dataset.vista === "inicio") t.textContent = crono(Date.now() - (+t.dataset.s)); }, 1000);
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
-  function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }
+  function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = ""; return; /* v397 (el padre/Lorena: quitar la animación del camión en Mis descansos; se oculta, el código sigue: git revert para volver) */ if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }
   function pintaInicio() {
     pintaDescEscena();
     try {
