@@ -3169,3 +3169,20 @@ body.ar .tut-ver-idi-t { width: auto; }
 .mapa-sin-red { position: absolute; left: 8px; right: 8px; bottom: 28px; z-index: 1000; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.96); color: #14202e; border: 2px solid #b36a00; font-size: .9375rem; font-weight: 600; pointer-events: none; }
 .mapa-sin-red[hidden] { display: none; }
 :root[data-theme="dark"] .mapa-sin-red { background: rgba(20,32,46,.96); color: #fff; }
+
+/* v404 (el padre, vía Lorena: «esto un poco más compacto; es demasiado grande y ocupa demasiado»): la tarjeta «Mis incentivos» de Inicio ocupa menos alto en el móvil:
+   importe, texto, barras y botón más ajustados. No se quita nada ni cambia ningún importe; la letra sigue legible (el tamaño de letra de Lorena sigue mandando). */
+@media (max-width: 760px) {
+  body.ar .ar-inc { padding-top: 10px; padding-bottom: 12px; gap: 6px; }
+  body.ar .ar-inc .ar-gcab { margin-bottom: 0; }
+  body.ar .ar-inc .ar-cifra { font-size: min(4.4rem, 19cqw); line-height: .95; border-top-width: 3px; padding-top: 2px; }
+  body.ar .ar-inc .ar-gtxt { font-size: 1rem; line-height: 1.15; }
+  body.ar .ar-inc .ar-ruta { margin: 0; }
+  body.ar .ar-inc .ar-ruta-t { margin-top: 2px; }
+  body.ar .ar-inc .ar-ruta-t b { font-size: 1.3rem; }
+  body.ar .ar-inc .ar-ruta-t > span { font-size: .95rem; }
+  body.ar .ar-inc .ar-barras { height: 62px; margin: 4px 0 14px; }
+  body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 34px + 8px); }
+  body.ar .ar-inc .ar-barras i span { margin-top: 3px; font-size: .9rem; }
+  body.ar .ar-inc .ar-cta { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+}
