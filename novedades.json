@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "399",
+   "fecha": "2026-12-13",
+   "titulo": "La ruta guardada ya no pierde detalle",
+   "cambios": [
+    {
+     "que": "Cuando el móvil se queda sin espacio, la última ruta de Aparcamientos y Ruta segura ya no pierde el trazado fino: se guarda simplificada (sin separarse de la ruta real más de unos metros). Los avisos y el mapa del tramo siguen saliendo bien.",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": "398",
    "fecha": "2026-12-13",
    "titulo": "Los mapas ya vistos salen sin internet",

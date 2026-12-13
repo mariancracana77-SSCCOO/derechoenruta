@@ -405,10 +405,33 @@
 
   // ---------- Última ruta guardada en el móvil (v108, lo pidió el padre: para usarla sin cobertura) ----------
   const CLAVE_RUTA = "ccoo-aparcar-ruta";
+  // v399: simplifica una línea [[lat, lon], ...] quitando los puntos que se desvían menos de «tol» metros del tramo recto (Douglas-Peucker, sin recursión)
+  function simplificaLinea(p, tol) {
+    const n = p.length; if (n < 3) return p;
+    const k = Math.cos(p[0][0] * Math.PI / 180), X = (q) => q[1] * 111320 * k, Y = (q) => q[0] * 110540, mantener = new Uint8Array(n);
+    mantener[0] = mantener[n - 1] = 1; const pila = [[0, n - 1]];
+    while (pila.length) {
+      const [a, b] = pila.pop(); let dm = 0, im = -1;
+      const ax = X(p[a]), ay = Y(p[a]), bx = X(p[b]), by = Y(p[b]), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+      for (let i = a + 1; i < b; i++) {
+        const px = X(p[i]) - ax, py = Y(p[i]) - ay, t = l2 ? Math.max(0, Math.min(1, (px * dx + py * dy) / l2)) : 0, ex = px - t * dx, ey = py - t * dy, d = ex * ex + ey * ey;
+        if (d > dm) { dm = d; im = i; }
+      }
+      if (im > 0 && dm > tol * tol) { mantener[im] = 1; pila.push([a, im], [im, b]); }
+    }
+    return p.filter((_, i) => mantener[i]);
+  }
   function guardaUltima() {
     if (!RUTA) return;
     const { costes, tramosPais, alternativas, ...r } = RUTA;
-    try { localStorage.setItem(CLAVE_RUTA, JSON.stringify({ t: Date.now(), r })); } catch (_) { try { localStorage.setItem(CLAVE_RUTA, JSON.stringify({ t: Date.now(), r: { ...r, fina: null } })); } catch (_) {} }
+    // v399 (Lorena: «guardar siempre la ruta fina»): si no cabe entera, se guarda igualmente la ruta fina pero simplificada (se quitan los puntos
+    // que casi no cambian la forma, con 3, 8 y 25 m de margen); solo si ni así cabe se guarda sin ella, como antes. Los puntos «puntos» no cambian.
+    const guarda = (x) => { try { localStorage.setItem(CLAVE_RUTA, JSON.stringify({ t: Date.now(), r: x })); return true; } catch (_) { return false; } };
+    if (!guarda(r)) {
+      let ok = false;
+      if (Array.isArray(r.fina) && r.fina.length > 2) for (const tol of [3, 8, 25]) { if (guarda({ ...r, fina: simplificaLinea(r.fina, tol) })) { ok = true; break; } }
+      if (!ok) guarda({ ...r, fina: null });
+    }
     pintaUltima();
   }
   const leeUltima = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u?.r?.puntos?.length ? u : null; } catch (_) { return null; } };
