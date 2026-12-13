@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 407
+- PDF de Mis incentivos (Lorena: «Quita Aparte, pon Hoja semanal empresa»): el título de la tabla del PDF con detalles, que decía «Aparte (como la liquidación de gastos de viaje)», ahora dice «Hoja semanal empresa». Solo cambia ese texto: importes y cálculos iguales. Comprobado en el PDF real: arriba pone «Mis incentivos · Derecho en Ruta» y no hay «Sección Sindical»; «CCOO» solo queda en partes internas invisibles (la marca para recuperar copias y los nombres de la letra).
+
 ## Versión 406
 - Mis incentivos, hoja en PDF (Lorena: «que por defecto salga la resumida»): en «Tipo de PDF» sale primero y preseleccionado «Resumen de la semana»; «Con detalles» sigue disponible. No se guardaba ninguna elección antes, así que no se pisa ninguna; el contenido de los PDF no cambia (importes y cálculos iguales).
 
