@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 408
+- Mapa sin internet (Lorena: «estaría bien tener un mapa siempre descargado, así en caso de no internet se use ese»): primera prueba con el corredor Girona–Barcelona (24 MB, mapa vectorial de OpenStreetMap, extracto de Protomaps, licencia ODbL). Botón «Descargar» en Ruta segura y un aviso en Inicio («Ahora no» lo calla una semana): nunca se descarga solo; pregunta si no hay wifi; tope de 150 MB; «Quitar» lo borra (solo ese mapa). Se guarda en el móvil (caché «dr-mapa») y el service worker lo sirve por trozos sin internet; los mapas de la app (Ruta segura, Aparcar, Compañeros, Registro, Muelles) lo dibujan por debajo del mapa normal. El archivo está en el bucket público «mapas» del Supabase de la app (sin dominio nuevo ni cambio de CSP). Librería: protomaps-leaflet 5.1.0 (BSD-3) en lib/.
+
 ## Versión 407
 - PDF de Mis incentivos (Lorena: «Quita Aparte, pon Hoja semanal empresa»): el título de la tabla del PDF con detalles, que decía «Aparte (como la liquidación de gastos de viaje)», ahora dice «Hoja semanal empresa». Solo cambia ese texto: importes y cálculos iguales. Comprobado en el PDF real: arriba pone «Mis incentivos · Derecho en Ruta» y no hay «Sección Sindical»; «CCOO» solo queda en partes internas invisibles (la marca para recuperar copias y los nombres de la letra).
 

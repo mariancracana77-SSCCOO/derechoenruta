@@ -1378,4 +1378,13 @@ window.SR_MAS = {
   "km {km} de tu ruta": "km {km} tvoje rute",
   "Tramo afectado: {zona} (del km {a} al {b})": "Pogođena deonica: {zona} (od km {a} do {b})",
   "Aviso: {zona}": "Upozorenje: {zona}",
+  "Mapa sin internet": "Mapa bez interneta",
+  "¿Mapa sin internet?": "Mapa bez interneta?",
+  "Descargar": "Preuzmi",
+  "Descargando…": "Preuzimanje…",
+  "Cancelada.": "Otkazano.",
+  "Descargado · {mb} MB": "Preuzeto · {mb} MB",
+  "{mb} MB": "{mb} MB",
+  "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Preuzmi mapu svog koridora da je vidiš i bez interneta. Uradi to preko wifi-ja. Zauzima malo i možeš je ukloniti kad hoćeš: ništa tvoje se ne briše.",
+  "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Preuzmi mapu {nombre} ({mb} MB) da je vidiš i bez pokrivenosti. Bolje preko wifi-ja.",
 };

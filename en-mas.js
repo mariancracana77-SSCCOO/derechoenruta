@@ -1381,4 +1381,13 @@ window.EN_MAS = {
   "km {km} de tu ruta": "km {km} of your route",
   "Tramo afectado: {zona} (del km {a} al {b})": "Affected stretch: {zona} (km {a} to {b})",
   "Aviso: {zona}": "Warning: {zona}",
+  "Mapa sin internet": "Map without internet",
+  "¿Mapa sin internet?": "Map without internet?",
+  "Descargar": "Download",
+  "Descargando…": "Downloading…",
+  "Cancelada.": "Cancelled.",
+  "Descargado · {mb} MB": "Downloaded · {mb} MB",
+  "{mb} MB": "{mb} MB",
+  "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Download your corridor map to see it even without internet. Do it on wifi. It is small and you can remove it any time: nothing of yours is deleted.",
+  "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Download the {nombre} map ({mb} MB) to see it even without coverage. Better on wifi.",
 };

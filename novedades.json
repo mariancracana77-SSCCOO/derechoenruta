@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "408",
+   "fecha": "2026-12-13",
+   "titulo": "Mapa que se ve sin internet (prueba)",
+   "cambios": [
+    {
+     "que": "Prueba del mapa descargable: puedes bajar el mapa del corredor Girona–Barcelona (24 MB) desde Ruta segura o desde el aviso de Inicio. Una vez bajado, los mapas de la app lo usan cuando no hay internet. No se descarga nada solo y puedes quitarlo cuando quieras.",
+     "ver": "rutasegura"
+    }
+   ]
+  },
+  {
    "v": "407",
    "fecha": "2026-12-13",
    "titulo": "PDF: «Hoja semanal empresa»",

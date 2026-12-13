@@ -642,10 +642,10 @@
       const mapa = L.map(caja, { zoomControl: true, dragging: !tactil, tap: true });
       mapa.attributionControl.setPrefix(false);
       let fallos = 0;
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' })
+      const rasterM = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' })
         .on("tileerror", () => { if (++fallos === 3) mapaMsg(T("El mapa no se ve bien: parece que no hay internet. Los puntos de tus clientes siguen ahí.")); })
         .on("tileload", () => { if (fallos) { fallos = 0; mapaMsg(""); } })
-        .addTo(mapa);
+        .addTo(mapa); if (window.MapaOffline) window.MapaOffline.adjunta(L, mapa, rasterM);
       MAPA = { mapa, capa: L.layerGroup().addTo(mapa), tactil, btn: null, yo: null };
       controlYo(mapa, "mapa");
       // v193 (petición n.º 61): «Pantalla completa», como en «Aparcamientos en mi ruta»: el mapa ocupa toda la pantalla
@@ -816,10 +816,10 @@
       const mapa = L.map($("mue-elige-mapa"), { zoomControl: true, dragging: !tactil, tap: true });
       mapa.attributionControl.setPrefix(false);
       let fallos = 0;
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' })
+      const rasterM = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' })
         .on("tileerror", () => { if (++fallos === 3) msg.textContent = T("El mapa no se ve bien: parece que no hay internet. Puedes escribir la latitud y la longitud a mano."); })
         .on("tileload", () => { if (fallos) { fallos = 0; msg.textContent = ""; } })
-        .addTo(mapa);
+        .addTo(mapa); if (window.MapaOffline) window.MapaOffline.adjunta(L, mapa, rasterM);
       mapa.on("click", (e) => { ponPunto(e.latlng.lat, e.latlng.lng); rellena(e.latlng.lat, e.latlng.lng); });
       ELIGE = { mapa, punto: null, yo: null };
       controlYo(mapa, "elige");

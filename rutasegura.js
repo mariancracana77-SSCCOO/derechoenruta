@@ -244,7 +244,7 @@
     if (MAPA) { try { MAPA.remove(); } catch (_) { /* */ } MAPA = null; }
     const tactil = matchMedia("(pointer: coarse)").matches;
     MAPA = L.map(caja, { zoomControl: true, dragging: !tactil, tap: false, scrollWheelZoom: false });
-    window.avisoMapaSinTeselas(L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA), MAPA);
+    { const raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA); window.avisoMapaSinTeselas(raster, MAPA); }
     const fina = (r.fina || r.puntos.map((q) => [q[0], q[1]])).map((q) => [q[0], q[1]]);
     L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(MAPA);
     const a = [x.lat, x.lon], b = x.lat2 != null ? [x.lat2, x.lon2] : null;
@@ -375,6 +375,7 @@
 
   function inicia() {
     if (!$("v-rutasegura")) return;
+    if (window.MapaOffline && $("rs-mapaoff")) { window.MapaOffline.pinta($("rs-mapaoff")); addEventListener("dr-mapa", () => window.MapaOffline.pinta($("rs-mapaoff"))); } // v408: mapa sin internet
     $("rs-ver").addEventListener("click", consulta);
     $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "camaras") cargaCamaras(); } });
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });

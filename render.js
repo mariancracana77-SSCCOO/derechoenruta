@@ -203,6 +203,7 @@ window.avisoMapaSinTeselas = (capa, mapa, texto) => {
   const pon = (t) => { if (!caja) { caja = document.createElement("div"); caja.className = "mapa-sin-red"; caja.setAttribute("role", "status"); mapa.getContainer().appendChild(caja); } caja.textContent = t; caja.hidden = !t; };
   capa.on("tileerror", () => { if (++fallos === 3) pon(texto || ((window.RO_T && window.RO_T(SIN)) || SIN)); });
   capa.on("tileload", () => { if (fallos) { fallos = 0; if (caja) caja.hidden = true; } });
+  if (window.MapaOffline) window.MapaOffline.adjunta(window.L, mapa, capa); // v408: si hay un mapa descargado del corredor, se dibuja por debajo (se ve sin internet)
   return capa;
 };
 window.IDIOMAS = { ca: "Català", en: "English", ro: "Română", ar: "العربية", fr: "Français", pt: "Português", de: "Deutsch", pl: "Polski", sr: "Srpski" };

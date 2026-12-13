@@ -1378,4 +1378,13 @@ window.PT_MAS = {
   "km {km} de tu ruta": "km {km} da tua rota",
   "Tramo afectado: {zona} (del km {a} al {b})": "Troço afetado: {zona} (do km {a} ao {b})",
   "Aviso: {zona}": "Aviso: {zona}",
+  "Mapa sin internet": "Mapa sem internet",
+  "¿Mapa sin internet?": "Mapa sem internet?",
+  "Descargar": "Descarregar",
+  "Descargando…": "A descarregar…",
+  "Cancelada.": "Cancelado.",
+  "Descargado · {mb} MB": "Descarregado · {mb} MB",
+  "{mb} MB": "{mb} MB",
+  "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Descarrega o mapa do teu corredor para o ver mesmo sem internet. Faz isso com wifi. Ocupa pouco e podes removê-lo quando quiseres: nada teu é apagado.",
+  "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Descarrega o mapa {nombre} ({mb} MB) para o ver mesmo sem cobertura. Melhor com wifi.",
 };

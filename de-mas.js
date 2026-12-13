@@ -1378,4 +1378,13 @@ window.DE_MAS = {
   "km {km} de tu ruta": "km {km} deiner Route",
   "Tramo afectado: {zona} (del km {a} al {b})": "Betroffener Abschnitt: {zona} (km {a} bis {b})",
   "Aviso: {zona}": "Warnung: {zona}",
+  "Mapa sin internet": "Karte ohne Internet",
+  "¿Mapa sin internet?": "Karte ohne Internet?",
+  "Descargar": "Herunterladen",
+  "Descargando…": "Wird heruntergeladen…",
+  "Cancelada.": "Abgebrochen.",
+  "Descargado · {mb} MB": "Heruntergeladen · {mb} MB",
+  "{mb} MB": "{mb} MB",
+  "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Lade die Karte deiner Strecke herunter, um sie auch ohne Internet zu sehen. Am besten mit WLAN. Sie ist klein und du kannst sie jederzeit entfernen: nichts von dir wird gelöscht.",
+  "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Lade die Karte {nombre} ({mb} MB) herunter, um sie auch ohne Empfang zu sehen. Am besten mit WLAN.",
 };

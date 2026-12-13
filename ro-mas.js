@@ -1077,4 +1077,13 @@ window.RO_MAS = {
   "km {km} de tu ruta": "km {km} al rutei tale",
   "Tramo afectado: {zona} (del km {a} al {b})": "Tronson afectat: {zona} (de la km {a} la {b})",
   "Aviso: {zona}": "Avertizare: {zona}",
+  "Mapa sin internet": "Hartă fără internet",
+  "¿Mapa sin internet?": "Hartă fără internet?",
+  "Descargar": "Descarcă",
+  "Descargando…": "Se descarcă…",
+  "Cancelada.": "Anulat.",
+  "Descargado · {mb} MB": "Descărcat · {mb} MB",
+  "{mb} MB": "{mb} MB",
+  "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Descarcă harta traseului tău ca s-o vezi chiar fără internet. Fă-o cu wifi. Ocupă puțin și o poți șterge oricând: nu se șterge nimic de-al tău.",
+  "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Descarcă harta {nombre} ({mb} MB) ca s-o vezi chiar fără acoperire. Mai bine cu wifi.",
 };

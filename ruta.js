@@ -278,7 +278,7 @@
         const L = this.L;
         this.m = L.map(this.capa.querySelector(".rg-mapa"), { zoomControl: false, attributionControl: true });
         this.m.attributionControl.setPrefix(false);
-        const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(this.m);
+        const t = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(this.m); if (window.MapaOffline) window.MapaOffline.adjunta(L, this.m, t);
         let avisado = false, textoAviso = "";
         this.t = t;
         let conError = false; t.on("loading", () => { conError = false; });
