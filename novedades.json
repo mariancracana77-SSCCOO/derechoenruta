@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "404",
+   "fecha": "2026-12-13",
+   "titulo": "Tarjeta «Mis incentivos» más compacta",
+   "cambios": [
+    {
+     "que": "En Inicio, la tarjeta «Mis incentivos» ocupa menos: el importe va a la izquierda y más pequeño, las barras son más bajas y se quitan las líneas de kilómetros. No cambia ningún importe ni lo que tienes apuntado.",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "403",
    "fecha": "2026-12-13",
    "titulo": "«Grabar mi ruta» ya no se corta al recargar la web",

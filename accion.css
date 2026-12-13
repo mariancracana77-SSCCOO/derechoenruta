@@ -3177,7 +3177,7 @@ body.ar .tut-ver-idi-t { width: auto; }
   body.ar .ar-inc .ar-gcab { margin-bottom: 0; }
   body.ar .ar-inc .ar-cifra { font-size: min(4.4rem, 19cqw); line-height: .95; border-top-width: 3px; padding-top: 2px; text-align: left; } /* Lorena: el importe a la izquierda, junto a «Esta semana llevas» */
   body.ar .ar-inc .ar-gtxt { font-size: 1rem; line-height: 1.15; }
-  body.ar .ar-inc .ar-ruta { margin: 0; }
+  body.ar .ar-inc .ar-ruta { display: none; } /* v404 (el padre: «sin km»): las líneas de kilómetros de la tarjeta se ocultan (los km y su cálculo no se tocan; se siguen apuntando en «Apuntar mi día») */
   body.ar .ar-inc .ar-ruta-t { margin-top: 2px; }
   body.ar .ar-inc .ar-ruta-t b { font-size: 1.3rem; }
   body.ar .ar-inc .ar-ruta-t > span { font-size: .95rem; flex-basis: 100%; white-space: normal; } /* el subtítulo en su línea, sin cortarse */
