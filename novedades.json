@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "406",
+   "fecha": "2026-12-13",
+   "titulo": "El PDF sale resumido por defecto",
+   "cambios": [
+    {
+     "que": "Al descargar el PDF de la semana en Mis incentivos, ahora sale elegido el «Resumen de la semana». Si quieres el PDF con todos los detalles, lo eliges en «Tipo de PDF». Los importes no cambian.",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": "405",
    "fecha": "2026-12-13",
    "titulo": "Barras de la semana más altas",

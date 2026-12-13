@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 406
+- Mis incentivos, hoja en PDF (Lorena: «que por defecto salga la resumida»): en «Tipo de PDF» sale primero y preseleccionado «Resumen de la semana»; «Con detalles» sigue disponible. No se guardaba ninguna elección antes, así que no se pisa ninguna; el contenido de los PDF no cambia (importes y cálculos iguales).
+
 ## Versión 405
 - Inicio, tarjeta «Mis incentivos» (Lorena: «al quitar los km, que las columnas de abajo no estén tan compactas»): las barras de la semana (Lu–Do) son más altas (de 62 a 104 px) y respiran más, y la tarjeta sigue compacta (unos 425 px, antes unos 565). Solo estilo: ningún importe ni dato cambia.
 

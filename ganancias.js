@@ -952,8 +952,8 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
   const pdfIdi = () => PDF_IDI || (PDF_TXT[miIdioma()] ? miIdioma() : "es");
   const pdfT = (idi, k, v) => ((PDF_TXT[idi] || PDF_TXT.es)[k] || PDF_TXT.es[k]).replace(/\{(\w+)\}/g, (m, x) => v && v[x] != null ? v[x] : m);
   // Tipo de PDF de la semana: «detalle» (lo de siempre) o «resumen» (lo ganado por día + lo aparte, como la liquidación)
-  let TIPO_PDF = "detalle";
-  const tipoPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Tipo de PDF"))}</span><select data-pdf-tipo><option value="detalle"${TIPO_PDF === "detalle" ? " selected" : ""}>${esc(T("Con detalles"))}</option><option value="resumen"${TIPO_PDF === "resumen" ? " selected" : ""}>${esc(T("Resumen de la semana"))}</option></select></label>`;
+  let TIPO_PDF = "resumen"; // v406 (Lorena: «que por defecto salga la resumida»): sale primero y preseleccionado el resumen; «Con detalles» sigue disponible (no se guarda ninguna elección, así que no se pisa ninguna)
+  const tipoPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Tipo de PDF"))}</span><select data-pdf-tipo><option value="resumen"${TIPO_PDF === "resumen" ? " selected" : ""}>${esc(T("Resumen de la semana"))}</option><option value="detalle"${TIPO_PDF === "detalle" ? " selected" : ""}>${esc(T("Con detalles"))}</option></select></label>`;
   const idiomaPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Idioma del PDF"))}</span><select data-pdf-idioma>${Object.entries(PDF_NOMBRE).map(([k, n]) => `<option value="${k}" lang="${k}"${k === pdfIdi() ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>${PDF_TXT[miIdioma() || "es"] ? "" : `<p class="ayuda">${esc(T("En árabe y en serbio no se puede: la letra del PDF no tiene esas letras."))}</p>`}`;
   // op.titulo: encabezado grande propio; op.mes: «AAAA-MM» para las cuentas del mes; op.fotos: la hoja de trabajo
   function hazPDF(elegidos, op = {}) {
