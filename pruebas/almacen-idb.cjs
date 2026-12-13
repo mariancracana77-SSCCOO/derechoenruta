@@ -16,7 +16,7 @@ const INIT = () => {
   if (m.includes("bloq")) dbg("localStorage", { configurable: true, get() { throw new DOMException("denegado", "SecurityError"); } });
   if (m.includes("lleno")) { const o = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException("llena", "QuotaExceededError"); }; }
   if (m.includes("bloqss")) dbg("sessionStorage", { configurable: true, get() { throw new DOMException("denegado", "SecurityError"); } });
-  if (m.includes("lento")) { const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 1500)); } }); return r; }; }
+  if (m.includes("lento")) { const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 3500)); } }); return r; }; }
   if (m.includes("noprevio")) { const pp = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (v) { if (v && typeof v.k === "string" && v.k.indexOf("previo:") === 0) throw new DOMException("llena", "QuotaExceededError"); return pp.apply(this, arguments); }; }
   if (m.includes("sindb")) dbg("indexedDB", { configurable: true, get() { return undefined; } });
   if (m.includes("movilfull")) { try { navigator.storage.estimate = () => Promise.resolve({ usage: 95, quota: 100 }); } catch (e) {} }
@@ -94,12 +94,12 @@ const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = ind
   { const ctx = await nav.newContext({ serviceWorkers: "block" });
     await ctx.addInitScript(() => { const m = new URLSearchParams(location.search).get("c") || "";
       if (m === "lleno") { Storage.prototype.setItem = function () { throw new DOMException("l", "QuotaExceededError"); }; }
-      if (m === "lento") { const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 1500)); } }); return r; }; } });
+      if (m === "lento") { try { localStorage.setItem("ccoo-y", "v0+edit"); } catch (e) {} const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 3500)); } }); return r; }; } });
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
     const U = c => BASE + "index.html?c=" + c;
     let p = await ctx.newPage(); await p.goto(U("normal")); await p.waitForTimeout(1500); await p.evaluate(() => localStorage.setItem("ccoo-y", "v0")); await p.close();
     p = await ctx.newPage(); await p.goto(U("lleno")); await p.waitForTimeout(1500); await p.evaluate(() => localStorage.setItem("ccoo-y", "v1-importante")); await p.waitForTimeout(800); await p.close();
-    p = await ctx.newPage(); await p.goto(U("lento")); await p.waitForTimeout(300); await p.evaluate(() => localStorage.setItem("ccoo-y", "v0+edit")); await p.waitForTimeout(5500);
+    p = await ctx.newPage(); await p.goto(U("lento")); await p.waitForTimeout(11000); // la edición ("v0+edit") la hace la propia página al arrancar, antes de que IndexedDB conteste
     const ls = await p.evaluate(() => localStorage.getItem("ccoo-y")); const idb = (await idbTodo(p)) || []; const vistos = [ls].concat(idb.filter(i => /ccoo-y/.test(i.k)).map(i => i.v));
     ok(vistos.includes("v1-importante") && vistos.includes("v0+edit"), "7 carrera con IndexedDB lenta: se conservan los dos valores " + JSON.stringify(vistos)); await ctx.close(); }
   // 8 iPhone: causa y pasos propios
@@ -111,7 +111,7 @@ const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = ind
   { const ctx = await ctxNuevo(nav); const { p } = await abre(ctx, "lleno-sindb"); const e = await estado(p); ok(e.rojo && ["priv", "cupo"].includes(e.causa), "9 cuota llena sin IDB: causa " + e.causa); await ctx.close(); }
   // 11 Chrome con «bloquear datos de sitios»: ni localStorage ni sessionStorage, IndexedDB lenta: lo de la reserva SÍ se ve tras cargar
   { const ctx = await ctxNuevo(nav); const a = await abre(ctx, "bloq"); await a.p.evaluate(() => localStorage.setItem("ccoo-w", "dato-importante")); await a.p.waitForTimeout(700); await a.p.close();
-    const b = await ctx.newPage(); await b.goto(BASE + "index.html?c=bloq-bloqss-lento"); await b.waitForTimeout(6000);
+    const b = await ctx.newPage(); await b.goto(BASE + "index.html?c=bloq-bloqss-lento"); await b.waitForTimeout(11000);
     const w = await b.evaluate(() => localStorage.getItem("ccoo-w")); const nv = await b.evaluate(() => performance.getEntriesByType("navigation")[0].type);
     ok(w === "dato-importante" && nv === "reload", "11 sin localStorage ni sessionStorage y con IndexedDB lenta: se ve el dato tras recargar una vez (" + w + ", " + nv + ")");
     await b.evaluate(() => localStorage.setItem("ccoo-w", "otro")); await b.waitForTimeout(600); const c2 = await b.evaluate(() => localStorage.getItem("ccoo-w")); ok(c2 === "otro", "11 y se puede seguir apuntando"); await ctx.close(); }
