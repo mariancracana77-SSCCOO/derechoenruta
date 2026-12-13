@@ -75,18 +75,24 @@
 
   // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los
   // dibujos de Figma (carpeta dib/) en los grupos que lo tienen. Solo adorno (alt vacío).
-  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros", "micalendario"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
+  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros", "micalendario", "rutasegura"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
     let hay = 0;
-    $("ar-grupos").innerHTML = grupos().map(([id, gi, tit, l]) => {
+    // v410: «Mi calendario» y «Ruta segura» van siempre juntas, en una fila propia, para que no quede ningún hueco a su lado
+    const PAR = ["micalendario", "rutasegura"]; let par = [];
+    const tarjetas = grupos().map(([id, gi, tit, l]) => {
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
       const open = DIRECTOS.includes(id) ? false : q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
         <h2><button type="button" data-grupo="${id}"${DIRECTOS.includes(id) ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
-    }).join("");
+    });
+    const ids = grupos().map(g => g[0]);
+    const html = [];
+    ids.forEach((id, i) => { if (PAR.includes(id)) { par.push(tarjetas[i]); if (id === PAR[PAR.length - 1] || ids.slice(i + 1).every(x => !PAR.includes(x))) { const t = par.join(""); if (t) html.push(`<div class="ar-par">${t}</div>`); par = []; } } else html.push(tarjetas[i]); });
+    $("ar-grupos").innerHTML = html.join("");
     $("ar-nada").hidden = !q || hay > 0;
   }
   $("ar-busca").addEventListener("input", pintaMas);

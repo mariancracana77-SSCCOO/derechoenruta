@@ -3200,3 +3200,13 @@ body.ar .tut-ver-idi-t { width: auto; }
 .mo-oferta { margin: 12px 16px; padding: 12px 14px; border: 2px solid var(--azul, #0e5fae); border-radius: 14px; background: var(--tarjeta); }
 .mo-oferta p { margin: 0 0 8px; }
 .mo-oferta-b { display: flex; gap: 8px; flex-wrap: wrap; } .mo-oferta-b[hidden] { display: none; }
+
+/* v410 (Lorena: «igual que hiciste con los otros, haz lo mismo con Ruta segura»): su dibujo (dib/grupo-rutasegura.svg) como Entre compañeros
+   y Mi calendario, y la tarjeta va en fila con Mi calendario (div .ar-par) y tan alta como ella. Solo aspecto. */
+body.ar #ar-grupos .ar-par { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+body.ar #ar-grupos .ar-par > .ar-grupo { margin: 0; }
+body.ar #ar-grupos .ar-par > .ar-grupo:only-child { grid-column: 1 / -1; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { height: 100%; }
+body.ar #ar-grupos .ar-grupo.z-rutasegura { align-self: stretch; }
+body.ar #ar-grupos .ar-grupo.z-rutasegura h2 { height: 100%; }
+body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button { height: 100%; background: linear-gradient(180deg, #0a6a85 0%, #0a5f7e 55%, #08495f 100%) !important; }

@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 410,
+   "fecha": "2026-12-13",
+   "titulo": "Ruta segura con su dibujo en «Más»",
+   "cambios": [
+    {
+     "que": "La tarjeta «Ruta segura» de «Más» lleva ahora un dibujo (camión, escudo, aviso y lluvia), como «Entre compañeros» y «Mi calendario».",
+     "ver": "Más"
+    },
+    {
+     "que": "«Mi calendario» y «Ruta segura» van juntas en una fila, sin huecos a los lados.",
+     "ver": "Más"
+    }
+   ]
+  },
+  {
    "v": "409",
    "fecha": "2026-12-13",
    "titulo": "Guías al día",

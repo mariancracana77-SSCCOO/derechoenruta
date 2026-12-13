@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 410
+
+«Ruta segura» en «Más» lleva su dibujo (dib/grupo-rutasegura.svg) como «Entre compañeros» y «Mi calendario»; las dos tarjetas sueltas van en una fila propia (`.ar-par`) sin hueco. Solo aspecto.
+
 ## Versión 409
 - Guías (revisión del Coordinador, encargo de Lorena: «que las guías visuales marquen todo bien»): (1) «Me he perdido», paso «Registro de actividades»: ya ilumina el Registro de Inicio (`#ar-reg`) y no un atajo que ya no existe; (2) botón «Ir» de «Si empezaste antes» en Descansos: ahora la página baja de verdad hasta la hora (si el desplazamiento suave se queda cortado, se recoloca; sirve para todos los botones «Ir»); (3) guía en imágenes «Letra grande y pantalla oscura»: el dibujo enseña el botón «Arreglar» en vez del contraste (quitado en la v297); (4) «Todo lo demás está en Más»: sin los enlaces del Comité y el sindicato (quitados); (5) «Encontrar otra herramienta»: la guía en imágenes está ARRIBA en Más, no abajo (8 idiomas); (6) paso «Guarda un PDF…»: traducido (inglés, rumano, alemán, portugués y serbio; estaba en español en todos) junto con «Tipo de PDF», «Con detalles» y «Resumen de la semana». Faltan pasos nuevos en la guía (Grabar mi ruta, Ruta segura, mapa sin internet…): esperan a que Lorena diga cuáles.
 
