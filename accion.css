@@ -3175,12 +3175,12 @@ body.ar .tut-ver-idi-t { width: auto; }
 @media (max-width: 760px) {
   body.ar .ar-inc { padding-top: 10px; padding-bottom: 12px; gap: 6px; }
   body.ar .ar-inc .ar-gcab { margin-bottom: 0; }
-  body.ar .ar-inc .ar-cifra { font-size: min(4.4rem, 19cqw); line-height: .95; border-top-width: 3px; padding-top: 2px; }
+  body.ar .ar-inc .ar-cifra { font-size: min(4.4rem, 19cqw); line-height: .95; border-top-width: 3px; padding-top: 2px; text-align: left; } /* Lorena: el importe a la izquierda, junto a «Esta semana llevas» */
   body.ar .ar-inc .ar-gtxt { font-size: 1rem; line-height: 1.15; }
   body.ar .ar-inc .ar-ruta { margin: 0; }
   body.ar .ar-inc .ar-ruta-t { margin-top: 2px; }
   body.ar .ar-inc .ar-ruta-t b { font-size: 1.3rem; }
-  body.ar .ar-inc .ar-ruta-t > span { font-size: .95rem; }
+  body.ar .ar-inc .ar-ruta-t > span { font-size: .95rem; flex-basis: 100%; white-space: normal; } /* el subtítulo en su línea, sin cortarse */
   body.ar .ar-inc .ar-barras { height: 62px; margin: 4px 0 14px; }
   body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 34px + 8px); }
   body.ar .ar-inc .ar-barras i span { margin-top: 3px; font-size: .9rem; }
