@@ -73,10 +73,49 @@ const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = ind
     const v = await abre(ctx, "normal"); await v.p.waitForTimeout(1500);
     const r = await v.p.evaluate(() => ({ x: localStorage.getItem("ccoo-x"), y: localStorage.getItem("ccoo-y"), z: localStorage.getItem("ccoo-z") }));
     ok(r.x === "solo-reserva" && r.y === "nuevo" && r.z === "igual", "5 vuelta a lo normal: pasa a localStorage sin perder nada " + JSON.stringify(r));
-    const idb = await idbTodo(v.p); const ks = (idb || []).map(i => i.k);
-    ok(!ks.includes("ccoo-x") && !ks.includes("ccoo-y"), "5 sin duplicados: lo pasado sale de la reserva (" + ks.join(",") + ")");
-    ok((idb || []).some(i => i.k === "previo:ccoo-y" && i.v === "viejo"), "5 lo viejo de ccoo-y queda guardado aparte como «previo:»");
-    const otra = await abre(ctx, "normal"); await otra.p.waitForTimeout(800); const r2 = await otra.p.evaluate(() => ({ x: localStorage.getItem("ccoo-x"), y: localStorage.getItem("ccoo-y") }));
-    ok(r2.x === "solo-reserva" && r2.y === "nuevo", "5 otra apertura: sigue igual (no se duplica ni se pisa)"); await ctx.close(); }
+    let idb = await idbTodo(v.p); let ks = (idb || []).map(i => i.k);
+    ok(!ks.includes("ccoo-x") && !ks.includes("ccoo-y"), "5 sin duplicados: tras la recarga lo pasado ya no está en la reserva (" + ks.join(",") + ")");
+    ok((idb || []).some(i => /^previo:ccoo-y:\d+$/.test(i.k) && i.v === "viejo"), "5 lo viejo de ccoo-y queda guardado aparte como «previo:…:hora»");
+    const otra = await abre(ctx, "normal"); await otra.p.waitForTimeout(1500); const r2 = await otra.p.evaluate(() => ({ x: localStorage.getItem("ccoo-x"), y: localStorage.getItem("ccoo-y") }));
+    ok(r2.x === "solo-reserva" && r2.y === "nuevo", "5 otra apertura: sigue igual (no se duplica ni se pisa)");
+    const cp = await otra.p.evaluate(() => new Promise(res => { const o = URL.createObjectURL; let b = null; URL.createObjectURL = (x) => { b = x; return o.call(URL, x); }; const bt = document.createElement("a"); window.__copiaTest = () => {}; res(typeof window.__almacenTodo); }));
+    ok(cp === "function", "5 (la copia en archivo lleva los «previo» aparte: se comprueba en el paso 10)"); await ctx.close(); }
+  // 6 un aparato normal NO se confunde con una marca vacía en el nombre de la ventana (tirar para recargar) ni crea la reserva
+  { const ctx = await ctxNuevo(nav); const p = await ctx.newPage(); await p.goto(BASE + "index.html?c=normal"); await p.waitForTimeout(1500);
+    await p.evaluate(() => { window.__almacenVolcar && window.__almacenVolcar(); }); const nom = await p.evaluate(() => window.name);
+    ok(!/^ccoo-al:/.test(nom), "6 la marca vacía ya no se escribe en el nombre de la ventana (" + JSON.stringify(nom) + ")");
+    await p.evaluate(() => { window.name = "ccoo-al:{}"; }); await p.reload(); await p.waitForTimeout(2500); const e = await estado(p);
+    ok(e.al.modo === "normal" && !e.rojo && !e.nota, "6 con una marca vacía de una versión anterior sigue en modo normal, sin aviso");
+    const dbs = await p.evaluate(() => indexedDB.databases().then(l => l.map(x => x.name))); ok(!dbs.includes("ccoo-almacen"), "6 y sin crear la reserva"); await ctx.close(); }
+  // 7 carrera: IndexedDB tarda en abrir y la app edita antes: no se pierde ninguno de los dos valores
+  { const ctx = await nav.newContext({ serviceWorkers: "block" });
+    await ctx.addInitScript(() => { const m = new URLSearchParams(location.search).get("c") || "";
+      if (m === "lleno") { Storage.prototype.setItem = function () { throw new DOMException("l", "QuotaExceededError"); }; }
+      if (m === "lento") { const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 1500)); } }); return r; }; } });
+    await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
+    const U = c => BASE + "index.html?c=" + c;
+    let p = await ctx.newPage(); await p.goto(U("normal")); await p.waitForTimeout(1500); await p.evaluate(() => localStorage.setItem("ccoo-y", "v0")); await p.close();
+    p = await ctx.newPage(); await p.goto(U("lleno")); await p.waitForTimeout(1500); await p.evaluate(() => localStorage.setItem("ccoo-y", "v1-importante")); await p.waitForTimeout(800); await p.close();
+    p = await ctx.newPage(); await p.goto(U("lento")); await p.waitForTimeout(300); await p.evaluate(() => localStorage.setItem("ccoo-y", "v0+edit")); await p.waitForTimeout(5500);
+    const ls = await p.evaluate(() => localStorage.getItem("ccoo-y")); const idb = (await idbTodo(p)) || []; const vistos = [ls].concat(idb.filter(i => /ccoo-y/.test(i.k)).map(i => i.v));
+    ok(vistos.includes("v1-importante") && vistos.includes("v0+edit"), "7 carrera con IndexedDB lenta: se conservan los dos valores " + JSON.stringify(vistos)); await ctx.close(); }
+  // 8 iPhone: causa y pasos propios
+  { const ctx = await ctxNuevo(nav, "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"); const { p } = await abre(ctx, "bloq-sindb"); const e = await estado(p);
+    ok(e.rojo && e.causa === "ios", "8 iPhone: causa «ios» (" + e.causa + ")");
+    await p.evaluate(() => [...document.querySelectorAll("#al-aviso button")][0].click()); await p.waitForTimeout(300);
+    const g = await p.evaluate(() => (document.getElementById("al-guia") || {}).innerText || ""); ok(/Safari/.test(g) && /cookies/i.test(g) && /(pantalla de inicio|Home Screen)/.test(g), "8 la guía trae los pasos de iPhone"); await ctx.close(); }
+  // 9 cuota de la app llena (no es modo privado)
+  { const ctx = await ctxNuevo(nav); const { p } = await abre(ctx, "lleno-sindb"); const e = await estado(p); ok(e.rojo && ["priv", "cupo"].includes(e.causa), "9 cuota llena sin IDB: causa " + e.causa); await ctx.close(); }
+  // 10 la copia en archivo lleva los «previo» (en «previos»)
+  { const ctx = await ctxNuevo(nav); await ctx.addInitScript(() => { window.__blobs = []; const o = URL.createObjectURL; URL.createObjectURL = function (b) { window.__blobs.push(b); return o.call(URL, b); }; HTMLAnchorElement.prototype.click = function () {}; });
+    const n0 = await abre(ctx, "normal"); await n0.p.evaluate(() => localStorage.setItem("ccoo-y", "viejo")); await n0.p.close();
+    const f = await abre(ctx, "lleno"); await f.p.evaluate(() => localStorage.setItem("ccoo-y", "nuevo")); await f.p.waitForTimeout(700); await f.p.close();
+    const v = await abre(ctx, "normal"); await v.p.waitForTimeout(2500); await v.p.close();
+    const w = await abre(ctx, "lleno"); await w.p.waitForTimeout(500);
+    await w.p.evaluate(() => [...document.querySelectorAll("#al-nota button")].find(b => /archivo|file/i.test(b.textContent)).click()); await w.p.waitForTimeout(1500);
+    const cont = await w.p.evaluate(async () => { const b = window.__blobs[window.__blobs.length - 1]; return b ? await b.text() : ""; });
+    let j = {}; try { j = JSON.parse(cont); } catch (e) {}
+    ok(j.previos && Object.keys(j.previos).some(k => /^previo:ccoo-y:/.test(k)) && Object.values(j.previos).includes("viejo"), "10 la copia en archivo lleva lo apartado en «previos»");
+    ok(j.ls && j.ls["ccoo-y"] === "nuevo", "10 y lo normal (ls) sigue igual en la copia"); await ctx.close(); }
   await nav.close(); console.log(mal ? "HAY FALLOS: " + mal : "TODO BIEN"); process.exit(mal ? 1 : 0);
 })();

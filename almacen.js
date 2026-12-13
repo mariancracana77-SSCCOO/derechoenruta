@@ -18,11 +18,12 @@
   try { LSreal = window.localStorage; } catch (e) { AL.error = (e && e.name) || "SecurityError"; LSreal = null; }
 
   // ---- reserva: lo que dejó una sesión anterior (nombre de la ventana si se recarga; si no, IndexedDB y una recarga) ----
-  try { if (typeof window.name === "string" && window.name.indexOf(PRE) === 0) { var p = JSON.parse(window.name.slice(PRE.length)); if (p && typeof p === "object") { ram = p; sup = JSON.parse(JSON.stringify(p)); activo = true; } } } catch (e) { ram = {}; }
+  try { if (typeof window.name === "string" && window.name.indexOf(PRE) === 0) { var p = JSON.parse(window.name.slice(PRE.length)); if (p && typeof p === "object" && Object.keys(p).length) { ram = p; sup = JSON.parse(JSON.stringify(p)); activo = true; } } } catch (e) { ram = {}; }
   var timer = 0;
-  function aVentana() { try { window.name = PRE + JSON.stringify(ram); } catch (e) {} }
+  // v411: solo se escribe si de verdad hay algo en la reserva; si no, no se deja ninguna marca (así un aparato normal no se confunde al recargar)
+  function aVentana() { try { if (Object.keys(ram).length) window.name = PRE + JSON.stringify(ram); else if (typeof window.name === "string" && window.name.indexOf(PRE) === 0) window.name = ""; } catch (e) {} }
   function pronto() { clearTimeout(timer); timer = setTimeout(aVentana, 250); }
-  function idb(fn) { try { if (!window.indexedDB) return; var r = indexedDB.open(BD, 1); r.onupgradeneeded = function () { try { r.result.createObjectStore("kv", { keyPath: "k" }); } catch (e) {} }; r.onsuccess = function () { try { fn(r.result); } catch (e) {} }; r.onerror = function () {}; r.onblocked = function () {}; } catch (e) {} }
+  function idb(fn, malo) { try { if (!window.indexedDB) { if (malo) malo(); return; } var r = indexedDB.open(BD, 1); r.onupgradeneeded = function () { try { r.result.createObjectStore("kv", { keyPath: "k" }); } catch (e) {} }; r.onsuccess = function () { try { fn(r.result); } catch (e) {} }; r.onerror = function () { if (malo) malo(); }; r.onblocked = function () {}; } catch (e) { if (malo) malo(); } }
   function guardaIDB(k, v) { idb(function (db) { var t = db.transaction("kv", "readwrite"); t.objectStore("kv").put({ k: k, v: v }); }); }
   function borraIDB(k) { idb(function (db) { var t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); }); }
   // Prueba real de IndexedDB: escribe una marca, la lee y la borra. Solo si vuelve igual se considera guardado de verdad.
@@ -30,7 +31,7 @@
     var hecho = false, fin = function (ok) { if (!hecho) { hecho = true; try { cb(ok); } catch (e) {} } };
     try {
       if (!window.indexedDB) return fin(false);
-      setTimeout(function () { fin(false); }, 2500);
+      setTimeout(function () { fin(false); }, 6000);
       var m = "p" + Date.now() + Math.random();
       idb(function (db) {
         try {
@@ -40,7 +41,7 @@
           };
           t.onerror = t.onabort = function () { fin(false); };
         } catch (e) { fin(false); }
-      });
+      }, function () { fin(false); });
       // idb() no avisa si open falla en silencio: el temporizador de arriba da el «no»
     } catch (e) { fin(false); }
   }
@@ -58,6 +59,7 @@
       if (navigator.storage && navigator.storage.persist && navigator.storage.persisted) navigator.storage.persisted().then(function (p) { if (!p) navigator.storage.persist().catch(function () {}); }, function () {});
     } catch (e) {}
   }
+  try { AL.iOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "") || (/Macintosh/.test(navigator.userAgent || "") && (navigator.maxTouchPoints || 0) > 1); } catch (e) {}
   try { AL.enApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\/|Messenger|Snapchat|MicroMessenger|TikTok|\bwv\b/i.test(navigator.userAgent || ""); } catch (e) {}
 
   // ---- el aviso con «Hacer copia en archivo» ----
@@ -71,8 +73,17 @@
   function todo() { var o = {}, i, k; try { if (LSreal) for (i = 0; i < LSreal.length; i++) { k = LSreal.key(i); if (k && /^ccoo-/.test(k)) { try { o[k] = orig.get ? orig.get.call(LSreal, k) : LSreal.getItem(k); } catch (e) {} } } } catch (e) {} for (k in ram) if (propio(ram, k) && /^ccoo-/.test(k)) o[k] = ram[k]; return o; }
   window.__almacenTodo = todo;
   window.__almacenVolcar = function () { try { clearTimeout(timer); aVentana(); } catch (e) {} };
-  function copia() {
-    var d = { app: "ccoo-calsina-carre", formato: 1, creado: new Date().toISOString(), desde: location.hostname, ls: todo(), idb: {}, marcas: {} };
+  // v411: los valores viejos que se apartaron al pasar de la reserva a localStorage («previo:…») también van en la copia, en «previos»
+  function leePrevios(cb) {
+    var hecho = false, fin = function (o) { if (!hecho) { hecho = true; cb(o || {}); } };
+    try { if (!window.indexedDB || !indexedDB.databases) return fin({}); setTimeout(fin, 1500);
+      indexedDB.databases().then(function (l) { var hay = false; for (var q = 0; q < (l || []).length; q++) if (l[q] && l[q].name === BD) hay = true; if (!hay) return fin({});
+        idb(function (db) { var g = db.transaction("kv", "readonly").objectStore("kv").getAll(); g.onsuccess = function () { var o = {}; (g.result || []).forEach(function (x) { if (x && typeof x.k === "string" && x.k.indexOf("previo:") === 0 && typeof x.v === "string") o[x.k] = x.v; }); fin(o); }; g.onerror = function () { fin({}); }; }, function () { fin({}); }); }, function () { fin({}); });
+    } catch (e) { fin({}); }
+  }
+  function copia() { leePrevios(function (pv) { copiaConPrevios(pv); }); }
+  function copiaConPrevios(pv) {
+    var d = { app: "ccoo-calsina-carre", formato: 1, creado: new Date().toISOString(), desde: location.hostname, ls: todo(), idb: {}, marcas: {} }; if (Object.keys(pv).length) d.previos = pv;
     var nombre = "derechoenruta-copia-" + new Date().toISOString().slice(0, 10) + ".json", blob = new Blob([JSON.stringify(d)], { type: "application/json" });
     try { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000); return; } catch (e) {}
     try { if (navigator.share) navigator.share({ files: [new File([blob], nombre, { type: "application/json" })], title: nombre }); } catch (e) {}
@@ -100,16 +111,26 @@
   };
   // v411: la causa en una línea y qué hacer (aviso rojo), y la nota discreta cuando IndexedDB sí guarda
   var CA = {
-    es: { priv: "Estás en modo privado/incógnito: ábrela en una pestaña normal.", lleno: "Tu móvil está casi lleno: libera espacio.", bloq: "Tu navegador no deja guardar: ábrela en Chrome e instálala.", app: "La app está abierta dentro de otra app (WhatsApp, Facebook…): ábrela en Chrome.", nota: "Tus datos se guardan en la reserva del aparato. Haz una copia de vez en cuando." },
-    ro: { priv: "Ești în modul privat/incognito: deschide aplicația într-o filă normală.", lleno: "Telefonul este aproape plin: eliberează spațiu.", bloq: "Browserul nu permite salvarea: deschide aplicația în Chrome și instaleaz-o.", app: "Aplicația este deschisă în altă aplicație (WhatsApp, Facebook…): deschide-o în Chrome.", nota: "Datele tale se salvează în memoria de rezervă a dispozitivului. Fă o copie din când în când." },
-    en: { priv: "You are in private/incognito mode: open the app in a normal tab.", lleno: "Your phone is almost full: free up some space.", bloq: "Your browser does not allow saving: open the app in Chrome and install it.", app: "The app is open inside another app (WhatsApp, Facebook…): open it in Chrome.", nota: "Your data is saved in the device's backup memory. Make a copy from time to time." },
-    pt: { priv: "Estás em modo privado/anónimo: abre a app num separador normal.", lleno: "O teu telemóvel está quase cheio: liberta espaço.", bloq: "O teu navegador não deixa guardar: abre a app no Chrome e instala-a.", app: "A app está aberta dentro de outra app (WhatsApp, Facebook…): abre-a no Chrome.", nota: "Os teus dados guardam-se na memória de reserva do aparelho. Faz uma cópia de vez em quando." },
-    fr: { priv: "Tu es en navigation privée : ouvre l'appli dans un onglet normal.", lleno: "Ton téléphone est presque plein : libère de la place.", bloq: "Ton navigateur ne permet pas d'enregistrer : ouvre l'appli dans Chrome et installe-la.", app: "L'appli est ouverte dans une autre appli (WhatsApp, Facebook…) : ouvre-la dans Chrome.", nota: "Tes données sont enregistrées dans la mémoire de secours de l'appareil. Fais une copie de temps en temps." },
-    de: { priv: "Du bist im privaten/Inkognito-Modus: öffne die App in einem normalen Tab.", lleno: "Dein Handy ist fast voll: schaffe Platz.", bloq: "Dein Browser erlaubt kein Speichern: öffne die App in Chrome und installiere sie.", app: "Die App ist in einer anderen App geöffnet (WhatsApp, Facebook…): öffne sie in Chrome.", nota: "Deine Daten werden im Reservespeicher des Geräts gespeichert. Mach ab und zu eine Kopie." },
-    sr: { priv: "U privatnom ste režimu: otvorite aplikaciju u običnom tabu.", lleno: "Telefon je skoro pun: oslobodite prostor.", bloq: "Pregledač ne dozvoljava čuvanje: otvorite aplikaciju u Chrome-u i instalirajte je.", app: "Aplikacija je otvorena unutar druge aplikacije (WhatsApp, Facebook…): otvorite je u Chrome-u.", nota: "Vaši podaci se čuvaju u rezervnoj memoriji uređaja. Povremeno napravite kopiju." }
+    es: { cupo: 'La memoria de la app está llena: guarda una copia en un archivo y avísanos.', ios: 'En iPhone: Ajustes > Safari > desactiva «Bloquear todas las cookies», sal de la navegación privada y añade la app a la pantalla de inicio.', priv: "Estás en modo privado/incógnito: ábrela en una pestaña normal.", lleno: "Tu móvil está casi lleno: libera espacio.", bloq: "Tu navegador no deja guardar: ábrela en Chrome e instálala.", app: "La app está abierta dentro de otra app (WhatsApp, Facebook…): ábrela en Chrome.", nota: "Tus datos se guardan en la reserva del aparato. Haz una copia de vez en cuando." },
+    ro: { cupo: 'Memoria aplicației este plină: salvează o copie într-un fișier și anunță-ne.', ios: 'Pe iPhone: Setări > Safari > dezactivează «Blochează toate cookie-urile», ieși din navigarea privată și adaugă aplicația pe ecranul principal.', priv: "Ești în modul privat/incognito: deschide aplicația într-o filă normală.", lleno: "Telefonul este aproape plin: eliberează spațiu.", bloq: "Browserul nu permite salvarea: deschide aplicația în Chrome și instaleaz-o.", app: "Aplicația este deschisă în altă aplicație (WhatsApp, Facebook…): deschide-o în Chrome.", nota: "Datele tale se salvează în memoria de rezervă a dispozitivului. Fă o copie din când în când." },
+    en: { cupo: "The app's memory is full: save a copy to a file and tell us.", ios: "On iPhone: Settings > Safari > turn off «Block All Cookies», leave private browsing and add the app to the Home Screen.", priv: "You are in private/incognito mode: open the app in a normal tab.", lleno: "Your phone is almost full: free up some space.", bloq: "Your browser does not allow saving: open the app in Chrome and install it.", app: "The app is open inside another app (WhatsApp, Facebook…): open it in Chrome.", nota: "Your data is saved in the device's backup memory. Make a copy from time to time." },
+    pt: { cupo: 'A memória da app está cheia: guarda uma cópia num ficheiro e avisa-nos.', ios: 'No iPhone: Definições > Safari > desativa «Bloquear todos os cookies», sai da navegação privada e adiciona a app ao ecrã principal.', priv: "Estás em modo privado/anónimo: abre a app num separador normal.", lleno: "O teu telemóvel está quase cheio: liberta espaço.", bloq: "O teu navegador não deixa guardar: abre a app no Chrome e instala-a.", app: "A app está aberta dentro de outra app (WhatsApp, Facebook…): abre-a no Chrome.", nota: "Os teus dados guardam-se na memória de reserva do aparelho. Faz uma cópia de vez em quando." },
+    fr: { cupo: "La mémoire de l'appli est pleine : enregistre une copie dans un fichier et préviens-nous.", ios: "Sur iPhone : Réglages > Safari > désactive « Bloquer tous les cookies », quitte la navigation privée et ajoute l'appli à l'écran d'accueil.", priv: "Tu es en navigation privée : ouvre l'appli dans un onglet normal.", lleno: "Ton téléphone est presque plein : libère de la place.", bloq: "Ton navigateur ne permet pas d'enregistrer : ouvre l'appli dans Chrome et installe-la.", app: "L'appli est ouverte dans une autre appli (WhatsApp, Facebook…) : ouvre-la dans Chrome.", nota: "Tes données sont enregistrées dans la mémoire de secours de l'appareil. Fais une copie de temps en temps." },
+    de: { cupo: 'Der Speicher der App ist voll: speichere eine Kopie in einer Datei und sag uns Bescheid.', ios: 'Auf dem iPhone: Einstellungen > Safari > «Alle Cookies blockieren» ausschalten, privates Surfen verlassen und die App zum Home-Bildschirm hinzufügen.', priv: "Du bist im privaten/Inkognito-Modus: öffne die App in einem normalen Tab.", lleno: "Dein Handy ist fast voll: schaffe Platz.", bloq: "Dein Browser erlaubt kein Speichern: öffne die App in Chrome und installiere sie.", app: "Die App ist in einer anderen App geöffnet (WhatsApp, Facebook…): öffne sie in Chrome.", nota: "Deine Daten werden im Reservespeicher des Geräts gespeichert. Mach ab und zu eine Kopie." },
+    sr: { cupo: 'Memorija aplikacije je puna: sačuvajte kopiju u datoteku i javite nam.', ios: 'Na iPhone-u: Podešavanja > Safari > isključite «Blokiraj sve kolačiće», izađite iz privatnog pregledanja i dodajte aplikaciju na početni ekran.', priv: "U privatnom ste režimu: otvorite aplikaciju u običnom tabu.", lleno: "Telefon je skoro pun: oslobodite prostor.", bloq: "Pregledač ne dozvoljava čuvanje: otvorite aplikaciju u Chrome-u i instalirajte je.", app: "Aplikacija je otvorena unutar druge aplikacije (WhatsApp, Facebook…): otvorite je u Chrome-u.", nota: "Vaši podaci se čuvaju u rezervnoj memoriji uređaja. Povremeno napravite kopiju." }
   };
-  function tipoCausa() { if (AL.enApp) return "app"; if (AL.lleno) return "lleno"; if (AL.error === "QuotaExceededError" || AL.error === "NS_ERROR_DOM_QUOTA_REACHED") return "priv"; return "bloq"; }
+  function tipoCausa() { if (AL.enApp) return "app"; if (AL.lleno) return "lleno"; if (AL.error === "QuotaExceededError" || AL.error === "NS_ERROR_DOM_QUOTA_REACHED") return AL.sonda ? "priv" : "cupo"; return AL.iOS ? "ios" : "bloq"; }
   window.almacenTipo = tipoCausa;
+  // v411: pasos para iPhone (Safari y los demás navegadores del iPhone usan lo mismo): «Bloquear todas las cookies», navegación privada y pantalla de inicio
+  var IOS = {
+    es: ["Abre «Ajustes» del iPhone y entra en «Safari».", "Desactiva «Bloquear todas las cookies».", "Si estás en navegación privada, sal de ella y abre la app en una pestaña normal.", "Toca «Compartir» y «Añadir a pantalla de inicio»; usa la app desde ese icono (Safari borra los datos de una web que no se usa en 7 días).", "Abre la app desde el icono. Si sigue el aviso, guarda tus datos en un archivo y avísanos."],
+    ro: ["Deschide «Setări» pe iPhone și intră în «Safari».", "Dezactivează «Blochează toate cookie-urile».", "Dacă ești în navigare privată, ieși și deschide aplicația într-o filă normală.", "Atinge «Partajează» și «Adaugă pe ecranul principal»; folosește aplicația din acea pictogramă (Safari șterge datele unui site nefolosit 7 zile).", "Deschide aplicația din pictogramă. Dacă avertismentul rămâne, salvează datele într-un fișier și anunță-ne."],
+    en: ["Open «Settings» on the iPhone and go to «Safari».", "Turn off «Block All Cookies».", "If you are in private browsing, leave it and open the app in a normal tab.", "Tap «Share» and «Add to Home Screen»; use the app from that icon (Safari deletes the data of a site not used for 7 days).", "Open the app from the icon. If the warning stays, save your data to a file and tell us."],
+    pt: ["Abre «Definições» do iPhone e entra em «Safari».", "Desativa «Bloquear todos os cookies».", "Se estás em navegação privada, sai e abre a app num separador normal.", "Toca em «Partilhar» e «Adicionar ao ecrã principal»; usa a app a partir desse ícone (o Safari apaga os dados de um site que não se usa em 7 dias).", "Abre a app a partir do ícone. Se o aviso continuar, guarda os teus dados num ficheiro e avisa-nos."],
+    fr: ["Ouvre « Réglages » de l'iPhone et va dans « Safari ».", "Désactive « Bloquer tous les cookies ».", "Si tu es en navigation privée, quitte-la et ouvre l'appli dans un onglet normal.", "Touche « Partager » puis « Sur l'écran d'accueil » ; utilise l'appli depuis cette icône (Safari efface les données d'un site non utilisé pendant 7 jours).", "Ouvre l'appli depuis l'icône. Si l'avertissement reste, enregistre tes données dans un fichier et préviens-nous."],
+    de: ["Öffne «Einstellungen» auf dem iPhone und gehe zu «Safari».", "Schalte «Alle Cookies blockieren» aus.", "Wenn du im privaten Modus bist, verlasse ihn und öffne die App in einem normalen Tab.", "Tippe auf «Teilen» und «Zum Home-Bildschirm»; nutze die App über dieses Symbol (Safari löscht die Daten einer Website, die 7 Tage nicht benutzt wird).", "Öffne die App über das Symbol. Wenn die Warnung bleibt, speichere deine Daten in einer Datei und sag uns Bescheid."],
+    sr: ["Otvorite «Podešavanja» na iPhone-u i uđite u «Safari».", "Isključite «Blokiraj sve kolačiće».", "Ako ste u privatnom pregledanju, izađite i otvorite aplikaciju u običnom tabu.", "Dodirnite «Podeli» i «Dodaj na početni ekran»; koristite aplikaciju sa te ikone (Safari briše podatke sajta koji se 7 dana ne koristi).", "Otvorite aplikaciju sa ikone. Ako upozorenje ostane, sačuvajte podatke u datoteku i javite nam."]
+  };
   var CZ = {
     ro: { sec: "Browserul blochează memoria aplicației (o setare a browserului, modul privat sau aplicația deschisă în altă aplicație, de ex. WhatsApp sau Telegram).", quo: "Memoria pe care dispozitivul o dă aplicației este plină.", otro: "Dispozitivul nu permite salvarea în mod normal." },
     en: { sec: "The browser blocks the app's storage (a browser setting, private mode, or the app opened inside another app such as WhatsApp or Telegram).", quo: "The memory this device gives the app is full.", otro: "The device does not allow saving the normal way." },
@@ -124,12 +145,13 @@
   function guia() {
     try {
       var l = idioma(), x = TX[l], k = claseCausa(AL.error), pasos = x[k], v = document.getElementById("al-guia"); if (v) v.remove();
+      var esIos = !!AL.iOS && tipoCausa() === "ios"; if (esIos) { pasos = (IOS[l] || IOS.es); k = "ios"; }
       v = document.createElement("div"); v.id = "al-guia"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true");
       v.style.cssText = "position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
       var h = document.createElement("div"); h.style.cssText = "background:#fff;color:#1a1a1a;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px 16px 20px;font:16px/1.4 system-ui,sans-serif";
       var tt = document.createElement("h2"); tt.textContent = x.gt; tt.style.cssText = "margin:0 0 6px;font:800 20px system-ui,sans-serif"; h.appendChild(tt);
       var gs = document.createElement("p"); gs.textContent = x.gs; gs.style.cssText = "margin:0 0 10px;color:#7a1c14;font-weight:700"; h.appendChild(gs);
-      var cz = document.createElement("p"); cz.textContent = (CZ[l] ? CZ[l][k] : causa(AL.error)); cz.style.cssText = "margin:0 0 10px"; h.appendChild(cz);
+      var cz = document.createElement("p"); cz.textContent = (k === "ios" ? CA[idiCA()].ios : (CZ[l] ? CZ[l][k] : causa(AL.error))); cz.style.cssText = "margin:0 0 10px"; h.appendChild(cz);
       var ol = document.createElement("ol"); ol.style.cssText = "padding-left:22px;margin:0 0 12px";
       pasos.forEach(function (p, n) {
         var li = document.createElement("li"); li.style.cssText = "margin:0 0 12px"; li.appendChild(document.createTextNode(p));
@@ -235,45 +257,55 @@
   // ---- al abrir: lo que dejó la sesión anterior en IndexedDB vuelve a la reserva, y se recarga UNA vez para que la app lo lea ----
   // Aparato con la memoria llena nada más abrir: una prueba de 1 carácter lo detecta (no deja nada escrito)
   var sonda = false, marca = false;
-  try { if (LSreal && !activo) { try { orig.set ? orig.set.call(LSreal, "ccoo-sonda", "1") : LSreal.setItem("ccoo-sonda", "1"); (orig.del || SP.removeItem).call(LSreal, "ccoo-sonda"); } catch (e) { sonda = true; activa((e && e.name) || "error"); } } } catch (e) {}
+  try { if (LSreal && !activo) { try { orig.set ? orig.set.call(LSreal, "ccoo-sonda", "1") : LSreal.setItem("ccoo-sonda", "1"); (orig.del || SP.removeItem).call(LSreal, "ccoo-sonda"); } catch (e) { sonda = true; AL.sonda = true; activa((e && e.name) || "error"); } } } catch (e) {}
   try { if (LSreal) { marca = (orig.get ? orig.get.call(LSreal, "ccoo-al-hay") : LSreal.getItem("ccoo-al-hay")) === "1"; } } catch (e) {}
   // Trae lo que haya en IndexedDB. Aparato que NO guarda en localStorage: pasa a la reserva y se recarga UNA vez. Aparato que SÍ guarda
   // (volvió a lo normal): pasa a localStorage sin perder ni duplicar; si en localStorage ya había otro valor, el de IndexedDB es el más
   // nuevo (solo se queda en IndexedDB lo que localStorage rechazó) y lo viejo se guarda aparte en IndexedDB como «previo:<clave>».
+  // La app ya pudo leer localStorage ANTES de que termine esta lectura: por eso lo de IndexedDB NO se borra en la misma carga.
+  // Se marca (mig:1) y en la carga siguiente se borra si localStorage sigue igual; si la app lo cambió entretanto, gana localStorage
+  // y lo de IndexedDB se guarda aparte («previo:<clave>:<hora>»). Siempre se recarga una vez después de pasar algo, para que la app lo lea.
+  function unaRecarga() {
+    try {
+      var ahora = Date.now(), v = 0;
+      try { v = +sessionStorage.getItem("ccoo-al-rec") || 0; if (ahora - v < 20000) return; sessionStorage.setItem("ccoo-al-rec", String(ahora)); }
+      catch (e) { if (typeof window.name === "string" && window.name !== "" && window.name !== "ccoo-al-rec") return; if (window.name === "ccoo-al-rec") return; window.name = "ccoo-al-rec"; }
+      location.reload();
+    } catch (e) {}
+  }
   function traeIDB() {
     idb(function (db) {
       var t = db.transaction("kv", "readonly"), r = t.objectStore("kv").getAll();
       r.onsuccess = function () {
-        var a = r.result || [], i, n = 0, mig = 0, poner = [], quitar = [];
+        var a = r.result || [], i, n = 0, mig = 0, poner = [], quitar = [], ahora = Date.now();
         for (i = 0; i < a.length; i++) {
           var it = a[i]; if (!it || typeof it.k !== "string" || !/^ccoo-/.test(it.k) || it.k === "ccoo-al-prueba" || typeof it.v !== "string") continue;
           if (propio(ram, it.k)) continue;
-          if (LSreal && !activo) {
-            var cur = null, ok = false; try { cur = orig.get ? orig.get.call(LSreal, it.k) : LSreal.getItem(it.k); } catch (e) {}
+          var usable = !!(LSreal && !activo), cur = null, ok = false;
+          if (usable) { try { cur = orig.get ? orig.get.call(LSreal, it.k) : LSreal.getItem(it.k); } catch (e) {} }
+          if (it.mig) { // ya pasado en una carga anterior: aquí solo se limpia
+            if (!usable) continue;
+            if (cur === it.v) quitar.push(it.k); else { poner.push({ k: "previo:" + it.k + ":" + ahora, v: it.v }); quitar.push(it.k); AL.conflictos++; }
+            continue;
+          }
+          if (usable) {
             if (cur === it.v) { quitar.push(it.k); continue; }
             try { orig.set.call(LSreal, it.k, it.v); ok = (orig.get.call(LSreal, it.k) === it.v); } catch (e) { ok = false; }
-            if (ok) { if (cur !== null) { AL.conflictos++; poner.push({ k: "previo:" + it.k, v: cur }); } quitar.push(it.k); mig++; AL.migradas++; continue; }
+            if (ok) { if (cur !== null) { AL.conflictos++; poner.push({ k: "previo:" + it.k + ":" + ahora, v: cur }); } poner.push({ k: it.k, v: it.v, mig: 1 }); mig++; AL.migradas++; continue; }
             try { if (cur !== null) orig.set.call(LSreal, it.k, cur); } catch (e) {}
             activa("QuotaExceededError");
           }
           ram[it.k] = it.v; sup[it.k] = it.v; n++;
         }
-        var recarga = function () {
-          if (!n && !mig) return;
-          AL.claves = Object.keys(ram).length; if (n) aVentana();
-          // una sola recarga: si esta carga YA era una recarga, no se vuelve a recargar (nunca hay bucle)
-          var ya = false; try { var nv = performance.getEntriesByType("navigation")[0]; ya = !!(nv && nv.type === "reload"); } catch (e) {}
-          if (!ya) { try { location.reload(); } catch (e) {} }
-        };
-        // lo viejo se guarda aparte y lo ya pasado sale de la reserva, todo en UNA operación; la recarga espera a que termine
+        var fin = function () { if (!n && !mig) return; AL.claves = Object.keys(ram).length; if (n) aVentana(); unaRecarga(); };
         if (poner.length || quitar.length) {
           try {
             var w = db.transaction("kv", "readwrite"), st = w.objectStore("kv"), q;
             for (q = 0; q < poner.length; q++) st.put(poner[q]);
             for (q = 0; q < quitar.length; q++) st.delete(quitar[q]);
-            w.oncomplete = recarga; w.onerror = w.onabort = recarga;
-          } catch (e) { recarga(); }
-        } else recarga();
+            w.oncomplete = fin; w.onerror = w.onabort = fin;
+          } catch (e) { fin(); }
+        } else fin();
       };
     });
   }

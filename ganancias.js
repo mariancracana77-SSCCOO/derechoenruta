@@ -103,7 +103,7 @@
     } catch (_) { TAR_ESTADO = "sinred"; /* sin conexión: los de la última vez */ }
   }
   // v411: si el aparato guarda en la reserva (IndexedDB comprobada), el aviso amarillo de «no deja guardar» sobra: se quita cuando se confirma
-  addEventListener("dr-almacen", () => { if (window.__ALMACEN && window.__ALMACEN.seguro) document.querySelectorAll("[data-gan-noguarda]").forEach(n => n.remove()); });
+  addEventListener("dr-almacen", () => { if (window.__ALMACEN && window.__ALMACEN.seguro) { document.querySelectorAll("[data-gan-noguarda]").forEach(n => n.remove()); if (!TARIFAS.length && document.querySelector(".gan-sinimportes")) { try { pinta(); } catch (_) {} } } });
   // Aviso discreto arriba cuando no se han podido poner al día los importes
   function notaTarifas() {
     if (TARIFAS.length && (!TAR_GUARDA || (window.__ALMACEN && window.__ALMACEN.modo !== "normal" && !window.__ALMACEN.seguro))) return `<p class="gan-sinred" data-gan-noguarda role="status">${icono("alerta", "p")}<span>${esc(T("Este aparato no deja guardar los importes: se bajan cada vez que abres Mis incentivos con internet."))}</span></p>`;
