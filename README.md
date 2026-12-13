@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 398
+- Mapas sin internet (Lorena, 13/12/2026: «para todos los mapas, porque todos se quedaban en blanco»): los trozos de mapa de OpenStreetMap que ya has visto se guardan en el móvil (como mucho 400, unos 10 MB; nada se descarga de antemano, como pide OSM) y, sin cobertura, siguen saliendo. Los que no habías visto salen vacíos, pero ahora con un aviso claro encima del mapa en Aparcamientos, Ruta segura y Compañeros cerca (Muelles y Ruta ya lo tenían). Sin cambios en el servidor ni en lo guardado.
+
 ## Versión 397
 - Idiomas de las guías (el padre, 13/12/2026: «mételos en una pestaña, ocupa mucho y se ve horrible»): el idioma de la explicación («Idioma de la explicación») y el del menú «Me he perdido» eran 8 botones grandes en varias filas; ahora es una lista desplegable de una sola línea, con el idioma activo marcado. El idioma elegido se guarda igual. Los demás selectores de idioma ya eran listas desplegables.
 - Mis descansos (Lorena, 13/12/2026): se oculta la animación del camión con la gasolinera que salía encima de «Ver el vídeo» (no se borra: el código sigue y vuelve con `git revert`). La cabina de Inicio no se toca.

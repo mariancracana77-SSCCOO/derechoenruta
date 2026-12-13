@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "398",
+   "fecha": "2026-12-13",
+   "titulo": "Los mapas ya vistos salen sin internet",
+   "cambios": [
+    {
+     "que": "Los trozos de mapa que ya has visto se guardan en el móvil y siguen saliendo sin cobertura. Si falta algún trozo que no habías visto, el mapa avisa en vez de quedarse en blanco (Aparcamientos, Ruta segura y Compañeros cerca; Muelles y Ruta ya avisaban).",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": "397",
    "fecha": "2026-12-13",
    "titulo": "El idioma de las guías, en una lista",
