@@ -584,10 +584,15 @@
     const anio = +hoy().slice(0, 4);
     const fila = (l) => { const ds = diasDe(l), x = resumen(c, ds), w = semDe(l);
       return `<li><button type="button" data-ir-sem="${l}" class="${l === actual ? "hoy" : ""}" ${l === actual ? 'aria-current="true"' : ""}><span>${esc(T("Semana {n}", { n: w.n }))}${w.a !== anio ? " · " + w.a : ""}<small>${esc(T("Del {a} al {b}", { a: fDia(ds[0]), b: fDia(ds[6]) }))}</small><small>${esc(x.apuntados === 1 ? T("1 día apuntado") : T("{n} días apuntados", { n: x.apuntados }))}</small></span><b>${esc(eur(x.semanal))}</b>${icono("der", "p")}</button></li>`; };
-    const PRIMERAS = 8, resto = lunes.slice(PRIMERAS);
+    // v400 (petición n.º 85 del padre: «como en idiomas… tiras mucho pa\' abajo, algo más útil»): en vez de la lista larga, un selector de una
+    // línea con todas las semanas apuntadas (semana, fechas e importe); sale marcada la que estás viendo y al elegir otra se abre. Solo lee lo apuntado.
+    const lista = lunes.includes(actual) ? lunes : [actual, ...lunes].sort().reverse();
+    const cortoF = (f) => deIso(f).toLocaleDateString(LOC, { day: "numeric", month: "short" });
+    const rangoC = (a, z) => (deIso(a).getMonth() === deIso(z).getMonth() ? deIso(a).getDate() + "–" + cortoF(z) : cortoF(a) + "–" + cortoF(z));
+    const op = (l) => { const ds = diasDe(l), x = resumen(c, ds), w = semDe(l);
+      return `<option value="${l}"${l === actual ? " selected" : ""}>${esc(T("Semana {n}", { n: w.n }))}${w.a !== anio ? " · " + w.a : ""} · ${esc(rangoC(ds[0], ds[6]))} · ${esc(x.apuntados ? eur(x.semanal) : T("sin apuntar"))}</option>`; };
     return `<h3 class="gan-sub" id="gan-todas-sem">${esc(T("Todas las semanas"))}</h3>
-      <ul class="gan-dias gan-semanas gan-todas">${lunes.slice(0, PRIMERAS).map(fila).join("")}</ul>
-      ${resto.length ? `<details class="gan-ir-caja gan-mas-sem"><summary>${icono("calendario", "p")}<span>${esc(T("Ver {n} semanas más antiguas", { n: resto.length }))}</span></summary><ul class="gan-dias gan-semanas gan-todas">${resto.map(fila).join("")}</ul></details>` : ""}`;
+      <select class="gan-sel-sem" id="gan-sel-sem" aria-label="${esc(T("Elegir otra semana"))}">${lista.map(op).join("")}</select>`;
   }
   // v283 (diseño «Tira de 7 días»): la semana de un vistazo, 7 casillas: día, banderita de la zona, importe (sin «€», va arriba en el total) y
   // el festivo en azul con estrella. Cada casilla es el mismo botón de siempre (data-ir-dia): lleva al día. Solo lee lo apuntado.
@@ -651,6 +656,7 @@
       try { await navigator.share({ files: [new File([pdf], nom, { type: "application/pdf" })], title: nom }); } catch (e) { if (e && e.name !== "AbortError") bajaArchivo(pdf, nom); }
     };
     v.querySelectorAll("[data-sem]").forEach(b => b.onclick = () => { DATOS.semana = b.dataset.sem === "hoy" ? esta : suma(l, +b.dataset.sem); guarda(); pinta(); });
+    $("gan-sel-sem")?.addEventListener("change", (e) => { DATOS.semana = e.target.value; guarda(); pinta(); const n = document.querySelector("#gan-semana .gan-nav"); if (n) n.scrollIntoView({ block: "start" }); }); // v400
     v.querySelectorAll("[data-ir-sem]").forEach(b => b.onclick = () => { DATOS.semana = b.dataset.irSem; guarda(); pinta(); const n = document.querySelector("#gan-semana .gan-nav"); if (n) n.scrollIntoView({ block: "start" }); });
     $("gan-ir-sem").onsubmit = (e) => {
       e.preventDefault();

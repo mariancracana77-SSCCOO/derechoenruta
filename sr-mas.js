@@ -1370,4 +1370,6 @@ window.SR_MAS = {
   "Grecia": "Grčka",
   "Marruecos": "Maroko",
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Nema interneta: ovaj deo mape nije sačuvan. Ono što si već video i dalje se prikazuje.",
+  "Elegir otra semana": "Izaberi drugu nedelju",
+  "sin apuntar": "nije upisano",
 };

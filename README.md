@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 400
+- «Todas las semanas» en un selector de una línea (el padre, petición n.º 85: «como en idiomas… tiras mucho pa\' abajo, algo más útil»): en Mis incentivos > Semana, en vez de la lista larga hay un selector con todas las semanas apuntadas (semana, fechas e importe) y la que estás viendo marcada; al elegir otra, se abre. Solo cambia cómo se ve: ningún importe ni dato guardado.
+
 ## Versión 399
 - Ruta guardada (Lorena, 13/12/2026: «guardar siempre la fina»): si la ruta fina (a ~8 m) no cabe entera en el móvil, ya no se pierde: se guarda simplificada (se quitan solo los puntos que casi no cambian la forma, con 3 m de margen y, si hace falta, 8 o 25 m). Solo si ni así cabe se guarda sin ella, como antes. Lo guardado por otros no se toca.
 

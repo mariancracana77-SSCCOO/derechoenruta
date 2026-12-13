@@ -1370,4 +1370,6 @@ window.DE_MAS = {
   "Grecia": "Griechenland",
   "Marruecos": "Marokko",
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Kein Internet: dieser Kartenausschnitt ist nicht gespeichert. Was du schon gesehen hast, wird weiter angezeigt.",
+  "Elegir otra semana": "Andere Woche wählen",
+  "sin apuntar": "nicht erfasst",
 };
