@@ -279,6 +279,8 @@
       var t = db.transaction("kv", "readonly"), r = t.objectStore("kv").getAll();
       r.onsuccess = function () {
         var a = r.result || [], i, n = 0, mig = 0, cand = [], previos = [], quitar = [], ahora = Date.now();
+        var yaPrevio = {}; a.forEach(function (e) { if (e && typeof e.k === "string" && e.k.indexOf("previo:") === 0) { var pp = e.k.split(":"); yaPrevio[pp[1] + "\n" + e.v] = 1; } });
+        var apartar = function (k, v) { if (!CHURN.test(k) && !yaPrevio[k + "\n" + v]) { yaPrevio[k + "\n" + v] = 1; previos.push({ k: "previo:" + k + ":" + ahora, v: v }); } };
         for (i = 0; i < a.length; i++) {
           var it = a[i]; if (!it || typeof it.k !== "string" || !/^ccoo-/.test(it.k) || it.k === "ccoo-al-prueba" || typeof it.v !== "string") continue;
           if (propio(ram, it.k)) continue;
@@ -286,7 +288,7 @@
           if (usable) { try { cur = orig.get ? orig.get.call(LSreal, it.k) : LSreal.getItem(it.k); } catch (e) {} }
           if (it.mig && LSreal) { // ya pasado en una carga anterior: aquí solo se limpia (si localStorage está en reserva, el dato ya está allí)
             if (usable) {
-              if (cur !== it.v) { AL.conflictos++; if (!CHURN.test(it.k)) previos.push({ k: "previo:" + it.k + ":" + ahora, v: it.v }); }
+              if (cur !== it.v) { AL.conflictos++; apartar(it.k, it.v); }
               quitar.push({ k: it.k, v: it.v });
             }
             continue;
@@ -295,7 +297,7 @@
           if (usable) {
             if (cur === it.v) { quitar.push({ k: it.k, v: it.v }); continue; }
             cand.push({ k: it.k, v: it.v, cur: cur });
-            if (cur !== null && !CHURN.test(it.k)) previos.push({ k: "previo:" + it.k + ":" + ahora, v: cur });
+            if (cur !== null) apartar(it.k, cur);
             continue;
           }
           ram[it.k] = it.v; sup[it.k] = it.v; n++;
@@ -337,7 +339,7 @@
         if (!cand.length && !previos.length && !quitar.length && !n) return;
         if (previos.length) escribe(function (st) { previos.forEach(function (e) { st.put(e); }); }, fase2, function () {
           // no se pudo apartar lo viejo: localStorage NO se toca; lo de IndexedDB se ve desde la reserva (así lo más nuevo no queda escondido) y se reintenta más adelante
-          if (cand.length) { activa("QuotaExceededError"); cand.forEach(function (c) { ram[c.k] = c.v; sup[c.k] = c.v; n++; }); }
+          if (cand.length) { activa("IDBError"); cand.forEach(function (c) { ram[c.k] = c.v; sup[c.k] = c.v; n++; }); }
           fin();
         });
         else fase2();
