@@ -508,14 +508,14 @@
   function pintaRegistro() {
     const c = $("ar-reg-in"), R = window.RegistroInicio; if (!c) return;
     if (!R) { c.innerHTML = `<a class="ar-rb ar-rb-vacio" href="#registro">${esc(tr("Abrir el Registro"))}</a>`; return; }
-    const visto = logVisto(R), u = visto[visto.length - 1] || null, x = descanso(), ahora = Date.now(), reciente = u && ahora - u.s < 16 * H && !(x && u.s < x.ini - 60000); // v354: una actividad de antes de que abrieras la jornada no cuenta como lo que haces ahora
+    const visto = logVisto(R), u = visto[visto.length - 1] || null, x = descanso(), ahora = Date.now(), reciente = u && (ahora - u.s < 16 * H || (u.k === "r" && ahora - u.s < 72 * H)) && !(x && u.s < x.ini - 60000); // v394 (el padre: «en vez de descanso de 45 h pone que no hay actividad»): un descanso (también el semanal) sigue siendo «Descanso» hasta 72 h, no solo 16 h; v354: una actividad de antes de que abrieras la jornada no cuenta como lo que haces ahora
     const k = u && R.tipo(u.k) ? u.k : null, parado = !!u && u.k === "x";
     if (pideIn && pideIn.que === "k" && u && u.k === pideIn.k) pideIn = null;
     if (pideIn && pideIn.que === "fin" && !x) pideIn = null;
     if (pideIn && pideIn.que === "ini" && x) pideIn = null; // la jornada ya está en marcha
     const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
     const elige = !!x && (!u || !reciente), nombre = elige ? tr("Elige qué haces") : !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : tr(R.nombre(u.k));
-    const sub = elige ? tr("La jornada ya está en marcha: toca una actividad") : !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
+    const sub = elige ? tr("La jornada ya está en marcha: toca una actividad") : !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) + (new Date(u.s).toDateString() === new Date(ahora).toDateString() ? "" : " (" + dos(new Date(u.s).getDate()) + "/" + dos(new Date(u.s).getMonth() + 1) + ")") }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
     // v333 (Lorena: «como el tacógrafo»): una pantallita con lo que haces ahora y, debajo, la cinta del día en colores (como la hoja del
     // tacógrafo). La cinta solo dibuja lo que ya hay apuntado en el Registro (mismos tramos y colores que el Registro); nada se calcula de nuevo.
     const RC = window.RegistroCuentas, dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;

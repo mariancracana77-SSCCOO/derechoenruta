@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 395
+- Inicio (el padre, 13/12/2026: «en vez de descanso de 45 h pone que no hay actividad»): la tarjeta del Registro decía «Sin actividad» a las 16 horas de descanso. Ahora un descanso (también el semanal de unas 45 h) sigue diciendo «Descanso» hasta 72 horas, con «Desde las hh:mm (día/mes)». Lo apuntado no cambia: solo cómo se muestra. El Registro ya lo mostraba bien.
+
 ## Versión 394
 - Inicio más sencillo en el móvil (Lorena con la opinión de su padre, por el Coordinador: «hay que hacerla simple, con botones y lo esencial»). Arriba sale la tarjeta de «Registro de actividades» como un tique de papel claro, igual en modo claro y oscuro (como Mis incentivos): la actividad en marcha con su hora, la barra del día, «Inicio / Finalizar jornada» y las 4 actividades como teclas claras con su símbolo en color (Phosphor Icons, licencia MIT: `ini-*.svg`); al encender una, solo se ilumina la luz de arriba de la tecla. Debajo, «Mi día» en tres datos grandes (conducido, descansa a las, ganado hoy) sin el dibujo de la cabina. Nada se borra: la cabina vuelve con el botón «Ver la cabina» y se recuerda en el móvil (clave nueva `ccoo-inicio-vista`). Solo diseño (`inicio-simple.css`, `inicio-simple.js`): no cambia datos, claves, importes ni cálculos. En el PC (1000 px o más) todo sigue igual. Pendiente: traducir «Ver la cabina» y «Vista sencilla».
 

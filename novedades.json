@@ -2,6 +2,16 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "395",
+   "fecha": "2026-12-13",
+   "titulo": "El descanso largo sigue diciendo «Descanso»",
+   "cambios": [
+    {
+     "que": "En Inicio, el Registro de actividades decía «Sin actividad» cuando llevabas más de 16 horas descansando (por ejemplo el descanso semanal de 45 h). Ahora sigue diciendo «Descanso», con la hora y el día en que empezó. Lo apuntado no cambia."
+    }
+   ]
+  },
+  {
    "v": "393",
    "fecha": "2026-12-13",
    "titulo": "PDF con el nombre de la app y mapa sin saltos",
