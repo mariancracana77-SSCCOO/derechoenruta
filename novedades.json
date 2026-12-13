@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "403",
+   "fecha": "2026-12-13",
+   "titulo": "«Grabar mi ruta» ya no se corta al recargar la web",
+   "cambios": [
+    {
+     "que": "Si el móvil recargaba la web mientras grababas tu ruta, la grabación se quedaba parada sin decirlo. Ahora sigue sola, avisa del hueco y no se pierde ningún punto ya grabado.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
    "v": "402",
    "fecha": "2026-12-13",
    "titulo": "Semanas con calendario y Ruta segura por zonas",

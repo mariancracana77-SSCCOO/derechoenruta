@@ -611,7 +611,7 @@
   window.RegistroRuta = { actividad, sincroniza, pinta, enciende: () => { if (AJ.on !== true) { AJ.on = true; guardaAj(); } $("rg-ruta-pide").hidden = true; sincroniza(); pinta(); }, ultimo: () => FIX, puntos, marcas, bd, relee, abreMapa: (dia) => mapa.abre(dia, true) };
   // Al abrir la web: si se estaba grabando (conduciendo o jornada empezada a mano), se avisa del hueco y sigue grabando sola
   cuantos().then(n => { hay = n; pinta(); }, () => { fallo = T("Este navegador no deja guardar la ruta (¿modo privado?). El registro de actividades funciona igual."); pinta(); });
-  { const g = leeGraba(); if (g && g.on && g.manual && !sencillo()) manual = true; } // v274: en sencillo, al abrir la web el mapa empieza cerrado
+  { const g = leeGraba(); if (g && g.on && g.manual && (!sencillo() || Date.now() - g.ult < 20 * M)) manual = true; } // v274: en sencillo, al abrir la web el mapa empieza cerrado; v402 (Lorena: «mis padres lo probaron y se cortaba»): salvo que se estuviera grabando hace menos de 20 min (el móvil recargó la web): entonces sigue grabando y avisa del hueco. Si se apagó a mano, no se retoma.
   revisa();
   if (AJ.on === true && graba()) empieza();
   try { if (AJ.on === true && navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "denied" && window.RegistroCopia) window.RegistroCopia.alerta("permiso", T("La ruta no se puede apuntar: falta el permiso de ubicación.") + " " + T("Dale permiso en Ajustes del móvil > Aplicaciones > el navegador (o esta app) > Permisos > Ubicación.")); }, () => {}); } catch (_) { /* nada */ }
