@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 396
+- Web del navegador (lo pidió Lorena): la foto de la app en el móvil de la portada (`dw-app.webp`) ahora enseña el Inicio de la v394 (tique de Registro de actividades y 4 teclas, con Conducción encendida) en vez de la cabina. Solo la imagen.
+
 ## Versión 395
 - Inicio (el padre, 13/12/2026: «en vez de descanso de 45 h pone que no hay actividad»): la tarjeta del Registro decía «Sin actividad» a las 16 horas de descanso. Ahora un descanso sigue diciendo «Descanso» hasta 72 horas, con «Desde las hh:mm (día/mes)», y pasadas 24 horas pone «Descanso semanal» (como «librar»), en Inicio y en el Registro (Lorena: «automáticamente al pasar 24 h sea como librar»). Lo apuntado no cambia: solo cómo se muestra. El Registro ya lo mostraba bien.
 
