@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 411
+
+Guardado en aparatos que no dejan guardar (caso de una compañera): almacen.js comprueba IndexedDB escribiendo y leyendo; si guarda, es el guardado real (`__ALMACEN.seguro`) y no sale el aviso rojo (solo una nota discreta) ni el amarillo de Mis incentivos. El aviso rojo dice la causa (`almacenTipo`: privado, lleno, navegador, app dentro de otra app) y trae «Guardar mis datos en un archivo». Pide `navigator.storage.persist()` sin molestar (no en Firefox). Al volver a un sitio que guarda, lo de IndexedDB pasa a localStorage sin perder ni duplicar (lo viejo, aparte como `previo:<clave>`). Misma base y mismas claves; no sube versión de IndexedDB. Prueba: pruebas/almacen-idb.cjs.
+
 ## Versión 410
 
 «Ruta segura» en «Más» lleva su dibujo (dib/grupo-rutasegura.svg) como «Entre compañeros» y «Mi calendario»; las dos tarjetas sueltas van en una fila propia (`.ar-par`) sin hueco. Solo aspecto.

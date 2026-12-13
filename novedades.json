@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 411,
+   "fecha": "2026-12-13",
+   "titulo": "Guardar mejor en aparatos que no dejan guardar",
+   "cambios": [
+    {
+     "que": "Si el móvil no deja guardar de la forma normal pero sí en su reserva (IndexedDB, comprobada de verdad), lo apuntado y los importes de Mis incentivos se guardan ahí y ya no sale el aviso rojo ni el amarillo.",
+     "ver": "Mis incentivos"
+    },
+    {
+     "que": "Cuando sí hay un problema, el aviso dice la causa y qué hacer (modo privado, móvil lleno, navegador que no deja guardar, app dentro de otra app) y trae «Guardar mis datos en un archivo».",
+     "ver": "Mis incentivos"
+    },
+    {
+     "que": "La app pide al navegador guardado permanente (sin molestar) y, al volver a un sitio que guarda, pasa lo de la reserva sin perder ni duplicar nada.",
+     "ver": "Más"
+    }
+   ]
+  },
+  {
    "v": 410,
    "fecha": "2026-12-13",
    "titulo": "Ruta segura con su dibujo en «Más»",

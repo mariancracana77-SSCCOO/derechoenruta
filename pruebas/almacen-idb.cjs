@@ -1,0 +1,82 @@
+// v411 (caso real de una compañera: «Este aparato no deja guardar los importes»): comprueba almacen.js con los casos reales.
+// Uso: NODE_PATH=$(npm root -g) BASE=http://localhost:8830/ node pruebas/almacen-idb.cjs
+//  1 navegador normal: nada nuevo (sin aviso, sin crear la reserva)
+//  2 localStorage bloqueado con IndexedDB bien: guarda en IndexedDB, sin aviso rojo (nota discreta), sobrevive a recargar, y Mis incentivos sale igual
+//  3 todo bloqueado: aviso rojo con la causa
+//  4 incógnito simulado (cuota 0), móvil lleno y app dentro de otra app: cada uno con su causa
+//  5 cuota llena y vuelta a lo normal: pasa a localStorage sin perder ni duplicar; lo viejo queda como «previo:»
+const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright");
+const BASE = process.env.BASE || "http://localhost:8830/";
+const MOCK = fs.readFileSync(path.join(__dirname, "mock-supabase.js"), "utf8");
+let mal = 0; const ok = (c, t) => { console.log((c ? "bien: " : "MAL:  ") + t); if (!c) mal++; };
+const INIT = () => {
+  const m = new URLSearchParams(location.search).get("c") || "";
+  const dbg = (n, f) => { try { Object.defineProperty(window, n, f); } catch (e) {} };
+  if (m.includes("bloq")) dbg("localStorage", { configurable: true, get() { throw new DOMException("denegado", "SecurityError"); } });
+  if (m.includes("lleno")) { const o = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException("llena", "QuotaExceededError"); }; }
+  if (m.includes("sindb")) dbg("indexedDB", { configurable: true, get() { return undefined; } });
+  if (m.includes("movilfull")) { try { navigator.storage.estimate = () => Promise.resolve({ usage: 95, quota: 100 }); } catch (e) {} }
+  if (!m.includes("bloq")) try { if (!localStorage.getItem("ccoo-aviso-privacidad")) Object.getPrototypeOf(localStorage).constructor; } catch (e) {}
+};
+async function ctxNuevo(nav, ua) {
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", userAgent: ua });
+  await ctx.addInitScript(INIT);
+  await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
+  return ctx;
+}
+async function abre(ctx, c, hash = "") {
+  const p = await ctx.newPage(), err = []; p.on("pageerror", e => err.push(e.message));
+  await p.goto(BASE + "index.html?c=" + c + hash); await p.waitForTimeout(2800); return { p, err };
+}
+const estado = (p) => p.evaluate(() => ({ al: JSON.parse(JSON.stringify(window.__ALMACEN || {})), rojo: !!document.getElementById("al-aviso"), nota: !!document.getElementById("al-nota"), causa: (document.querySelector("[data-al-causa]") || {}).textContent ? document.querySelector("[data-al-causa]").getAttribute("data-al-causa") : "" }));
+const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = indexedDB.open("ccoo-almacen", 1); r.onsuccess = () => { try { const g = r.result.transaction("kv", "readonly").objectStore("kv").getAll(); g.onsuccess = () => res(g.result || []); g.onerror = () => res(null); } catch (e) { res(null); } }; r.onerror = () => res(null); } catch (e) { res(null); } }));
+(async () => {
+  const nav = await chromium.launch();
+  // 1 normal
+  { const ctx = await ctxNuevo(nav), { p, err } = await abre(ctx, "normal"); const e = await estado(p);
+    ok(e.al.modo === "normal" && !e.rojo && !e.nota, "1 normal: modo normal, sin aviso ni nota");
+    const dbs = await p.evaluate(() => indexedDB.databases ? indexedDB.databases().then(l => l.map(x => x.name)) : []);
+    ok(!dbs.includes("ccoo-almacen"), "1 normal: no se crea la reserva en un aparato que guarda bien"); ok(!err.length, "1 sin errores " + JSON.stringify(err)); await ctx.close(); }
+  // 2 localStorage bloqueado, IndexedDB bien
+  let totalNormal = "";
+  { const gan = JSON.stringify({ dias: { [new Date().toISOString().slice(0, 10)]: { 2: 1, 22: 3 } }, libres: {}, salario: "", precio: {}, oculto: {}, fijo: {}, tab: "dia", dia: "", semana: "", mes: "", inicio: "" });
+    // referencia: aparato normal con los mismos datos
+    const c0 = await ctxNuevo(nav); await c0.addInitScript(g => { try { if (!localStorage.getItem("ccoo-ganancias")) localStorage.setItem("ccoo-ganancias", g); localStorage.setItem("ccoo-aviso-privacidad", "1"); } catch (e) {} }, gan); const r0 = await abre(c0, "normal");
+    await r0.p.goto(BASE + "index.html?c=normal#ganancias"); await r0.p.waitForTimeout(2500); totalNormal = await r0.p.evaluate(() => (document.getElementById("gan-dia") || {}).innerText || ""); await c0.close();
+    const ctx = await ctxNuevo(nav); const a = await abre(ctx, "bloq"); const e = await estado(a.p);
+    ok(e.al.modo === "memoria" && e.al.seguro === true, "2 bloqueado+IDB: modo memoria y seguro=true (" + JSON.stringify([e.al.modo, e.al.seguro]) + ")");
+    ok(!e.rojo && e.nota, "2 sin aviso rojo, con nota discreta");
+    await a.p.evaluate(g => { localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-ganancias", g); localStorage.setItem("ccoo-tarifas-prueba", "uno"); }, gan); await a.p.waitForTimeout(600);
+    const b = await abre(ctx, "bloq", "#ganancias"); // página nueva (sin nombre de ventana): lee de IndexedDB y recarga una vez
+    await b.p.waitForTimeout(1500);
+    const v = await b.p.evaluate(() => localStorage.getItem("ccoo-tarifas-prueba")); ok(v === "uno", "2 lo apuntado sobrevive a cerrar y abrir (IndexedDB): " + v);
+    const t = await b.p.evaluate(() => (document.getElementById("gan-dia") || {}).innerText || "");
+    ok(t.length > 5 && t === totalNormal, "2 Mis incentivos sale igual que en un aparato normal"); if (t !== totalNormal) console.log("   normal:", JSON.stringify(totalNormal).slice(0, 200), "\n   bloq:  ", JSON.stringify(t).slice(0, 200));
+    ok(await b.p.evaluate(() => !document.querySelector("[data-gan-noguarda]")), "2 sin el aviso amarillo de «no deja guardar los importes»");
+    ok(!a.err.length && !b.err.length, "2 sin errores " + JSON.stringify(a.err.concat(b.err))); await ctx.close(); }
+  // 3 todo bloqueado
+  { const ctx = await ctxNuevo(nav); const { p } = await abre(ctx, "bloq-sindb"); const e = await estado(p);
+    ok(e.rojo && e.causa === "bloq" && e.al.seguro === false, "3 todo bloqueado: aviso rojo con causa «bloq» (" + e.causa + ")"); await ctx.close(); }
+  // 4 incógnito simulado / móvil lleno / app dentro de otra app
+  { const ctx = await ctxNuevo(nav); const { p } = await abre(ctx, "lleno-sindb"); const e = await estado(p); ok(e.rojo && e.causa === "priv", "4 incógnito simulado: causa «priv» (" + e.causa + ")"); await ctx.close(); }
+  { const ctx = await ctxNuevo(nav); const { p } = await abre(ctx, "lleno-sindb-movilfull"); const e = await estado(p); ok(e.rojo && e.causa === "lleno", "4 móvil lleno: causa «lleno» (" + e.causa + ")"); await ctx.close(); }
+  { const ctx = await ctxNuevo(nav, "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 [FBAN/FB4A;FBAV/400]"); const { p } = await abre(ctx, "bloq-sindb"); const e = await estado(p); ok(e.rojo && e.causa === "app", "4 app dentro de otra app: causa «app» (" + e.causa + ")");
+    const txt = await p.evaluate(() => document.getElementById("al-aviso").innerText); ok(/Chrome/.test(txt) && /archivo|file/.test(txt), "4 el aviso dice qué hacer y trae «Guardar mis datos en un archivo»"); if (!/Chrome/.test(txt) || !/archivo|file/.test(txt)) console.log("   txt:", JSON.stringify(txt)); await ctx.close(); }
+  // 5 cuota llena y vuelta a lo normal
+  { const ctx = await ctxNuevo(nav);
+    const n0 = await abre(ctx, "normal"); await n0.p.evaluate(() => { localStorage.setItem("ccoo-y", "viejo"); localStorage.setItem("ccoo-z", "igual"); }); await n0.p.close();
+    const f = await abre(ctx, "lleno"); const e = await estado(f.p);
+    ok(e.al.modo === "reserva" && e.al.seguro === true && !e.rojo, "5 cuota llena con IDB: reserva segura, sin aviso rojo");
+    await f.p.evaluate(() => { localStorage.setItem("ccoo-y", "nuevo"); localStorage.setItem("ccoo-x", "solo-reserva"); }); await f.p.waitForTimeout(700);
+    ok(await f.p.evaluate(() => localStorage.getItem("ccoo-y")) === "nuevo", "5 en la reserva se lee lo nuevo"); await f.p.close();
+    const v = await abre(ctx, "normal"); await v.p.waitForTimeout(1500);
+    const r = await v.p.evaluate(() => ({ x: localStorage.getItem("ccoo-x"), y: localStorage.getItem("ccoo-y"), z: localStorage.getItem("ccoo-z") }));
+    ok(r.x === "solo-reserva" && r.y === "nuevo" && r.z === "igual", "5 vuelta a lo normal: pasa a localStorage sin perder nada " + JSON.stringify(r));
+    const idb = await idbTodo(v.p); const ks = (idb || []).map(i => i.k);
+    ok(!ks.includes("ccoo-x") && !ks.includes("ccoo-y"), "5 sin duplicados: lo pasado sale de la reserva (" + ks.join(",") + ")");
+    ok((idb || []).some(i => i.k === "previo:ccoo-y" && i.v === "viejo"), "5 lo viejo de ccoo-y queda guardado aparte como «previo:»");
+    const otra = await abre(ctx, "normal"); await otra.p.waitForTimeout(800); const r2 = await otra.p.evaluate(() => ({ x: localStorage.getItem("ccoo-x"), y: localStorage.getItem("ccoo-y") }));
+    ok(r2.x === "solo-reserva" && r2.y === "nuevo", "5 otra apertura: sigue igual (no se duplica ni se pisa)"); await ctx.close(); }
+  await nav.close(); console.log(mal ? "HAY FALLOS: " + mal : "TODO BIEN"); process.exit(mal ? 1 : 0);
+})();

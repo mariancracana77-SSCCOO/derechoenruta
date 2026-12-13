@@ -4,9 +4,13 @@
 // ventana para sobrevivir a una recarga) y sale un aviso con «Hacer copia en archivo». En un aparato que guarda bien, este archivo
 // NO cambia nada (solo envuelve setItem y deja pasar todo). Sin eval, sin red, sin APIs nuevas: todo dentro de try/catch.
 // Nunca borra nada del localStorage ni de IndexedDB: lo que ya hubiera guardado se sigue leyendo igual.
+// v411 (caso real de una compañera, Tati: «Este aparato no deja guardar los importes»): si localStorage falla pero IndexedDB funciona
+// (se comprueba escribiendo y leyendo de verdad), IndexedDB es el guardado real: AL.seguro = true, sin aviso rojo (solo una nota discreta).
+// El aviso fuerte queda para cuando de verdad se puede perder algo, y dice la causa (privado, móvil lleno, navegador, app dentro de otra app).
+// Al volver a un sitio que guarda, lo de IndexedDB pasa a localStorage sin perder ni duplicar (lo viejo se guarda aparte como «previo:»).
 (function () {
   "use strict";
-  var PRE = "ccoo-al:", BD = "ccoo-almacen", AL = (window.__ALMACEN = { modo: "normal", error: "", claves: 0 });
+  var PRE = "ccoo-al:", BD = "ccoo-almacen", AL = (window.__ALMACEN = { modo: "normal", error: "", claves: 0, seguro: false, lleno: false, enApp: false, conflictos: 0, migradas: 0 });
   var sup = {}, ram = {}; // sup: lo que se guarda en la reserva; ram: copia en memoria para leer al instante
   var activo = false, orig = {}, SP = null, LSreal = null, MEM = null;
   function propio(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -21,6 +25,40 @@
   function idb(fn) { try { if (!window.indexedDB) return; var r = indexedDB.open(BD, 1); r.onupgradeneeded = function () { try { r.result.createObjectStore("kv", { keyPath: "k" }); } catch (e) {} }; r.onsuccess = function () { try { fn(r.result); } catch (e) {} }; r.onerror = function () {}; r.onblocked = function () {}; } catch (e) {} }
   function guardaIDB(k, v) { idb(function (db) { var t = db.transaction("kv", "readwrite"); t.objectStore("kv").put({ k: k, v: v }); }); }
   function borraIDB(k) { idb(function (db) { var t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); }); }
+  // Prueba real de IndexedDB: escribe una marca, la lee y la borra. Solo si vuelve igual se considera guardado de verdad.
+  function probarIDB(cb) {
+    var hecho = false, fin = function (ok) { if (!hecho) { hecho = true; try { cb(ok); } catch (e) {} } };
+    try {
+      if (!window.indexedDB) return fin(false);
+      setTimeout(function () { fin(false); }, 2500);
+      var m = "p" + Date.now() + Math.random();
+      idb(function (db) {
+        try {
+          var t = db.transaction("kv", "readwrite"); t.objectStore("kv").put({ k: "ccoo-al-prueba", v: m });
+          t.oncomplete = function () {
+            try { var r = db.transaction("kv", "readwrite"), st = r.objectStore("kv"), g = st.get("ccoo-al-prueba"); g.onsuccess = function () { var ok = !!(g.result && g.result.v === m); try { st.delete("ccoo-al-prueba"); } catch (e) {} fin(ok); }; g.onerror = function () { fin(false); }; } catch (e) { fin(false); }
+          };
+          t.onerror = t.onabort = function () { fin(false); };
+        } catch (e) { fin(false); }
+      });
+      // idb() no avisa si open falla en silencio: el temporizador de arriba da el «no»
+    } catch (e) { fin(false); }
+  }
+  // Móvil lleno (solo mira, no escribe) y guardado permanente (se pide sin molestar: en Firefox sale un cartel, ahí no se pide)
+  function estimar(cb) {
+    var hecho = false, fin = function () { if (!hecho) { hecho = true; try { cb(); } catch (e) {} } };
+    try {
+      setTimeout(fin, 900);
+      if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) { try { if (e && e.quota && (e.usage / e.quota > 0.9 || e.quota - e.usage < 30 * 1048576)) AL.lleno = true; } catch (x) {} fin(); }, fin); else fin();
+    } catch (e) { fin(); }
+  }
+  function pidePermanente() {
+    try {
+      if (/Firefox|FxiOS/i.test(navigator.userAgent || "")) return;
+      if (navigator.storage && navigator.storage.persist && navigator.storage.persisted) navigator.storage.persisted().then(function (p) { if (!p) navigator.storage.persist().catch(function () {}); }, function () {});
+    } catch (e) {}
+  }
+  try { AL.enApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\/|Messenger|Snapchat|MicroMessenger|TikTok|\bwv\b/i.test(navigator.userAgent || ""); } catch (e) {}
 
   // ---- el aviso con «Hacer copia en archivo» ----
   // La causa REAL según el error del navegador (no siempre «¿modo incógnito?»)
@@ -60,6 +98,18 @@
       sec: ["Öffne derechoenruta.app mit Chrome (nicht aus WhatsApp und nicht im Inkognito-Modus).", "Tippe auf die drei Punkte und öffne «Einstellungen».", "Öffne «Datenschutz und Sicherheit», dann «Drittanbieter-Cookies».", "Wähle «Drittanbieter-Cookies zulassen» (oder zumindest NICHT «Blockieren») und tippe bei «Websites, die Cookies verwenden dürfen» auf «Hinzufügen» und gib derechoenruta.app ein.", "Geh zurück in die App und lade sie neu. Wenn die rote Warnung weg ist, ist es behoben. Wenn nicht, gib chrome://policy in Chrome ein und schick uns ein Foto (vielleicht ein Firmen-Tablet)."],
       quo: ["Tippe auf «Meine Daten in einer Datei speichern».", "Speichere sie in Drive oder schick sie dir per WhatsApp.", "Gib uns mit einem Foto dieser Warnung Bescheid. Lösche nichts."], otro: ["Tippe auf «Meine Daten in einer Datei speichern».", "Öffne derechoenruta.app mit Chrome, wenn du kannst.", "Gib uns mit einem Foto dieser Warnung Bescheid."] }
   };
+  // v411: la causa en una línea y qué hacer (aviso rojo), y la nota discreta cuando IndexedDB sí guarda
+  var CA = {
+    es: { priv: "Estás en modo privado/incógnito: ábrela en una pestaña normal.", lleno: "Tu móvil está casi lleno: libera espacio.", bloq: "Tu navegador no deja guardar: ábrela en Chrome e instálala.", app: "La app está abierta dentro de otra app (WhatsApp, Facebook…): ábrela en Chrome.", nota: "Tus datos se guardan en la reserva del aparato. Haz una copia de vez en cuando." },
+    ro: { priv: "Ești în modul privat/incognito: deschide aplicația într-o filă normală.", lleno: "Telefonul este aproape plin: eliberează spațiu.", bloq: "Browserul nu permite salvarea: deschide aplicația în Chrome și instaleaz-o.", app: "Aplicația este deschisă în altă aplicație (WhatsApp, Facebook…): deschide-o în Chrome.", nota: "Datele tale se salvează în memoria de rezervă a dispozitivului. Fă o copie din când în când." },
+    en: { priv: "You are in private/incognito mode: open the app in a normal tab.", lleno: "Your phone is almost full: free up some space.", bloq: "Your browser does not allow saving: open the app in Chrome and install it.", app: "The app is open inside another app (WhatsApp, Facebook…): open it in Chrome.", nota: "Your data is saved in the device's backup memory. Make a copy from time to time." },
+    pt: { priv: "Estás em modo privado/anónimo: abre a app num separador normal.", lleno: "O teu telemóvel está quase cheio: liberta espaço.", bloq: "O teu navegador não deixa guardar: abre a app no Chrome e instala-a.", app: "A app está aberta dentro de outra app (WhatsApp, Facebook…): abre-a no Chrome.", nota: "Os teus dados guardam-se na memória de reserva do aparelho. Faz uma cópia de vez em quando." },
+    fr: { priv: "Tu es en navigation privée : ouvre l'appli dans un onglet normal.", lleno: "Ton téléphone est presque plein : libère de la place.", bloq: "Ton navigateur ne permet pas d'enregistrer : ouvre l'appli dans Chrome et installe-la.", app: "L'appli est ouverte dans une autre appli (WhatsApp, Facebook…) : ouvre-la dans Chrome.", nota: "Tes données sont enregistrées dans la mémoire de secours de l'appareil. Fais une copie de temps en temps." },
+    de: { priv: "Du bist im privaten/Inkognito-Modus: öffne die App in einem normalen Tab.", lleno: "Dein Handy ist fast voll: schaffe Platz.", bloq: "Dein Browser erlaubt kein Speichern: öffne die App in Chrome und installiere sie.", app: "Die App ist in einer anderen App geöffnet (WhatsApp, Facebook…): öffne sie in Chrome.", nota: "Deine Daten werden im Reservespeicher des Geräts gespeichert. Mach ab und zu eine Kopie." },
+    sr: { priv: "U privatnom ste režimu: otvorite aplikaciju u običnom tabu.", lleno: "Telefon je skoro pun: oslobodite prostor.", bloq: "Pregledač ne dozvoljava čuvanje: otvorite aplikaciju u Chrome-u i instalirajte je.", app: "Aplikacija je otvorena unutar druge aplikacije (WhatsApp, Facebook…): otvorite je u Chrome-u.", nota: "Vaši podaci se čuvaju u rezervnoj memoriji uređaja. Povremeno napravite kopiju." }
+  };
+  function tipoCausa() { if (AL.enApp) return "app"; if (AL.lleno) return "lleno"; if (AL.error === "QuotaExceededError" || AL.error === "NS_ERROR_DOM_QUOTA_REACHED") return "priv"; return "bloq"; }
+  window.almacenTipo = tipoCausa;
   var CZ = {
     ro: { sec: "Browserul blochează memoria aplicației (o setare a browserului, modul privat sau aplicația deschisă în altă aplicație, de ex. WhatsApp sau Telegram).", quo: "Memoria pe care dispozitivul o dă aplicației este plină.", otro: "Dispozitivul nu permite salvarea în mod normal." },
     en: { sec: "The browser blocks the app's storage (a browser setting, private mode, or the app opened inside another app such as WhatsApp or Telegram).", quo: "The memory this device gives the app is full.", otro: "The device does not allow saving the normal way." },
@@ -68,6 +118,7 @@
     de: { sec: "Der Browser blockiert den Speicher der App (eine Browser-Einstellung, der private Modus oder die App wurde in einer anderen App wie WhatsApp oder Telegram geöffnet).", quo: "Der Speicher, den das Gerät der App gibt, ist voll.", otro: "Das Gerät erlaubt das normale Speichern nicht." }
   };
   function idioma() { var c = ""; try { c = (LSreal ? (orig.get ? orig.get.call(LSreal, "ccoo-mi-idioma") : LSreal.getItem("ccoo-mi-idioma")) : MEM && MEM.getItem("ccoo-mi-idioma")) || ""; } catch (e) {} if (!c && propio(ram, "ccoo-mi-idioma")) c = ram["ccoo-mi-idioma"]; try { c = String(c).replace(/"/g, "").slice(0, 2).toLowerCase() || (navigator.language || "es").slice(0, 2).toLowerCase(); } catch (e) { c = "es"; } return TX[c] ? c : "es"; }
+  function idiCA() { var c = idioma(); return CA[c] ? c : (function () { try { var m = String((LSreal ? (orig.get ? orig.get.call(LSreal, "ccoo-mi-idioma") : LSreal.getItem("ccoo-mi-idioma")) : MEM && MEM.getItem("ccoo-mi-idioma")) || (propio(ram, "ccoo-mi-idioma") ? ram["ccoo-mi-idioma"] : "")).replace(/"/g, "").slice(0, 2).toLowerCase(); return CA[m] ? m : "es"; } catch (e) { return "es"; } })(); }
   function claseCausa(n) { return n === "SecurityError" ? "sec" : (n === "QuotaExceededError" || n === "NS_ERROR_DOM_QUOTA_REACHED") ? "quo" : "otro"; }
   var B = "padding:10px 14px;border-radius:10px;font:700 15px system-ui,sans-serif;min-height:44px;";
   function guia() {
@@ -102,11 +153,36 @@
       var d = document.createElement("div"); d.id = "al-aviso"; d.setAttribute("role", "status");
       d.style.cssText = "position:fixed;left:8px;right:8px;bottom:76px;z-index:2147483000;background:#7a1c14;color:#fff;border-radius:12px;padding:10px 12px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)";
       var t = document.createElement("div"); t.textContent = x.corto;
+      var ca = document.createElement("div"); ca.textContent = CA[idiCA()][tipoCausa()]; ca.style.cssText = "margin-top:6px;font-weight:800"; ca.setAttribute("data-al-causa", tipoCausa());
       var a = document.createElement("button"); a.type = "button"; a.textContent = x.como; a.style.cssText = B + "margin:8px 8px 0 0;border:0;background:#fff;color:#7a1c14"; a.onclick = guia;
       var b = document.createElement("button"); b.type = "button"; b.textContent = x.guarda; b.style.cssText = B + "margin:8px 8px 0 0;border:2px solid #fff;background:transparent;color:#fff"; b.onclick = copia;
       var c = document.createElement("button"); c.type = "button"; c.textContent = x.cierra; c.style.cssText = B + "margin-top:8px;border:2px solid #fff;background:transparent;color:#fff"; c.onclick = function () { d.remove(); };
-      d.appendChild(t); d.appendChild(a); d.appendChild(b); d.appendChild(c); document.body.appendChild(d);
+      d.appendChild(t); d.appendChild(ca); d.appendChild(a); d.appendChild(b); d.appendChild(c); document.body.appendChild(d);
     } catch (e) {}
+  }
+  function pintaNota() {
+    try {
+      if (document.getElementById("al-nota") || document.getElementById("al-aviso") || !document.body) return;
+      var x = TX[idioma()], d = document.createElement("div"); d.id = "al-nota"; d.setAttribute("role", "status");
+      d.style.cssText = "position:fixed;left:8px;right:8px;bottom:76px;z-index:2147483000;background:#e8f1fb;color:#0d3b6e;border:1px solid #9fbfe3;border-radius:12px;padding:8px 12px;font:600 14px/1.3 system-ui,sans-serif";
+      var t = document.createElement("div"); t.textContent = CA[idiCA()].nota;
+      var b = document.createElement("button"); b.type = "button"; b.textContent = x.guarda; b.style.cssText = B + "margin:6px 8px 0 0;border:2px solid #0d4f96;background:#fff;color:#0d4f96"; b.onclick = copia;
+      var c = document.createElement("button"); c.type = "button"; c.textContent = x.cierra; c.style.cssText = B + "margin-top:6px;border:2px solid #0d4f96;background:transparent;color:#0d4f96"; c.onclick = function () { d.remove(); };
+      d.appendChild(t); d.appendChild(b); d.appendChild(c); document.body.appendChild(d);
+    } catch (e) {}
+  }
+  // v411: antes de asustar, se comprueba si IndexedDB guarda de verdad. Si guarda: nota discreta. Si no: aviso rojo con la causa.
+  var decidido = false;
+  function decide() {
+    if (decidido) return; decidido = true;
+    estimar(function () {
+      probarIDB(function (ok) {
+        AL.seguro = !!ok;
+        pidePermanente();
+        if (ok) { if (document.body) pintaNota(); else document.addEventListener("DOMContentLoaded", pintaNota); } else aviso();
+        try { dispatchEvent(new Event("dr-almacen")); } catch (e) {}
+      });
+    });
   }
   var avisado = false;
   function aviso() {
@@ -121,7 +197,7 @@
   function activa(motivo) {
     try { if (LSreal && orig.set) orig.set.call(LSreal, "ccoo-al-hay", "1"); } catch (e) {}
     if (motivo && !AL.error) AL.error = motivo;
-    AL.modo = LSreal ? "reserva" : "memoria"; activo = true; aviso();
+    AL.modo = LSreal ? "reserva" : "memoria"; activo = true; decide();
     try { dispatchEvent(new Event("dr-almacen")); } catch (e) {}
   }
 
@@ -154,24 +230,60 @@
       SP.removeItem = function (k) { if (activo && this === LSreal && propio(ram, String(k))) { delete ram[String(k)]; delete sup[String(k)]; borraIDB(String(k)); pronto(); } try { return orig.del.call(this, k); } catch (e) { /* nada */ } };
     } catch (e) { /* sin poder envolver: la app sigue como antes */ }
   }
-  if (activo) { AL.modo = LSreal ? "reserva" : "memoria"; AL.claves = Object.keys(ram).length; aviso(); }
+  if (activo) { AL.modo = LSreal ? "reserva" : "memoria"; AL.claves = Object.keys(ram).length; decide(); }
 
   // ---- al abrir: lo que dejó la sesión anterior en IndexedDB vuelve a la reserva, y se recarga UNA vez para que la app lo lea ----
   // Aparato con la memoria llena nada más abrir: una prueba de 1 carácter lo detecta (no deja nada escrito)
   var sonda = false, marca = false;
   try { if (LSreal && !activo) { try { orig.set ? orig.set.call(LSreal, "ccoo-sonda", "1") : LSreal.setItem("ccoo-sonda", "1"); (orig.del || SP.removeItem).call(LSreal, "ccoo-sonda"); } catch (e) { sonda = true; activa((e && e.name) || "error"); } } } catch (e) {}
   try { if (LSreal) { marca = (orig.get ? orig.get.call(LSreal, "ccoo-al-hay") : LSreal.getItem("ccoo-al-hay")) === "1"; } } catch (e) {}
-  if (window.indexedDB && (activo || !LSreal || sonda || marca)) {
-    // Ya hay reserva en el nombre de la ventana (se recargó): no hace falta nada más. Si no, se mira IndexedDB.
-    if (!(typeof window.name === "string" && window.name.indexOf(PRE) === 0)) {
-      idb(function (db) {
-        var t = db.transaction("kv", "readonly"), r = t.objectStore("kv").getAll();
-        r.onsuccess = function () {
-          var a = r.result || [], i, n = 0;
-          for (i = 0; i < a.length; i++) if (a[i] && typeof a[i].k === "string" && !propio(ram, a[i].k)) { ram[a[i].k] = a[i].v; sup[a[i].k] = a[i].v; n++; }
-          if (n) { AL.claves = Object.keys(ram).length; aVentana(); try { location.reload(); } catch (e) {} }
+  // Trae lo que haya en IndexedDB. Aparato que NO guarda en localStorage: pasa a la reserva y se recarga UNA vez. Aparato que SÍ guarda
+  // (volvió a lo normal): pasa a localStorage sin perder ni duplicar; si en localStorage ya había otro valor, el de IndexedDB es el más
+  // nuevo (solo se queda en IndexedDB lo que localStorage rechazó) y lo viejo se guarda aparte en IndexedDB como «previo:<clave>».
+  function traeIDB() {
+    idb(function (db) {
+      var t = db.transaction("kv", "readonly"), r = t.objectStore("kv").getAll();
+      r.onsuccess = function () {
+        var a = r.result || [], i, n = 0, mig = 0, poner = [], quitar = [];
+        for (i = 0; i < a.length; i++) {
+          var it = a[i]; if (!it || typeof it.k !== "string" || !/^ccoo-/.test(it.k) || it.k === "ccoo-al-prueba" || typeof it.v !== "string") continue;
+          if (propio(ram, it.k)) continue;
+          if (LSreal && !activo) {
+            var cur = null, ok = false; try { cur = orig.get ? orig.get.call(LSreal, it.k) : LSreal.getItem(it.k); } catch (e) {}
+            if (cur === it.v) { quitar.push(it.k); continue; }
+            try { orig.set.call(LSreal, it.k, it.v); ok = (orig.get.call(LSreal, it.k) === it.v); } catch (e) { ok = false; }
+            if (ok) { if (cur !== null) { AL.conflictos++; poner.push({ k: "previo:" + it.k, v: cur }); } quitar.push(it.k); mig++; AL.migradas++; continue; }
+            try { if (cur !== null) orig.set.call(LSreal, it.k, cur); } catch (e) {}
+            activa("QuotaExceededError");
+          }
+          ram[it.k] = it.v; sup[it.k] = it.v; n++;
+        }
+        var recarga = function () {
+          if (!n && !mig) return;
+          AL.claves = Object.keys(ram).length; if (n) aVentana();
+          // una sola recarga: si esta carga YA era una recarga, no se vuelve a recargar (nunca hay bucle)
+          var ya = false; try { var nv = performance.getEntriesByType("navigation")[0]; ya = !!(nv && nv.type === "reload"); } catch (e) {}
+          if (!ya) { try { location.reload(); } catch (e) {} }
         };
-      });
+        // lo viejo se guarda aparte y lo ya pasado sale de la reserva, todo en UNA operación; la recarga espera a que termine
+        if (poner.length || quitar.length) {
+          try {
+            var w = db.transaction("kv", "readwrite"), st = w.objectStore("kv"), q;
+            for (q = 0; q < poner.length; q++) st.put(poner[q]);
+            for (q = 0; q < quitar.length; q++) st.delete(quitar[q]);
+            w.oncomplete = recarga; w.onerror = w.onabort = recarga;
+          } catch (e) { recarga(); }
+        } else recarga();
+      };
+    });
+  }
+  if (window.indexedDB) {
+    if (activo || !LSreal || sonda || marca) {
+      // Ya hay reserva en el nombre de la ventana (se recargó): no hace falta nada más. Si no, se mira IndexedDB.
+      if (!(typeof window.name === "string" && window.name.indexOf(PRE) === 0)) traeIDB();
+    } else {
+      // Aparato normal: solo se mira si de verdad existe la reserva (sin crear nada nuevo en los aparatos que no la necesitan)
+      try { if (indexedDB.databases) indexedDB.databases().then(function (l) { for (var q = 0; q < (l || []).length; q++) if (l[q] && l[q].name === BD) { traeIDB(); break; } }, function () {}); } catch (e) {}
     }
   }
   try { addEventListener("pagehide", aVentana); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") aVentana(); }); } catch (e) {}
