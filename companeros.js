@@ -107,7 +107,7 @@
       const tactil = L.Browser.mobile || "ontouchstart" in window;
       const m = L.map($("cmp-mapa"), { zoomControl: true, dragging: !tactil || grande, tap: true, maxZoom: 18, minZoom: 3 }); // petición 79: zoom hasta las calles
       m.attributionControl.setPrefix(false);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m);
+      window.avisoMapaSinTeselas(L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m), m);
       MAPA = { m, capa: L.layerGroup().addTo(m), tactil, centrado: false };
       m.setView([yo.lat, yo.lon], 8);
     }

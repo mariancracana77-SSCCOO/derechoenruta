@@ -3165,3 +3165,7 @@ body.ar .tut-ver-idi-t { width: auto; }
 
 /* v397: la escena del camión de Mis descansos se oculta (no se borra) */
 .ar-desc-escena { display: none !important; }
+/* v398: aviso sobre el mapa cuando faltan trozos y no hay internet (en vez de un cuadro en blanco) */
+.mapa-sin-red { position: absolute; left: 8px; right: 8px; bottom: 28px; z-index: 1000; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.96); color: #14202e; border: 2px solid #b36a00; font-size: .9375rem; font-weight: 600; pointer-events: none; }
+.mapa-sin-red[hidden] { display: none; }
+:root[data-theme="dark"] .mapa-sin-red { background: rgba(20,32,46,.96); color: #fff; }

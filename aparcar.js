@@ -983,7 +983,7 @@
       mapa.attributionControl.setPrefix(false);
       // v113: con una ventanita abierta se esconden los botones de la derecha (la tapaban) y vuelven al cerrarla
       mapa.on("popupopen", () => caja.classList.add("apc-popup-abierto")); mapa.on("popupclose", () => caja.classList.remove("apc-popup-abierto"));
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(mapa);
+      window.avisoMapaSinTeselas(L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(mapa), mapa);
       m = MAPAS[id] = { div: caja, mapa, capa: L.layerGroup().addTo(mapa), zona: L.layerGroup().addTo(mapa), ruta: null, rutaDe: null, yo: null, encuadrado: false };
       // Botón «Dónde estoy» (lo pidió Lorena): centra el mapa en tu posición; en el mapa sin ruta, enseña los aparcamientos de alrededor
       const Yo = L.Control.extend({ options: { position: "topright" }, onAdd() {

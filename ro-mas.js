@@ -1068,4 +1068,5 @@ window.RO_MAS = {
   "Noruega": "Norvegia",
   "Grecia": "Grecia",
   "Marruecos": "Maroc",
+  "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Fără internet: această parte a hărții nu este salvată. Ce ai văzut deja se vede în continuare.",
 };

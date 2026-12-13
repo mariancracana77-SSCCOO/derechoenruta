@@ -241,7 +241,7 @@
     if (MAPA) { try { MAPA.remove(); } catch (_) { /* */ } MAPA = null; }
     const tactil = matchMedia("(pointer: coarse)").matches;
     MAPA = L.map(caja, { zoomControl: true, dragging: !tactil, tap: false, scrollWheelZoom: false });
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA);
+    window.avisoMapaSinTeselas(L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA), MAPA);
     const fina = (r.fina || r.puntos.map((q) => [q[0], q[1]])).map((q) => [q[0], q[1]]);
     L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(MAPA);
     const a = [x.lat, x.lon], b = x.lat2 != null ? [x.lat2, x.lon2] : null;

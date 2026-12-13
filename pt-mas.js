@@ -1369,4 +1369,5 @@ window.PT_MAS = {
   "Noruega": "Noruega",
   "Grecia": "Grécia",
   "Marruecos": "Marrocos",
+  "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Sem internet: esta parte do mapa não está guardada. O que já viste continua a aparecer.",
 };

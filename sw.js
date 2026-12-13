@@ -80,8 +80,22 @@ self.addEventListener("message", e => {
 // v248: al activarse (también cuando sustituye a uno viejo de antes de la v242) toma el control de las páginas abiertas al
 // momento y se pone a bajar lo que falte por detrás.
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ccoo-v") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { completa().catch(() => {}); })); });
+// v398 (Lorena: «para todos los mapas, porque todos se quedaban en blanco»): los trozos de mapa (teselas de OpenStreetMap) que el
+// conductor YA ha visto se guardan en el móvil y, sin cobertura, siguen saliendo. Nada se descarga de antemano (la política de OSM
+// no lo permite): solo se guarda lo que la pantalla pidió. Se pide en modo «cors» (OSM lo permite) para guardar el tamaño real y no
+// llenar la cuota con copias «opacas»; como mucho 400 trozos (unos 10 MB): al pasarse, se sueltan los más antiguos de esta caché.
+const CACHE_T = "ccoo-teselas", MAX_TESELAS = 400;
+function tesela(req) {
+  const red = fetch(req.url, { mode: "cors", credentials: "omit" }).then(r => {
+    if (r.ok) { const c = r.clone(); caches.open(CACHE_T).then(k => k.put(req.url, c).then(() => k.keys()).then(ks => { if (ks.length > MAX_TESELAS) return Promise.all(ks.slice(0, ks.length - MAX_TESELAS).map(x => k.delete(x))); })).catch(() => {}); }
+    return r;
+  });
+  const tope = new Promise((_, no) => setTimeout(() => no(new Error("tarda")), 4000));
+  return Promise.race([red, tope]).catch(() => caches.open(CACHE_T).then(k => k.match(req.url)).then(c => c || red.catch(() => Response.error())));
+}
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
+  if (e.request.method === "GET" && url.hostname === "tile.openstreetmap.org") { e.waitUntil(Promise.resolve()); e.respondWith(tesela(e.request)); return; }
   if (e.request.method !== "GET" || url.origin !== location.origin) return; // los datos van siempre en directo
   const pagina = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
   // Solo se guarda lo que ha llegado bien (un error no debe sustituir a la copia buena)

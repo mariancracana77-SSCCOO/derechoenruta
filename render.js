@@ -196,6 +196,15 @@ window.preguntaHTML = (p, qr = "", abierta = false) => `<details class="panel ap
     <div class="pie-tarjeta" style="margin-top:12px">${p.actualizado ? `<span class="fechas">Actualizado ${haceTxt(p.actualizado)}</span>` : "<span></span>"}<span class="acciones-tarjeta">${botonTraducir()}</span></div></div></details>`;
 
 // ---------- Traducir ----------
+// v398: un aviso claro cuando el mapa no tiene los trozos (sin internet y esa zona no se había visto): en vez de un cuadro en blanco.
+window.avisoMapaSinTeselas = (capa, mapa, texto) => {
+  const SIN = "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.";
+  let caja = null, fallos = 0;
+  const pon = (t) => { if (!caja) { caja = document.createElement("div"); caja.className = "mapa-sin-red"; caja.setAttribute("role", "status"); mapa.getContainer().appendChild(caja); } caja.textContent = t; caja.hidden = !t; };
+  capa.on("tileerror", () => { if (++fallos === 3) pon(texto || ((window.RO_T && window.RO_T(SIN)) || SIN)); });
+  capa.on("tileload", () => { if (fallos) { fallos = 0; if (caja) caja.hidden = true; } });
+  return capa;
+};
 window.IDIOMAS = { ca: "Català", en: "English", ro: "Română", ar: "العربية", fr: "Français", pt: "Português", de: "Deutsch", pl: "Polski", sr: "Srpski" };
 // WhatsApp y Compartir (lo que sea: aviso, acta, publicación). «Compartir» usa el menú del móvil (app.js, data-compartir).
 window.botonesCompartir = (tipo, id, titulo, cuerpo, ancla) => `<a class="accion wa" href="${enlaceWhatsApp(textoCompartir(titulo, cuerpo || "", ancla))}" target="_blank" rel="noopener">${icono("whatsapp", "p")}WhatsApp</a>

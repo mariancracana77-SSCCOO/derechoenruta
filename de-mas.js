@@ -1369,4 +1369,5 @@ window.DE_MAS = {
   "Noruega": "Norwegen",
   "Grecia": "Griechenland",
   "Marruecos": "Marokko",
+  "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Kein Internet: dieser Kartenausschnitt ist nicht gespeichert. Was du schon gesehen hast, wird weiter angezeigt.",
 };
