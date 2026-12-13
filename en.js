@@ -733,7 +733,9 @@
   "{d} días": "{d} days",
   "1 día y {h} h": "1 day and {h} h",
   "{d} días y {h} h": "{d} days and {h} h",
-  };
+    "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Everything else is here, in groups and with one line explaining each tool: log, documents, fines, height and width limits, calculators… Use the search if you cannot see it.",
+  "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "In Rest, «Logged» > «Save a copy (PDF)». In Bonuses, «Week» and «Month» have the button to download the PDF; in «Week» you can choose «PDF type»: «With details» or «Week summary». It is useful to show it, or to get your data back on another phone.",
+};
   const PAT = [
     [/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Next step: see where to stop before $1"],
     [/^Siguiente paso: pausa de 45 min dentro de (.+)$/, "Next step: 45 min break within $1"],

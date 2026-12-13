@@ -678,7 +678,9 @@
           n.nodeValue = n.nodeValue.replace(t, r);
         }
         raiz.querySelectorAll("[aria-label], [placeholder], [title]").forEach(el => {
-          const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
+          const o = {  "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Aici este tot restul, pe grupe și cu o linie care explică fiecare unealtă: registru, documente, amenzi, gabarite, calculatoare… Folosește căutarea dacă nu o vezi.",
+  "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "La Odihne, «Ce ai notat» > «Salvează o copie (PDF)». La Stimulente, «Săptămână» și «Luna» au butonul pentru a descărca PDF-ul; la «Săptămână» poți alege «Tip de PDF»: «Cu detalii» sau «Rezumatul săptămânii». Îl poți arăta sau îl folosești ca să-ți recuperezi datele pe alt telefon.",
+}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
           if (Object.keys(o).length && !el.dataset.roOrig) el.dataset.roOrig = JSON.stringify(o);
         });
       }));

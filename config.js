@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "408"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "409"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -662,6 +662,8 @@ window.irAGuia = (sel) => {
     el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
     document.querySelectorAll(".guia-destaca").forEach(x => x.classList.remove("guia-destaca")); void el.offsetWidth; el.classList.add("guia-destaca");
     clearTimeout(irAGuia.t); irAGuia.t = setTimeout(() => el.classList.remove("guia-destaca"), 2600);
+    // v409: si el desplazamiento suave se queda cortado (la página cambia de alto al pintar la pestaña), se vuelve a colocar el sitio a la vista
+    setTimeout(() => { try { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 70) window.scrollTo({ top: scrollY + r.top - innerHeight / 2 + r.height / 2, behavior: "auto" }); } catch (_) { /* nada */ } }, 800);
   };
   setTimeout(busca, 60);
 };

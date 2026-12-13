@@ -1387,4 +1387,7 @@ window.DE_MAS = {
   "{mb} MB": "{mb} MB",
   "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Lade die Karte deiner Strecke herunter, um sie auch ohne Internet zu sehen. Am besten mit WLAN. Sie ist klein und du kannst sie jederzeit entfernen: nichts von dir wird gelöscht.",
   "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Lade die Karte {nombre} ({mb} MB) herunter, um sie auch ohne Empfang zu sehen. Am besten mit WLAN.",
+  "Tipo de PDF": "PDF-Art",
+  "Con detalles": "Mit Details",
+  "Resumen de la semana": "Wochenübersicht",
 };

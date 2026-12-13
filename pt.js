@@ -732,7 +732,9 @@
   "{d} días": "{d} dias",
   "1 día y {h} h": "1 dia e {h} h",
   "{d} días y {h} h": "{d} dias e {h} h",
-  };
+    "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Aqui está tudo o resto, em grupos e com uma linha a explicar cada ferramenta: registo, documentos, multas, alturas máximas e larguras, calculadoras… Usa a pesquisa se não a encontrares.",
+  "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "Em Descansos, «Registado» > «Guardar uma cópia (PDF)». Em Incentivos, «Semana» e «Mês» têm o botão para descarregar o PDF; em «Semana» podes escolher «Tipo de PDF»: «Com detalhes» ou «Resumo da semana». Serve para o mostrares ou para recuperares os teus dados noutro telemóvel.",
+};
   const PAT = [
     [/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Passo seguinte: vê onde parar antes das $1"],
     [/^Siguiente paso: pausa de 45 min dentro de (.+)$/, "Passo seguinte: pausa de 45 min dentro de $1"],

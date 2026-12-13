@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "409",
+   "fecha": "2026-12-13",
+   "titulo": "Guías al día",
+   "cambios": [
+    {
+     "que": "Revisadas las guías: «Me he perdido» ilumina bien el Registro; el botón «Ir» de Descansos baja hasta donde debe; el dibujo de «Letra grande y pantalla oscura» enseña los botones de ahora; «Más» ya no habla de enlaces que se quitaron; la ayuda de «Más» dice dónde está la guía; y el PDF y su «Tipo de PDF» se leen en tu idioma.",
+     "ver": "guia"
+    }
+   ]
+  },
+  {
    "v": "408",
    "fecha": "2026-12-13",
    "titulo": "Mapa que se ve sin internet (prueba)",

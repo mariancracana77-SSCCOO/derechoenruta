@@ -1387,4 +1387,7 @@ window.PT_MAS = {
   "{mb} MB": "{mb} MB",
   "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Descarrega o mapa do teu corredor para o ver mesmo sem internet. Faz isso com wifi. Ocupa pouco e podes removê-lo quando quiseres: nada teu é apagado.",
   "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Descarrega o mapa {nombre} ({mb} MB) para o ver mesmo sem cobertura. Melhor com wifi.",
+  "Tipo de PDF": "Tipo de PDF",
+  "Con detalles": "Com detalhes",
+  "Resumen de la semana": "Resumo da semana",
 };

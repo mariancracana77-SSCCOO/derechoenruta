@@ -1387,4 +1387,7 @@ window.SR_MAS = {
   "{mb} MB": "{mb} MB",
   "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Preuzmi mapu svog koridora da je vidiš i bez interneta. Uradi to preko wifi-ja. Zauzima malo i možeš je ukloniti kad hoćeš: ništa tvoje se ne briše.",
   "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Preuzmi mapu {nombre} ({mb} MB) da je vidiš i bez pokrivenosti. Bolje preko wifi-ja.",
+  "Tipo de PDF": "Vrsta PDF-a",
+  "Con detalles": "Sa detaljima",
+  "Resumen de la semana": "Rezime nedelje",
 };

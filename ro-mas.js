@@ -1086,4 +1086,7 @@ window.RO_MAS = {
   "{mb} MB": "{mb} MB",
   "Descarga el mapa de tu corredor para verlo aunque no tengas internet. Hazlo con wifi. Ocupa poco y lo puedes quitar cuando quieras: no se borra nada tuyo.": "Descarcă harta traseului tău ca s-o vezi chiar fără internet. Fă-o cu wifi. Ocupă puțin și o poți șterge oricând: nu se șterge nimic de-al tău.",
   "Descarga el mapa {nombre} ({mb} MB) para verlo aunque no haya cobertura. Mejor con wifi.": "Descarcă harta {nombre} ({mb} MB) ca s-o vezi chiar fără acoperire. Mai bine cu wifi.",
+  "Tipo de PDF": "Tip de PDF",
+  "Con detalles": "Cu detalii",
+  "Resumen de la semana": "Rezumatul săptămânii",
 };
