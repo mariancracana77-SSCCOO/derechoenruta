@@ -81,11 +81,12 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     const topAntes = await p.evaluate(() => document.querySelector("[data-rs-av]").getBoundingClientRect().top);
     await p.click("[data-rs-av]"); await p.waitForTimeout(1500);
     const topDespues = await p.evaluate(() => document.querySelector("[data-rs-av]").getBoundingClientRect().top);
-    ok(Math.abs(topDespues - topAntes) < 60, tema + ": al abrir el mapa la pantalla no salta (" + Math.round(topAntes) + " → " + Math.round(topDespues) + ")");
+    const mp = await p.evaluate(() => { const r = document.querySelector("#rs-mapa").getBoundingClientRect(); return { t: Math.round(r.top), b: Math.round(r.bottom), h: innerHeight }; });
+    ok(mp.t >= 0 && mp.t < mp.h - 150, tema + ": al abrir el aviso el mapa queda a la vista, sin buscarlo (mapa " + mp.t + "–" + mp.b + " de " + mp.h + ")");
     ok(await p.locator(".rs-mapa.leaflet-container").count() === 1, tema + ": al tocar un aviso sale el mapa");
     ok(await p.locator("path.rs-tramo").count() === 1, tema + ": el tramo afectado va marcado en rojo sobre la ruta");
     ok(/Desde aquí/.test(await p.locator("#rs-mapa").innerText().catch(() => "")) || await p.locator(".leaflet-tooltip").count() >= 2, tema + ": se ven «Desde aquí» y «Hasta aquí»");
-    ok(/del km 40 al km|Aviso en el km|Tramo afectado/.test(await p.locator("#rs-mapa-pie").innerText()), tema + ": dice de qué km a qué km (" + (await p.locator("#rs-mapa-pie").innerText()) + ")");
+    ok(/Cerca de|Zona de|del km 40 al km|Aviso en el km|Tramo afectado/.test(await p.locator("#rs-mapa-pie").innerText()), tema + ": dice de qué km a qué km (" + (await p.locator("#rs-mapa-pie").innerText()) + ")");
     await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
     await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(800);
     const tc = await p.locator("#rs-camaras").innerText();

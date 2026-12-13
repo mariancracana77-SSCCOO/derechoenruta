@@ -1372,4 +1372,10 @@ window.SR_MAS = {
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Nema interneta: ovaj deo mape nije sačuvan. Ono što si već video i dalje se prikazuje.",
   "Elegir otra semana": "Izaberi drugu nedelju",
   "sin apuntar": "nije upisano",
+  "Sem": "Ned",
+  "Cerca de {sitio}": "Blizu {sitio}",
+  "Zona de {sitio}": "Područje {sitio}",
+  "km {km} de tu ruta": "km {km} tvoje rute",
+  "Tramo afectado: {zona} (del km {a} al {b})": "Pogođena deonica: {zona} (od km {a} do {b})",
+  "Aviso: {zona}": "Upozorenje: {zona}",
 };

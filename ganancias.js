@@ -578,6 +578,20 @@
 
   // v146 (petición n.º 17): «Todas las semanas», una debajo de otra con lo ganado, como la lista de los días.
   // Solo lee lo apuntado (no cambia nada guardado). La más reciente arriba; a partir de la 9.ª, plegadas.
+  // v401 (opción C, idea de Lorena): al tocar la línea se abre un mini calendario del mes; al tocar un día se elige su semana entera. Un punto marca los días con algo apuntado.
+  let CAL_C = null, CAL_MES = null, CAL_ACT = null;
+  function calHTML() {
+    const c = CAL_C || {}, [A, M] = CAL_MES.split("-").map(Number), primero = `${CAL_MES}-01`, actual = DATOS.semana ? lunesDe(DATOS.semana) : lunesDe(hoy());
+    const mesTxt = deIso(primero).toLocaleDateString(LOC, { month: "long", year: "numeric" }), ult = new Date(A, M, 0).getDate();
+    const dias = ["L", "M", "X", "J", "V", "S", "D"].map(d => `<i>${d}</i>`).join("");
+    let l = lunesDe(primero), filas = "";
+    while (l <= `${CAL_MES}-${String(ult).padStart(2, "0")}`) {
+      const w = semDe(l), sel = l === actual;
+      filas += `<button type="button" class="gan-micalx-fila${sel ? " sel" : ""}" data-sem-ir="${l}" aria-pressed="${sel}" aria-label="${esc(T("Semana {n}", { n: w.n }))}"><em>${w.n}</em>${diasDe(l).map(f => `<span class="${f.slice(0, 7) === CAL_MES ? "" : "fuera "}${c[f] && c[f].lineas.length ? "con" : ""}">${+f.slice(8)}</span>`).join("")}</button>`;
+      l = suma(l, 7);
+    }
+    return `<div class="gan-micalx-cab"><button type="button" class="gan-micalx-mes" data-cal-mes="-1" aria-label="${esc(T("Mes anterior"))}">‹</button><b>${esc((mesTxt.charAt(0).toUpperCase() + mesTxt.slice(1)).replace(" de ", " "))}</b><button type="button" class="gan-micalx-mes" data-cal-mes="1" aria-label="${esc(T("Mes siguiente"))}">›</button></div><div class="gan-micalx-dias"><em></em>${dias}</div>${filas}`;
+  }
   function todasSemanas(c, actual) {
     const lunes = [...new Set(Object.keys(c).filter(f => c[f].lineas.length).map(lunesDe))].sort().reverse();
     if (!lunes.length) return "";
@@ -589,10 +603,23 @@
     const lista = lunes.includes(actual) ? lunes : [actual, ...lunes].sort().reverse();
     const cortoF = (f) => deIso(f).toLocaleDateString(LOC, { day: "numeric", month: "short" });
     const rangoC = (a, z) => (deIso(a).getMonth() === deIso(z).getMonth() ? deIso(a).getDate() + "–" + cortoF(z) : cortoF(a) + "–" + cortoF(z));
-    const op = (l) => { const ds = diasDe(l), x = resumen(c, ds), w = semDe(l);
-      return `<option value="${l}"${l === actual ? " selected" : ""}>${esc(T("Semana {n}", { n: w.n }))}${w.a !== anio ? " · " + w.a : ""} · ${esc(rangoC(ds[0], ds[6]))} · ${esc(x.apuntados ? eur(x.semanal) : T("sin apuntar"))}</option>`; };
-    return `<h3 class="gan-sub" id="gan-todas-sem">${esc(T("Todas las semanas"))}</h3>
-      <select class="gan-sel-sem" id="gan-sel-sem" aria-label="${esc(T("Elegir otra semana"))}">${lista.map(op).join("")}</select>`;
+    // v401 (el padre: «está algo feo; una manera más útil de desplegar, que se vea bien»): desplegable PROPIO (no la lista del móvil): una semana por fila,
+    // en una línea (semana y fechas a la izquierda, importe a la derecha), la que ves marcada, con altura máxima y desplazamiento propio.
+    // Modo B (borrador): además flechas para pasar de una semana apuntada a la siguiente. Solo lee lo apuntado.
+    const modo = (() => { try { const m = localStorage.getItem("ccoo-gan-sem-modo"); return m === "A" || m === "B" ? m : "C"; } catch (_) { return "C"; } })(); // v401: por defecto la C (la eligió Lorena); A y B quedan por si se quieren volver a ver (ccoo-gan-sem-modo)
+    CAL_C = c; if (!CAL_MES || CAL_ACT !== actual) { CAL_ACT = actual; CAL_MES = suma(actual, 3).slice(0, 7); } // C: el calendario se abre en el mes de la semana elegida
+    const info = (l) => { const ds = diasDe(l), x = resumen(c, ds), w = semDe(l);
+      return { l, txt: `${T("Sem")} ${w.n}${w.a !== anio ? " · " + w.a : ""} · ${rangoC(ds[0], ds[6])}`, imp: x.apuntados ? eur(x.semanal) : T("sin apuntar") }; };
+    const filaD = (l) => { const q = info(l); return `<li><button type="button" role="option" data-sem-ir="${l}" aria-selected="${l === actual}" class="${l === actual ? "hoy" : ""}"><span>${esc(q.txt)}</span><b>${esc(q.imp)}</b></button></li>`; };
+    const q0 = info(actual), k = lista.indexOf(actual);
+    const cab = `<button type="button" class="gan-desp-b" id="gan-desp-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="gan-desp-p" aria-label="${esc(T("Elegir otra semana"))}"><span>${esc(q0.txt)}</span><b>${esc(q0.imp)}</b><i aria-hidden="true"></i></button>`;
+    const panel = modo === "C"
+      ? `<div class="gan-desp-p gan-micalx" id="gan-desp-p" hidden>${calHTML()}</div>`
+      : `<ul class="gan-desp-p" id="gan-desp-p" role="listbox" aria-label="${esc(T("Todas las semanas"))}" hidden>${lista.map(filaD).join("")}</ul>`;
+    const cuerpo = modo === "B" || modo === "C"
+      ? `<div class="gan-sem-tira"><button type="button" class="gan-sem-fl" data-sem-ir="${k + 1 < lista.length ? lista[k + 1] : ""}" aria-label="${esc(T("Semana anterior"))}"${k + 1 < lista.length ? "" : " disabled"}>‹</button>${cab}<button type="button" class="gan-sem-fl" data-sem-ir="${k > 0 ? lista[k - 1] : ""}" aria-label="${esc(T("Semana siguiente"))}"${k > 0 ? "" : " disabled"}>›</button></div>`
+      : cab;
+    return `<h3 class="gan-sub" id="gan-todas-sem">${esc(T("Todas las semanas"))}</h3><div class="gan-desp">${cuerpo}${panel}</div>`;
   }
   // v283 (diseño «Tira de 7 días»): la semana de un vistazo, 7 casillas: día, banderita de la zona, importe (sin «€», va arriba en el total) y
   // el festivo en azul con estrella. Cada casilla es el mismo botón de siempre (data-ir-dia): lleva al día. Solo lee lo apuntado.
@@ -656,7 +683,18 @@
       try { await navigator.share({ files: [new File([pdf], nom, { type: "application/pdf" })], title: nom }); } catch (e) { if (e && e.name !== "AbortError") bajaArchivo(pdf, nom); }
     };
     v.querySelectorAll("[data-sem]").forEach(b => b.onclick = () => { DATOS.semana = b.dataset.sem === "hoy" ? esta : suma(l, +b.dataset.sem); guarda(); pinta(); });
-    $("gan-sel-sem")?.addEventListener("change", (e) => { DATOS.semana = e.target.value; guarda(); pinta(); const n = document.querySelector("#gan-semana .gan-nav"); if (n) n.scrollIntoView({ block: "start" }); }); // v400
+    { // v401: desplegable propio de «Todas las semanas»
+      const bt = $("gan-desp-b"), pn = $("gan-desp-p"), cierra = () => { if (pn && !pn.hidden) { pn.hidden = true; bt.setAttribute("aria-expanded", "false"); } };
+      if (bt && pn) {
+        bt.onclick = (e) => { e.stopPropagation(); const abre = pn.hidden; pn.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); if (abre) { const a = pn.querySelector(".hoy"); if (a) pn.scrollTop = Math.max(0, a.offsetTop - 60); pn.scrollIntoView({ block: "nearest" }); window.scrollBy(0, 70); } };
+        pn.onclick = (e) => { e.stopPropagation(); const m = e.target.closest("[data-cal-mes]"); if (m && pn.classList.contains("gan-micalx")) { const [A, M] = CAL_MES.split("-").map(Number), d = new Date(A, M - 1 + Number(m.dataset.calMes), 1); CAL_MES = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; pn.innerHTML = calHTML(); }
+          const q = e.target.closest("[data-sem-ir]"); if (q && pn.classList.contains("gan-micalx")) { DATOS.semana = q.dataset.semIr; guarda(); pinta(); const n = document.querySelector("#gan-semana .gan-nav"); if (n) n.scrollIntoView({ block: "start" }); } };
+        bt.onkeydown = (e) => { if (e.key === "Escape") { cierra(); bt.focus(); } };
+        pn.onkeydown = (e) => { if (e.key === "Escape") { cierra(); bt.focus(); } };
+        document.addEventListener("click", cierra, { once: true });
+      }
+      v.querySelectorAll("[data-sem-ir]").forEach(b => b.onclick = (e) => { e.stopPropagation(); const l = b.dataset.semIr; if (!l) return; DATOS.semana = l; guarda(); pinta(); const n = document.querySelector("#gan-semana .gan-nav"); if (n) n.scrollIntoView({ block: "start" }); });
+    }
     v.querySelectorAll("[data-ir-sem]").forEach(b => b.onclick = () => { DATOS.semana = b.dataset.irSem; guarda(); pinta(); const n = document.querySelector("#gan-semana .gan-nav"); if (n) n.scrollIntoView({ block: "start" }); });
     $("gan-ir-sem").onsubmit = (e) => {
       e.preventDefault();

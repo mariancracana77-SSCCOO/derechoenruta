@@ -1071,4 +1071,10 @@ window.RO_MAS = {
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Fără internet: această parte a hărții nu este salvată. Ce ai văzut deja se vede în continuare.",
   "Elegir otra semana": "Alege altă săptămână",
   "sin apuntar": "nenotat",
+  "Sem": "Săpt",
+  "Cerca de {sitio}": "Lângă {sitio}",
+  "Zona de {sitio}": "Zona {sitio}",
+  "km {km} de tu ruta": "km {km} al rutei tale",
+  "Tramo afectado: {zona} (del km {a} al {b})": "Tronson afectat: {zona} (de la km {a} la {b})",
+  "Aviso: {zona}": "Avertizare: {zona}",
 };

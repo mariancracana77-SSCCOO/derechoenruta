@@ -1372,4 +1372,10 @@ window.PT_MAS = {
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Sem internet: esta parte do mapa não está guardada. O que já viste continua a aparecer.",
   "Elegir otra semana": "Escolher outra semana",
   "sin apuntar": "sem registo",
+  "Sem": "Sem",
+  "Cerca de {sitio}": "Perto de {sitio}",
+  "Zona de {sitio}": "Zona de {sitio}",
+  "km {km} de tu ruta": "km {km} da tua rota",
+  "Tramo afectado: {zona} (del km {a} al {b})": "Troço afetado: {zona} (do km {a} ao {b})",
+  "Aviso: {zona}": "Aviso: {zona}",
 };

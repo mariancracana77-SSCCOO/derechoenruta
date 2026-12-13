@@ -4271,6 +4271,51 @@ body.pr-visor-abierto { overflow: hidden; }
 .b-mt { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 20%27 preserveAspectRatio=%27none%27%3E%3Crect x=%270%27 y=%270%27 width=%2715%27 height=%2720%27 fill=%27%23fff%27/%3E%3Crect x=%2715%27 y=%270%27 width=%2715%27 height=%2720%27 fill=%27%23cf142b%27/%3E%3Cpath d=%27M3.6 1.6h2.2v1.8h1.8v2.2H5.8v1.8H3.6V5.6H1.8V3.4h1.8z%27 fill=%27none%27 stroke=%27%239aa0a6%27 stroke-width=%27.5%27/%3E%3C/svg%3E"); }
 .b-cy { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 20%27 preserveAspectRatio=%27none%27%3E%3Crect x=%270%27 y=%270%27 width=%2730%27 height=%2720%27 fill=%27%23fff%27/%3E%3Cpath d=%27M6 9.2c2-2.6 4.6-2.2 6.6-.8 2.4-1.4 3.2-1.6 5-.4 1.6.2 3.4-.4 5.2-1.6.4 1.6-.6 4.2-2.6 5.4-2 .8-3.6-.2-5.2.4-2 1-5-.2-6.6.4-2.4-.6-3.8-1.8-2.4-2.8z%27 fill=%27%23d57800%27/%3E%3Cpath d=%27M9.4 15.6c3.2 2.2 8.6 2.2 11.4 0M9.4 15.6c-.4-.8 0 0 0 0%27 fill=%27none%27 stroke=%27%234e5b31%27 stroke-width=%27.9%27/%3E%3C/svg%3E"); }
 
-/* v400 (petición n.º 85 del padre): «Todas las semanas» en un selector de una línea, como el de idiomas */
-.gan-sel-sem { width: 100%; min-height: 48px; padding: 0 12px; font-size: .95rem; border: 2px solid var(--linea); border-radius: 999px; background: var(--tarjeta); color: inherit; font: inherit; font-weight: 700; }
-.gan-sel-sem:focus-visible { outline: 3px solid var(--azul, #0e5fae); outline-offset: 2px; }
+/* v401 (petición n.º 85 del padre): «Todas las semanas» en un desplegable propio, una semana por fila */
+.gan-desp { position: relative; min-width: 0; max-width: 100%; }
+.gan-desp-b { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--linea); border-radius: 14px; background: var(--tarjeta); color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.gan-desp-b span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gan-desp-b b { white-space: nowrap; }
+.gan-desp-b i { width: 9px; height: 9px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg); margin: 0 3px 4px 4px; transition: transform .15s; }
+.gan-desp-b[aria-expanded="true"] i { transform: rotate(-135deg); margin-top: 6px; }
+.gan-desp-p { list-style: none; margin: 6px 0 0; padding: 4px; border: 2px solid var(--linea); border-radius: 14px; background: var(--tarjeta); max-height: min(50vh, 340px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.gan-desp-p[hidden] { display: none; }
+.gan-desp-p button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.gan-desp-p button span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gan-desp-p button b { white-space: nowrap; }
+.gan-desp-p button:hover { background: var(--fondo); }
+.gan-desp-p button.hoy { background: color-mix(in srgb, var(--azul, #0e5fae) 14%, transparent); font-weight: 800; }
+.gan-desp-b:focus-visible, .gan-desp-p button:focus-visible, .gan-sem-fl:focus-visible { outline: 3px solid var(--azul, #0e5fae); outline-offset: 2px; }
+.gan-sem-tira { display: flex; align-items: stretch; gap: 6px; }
+.gan-sem-tira { min-width: 0; }
+.gan-sem-tira .gan-desp-b { flex: 1; min-width: 0; width: auto; }
+.gan-sem-fl { flex: none; }
+.gan-sem-fl { width: 48px; min-height: 48px; border: 2px solid var(--linea); border-radius: 14px; background: var(--tarjeta); color: inherit; font-size: 1.6rem; font-weight: 800; cursor: pointer; }
+.gan-sem-fl:disabled { opacity: .35; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .gan-desp-b i { transition: none; } }
+.gan-caja-sem { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.gan-caja-sem > * { min-width: 0; max-width: 100%; }
+.gan-desp-b { min-width: 0; box-sizing: border-box; }
+.gan-sem-tira .gan-desp-b b { display: none; }
+.gan-sem-fl { width: 44px; }
+.gan-desp-p button { font-size: .94rem; padding: 0 10px; }
+.gan-desp-b { font-size: .9rem; padding: 0 10px; gap: 6px; }
+.gan-desp-b span { text-overflow: clip; }
+
+/* v401 (opción C): mini calendario del mes para elegir semana, con el estilo de Mi calendario */
+.gan-micalx { padding: 8px; }
+.gan-micalx-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.gan-micalx-cab b { flex: 1; text-align: center; font-size: 1rem; }
+.gan-desp-p button.gan-micalx-mes { width: 44px; flex: none; justify-content: center; min-height: 44px; padding: 0; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); font-size: 1.4rem; font-weight: 800; }
+.gan-micalx-dias, .gan-desp-p button.gan-micalx-fila { display: grid; grid-template-columns: 30px repeat(7, 1fr); align-items: center; text-align: center; }
+.gan-micalx-dias { font-size: .8rem; opacity: .75; }
+.gan-micalx-dias i, .gan-micalx-fila em { font-style: normal; }
+.gan-desp-p button.gan-micalx-fila { width: 100%; min-height: 42px; padding: 0; gap: 0; border-radius: 10px; }
+.gan-micalx-fila em { font-size: .75rem; opacity: .6; }
+.gan-micalx-fila span { position: relative; padding: 8px 0; font-weight: 600; }
+.gan-micalx-fila span.fuera { opacity: .35; }
+.gan-micalx-fila span.con::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--verde, #1f7a3d); }
+.gan-desp-p button.gan-micalx-fila.sel { background: color-mix(in srgb, var(--azul, #0e5fae) 18%, transparent); outline: 2px solid var(--azul, #0e5fae); }
+.gan-desp-p.gan-micalx { max-height: none; }
+.gan-micalx-cab b { font-size: .95rem; }
+.gan-sem-tira .gan-desp-b { padding: 0 6px; font-size: .86rem; }

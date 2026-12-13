@@ -1375,4 +1375,10 @@ window.EN_MAS = {
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "No internet: this part of the map is not saved. What you have already seen still shows.",
   "Elegir otra semana": "Choose another week",
   "sin apuntar": "not logged",
+  "Sem": "Wk",
+  "Cerca de {sitio}": "Near {sitio}",
+  "Zona de {sitio}": "Area of {sitio}",
+  "km {km} de tu ruta": "km {km} of your route",
+  "Tramo afectado: {zona} (del km {a} al {b})": "Affected stretch: {zona} (km {a} to {b})",
+  "Aviso: {zona}": "Warning: {zona}",
 };

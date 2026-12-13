@@ -148,6 +148,7 @@
     if (AV !== undefined && AV_CLAVE === clave) return;
     AV_CLAVE = clave; AV = undefined; pinta();
     try {
+      if (window.Ciudades) await window.Ciudades.carga();
       const pts = r.puntos, fina = r.fina || pts.map((q) => [q[0], q[1]]);
       const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
       const { data, error } = await window.sb.from("cortes").select("id,pais,fuente,tipo,via,lat,lon,lat2,lon2,texto,inicio,fin,actualizado")
@@ -206,14 +207,16 @@
     return `<div class="rs-sindatos" role="note"><b>${esc(T("Faltan datos en parte de tu ruta"))}</b>${cb.fr ? `<span>${esc(T("Francia: solo hay avisos de las carreteras nacionales sin peaje. De las autopistas de peaje francesas no hay datos."))}</span>` : ""}${cb.otro ? `<span>${esc(T("En otros países de tu ruta todavía no hay avisos de tráfico."))}</span>` : ""}<span>${esc(T("Que no salga ningún aviso NO significa que no haya problemas."))}</span></div>`;
   }
   // Un aviso se toca y enseña en un mapa el TRAMO afectado, de dónde a dónde (el padre, 13/12/2026: «cuando toque, que me enseñe en el mapa de dónde a dónde está el problema»)
+  // v401 (Lorena: «que ponga por zonas, no por km, nadie entiende eso»): «Cerca de Narbona» / «Zona de Lyon» con la lista de ciudades que ya tiene la app (sin servicios nuevos); el km queda como detalle pequeño
+  const zona = (lat, lon) => { const c = window.Ciudades && window.Ciudades.cercana && window.Ciudades.cercana(+lat, +lon); return c ? (c.d <= 12 ? T("Cerca de {sitio}", { sitio: c.nombre }) : T("Zona de {sitio}", { sitio: c.nombre })) : ""; };
   const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
   const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
     return `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}" style="--tipo:${COLOR_AV[x.tipo] || COLOR_AV.aviso}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
-    <span>${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${x.texto ? " · " + esc(x.texto) : ""}</span>
+    <span>${esc(zona(x.lat, x.lon) || T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${(() => { const t = zona(x.lat, x.lon) ? String(x.texto || "").replace(/\bkm\s*[\d.,]+(?:\s*[–-]\s*[\d.,]+)?\s*·?\s*/i, "").trim() : x.texto; return t && !zona(x.lat, x.lon).endsWith(t) ? " · " + esc(t) : !zona(x.lat, x.lon) && t ? " · " + esc(t) : ""; })()}</span>${zona(x.lat, x.lon) ? `<small>${esc(T("km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small>` : ""}
     ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}
     <small class="rs-ver-mapa">${esc(abierto ? T("Ocultar el mapa") : T("Toca para ver el tramo en el mapa"))}</small></button>
     ${abierto ? `<div class="rs-mapa-caja"><div class="rs-mapa" id="rs-mapa" role="img" aria-label="${esc(T("Mapa del tramo afectado"))}"></div>
-      <p class="rs-mapa-pie" id="rs-mapa-pie">${esc(kt ? (kt[1] ? T("Tramo afectado: del km {a} al km {b}", { a: kt[0], b: kt[1] }) : T("Aviso en el km {a}", { a: kt[0] })) : "")}</p></div>` : ""}</li>`; };
+      <p class="rs-mapa-pie" id="rs-mapa-pie">${esc(zona(x.lat, x.lon) ? (kt && kt[1] ? T("Tramo afectado: {zona} (del km {a} al {b})", { zona: zona(x.lat, x.lon), a: kt[0], b: kt[1] }) : T("Aviso: {zona}", { zona: zona(x.lat, x.lon) })) : (kt ? (kt[1] ? T("Tramo afectado: del km {a} al km {b}", { a: kt[0], b: kt[1] }) : T("Aviso en el km {a}", { a: kt[0] })) : ""))}</p></div>` : ""}</li>`; };
   // ---------- Mapa del tramo (Leaflet alojado en lib/, mapa de OpenStreetMap: ambos ya permitidos) ----------
   let LEAFLET = null, MAPA = null;
   function cargaLeaflet() {
@@ -261,7 +264,6 @@
     }
     MAPA.fitBounds(acotar, { padding: [40, 40], maxZoom: 14 });
     setTimeout(() => MAPA && MAPA.invalidateSize(), 80);
-    caja.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   function pintaAvisos() {
     const c = $("rs-avisos-res"); if (!c) return;
@@ -323,6 +325,7 @@
     if (pts.length < 2) { MSG = T("No se ha podido elegir puntos de la ruta."); pinta(); return; }
     CARGANDO = true; MSG = T("Mirando el tiempo…"); RES = null; PUSH = ""; pinta();
     try {
+      if (window.Ciudades) await window.Ciudades.carga(); // v401: para decir «Zona de Lyon» y no «Km 776»
       await cargaAvisos(); // los avisos de la ruta también cuentan en el semáforo de arriba
       const la = pts.map((p) => Math.round(p.lat * 10) / 10), lo = pts.map((p) => Math.round(p.lon * 10) / 10); // redondeada; no se guarda
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
@@ -342,7 +345,7 @@
     finally { CARGANDO = false; pinta(); }
   }
 
-  const nombrePunto = (f, i, n, res) => i === 0 ? T("Salida: {sitio}", { sitio: res.desde }) : i === n - 1 ? T("Llegada: {sitio}", { sitio: res.hasta }) : T("Km {km}", { km: Math.round(f.p.km) });
+  const nombrePunto = (f, i, n, res) => i === 0 ? T("Salida: {sitio}", { sitio: res.desde }) : i === n - 1 ? T("Llegada: {sitio}", { sitio: res.hasta }) : (zona(f.p.lat, f.p.lon) || T("Km {km}", { km: Math.round(f.p.km) }));
   function fila(f, i, n, res) {
     const nv = f.v.n, cls = nv < 0 ? "sin" : CLS[nv];
     const dato = f.h ? `${Number.isFinite(+f.h.temp) ? Math.round(f.h.temp) + " °C" : ""}${Number.isFinite(+f.h.viento) ? " · " + T("viento {v} km/h", { v: Math.round(f.h.viento) }) : ""}${Number.isFinite(+f.h.racha) ? " (" + T("rachas {v}", { v: Math.round(f.h.racha) }) + ")" : ""}${Number.isFinite(+f.h.lluvia) && f.h.lluvia > 0 ? " · " + T("lluvia {v} mm/h", { v: String(Math.round(f.h.lluvia * 10) / 10).replace(".", ",") }) : ""}` : "";
@@ -383,6 +386,8 @@
       const nuevo = $("rs-avisos").querySelector(`[data-rs-av="${CSS.escape(id)}"]`);
       if (nuevo) { const d = nuevo.getBoundingClientRect().top - antes; if (d) window.scrollBy(0, d); }
       pintaMapaAviso();
+      // v401 (iPhone/Safari: seguía yendo arriba): se vuelve a dejar el aviso abierto, con su mapa debajo, a la vista, cuando el navegador ya ha colocado todo
+      if (AV_ABIERTO) { const ve = () => { const li = $("rs-avisos").querySelector(".rs-aviso-b[aria-expanded='true']")?.closest("li"); if (li) { const r = li.getBoundingClientRect(), alto = innerHeight; if (r.top < 70 || r.top > alto * 0.5 || r.bottom > alto - 70) { window.scrollTo({ top: window.scrollY + r.top - 80, behavior: "auto" }); } } }; requestAnimationFrame(ve); setTimeout(ve, 150); setTimeout(ve, 600); }
     });
     $("rs-camaras").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-cam]");

@@ -1372,4 +1372,10 @@ window.DE_MAS = {
   "Sin internet: este trozo del mapa no está guardado. Lo que ya has visto sí sale.": "Kein Internet: dieser Kartenausschnitt ist nicht gespeichert. Was du schon gesehen hast, wird weiter angezeigt.",
   "Elegir otra semana": "Andere Woche wählen",
   "sin apuntar": "nicht erfasst",
+  "Sem": "KW",
+  "Cerca de {sitio}": "In der Nähe von {sitio}",
+  "Zona de {sitio}": "Raum {sitio}",
+  "km {km} de tu ruta": "km {km} deiner Route",
+  "Tramo afectado: {zona} (del km {a} al {b})": "Betroffener Abschnitt: {zona} (km {a} bis {b})",
+  "Aviso: {zona}": "Warnung: {zona}",
 };

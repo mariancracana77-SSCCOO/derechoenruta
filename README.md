@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 402
+- Mis incentivos > Semana (el padre, petición n.º 85; la eligió Lorena): «Todas las semanas» es una línea con flechas ‹ › para pasar de una semana apuntada a otra; al tocarla se abre un mini calendario del mes, con el estilo de Mi calendario, con un punto en los días con algo apuntado y la semana elegida marcada; al tocar un día se elige su semana entera. Sin cálculos nuevos ni cambios en lo guardado (las opciones A y B siguen en el código con la marca ccoo-gan-sem-modo).
+- Ruta segura (Lorena): los puntos del tiempo y los avisos dicen la zona («Cerca de Montpellier», «Zona de Lyon»), con la lista de ciudades que ya tiene la app, y el km queda como detalle pequeño; al tocar un aviso se abre el mapa y queda a la vista, sin tener que moverse.
+
 ## Versión 401
 - Inicio (Lorena, 13/12/2026: «esos botones no harán falta»): en el móvil sale siempre la vista sencilla de la v394 (tique de Registro y 4 teclas). Ya no sale el botón «Ver la cabina / Vista sencilla», y con él tampoco «Lluvia, nieve y niebla», que era de la cabina. No se borra nada: el código de la cabina sigue, y la clave `ccoo-inicio-vista` no se toca (solo deja de leerse). En el PC (1000 px o más) sigue la cabina. Además, las 4 teclas del Registro (Más > Registro) se ven igual que las de Inicio (regla de Lorena de la v353; desde la v394 se habían quedado distintas). Deshacer: `git revert` de esta versión.
 

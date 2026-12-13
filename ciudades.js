@@ -50,5 +50,12 @@
     return l.map(c => [c, nota(q, c)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || b[0].hab - a[0].hab).slice(0, n)
       .map(([c, s]) => ({ nombre: c.nombre + ", " + c.pais, detalle: c.pais, lat: c.lat, lon: c.lon, exacta: s === 3 }));
   }
-  window.Ciudades = { carga, busca, plano, lev };
+  // v401: la ciudad de la lista más cercana a un punto (lista ya cargada; sin ella, null). Para decir «Cerca de Narbona» en vez de «km 200».
+  function cercana(lat, lon, maxKm = 80) {
+    if (!LISTA || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    const k = Math.cos(lat * Math.PI / 180); let mejor = null, dm = Infinity;
+    for (const c of LISTA) { const dx = (c.lon - lon) * 111.32 * k, dy = (c.lat - lat) * 110.54, d = Math.hypot(dx, dy); if (d < dm && c.hab >= 15000) { dm = d; mejor = c; } }
+    return mejor && dm <= maxKm ? { nombre: mejor.nombre, pais: mejor.pais, d: dm } : null;
+  }
+  window.Ciudades = { carga, busca, plano, lev, cercana };
 })();

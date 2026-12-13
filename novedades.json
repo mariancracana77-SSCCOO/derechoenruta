@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "402",
+   "fecha": "2026-12-13",
+   "titulo": "Semanas con calendario y Ruta segura por zonas",
+   "cambios": [
+    {
+     "que": "En Mis incentivos > Semana, «Todas las semanas» ahora es una línea con flechas ‹ › y, al tocarla, un mini calendario del mes: eliges cualquier día y se abre su semana. Los días con algo apuntado llevan un punto.",
+     "ver": "ganancias"
+    },
+    {
+     "que": "Ruta segura dice dónde estás por zonas («Cerca de Montpellier», «Zona de Lyon») en vez de por kilómetros, y al tocar un aviso se abre el mapa y queda a la vista.",
+     "ver": "rutasegura"
+    }
+   ]
+  },
+  {
    "v": "400",
    "fecha": "2026-12-13",
    "titulo": "Todas las semanas, en una línea",
