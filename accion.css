@@ -3181,8 +3181,8 @@ body.ar .tut-ver-idi-t { width: auto; }
   body.ar .ar-inc .ar-ruta-t { margin-top: 2px; }
   body.ar .ar-inc .ar-ruta-t b { font-size: 1.3rem; }
   body.ar .ar-inc .ar-ruta-t > span { font-size: .95rem; flex-basis: 100%; white-space: normal; } /* el subtítulo en su línea, sin cortarse */
-  body.ar .ar-inc .ar-barras { height: 62px; margin: 4px 0 14px; }
-  body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 34px + 8px); }
+  body.ar .ar-inc .ar-barras { height: 104px; margin: 6px 0 18px; }
+  body.ar .ar-inc .ar-barras i { height: calc(var(--h) * 74px + 8px); }
   body.ar .ar-inc .ar-barras i span { margin-top: 3px; font-size: .9rem; }
   body.ar .ar-inc .ar-cta { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
 }
