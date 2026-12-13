@@ -441,7 +441,7 @@
       $("rg-desde").textContent = T("La jornada ya está en marcha desde las {h}", { h: hora(jSin) });
       $("rg-tiempo").textContent = "0:00:00";
     } else if (u) {
-      $("rg-que").innerHTML = ico(icx(u)) + `<span>${esc(T(nom(u)))}</span>`;
+      $("rg-que").innerHTML = ico(icx(u)) + `<span>${esc(T(u.k === "r" && now - u.s >= 24 * H ? "Descanso semanal" : nom(u)))}</span>`; // v395: pasadas 24 h, «librar»
       $("rg-desde").textContent = T("desde las {h} ({d})", { h: hora(u.s), d: dia(u.s) });
       $("rg-tiempo").textContent = dur(now - u.s, true);
     } else {

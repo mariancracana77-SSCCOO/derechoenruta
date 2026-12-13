@@ -6,7 +6,7 @@ const BASE = process.env.BASE || "http://localhost:8765/";
 const MOCK = fs.readFileSync(path.join(__dirname, "mock-supabase.js"), "utf8");
 let fallos = 0; const ok = (c, t) => { if (!c) { fallos++; console.log("FALLA: " + t); } else console.log("ok: " + t); };
 (async () => { const b = await chromium.launch(); const n = Date.now();
-  for (const [k, h, quiere] of [["r", 5, /Descanso/], ["r", 20, /Descanso/], ["r", 45, /Descanso/], ["r", 80, /Sin actividad/], ["c", 20, /Sin actividad/]]) {
+  for (const [k, h, quiere] of [["r", 5, /Descanso/], ["r", 20, /Descanso/], ["r", 45, /Descanso semanal/], ["r", 80, /Sin actividad/], ["c", 20, /Sin actividad/]]) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: "block" });
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
     await ctx.addInitScript(([n, h, k]) => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
