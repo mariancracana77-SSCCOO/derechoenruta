@@ -377,7 +377,12 @@
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
     $("rs-avisos").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-av]"); if (!b) return;
-      AV_ABIERTO = AV_ABIERTO === b.dataset.rsAv ? "" : b.dataset.rsAv; pinta(); pintaMapaAviso();
+      // v393: al repintar la lista la pantalla saltaba arriba; se guarda dónde estaba el aviso tocado y se vuelve a ese sitio
+      const id = b.dataset.rsAv, antes = b.getBoundingClientRect().top;
+      AV_ABIERTO = AV_ABIERTO === id ? "" : id; pinta();
+      const nuevo = $("rs-avisos").querySelector(`[data-rs-av="${CSS.escape(id)}"]`);
+      if (nuevo) { const d = nuevo.getBoundingClientRect().top - antes; if (d) window.scrollBy(0, d); }
+      pintaMapaAviso();
     });
     $("rs-camaras").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-cam]");
