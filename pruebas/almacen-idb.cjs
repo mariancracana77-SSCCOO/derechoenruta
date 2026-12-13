@@ -15,6 +15,8 @@ const INIT = () => {
   const dbg = (n, f) => { try { Object.defineProperty(window, n, f); } catch (e) {} };
   if (m.includes("bloq")) dbg("localStorage", { configurable: true, get() { throw new DOMException("denegado", "SecurityError"); } });
   if (m.includes("lleno")) { const o = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException("llena", "QuotaExceededError"); }; }
+  if (m.includes("bloqss")) dbg("sessionStorage", { configurable: true, get() { throw new DOMException("denegado", "SecurityError"); } });
+  if (m.includes("lento")) { const oo = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = oo.apply(this, a); let f = null; Object.defineProperty(r, "onsuccess", { configurable: true, get() { return f; }, set(fn) { f = fn; r.addEventListener("success", ev => setTimeout(() => fn.call(r, ev), 1500)); } }); return r; }; }
   if (m.includes("sindb")) dbg("indexedDB", { configurable: true, get() { return undefined; } });
   if (m.includes("movilfull")) { try { navigator.storage.estimate = () => Promise.resolve({ usage: 95, quota: 100 }); } catch (e) {} }
   if (!m.includes("bloq")) try { if (!localStorage.getItem("ccoo-aviso-privacidad")) Object.getPrototypeOf(localStorage).constructor; } catch (e) {}
@@ -106,6 +108,17 @@ const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = ind
     const g = await p.evaluate(() => (document.getElementById("al-guia") || {}).innerText || ""); ok(/Safari/.test(g) && /cookies/i.test(g) && /(pantalla de inicio|Home Screen)/.test(g), "8 la guía trae los pasos de iPhone"); await ctx.close(); }
   // 9 cuota de la app llena (no es modo privado)
   { const ctx = await ctxNuevo(nav); const { p } = await abre(ctx, "lleno-sindb"); const e = await estado(p); ok(e.rojo && ["priv", "cupo"].includes(e.causa), "9 cuota llena sin IDB: causa " + e.causa); await ctx.close(); }
+  // 11 Chrome con «bloquear datos de sitios»: ni localStorage ni sessionStorage, IndexedDB lenta: lo de la reserva SÍ se ve tras cargar
+  { const ctx = await ctxNuevo(nav); const a = await abre(ctx, "bloq"); await a.p.evaluate(() => localStorage.setItem("ccoo-w", "dato-importante")); await a.p.waitForTimeout(700); await a.p.close();
+    const b = await ctx.newPage(); await b.goto(BASE + "index.html?c=bloq-bloqss-lento"); await b.waitForTimeout(6000);
+    const w = await b.evaluate(() => localStorage.getItem("ccoo-w")); const nv = await b.evaluate(() => performance.getEntriesByType("navigation")[0].type);
+    ok(w === "dato-importante" && nv === "reload", "11 sin localStorage ni sessionStorage y con IndexedDB lenta: se ve el dato tras recargar una vez (" + w + ", " + nv + ")");
+    await b.evaluate(() => localStorage.setItem("ccoo-w", "otro")); await b.waitForTimeout(600); const c2 = await b.evaluate(() => localStorage.getItem("ccoo-w")); ok(c2 === "otro", "11 y se puede seguir apuntando"); await ctx.close(); }
+  // 12 migración sin pisar lo que otra pestaña escribió entretanto y sin «previo» de claves que la app reescribe en cada arranque
+  { const ctx = await ctxNuevo(nav); const n0 = await abre(ctx, "normal"); await n0.p.evaluate(() => { localStorage.setItem("ccoo-copia", "c0"); localStorage.setItem("ccoo-ultima-visita", "u0"); }); await n0.p.close();
+    const f = await abre(ctx, "lleno"); await f.p.evaluate(() => { localStorage.setItem("ccoo-copia", "c1"); localStorage.setItem("ccoo-ultima-visita", "u1"); }); await f.p.waitForTimeout(700); await f.p.close();
+    const v = await abre(ctx, "normal"); await v.p.waitForTimeout(2500); const idb = (await idbTodo(v.p)) || [];
+    ok(!idb.some(i => /^previo:ccoo-(copia|ultima-visita)/.test(i.k)), "12 sin «previo» de claves que la app reescribe en cada arranque"); await ctx.close(); }
   // 10 la copia en archivo lleva los «previo» (en «previos»)
   { const ctx = await ctxNuevo(nav); await ctx.addInitScript(() => { window.__blobs = []; const o = URL.createObjectURL; URL.createObjectURL = function (b) { window.__blobs.push(b); return o.call(URL, b); }; HTMLAnchorElement.prototype.click = function () {}; });
     const n0 = await abre(ctx, "normal"); await n0.p.evaluate(() => localStorage.setItem("ccoo-y", "viejo")); await n0.p.close();

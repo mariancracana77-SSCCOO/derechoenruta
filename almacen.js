@@ -12,13 +12,13 @@
   "use strict";
   var PRE = "ccoo-al:", BD = "ccoo-almacen", AL = (window.__ALMACEN = { modo: "normal", error: "", claves: 0, seguro: false, lleno: false, enApp: false, conflictos: 0, migradas: 0 });
   var sup = {}, ram = {}; // sup: lo que se guarda en la reserva; ram: copia en memoria para leer al instante
-  var activo = false, orig = {}, SP = null, LSreal = null, MEM = null;
+  var desdeNombre = false, activo = false, orig = {}, SP = null, LSreal = null, MEM = null;
   function propio(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   try { SP = window.Storage && window.Storage.prototype; } catch (e) {}
   try { LSreal = window.localStorage; } catch (e) { AL.error = (e && e.name) || "SecurityError"; LSreal = null; }
 
   // ---- reserva: lo que dejó una sesión anterior (nombre de la ventana si se recarga; si no, IndexedDB y una recarga) ----
-  try { if (typeof window.name === "string" && window.name.indexOf(PRE) === 0) { var p = JSON.parse(window.name.slice(PRE.length)); if (p && typeof p === "object" && Object.keys(p).length) { ram = p; sup = JSON.parse(JSON.stringify(p)); activo = true; } } } catch (e) { ram = {}; }
+  try { if (typeof window.name === "string" && window.name.indexOf(PRE) === 0) { var p = JSON.parse(window.name.slice(PRE.length)); if (p && typeof p === "object" && Object.keys(p).length) { ram = p; sup = JSON.parse(JSON.stringify(p)); activo = true; desdeNombre = true; } } } catch (e) { ram = {}; }
   var timer = 0;
   // v411: solo se escribe si de verdad hay algo en la reserva; si no, no se deja ninguna marca (así un aparato normal no se confunde al recargar)
   function aVentana() { try { if (Object.keys(ram).length) window.name = PRE + JSON.stringify(ram); else if (typeof window.name === "string" && window.name.indexOf(PRE) === 0) window.name = ""; } catch (e) {} }
@@ -273,6 +273,7 @@
       location.reload();
     } catch (e) {}
   }
+  var CHURN = /^ccoo-(ultima-visita|copia)$/; // claves que la app reescribe en cada arranque: no merece guardar «previo» de ellas
   function traeIDB() {
     idb(function (db) {
       var t = db.transaction("kv", "readonly"), r = t.objectStore("kv").getAll();
@@ -283,26 +284,38 @@
           if (propio(ram, it.k)) continue;
           var usable = !!(LSreal && !activo), cur = null, ok = false;
           if (usable) { try { cur = orig.get ? orig.get.call(LSreal, it.k) : LSreal.getItem(it.k); } catch (e) {} }
-          if (it.mig) { // ya pasado en una carga anterior: aquí solo se limpia
-            if (!usable) continue;
-            if (cur === it.v) quitar.push(it.k); else { poner.push({ k: "previo:" + it.k + ":" + ahora, v: it.v }); quitar.push(it.k); AL.conflictos++; }
+          if (it.mig && LSreal) { // ya pasado en una carga anterior: aquí solo se limpia (si localStorage está en reserva, el dato ya está allí)
+            if (usable) {
+              if (cur !== it.v && !CHURN.test(it.k)) poner.push({ k: "previo:" + it.k + ":" + ahora, v: it.v });
+              if (cur !== it.v) AL.conflictos++;
+              quitar.push({ k: it.k, v: it.v });
+            }
             continue;
           }
+          // (it.mig sin localStorage: el dato se ve como cualquier otro de la reserva, para no hacerlo desaparecer mientras dure el bloqueo)
           if (usable) {
-            if (cur === it.v) { quitar.push(it.k); continue; }
+            if (cur === it.v) { quitar.push({ k: it.k, v: it.v }); continue; }
             try { orig.set.call(LSreal, it.k, it.v); ok = (orig.get.call(LSreal, it.k) === it.v); } catch (e) { ok = false; }
-            if (ok) { if (cur !== null) { AL.conflictos++; poner.push({ k: "previo:" + it.k + ":" + ahora, v: cur }); } poner.push({ k: it.k, v: it.v, mig: 1 }); mig++; AL.migradas++; continue; }
+            if (ok) { if (cur !== null) { AL.conflictos++; if (!CHURN.test(it.k)) poner.push({ k: "previo:" + it.k + ":" + ahora, v: cur }); } poner.push({ k: it.k, v: it.v, mig: 1 }); mig++; AL.migradas++; continue; }
             try { if (cur !== null) orig.set.call(LSreal, it.k, cur); } catch (e) {}
             activa("QuotaExceededError");
           }
           ram[it.k] = it.v; sup[it.k] = it.v; n++;
         }
-        var fin = function () { if (!n && !mig) return; AL.claves = Object.keys(ram).length; if (n) aVentana(); unaRecarga(); };
+        var fin = function () {
+          if (!n && !mig) return;
+          AL.claves = Object.keys(ram).length; if (n) aVentana();
+          // Reserva traída a la memoria: la carga siguiente la arranca desde el nombre de la ventana (ahí no se vuelve a entrar aquí, no hay bucle).
+          // Solo se recarga si ese nombre quedó escrito de verdad.
+          if (n && !mig) { if (!desdeNombre && typeof window.name === "string" && window.name.indexOf(PRE) === 0) { try { location.reload(); } catch (e) {} } return; }
+          unaRecarga();
+        };
         if (poner.length || quitar.length) {
           try {
+            // Todo en UNA operación y sin pisar lo que otra pestaña haya escrito entretanto: solo se pasa/borra si la entrada sigue igual
             var w = db.transaction("kv", "readwrite"), st = w.objectStore("kv"), q;
-            for (q = 0; q < poner.length; q++) st.put(poner[q]);
-            for (q = 0; q < quitar.length; q++) st.delete(quitar[q]);
+            poner.forEach(function (e) { if (e.mig) { var g = st.get(e.k); g.onsuccess = function () { if (g.result && g.result.v === e.v && !g.result.mig) st.put(e); }; } else st.put(e); });
+            quitar.forEach(function (e) { var g = st.get(e.k); g.onsuccess = function () { if (g.result && g.result.v === e.v) st.delete(e.k); }; });
             w.oncomplete = fin; w.onerror = w.onabort = fin;
           } catch (e) { fin(); }
         } else fin();
