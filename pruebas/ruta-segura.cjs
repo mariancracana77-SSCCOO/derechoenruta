@@ -76,7 +76,12 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(!/no debe salir/.test(tx), tema + ": no enseña lo que está en otra carretera");
     ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales de la DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
     // al tocar el aviso, el tramo en el mapa (de dónde a dónde)
+    // v393: al abrir el mapa la pantalla no salta: el aviso tocado se queda donde estaba
+    await p.evaluate(() => { document.querySelector("[data-rs-av]").scrollIntoView({ block: "center" }); }); await p.waitForTimeout(300);
+    const topAntes = await p.evaluate(() => document.querySelector("[data-rs-av]").getBoundingClientRect().top);
     await p.click("[data-rs-av]"); await p.waitForTimeout(1500);
+    const topDespues = await p.evaluate(() => document.querySelector("[data-rs-av]").getBoundingClientRect().top);
+    ok(Math.abs(topDespues - topAntes) < 60, tema + ": al abrir el mapa la pantalla no salta (" + Math.round(topAntes) + " → " + Math.round(topDespues) + ")");
     ok(await p.locator(".rs-mapa.leaflet-container").count() === 1, tema + ": al tocar un aviso sale el mapa");
     ok(await p.locator("path.rs-tramo").count() === 1, tema + ": el tramo afectado va marcado en rojo sobre la ruta");
     ok(/Desde aquí/.test(await p.locator("#rs-mapa").innerText().catch(() => "")) || await p.locator(".leaflet-tooltip").count() >= 2, tema + ": se ven «Desde aquí» y «Hasta aquí»");

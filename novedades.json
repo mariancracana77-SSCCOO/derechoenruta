@@ -2,6 +2,20 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "393",
+   "fecha": "2026-12-13",
+   "titulo": "PDF con el nombre de la app y mapa sin saltos",
+   "cambios": [
+    {
+     "que": "Los PDF de Mis incentivos, Mis aparcamientos y Registro de actividades ya no dicen «Sección Sindical»: ahora ponen «Derecho en Ruta». No cambia ningún importe."
+    },
+    {
+     "que": "Ruta segura: al tocar «abrir mapa» en un aviso, la pantalla ya no salta arriba. El mapa sale justo debajo del aviso que has tocado.",
+     "ver": "rutasegura"
+    }
+   ]
+  },
+  {
    "v": "392",
    "fecha": "2026-12-13",
    "titulo": "Ruta segura con Francia y en tu idioma",
