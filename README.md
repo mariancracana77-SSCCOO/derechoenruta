@@ -80,6 +80,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 405
+- Inicio, tarjeta «Mis incentivos» (Lorena: «al quitar los km, que las columnas de abajo no estén tan compactas»): las barras de la semana (Lu–Do) son más altas (de 62 a 104 px) y respiran más, y la tarjeta sigue compacta (unos 425 px, antes unos 565). Solo estilo: ningún importe ni dato cambia.
+
 ## Versión 404
 - Inicio, tarjeta «Mis incentivos» (el padre, vía Lorena: «esto más compacto… el importe a la izquierda… sin km»): en el móvil la tarjeta ocupa un cuarto menos de alto (de unos 565 a unos 380 px): importe más pequeño y a la izquierda (sin pisar el sello), barras más bajas, botón «Apuntar mi día» más ajustado, y se ocultan las líneas de kilómetros («Hoy sin kilómetros», «Apunta los km de hoy»). Solo se oculta: los km, su cálculo, los importes y lo guardado no se tocan, y los km se siguen apuntando donde siempre.
 

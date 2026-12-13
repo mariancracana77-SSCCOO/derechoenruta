@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": "405",
+   "fecha": "2026-12-13",
+   "titulo": "Barras de la semana más altas",
+   "cambios": [
+    {
+     "que": "En la tarjeta «Mis incentivos» de Inicio, las barras de la semana son algo más altas, para que no se vean tan aplastadas. La tarjeta sigue siendo compacta.",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": "404",
    "fecha": "2026-12-13",
    "titulo": "Tarjeta «Mis incentivos» más compacta",
