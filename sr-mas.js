@@ -723,7 +723,7 @@ window.SR_MAS = {
   "No se ha podido guardar en este móvil.": "Nije moguće sačuvati na ovom telefonu.",
   "1 hueco sin datos": "1 praznina bez podataka",
   "{n} huecos sin datos": "{n} praznina bez podataka",
-  "Registro de actividades · Sección Sindical Calsina Carré": "Evidencija aktivnosti · Sindikalna sekcija Calsina Carré",
+  "Registro de actividades · Derecho en Ruta": "Evidencija aktivnosti · Derecho en Ruta",
   "Hecho el {f} a las {h}": "Napravljeno {f} u {h}",
   "Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.": "Od {a} u {ha} do {b} u {hb}. Ručno upisano na ovom telefonu.",
   "Situación ahora": "Stanje sada",

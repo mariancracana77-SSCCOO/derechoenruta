@@ -725,7 +725,7 @@ window.EN_MAS = {
   "No se ha podido guardar en este móvil.": "It could not be saved on this phone.",
   "1 hueco sin datos": "1 gap with no data",
   "{n} huecos sin datos": "{n} gaps with no data",
-  "Registro de actividades · Sección Sindical Calsina Carré": "Activity log · Union Branch Calsina Carré",
+  "Registro de actividades · Derecho en Ruta": "Activity log · Derecho en Ruta",
   "Hecho el {f} a las {h}": "Made on {f} at {h}",
   "Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.": "From {a} at {ha} to {b} at {hb}. Logged by hand on this phone.",
   "Situación ahora": "Situation now",

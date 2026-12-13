@@ -721,7 +721,7 @@ window.RO_MAS = {
   "No se ha podido guardar en este móvil.": "Nu s-a putut salva pe acest telefon.",
   "1 hueco sin datos": "1 gol fără date",
   "{n} huecos sin datos": "{n} goluri fără date",
-  "Registro de actividades · Sección Sindical Calsina Carré": "Înregistrarea de activități · Secția Sindicală Calsina Carré",
+  "Registro de actividades · Derecho en Ruta": "Înregistrarea de activități · Derecho en Ruta",
   "Hecho el {f} a las {h}": "Făcut pe {f} la {h}",
   "Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.": "De la {a} la {ha} până la {b} la {hb}. Notat manual pe acest telefon.",
   "Situación ahora": "Situația acum",

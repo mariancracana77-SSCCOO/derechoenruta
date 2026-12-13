@@ -723,7 +723,7 @@ window.PT_MAS = {
   "No se ha podido guardar en este móvil.": "Não foi possível guardar neste telemóvel.",
   "1 hueco sin datos": "1 falha sem dados",
   "{n} huecos sin datos": "{n} falhas sem dados",
-  "Registro de actividades · Sección Sindical Calsina Carré": "Registo de atividades · Secção Sindical Calsina Carré",
+  "Registro de actividades · Derecho en Ruta": "Registo de atividades · Derecho en Ruta",
   "Hecho el {f} a las {h}": "Feito em {f} às {h}",
   "Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.": "De {a} às {ha} a {b} às {hb}. Registado à mão neste telemóvel.",
   "Situación ahora": "Situação agora",

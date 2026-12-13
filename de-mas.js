@@ -723,7 +723,7 @@ window.DE_MAS = {
   "No se ha podido guardar en este móvil.": "Auf diesem Handy konnte nicht gespeichert werden.",
   "1 hueco sin datos": "1 Lücke ohne Daten",
   "{n} huecos sin datos": "{n} Lücken ohne Daten",
-  "Registro de actividades · Sección Sindical Calsina Carré": "Tätigkeitsprotokoll · Gewerkschaftsgruppe Calsina Carré",
+  "Registro de actividades · Derecho en Ruta": "Tätigkeitsprotokoll · Derecho en Ruta",
   "Hecho el {f} a las {h}": "Erstellt am {f} um {h}",
   "Del {a} a las {ha} al {b} a las {hb}. Apuntado a mano en este móvil.": "Vom {a} um {ha} bis zum {b} um {hb}. Von Hand auf diesem Handy eingetragen.",
   "Situación ahora": "Lage jetzt",

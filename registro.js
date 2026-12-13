@@ -1050,7 +1050,7 @@
   function hazPDF(now, a, b, puntos, fondos, pide) {
     const L = [], X = LOGO ? 70 : 0, conAhora = b >= now - M;
     const B = (t) => L.push({ banda: t, color: ASFALTO, tam: 12 }, ["", 4]);
-    L.push({ banda: T("Registro de actividades · Sección Sindical Calsina Carré"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
+    L.push({ banda: T("Registro de actividades · Derecho en Ruta"), color: AZMARCA, tam: 13, x: X }, ["", 4]);
     L.push([T("Registro de actividades"), 22, true, X, AZMARCA]);
     L.push([T("Hecho el {f} a las {h}", { f: fecha(now, LARGA), h: hora(now) }), 9, false, X, GRIS]);
     // días enteros (de las 00:00 a las 24:00): «Del 7 al 9 de diciembre» y no «al 10 a las 00:00» (que se leía raro)
