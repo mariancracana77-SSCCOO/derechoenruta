@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 412
+
+Cabecera del móvil en la web sin instalar (con el botón «Instalar»): el estilo compacto de «Me he perdido» (icono arriba, texto debajo) se aplica hasta 439 px (antes 379), porque a 390 y 412 px el texto se salía del botón. Solo aspecto.
+
 ## Versión 411
 
 Guardado en aparatos que no dejan guardar (caso de una compañera): almacen.js comprueba IndexedDB escribiendo y leyendo; si guarda, es el guardado real (`__ALMACEN.seguro`) y no sale el aviso rojo (solo una nota discreta) ni el amarillo de Mis incentivos. El aviso rojo dice la causa (`almacenTipo`: privado, lleno, navegador, app dentro de otra app) y trae «Guardar mis datos en un archivo». Pide `navigator.storage.persist()` sin molestar (no en Firefox). Al volver a un sitio que guarda, lo de IndexedDB pasa a localStorage sin perder ni duplicar (lo viejo, aparte como `previo:<clave>`). Lo pasado se marca (`mig:1`) y se limpia en la carga siguiente tras recargar una vez (la app ya pudo leer antes); lo viejo se aparta como `previo:<clave>:<hora>` y va en la copia en archivo (`previos`). Una marca vacía en `window.name` ya no activa la reserva en aparatos normales. Causas nuevas: cuota de la app llena e iPhone (pasos de Ajustes > Safari, cookies y pantalla de inicio). Misma base y mismas claves; no sube versión de IndexedDB. Prueba: pruebas/almacen-idb.cjs.

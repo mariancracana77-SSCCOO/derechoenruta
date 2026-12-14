@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 412,
+   "fecha": "2026-12-14",
+   "titulo": "«Me he perdido» ya se lee entero en la web sin instalar",
+   "cambios": [
+    {
+     "que": "En la web sin instalar, con el botón «Instalar» arriba, el texto de «Me he perdido» se salía de su botón en móviles de 390 y 412 px. Ahora cabe entero.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 411,
    "fecha": "2026-12-13",
    "titulo": "Guardar mejor en aparatos que no dejan guardar",

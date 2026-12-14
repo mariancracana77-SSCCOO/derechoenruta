@@ -1462,7 +1462,8 @@ body.ar #v-ganancias > .aviso-oficial, body.ar #v-descansos > .aviso-oficial { b
 .gd-perdido b { font: 800 .9375rem var(--fa); }
 .gd-billete small { white-space: nowrap; font-weight: 700; } .gd-billete b { white-space: nowrap; font-size: 1.0625rem; }
 /* Móviles estrechos con «Mis datos» al lado: «Me he perdido» con el dibujo arriba y el texto debajo, en azul para que destaque */
-@media (max-width: 379px) {
+/* v412: también en 390 y 412 px (en la web sin instalar «Me he perdido» se salía de su botón) */
+@media (max-width: 439px) {
   html.con-cab-app body.ar .ar-perdido { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 3px 4px; border-radius: 12px; background: var(--c-inc); color: #fff; font: 800 .75rem/1.05 var(--fa); text-align: center; }
   html.con-cab-app body.ar .ar-perdido .icono { width: 24px; height: 24px; padding: 3px; background: #fff; color: var(--c-inc); }
   html.con-cab-app body.ar .ar-barra-d .btn-tab.cab-app { min-width: 50px; max-width: 64px; }
