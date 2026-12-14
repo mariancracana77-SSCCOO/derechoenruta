@@ -1089,4 +1089,5 @@ window.RO_MAS = {
   "Tipo de PDF": "Tip de PDF",
   "Con detalles": "Cu detalii",
   "Resumen de la semana": "Rezumatul săptămânii",
+  "Abrir en Google Maps": "Deschide în Google Maps",
 };

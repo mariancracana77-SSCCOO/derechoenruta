@@ -3211,3 +3211,6 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-m
 body.ar #ar-grupos .ar-grupo.z-rutasegura { align-self: stretch; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura h2 { height: 100%; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button { height: 100%; background: linear-gradient(180deg, #0a6a85 0%, #0a5f7e 55%, #08495f 100%) !important; }
+
+/* v413: «Abrir en Google Maps» debajo de «Llevarme aquí» */
+body.ar .apc .apc-maps, .apc .apc-maps { margin-top: 8px; }

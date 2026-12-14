@@ -1393,4 +1393,5 @@ window.EN_MAS = {
   "Tipo de PDF": "PDF type",
   "Con detalles": "With details",
   "Resumen de la semana": "Week summary",
+  "Abrir en Google Maps": "Open in Google Maps",
 };

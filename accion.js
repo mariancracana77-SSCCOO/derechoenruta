@@ -261,7 +261,7 @@
   // Barra «jornada en marcha» encima del menú en todas las pantallas menos Inicio y Mis descansos (que ya la enseñan). Solo lee «ccoo-descansos».
   function pintaViva() {
     const a = $("ar-viva"); if (!a) return;
-    const x = descanso(), v = document.body.dataset.vista || "inicio", ver = !!x && v !== "inicio" && v !== "descansos";
+    const x = descanso(), v = document.body.dataset.vista || "inicio", ver = !!x && v !== "inicio" && v !== "descansos" && v !== "carga"; // v413 (Lorena): en «Carga y descarga» el aviso naranja tapaba el contenido; en el resto de pantallas sigue
     a.hidden = !ver; document.body.classList.toggle("ar-con-viva", ver);
     if (!ver) return;
     const tarde = x.queda < 0;

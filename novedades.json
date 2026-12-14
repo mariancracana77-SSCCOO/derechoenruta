@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 413,
+   "fecha": "2026-12-14",
+   "titulo": "Abrir aparcamientos en Google Maps y «Carga y descarga» sin aviso encima",
+   "cambios": [
+    {
+     "que": "En cada aparcamiento (lista y «mis aparcamientos») hay un botón nuevo «Abrir en Google Maps» que abre ese sitio en Google Maps (la app si está instalada, si no la web), también en iPhone. «Llevarme aquí» sigue como estaba.",
+     "ver": "Aparcar"
+    },
+    {
+     "que": "En «Carga y descarga» ya no sale el aviso naranja de descanso encima del contenido; en el resto de pantallas sigue.",
+     "ver": "Más"
+    }
+   ]
+  },
+  {
    "v": 412,
    "fecha": "2026-12-14",
    "titulo": "«Me he perdido» ya se lee entero en la web sin instalar",

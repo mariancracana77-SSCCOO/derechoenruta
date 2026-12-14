@@ -1390,4 +1390,5 @@ window.SR_MAS = {
   "Tipo de PDF": "Vrsta PDF-a",
   "Con detalles": "Sa detaljima",
   "Resumen de la semana": "Rezime nedelje",
+  "Abrir en Google Maps": "Otvori u Google Maps",
 };

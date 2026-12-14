@@ -1390,4 +1390,5 @@ window.PT_MAS = {
   "Tipo de PDF": "Tipo de PDF",
   "Con detalles": "Com detalhes",
   "Resumen de la semana": "Resumo da semana",
+  "Abrir en Google Maps": "Abrir no Google Maps",
 };

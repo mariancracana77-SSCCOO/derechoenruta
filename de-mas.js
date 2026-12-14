@@ -1390,4 +1390,5 @@ window.DE_MAS = {
   "Tipo de PDF": "PDF-Art",
   "Con detalles": "Mit Details",
   "Resumen de la semana": "Wochenübersicht",
+  "Abrir en Google Maps": "In Google Maps öffnen",
 };
