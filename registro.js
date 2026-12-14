@@ -867,6 +867,9 @@
   const guardaKm = (g) => { const t = JSON.stringify(g); copia("ccoo-registro-km", t); try { localStorage.setItem("ccoo-registro-km", t); return true; } catch (_) { return false; } };
   const fkm = (x) => x.toFixed(1).replace(".", ",");
   const fvel = (v) => v == null ? "–" : Math.round(v) + " km/h";
+  // v423 (padre, vía Lorena): «los km están mal, no paso de 90; mejor quítalo». Interruptor: false = no se enseñan los km ni la velocidad
+  // del día (pantalla ni PDF); el cálculo y lo guardado siguen igual. Para volver a verlos, ponerlo en true.
+  const MOSTRAR_KM_Y_VELOCIDAD = false;
   const marcaKm = (x) => x.mano ? T("modificado a mano (calculado: {km} km)", { km: fkm(x.kmCalc) }) : T("calculado");
   let diaRuta = null;
   function rutaDia(a, b) {
@@ -881,7 +884,7 @@
       if (!p.length) h = ""; // sin ruta no se dice nada: la ruta es un extra (Lorena)
       else {
         const r = distancias(p, a, leeKm(), st.log, now);
-        h = `<h3 class="rg-h3">${ico("mapa")}${esc(T("Ruta"))}</h3>`
+        if (MOSTRAR_KM_Y_VELOCIDAD) h = `<h3 class="rg-h3">${ico("mapa")}${esc(T("Ruta"))}</h3>`
           + `<p><b>${esc(T("Distancia: {km} km", { km: fkm(r.km) }))}</b> <span class="${r.mano ? "rg-dudoso" : "rg-calc"}">${esc(marcaKm(r))}</span>${r.huecos.length ? ` · <span class="rg-dudoso">${esc(huecosTxt(r.huecos.length))}</span>` : ""}</p>`
           + `<p>${esc(T("Velocidad media: {m} · máxima: {x}", { m: fvel(r.media), x: fvel(r.vmax) }))} <span class="rg-calc">${esc(T("calculado"))}</span></p>`
           + (r.descartados ? `<p class="zc-pista">${esc(T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }))}</p>` : "")
@@ -1084,7 +1087,7 @@
     par([TIPO.c, dur(tt.tot.c), AZUL], [TIPO.o, dur(tt.tot.o), NARANJA]);
     par([TIPO.d, dur(tt.tot.d), MORADO], [TIPO.r, dur(tt.tot.r), VERDE]);
     const corr = leeKm();
-    if (puntos.length) {
+    if (MOSTRAR_KM_Y_VELOCIDAD && puntos.length) {
       let kmT = 0, mano = false; for (let d0 = inicioDia(a); d0 < b; d0 = diaSiguiente(d0)) { const pd = puntos.filter(q => q.t >= Math.max(a, d0) && q.t < Math.min(b, diaSiguiente(d0))), entero = a <= d0 && b >= diaSiguiente(d0); if (pd.length) { const r = distancias(pd, entero ? d0 : null, entero ? corr : {}); kmT += r.km; mano = mano || r.mano || r.manoTrozos; } }
       const r = distancias(puntos, null, {}, st.log, now);
       L.push([T("Ruta: {km} km ({m}), {n} puntos{h}. Velocidad media {v}, máxima {x} (calculado).", { km: fkm(kmT), m: mano ? T("con distancias modificadas a mano") : T("calculado"), n: puntos.length, h: r.huecos.length ? ", " + huecosTxt(r.huecos.length) : "", v: fvel(r.media), x: fvel(r.vmax) }), 10, true, 0, ASFALTO]);
@@ -1151,9 +1154,11 @@
       }
       if (p.length) {
         const entero = d.a === d0 && d.b === d1, r = distancias(p, entero ? d0 : null, entero ? corr : {}, st.log, now);
-        L.push([T("Distancia: {km} km ({m}) · velocidad media {v} · máxima {x} (calculado)", { km: fkm(r.km), m: marcaKm(r), v: fvel(r.media), x: fvel(r.vmax) }), 8, true, 8, r.mano ? NARANJA : ASFALTO]);
-        r.trozos.filter(t => t.puntos > 1 || t.mano).forEach(t => L.push([T("Tramo {a}–{b}: {km} km ({m}) · media {v} · máxima {x}", { a: hora(t.s), b: hora(t.e), km: fkm(t.km), m: marcaKm(t), v: fvel(t.media), x: fvel(t.vmax) }), 8, false, 16, t.mano ? NARANJA : GRIS]));
-        if (r.descartados) L.push([T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }), 8, false, 8, GRIS]);
+        if (MOSTRAR_KM_Y_VELOCIDAD) {
+          L.push([T("Distancia: {km} km ({m}) · velocidad media {v} · máxima {x} (calculado)", { km: fkm(r.km), m: marcaKm(r), v: fvel(r.media), x: fvel(r.vmax) }), 8, true, 8, r.mano ? NARANJA : ASFALTO]);
+          r.trozos.filter(t => t.puntos > 1 || t.mano).forEach(t => L.push([T("Tramo {a}–{b}: {km} km ({m}) · media {v} · máxima {x}", { a: hora(t.s), b: hora(t.e), km: fkm(t.km), m: marcaKm(t), v: fvel(t.media), x: fvel(t.vmax) }), 8, false, 16, t.mano ? NARANJA : GRIS]));
+          if (r.descartados) L.push([T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }), 8, false, 8, GRIS]);
+        }
         if (r.huecos.length) L.push([T("Huecos sin datos de ubicación (pantalla apagada, sin señal o la web cerrada): ") + r.huecos.map(g => hora(g.s) + "–" + hora(g.e)).join(", "), 8, false, 8, NARANJA]);
         if (p.length > 1) {
           const clave = d.a + "-" + d.b, fondo = fondos && fondos[clave], alto = altoMapa(p); if (pide) pide.push({ clave, p, alto });

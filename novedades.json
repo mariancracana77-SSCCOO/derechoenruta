@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 423,
+   "fecha": "2026-12-14",
+   "titulo": "Registro: sin kilómetros ni velocidad",
+   "cambios": [
+    {
+     "que": "En la ruta del día del Registro ya no salen la distancia ni la velocidad (los cálculos no eran fiables). Siguen los lugares y el mapa del día.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 422,
    "fecha": "2026-12-14",
    "titulo": "Tiempos del Registro con un color por dato",
