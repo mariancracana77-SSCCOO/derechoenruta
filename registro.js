@@ -424,7 +424,7 @@
     }
     // v353 (Lorena: «que esto tiene que ser como lo del inicio»): los mismos cuatro botones sobrios que en Inicio (clases .ar-rb de accion.css):
     // Conducción, Otros trabajos, Disponibilidad y Descanso. Carga y Descarga siguen existiendo: una fila pequeña debajo, del mismo estilo.
-    const boton = (k, peq) => `<button type="button" class="ar-rb ar-rb-${K[k].t}${peq ? " rg-mas-b" : ""}${u && u.k === k ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && u.k === k)}"><span class="ar-rb-ic">${ico(K[k].ic)}</span><span class="ar-rb-n">${esc(T(K[k].n))}</span></button>`;
+    const boton = (k, peq) => `<button type="button" class="ar-rb ar-rb-${K[k].t}${peq ? " rg-mas-b" : ""}${u && (u.k === k || (k === "o" && (u.k === "ca" || u.k === "de"))) ? " on" : ""}" data-k="${k}" aria-pressed="${!!(u && (u.k === k || (k === "o" && (u.k === "ca" || u.k === "de"))))}"><span class="ar-rb-ic">${ico(K[k].ic)}</span><span class="ar-rb-n">${esc(T(K[k].n))}</span></button>`;
     $("rg-botones").innerHTML = ["c", "o", "d", "r"].map(k => boton(k)).join("");
     $("rg-botones").classList.toggle("ar-elige", sinActividad(u) !== null); // la jornada ya está abierta y falta elegir qué haces: los botones piden que los toques
     $("rg-rapido").innerHTML = ["ca", "de"].map(k => boton(k, true)).join("");

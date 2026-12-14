@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 419
+
+Inicio y Registro: «Otros trabajos» se marca como activo cuando la actividad es Carga (`ca`) o Descarga (`de`) (solo la marca; la actividad guardada no cambia). Tarjeta de Inicio: «Desde las…» (`.ar-reg-desde`) y «Descansa a las…» (`.ar-reg-limite`) más grandes, en negrita y con color (azul y naranja oscuros sobre la tarjeta clara). No es el aviso flotante, que sigue quitado.
+
 ## Versión 418
 
 «Carga y descarga» (aprobado por Lorena, 14/12/2026): `calcula()` cuenta SIN apilar la recogida marcada «apilados» cuando 2 × alto > alto por dentro (`res.suelto`; sin alto apuntado se sigue contando apilado); frase junto al resultado; aviso `.cg-hp` si el alto es menor de 10 (se lee en cm; no se cambia lo escrito); etiquetas R1, R2 con leyenda `#cg-leyenda` (también en el 3D). Casos de siempre sin cambios (pruebas/carga.cjs: 33 europalets 13,20 m; 26 industriales 13,00 m; 10 apilados de 1,60 m = 5,00 m; 115 = 58,00 m).

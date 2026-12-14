@@ -3242,3 +3242,10 @@ body.ar .apc .apc-maps, .apc .apc-maps { margin-top: 8px; }
   body.cg-escribe .ar-nav { display: none; }
   body.cg-escribe #v-carga { padding-bottom: 45vh; }
 }
+
+/* v419 (el padre, vía Lorena, 14/12/2026): bajo el nombre de la actividad, «Desde las…» y «Descansa a las…» tienen que verse de un vistazo: más grandes, en negrita y con color
+   (la tarjeta es clara en claro y en oscuro: azul oscuro y naranja oscuro con buen contraste). No es el aviso flotante, que sigue quitado. */
+body.ar .ar-reg-pant .ar-reg-tx .ar-reg-desde { font-size: 1rem !important; font-weight: 800 !important; color: #0b4a96 !important; opacity: 1 !important; }
+body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite { font-size: 1rem !important; font-weight: 800 !important; color: #a53b00 !important; opacity: 1 !important; }
+body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite, body.ar .ar-reg-pant .ar-reg-tx .ar-reg-desde { overflow-wrap: normal !important; }
+@media (min-width: 360px) { body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite { white-space: nowrap; } }

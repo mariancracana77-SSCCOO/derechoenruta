@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 419,
+   "fecha": "2026-12-14",
+   "titulo": "«Otros trabajos» se marca con Carga y Descarga; la hora de descanso se ve mejor",
+   "cambios": [
+    {
+     "que": "Cuando estás en Carga o Descarga, el botón «Otros trabajos» sale marcado como activo (en Inicio y en el Registro), porque son parte de Otros trabajos. La actividad guardada no cambia.",
+     "ver": "Inicio"
+    },
+    {
+     "que": "Las líneas «Desde las…» y «Descansa a las…» de la tarjeta de Inicio son más grandes, en negrita y con color, para leerlas de un vistazo.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 418,
    "fecha": "2026-12-14",
    "titulo": "«Carga y descarga»: el apilado respeta la altura",
