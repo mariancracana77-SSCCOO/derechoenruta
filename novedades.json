@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 417,
+   "fecha": "2026-12-14",
+   "titulo": "«Llevarme aquí» abre Google Maps en iPhone",
+   "cambios": [
+    {
+     "que": "En iPhone, «Llevarme aquí» en cada aparcamiento abre Google Maps (antes Apple Maps). En Android sigue abriendo el selector con todas las apps de navegación.",
+     "ver": "Aparcar"
+    }
+   ]
+  },
+  {
    "v": 416,
    "fecha": "2026-12-14",
    "titulo": "Pequeños arreglos en móvil",

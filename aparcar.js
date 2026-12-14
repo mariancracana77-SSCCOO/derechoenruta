@@ -284,7 +284,8 @@
   function llevarHref(x) {
     const la = (+x.lat).toFixed(6), lo = (+x.lon).toFixed(6);
     if (!Number.isFinite(+la) || !Number.isFinite(+lo)) return "";
-    return ES_IOS ? `https://maps.apple.com/?daddr=${la},${lo}&dirflg=d` : `geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(nombre(x))})`;
+    // v417 (Lorena, 14/12/2026): en iPhone, Google Maps en vez de Apple Maps (iOS no tiene selector de apps). En Android sigue el selector con todas las apps (iGO, Google Maps…).
+    return ES_IOS ? mapsHref(x) : `geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(nombre(x))})`;
   }
   // v413 (Lorena, 14/12/2026: «que se abra con Google Maps lo de los aparcamientos»): botón aparte, siempre Google Maps (la app si está instalada,
   // si no su web), también en iPhone. «Llevarme aquí» sigue como estaba. Enlace normal con las coordenadas, sin claves ni cambios de servidor.
