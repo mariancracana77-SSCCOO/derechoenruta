@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 424
+
+Registro, tiempos con menos color (Lorena: «que se haga lo propuesto del color»): solo la raya de la izquierda y el icono del título llevan el color de la actividad (azul conducir, verde descansar, naranja otros trabajos, morado disponibilidad); nombres y cifras vuelven al color normal. Las filas de la semana (`rg-t-s`: «Esta semana…», «Esta semana y la anterior», «Jornadas de 10 h», «Conducción esta semana») van en gris con una línea que las separa de las del día. El rojo sigue solo para pasar un límite. Solo CSS y una clase en `registro.js`; cálculos y textos iguales.
+
 ## Versión 423
 
 Registro, ruta del día (petición del padre vía Lorena: «los km están mal, no paso de 90; mejor quítalo»): interruptor `MOSTRAR_KM_Y_VELOCIDAD = false` en `registro.js`; con `false` no se enseñan la distancia, la velocidad media/máxima, el aviso de puntos imprecisos, los tramos con km ni «Corregir la distancia» (pantalla y PDF). Siguen: Lugares, mapa del día, huecos de ubicación. No se borra nada y los datos guardados (`ccoo-registro-km`, puntos de ruta) no se tocan. Aparte, `ganancias.js` (`kmRegistro`) sigue leyendo esa distancia para «Según la ruta del Registro…»: no se ha tocado. Para volver atrás: `true` o `git revert`.

@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 424,
+   "fecha": "2026-12-14",
+   "titulo": "Tiempos del Registro con menos color",
+   "cambios": [
+    {
+     "que": "En los tiempos del Registro solo la raya de la izquierda y el icono llevan color; los textos vuelven a ser normales y las filas de la semana van en gris, separadas por una línea.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 423,
    "fecha": "2026-12-14",
    "titulo": "Registro: sin kilómetros ni velocidad",

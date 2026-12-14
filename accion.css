@@ -3279,5 +3279,9 @@ html, body { overscroll-behavior-y: none; }
   :root:not([data-theme="light"]) #v-registro .rg-t-d { --tono: #b08be0; --tono-tx: #d2baf5; }
 }
 #v-registro .rg-cf:is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d):not(.rg-mal), #v-registro :is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d) .rg-cf:not(.rg-mal) { border-left: 6px solid var(--tono); padding-left: 12px; }
-#v-registro .rg-cf:is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d):not(.rg-mal) > span:first-child, #v-registro :is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d) .rg-cf:not(.rg-mal) > span:first-child { color: var(--tono-tx); font-weight: 700; }
-#v-registro .rg-cf:is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d):not(.rg-mal) > b, #v-registro :is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d) .rg-cf:not(.rg-mal) > b { color: var(--tono-tx); }
+/* v424 (Lorena: «que se haga lo propuesto del color»): menos color. Solo la raya de la izquierda y el icono del título llevan el color de la actividad; nombres y cifras
+   en el color normal. Las filas de la semana van en gris, con una línea que las separa de las del día; el rojo sigue solo para lo que pasa un límite. */
+#v-registro .rg-grupo:is(.rg-t-c, .rg-t-r) > h3 svg, #v-registro .rg-grupo.rg-go > h3 svg { color: var(--tono, currentColor); }
+#v-registro .rg-grupo.rg-go > h3 svg { color: inherit; }
+#v-registro .rg-cf.rg-t-s:not(.rg-mal) { --tono: #8a8f98; background: rgba(120, 125, 135, .12); border-left: 6px solid var(--tono); padding-left: 12px; border-radius: 8px; }
+#v-registro .rg-cf.rg-t-s:not(.rg-mal) + .rg-cf:not(.rg-t-s), #v-registro .rg-cf:not(.rg-t-s) + .rg-cf.rg-t-s { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(128, 133, 143, .55); }

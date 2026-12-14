@@ -475,9 +475,9 @@
     let h = `<section class="rg-grupo rg-t-c"><h3>${ico("volante")}${esc(T("Conducción"))}</h3><div class="rg-filas">`
       + fila(T("Seguida, desde la última pausa"), dur(c.cont), "4:30", queda(c.quedaSeguida, c.cont, 4.5 * H) + (c.parte15 ? " · " + T("ya hiciste 15 min de pausa: falta la de 30") : ""), c.cont > 4.5 * H)
       + fila(T("En la jornada"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope) + (c.ampliadas < 2 && c.jd <= 9 * H ? " · " + T("hasta 10 h si te quedan jornadas de 10 h") : ""), c.jd > c.tope)
-      + fila(T("Esta semana (desde el lunes)"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H)
-      + fila(T("Esta semana y la anterior"), dur(c.dos), "90:00", quedaSem(c.dos, 90 * H, c.dosCompletas), c.dos > 90 * H)
-      + fila(T("Jornadas de 10 h esta semana"), !c.semCompleta && c.ampliadas < 2 ? T("Sin datos") : String(c.ampliadas), "2", c.ampliadas >= 2 ? T("ya no quedan: hoy, 9 h como mucho") : c.semCompleta ? T("quedan {n}", { n: 2 - c.ampliadas }) : desdeQue, c.ampliadas > 2)
+      + fila(T("Esta semana (desde el lunes)"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H, "s")
+      + fila(T("Esta semana y la anterior"), dur(c.dos), "90:00", quedaSem(c.dos, 90 * H, c.dosCompletas), c.dos > 90 * H, "s")
+      + fila(T("Jornadas de 10 h esta semana"), !c.semCompleta && c.ampliadas < 2 ? T("Sin datos") : String(c.ampliadas), "2", c.ampliadas >= 2 ? T("ya no quedan: hoy, 9 h como mucho") : c.semCompleta ? T("quedan {n}", { n: 2 - c.ampliadas }) : desdeQue, c.ampliadas > 2, "s")
       + `</div></section>`;
     const dd = c.diario;
     h += `<section class="rg-grupo rg-gr rg-t-r"><h3>${ico("cama")}${esc(T("Descansos"))}</h3><div class="rg-filas">`;
@@ -518,7 +518,7 @@
     const corto = `<div class="rg-filas rg-corto">`
       + fila(T("Conducción seguida"), dur(c.cont), "4:30", queda(c.quedaSeguida, c.cont, 4.5 * H), c.cont > 4.5 * H, "c")
       + fila(T("Conducción de la jornada"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope), c.jd > c.tope, "c")
-      + fila(T("Conducción esta semana"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H, "c")
+      + fila(T("Conducción esta semana"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H, "s")
       // Petición n.º 97 (el padre: «cálculos para todas las actividades»): también el descanso, sin abrir nada
       + (c.parado ? fila(T("Parado"), dur(now - log[log.length - 1].s), "", T("no cuenta como descanso"))
         : c.enDescanso && log.length ? fila(T("Descansando"), dur(now - log[log.length - 1].s), "", T("desde las {h}", { h: hora(log[log.length - 1].s) }), false, "r")
