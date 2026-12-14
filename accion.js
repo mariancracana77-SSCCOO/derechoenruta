@@ -259,9 +259,12 @@
     return `<span class="ar-regleta ${x.queda < 0 ? "mal" : x.queda < H ? "pronto" : ""}" aria-hidden="true">${c}</span>`;
   }
   // Barra «jornada en marcha» encima del menú en todas las pantallas menos Inicio y Mis descansos (que ya la enseñan). Solo lee «ccoo-descansos».
+  // v414 (Lorena, 14/12/2026: «en el aviso de descanso, en todos, que no aparezca más»): la tarjeta naranja flotante «Descansa a las…» ya no sale en ninguna pantalla.
+  // NO se borra nada: para volver a verla, poner true. La información del descanso sigue en Inicio, Descansos y Registro.
+  const AVISO_DESCANSO_FLOTANTE = false;
   function pintaViva() {
     const a = $("ar-viva"); if (!a) return;
-    const x = descanso(), v = document.body.dataset.vista || "inicio", ver = !!x && v !== "inicio" && v !== "descansos" && v !== "carga"; // v413 (Lorena): en «Carga y descarga» el aviso naranja tapaba el contenido; en el resto de pantallas sigue
+    const x = descanso(), v = document.body.dataset.vista || "inicio", ver = AVISO_DESCANSO_FLOTANTE && !!x && v !== "inicio" && v !== "descansos" && v !== "carga"; // v413 (Lorena): en «Carga y descarga» el aviso naranja tapaba el contenido; en el resto de pantallas sigue
     a.hidden = !ver; document.body.classList.toggle("ar-con-viva", ver);
     if (!ver) return;
     const tarde = x.queda < 0;

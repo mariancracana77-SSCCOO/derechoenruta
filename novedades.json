@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 414,
+   "fecha": "2026-12-14",
+   "titulo": "Sin el aviso naranja de descanso flotando",
+   "cambios": [
+    {
+     "que": "El aviso naranja «Descansa a las…» ya no flota encima del contenido en ninguna pantalla. La información del descanso sigue en Inicio, Descansos y Registro.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 413,
    "fecha": "2026-12-14",
    "titulo": "Abrir aparcamientos en Google Maps y «Carga y descarga» sin aviso encima",

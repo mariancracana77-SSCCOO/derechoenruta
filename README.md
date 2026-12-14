@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 414
+
+La tarjeta naranja flotante de descanso (`#ar-viva`) ya no se muestra en ninguna pantalla (`AVISO_DESCANSO_FLOTANTE = false` en accion.js; poner `true` para volver a verla). No se borra nada: Inicio, Descansos y Registro siguen con su información de descanso.
+
 ## Versión 413
 
 Aparcar: botón «Abrir en Google Maps» (`mapsHref` en aparcar.js, enlace `google.com/maps/dir/?api=1&destination=lat,lon`) junto a «Llevarme aquí», en la lista y en «mis aparcamientos», con traducciones. «Carga y descarga»: el aviso naranja de descanso (`#ar-viva`) ya no sale en esa pantalla (`pintaViva` en accion.js). Sin cambios de datos ni de servidor.
