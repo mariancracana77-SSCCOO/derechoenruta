@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 422
+
+Registro, tiempos (petición del padre): cada fila `.rg-cf` lleva clase de tono `rg-t-c|r|o|d` (conducción azul, descanso verde, otros trabajos naranja, disponibilidad morado: los de `--act-*`); raya a la izquierda y nombre y cifra en el color, con variantes para modo oscuro; lo que se pasa sigue en rojo. Solo color: cálculos y textos igual.
+
 ## Versión 421
 
 PRUEBA (menú de abajo en iPhone, orden de Lorena): `#ar-nav` va dentro de `#ar-nav-ancla`, una capa fija de `100dvh` sin captar toques; el menú se pega a su borde de abajo (`position: absolute; bottom: 0`). En ordenador (≥ 900 px) la capa no hace nada (`display: contents`). Si no arregla el fallo, `git revert`.

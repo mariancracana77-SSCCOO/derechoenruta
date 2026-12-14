@@ -466,13 +466,13 @@
   // Cada fila: lo que llevas, el máximo y lo que queda (en rojo si te pasas). Lo dudoso sale marcado.
   const cuando = (t, now) => (inicioDia(t) === inicioDia(now) ? T("hoy") : inicioDia(t) === diaSiguiente(now) ? T("mañana") : dia(t)) + " " + T("a las") + " " + hora(t);
   function cifras(c, now, log = st.log, abierto = false) {
-    const fila = (n, v, max, extra, mal) => `<div class="rg-cf${mal ? " rg-mal" : ""}"><span>${esc(n)}</span><b>${esc(v)}${max ? ` <small>/ ${esc(max)}</small>` : ""}</b>${extra ? `<small class="rg-cf-x">${esc(extra)}</small>` : ""}</div>`;
+    const fila = (n, v, max, extra, mal, t) => `<div class="rg-cf${mal ? " rg-mal" : ""}${t ? " rg-t-" + t : ""}"><span>${esc(n)}</span><b>${esc(v)}${max ? ` <small>/ ${esc(max)}</small>` : ""}</b>${extra ? `<small class="rg-cf-x">${esc(extra)}</small>` : ""}</div>`;
     const queda = (q, v, max) => v > max ? T("te pasas {x}", { x: dur(v - max) }) : T("quedan {x}", { x: dur(Math.ceil(q / M) * M) }); // lo usado se redondea hacia abajo y lo que queda hacia arriba: siempre suman el límite
     const tope = c.tope / H + ":00";
     // Semana o quincena sin todos los días apuntados: lo que llevas es «desde que apuntas», sin «quedan» (no se sabe)
     const desdeQue = T("desde que apuntas ({d}): lo de antes no se sabe", { d: dia(c.primero) });
     const quedaSem = (v, max, completa) => completa || v > max ? queda(Math.max(0, max - v), v, max) : desdeQue;
-    let h = `<section class="rg-grupo"><h3>${ico("volante")}${esc(T("Conducción"))}</h3><div class="rg-filas">`
+    let h = `<section class="rg-grupo rg-t-c"><h3>${ico("volante")}${esc(T("Conducción"))}</h3><div class="rg-filas">`
       + fila(T("Seguida, desde la última pausa"), dur(c.cont), "4:30", queda(c.quedaSeguida, c.cont, 4.5 * H) + (c.parte15 ? " · " + T("ya hiciste 15 min de pausa: falta la de 30") : ""), c.cont > 4.5 * H)
       + fila(T("En la jornada"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope) + (c.ampliadas < 2 && c.jd <= 9 * H ? " · " + T("hasta 10 h si te quedan jornadas de 10 h") : ""), c.jd > c.tope)
       + fila(T("Esta semana (desde el lunes)"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H)
@@ -480,7 +480,7 @@
       + fila(T("Jornadas de 10 h esta semana"), !c.semCompleta && c.ampliadas < 2 ? T("Sin datos") : String(c.ampliadas), "2", c.ampliadas >= 2 ? T("ya no quedan: hoy, 9 h como mucho") : c.semCompleta ? T("quedan {n}", { n: 2 - c.ampliadas }) : desdeQue, c.ampliadas > 2)
       + `</div></section>`;
     const dd = c.diario;
-    h += `<section class="rg-grupo rg-gr"><h3>${ico("cama")}${esc(T("Descansos"))}</h3><div class="rg-filas">`;
+    h += `<section class="rg-grupo rg-gr rg-t-r"><h3>${ico("cama")}${esc(T("Descansos"))}</h3><div class="rg-filas">`;
     if (c.enDescanso) {
       const u = log[log.length - 1], d = now - u.s;
       const ya = d >= 45 * H ? "ya vale como descanso semanal normal" : d >= 24 * H ? "ya vale como descanso semanal reducido (24 h)" : d >= 11 * H ? "ya vale como descanso diario normal (11 h)"
@@ -511,19 +511,19 @@
       if (c.semanalProx) h += fila(T("Empieza el descanso semanal"), T("antes de {c}", { c: cuando(c.semanalProx.antes, now) }), "", T("seis periodos de 24 h desde el final del último"), now > c.semanalProx.antes);
     } else h += fila(T("Descanso semanal"), T("sin datos"), "", T("aún no hay ningún descanso de 24 h o más apuntado"));
     h += `</div></section><section class="rg-grupo rg-go"><h3>${ico("martillos")}${esc(T("Jornada"))}</h3><div class="rg-filas">`
-      + fila(T("Trabajo (conducción y otros trabajos)"), dur(c.jw), "", "")
-      + fila(T("Disponibilidad"), dur(c.jdisp), "", "")
+      + fila(T("Trabajo (conducción y otros trabajos)"), dur(c.jw), "", "", false, "o")
+      + fila(T("Disponibilidad"), dur(c.jdisp), "", "", false, "d")
       + `</div></section>`;
     // Lorena (3/12/2026, el padre: «demasiada información»): arriba solo lo que queda de conducción; lo demás, plegado
     const corto = `<div class="rg-filas rg-corto">`
-      + fila(T("Conducción seguida"), dur(c.cont), "4:30", queda(c.quedaSeguida, c.cont, 4.5 * H), c.cont > 4.5 * H)
-      + fila(T("Conducción de la jornada"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope), c.jd > c.tope)
-      + fila(T("Conducción esta semana"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H)
+      + fila(T("Conducción seguida"), dur(c.cont), "4:30", queda(c.quedaSeguida, c.cont, 4.5 * H), c.cont > 4.5 * H, "c")
+      + fila(T("Conducción de la jornada"), dur(c.jd), tope, queda(c.quedaDia, c.jd, c.tope), c.jd > c.tope, "c")
+      + fila(T("Conducción esta semana"), dur(c.wk), "56:00", quedaSem(c.wk, 56 * H, c.semCompleta), c.wk > 56 * H, "c")
       // Petición n.º 97 (el padre: «cálculos para todas las actividades»): también el descanso, sin abrir nada
       + (c.parado ? fila(T("Parado"), dur(now - log[log.length - 1].s), "", T("no cuenta como descanso"))
-        : c.enDescanso && log.length ? fila(T("Descansando"), dur(now - log[log.length - 1].s), "", T("desde las {h}", { h: hora(log[log.length - 1].s) }))
-        : log.length ? (c.diario.seguro ? fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(c.diario.normalAntes, now) }), "", T("para hacer 11 h"), now > (c.diario.reducidoAntes || c.diario.normalAntes))
-          : fila(T("Empieza el descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"))) : "")
+        : c.enDescanso && log.length ? fila(T("Descansando"), dur(now - log[log.length - 1].s), "", T("desde las {h}", { h: hora(log[log.length - 1].s) }), false, "r")
+        : log.length ? (c.diario.seguro ? fila(T("Empieza el descanso diario"), T("antes de {c}", { c: cuando(c.diario.normalAntes, now) }), "", T("para hacer 11 h"), now > (c.diario.reducidoAntes || c.diario.normalAntes), "r")
+          : fila(T("Empieza el descanso diario"), T("Sin datos"), "", T("Apunta tu último descanso diario (o corrige la hora)"), false, "r")) : "")
       + `</div>`;
     return corto + `<details class="rg-todo"${abierto ? " open" : ""}><summary>${esc(T("Ver todos los tiempos y descansos"))}</summary><div class="rg-todo-dentro">${h}</div></details>`;
   }

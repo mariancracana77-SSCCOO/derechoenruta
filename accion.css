@@ -3260,3 +3260,24 @@ html, body { overscroll-behavior-y: none; }
   .ar-nav-ancla { display: block; position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 25; pointer-events: none; }
   .ar-nav-ancla > .ar-nav { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: auto; }
 }
+
+/* v422 (el padre, vía Lorena, 14/12/2026: «cada cosa tiene su color… si no, leeré mucho»): en los tiempos del Registro cada dato lleva el color de su actividad
+   (el mismo que en el resto de la app): conducción azul, descanso verde, otros trabajos naranja, disponibilidad morado. Una raya a la izquierda y el nombre y la cifra
+   en el color; los nombres se mantienen (no depende solo del color). Solo color: cálculos y textos igual. */
+#v-registro .rg-t-c { --tono: #0e5fae; --tono-tx: #0b4a96; }
+#v-registro .rg-t-r { --tono: #17733f; --tono-tx: #115a30; }
+#v-registro .rg-t-o { --tono: #d98a00; --tono-tx: #8a5300; }
+#v-registro .rg-t-d { --tono: #6b3fa0; --tono-tx: #55308a; }
+:root[data-theme="dark"] #v-registro .rg-t-c { --tono: #5aa2f0; --tono-tx: #9cc8ff; }
+:root[data-theme="dark"] #v-registro .rg-t-r { --tono: #4cc17a; --tono-tx: #8be0ac; }
+:root[data-theme="dark"] #v-registro .rg-t-o { --tono: #ffb84d; --tono-tx: #ffcf85; }
+:root[data-theme="dark"] #v-registro .rg-t-d { --tono: #b08be0; --tono-tx: #d2baf5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #v-registro .rg-t-c { --tono: #5aa2f0; --tono-tx: #9cc8ff; }
+  :root:not([data-theme="light"]) #v-registro .rg-t-r { --tono: #4cc17a; --tono-tx: #8be0ac; }
+  :root:not([data-theme="light"]) #v-registro .rg-t-o { --tono: #ffb84d; --tono-tx: #ffcf85; }
+  :root:not([data-theme="light"]) #v-registro .rg-t-d { --tono: #b08be0; --tono-tx: #d2baf5; }
+}
+#v-registro .rg-cf:is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d):not(.rg-mal), #v-registro :is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d) .rg-cf:not(.rg-mal) { border-left: 6px solid var(--tono); padding-left: 12px; }
+#v-registro .rg-cf:is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d):not(.rg-mal) > span:first-child, #v-registro :is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d) .rg-cf:not(.rg-mal) > span:first-child { color: var(--tono-tx); font-weight: 700; }
+#v-registro .rg-cf:is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d):not(.rg-mal) > b, #v-registro :is(.rg-t-c, .rg-t-r, .rg-t-o, .rg-t-d) .rg-cf:not(.rg-mal) > b { color: var(--tono-tx); }
