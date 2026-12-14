@@ -3249,3 +3249,7 @@ body.ar .ar-reg-pant .ar-reg-tx .ar-reg-desde { font-size: 1rem !important; font
 body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite { font-size: 1rem !important; font-weight: 800 !important; color: #a53b00 !important; opacity: 1 !important; }
 body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite, body.ar .ar-reg-pant .ar-reg-tx .ar-reg-desde { overflow-wrap: normal !important; }
 @media (min-width: 360px) { body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite { white-space: nowrap; } }
+
+/* v420 (el padre, vía Lorena, 14/12/2026: «el menú de abajo, al tirar para abajo, se queda arriba»): sin el «rebote» de la página al tirar de ella,
+   que mueve lo fijo (el menú de abajo) mientras dura. «Tirar para actualizar» (tirar.js) sigue funcionando: no depende del rebote. */
+html, body { overscroll-behavior-y: none; }

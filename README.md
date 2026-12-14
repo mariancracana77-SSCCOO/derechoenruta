@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 420
+
+Menú de abajo (captura del padre: se quedaba a media pantalla al tirar de la página): `overscroll-behavior-y: none` en `html, body` (accion.css) para que el rebote de la página no lo mueva. Medida preventiva: el fallo no se pudo reproducir en Chromium (el menú es `position: fixed; bottom: 0` sin ancestros con transform). «Tirar para actualizar» (tirar.js) no depende del rebote.
+
 ## Versión 419
 
 Inicio y Registro: «Otros trabajos» se marca como activo cuando la actividad es Carga (`ca`) o Descarga (`de`) (solo la marca; la actividad guardada no cambia). Tarjeta de Inicio: «Desde las…» (`.ar-reg-desde`) y «Descansa a las…» (`.ar-reg-limite`) más grandes, en negrita y con color (azul y naranja oscuros sobre la tarjeta clara). No es el aviso flotante, que sigue quitado.
