@@ -2,6 +2,33 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 416,
+   "fecha": "2026-12-14",
+   "titulo": "Pequeños arreglos en móvil",
+   "cambios": [
+    {
+     "que": "«Carga y descarga»: al tocar un campo se esconde el menú de abajo y el campo sube por encima del teclado.",
+     "ver": "Carga y descarga"
+    },
+    {
+     "que": "En móviles muy pequeños (320 px) el círculo del € ya no tapa la «s» de «Descansos» ni roza el borde.",
+     "ver": "Inicio"
+    },
+    {
+     "que": "«Me he perdido» se lee bien en modo oscuro.",
+     "ver": "Inicio"
+    },
+    {
+     "que": "«Mapa sin internet»: «Girona – Barcelona» ya no se parte por la mitad de la palabra en móviles pequeños.",
+     "ver": "Ruta segura"
+    },
+    {
+     "que": "«Mis aparcamientos»: los botones «Llevarme aquí» y «Abrir en Google Maps» llevan su icono, como en la lista.",
+     "ver": "Aparcar"
+    }
+   ]
+  },
+  {
    "v": 415,
    "fecha": "2026-12-14",
    "titulo": "El camión de «Carga y descarga» se ve entero",

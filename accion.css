@@ -3214,3 +3214,31 @@ body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button { height: 100%; background: 
 
 /* v413: «Abrir en Google Maps» debajo de «Llevarme aquí» */
 body.ar .apc .apc-maps, .apc .apc-maps { margin-top: 8px; }
+
+/* ---------- v416: pequeños arreglos de la revisión en móvil (solo aspecto) ---------- */
+/* Menú de abajo en pantallas de 340 px o menos: el círculo € más pequeño y letras algo más justas, para que no tape la «s» de «Descansos» ni roce el borde */
+@media (max-width: 340px) {
+  body.ar .ar-nav { padding-left: 3px; padding-right: 3px; gap: 1px; }
+  body.ar .ar-nav-inc .icono, body.ar .ar-nav > a.ar-nav-inc.on .icono { width: 22px; height: 22px; padding: 11px; margin-top: -24px; }
+  body.ar .ar-nav > a > span:last-child { font-size: .6875rem; letter-spacing: -.01em; }
+}
+/* «Me he perdido» en modo oscuro (botón azul claro en la web sin instalar): letra e icono oscuros, para que se lea */
+@media (max-width: 439px) {
+  :root[data-theme="dark"].con-cab-app body.ar .ar-perdido { color: #0b1e3c; }
+  :root[data-theme="dark"].con-cab-app body.ar .ar-perdido .icono { color: #0b1e3c; }
+}
+@media (max-width: 439px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]).con-cab-app body.ar .ar-perdido { color: #0b1e3c; }
+  :root:not([data-theme="light"]).con-cab-app body.ar .ar-perdido .icono { color: #0b1e3c; }
+}
+/* «Mapa sin internet» en pantallas estrechas: el nombre no se parte por la mitad de la palabra y el botón va debajo */
+.mo-nom b { overflow-wrap: normal; word-break: normal; hyphens: none; }
+@media (max-width: 380px) {
+  .mo-lista li { grid-template-columns: 1fr; }
+  .mo-lista li .btn { width: 100%; }
+}
+/* «Carga y descarga»: mientras se escribe, el menú de abajo se esconde y hay espacio para subir el campo por encima del teclado */
+@media (max-width: 899px) {
+  body.cg-escribe .ar-nav { display: none; }
+  body.cg-escribe #v-carga { padding-bottom: 45vh; }
+}

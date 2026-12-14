@@ -1378,7 +1378,7 @@
         <div class="apc-mio-etq">${esc(MIO_TXT[m.propuesto] || MIO_TXT[""])}</div>
         ${m.plazas || m.vigilado || m.duchas || m.aseos ? `<div class="apc-extra">${[m.plazas ? m.plazas + " plazas camión" : "", m.vigilado ? "Vigilado" : "", m.duchas ? "Duchas" : "", m.aseos ? "Aseos" : ""].filter(Boolean).map(e => `<span>${esc(e)}</span>`).join("")}</div>` : ""}
         ${m.nota ? `<p class="apc-nota-c">${esc(m.nota)}</p>` : ""}
-        <div class="apc-mio-acc"><button type="button" class="btn sec" data-mio-ver="${esc(m.id)}">${icono("lugar", "p")}Ver en el mapa</button>${llevarHref(m) ? `<a class="btn sec apc-llevar" href="${esc(llevarHref(m))}">Llevarme aquí</a>` : ""}${mapsHref(m) ? `<a class="btn sec apc-llevar apc-maps" href="${esc(mapsHref(m))}" target="_blank" rel="noopener">Abrir en Google Maps</a>` : ""}</div>
+        <div class="apc-mio-acc"><button type="button" class="btn sec" data-mio-ver="${esc(m.id)}">${icono("lugar", "p")}Ver en el mapa</button>${llevarHref(m) ? `<a class="btn sec apc-llevar" href="${esc(llevarHref(m))}">${icono("lugar", "p")}Llevarme aquí</a>` : ""}${mapsHref(m) ? `<a class="btn sec apc-llevar apc-maps" href="${esc(mapsHref(m))}" target="_blank" rel="noopener">${icono("lugar", "p")}Abrir en Google Maps</a>` : ""}</div>
         ${accionesMio(m.id)}</li>`).join("")}</ul>`
       : `<p class="apc-nota">Todavía no has añadido ninguno. Abre el mapa y toca «Añadir aparcamiento».</p>`;
     // v151: vacío → cuadro arriba para recuperar lo de la app antigua; dentro de «Mis aparcamientos», siempre (y «Guardar mi copia ahora» si hay)

@@ -404,6 +404,10 @@
   $("cg-vistas").addEventListener("click", (e) => { const b = e.target.closest("[data-vista]"); if (b) ponVista(b.dataset.vista); });
   // v415: volver a ver el camión entero (encuadre de salida) si se ha movido o acercado de más con los dedos
   $("cg-3d-centra")?.addEventListener("click", () => { if (motor) motor.vista(VISTA === "arriba" ? "3d" : VISTA); });
+  // v416 (el padre: «el teclado tapa campos y avisos»): al tocar un campo se esconde el menú de abajo y el campo sube a la mitad de la pantalla, por encima del teclado
+  const esCampo = (el) => !!el && el.matches && el.matches("input, select, textarea");
+  vista.addEventListener("focusin", (e) => { if (!esCampo(e.target)) return; document.body.classList.add("cg-escribe"); setTimeout(() => { try { e.target.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {} }, 350); });
+  vista.addEventListener("focusout", () => setTimeout(() => { if (!esCampo(document.activeElement)) document.body.classList.remove("cg-escribe"); }, 200));
   // Modo claro/oscuro: repintar el 3D con el fondo que toca
   const cambiaTema = () => { if (motor && VISTA !== "arriba") calc(); };
   new MutationObserver(cambiaTema).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
