@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 425,
+   "fecha": "2026-12-14",
+   "titulo": "Sin velocidad ni distancia calculada",
+   "cambios": [
+    {
+     "que": "En la ruta del día no salen la velocidad ni la distancia calculada. Vuelven «Corregir la distancia del día» y los tramos. Lo que escribes a mano no cambia.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 424,
    "fecha": "2026-12-14",
    "titulo": "Tiempos del Registro con menos color",

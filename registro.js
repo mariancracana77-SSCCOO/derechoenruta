@@ -284,7 +284,10 @@
   // Países con su símbolo del tacógrafo (el conductor apunta dónde empieza y acaba la jornada y a qué país entra)
   const PAISES = { E: "España", AND: "Andorra", F: "Francia", P: "Portugal", I: "Italia", D: "Alemania", B: "Bélgica", NL: "Países Bajos", L: "Luxemburgo", CH: "Suiza", A: "Austria", UK: "Reino Unido", IRL: "Irlanda", MC: "Mónaco", PL: "Polonia", CZ: "Chequia", SK: "Eslovaquia", H: "Hungría", SLO: "Eslovenia", HR: "Croacia", RO: "Rumanía", BG: "Bulgaria", DK: "Dinamarca", S: "Suecia", FIN: "Finlandia", N: "Noruega", GR: "Grecia", MA: "Marruecos" };
   const QUE_LUGAR = { inicio: "Inicio de jornada", fin: "Fin de jornada", sale: "Sale (conducción)", para: "Parada", tres: "3 h de conducción acumulada", frontera: "Cruce de frontera" };
-  window.RegistroCuentas = { K, TIPO, NOMBRE_DESCANSO, calcula, avisos, tramo, tramos, corrige, dur, hora, lunes, inicioDia, diaSiguiente, diaAnterior, km, trozosRuta, distancias, lugares, lugarTxt, PAISES, huecosConduciendo, QUE_LUGAR, HUECO, KEY: "ccoo-registro", KEY_KM: "ccoo-registro-km" };
+  // v425 (Lorena: «lo calculado y km/h»): no se enseña la distancia CALCULADA ni ninguna velocidad (km/h). Lo que escribe el conductor a mano (distancia
+  // «modificada a mano», km de Ganancias/incentivos) no se toca. Para volver a verlos, poner true.
+  const MOSTRAR_KM_CALCULADO = false, MOSTRAR_VELOCIDAD = false;
+  window.RegistroCuentas = { K, TIPO, NOMBRE_DESCANSO, calcula, avisos, tramo, tramos, corrige, dur, hora, lunes, inicioDia, diaSiguiente, diaAnterior, km, trozosRuta, distancias, lugares, lugarTxt, PAISES, huecosConduciendo, QUE_LUGAR, HUECO, KEY: "ccoo-registro", KEY_KM: "ccoo-registro-km", MOSTRAR_KM_CALCULADO, MOSTRAR_VELOCIDAD };
 
   const $ = (i) => document.getElementById(i);
   if (!$("v-registro")) return;
@@ -869,7 +872,6 @@
   const fvel = (v) => v == null ? "–" : Math.round(v) + " km/h";
   // v423 (padre, vía Lorena): «los km están mal, no paso de 90; mejor quítalo». Interruptor: false = no se enseñan los km ni la velocidad
   // del día (pantalla ni PDF); el cálculo y lo guardado siguen igual. Para volver a verlos, ponerlo en true.
-  const MOSTRAR_KM_Y_VELOCIDAD = false;
   const marcaKm = (x) => x.mano ? T("modificado a mano (calculado: {km} km)", { km: fkm(x.kmCalc) }) : T("calculado");
   let diaRuta = null;
   function rutaDia(a, b) {
@@ -884,12 +886,12 @@
       if (!p.length) h = ""; // sin ruta no se dice nada: la ruta es un extra (Lorena)
       else {
         const r = distancias(p, a, leeKm(), st.log, now);
-        if (MOSTRAR_KM_Y_VELOCIDAD) h = `<h3 class="rg-h3">${ico("mapa")}${esc(T("Ruta"))}</h3>`
-          + `<p><b>${esc(T("Distancia: {km} km", { km: fkm(r.km) }))}</b> <span class="${r.mano ? "rg-dudoso" : "rg-calc"}">${esc(marcaKm(r))}</span>${r.huecos.length ? ` · <span class="rg-dudoso">${esc(huecosTxt(r.huecos.length))}</span>` : ""}</p>`
-          + `<p>${esc(T("Velocidad media: {m} · máxima: {x}", { m: fvel(r.media), x: fvel(r.vmax) }))} <span class="rg-calc">${esc(T("calculado"))}</span></p>`
-          + (r.descartados ? `<p class="zc-pista">${esc(T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }))}</p>` : "")
+        h = `<h3 class="rg-h3">${ico("mapa")}${esc(T("Ruta"))}</h3>`
+          + (MOSTRAR_KM_CALCULADO || r.mano ? `<p><b>${esc(T("Distancia: {km} km", { km: fkm(r.km) }))}</b> <span class="${r.mano ? "rg-dudoso" : "rg-calc"}">${esc(marcaKm(r))}</span>${r.huecos.length ? ` · <span class="rg-dudoso">${esc(huecosTxt(r.huecos.length))}</span>` : ""}</p>` : r.huecos.length ? `<p><span class="rg-dudoso">${esc(huecosTxt(r.huecos.length))}</span></p>` : "")
+          + (MOSTRAR_VELOCIDAD ? `<p>${esc(T("Velocidad media: {m} · máxima: {x}", { m: fvel(r.media), x: fvel(r.vmax) }))} <span class="rg-calc">${esc(T("calculado"))}</span></p>` : "")
+          + (MOSTRAR_KM_CALCULADO && r.descartados ? `<p class="zc-pista">${esc(T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }))}</p>` : "")
           + `<div class="rg-km-bot"><button type="button" class="btn zc-btn" data-km="d" data-km-id="${a}" data-km-val="${fkm(r.km)}">${esc(T("Corregir la distancia del día"))}</button>${r.mano ? `<button type="button" class="btn zc-btn" data-km-quita="d" data-km-id="${a}">${esc(T("Volver al calculado"))}</button>` : ""}</div>`
-          + `<details class="rg-tramos"${abierto ? " open" : ""}><summary>${esc(T("Tramos con ubicación ({n})", { n: r.trozos.filter(t => t.puntos > 1 || t.mano).length }))}</summary><ul class="rg-dlista">${r.trozos.filter(t => t.puntos > 1 || t.mano).map(t => `<li><b>${esc(hora(t.s))} – ${esc(hora(t.e))} · ${esc(fkm(t.km))} km</b><span>${esc(T("media {m} · máxima {x}", { m: fvel(t.media), x: fvel(t.vmax) }))} · <span class="${t.mano ? "rg-dudoso" : "rg-calc"}">${esc(marcaKm(t))}</span></span><span class="rg-km-bot"><button type="button" class="btn zc-btn" data-km="t" data-km-id="${t.s}" data-km-val="${fkm(t.km)}">${esc(T("Corregir"))}</button>${t.mano ? `<button type="button" class="btn zc-btn" data-km-quita="t" data-km-id="${t.s}">${esc(T("Volver al calculado"))}</button>` : ""}</span></li>`).join("")}</ul></details>`
+          + `<details class="rg-tramos"${abierto ? " open" : ""}><summary>${esc(T("Tramos con ubicación ({n})", { n: r.trozos.filter(t => t.puntos > 1 || t.mano).length }))}</summary><ul class="rg-dlista">${r.trozos.filter(t => t.puntos > 1 || t.mano).map(t => `<li><b>${esc(hora(t.s))} – ${esc(hora(t.e))} · ${esc(fkm(t.km))} km</b><span>${MOSTRAR_VELOCIDAD ? esc(T("media {m} · máxima {x}", { m: fvel(t.media), x: fvel(t.vmax) })) + " · " : ""}<span class="${t.mano ? "rg-dudoso" : "rg-calc"}">${esc(marcaKm(t))}</span></span><span class="rg-km-bot"><button type="button" class="btn zc-btn" data-km="t" data-km-id="${t.s}" data-km-val="${fkm(t.km)}">${esc(T("Corregir"))}</button>${t.mano ? `<button type="button" class="btn zc-btn" data-km-quita="t" data-km-id="${t.s}">${esc(T("Volver al calculado"))}</button>` : ""}</span></li>`).join("")}</ul></details>`
           + `<form class="rg-km-form" id="rg-km-form" hidden><label for="rg-km-in" id="rg-km-lab"></label><input id="rg-km-in" inputmode="decimal" autocomplete="off"><button type="submit" class="btn zc-btn">${esc(T("Guardar"))}</button><button type="button" class="btn zc-btn" id="rg-km-no">${esc(T("Cancelar"))}</button><p class="zc-error" id="rg-km-msg" role="alert"></p></form>`;
       }
       if (lu.length) h += `<h3 class="rg-h3">${esc(T("Lugares"))}</h3><ul class="rg-dlista rg-lugares">${lu.map(x => `<li class="rg-l-${x.que}"><b>${esc(hora(x.t))} · ${esc(lugarTxt(x, T))}</b><span>${x.p ? esc(coord(x.p)) + (x.p.ac > 50 ? ` · <span class="rg-dudoso">${esc(T("ubicación imprecisa"))}</span>` : "") : `<span class="rg-dudoso">${esc(T("sin ubicación"))}</span>`}</span></li>`).join("")}</ul>`;
@@ -1087,10 +1089,10 @@
     par([TIPO.c, dur(tt.tot.c), AZUL], [TIPO.o, dur(tt.tot.o), NARANJA]);
     par([TIPO.d, dur(tt.tot.d), MORADO], [TIPO.r, dur(tt.tot.r), VERDE]);
     const corr = leeKm();
-    if (MOSTRAR_KM_Y_VELOCIDAD && puntos.length) {
+    if (puntos.length) {
       let kmT = 0, mano = false; for (let d0 = inicioDia(a); d0 < b; d0 = diaSiguiente(d0)) { const pd = puntos.filter(q => q.t >= Math.max(a, d0) && q.t < Math.min(b, diaSiguiente(d0))), entero = a <= d0 && b >= diaSiguiente(d0); if (pd.length) { const r = distancias(pd, entero ? d0 : null, entero ? corr : {}); kmT += r.km; mano = mano || r.mano || r.manoTrozos; } }
       const r = distancias(puntos, null, {}, st.log, now);
-      L.push([T("Ruta: {km} km ({m}), {n} puntos{h}. Velocidad media {v}, máxima {x} (calculado).", { km: fkm(kmT), m: mano ? T("con distancias modificadas a mano") : T("calculado"), n: puntos.length, h: r.huecos.length ? ", " + huecosTxt(r.huecos.length) : "", v: fvel(r.media), x: fvel(r.vmax) }), 10, true, 0, ASFALTO]);
+      if (MOSTRAR_KM_CALCULADO && MOSTRAR_VELOCIDAD) L.push([T("Ruta: {km} km ({m}), {n} puntos{h}. Velocidad media {v}, máxima {x} (calculado).", { km: fkm(kmT), m: mano ? T("con distancias modificadas a mano") : T("calculado"), n: puntos.length, h: r.huecos.length ? ", " + huecosTxt(r.huecos.length) : "", v: fvel(r.media), x: fvel(r.vmax) }), 10, true, 0, ASFALTO]);
     }
     L.push(["", 8]);
     // v347 (Lorena: «que se entiendan bien los PDF»): arriba, una tabla con UNA FILA POR DÍA (inicio y fin de la jornada, los cuatro tiempos y los países);
@@ -1154,11 +1156,10 @@
       }
       if (p.length) {
         const entero = d.a === d0 && d.b === d1, r = distancias(p, entero ? d0 : null, entero ? corr : {}, st.log, now);
-        if (MOSTRAR_KM_Y_VELOCIDAD) {
-          L.push([T("Distancia: {km} km ({m}) · velocidad media {v} · máxima {x} (calculado)", { km: fkm(r.km), m: marcaKm(r), v: fvel(r.media), x: fvel(r.vmax) }), 8, true, 8, r.mano ? NARANJA : ASFALTO]);
-          r.trozos.filter(t => t.puntos > 1 || t.mano).forEach(t => L.push([T("Tramo {a}–{b}: {km} km ({m}) · media {v} · máxima {x}", { a: hora(t.s), b: hora(t.e), km: fkm(t.km), m: marcaKm(t), v: fvel(t.media), x: fvel(t.vmax) }), 8, false, 16, t.mano ? NARANJA : GRIS]));
-          if (r.descartados) L.push([T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }), 8, false, 8, GRIS]);
-        }
+        if (MOSTRAR_KM_CALCULADO && MOSTRAR_VELOCIDAD) L.push([T("Distancia: {km} km ({m}) · velocidad media {v} · máxima {x} (calculado)", { km: fkm(r.km), m: marcaKm(r), v: fvel(r.media), x: fvel(r.vmax) }), 8, true, 8, r.mano ? NARANJA : ASFALTO]);
+        else if (MOSTRAR_KM_CALCULADO || r.mano) L.push([T("Distancia: {km} km", { km: fkm(r.km) }) + " (" + marcaKm(r) + ")", 8, true, 8, r.mano ? NARANJA : ASFALTO]);
+        r.trozos.filter(t => t.puntos > 1 || t.mano).forEach(t => L.push([MOSTRAR_VELOCIDAD ? T("Tramo {a}–{b}: {km} km ({m}) · media {v} · máxima {x}", { a: hora(t.s), b: hora(t.e), km: fkm(t.km), m: marcaKm(t), v: fvel(t.media), x: fvel(t.vmax) }) : hora(t.s) + "–" + hora(t.e) + ": " + fkm(t.km) + " km (" + marcaKm(t) + ")", 8, false, 16, t.mano ? NARANJA : GRIS]));
+        if (MOSTRAR_KM_CALCULADO && r.descartados) L.push([T("{n} puntos imprecisos o con saltos no se han contado.", { n: r.descartados }), 8, false, 8, GRIS]);
         if (r.huecos.length) L.push([T("Huecos sin datos de ubicación (pantalla apagada, sin señal o la web cerrada): ") + r.huecos.map(g => hora(g.s) + "–" + hora(g.e)).join(", "), 8, false, 8, NARANJA]);
         if (p.length > 1) {
           const clave = d.a + "-" + d.b, fondo = fondos && fondos[clave], alto = altoMapa(p); if (pide) pide.push({ clave, p, alto });
