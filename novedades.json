@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 415,
+   "fecha": "2026-12-14",
+   "titulo": "El camión de «Carga y descarga» se ve entero",
+   "cambios": [
+    {
+     "que": "En las vistas «De lado» y «En 3D» el camión se encuadra solo para que se vea entero en cualquier móvil, con pocos o muchos palets (antes con 46 m o 58 m de carga se salía de la pantalla).",
+     "ver": "Carga y descarga"
+    },
+    {
+     "que": "Nuevo botón «Ver el camión entero» en la vista 3D para volver al encuadre si lo has movido o acercado de más.",
+     "ver": "Carga y descarga"
+    }
+   ]
+  },
+  {
    "v": 414,
    "fecha": "2026-12-14",
    "titulo": "Sin el aviso naranja de descanso flotando",

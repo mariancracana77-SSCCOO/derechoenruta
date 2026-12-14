@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 415
+
+«Carga y descarga» (carga-3d.js): después de colocar la cámara se comprueba con la caja REAL del camión y la carga (`encaja()`) que cabe entero en pantalla y se aleja o acerca hasta que quepa; el tope de alejamiento de los controles (`maxDistance`) y el plano lejano de la cámara (`far`) ahora crecen con el largo (con 46 m o más la cámara se quedaba dentro y cortaba el camión). Botón nuevo «Ver el camión entero» (`#cg-3d-centra`). Medidas, cálculos y datos guardados sin tocar.
+
 ## Versión 414
 
 La tarjeta naranja flotante de descanso (`#ar-viva`) ya no se muestra en ninguna pantalla (`AVISO_DESCANSO_FLOTANTE = false` en accion.js; poner `true` para volver a verla). No se borra nada: Inicio, Descansos y Registro siguen con su información de descanso.

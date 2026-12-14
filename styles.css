@@ -2935,6 +2935,8 @@ input.zc-busca { width: 100%; margin: 0 0 4px; }
 .cg-3d-pista { position: absolute; left: 8px; right: 8px; top: 6px; margin: 0; padding: 4px 8px; border-radius: 8px; background: var(--tarjeta); color: var(--suave); font-size: .8rem; line-height: 1.25; opacity: .92; pointer-events: none; }
 .cg-sin3d { margin: 6px 0 0; }
 .cg-3d.tocado .cg-3d-pista { display: none; }
+/* v415: «Ver el camión entero» vuelve al encuadre de salida si se ha movido o acercado de más */
+.cg-3d-centra { position: absolute; right: 8px; bottom: 8px; z-index: 3; min-height: 44px; padding: 0 14px; border: 2px solid var(--tinta); border-radius: 10px; background: var(--tarjeta); color: var(--tinta); font: 700 .95rem/1.1 inherit; cursor: pointer; }
 .cg-remolque .cg-hueco { stroke: var(--cg-hueco); }
 .cg-remolque .cg-sobra { fill: var(--rojo); opacity: .28; }
 .cg-remolque .cg-linea { stroke: var(--rojo); }

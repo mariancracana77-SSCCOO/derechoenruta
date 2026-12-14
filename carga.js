@@ -402,6 +402,8 @@
     if (en3d) { if (motor) { motor.tamano(); motor.vista(v); } else arranca3d(); }
   }
   $("cg-vistas").addEventListener("click", (e) => { const b = e.target.closest("[data-vista]"); if (b) ponVista(b.dataset.vista); });
+  // v415: volver a ver el camión entero (encuadre de salida) si se ha movido o acercado de más con los dedos
+  $("cg-3d-centra")?.addEventListener("click", () => { if (motor) motor.vista(VISTA === "arriba" ? "3d" : VISTA); });
   // Modo claro/oscuro: repintar el 3D con el fondo que toca
   const cambiaTema = () => { if (motor && VISTA !== "arriba") calc(); };
   new MutationObserver(cambiaTema).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });

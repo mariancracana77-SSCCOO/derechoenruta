@@ -1391,4 +1391,5 @@ window.SR_MAS = {
   "Con detalles": "Sa detaljima",
   "Resumen de la semana": "Rezime nedelje",
   "Abrir en Google Maps": "Otvori u Google Maps",
+  "Ver el camión entero": "Prikaži ceo kamion",
 };

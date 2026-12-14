@@ -1090,4 +1090,5 @@ window.RO_MAS = {
   "Con detalles": "Cu detalii",
   "Resumen de la semana": "Rezumatul săptămânii",
   "Abrir en Google Maps": "Deschide în Google Maps",
+  "Ver el camión entero": "Vezi camionul întreg",
 };

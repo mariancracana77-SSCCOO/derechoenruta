@@ -264,9 +264,37 @@ export function crea(caja) {
       const dir = new THREE.Vector3(-0.5, 0.58, 0.82).normalize();
       camara.position.copy(centro).addScaledVector(dir, dist);
     }
-    controles.target.copy(centro); controles.update();
+    const mira = encaja(largo) || centro;
+    // con muchos palets (46 m, 58 m…) la cámara tiene que poder alejarse más de 60 m: antes el tope la dejaba dentro y el camión salía cortado
+    { const d = camara.position.distanceTo(mira); controles.maxDistance = Math.max(60, d * 1.6); camara.far = Math.max(200, d * 4); camara.updateProjectionMatrix(); }
+    controles.target.copy(mira); controles.update();
     camara.userData.puesta = true;
     dibuja();
+  }
+  // v415 (el padre: «el camión sale cortado y ampliado»): después de colocar la cámara se COMPRUEBA que el camión entero cabe en pantalla
+  // (se proyectan las 8 esquinas de su caja) y se aleja o acerca hasta que quepa con un margen, sea cual sea la forma de la pantalla.
+  function encaja(largo) {
+    try {
+      // Caja REAL de lo que hay dibujado (tractora, remolque y carga, también lo que sobra): así nunca queda nada fuera
+      const caja3 = new THREE.Box3(); caja3.setFromObject(camion); caja3.union(new THREE.Box3().setFromObject(carga));
+      let c = centro, hx = largo / 2 + 0.2, hy = 2.2, hz = 1.7, esq = [];
+      if (!caja3.isEmpty() && isFinite(caja3.min.x) && isFinite(caja3.max.x)) {
+        c = caja3.getCenter(new THREE.Vector3()); const t = caja3.getSize(new THREE.Vector3());
+        hx = t.x / 2 + 0.2; hy = t.y / 2 + 0.1; hz = t.z / 2 + 0.2;
+      }
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) esq.push(new THREE.Vector3(c.x + sx * hx, c.y + sy * hy, c.z + sz * hz));
+      // la cámara mira al centro real y se desplaza igual que el centro de antes
+      camara.position.add(c.clone().sub(centro));
+      for (let i = 0; i < 8; i++) {
+        camara.lookAt(c); camara.updateMatrixWorld(true); camara.updateProjectionMatrix();
+        let m = 0; for (const p of esq) { const q = p.clone().project(camara); m = Math.max(m, Math.abs(q.x), Math.abs(q.y)); }
+        if (!(m > 0)) return c;
+        if (m <= 0.94 && m >= 0.74) return c;
+        const k = Math.min(2.2, Math.max(0.55, m / 0.86));
+        const desde = camara.position.clone().sub(c); camara.position.copy(c).addScaledVector(desde, k);
+      }
+      return c;
+    } catch (e) { return centro; /* si algo falla se queda con el encuadre de antes */ }
   }
   function dibuja() { renderer.render(escena, camara); }
   function tamano() {

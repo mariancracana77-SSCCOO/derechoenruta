@@ -1391,4 +1391,5 @@ window.PT_MAS = {
   "Con detalles": "Com detalhes",
   "Resumen de la semana": "Resumo da semana",
   "Abrir en Google Maps": "Abrir no Google Maps",
+  "Ver el camión entero": "Ver o camião inteiro",
 };

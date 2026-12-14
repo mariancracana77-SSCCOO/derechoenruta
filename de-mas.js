@@ -1391,4 +1391,5 @@ window.DE_MAS = {
   "Con detalles": "Mit Details",
   "Resumen de la semana": "Wochenübersicht",
   "Abrir en Google Maps": "In Google Maps öffnen",
+  "Ver el camión entero": "Ganzen LKW anzeigen",
 };

@@ -1394,4 +1394,5 @@ window.EN_MAS = {
   "Con detalles": "With details",
   "Resumen de la semana": "Week summary",
   "Abrir en Google Maps": "Open in Google Maps",
+  "Ver el camión entero": "See the whole truck",
 };
