@@ -1392,4 +1392,7 @@ window.DE_MAS = {
   "Resumen de la semana": "Wochenübersicht",
   "Abrir en Google Maps": "In Google Maps öffnen",
   "Ver el camión entero": "Ganzen LKW anzeigen",
+  "{r} va sin apilar: dos palets no caben de alto.": "{r} wird ohne Stapeln gerechnet: zwei Paletten passen nicht in die Höhe.",
+  "Se cuenta sin apilar.": "Ohne Stapeln gerechnet.",
+  "¿Querías decir {c} cm? Aquí el alto va en centímetros (escribiste {h}).": "Meinst du {c} cm? Die Höhe hier ist in Zentimetern (du hast {h} eingegeben).",
 };

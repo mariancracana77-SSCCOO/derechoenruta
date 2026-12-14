@@ -69,5 +69,19 @@ igual("si el sitio ya no está, el palet se coloca solo y se avisa", [sin.mano, 
 const muchos = C.calcula([r("med", 1), r("eu", 2, { s: true })], L, 248, true, 270, [{ r: 0, x: 0, y: 0, e: false }, { r: 0, x: 0, y: 0, e: false }, { r: 0, x: 0, y: 0, e: false }]);
 igual("nunca se ponen a mano más palets de los que tiene la recogida", todos(muchos), 3);
 igual("de una recogida quitada (n.º que no existe) no se pone nada", todos(C.calcula([r("eu", 2)], L, 248, true, 270, [{ r: 5, x: 0, y: 0, e: false }])), 2);
+// v418 (Lorena, 14/12/2026): el apilado solo cuenta si dos palets caben de alto; los casos que ya salían bien no cambian
+igual("33 europalets: 13,20 m (igual que antes)", C.calcula([r("eu", 33)], L, W, true, 270).usado, 1320);
+igual("26 industriales: 13,00 m (igual que antes)", C.calcula([r("ind", 26)], L, W, true, 270).usado, 1300);
+igual("35 europalets: 14,00 m, sobran 0,40 (igual que antes)", C.calcula([r("eu", 35)], L, W, true, 270).usado, 1400);
+igual("10 industriales sin apilar: 5,00 m", C.calcula([r("ind", 10)], L, W, true, 270).usado, 500);
+igual("10 industriales apilados de 1,20 m (2,40 m): 3,00 m, apilados", C.calcula([r("ind", 10, { s: true, h: 120 })], L, W, true, 270).usado, 300);
+const a160 = C.calcula([r("ind", 10, { s: true, h: 160 })], L, W, true, 270);
+igual("10 industriales «apilados» de 1,60 m (3,20 m > 2,70): se cuentan sueltos = 5,00 m", [a160.usado, a160.suelto], [500, [0]]);
+igual("115 industriales «apilados» de 1,60 m: 58,00 m (no 29,00)", C.calcula([r("ind", 115, { s: true, h: 160 })], L, W, true, 270).usado, 5800);
+igual("apilados sin alto apuntado: se cuentan apilados como antes (3,00 m)", C.calcula([r("ind", 10, { s: true })], L, W, true, 270).usado, 300);
+igual("apilados de 1,35 m (2,70 m justo): caben", C.calcula([r("ind", 10, { s: true, h: 135 })], L, W, true, 270).usado, 300);
+igual("apilados de 1,36 m (2,72 m): no caben, 5,00 m", C.calcula([r("ind", 10, { s: true, h: 136 })], L, W, true, 270).usado, 500);
+igual("con el remolque de 3,00 m (mega) 1,40 m apilados sí caben", C.calcula([r("ind", 10, { s: true, h: 140 })], L, W, true, 300).usado, 300);
+igual("«1,6» escrito en el alto (se lee como 1,6 cm): no se cambia el cálculo, se avisa en pantalla", C.calcula([r("ind", 10, { s: true, h: 1.6 })], L, W, true, 270).usado, 300);
 console.log(mal ? `\n${mal} mal` : "\nTodo bien");
 process.exit(mal ? 1 : 0);

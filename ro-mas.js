@@ -1091,4 +1091,7 @@ window.RO_MAS = {
   "Resumen de la semana": "Rezumatul săptămânii",
   "Abrir en Google Maps": "Deschide în Google Maps",
   "Ver el camión entero": "Vezi camionul întreg",
+  "{r} va sin apilar: dos palets no caben de alto.": "{r} este calculat fără stivuire: două paleți nu încap pe înălțime.",
+  "Se cuenta sin apilar.": "Se numără fără stivuire.",
+  "¿Querías decir {c} cm? Aquí el alto va en centímetros (escribiste {h}).": "Ai vrut să spui {c} cm? Aici înălțimea este în centimetri (ai scris {h}).",
 };

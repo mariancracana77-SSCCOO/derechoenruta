@@ -4321,3 +4321,11 @@ body.pr-visor-abierto { overflow: hidden; }
 .gan-desp-p.gan-micalx { max-height: none; }
 .gan-micalx-cab b { font-size: .95rem; }
 .gan-sem-tira .gan-desp-b { padding: 0 6px; font-size: .86rem; }
+
+/* v418: leyenda de las etiquetas del dibujo, frase de «va sin apilar» y aviso del alto escrito en metros */
+.cg-leyenda { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; font-size: .85rem; color: var(--suave); }
+.cg-leyenda[hidden] { display: none; }
+.cg-leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.cg-suelto { display: block; margin-top: 3px; font-size: .9rem; font-weight: 700; color: var(--rojo); }
+.cg-hp { display: block; margin-top: 4px; font-size: .9rem; font-weight: 700; color: var(--rojo); }
+.cg-hp[hidden] { display: none; }

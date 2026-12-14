@@ -126,12 +126,16 @@
   function calcula(recs, Lc, Wc, fill, altoC, mano) {
     const rows = [], res = { rows, lineas: [], bad: [], sinMedida: [], kg: 0, tot: 0, mano: 0, manoMal: 0 };
     const techo = altoC || 270, cuenta = recs.map(() => 0), validos = [];
+    // v418 (Lorena, 14/12/2026): «apilados en 2 alturas» solo cuenta si dos palets caben de alto (2 × alto ≤ alto por dentro). Si no caben, esa
+    // recogida se cuenta SIN apilar (res.suelto) y la pantalla lo dice. Sin alto apuntado (0) se sigue contando como antes.
+    const apilaOk = (r) => !!r.s && !(r.h > 0 && 2 * r.h > techo);
+    res.suelto = recs.map((r, i) => (r.s && !apilaOk(r) && cant(r) > 0) ? i : -1).filter(i => i >= 0);
     (mano || []).forEach(m => { const r = recs[m.r]; if (r && cuenta[m.r] < cant(r)) { cuenta[m.r]++; validos.push(m); } });
     recs.forEach((r, i) => {
       const q = cant(r), d = dims(r), before = used(rows);
       if (!q) return;
       if (!(d[0] > 0 && d[1] > 0)) { res.sinMedida.push(i); return; }
-      if (!orients(d, Wc).length || !place(rows, { d, st: r.s, rec: i + 1, q: q - cuenta[i], h: r.h > 0 ? r.h : 0, alto: techo }, Wc, fill)) { res.bad.push(i); return; }
+      if (!orients(d, Wc).length || !place(rows, { d, st: apilaOk(r), rec: i + 1, q: q - cuenta[i], h: r.h > 0 ? r.h : 0, alto: techo }, Wc, fill)) { res.bad.push(i); return; }
       res.kg += kgRec(r, q); res.tot += q;
       res.lineas.push({ i, q, d, nuevo: used(rows) - before });
     });
@@ -140,9 +144,9 @@
       const r = recs[m.r], d = dims(r), ha = r.h > 0 ? r.h : 0;
       if (res.bad.includes(m.r) || res.sinMedida.includes(m.r)) return;
       const s = sitios(rows).find(s => s.tipo === (m.e ? "encima" : "hueco") && m.x >= s.x && m.x < s.x + s.w && m.y >= s.y && m.y < s.y + s.h && !noCabe(s, d, ha, techo));
-      if (s) { ponMano(s, d, m.r + 1, !!r.s, ha); res.mano++; } else { vuelta[m.r]++; res.manoMal++; }
+      if (s) { ponMano(s, d, m.r + 1, apilaOk(r), ha); res.mano++; } else { vuelta[m.r]++; res.manoMal++; }
     });
-    vuelta.forEach((n, i) => { if (n) { const r = recs[i]; place(rows, { d: dims(r), st: r.s, rec: i + 1, q: n, h: r.h > 0 ? r.h : 0, alto: techo }, Wc, fill); } });
+    vuelta.forEach((n, i) => { if (n) { const r = recs[i]; place(rows, { d: dims(r), st: apilaOk(r), rec: i + 1, q: n, h: r.h > 0 ? r.h : 0, alto: techo }, Wc, fill); } });
     // v185: redondeado a la milésima de cm (las sumas de decimales daban 1360,0000001 y «No cabe» sin pasar)
     res.usado = Math.round(used(rows) * 1000) / 1000;
     return res;
@@ -205,7 +209,7 @@
       if (r.t === "cu") h += `<div class="zc-dos"><div><label for="${id}-l">${esc(T("Largo (cm)"))}</label><input id="${id}-l" type="number" inputmode="decimal" min="0" data-i="${i}" data-f="l" value="${esc(r.l)}"></div><div><label for="${id}-a">${esc(T("Ancho (cm)"))}</label><input id="${id}-a" type="number" inputmode="decimal" min="0" data-i="${i}" data-f="a" value="${esc(r.a)}"></div></div>`;
       h += `</div>`;
       h += `<div class="zc-dos"><div class="cg-dato cg-d-q"><label for="${id}-q">${esc(T("N.º de palets"))}</label><input id="${id}-q" type="number" inputmode="numeric" min="0" data-i="${i}" data-f="q" value="${r.q || ""}" placeholder="0"></div><div class="cg-dato cg-d-w"><label for="${id}-w">${esc(T("Kg en total de esta recogida (opcional)"))}</label><input id="${id}-w" type="number" inputmode="decimal" min="0" data-i="${i}" data-f="kg" value="${r.kg || ""}" placeholder="0"></div></div>`;
-      h += `<div class="cg-dato cg-d-h"><label for="${id}-h">${esc(T("Alto con la carga y el palet (cm, opcional)"))}</label><input id="${id}-h" type="number" inputmode="decimal" min="0" max="400" data-i="${i}" data-f="h" value="${r.h || ""}" placeholder="${esc(T("Ej. 120"))}"></div>`;
+      h += `<div class="cg-dato cg-d-h"><label for="${id}-h">${esc(T("Alto con la carga y el palet (cm, opcional)"))}</label><input id="${id}-h" type="number" inputmode="decimal" min="0" max="400" data-i="${i}" data-f="h" value="${r.h || ""}" placeholder="${esc(T("Ej. 120"))}"><small class="cg-hp" id="${id}-hp" role="status" hidden></small></div>`;
       h += `<label class="cg-marca"><input type="checkbox" data-i="${i}" data-f="s"${r.s ? " checked" : ""}><span>${esc(T("Van apilados en 2 alturas"))}</span></label></div>`;
       return h;
     }).join("");
@@ -219,13 +223,13 @@
       r.items.forEach(p => {
         const px = x + p.x;
         s += `<rect x="${px}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${COL[(p.r - 1) % N_COL]}" stroke="#fff" stroke-width="3" rx="4"/>`;
-        if (p.w >= 60 && p.h >= 60 && !p.top) s += `<text x="${px + p.w / 2}" y="${p.y + p.h / 2 + 10}" font-size="32" font-weight="800" fill="#fff" text-anchor="middle">${p.r}</text>`;
+        if (p.w >= 60 && p.h >= 60 && !p.top) s += `<text x="${px + p.w / 2}" y="${p.y + p.h / 2 + 10}" font-size="30" font-weight="800" fill="#fff" text-anchor="middle">R${p.r}</text>`;
         if (p.s && p.w >= 60) s += `<text x="${px + p.w - 6}" y="${p.y + 30}" font-size="24" font-weight="700" fill="#fff" text-anchor="end">×2</text>`;
         // Palet de otra recogida encima (v179): recuadro de su color dentro y «1+2» (abajo + encima)
         if (p.top) {
           const tw = Math.max(20, p.top.w - 24), th = Math.max(20, p.top.h - 24), tx = px + (p.w - tw) / 2, ty = p.y + (p.h - th) / 2;
           s += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="${COL[(p.top.r - 1) % N_COL]}" stroke="#fff" stroke-width="3" rx="4"/>`;
-          if (p.w >= 60 && p.h >= 60) s += `<text x="${px + p.w / 2}" y="${p.y + p.h / 2 + 10}" font-size="28" font-weight="800" fill="#fff" text-anchor="middle">${p.r}+${p.top.r}</text>`;
+          if (p.w >= 60 && p.h >= 60) s += `<text x="${px + p.w / 2}" y="${p.y + p.h / 2 + 10}" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">R${p.r}+R${p.top.r}</text>`;
         }
       });
       r.free.forEach(h => {
@@ -256,14 +260,19 @@
     const altos = recs.map(r => r.h > 0 ? r.h : 0);
     ultimo = [rows, Lc, Wc, { altos, alto: Hc }];
     if (motor && VISTA !== "arriba") motor.pinta(rows, Lc, Wc, COL, oscuro(), ultimo[3]);
-    $("cg-cab").innerHTML = TH("{n} palets", { n: R.tot }) + " · " + `<b${u > Lc ? ' class="cg-pasa"' : ""}>${esc(T("{u} m de {l} m", { u: f(u / 100, 2), l: f(L, 2) }))}</b> <small>${esc(u > Lc ? T("No cabe: sobran {m} m", { m: f((u - Lc) / 100, 2) }) : T("Quedan {m} m", { m: f(libre / 100, 2) }))}</small>`;
+    $("cg-cab").innerHTML = TH("{n} palets", { n: R.tot }) + " · " + `<b${u > Lc ? ' class="cg-pasa"' : ""}>${esc(T("{u} m de {l} m", { u: f(u / 100, 2), l: f(L, 2) }))}</b> <small>${esc(u > Lc ? T("No cabe: sobran {m} m", { m: f((u - Lc) / 100, 2) }) : T("Quedan {m} m", { m: f(libre / 100, 2) }))}</small>`
+      + (R.suelto.length ? `<span class="cg-suelto">${esc(T("{r} va sin apilar: dos palets no caben de alto.", { r: R.suelto.map(nombreRec).join(", ") }))}</span>` : "");
     const nombre = nombreRec;
+    // v418: leyenda de las etiquetas del dibujo («R1» = la recogida 1, con su color)
+    const ley = $("cg-leyenda"); if (ley) { const q = recs.map((r, i) => ({ r, i })).filter(({ r }) => r.q > 0); ley.hidden = !q.length; ley.innerHTML = q.map(({ i }) => `<span><i style="background:${COL[i % N_COL]}"></i>R${i + 1} = ${esc(nombre(i))}</span>`).join(""); }
     let h = "";
     if (R.manoMal) h += `<div class="zc-aviso">${esc(R.manoMal > 1 ? T("{n} palets que pusiste a mano ya no caben donde los pusiste (han cambiado los datos o la colocación). Se han colocado solos.", { n: R.manoMal }) : T("1 palet que pusiste a mano ya no cabe donde lo pusiste (han cambiado los datos o la colocación). Se ha colocado solo."))}</div>`;
     if (R.sinMedida.length) h += `<div class="zc-aviso">${esc(T("Pon el largo y el ancho de: {r}.", { r: R.sinMedida.map(nombre).join(", ") }))}</div>`;
     // Alto real: apilados = 2 palets uno encima del otro; tienen que caber bajo el techo
     const altoMal = recs.map((r, i) => ({ r, i })).filter(({ r }) => r.h > 0 && r.q > 0 && (r.s ? 2 * r.h : r.h) > Hc);
-    altoMal.forEach(({ r, i }) => { h += `<div class="zc-mal">${esc(r.s ? T("{r}: apilados miden {x} m de alto y por dentro hay {a} m. No caben apilados.", { r: nombre(i), x: f(2 * r.h / 100, 2), a: f(Hc / 100, 2) }) : T("{r}: mide {x} m de alto y por dentro hay {a} m. No cabe de alto.", { r: nombre(i), x: f(r.h / 100, 2), a: f(Hc / 100, 2) }))}</div>`; });
+    altoMal.forEach(({ r, i }) => { h += `<div class="zc-mal">${esc(r.s ? T("{r}: apilados miden {x} m de alto y por dentro hay {a} m. No caben apilados.", { r: nombre(i), x: f(2 * r.h / 100, 2), a: f(Hc / 100, 2) }) + " " + T("Se cuenta sin apilar.") : T("{r}: mide {x} m de alto y por dentro hay {a} m. No cabe de alto.", { r: nombre(i), x: f(r.h / 100, 2), a: f(Hc / 100, 2) }))}</div>`; });
+    // v418: alto escrito en metros por error («1,6» en un campo de centímetros): solo se avisa; lo escrito no se cambia ni se guarda distinto
+    recs.forEach((r, i) => { const e = $("cg-" + i + "-hp"); if (!e) return; const mal = r.h > 0 && r.h < 10; e.hidden = !mal; e.textContent = mal ? T("¿Querías decir {c} cm? Aquí el alto va en centímetros (escribiste {h}).", { c: Math.round(r.h * 100), h: String(r.h).replace(".", ",") }) : ""; });
     if (R.bad.length) h += `<div class="zc-mal">${esc(T("Estos palets son más anchos que el remolque y no se han colocado: {r}.", { r: R.bad.map(nombre).join(", ") }))}</div>`;
     if (u > Lc) h += `<div class="zc-mal">${TH("**No cabe todo.** La zona roja es lo que sobresale. Si algún palet admite apilar, márcalo; si no, hay que dejar parte fuera.")}</div>`;
     else if (R.tot) {

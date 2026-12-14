@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 418,
+   "fecha": "2026-12-14",
+   "titulo": "«Carga y descarga»: el apilado respeta la altura",
+   "cambios": [
+    {
+     "que": "Si dos palets apilados no caben de alto en el remolque, esa recogida se cuenta sin apilar (antes salía la mitad de metros) y se dice con una frase junto al resultado. Lo aprobó Lorena.",
+     "ver": "Carga y descarga"
+    },
+    {
+     "que": "Aviso si escribes el alto en metros por error (por ejemplo «1,6»): ahí va en centímetros. Lo que escribes no se cambia.",
+     "ver": "Carga y descarga"
+    },
+    {
+     "que": "En el dibujo las etiquetas son «R1», «R2»… (número de recogida) y debajo hay una leyenda con su color.",
+     "ver": "Carga y descarga"
+    }
+   ]
+  },
+  {
    "v": 417,
    "fecha": "2026-12-14",
    "titulo": "«Llevarme aquí» abre Google Maps en iPhone",

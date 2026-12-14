@@ -1392,4 +1392,7 @@ window.SR_MAS = {
   "Resumen de la semana": "Rezime nedelje",
   "Abrir en Google Maps": "Otvori u Google Maps",
   "Ver el camión entero": "Prikaži ceo kamion",
+  "{r} va sin apilar: dos palets no caben de alto.": "{r} se računa bez slaganja: dve palete ne staju po visini.",
+  "Se cuenta sin apilar.": "Računa se bez slaganja.",
+  "¿Querías decir {c} cm? Aquí el alto va en centímetros (escribiste {h}).": "Mislili ste {c} cm? Visina je ovde u centimetrima (uneli ste {h}).",
 };

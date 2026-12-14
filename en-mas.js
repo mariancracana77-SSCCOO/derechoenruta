@@ -1395,4 +1395,7 @@ window.EN_MAS = {
   "Resumen de la semana": "Week summary",
   "Abrir en Google Maps": "Open in Google Maps",
   "Ver el camión entero": "See the whole truck",
+  "{r} va sin apilar: dos palets no caben de alto.": "{r} is counted without stacking: two pallets do not fit in the height.",
+  "Se cuenta sin apilar.": "Counted without stacking.",
+  "¿Querías decir {c} cm? Aquí el alto va en centímetros (escribiste {h}).": "Did you mean {c} cm? The height here is in centimetres (you typed {h}).",
 };

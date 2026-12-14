@@ -1392,4 +1392,7 @@ window.PT_MAS = {
   "Resumen de la semana": "Resumo da semana",
   "Abrir en Google Maps": "Abrir no Google Maps",
   "Ver el camión entero": "Ver o camião inteiro",
+  "{r} va sin apilar: dos palets no caben de alto.": "{r} vai sem empilhar: dois paletes não cabem na altura.",
+  "Se cuenta sin apilar.": "Conta-se sem empilhar.",
+  "¿Querías decir {c} cm? Aquí el alto va en centímetros (escribiste {h}).": "Querias dizer {c} cm? Aqui a altura é em centímetros (escreveste {h}).",
 };

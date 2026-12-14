@@ -129,7 +129,7 @@ export function crea(caja) {
     const c = document.createElement("canvas"); c.width = c.height = 128;
     const x = c.getContext("2d");
     x.fillStyle = "rgba(0,0,0,.55)"; x.beginPath(); x.arc(64, 64, 58, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#fff"; x.font = "bold 76px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), 64, 68);
+    x.fillStyle = "#fff"; x.font = "bold 60px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("R" + String(n), 64, 68);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
     return (numeros[n] = tx);
   }
