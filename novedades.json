@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 421,
+   "fecha": "2026-12-14",
+   "titulo": "Menú de abajo anclado a la pantalla (prueba en iPhone)",
+   "cambios": [
+    {
+     "que": "El menú de abajo va ahora dentro de una capa del tamaño de la pantalla visible para que no se quede a media pantalla en el iPhone. Prueba: si no arregla nada, se deshace.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 420,
    "fecha": "2026-12-14",
    "titulo": "El menú de abajo no se mueve al tirar de la página",

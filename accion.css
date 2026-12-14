@@ -3253,3 +3253,10 @@ body.ar .ar-reg-pant .ar-reg-tx .ar-reg-limite, body.ar .ar-reg-pant .ar-reg-tx 
 /* v420 (el padre, vía Lorena, 14/12/2026: «el menú de abajo, al tirar para abajo, se queda arriba»): sin el «rebote» de la página al tirar de ella,
    que mueve lo fijo (el menú de abajo) mientras dura. «Tirar para actualizar» (tirar.js) sigue funcionando: no depende del rebote. */
 html, body { overscroll-behavior-y: none; }
+
+/* PRUEBA (menú de abajo): ancla del tamaño de la pantalla visible (100dvh) y el menú pegado a su borde de abajo; en el ordenador no hace nada */
+.ar-nav-ancla { display: contents; }
+@media (max-width: 899px) {
+  .ar-nav-ancla { display: block; position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 25; pointer-events: none; }
+  .ar-nav-ancla > .ar-nav { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: auto; }
+}
