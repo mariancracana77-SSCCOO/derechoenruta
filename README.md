@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 431
+
+Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
+
 ## Versión 430
 
 Menos CCOO (Lorena: «ahora, pero encárgate de que esté subido»): se quitan las menciones a CCOO / la Sección Sindical (y el correo) de la portada («Herramientas gratuitas para la plantilla de Calsina Carré…»), el pie, la cabecera de la página de contacto (el botón ahora lleva a «Dudas», `#buzon`) y los PDF (pie del Registro, banda de Mis descansos, carpeta de pruebas), con sus traducciones en en/de/pt/ro/sr (claves y valores). El texto de inicio (tabla `paginas`, slug `inicio`) también pasa a «Bienvenido/a a Derecho en Ruta…». Sin tocar (a propósito): consentimientos legales, buzón, comunicados, calendario del sindicato y paneles de administración. Responsable legal = «Derecho en Ruta» (decisión de Lorena).

@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 431,
+   "fecha": "2026-12-16",
+   "titulo": "Logo nuevo de Derecho en Ruta",
+   "cambios": [
+    {
+     "que": "La app estrena logo: un camión de frente en la carretera al atardecer. Sale en la cabecera, la pantalla de carga, el icono de la web y los PDF.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 430,
    "fecha": "2026-12-16",
    "titulo": "Derecho en Ruta sin menciones a CCOO",
