@@ -4121,7 +4121,7 @@ body.pr-visor-abierto { overflow: hidden; }
 /* v274 (el padre: «solo manual… yo activo el mapa a mano»): en sencillo, nada de lo automático; el mapa solo tras su botón */
 #v-registro.rg-sencillo .rg-sin-sencillo { display: none !important; }
 #v-registro:not(.rg-sencillo) .rg-solo-sencillo { display: none !important; }
-#v-registro.rg-sencillo:not(.rg-mapa-on) #rg-mapa-sitio { display: none !important; }
+#v-registro.rg-sencillo:not(.rg-mapa-on):not(.rg-mapa-ver) #rg-mapa-sitio { display: none !important; } /* v427: «Ver la ruta de hoy en el mapa» (rg-mapa-ver) lo enseña sin grabar */
 .rg-mapa-yo { margin-bottom: 4px; }
 .rg-mapa-yo-t { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 1.45rem; color: var(--cond-azul); }
 .rg-mapa-yo .btn { width: 100%; min-height: 60px; font-size: 1.15rem; }

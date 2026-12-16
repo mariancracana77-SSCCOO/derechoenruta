@@ -178,7 +178,14 @@
   });
   // Lorena (3/12/2026): el mapa está siempre aquí, debajo de lo escrito (se carga al llegar a él). «Ver en grande» lo pone
   // a pantalla completa y la X (solo en grande) lo vuelve a dejar en la página. Este botón lleva al mapa de hoy.
-  $("rg-ruta-mapa").addEventListener("click", () => mapa.abre(inicioDia(Date.now()), true));
+  // v427 (Lorena: «Ver la ruta de hoy en el mapa no funciona», iPhone): en «Modo sencillo» el mapa de la página (#rg-mapa-sitio) está oculto, así que el botón abría el mapa
+  // en un sitio que no se ve y parecía no hacer nada. Ahora, en sencillo, sale en su propia pantalla (como «Grabar mi ruta», pero SIN empezar a grabar la ubicación).
+  $("rg-ruta-mapa").addEventListener("click", () => {
+    if (sencillo()) { $("v-registro").classList.add("rg-mapa-ver"); mapa.abre(inicioDia(Date.now())).then(() => {}, () => {}); mapa.grande(true);
+      // en pantalla grande no se ve el resumen: si hoy no hay ruta, que lo diga claro
+      const h0 = inicioDia(Date.now()); puntos(h0, diaSiguiente(h0)).then(p => { if (!p.length) mapa.msg(T("Sin ruta apuntada en estas horas.")); }, () => {}); }
+    else mapa.abre(inicioDia(Date.now()), true);
+  });
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((l) => { if (l.some(x => x.isIntersecting)) { io.disconnect(); if (!mapa.abierto) mapa.abre(inicioDia(Date.now())); } }, { rootMargin: "200px" });
     io.observe($("rg-mapa-sitio"));
@@ -303,6 +310,7 @@
     },
     grande(on) {
       const c = this.capa; c.classList.toggle("rg-mapa-grande", on); document.body.classList.toggle("rg-mapa-abierto", on);
+      if (!on) { const v = $("v-registro"); if (v) v.classList.remove("rg-mapa-ver"); } // v427: al cerrar el mapa pedido solo para ver la ruta, vuelve a esconderse
       if (on) { c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); } else { c.removeAttribute("role"); c.removeAttribute("aria-modal"); }
       const g = c.querySelector("[data-m=grande]"); g.setAttribute("aria-pressed", String(on)); g.setAttribute("aria-label", on ? T("Ver el mapa más pequeño") : T("Ver el mapa en grande"));
       (on ? c.querySelector(".rg-mapa-x") : g).focus();

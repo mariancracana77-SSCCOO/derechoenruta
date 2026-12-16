@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 427,
+   "fecha": "2026-12-16",
+   "titulo": "Mapa de hoy y orden de Mis descansos",
+   "cambios": [
+    {
+     "que": "«Ver la ruta de hoy en el mapa» ya abre el mapa (antes no hacía nada en el modo sencillo) y, si no hay ruta, lo dice.",
+     "ver": "Registro"
+    },
+    {
+     "que": "En Mis descansos, «Día a día» va el primero y «País de inicio y país final» más abajo.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 426,
    "fecha": "2026-12-16",
    "titulo": "Actividades del día con su color",
