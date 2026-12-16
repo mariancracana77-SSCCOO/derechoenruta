@@ -214,20 +214,53 @@
       const [ps, zs] = PAIS_SEL[q].map($), i = deHoy(l, q), p = i >= 0 ? l[i].pais || "" : "", z = i >= 0 ? limpiaZona(l[i].zona) : "";
       if (document.activeElement !== ps) ps.value = p && ps.querySelector(`option[value="${CSS.escape(p)}"]`) ? p : "";
       if (document.activeElement !== zs) zs.value = z;
+      if (typeof pintaReg === "function") pintaReg(q, !zs.hidden && document.activeElement === zs);
     }
-    if (typeof pintaRapido === "function") pintaRapido();
   }
-  // v429: el país de inicio y de fin también junto a los botones de apuntar (#rg-pais-rapido). Mismo dato: eligiendo aquí se cambia el desplegable de abajo y se guarda igual
-  const QUICK = { inicio: "rg-q-ini", fin: "rg-q-fin" };
-  for (const q in QUICK) { const s = $(QUICK[q]); if (s) s.innerHTML = $(PAIS_SEL[q][0]).innerHTML; }
-  const pintaRapido = () => { for (const q in QUICK) { const s = $(QUICK[q]), o = $(PAIS_SEL[q][0]); if (s && document.activeElement !== s) s.value = o.value; } };
-  $("rg-pais-rapido").addEventListener("change", (e) => {
-    const s = e.target.closest("select[data-q]"); if (!s) return; const o = $(PAIS_SEL[s.dataset.q][0]);
-    o.value = s.value; o.dispatchEvent(new Event("change", { bubbles: true }));
-  });
+  // v432 (Lorena: «hasta poder llegar a elegir por provincias»): después del país, su provincia o región. Lo elegido se guarda en
+  // la misma «zona» de siempre (texto); si el país no tiene lista, o la zona escrita no está en ella, sale la casilla «Zona o ciudad».
+  // Listas oficiales (ISO 3166-2), escritas como en cada país.
+  const REG = {
+    E: "A Coruña|Álava|Albacete|Alicante|Almería|Asturias|Ávila|Badajoz|Barcelona|Burgos|Cáceres|Cádiz|Cantabria|Castellón|Ceuta|Ciudad Real|Córdoba|Cuenca|Girona|Granada|Guadalajara|Guipúzcoa|Huelva|Huesca|Illes Balears|Jaén|La Rioja|Las Palmas|León|Lleida|Lugo|Madrid|Málaga|Melilla|Murcia|Navarra|Ourense|Palencia|Pontevedra|Salamanca|Santa Cruz de Tenerife|Segovia|Sevilla|Soria|Tarragona|Teruel|Toledo|Valencia|Valladolid|Vizcaya|Zamora|Zaragoza",
+    AND: "Andorra la Vella|Canillo|Encamp|Escaldes-Engordany|La Massana|Ordino|Sant Julià de Lòria",
+    F: "Auvergne-Rhône-Alpes|Bourgogne-Franche-Comté|Bretagne|Centre-Val de Loire|Corse|Grand Est|Hauts-de-France|Île-de-France|Normandie|Nouvelle-Aquitaine|Occitanie|Pays de la Loire|Provence-Alpes-Côte d'Azur",
+    P: "Açores|Aveiro|Beja|Braga|Bragança|Castelo Branco|Coimbra|Évora|Faro|Guarda|Leiria|Lisboa|Madeira|Portalegre|Porto|Santarém|Setúbal|Viana do Castelo|Vila Real|Viseu",
+    I: "Abruzzo|Basilicata|Calabria|Campania|Emilia-Romagna|Friuli-Venezia Giulia|Lazio|Liguria|Lombardia|Marche|Molise|Piemonte|Puglia|Sardegna|Sicilia|Toscana|Trentino-Alto Adige|Umbria|Valle d'Aosta|Veneto",
+    D: "Baden-Württemberg|Bayern|Berlin|Brandenburg|Bremen|Hamburg|Hessen|Mecklenburg-Vorpommern|Niedersachsen|Nordrhein-Westfalen|Rheinland-Pfalz|Saarland|Sachsen|Sachsen-Anhalt|Schleswig-Holstein|Thüringen",
+    B: "Antwerpen|Brabant wallon|Bruxelles / Brussel|Hainaut|Liège|Limburg|Luxembourg|Namur|Oost-Vlaanderen|Vlaams-Brabant|West-Vlaanderen",
+    NL: "Drenthe|Flevoland|Friesland|Gelderland|Groningen|Limburg|Noord-Brabant|Noord-Holland|Overijssel|Utrecht|Zeeland|Zuid-Holland",
+    CH: "Aargau|Appenzell Ausserrhoden|Appenzell Innerrhoden|Basel-Landschaft|Basel-Stadt|Bern|Fribourg|Genève|Glarus|Graubünden|Jura|Luzern|Neuchâtel|Nidwalden|Obwalden|Schaffhausen|Schwyz|Solothurn|St. Gallen|Thurgau|Ticino|Uri|Valais|Vaud|Zug|Zürich",
+    A: "Burgenland|Kärnten|Niederösterreich|Oberösterreich|Salzburg|Steiermark|Tirol|Vorarlberg|Wien",
+    PL: "Dolnośląskie|Kujawsko-Pomorskie|Lubelskie|Lubuskie|Łódzkie|Małopolskie|Mazowieckie|Opolskie|Podkarpackie|Podlaskie|Pomorskie|Śląskie|Świętokrzyskie|Warmińsko-Mazurskie|Wielkopolskie|Zachodniopomorskie",
+    RO: "Alba|Arad|Argeș|Bacău|Bihor|Bistrița-Năsăud|Botoșani|Brăila|Brașov|București|Buzău|Călărași|Caraș-Severin|Cluj|Constanța|Covasna|Dâmbovița|Dolj|Galați|Giurgiu|Gorj|Harghita|Hunedoara|Ialomița|Iași|Ilfov|Maramureș|Mehedinți|Mureș|Neamț|Olt|Prahova|Sălaj|Satu Mare|Sibiu|Suceava|Teleorman|Timiș|Tulcea|Vâlcea|Vaslui|Vrancea"
+  };
+  const regDe = (p) => Object.prototype.hasOwnProperty.call(REG, p) ? REG[p].split("|") : null;
+  const RSEL = { inicio: "rg-reg-ini", fin: "rg-reg-fin" }, OTRA = "__otra";
+  // Pone la lista de provincias del país elegido y decide si se ve la casilla de texto. «escribe» = el conductor ha pedido escribir otra
+  function pintaReg(q, escribe) {
+    const [ps, zs] = PAIS_SEL[q].map($), rs = $(RSEL[q]); if (!rs) return;
+    const l = regDe(ps.value), z = zs.value.trim(), rl = rs.previousElementSibling, zl = zs.previousElementSibling;
+    if (!l) { rs.hidden = true; if (rl) rl.hidden = true; zs.hidden = false; if (zl) zl.hidden = false; return; }
+    if (rs.dataset.pais !== ps.value) {
+      rs.dataset.pais = ps.value;
+      rs.innerHTML = `<option value="">${esc(T("Sin poner"))}</option>` + l.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("") + `<option value="${OTRA}">${esc(T("Otra zona o ciudad"))}</option>`;
+    }
+    const enLista = !z || l.includes(z), texto = escribe || !enLista;
+    rs.hidden = false; if (rl) rl.hidden = false;
+    if (document.activeElement !== rs) rs.value = texto ? OTRA : z;
+    zs.hidden = !texto; if (zl) zl.hidden = !texto;
+  }
+  // Al elegir provincia: se copia a la zona y se guarda como siempre (el «change» de la zona). «Otra»: sale la casilla para escribir
+  for (const q in RSEL) { const rs = $(RSEL[q]); if (rs) rs.addEventListener("change", (e) => {
+    e.stopPropagation(); const zs = $(PAIS_SEL[q][1]);
+    if (rs.value === OTRA) { const l = regDe($(PAIS_SEL[q][0]).value) || []; if (l.includes(zs.value.trim())) zs.value = ""; pintaReg(q, true); zs.focus(); return; }
+    zs.value = rs.value; zs.hidden = true; zs.dispatchEvent(new Event("change", { bubbles: true }));
+  }); }
   $("rg-marcas").addEventListener("change", (e) => {
-    const q = e.target.dataset.que; if (!PAIS_SEL[q]) return;
-    const [ps, zs] = PAIS_SEL[q].map($), p = RC.PAISES[ps.value] ? ps.value : "", z = limpiaZona(zs.value), l = marcas(), i = deHoy(l, q);
+    const q = e.target.dataset.que; if (!PAIS_SEL[q] || e.target.dataset.reg) return;
+    const [ps, zs] = PAIS_SEL[q].map($);
+    if (e.target === ps) { const z0 = zs.value.trim(), nueva = regDe(ps.value) || []; if (z0 && !nueva.includes(z0) && Object.keys(REG).some(k => regDe(k).includes(z0))) zs.value = ""; } // v432: la provincia de otro país no se queda
+    const p = RC.PAISES[ps.value] ? ps.value : "", z = limpiaZona(zs.value), l = marcas(), i = deHoy(l, q);
     if (!p && !z) { if (i >= 0) l.splice(i, 1); }
     else if (i >= 0) { l[i] = Object.assign({}, l[i], { pais: p }); if (z) l[i].zona = z; else delete l[i].zona; }
     else { const m = { t: horaMarca(q), que: q, pais: p }; if (z) m.zona = z; l.push(m); l.sort((a, b) => a.t - b.t); }
@@ -235,7 +268,7 @@
     const nom = [p ? T(RC.PAISES[p]) : "", z].filter(Boolean).join(", ");
     msgMarca(!nom ? T("Quitado.") : q === "inicio" ? T("Apuntado: empiezas la jornada en {p}.", { p: nom }) : T("Apuntado: acabas la jornada en {p}.", { p: nom }));
     if (window.RegistroPantalla) window.RegistroPantalla.refresca();
-    pintaRapido();
+    pintaReg(q, e.target === zs && !zs.hidden);
   });
   // v340: otros países por los que paso hoy (varios). Cada uno es una marca «frontera» con su país y la hora a la que se añadió; sale en el PDF como cruce de frontera
   // apuntado a mano. Quitar uno solo borra esa marca (con «Deshacer»); inicio y fin no se tocan.

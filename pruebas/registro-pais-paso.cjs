@@ -1,4 +1,4 @@
-// v340: «País de inicio y país final de hoy» (desplegado) y «Otros países por los que paso»: varios, se añaden y se quitan a mano.
+// v340/v432: «País inicio» y «País final» (junto a los botones) y «Otros países por los que paso»: varios, se añaden y se quitan a mano.
 // Lo ya apuntado (país de inicio y de fin) no se pierde. Salen en el PDF como cruce de frontera.
 //   BASE=http://localhost:8801/ NODE_PATH=$(npm root -g) node pruebas/registro-pais-paso.cjs [carpeta capturas]
 process.env.TZ = "Europe/Madrid";
@@ -7,6 +7,7 @@ const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = pr
 let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
 (async () => {
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: "block" });
+  await ctx.clock.setFixedTime(new Date("2026-12-16T12:00:00")); // mediodía: «hoy» no cambia aunque la prueba se pase a medianoche
   await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
   await ctx.addInitScript(() => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); const n = Date.now();
     localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
@@ -15,9 +16,11 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
   const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
   await p.goto(BASE + "index.html#registro"); await p.waitForTimeout(4000);
   const marcas = () => p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-registro-marcas")));
-  ok(/País de inicio y país final de hoy/.test(await p.locator("#rg-marcas > summary").innerText()), "el título dice «País de inicio y país final de hoy»");
-  ok(await p.locator("#rg-marcas").evaluate(e => e.open), "el apartado sale desplegado de entrada");
-  ok(await p.locator("#rg-pais-ini").inputValue() === "E" && await p.locator("#rg-zona-ini").inputValue() === "Girona", "lo ya apuntado como país de inicio (España, Girona) sigue ahí");
+  // v432: ya no es un desplegable de abajo; está junto a los botones de apuntar, con «País inicio» y «País final»
+  ok(/País inicio/.test(await p.locator("#rg-marcas").innerText()) && /País final/.test(await p.locator("#rg-marcas").innerText()), "dice «País inicio» y «País final»");
+  ok(await p.isVisible("#rg-pais-ini") && await p.isVisible("#rg-pais-fin"), "se ven de entrada (modo sencillo)");
+  await p.locator("#rg-paso > summary").click();
+  ok(await p.locator("#rg-pais-ini").inputValue() === "E" && await p.locator("#rg-zona-ini").inputValue() === "Girona" && await p.locator("#rg-reg-ini").inputValue() === "Girona", "lo ya apuntado como país de inicio (España, Girona) sigue ahí");
   if (OUT) await p.locator("#rg-marcas").screenshot({ path: OUT + "/pais-inicio-final-390.png" });
   await p.locator("#rg-pais-paso").selectOption("F"); await p.locator("#rg-paso-ok").click(); await p.waitForTimeout(300);
   await p.locator("#rg-pais-paso").selectOption("P"); await p.locator("#rg-paso-ok").click(); await p.waitForTimeout(300);
