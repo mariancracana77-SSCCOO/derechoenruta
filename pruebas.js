@@ -375,7 +375,7 @@
   const aJpeg = (c) => new Promise((ok, mal) => c.toBlob(b => b ? ok({ w: c.width, h: c.height, blob: b }) : mal(new Error("pdf")), "image/jpeg", .85));
   async function paginas(lista) {
     const out = []; let p = null, y = 0, num = 0, sinFoto = 0;
-    const pie = () => { p.g.font = fuente(20); p.g.fillStyle = "#666"; p.g.fillText(`Mi carpeta de pruebas · CCOO Calsina Carré · sacado el ${fechaHora(Date.now())} · página ${num}`, M, PH - 60); };
+    const pie = () => { p.g.font = fuente(20); p.g.fillStyle = "#666"; p.g.fillText(`Mi carpeta de pruebas · Derecho en Ruta · sacado el ${fechaHora(Date.now())} · página ${num}`, M, PH - 60); };
     const nueva = async () => { if (p) { pie(); out.push(await aJpeg(p.c)); } p = lienzo(); num++; y = M; };
     const cabe = async (alto) => { if (!p || y + alto > ABAJO) await nueva(); };
     const linea = async (texto, px, negrita, color) => {

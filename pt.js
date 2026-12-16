@@ -4,7 +4,7 @@
   "use strict";
   const PT = {
   "Tu jornada en el camión, clara y apuntada.": "O teu dia de trabalho no camião, claro e registado.",
-  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, de la Sección Sindical de CCOO para la plantilla de Calsina Carré.": "Diz-te a que horas tens de parar, quanto já ganhaste em incentivos e onde podes estacionar na tua rota. Grátis, da Secção Sindical da CCOO para o pessoal da Calsina Carré.",
+  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "Diz-te a que horas tens de parar, quanto já ganhaste em incentivos e onde podes estacionar na tua rota. Grátis, para o pessoal da Calsina Carré.",
   "Instalar en el móvil": "Instalar no telemóvel",
   "Usar ya en el navegador": "Usar já no navegador",
   "Gratis y sin anuncios": "Grátis e sem anúncios",
@@ -370,7 +370,7 @@
   "Elige el día.": "Escolhe o dia.",
   "Ese día todavía no ha llegado.": "Esse dia ainda não chegou.",
   "Tus descansos, tus incentivos y tu ruta, claros y a mano.": "Os teus descansos, os teus incentivos e a tua rota, claros e à mão.",
-  "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Ferramentas gratuitas da Secção Sindical da CCOO para os trabalhadores da Calsina Carré. Sem conta, sem anúncios e sem precisares de cobertura de rede.",
+  "Herramientas gratuitas para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Ferramentas gratuitas para os trabalhadores da Calsina Carré. Sem conta, sem anúncios e sem precisares de cobertura de rede.",
   "Mi día": "O meu dia",
   "Conducido": "Conduzido",
   "en esta jornada": "neste dia de trabalho",

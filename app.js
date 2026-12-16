@@ -21,7 +21,7 @@ document.querySelectorAll("[data-i]").forEach(el => el.outerHTML = icono(el.data
 document.querySelectorAll("[data-ic]").forEach(el => el.innerHTML = icono(el.dataset.ic));
 $("cal-ant").innerHTML = icono("izq", "p"); $("cal-sig").innerHTML = icono("der", "p");
 $("version-web").textContent = "Versión " + VERSION_WEB;
-document.querySelector(".contacto-btn").innerHTML = icono("correo", "p") + "Escribir a la Sección Sindical";
+document.querySelector(".contacto-btn").innerHTML = icono("correo", "p") + "Escribir en «Dudas»";
 
 // ---------- Navegación ----------
 const VISTAS = ["inicio", "avisos", "calendario", "convenio", "calcula", "actas", "documentos", "preguntas", "info", "buscar", "legal", "descansos", "ganancias", "aparcar", "restricciones", "finiquito", "adr", "hora", "jubilacion", "baja", "nomina", "tapar", "diccionario", "carga", "ejes", "multas", "sobresale", "conversor", "registro", "pruebas", "muelles", "ferry", "testigos", "galibos", "rutasegura", "utilidades", "companeros", "mercadillo", "misdocs", "mas", "guia", "micalendario", "normativa", "foro"]; // Acción rápida (7/12/2026): «Más» con todas las herramientas (accion.js)

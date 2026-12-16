@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 430
+
+Menos CCOO (Lorena: «ahora, pero encárgate de que esté subido»): se quitan las menciones a CCOO / la Sección Sindical (y el correo) de la portada («Herramientas gratuitas para la plantilla de Calsina Carré…»), el pie, la cabecera de la página de contacto (el botón ahora lleva a «Dudas», `#buzon`) y los PDF (pie del Registro, banda de Mis descansos, carpeta de pruebas), con sus traducciones en en/de/pt/ro/sr (claves y valores). El texto de inicio (tabla `paginas`, slug `inicio`) también pasa a «Bienvenido/a a Derecho en Ruta…». Sin tocar (a propósito): consentimientos legales, buzón, comunicados, calendario del sindicato y paneles de administración. Responsable legal = «Derecho en Ruta» (decisión de Lorena).
+
 ## Versión 429
 
 Mis descansos (Lorena: «sí» al país de inicio junto a los botones): `#rg-pais-rapido` debajo de Carga/Descarga con «País donde empiezas» y «País donde acabas» (`#rg-q-ini`, `#rg-q-fin`). Es el MISMO dato que el desplegable «País de inicio y país final de hoy» (`ccoo-registro-marcas`, sin claves nuevas): `ruta.js` copia las opciones, al elegir arriba cambia el select de abajo y dispara su `change` (que guarda), y `pintaPais`/el `change` repintan la fila de arriba. El desplegable de abajo se queda (con zona/ciudad y países de paso; la guía «Me he perdido» lo sigue señalando por id).

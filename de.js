@@ -4,7 +4,7 @@
   "use strict";
   const DE = {
   "Tu jornada en el camión, clara y apuntada.": "Dein Arbeitstag im LKW, klar und eingetragen.",
-  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, de la Sección Sindical de CCOO para la plantilla de Calsina Carré.": "Sie sagt dir, wann du anhalten musst, wie viel du an Prämien verdient hast und wo du auf deiner Route parken kannst. Kostenlos, von der CCOO-Gewerkschaftsgruppe für die Belegschaft von Calsina Carré.",
+  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "Sie sagt dir, wann du anhalten musst, wie viel du an Prämien verdient hast und wo du auf deiner Route parken kannst. Kostenlos, für die Belegschaft von Calsina Carré.",
   "Instalar en el móvil": "Auf dem Handy installieren",
   "Usar ya en el navegador": "Gleich im Browser nutzen",
   "Gratis y sin anuncios": "Kostenlos und ohne Werbung",
@@ -370,7 +370,7 @@
   "Elige el día.": "Wähle den Tag.",
   "Ese día todavía no ha llegado.": "Dieser Tag ist noch nicht da.",
   "Tus descansos, tus incentivos y tu ruta, claros y a mano.": "Deine Ruhezeiten, deine Prämien und deine Route: klar und griffbereit.",
-  "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Kostenlose Werkzeuge der CCOO-Gewerkschaftsgruppe für die Belegschaft von Calsina Carré. Ohne Konto, ohne Werbung und ohne Netz nutzbar.",
+  "Herramientas gratuitas para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Kostenlose Werkzeuge für die Belegschaft von Calsina Carré. Ohne Konto, ohne Werbung und ohne Netz nutzbar.",
   "Mi día": "Mein Tag",
   "Conducido": "Lenkzeit",
   "en esta jornada": "in diesem Arbeitstag",

@@ -12,7 +12,7 @@
   const RO = {
     // v331: presentación de la web en el navegador (index.html #dw)
     "Tu jornada en el camión, clara y apuntada.": "Ziua ta de lucru în camion, clară și notată.",
-    "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, de la Sección Sindical de CCOO para la plantilla de Calsina Carré.": "Îți spune la ce oră trebuie să te oprești, cât ai câștigat din prime și unde poți parca pe traseul tău. Gratuit, de la Secția Sindicală CCOO pentru angajații Calsina Carré.",
+    "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "Îți spune la ce oră trebuie să te oprești, cât ai câștigat din prime și unde poți parca pe traseul tău. Gratuit, pentru angajații Calsina Carré.",
     "Instalar en el móvil": "Instalează pe telefon",
     "Usar ya en el navegador": "Folosește acum în browser",
     "Gratis y sin anuncios": "Gratuit și fără reclame",
@@ -384,7 +384,7 @@
     "Ese día todavía no ha llegado.": "Ziua aceea nu a sosit încă.",
     // Barra de abajo y menú lateral
     "Tus descansos, tus incentivos y tu ruta, claros y a mano.": "Odihnele, primele și traseul tău, clare și la îndemână.",
-    "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Instrumente gratuite ale Secției Sindicale CCOO pentru personalul Calsina Carré. Fără cont, fără reclame și fără nevoie de semnal.",
+    "Herramientas gratuitas para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Instrumente gratuite pentru personalul Calsina Carré. Fără cont, fără reclame și fără nevoie de semnal.",
     // v310: «Mi día» del Inicio
     "Mi día": "Ziua mea", "Conducido": "Condus", "en esta jornada": "în această zi de lucru", "Sin apuntar": "Nenotat", "Sin jornada": "Fără zi de lucru", "Ganado hoy": "Câștigat azi", "apuntado hoy": "notat azi", "Apunta tu día": "Notează-ți ziua", "Hoy es festivo: {fiesta}": "Azi este sărbătoare: {fiesta}", "Hoy estás de vacaciones": "Azi ești în concediu", "Hoy es tu día libre": "Azi este ziua ta liberă", "Desde las {hora}": "De la {hora}", "Conduciendo": "Conduci", "Estás conduciendo": "Conduci", "Estás trabajando": "Lucrezi", "Estás disponible": "Ești disponibil", "Estás en pausa": "Ești în pauză", "Estás descansando": "Te odihnești", "llevas": "până acum", "Descansa a las {hora}": "Pauza la {hora}", "Cargando": "Încărcare", "Descargando": "Descărcare", "Esperando": "Aștepți", "En pausa": "În pauză", "Llevas {tiempo}": "De {tiempo}", "Tu jornada sigue en marcha": "Ziua de lucru continuă", "Apunta cuándo empiezas": "Notează când începi", "Apunta cuándo empiezas mañana": "Mâine notează când începi", "esta semana {total}": "săptămâna aceasta {total}", "¿Sigues trabajando?": "Mai lucrezi?", "Llevas {tiempo} sin cambiar. Toca para revisarlo": "De {tiempo} fără schimbare. Atinge ca să verifici",
     "Jornada en marcha": "Zi de lucru în desfășurare", "Empieza tu jornada": "Începe-ți ziua de lucru",

@@ -4,7 +4,7 @@
   "use strict";
   const SR = {
   "Tu jornada en el camión, clara y apuntada.": "Tvoj radni dan u kamionu, jasan i upisan.",
-  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, de la Sección Sindical de CCOO para la plantilla de Calsina Carré.": "Kaže ti kada moraš da staneš, koliko si zaradio u podsticajima i gde možeš da parkiraš na svojoj ruti. Besplatno, od Sindikalne sekcije CCOO za zaposlene u Calsina Carré.",
+  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "Kaže ti kada moraš da staneš, koliko si zaradio u podsticajima i gde možeš da parkiraš na svojoj ruti. Besplatno, za zaposlene u Calsina Carré.",
   "Instalar en el móvil": "Instaliraj na telefon",
   "Usar ya en el navegador": "Koristi odmah u pregledaču",
   "Gratis y sin anuncios": "Besplatno i bez reklama",
@@ -370,7 +370,7 @@
   "Elige el día.": "Izaberi dan.",
   "Ese día todavía no ha llegado.": "Taj dan još nije stigao.",
   "Tus descansos, tus incentivos y tu ruta, claros y a mano.": "Tvoji odmori, tvoji podsticaji i tvoja ruta, jasno i pri ruci.",
-  "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Besplatni alati Sindikalne sekcije CCOO za zaposlene u firmi Calsina Carré. Bez naloga, bez reklama i bez potrebe za signalom.",
+  "Herramientas gratuitas para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Besplatni alati za zaposlene u firmi Calsina Carré. Bez naloga, bez reklama i bez potrebe za signalom.",
   "Mi día": "Moj dan",
   "Conducido": "Odvezeno",
   "en esta jornada": "u ovom radnom danu",

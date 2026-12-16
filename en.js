@@ -5,7 +5,7 @@
   "use strict";
   const EN = {
   "Tu jornada en el camión, clara y apuntada.": "Your workday in the truck, clear and logged.",
-  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, de la Sección Sindical de CCOO para la plantilla de Calsina Carré.": "It tells you when you have to stop, how much you have earned in bonuses and where you can park on your route. Free, from the CCOO Union Branch for the Calsina Carré staff.",
+  "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "It tells you when you have to stop, how much you have earned in bonuses and where you can park on your route. Free, for the Calsina Carré staff.",
   "Instalar en el móvil": "Install on your phone",
   "Usar ya en el navegador": "Use it now in the browser",
   "Gratis y sin anuncios": "Free and no ads",
@@ -371,7 +371,7 @@
   "Elige el día.": "Choose the day.",
   "Ese día todavía no ha llegado.": "That day has not come yet.",
   "Tus descansos, tus incentivos y tu ruta, claros y a mano.": "Your rests, your bonuses and your route, clear and close at hand.",
-  "Herramientas gratuitas de la Sección Sindical de CCOO para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Free tools from the CCOO Union Branch for the staff of Calsina Carré. No account, no ads and no need for signal.",
+  "Herramientas gratuitas para la plantilla de Calsina Carré. Sin cuenta, sin anuncios y sin necesidad de cobertura.": "Free tools for the staff of Calsina Carré. No account, no ads and no need for signal.",
   "Mi día": "My day",
   "Conducido": "Driven",
   "en esta jornada": "in this workday",
