@@ -14,14 +14,14 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
   await p.goto("http://localhost:8765/index.html#registro", { waitUntil: "load" }); await p.waitForTimeout(1500);
   await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" });
   const t = async s => (await p.textContent(s)).replace(/\s+/g, " ").trim();
-  const orden = await p.evaluate(() => ["rg-cifras", "rg-marcas", "rg-apuntado", "rg-dias", "rg-guarda", "rg-ruta"].map(i => document.getElementById(i).getBoundingClientRect().top + scrollY));
-  ok(orden.every((x, i) => !i || orden[i - 1] < x) && orden[2] < (await p.evaluate(() => document.querySelector(".rg-pdfc").getBoundingClientRect().top + scrollY)), "orden: cifras, inicio/fin, lo apuntado, día a día, PDF, que no se pierda, y el mapa al final");
+  const orden = await p.evaluate(() => ["rg-marcas", "rg-cifras", "rg-dias", "rg-apuntado", "rg-guarda", "rg-ruta"].map(i => document.getElementById(i).getBoundingClientRect().top + scrollY));
+  ok(orden.every((x, i) => !i || orden[i - 1] < x) && orden[2] < (await p.evaluate(() => document.querySelector(".rg-pdfc").getBoundingClientRect().top + scrollY)), "orden (v432: inicio/fin junto a los botones): inicio/fin, cifras, día a día (v427), lo apuntado, PDF, que no se pierda, y el mapa al final");
   await p.screenshot({ path: OUT + "escrito-arriba.png", fullPage: false });
   // Lorena (3/12/2026): solo el país (y la zona, si quiere) donde empieza y donde acaba, escrito
   await p.selectOption("#rg-pais-ini", "F"); await p.waitForTimeout(300);
   ok(/empiezas la jornada en Francia/.test(await t("#rg-marca-msg")), "país donde empieza: " + await t("#rg-marca-msg"));
   ok(!(await p.isVisible("#rg-ruta-pide")), "no pregunta nada de la ruta al poner el país");
-  await p.selectOption("#rg-pais-ini", "E"); await p.fill("#rg-zona-ini", "Girona <b>"); await p.press("#rg-zona-ini", "Tab"); await p.waitForTimeout(300);
+  await p.selectOption("#rg-pais-ini", "E"); await p.selectOption("#rg-reg-ini", "__otra"); await p.fill("#rg-zona-ini", "Girona <b>"); await p.press("#rg-zona-ini", "Tab"); await p.waitForTimeout(300);
   ok(/empiezas la jornada en España, Girona/.test(await t("#rg-marca-msg")), "cambiarlo no duplica y la zona se añade: " + await t("#rg-marca-msg"));
   await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1200); await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" });
   ok(await p.inputValue("#rg-pais-ini") === "E" && await p.inputValue("#rg-zona-ini") === "Girona b", "se recuerda al volver (sin < >)");
