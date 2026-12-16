@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 429
+
+Mis descansos (Lorena: «sí» al país de inicio junto a los botones): `#rg-pais-rapido` debajo de Carga/Descarga con «País donde empiezas» y «País donde acabas» (`#rg-q-ini`, `#rg-q-fin`). Es el MISMO dato que el desplegable «País de inicio y país final de hoy» (`ccoo-registro-marcas`, sin claves nuevas): `ruta.js` copia las opciones, al elegir arriba cambia el select de abajo y dispara su `change` (que guarda), y `pintaPais`/el `change` repintan la fila de arriba. El desplegable de abajo se queda (con zona/ciudad y países de paso; la guía «Me he perdido» lo sigue señalando por id).
+
 ## Versión 428
 
 Registro, detalle del día (Lorena: «las horas las quiere en color»): la duración en negrita de cada fila de «Actividades» lleva el color de su actividad (`.rg-da-h > b`), y «inicio → fin · duración» va en un `span.rg-da-h` con `white-space: nowrap` para que no se parta. Solo estilo; textos y cálculos iguales.

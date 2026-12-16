@@ -3309,3 +3309,9 @@ html, body { overscroll-behavior-y: none; }
    «07:32 → 08:24 · 0:52» no se parte en dos líneas (sin quitar la letra grande: si no cabe, baja entero debajo del nombre). */
 #v-registro .rg-da .rg-da-h { white-space: nowrap; }
 #v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) .rg-da-h > b { color: var(--tono-tx); }
+
+/* v429 (Lorena: «país de inicio de una manera cómoda»): fila con el país donde empiezas y donde acabas, debajo de Carga/Descarga. Dos columnas; en pantallas estrechas o con letra grande, una debajo de otra. */
+#v-registro .rg-pais-rapido { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 10px 0; }
+#v-registro .rg-pais-rapido > div { flex: 1 1 150px; min-width: 0; }
+#v-registro .rg-pais-rapido label { display: block; font-weight: 700; margin: 0 0 4px; }
+#v-registro .rg-pais-rapido select { box-sizing: border-box; width: 100%; min-height: 48px; font: inherit; }

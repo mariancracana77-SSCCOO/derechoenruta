@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 429,
+   "fecha": "2026-12-16",
+   "titulo": "País de inicio y final junto a los botones",
+   "cambios": [
+    {
+     "que": "En Mis descansos puedes elegir el país donde empiezas y donde acabas justo debajo de Carga y Descarga, sin abrir el desplegable.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 428,
    "fecha": "2026-12-16",
    "titulo": "Duración de cada actividad en color",

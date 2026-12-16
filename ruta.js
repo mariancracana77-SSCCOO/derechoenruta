@@ -215,7 +215,16 @@
       if (document.activeElement !== ps) ps.value = p && ps.querySelector(`option[value="${CSS.escape(p)}"]`) ? p : "";
       if (document.activeElement !== zs) zs.value = z;
     }
+    if (typeof pintaRapido === "function") pintaRapido();
   }
+  // v429: el país de inicio y de fin también junto a los botones de apuntar (#rg-pais-rapido). Mismo dato: eligiendo aquí se cambia el desplegable de abajo y se guarda igual
+  const QUICK = { inicio: "rg-q-ini", fin: "rg-q-fin" };
+  for (const q in QUICK) { const s = $(QUICK[q]); if (s) s.innerHTML = $(PAIS_SEL[q][0]).innerHTML; }
+  const pintaRapido = () => { for (const q in QUICK) { const s = $(QUICK[q]), o = $(PAIS_SEL[q][0]); if (s && document.activeElement !== s) s.value = o.value; } };
+  $("rg-pais-rapido").addEventListener("change", (e) => {
+    const s = e.target.closest("select[data-q]"); if (!s) return; const o = $(PAIS_SEL[s.dataset.q][0]);
+    o.value = s.value; o.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   $("rg-marcas").addEventListener("change", (e) => {
     const q = e.target.dataset.que; if (!PAIS_SEL[q]) return;
     const [ps, zs] = PAIS_SEL[q].map($), p = RC.PAISES[ps.value] ? ps.value : "", z = limpiaZona(zs.value), l = marcas(), i = deHoy(l, q);
@@ -226,6 +235,7 @@
     const nom = [p ? T(RC.PAISES[p]) : "", z].filter(Boolean).join(", ");
     msgMarca(!nom ? T("Quitado.") : q === "inicio" ? T("Apuntado: empiezas la jornada en {p}.", { p: nom }) : T("Apuntado: acabas la jornada en {p}.", { p: nom }));
     if (window.RegistroPantalla) window.RegistroPantalla.refresca();
+    pintaRapido();
   });
   // v340: otros países por los que paso hoy (varios). Cada uno es una marca «frontera» con su país y la hora a la que se añadió; sale en el PDF como cruce de frontera
   // apuntado a mano. Quitar uno solo borra esa marca (con «Deshacer»); inicio y fin no se tocan.
