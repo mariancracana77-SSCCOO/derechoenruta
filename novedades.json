@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 428,
+   "fecha": "2026-12-16",
+   "titulo": "Duración de cada actividad en color",
+   "cambios": [
+    {
+     "que": "En el detalle del día, la duración de cada actividad lleva su color y la hora no se parte en dos líneas.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 427,
    "fecha": "2026-12-16",
    "titulo": "Mapa de hoy y orden de Mis descansos",

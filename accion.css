@@ -3304,3 +3304,8 @@ html, body { overscroll-behavior-y: none; }
 }
 #v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) > svg { color: var(--tono); }
 #v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) > span > b:first-child { color: var(--tono-tx); }
+
+/* v428 (Lorena: «las horas las quiere en color»): la duración de cada actividad (en negrita, al final de la fila) lleva también el color de su actividad, y
+   «07:32 → 08:24 · 0:52» no se parte en dos líneas (sin quitar la letra grande: si no cabe, baja entero debajo del nombre). */
+#v-registro .rg-da .rg-da-h { white-space: nowrap; }
+#v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) .rg-da-h > b { color: var(--tono-tx); }

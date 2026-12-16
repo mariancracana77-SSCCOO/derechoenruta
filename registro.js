@@ -852,7 +852,7 @@
     const ds = d.descansos.filter(x => !x.tipo.startsWith("pausa15"));
     if (ds.length) h += `<h3 class="rg-h3">${esc(T("Descansos y pausas"))}</h3><ul class="rg-dlista">${ds.map(x => `<li><b>${esc(T(NOMBRE_DESCANSO[x.tipo]))}</b><span>${esc(dia(x.s) + " " + hora(x.s))} → ${esc(x.abierta ? T("ahora") : dia(x.e) + " " + hora(x.e))} · ${esc(dur(x.e - x.s))}${x.abierta ? " · " + esc(T("en curso")) : ""}</span></li>`).join("")}</ul>`;
     h += `<h3 class="rg-h3">${esc(T("Actividades"))}</h3><ul class="rg-dlista">${d.acts.map(x => { const m = marcas(x);
-      return `<li class="rg-da rg-${x.t}">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b> ${esc(hora(x.s))} → ${esc(x.abierta && !x.sigue ? T("ahora") : (x.e === d.b ? "24:00" : hora(x.e)))} · <b>${esc(dur(x.e - x.s))}</b>${m.length ? `<small class="${x.m ? "rg-dudoso" : ""}">${esc(m.join(" · "))}</small>` : ""}</span></li>`; }).join("")}</ul>`;
+      return `<li class="rg-da rg-${x.t}">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b> <span class="rg-da-h">${esc(hora(x.s))} → ${esc(x.abierta && !x.sigue ? T("ahora") : (x.e === d.b ? "24:00" : hora(x.e)))} · <b>${esc(dur(x.e - x.s))}</b></span>${m.length ? `<small class="${x.m ? "rg-dudoso" : ""}">${esc(m.join(" · "))}</small>` : ""}</span></li>`; }).join("")}</ul>`;
     return h + `<div id="rg-dia-ruta" class="rg-dia-ruta"></div>`;
   }
   let diaVer = null; // inicio del día que se mira (null = hoy)

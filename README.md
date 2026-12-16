@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 428
+
+Registro, detalle del día (Lorena: «las horas las quiere en color»): la duración en negrita de cada fila de «Actividades» lleva el color de su actividad (`.rg-da-h > b`), y «inicio → fin · duración» va en un `span.rg-da-h` con `white-space: nowrap` para que no se parta. Solo estilo; textos y cálculos iguales.
+
 ## Versión 427
 
 Mis descansos, dos cosas: (1) «Ver la ruta de hoy en el mapa» (Lorena, iPhone: «no funciona»): en «Modo sencillo» el mapa de la página está oculto (`styles.css`, `#v-registro.rg-sencillo:not(.rg-mapa-on) #rg-mapa-sitio`), así que el botón abría el mapa donde no se ve. Ahora, en sencillo, lo abre en pantalla grande SIN empezar a grabar (clase `rg-mapa-ver`, que se quita al cerrar) y, si hoy no hay ruta, lo dice («Sin ruta apuntada en estas horas.»). (2) Orden de los desplegables (Lorena): Día a día, Lo apuntado, País de inicio y final, Sacar en PDF, Que no se pierda nada, Mapa; en «Me he perdido» los pasos de país y Día a día se intercambian para seguir ese orden (los selectores son por id, no cambian).
