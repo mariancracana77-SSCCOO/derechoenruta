@@ -3285,3 +3285,22 @@ html, body { overscroll-behavior-y: none; }
 #v-registro .rg-grupo.rg-go > h3 svg { color: inherit; }
 #v-registro .rg-cf.rg-t-s:not(.rg-mal) { --tono: #8a8f98; background: rgba(120, 125, 135, .12); border-left: 6px solid var(--tono); padding-left: 12px; border-radius: 8px; }
 #v-registro .rg-cf.rg-t-s:not(.rg-mal) + .rg-cf:not(.rg-t-s), #v-registro .rg-cf:not(.rg-t-s) + .rg-cf.rg-t-s { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(128, 133, 143, .55); }
+
+/* v426 (Lorena: «esto en registro de actividades también que tenga su icono/palabra su propio color»): en el detalle del día, cada fila de «Actividades» lleva el color de su
+   actividad en el icono y en el nombre (los mismos azul, naranja, morado y verde de las demás pantallas; el texto, en el tono oscuro/claro que se lee bien). Solo color. */
+#v-registro .rg-da.rg-c { --tono: #0e5fae; --tono-tx: #0b4a96; }
+#v-registro .rg-da.rg-r { --tono: #17733f; --tono-tx: #115a30; }
+#v-registro .rg-da.rg-o { --tono: #d98a00; --tono-tx: #8a5300; }
+#v-registro .rg-da.rg-d { --tono: #6b3fa0; --tono-tx: #55308a; }
+:root[data-theme="dark"] #v-registro .rg-da.rg-c { --tono: #5aa2f0; --tono-tx: #9cc8ff; }
+:root[data-theme="dark"] #v-registro .rg-da.rg-r { --tono: #4cc17a; --tono-tx: #8be0ac; }
+:root[data-theme="dark"] #v-registro .rg-da.rg-o { --tono: #ffb84d; --tono-tx: #ffcf85; }
+:root[data-theme="dark"] #v-registro .rg-da.rg-d { --tono: #b08be0; --tono-tx: #d2baf5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #v-registro .rg-da.rg-c { --tono: #5aa2f0; --tono-tx: #9cc8ff; }
+  :root:not([data-theme="light"]) #v-registro .rg-da.rg-r { --tono: #4cc17a; --tono-tx: #8be0ac; }
+  :root:not([data-theme="light"]) #v-registro .rg-da.rg-o { --tono: #ffb84d; --tono-tx: #ffcf85; }
+  :root:not([data-theme="light"]) #v-registro .rg-da.rg-d { --tono: #b08be0; --tono-tx: #d2baf5; }
+}
+#v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) > svg { color: var(--tono); }
+#v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) > span > b:first-child { color: var(--tono-tx); }

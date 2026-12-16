@@ -80,6 +80,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 ## Versión 368
 - Web del navegador, mapa de la portada (lo pidió Lorena: «al bajar con el móvil es algo agresivo el scroll»): el mapa y el camión ya no saltan a donde está el dedo; van hacia allí con más calma, con tope de velocidad y contando el tiempo real entre fotogramas (`web-pc.js`). En el móvil hay más recorrido entre una nota y la siguiente (125 % del alto de pantalla en vez del 100 %; `web.css`).
 
+## Versión 426
+
+Registro, detalle del día (Lorena, vía Coordinador v1: «esto en registro de actividades también que tenga su icono/palabra su propio color»): las filas de «Actividades» (`.rg-da.rg-c|o|d|r`) llevan el color de su actividad en el icono y en el nombre (mismos azul, naranja, morado y verde; texto en tono oscuro en claro y claro en oscuro). Solo CSS. Pendiente de comentar con Lorena: filas «Otros trabajos 19:58 → 19:58 · 0:00» (tramos de 0 min); no se ha cambiado.
+
 ## Versión 425
 
 Registro y mapa del día (Lorena: «lo calculado y km/h»): `MOSTRAR_KM_CALCULADO = false` y `MOSTRAR_VELOCIDAD = false` en `registro.js` (expuestos en `RegistroCuentas` y leídos por `ruta.js`). No se enseña la distancia calculada ni ninguna velocidad (pantalla, PDF, mapa del día) ni el aviso de puntos imprecisos; vuelven «Corregir la distancia del día» y «Tramos con ubicación» (con km, sin km/h). La distancia modificada a mano sí se ve. Ganancias, incentivos y km escritos a mano, sin tocar. Sustituye al interruptor `MOSTRAR_KM_Y_VELOCIDAD` de la v423.
