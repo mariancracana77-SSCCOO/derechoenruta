@@ -75,7 +75,7 @@
 
   // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los
   // dibujos de Figma (carpeta dib/) en los grupos que lo tienen. Solo adorno (alt vacío).
-  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "companeros", "micalendario", "rutasegura"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
+  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "normativa", "companeros", "micalendario", "rutasegura"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
@@ -92,6 +92,10 @@
     const ids = grupos().map(g => g[0]);
     const html = [];
     ids.forEach((id, i) => { if (PAR.includes(id)) { par.push(tarjetas[i]); if (id === PAR[PAR.length - 1] || ids.slice(i + 1).every(x => !PAR.includes(x))) { const t = par.join(""); if (t) html.push(`<div class="ar-par">${t}</div>`); par = []; } } else html.push(tarjetas[i]); });
+    // v432 (Lorena, captura de Tati: «Hay error aquí»): con un número impar de cuadros sueltos, el último quedaba solo en su fila con un hueco
+    // al lado. Ahora ese último ocupa todo el ancho (la fila de «Mi calendario» y «Ruta segura» ya va entera)
+    const sueltos = html.filter(t => t && !t.startsWith('<div class="ar-par">'));
+    if (sueltos.length % 2) { const u = sueltos[sueltos.length - 1], n = html.lastIndexOf(u); html[n] = u.replace('class="ar-grupo ', 'class="ar-grupo ar-ancho '); }
     $("ar-grupos").innerHTML = html.join("");
     $("ar-nada").hidden = !q || hay > 0;
   }

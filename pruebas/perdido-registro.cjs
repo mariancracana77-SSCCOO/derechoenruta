@@ -45,7 +45,7 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     const tt = vistos.map(v => v.txt).join(" || ");
     ok(/Inicio de jornada.*Finalizar jornada.*juntos|uno al lado del otro/.test(tt), `${tema}: el tour explica «Inicio de jornada» y «Finalizar jornada» juntos`);
     ok(/misma jornada que en Inicio y en Descansos/.test(tt) && /Elige qué haces/.test(tt), `${tema}: el tour explica que la jornada es una sola y «Elige qué haces»`);
-    ok(/país donde empiezas/.test(tt), `${tema}: el tour explica el país de inicio y fin y los otros países`);
+    ok(/país de inicio y el país final/.test(tt), `${tema}: el tour explica el país de inicio y fin y los otros países`);
     ok(/reloj para cambiar el día y la hora/.test(tt) && /papelera/.test(tt), `${tema}: el tour explica el reloj y la papelera de «Lo apuntado»`);
     ok(/a 24 h y a 45 h del semanal/.test(tt), `${tema}: el tour explica la hora del descanso semanal`);
     ok(/de qué día a qué día/.test(tt) && /resumen por días/.test(tt), `${tema}: el tour explica el PDF por días con resumen`);

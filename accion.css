@@ -3310,8 +3310,23 @@ html, body { overscroll-behavior-y: none; }
 #v-registro .rg-da .rg-da-h { white-space: nowrap; }
 #v-registro .rg-da:is(.rg-c, .rg-r, .rg-o, .rg-d) .rg-da-h > b { color: var(--tono-tx); }
 
-/* v429 (Lorena: «país de inicio de una manera cómoda»): fila con el país donde empiezas y donde acabas, debajo de Carga/Descarga. Dos columnas; en pantallas estrechas o con letra grande, una debajo de otra. */
-#v-registro .rg-pais-rapido { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 10px 0; }
-#v-registro .rg-pais-rapido > div { flex: 1 1 150px; min-width: 0; }
+/* v429/v432 (Lorena: «país inicio y país final… elegir por provincias»): debajo de Carga/Descarga, el país de inicio y el final, cada uno con su provincia o región
+   (o zona escrita), y debajo los otros países por los que pasas. Dos columnas; en pantallas estrechas o con letra grande, una debajo de otra. */
+#v-registro .rg-pais-rapido { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0; }
+#v-registro .rg-pais-rapido > .rg-pais-grupo { flex: 1 1 220px; min-width: 0; }
+#v-registro .rg-pais-rapido > :not(.rg-pais-grupo) { flex: 1 1 100%; }
 #v-registro .rg-pais-rapido label { display: block; font-weight: 700; margin: 0 0 4px; }
-#v-registro .rg-pais-rapido select { box-sizing: border-box; width: 100%; min-height: 48px; font: inherit; }
+#v-registro .rg-pais-rapido label[hidden], #v-registro .rg-pais-rapido [hidden] { display: none; }
+#v-registro .rg-pais-rapido :is(select, input[type="text"]) { box-sizing: border-box; width: 100%; max-width: none; min-height: 48px; font: inherit; font-size: 1.05rem; padding: 6px 10px; color: var(--tinta); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); margin: 0 0 8px; }
+#v-registro .rg-pais-rapido .rg-paso-fila select { margin: 0; }
+#v-registro .rg-paso > summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; color: var(--cond-azul-ic); text-decoration: underline; text-underline-offset: 3px; }
+#v-registro .rg-paso[open] > summary { margin-bottom: 6px; }
+#v-registro .rg-paso > summary:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 6px; }
+#v-registro .rg-paso-lista:empty { display: none; }
+
+/* v432 (Lorena: «Hay error aquí», pestaña Más): si queda un cuadro suelto en la última fila, ocupa todo el ancho y no deja hueco.
+   El dibujo de «Normativa importante» (dib/grupo-normativa.svg) va como los demás. */
+#ar-grupos > .ar-grupo.ar-ancho, body.ar #ar-grupos > .ar-grupo.ar-ancho { grid-column: 1 / -1; }
+/* v432: con letra muy grande en un móvil estrecho, «Normativa importante» y «Mi calendario» se cortaban por la derecha: el título de un cuadro de media fila
+   no pasa del ancho del cuadro (baja un poco la letra solo cuando no cabe) */
+@media (max-width: 380px) { html[data-letra="muy-grande"] body.ar #ar-grupos .ar-grupo:not(.ar-ancho) h2 button > span { font-size: min(1em, 6.6vw); } }
