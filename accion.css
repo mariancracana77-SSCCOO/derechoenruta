@@ -3330,3 +3330,11 @@ html, body { overscroll-behavior-y: none; }
 /* v432: con letra muy grande en un móvil estrecho, «Normativa importante» y «Mi calendario» se cortaban por la derecha: el título de un cuadro de media fila
    no pasa del ancho del cuadro (baja un poco la letra solo cuando no cabe) */
 @media (max-width: 380px) { html[data-letra="muy-grande"] body.ar #ar-grupos .ar-grupo:not(.ar-ancho) h2 button > span { font-size: min(1em, 6.6vw); } }
+
+/* v433 (el padre, por Lorena: «Eso lo quiere allí»): en Inicio, arriba, el logo horizontal completo en vez del icono + texto.
+   Modo claro: logo-dr-claro.webp; modo oscuro (sistema o interruptor «Oscuro»): logo-dr-oscuro.webp. Sin pastilla ni fondo: los dos son transparentes. */
+.ar-marca .ar-logo-h { display: block; flex: 0 1 auto; width: min(100%, 300px); height: auto; max-height: 92px; object-fit: contain; object-position: left center; border-radius: 0; background: none; }
+.ar-marca .ar-logo-oscuro { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ar-marca .ar-logo-claro { display: none; } :root:not([data-theme="light"]) .ar-marca .ar-logo-oscuro { display: block; } }
+:root[data-theme="dark"] .ar-marca .ar-logo-claro { display: none; }
+:root[data-theme="dark"] .ar-marca .ar-logo-oscuro { display: block; }
