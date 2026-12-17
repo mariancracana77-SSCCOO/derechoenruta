@@ -4333,3 +4333,16 @@ body.pr-visor-abierto { overflow: hidden; }
 /* v445 (Lorena y su padre: el mapa de «Grabar mi ruta» ocupa casi toda la pantalla; lo quiere más pequeño, sin pantalla completa): en el modo sencillo la capa del mapa
    es una ventana intermedia, pegada abajo, de ~58 % de la altura, con el botón cerrar visible, el mapa dentro y los botones +, − y centrar. Solo tamaño. */
 body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inset: auto 0 0 0; height: 58vh; height: 58dvh; min-height: 300px; max-height: 100%; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); border-top: 3px solid var(--cond-azul, #0e5fae); }
+
+/* v446 (Lorena: mapa «tipo Google Maps con miniatura»): con el mapa grande abierto, al irte a otra pantalla de la app el mapa se queda como una miniatura arriba a la derecha
+   (flotando, colgada de <body>); tocarla la vuelve a poner grande, un botón la achica y la X la cierra. La ruta se sigue grabando igual. */
+.rg-mini-bot { display: none; }
+.rg-mb-achica { display: none; }
+.rg-mapa-capa.rg-mapa-grande .rg-mb-achica { display: inline-grid; }
+.rg-mapa-capa.rg-mapa-mini { inset: 78px 8px auto auto; width: 132px; height: 172px; z-index: 2900; border-radius: 14px; overflow: hidden; border: 2px solid var(--cond-azul, #0e5fae); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); cursor: pointer; }
+.rg-mapa-capa.rg-mapa-mini :is(.rg-mapa-barra, .rg-mapa-horas, .rg-mapa-msg, .rg-mapa-res, .rg-mapa-bot) { display: none !important; }
+.rg-mapa-capa.rg-mapa-mini .rg-mapa-caja { flex: 1 1 auto; height: 100%; min-height: 0; }
+.rg-mapa-capa.rg-mapa-mini .rg-mini-bot { display: flex; gap: 6px; position: absolute; top: 4px; right: 4px; z-index: 600; }
+.rg-mapa-capa.rg-mapa-mini .rg-mini-bot .rg-mb { width: 40px; height: 40px; min-height: 40px; padding: 0; display: inline-grid; place-items: center; }
+.rg-mapa-capa.rg-mapa-flota.rg-mapa-medio.rg-mapa-grande { inset: auto 0 0 0; height: 58vh; height: 58dvh; min-height: 300px; max-height: 100%; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); border-top: 3px solid var(--cond-azul, #0e5fae); }
+.rg-mapa-capa.rg-mapa-flota.rg-mapa-medio :is(.rg-mapa-horas, .rg-mapa-res, [data-m=ant], [data-m=sig], [data-m=grande], [data-m=oscuro], [data-m=toda]) { display: none !important; }

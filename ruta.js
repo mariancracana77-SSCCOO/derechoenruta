@@ -347,7 +347,25 @@
       if (!FIX || Date.now() - FIX.t > 5 * M) try { if (navigator.permissions && "geolocation" in navigator) navigator.permissions.query({ name: "geolocation" }).then(q => { if (q.state === "granted") navigator.geolocation.getCurrentPosition((p) => { FIX = { la: p.coords.latitude, lo: p.coords.longitude, ac: p.coords.accuracy, t: Date.now() }; this.yo(); if (this.vivos && !this.vivos.p.length && !hayViaje()) this.encuadra(); }, () => {}, { enableHighAccuracy: true, maximumAge: 60000, timeout: 20000 }); }, () => {}); } catch (_) { /* nada */ }
     },
     // «Cerrar» solo sale de la pantalla completa: el mapa se queda en la página.
+    // v446: miniatura flotante. Al irte a otra pantalla con el mapa grande abierto, no se cierra: pasa a un cuadrito arriba a la derecha (la ruta sigue grabándose);
+    // tocarlo lo vuelve a poner grande y la X lo cierra. Se cuelga de <body> porque la pantalla del Registro se esconde al irte.
+    minimiza() {
+      const c = this.capa; if (!c || c.hidden || !this.abierto) return;
+      this.mini = true; c.classList.remove("rg-mapa-grande"); c.classList.add("rg-mapa-flota", "rg-mapa-mini"); c.removeAttribute("role"); c.removeAttribute("aria-modal");
+      document.body.classList.remove("rg-mapa-abierto"); document.body.appendChild(c);
+      setTimeout(() => { if (this.m) { this.m.invalidateSize(); this.encuadra(); } }, 80);
+    },
+    amplia() {
+      const c = this.capa; if (!c || !this.mini) return;
+      c.classList.remove("rg-mapa-mini"); this.mini = false; c.classList.toggle("rg-mapa-medio", sencillo()); this.grande(true);
+    },
+    devuelve() { // vuelta a la pantalla del Registro: el mapa vuelve a su sitio
+      const c = this.capa; if (!c || !c.classList.contains("rg-mapa-flota")) return;
+      const era = this.mini; c.classList.remove("rg-mapa-flota", "rg-mapa-mini", "rg-mapa-medio"); this.mini = false; $("rg-mapa-sitio").appendChild(c);
+      if (era) this.grande(true);
+    },
     cierra() {
+      this.devuelve();
       if (this.capa && this.capa.classList.contains("rg-mapa-grande")) this.grande(false);
       if (sencillo() && manual) { manual = false; para(); pinta(); $("rg-mapa-yo").focus(); } // v274: en sencillo, cerrar el mapa apaga la ubicación
     },
@@ -373,7 +391,7 @@
       try { if (window.ResizeObserver) new ResizeObserver(r).observe(this.capa.querySelector(".rg-mapa")); } catch (_) { /* nada */ }
       document.addEventListener("visibilitychange", () => { if (!document.hidden) r(); });
       addEventListener("pageshow", r); addEventListener("orientationchange", r);
-      addEventListener("hashchange", () => setTimeout(() => { r(); if (this.capa && this.capa.classList.contains("rg-mapa-grande") && document.body.dataset.vista && document.body.dataset.vista !== "registro") this.grande(false); }, 200)); // al irte de Registro, el mapa grande se cierra (si no, la página quedaba sin poder moverse)
+      addEventListener("hashchange", () => setTimeout(() => { r(); const v = document.body.dataset.vista; if (!this.capa || !v) return; if (v !== "registro") { if (this.capa.classList.contains("rg-mapa-grande")) this.minimiza(); } else if (this.capa.classList.contains("rg-mapa-flota")) this.devuelve(); }, 200)); // al irte de Registro, el mapa grande se cierra (si no, la página quedaba sin poder moverse)
     },
     msg(t) { if (this.capa) this.capa.querySelector(".rg-mapa-msg").textContent = t; },
     monta() {
@@ -386,11 +404,23 @@
         <div class="rg-mapa-caja"><div class="rg-mapa"></div>
         <div class="rg-mapa-bot"><button type="button" class="rg-mb" data-m="mas" aria-label="${esc(T("Acercar"))}">${ico("mas")}</button><button type="button" class="rg-mb" data-m="menos" aria-label="${esc(T("Alejar"))}">${ico("menos")}</button><button type="button" class="rg-mb" data-m="yo" aria-label="${esc(T("Ver mi ubicación"))}">${ico("diana")}</button><button type="button" class="rg-mb" data-m="toda" aria-label="${esc(T("Ver toda la ruta"))}">${ico("mapa")}</button><button type="button" class="rg-mb" data-m="oscuro" aria-label="${esc(T("Pantalla oscura para gastar menos batería"))}" aria-pressed="false">${ico("luna")}</button></div></div>
         <p class="rg-mapa-msg" aria-live="polite"></p><div class="rg-mapa-res"></div>`;
+      // v446 (Lorena: mapa «tipo Google Maps con miniatura»): botón para hacerlo pequeño y, ya pequeño, los de agrandar y cerrar
+      const SVG_ACH = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l7-7M15 3v7h7M10 14l-7 7M9 21v-7H2"/></svg>';
+      const SVG_AGR = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l7-7M16 3h5v5M10 14l-7 7M8 21H3v-5"/></svg>';
+      const SVG_X = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      const ach = document.createElement("button"); ach.type = "button"; ach.className = "rg-mb rg-mb-achica"; ach.dataset.m = "achica"; ach.setAttribute("aria-label", T("Hacer el mapa pequeño")); ach.innerHTML = SVG_ACH;
+      c.querySelector(".rg-mapa-bot").appendChild(ach);
+      const mini = document.createElement("div"); mini.className = "rg-mini-bot";
+      mini.innerHTML = `<button type="button" class="rg-mb" data-m="amplia" aria-label="${esc(T("Agrandar el mapa"))}">${SVG_AGR}</button><button type="button" class="rg-mb" data-m="x" aria-label="${esc(T("Cerrar el mapa"))}">${SVG_X}</button>`;
+      c.appendChild(mini);
       $("rg-mapa-sitio").appendChild(c); this.capa = c;
       c.addEventListener("click", (e) => {
+        if (c.classList.contains("rg-mapa-mini") && !e.target.closest("[data-m=x]")) { this.amplia(); return; }
         const b = e.target.closest("[data-m]"); if (!b || b.tagName === "SELECT" || b.tagName === "INPUT") return;
         const q = b.dataset.m;
-        if (q === "x") this.cierra();
+        if (q === "achica") this.minimiza();
+        else if (q === "amplia") this.amplia();
+        else if (q === "x") this.cierra();
         else if (q === "grande") this.grande(!c.classList.contains("rg-mapa-grande"));
         else if (q === "mas" && this.m) this.m.zoomIn();
         else if (q === "menos" && this.m) this.m.zoomOut();

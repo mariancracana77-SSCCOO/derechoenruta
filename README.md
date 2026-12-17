@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 446
+
+Mapa en miniatura flotante (Lorena, «tipo Google Maps»): con el mapa grande abierto (Grabar mi ruta / Ver la ruta de hoy), si te vas a otra pantalla de la app el mapa NO se cierra: pasa a una miniatura (132×172 px, arriba a la derecha, bajo la barra) colgada de `<body>` (`.rg-mapa-flota.rg-mapa-mini`), con botones agrandar y cerrar; tocarla la vuelve a poner grande (la ventana intermedia de la v445 en modo sencillo) y el botón nuevo `data-m="achica"` (junto al +, − y centrar) la hace pequeña a mano. Al volver a la pantalla del Registro el mapa vuelve a su sitio (`devuelve()`). La ruta se sigue grabando (no se llama a `cierra()` hasta pulsar la X). Código en `ruta.js` (`minimiza/amplia/devuelve`), estilos al final de `styles.css`. Solo dentro de la app.
+
 ## Versión 445
 
 Mapa de «Grabar mi ruta» / «Ver la ruta de hoy» (Lorena y su padre: «ocupa casi toda la pantalla; más pequeño, sin pantalla completa»): en el modo sencillo la capa (`.rg-mapa-capa.rg-mapa-grande`) pasa a ser una ventana intermedia pegada abajo de ~58 % de la altura (`height: 58dvh; min-height: 300px`), con la X, el mapa y los botones +, − y centrar dentro. Solo tamaño en `styles.css` (regla `body.rg-mapa-abierto #v-registro.rg-sencillo …`); la pantalla completa del modo completo no cambia.

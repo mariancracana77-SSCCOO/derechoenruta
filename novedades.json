@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 446,
+   "fecha": "2026-12-17",
+   "titulo": "Mapa en miniatura al cambiar de pantalla",
+   "cambios": [
+    {
+     "que": "Si tienes el mapa de tu ruta abierto y te vas a otra pantalla de la app, el mapa se queda como una miniatura arriba a la derecha. Tócala para agrandarla o cierra con la X.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 445,
    "fecha": "2026-12-17",
    "titulo": "Mapa de la ruta más pequeño",
