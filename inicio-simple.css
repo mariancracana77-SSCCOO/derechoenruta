@@ -104,3 +104,15 @@
 }
 /* v401 (Lorena): el botón «Ver la cabina / Vista sencilla» ya no sale; el móvil se queda siempre en la vista sencilla (no se borra nada) */
 .ini-vista { display: none !important; }
+
+/* v444 (Lorena: «en modo oscuro el inicio, en vez de blanco, un gris que quede bien; que no duela a los ojos»): en oscuro el tique y las cuatro teclas pasan de casi blanco a grises oscuros suaves, con el texto en gris claro (nunca blanco puro). Solo color. */
+@media (max-width: 999px) {
+  :root[data-theme="dark"].ini-simple #ar-reg .ar-reg-in { --papel: #2b313c; --p-ink: #e3e7ee; --p-ink2: #b3bbc8; }
+  :root[data-theme="dark"].ini-simple #ar-reg .ar-rb, :root[data-theme="dark"].ini-simple #rg-botones .ar-rb { background: linear-gradient(180deg, #3b4352 0%, #323946 60%, #2b313c 100%); color: #e3e7ee; box-shadow: 0 4px 0 #1b2029, 0 6px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  :root[data-theme="dark"].ini-simple #ar-reg .ar-rb::before, :root[data-theme="dark"].ini-simple #rg-botones .ar-rb::before { background: linear-gradient(180deg, #1f242d, #2f3642); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .08); }
+}
+@media (max-width: 999px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]).ini-simple #ar-reg .ar-reg-in { --papel: #2b313c; --p-ink: #e3e7ee; --p-ink2: #b3bbc8; }
+  :root:not([data-theme="light"]).ini-simple #ar-reg .ar-rb, :root:not([data-theme="light"]).ini-simple #rg-botones .ar-rb { background: linear-gradient(180deg, #3b4352 0%, #323946 60%, #2b313c 100%); color: #e3e7ee; box-shadow: 0 4px 0 #1b2029, 0 6px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  :root:not([data-theme="light"]).ini-simple #ar-reg .ar-rb::before, :root:not([data-theme="light"]).ini-simple #rg-botones .ar-rb::before { background: linear-gradient(180deg, #1f242d, #2f3642); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .08); }
+}

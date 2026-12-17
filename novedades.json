@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 444,
+   "fecha": "2026-12-17",
+   "titulo": "Modo oscuro más suave en Inicio",
+   "cambios": [
+    {
+     "que": "En modo oscuro, el registro de Inicio y los botones de actividad dejan de ser casi blancos y pasan a grises oscuros suaves.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 443,
    "fecha": "2026-12-17",
    "titulo": "Iconos de Mis incentivos con su color",

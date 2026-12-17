@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 444
+
+Modo oscuro, Inicio (Lorena: «en vez de blanco, un gris que quede bien; duele mucho a los ojos»): el tique del Registro (`#ar-reg .ar-reg-in`: `--papel #2b313c`, tinta `#e3e7ee`/`#b3bbc8`) y las cuatro teclas de actividad (`.ar-rb`, degradado gris oscuro) dejan de ser casi blancos; el texto sale en gris claro, nunca blanco puro. Solo color en `inicio-simple.css`, en las dos reglas de oscuro (manual y automático). El Registro usa las mismas teclas, así que también cambian ahí.
+
 ## Versión 443
 
 Mis incentivos: iconos propios y con su color delante de cada concepto (Lorena y su padre: «cada cosa fácil de identificar, no iconos sosos»; ADR en naranja ADR). Nuevos, dibujados en SVG dentro de `ganancias.js`: `IC_ADR` (placa naranja de ADR), `IC_DORMIR` (cama con luna y zzz), `IC_DESAYUNO` (taza con vapor), `IC_PALET` (palet con cajas y flecha), `IC_NOCHE_FUERA` (chincheta roja con luna), `IC_FINDE` (calendario con sol), `IC_KM` (carretera con cartel verde). Los de nocturnidad, festividad, comer, cenar y dieta completa se quedan; «Horas sindicales» mantiene su logo. Estilos `.gan-ic-*` al final de `accion.css` (fondo claro neutro; en oscuro, crema). No se tocan importes, cálculos ni datos guardados.
