@@ -68,7 +68,7 @@ if (typeof module !== "undefined") module.exports = BAJA;
     const r = BAJA.calcula({ tipo, base, dias, hosp: comun && $("ba-hosp").checked, veces: comun && $("ba-veces").checked });
     let h = "";
     if (r.cortado) h += caja(esc(T("Una baja dura como mucho 545 días (365 y una prórroga de 180): contamos 545.")));
-    if (tipo === "anl" || tipo === "ep") h += `<div class="zc-aviso">${esc(T("El convenio de Girona no dice nada de este caso: solo se cuenta lo que paga la Seguridad Social. Pregunta a un delegado si tu empresa lo mejora."))}</div>`;
+    if (tipo === "anl" || tipo === "ep") h += `<div class="zc-aviso">${esc(T("El convenio de Girona no dice nada de este caso: solo se cuenta lo que paga la Seguridad Social. Pregunta en «Dudas» si tu empresa lo mejora."))}</div>`;
     h += caja(esc(T("Tu base reguladora: {e} al día (la base de cotización ÷ 30).", { e: eur(r.diario) })));
     h += `<div class="panel zc-caja zc-resultado"><table class="zc-tabla zc-parte">`;
     for (const f of r.filas) {

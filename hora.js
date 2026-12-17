@@ -36,7 +36,7 @@
     if (mx > 0) {
       const d = mx - hxc;
       out += d < -0.005
-        ? `<div class="zc-mal">${TH("Tu hora extra de nómina ({x}) está **{d} por debajo** de la tabla del convenio. Por cada 10 horas extra son unos {d10} menos. Habla con un delegado.", { x: eur(mx), d: eur(-d), d10: eur(-d * 10) })}</div>`
+        ? `<div class="zc-mal">${TH("Tu hora extra de nómina ({x}) está **{d} por debajo** de la tabla del convenio. Por cada 10 horas extra son unos {d10} menos. Pregunta en «Dudas».", { x: eur(mx), d: eur(-d), d10: eur(-d * 10) })}</div>`
         : `<div class="zc-ok">${esc(T("Tu hora extra de nómina ({x}) es igual o mayor que la del convenio. Bien.", { x: eur(mx) }))}</div>`;
     } else out += `<div class="zc-aviso">${esc(T("Escribe lo que te pagan por hora extra en la nómina y te digo si coincide con la del convenio."))}</div>`;
     $("ho-out").innerHTML = out;

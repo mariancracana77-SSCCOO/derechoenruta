@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=435">
-<script src="almacen.js?v=435"></script>
-<script src="lectura.js?v=435"></script>
-<link rel="stylesheet" href="styles.css?v=435">
-<link rel="stylesheet" href="social.css?v=435">
-<link rel="stylesheet" href="accion.css?v=435">
-<link rel="stylesheet" href="web.css?v=435" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=435">
-<link rel="stylesheet" href="inicio-simple.css?v=435">
-<script src="inicio-simple.js?v=435"></script>
+<link rel="stylesheet" href="fuentes.css?v=436">
+<script src="almacen.js?v=436"></script>
+<script src="lectura.js?v=436"></script>
+<link rel="stylesheet" href="styles.css?v=436">
+<link rel="stylesheet" href="social.css?v=436">
+<link rel="stylesheet" href="accion.css?v=436">
+<link rel="stylesheet" href="web.css?v=436" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=436">
+<link rel="stylesheet" href="inicio-simple.css?v=436">
+<script src="inicio-simple.js?v=436"></script>
 </head>
 <body class="publica ar">
 
@@ -517,7 +517,7 @@
   <section class="vista" id="v-calcula">
     <h1 class="titulo-vista">Calcula</h1>
     <p class="intro-vista">Haz cuentas rápidas con los datos del convenio. Todo se calcula en tu móvil: no se guarda ni se envía nada.</p>
-    <div class="aviso-datos" id="calc-aviso"><span data-i="alerta"></span><span><b id="calc-aviso-txt">Cálculo orientativo. Ante cualquier duda, pregunta a un delegado.</b> <a href="#delegados">Hablar con un delegado</a></span></div>
+    <div class="aviso-datos" id="calc-aviso"><span data-i="alerta"></span><span><b id="calc-aviso-txt">Cálculo orientativo. Ante cualquier duda, pregunta en «Dudas».</b> <a href="#buzon">Preguntar en Dudas</a></span></div>
     <div class="selector-calc" role="tablist" aria-label="Qué quieres calcular">
       <button role="tab" data-calc="vacaciones" aria-selected="true"><span data-i="calendario"></span>Vacaciones</button>
       <button role="tab" data-calc="permisos" aria-selected="false"><span data-i="convenio"></span>Permisos</button>
@@ -548,7 +548,7 @@
     <p class="msg" id="desc-idioma-msg" role="status"></p>
     <div class="ar-desc-escena" id="ar-desc-escena" aria-hidden="true"></div>
     <p class="intro-vista" data-dt="intro">Tu descanso diario y semanal: cuándo te toca y cuántas horas tienes que compensar. Se guarda solo en este móvil.</p>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span data-dt="oficial">Solo es una ayuda para organizarte: sirve para saber cuándo te toca descansar y llevar la cuenta de lo que tienes que compensar. No es una prueba oficial ni sustituye al tacógrafo: manda lo que registra el tacógrafo y el Reglamento (CE) 561/2006. Cálculos según el cuadernillo «Tiempos de conducción y descanso» de FENADISMER (mayo 2026) y el II Acuerdo Marco. Ante la duda, pregunta a un delegado.</span></p>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span data-dt="oficial">Solo es una ayuda para organizarte: sirve para saber cuándo te toca descansar y llevar la cuenta de lo que tienes que compensar. No es una prueba oficial ni sustituye al tacógrafo: manda lo que registra el tacógrafo y el Reglamento (CE) 561/2006. Cálculos según el cuadernillo «Tiempos de conducción y descanso» de FENADISMER (mayo 2026) y el II Acuerdo Marco. Ante la duda, pregunta en «Dudas».</span></p>
     <details class="desc-guia" id="desc-guia"><summary><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg><span data-dt="guiatit">Cómo se usa (guía rápida)</span></summary><div id="desc-guia-cuerpo"></div></details>
     <div id="desc-app"></div>
     <nav class="desc-tabs" id="desc-tabs" role="tablist" aria-label="Mis descansos">
@@ -860,8 +860,8 @@
         <li>Pide copia de la carta de despido y del finiquito.</li>
       </ul>
     </div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo: no sustituye al convenio ni al asesoramiento de un delegado o un abogado laboralista. Cálculo con el convenio de Girona 2026-2027 (tablas salariales, antigüedad del 10% cada tramo, 3 pagas extra de 30 días y 25 días laborables de vacaciones) y el Estatuto de los Trabajadores. Supuestos: verano se devenga de enero a junio y Navidad de julio a diciembre; el día de vacaciones se valora de forma aproximada. Tu contrato o un acuerdo de empresa pueden mejorar estos importes. El finiquito tributa y cotiza; la indemnización legal por despido está exenta de IRPF hasta el límite legal.</span></p>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo: no sustituye al convenio ni al asesoramiento de un abogado laboralista. Cálculo con el convenio de Girona 2026-2027 (tablas salariales, antigüedad del 10% cada tramo, 3 pagas extra de 30 días y 25 días laborables de vacaciones) y el Estatuto de los Trabajadores. Supuestos: verano se devenga de enero a junio y Navidad de julio a diciembre; el día de vacaciones se valora de forma aproximada. Tu contrato o un acuerdo de empresa pueden mejorar estos importes. El finiquito tributa y cotiza; la indemnización legal por despido está exenta de IRPF hasta el límite legal.</span></p>
   </section>
 
   <!-- TEST DE ADR (Zona Conductores, petición n.º 39): test, placa naranja y cómo sacar el carnet; no se guarda nada (adr.js) -->
@@ -874,7 +874,7 @@
       <button type="button" role="tab" data-adr-tab="2">Sacar el carnet</button>
     </nav>
     <div id="adr-vista" aria-live="polite"></div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo: material de repaso, no sustituye al examen oficial. El examen oficial se basa en el texto del ADR vigente y en lo que explica tu centro de formación. Comprueba duración, precios y fechas con un centro autorizado.</span></p>
   </section>
 
@@ -910,7 +910,7 @@
       <input id="ho-hx" type="number" inputmode="decimal" placeholder="Ej. 11,50">
     </div>
     <div id="ho-out" aria-live="polite"></div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Cálculo orientativo. La hora ordinaria se obtiene dividiendo el salario anual (12 mensualidades más 3 pagas extra de 30 días, con salario base, plus convenio y antigüedad) entre las horas de trabajo efectivo al año. La hora extra del convenio es la de la tabla salarial. Si tu empresa tiene mejoras por contrato o acuerdo, pueden salir cifras distintas. Sin comprobar con el BOP 160 (20/08/2026): las tablas 2026-2027, las 1.766 horas, las 3 pagas extra y la hora extra de cada categoría.</span></p>
   </section>
 
@@ -962,8 +962,8 @@
         <li><b>No se calcula:</b> los años que faltan en tu vida laboral (lagunas), el recorte cuando la pensión pasa del tope máximo, el límite de ingresos de la pensión mínima, los complementos por hijos y los años trabajados en otros países.</li>
       </ul>
     </details>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Cálculo orientativo; no sustituye al de la Seguridad Social. Las cifras cambian cada año. Antes de decidir nada, pide tu informe a la Seguridad Social o pregunta a un delegado.</span></p>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Cálculo orientativo; no sustituye al de la Seguridad Social. Las cifras cambian cada año. Antes de decidir nada, pide tu informe a la Seguridad Social o pregunta en «Dudas».</span></p>
   </section>
 
   <!-- MI BAJA MÉDICA (Zona Conductores, petición n.º 72 del padre, v216): Seguridad Social comprobada en el BOE y art. 24 del convenio de Girona 2026-2027; no se guarda nada (baja.js) -->
@@ -982,7 +982,7 @@
       <div id="ba-comun-caja">
         <label class="check"><input type="checkbox" id="ba-hosp"><span>Estoy ingresado en el hospital (o esperando el ingreso, hasta 15 días, o recuperándome después), con justificante médico</span></label>
         <label class="check"><input type="checkbox" id="ba-veces"><span>Este año ya he tenido 2 bajas que pasaron de 60 días</span></label>
-        <p class="zc-pista">El convenio paga el 100 % desde el día 61 «como máximo dos veces al año». Si no sabes cómo se cuentan, pregunta a un delegado.</p>
+        <p class="zc-pista">El convenio paga el 100 % desde el día 61 «como máximo dos veces al año». Si no sabes cómo se cuentan, pregunta en «Dudas».</p>
       </div>
     </div>
     <div id="ba-out" aria-live="polite"></div>
@@ -997,8 +997,8 @@
         <li><b>Una baja dura como mucho 365 días</b>, que se pueden alargar 180 más (art. 169). Comprobado en el BOE, 24/11/2026.</li>
       </ul>
     </details>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Cálculo orientativo; no sustituye al de la Seguridad Social ni a tu nómina. Si tu empresa paga más que el convenio, cobrarás más. Si algo no te cuadra, pregunta a un delegado.</span></p>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Cálculo orientativo; no sustituye al de la Seguridad Social ni a tu nómina. Si tu empresa paga más que el convenio, cobrarás más. Si algo no te cuadra, pregunta en «Dudas».</span></p>
   </section>
 
   <!-- COMPARADORA DE NÓMINAS (Zona Conductores, petición n.º 74 del padre, v218): dos nóminas tuyas, tu nómina con el convenio de Girona y qué es cada concepto; tablas de convenio-girona.js; no se guarda ni se envía nada (nomina.js) -->
@@ -1069,8 +1069,8 @@
         <li><b>Los descuentos</b> (Seguridad Social e IRPF) cambian según la persona y el año: aquí no se calculan, solo se comparan los de tus nóminas.</li>
       </ul>
     </details>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo: el convenio marca lo mínimo, tu empresa puede pagar más. Si algo no te cuadra, pregunta a un delegado antes de reclamar.</span></p>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo: el convenio marca lo mínimo, tu empresa puede pagar más. Si algo no te cuadra, pregunta en «Dudas» antes de reclamar.</span></p>
   </section>
 
   <!-- TAPAR DATOS PRIVADOS (Zona Conductores, v220; paso 1 del plan de la nómina, aprobado por Lorena el 26/11/2026): tapa en negro los datos personales de un PDF o una foto y da una imagen nueva; todo en el móvil, no se sube ni se guarda nada (tapar.js) -->
@@ -1113,8 +1113,8 @@
     <div class="zc-chips" id="dic-chips" role="group" aria-label="Filtrar por tema"></div>
     <p class="zc-pista" id="dic-cuenta" aria-live="polite"></p>
     <div id="dic-lista"></div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Definiciones orientativas para entender el lenguaje del sector. Para un caso concreto, consulta con un delegado.</span></p>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Definiciones orientativas para entender el lenguaje del sector. Para un caso concreto, pregunta en «Dudas».</span></p>
   </section>
 
   <!-- SIMULADOR DE CARGA (Zona Conductores, petición n.º 46): el simulador del padre con sus cuentas tal cual; guarda las recogidas en el móvil, clave «ccoo-remolque» (carga.js) -->
@@ -1265,7 +1265,7 @@
       <div id="es-out" aria-live="polite"></div>
       <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Cálculo orientativo de cinchas por encima de la carga (amarre por rozamiento) según la norma EN 12195-1:2010 para carretera: fuerzas de 0,8 del peso hacia delante y 0,5 hacia atrás y de lado; margen de seguridad de 1,25 hacia delante y 1,1 en las demás. No calcula otros amarres (en lazo, directo, con barras o calzos). Comprueba que las cinchas y los puntos de amarre están bien y vuelve a tensarlas en la ruta.</span></p>
     </div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
   </section>
 
   <!-- MULTAS EN EUROPA (Zona Conductores, petición n.º 49): datos de la tabla «multas_paises» (panel: «Multas en Europa»); guarda solo el país y el tema elegidos, clave «ccoo-multas» (multas.js) -->
@@ -1287,10 +1287,10 @@
         <li>Pide siempre el papel de la multa y el justificante si pagas en el acto.</li>
         <li>No firmes lo que no entiendas: puedes escribir que no entiendes el idioma.</li>
         <li>Muchas multas de tacógrafo y descansos se ponen al conductor y a la empresa. Avisa a la empresa el mismo día.</li>
-        <li>Si crees que la multa no es justa, guárdalo todo y habla con un delegado.</li>
+        <li>Si crees que la multa no es justa, guárdalo todo y pregunta en «Dudas».</li>
       </ul>
     </div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Guía orientativa: los importes cambian y cada país los aplica a su manera. Manda lo que diga la ley de cada país y el agente que te para. Lo marcado «Revisar» no se ha podido confirmar en una página oficial.</span></p>
   </section>
 
@@ -1346,7 +1346,7 @@
         <li>Si te pasas de estos límites, hace falta una autorización de transporte especial.</li>
       </ul>
     </div>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Basado en el artículo 15 del Reglamento General de Circulación y el panel V-20 del Reglamento General de Vehículos. Orientativo: no sustituye a la norma ni a la autorización de transporte especial. Ante cualquier duda, consulta con tu empresa o con Tráfico antes de salir.</span></p>
   </section>
 
@@ -1985,7 +1985,7 @@
         <li><b>En el tacógrafo</b> hay que marcar que vas en ferry o tren (el símbolo del barco). Cómo se hace cambia según el tacógrafo: mira su manual. <span class="fe-fuente">Sin comprobar para cada modelo.</span></li>
       </ul>
     </details>
-    <a class="btn zc-delegado" href="#delegados"><svg class="icono p" aria-hidden="true"><use href="#i-telefono"/></svg>Hablar con un delegado</a>
+    <a class="btn zc-delegado" href="#buzon"><svg class="icono p" aria-hidden="true"><use href="#i-pregunta"/></svg>Preguntar en Dudas</a>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Basado en el artículo 9 del Reglamento (CE) 561/2006, cambiado por el Reglamento (UE) 2020/1054. Orientativo: no sustituye a la norma. Haz siempre las anotaciones que pida el tacógrafo.</span></p>
   </section>
   <!-- GUÍA DE TESTIGOS (Zona Conductores > Utilidades en ruta, petición n.º 65, v196): carpetas por marca (DAF); guarda la carpeta abierta en «ccoo-testigos» (testigos.js) -->
@@ -2120,7 +2120,7 @@
     <section class="panel buzon" id="buzon" aria-labelledby="buzon-tit">
       <h2 id="buzon-tit">Buzón anónimo</h2>
       <p>¿Tienes una pregunta o una sugerencia para Derecho en Ruta? Escríbela aquí. <b>No sabemos quién la envía.</b></p>
-      <div class="aviso-datos"><span data-i="alerta"></span><span>No pongas tu nombre, ni el de compañeros, ni teléfonos o emails. Si quieres una respuesta personal, <a href="#delegados">habla con un delegado</a>.</span></div>
+      <div class="aviso-datos"><span data-i="alerta"></span><span>No pongas tu nombre, ni el de compañeros, ni teléfonos o emails.</span></div>
       <div class="tipo-buzon" role="radiogroup" aria-label="Qué quieres enviar">
         <label><input type="radio" name="buzon-tipo" value="Pregunta" checked><span>Una pregunta</span></label>
         <label><input type="radio" name="buzon-tipo" value="Sugerencia"><span>Una sugerencia</span></label>
@@ -2175,7 +2175,7 @@
     <div class="pie-web">
       <div class="pie-marca"><img src="logo.png" alt="" width="52" height="52"><b>Derecho en Ruta</b></div>
       <div class="pie-col"><p id="pie-web-txt">Derecho en Ruta. Herramientas para toda la plantilla.</p><span id="pie-afiliate"></span></div>
-      <div class="pie-col"><h2>Contacto</h2><a href="#delegados">Hablar con un delegado</a><span id="pie-tg"></span><a href="#buzon">Buzón anónimo</a><span id="pie-avisos"></span></div>
+      <div class="pie-col"><h2>Contacto</h2><span id="pie-tg"></span><a href="#buzon">Preguntar en Dudas</a><span id="pie-avisos"></span></div>
     </div>
     <span class="pie-largo">Web informativa de Derecho en Ruta. No recoge datos personales ni usa cookies de seguimiento: solo cuenta, de forma anónima, cuántas veces se abre cada día.<br></span>
     <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad y cookies</a> · <a href="admin.html">Acceso para publicar</a> · <span id="version-web"></span>
@@ -2204,68 +2204,68 @@
 </nav></div>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=435"></script>
-<script src="iconos.js?v=435"></script>
-<script src="config.js?v=435"></script>
-<script src="render.js?v=435"></script>
-<script src="app.js?v=435"></script>
-<script src="tirar.js?v=435"></script>
-<script src="ro-mas.js?v=435"></script>
-<script src="ro.js?v=435"></script>
-<script src="en.js?v=435"></script>
-<script src="en-mas.js?v=435"></script>
-<script src="de.js?v=435"></script>
-<script src="de-mas.js?v=435"></script>
-<script src="pt.js?v=435"></script>
-<script src="pt-mas.js?v=435"></script>
-<script src="sr.js?v=435"></script>
-<script src="sr-mas.js?v=435"></script>
-<script src="descansos.js?v=435"></script>
-<script src="ganancias.js?v=435"></script>
-<script src="ciudades.js?v=435"></script>
-<script src="aparcar.js?v=435"></script>
-<script src="zona-idioma.js?v=435"></script>
-<script src="convenio-girona.js?v=435"></script>
-<script src="finiquito.js?v=435"></script>
-<script src="adr.js?v=435"></script>
-<script src="hora.js?v=435"></script>
-<script src="nomina-lector.js?v=435"></script>
-<script src="jubilacion.js?v=435"></script>
-<script src="baja.js?v=435"></script>
-<script src="nomina.js?v=435"></script>
-<script src="tapar.js?v=435"></script>
-<script src="diccionario.js?v=435"></script>
-<script src="carga.js?v=435"></script>
-<script src="ejes.js?v=435"></script>
-<script src="multas.js?v=435"></script>
-<script src="sobresale.js?v=435"></script>
-<script src="conversor.js?v=435"></script>
-<script src="fiestas-iconos.js?v=435"></script>
-<script src="micalendario.js?v=435"></script>
-<script src="normativa.js?v=435"></script>
-<script src="foro.js?v=435"></script>
-<script src="registro.js?v=435"></script>
-<script src="registro-copia.js?v=435"></script>
-<script src="pruebas.js?v=435"></script>
-<script src="ruta.js?v=435"></script>
-<script src="auto.js?v=435"></script>
-<script src="muelles.js?v=435"></script>
-<script src="misdocs.js?v=435"></script>
-<script src="ferry.js?v=435"></script>
-<script src="rutasegura.js?v=435"></script>
-<script src="mapa-offline.js?v=435"></script>
-<script src="testigos-iconos.js?v=435"></script>
-<script src="testigos.js?v=435"></script>
-<script src="galibos-datos.js?v=435"></script>
-<script src="galibos.js?v=435"></script>
-<script src="companeros.js?v=435"></script>
-<script src="mercadillo.js?v=435"></script>
-<script src="mudanza.js?v=435"></script>
-<script src="guia.js?v=435"></script>
-<script src="perdido.js?v=435"></script>
-<script src="cabina.js?v=435"></script>
-<script src="tiempo-cabina.js?v=435"></script>
-<script src="accion.js?v=435"></script>
-<script src="web-pc.js?v=435"></script>
+<script src="lib/supabase.js?v=436"></script>
+<script src="iconos.js?v=436"></script>
+<script src="config.js?v=436"></script>
+<script src="render.js?v=436"></script>
+<script src="app.js?v=436"></script>
+<script src="tirar.js?v=436"></script>
+<script src="ro-mas.js?v=436"></script>
+<script src="ro.js?v=436"></script>
+<script src="en.js?v=436"></script>
+<script src="en-mas.js?v=436"></script>
+<script src="de.js?v=436"></script>
+<script src="de-mas.js?v=436"></script>
+<script src="pt.js?v=436"></script>
+<script src="pt-mas.js?v=436"></script>
+<script src="sr.js?v=436"></script>
+<script src="sr-mas.js?v=436"></script>
+<script src="descansos.js?v=436"></script>
+<script src="ganancias.js?v=436"></script>
+<script src="ciudades.js?v=436"></script>
+<script src="aparcar.js?v=436"></script>
+<script src="zona-idioma.js?v=436"></script>
+<script src="convenio-girona.js?v=436"></script>
+<script src="finiquito.js?v=436"></script>
+<script src="adr.js?v=436"></script>
+<script src="hora.js?v=436"></script>
+<script src="nomina-lector.js?v=436"></script>
+<script src="jubilacion.js?v=436"></script>
+<script src="baja.js?v=436"></script>
+<script src="nomina.js?v=436"></script>
+<script src="tapar.js?v=436"></script>
+<script src="diccionario.js?v=436"></script>
+<script src="carga.js?v=436"></script>
+<script src="ejes.js?v=436"></script>
+<script src="multas.js?v=436"></script>
+<script src="sobresale.js?v=436"></script>
+<script src="conversor.js?v=436"></script>
+<script src="fiestas-iconos.js?v=436"></script>
+<script src="micalendario.js?v=436"></script>
+<script src="normativa.js?v=436"></script>
+<script src="foro.js?v=436"></script>
+<script src="registro.js?v=436"></script>
+<script src="registro-copia.js?v=436"></script>
+<script src="pruebas.js?v=436"></script>
+<script src="ruta.js?v=436"></script>
+<script src="auto.js?v=436"></script>
+<script src="muelles.js?v=436"></script>
+<script src="misdocs.js?v=436"></script>
+<script src="ferry.js?v=436"></script>
+<script src="rutasegura.js?v=436"></script>
+<script src="mapa-offline.js?v=436"></script>
+<script src="testigos-iconos.js?v=436"></script>
+<script src="testigos.js?v=436"></script>
+<script src="galibos-datos.js?v=436"></script>
+<script src="galibos.js?v=436"></script>
+<script src="companeros.js?v=436"></script>
+<script src="mercadillo.js?v=436"></script>
+<script src="mudanza.js?v=436"></script>
+<script src="guia.js?v=436"></script>
+<script src="perdido.js?v=436"></script>
+<script src="cabina.js?v=436"></script>
+<script src="tiempo-cabina.js?v=436"></script>
+<script src="accion.js?v=436"></script>
+<script src="web-pc.js?v=436"></script>
 </body>
 </html>

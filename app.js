@@ -43,7 +43,7 @@ function irA() {
   }
   const h = location.hash.slice(1), avisoDirecto = /^aviso-\d+$/.test(h) ? h : null;
   const aAnuncio = /^anuncio-\d+$/.test(h); // v258: enlace a un anuncio del mercadillo (lo abre mercadillo.js)
-  const legal = h === "aviso-legal" || h === "privacidad" ? h : null, aDelegados = h === "delegados", aBuzon = h === "buzon", aEncuesta = /^encuesta-\d+$/.test(h) ? h : null;
+  const legal = h === "aviso-legal" || h === "privacidad" ? h : null, aDelegados = false, aBuzon = h === "buzon" || h === "delegados" /* v436 (Lorena): sin delegados; lleva a «Dudas» */, aEncuesta = /^encuesta-\d+$/.test(h) ? h : null;
   const ap = /^ap-[a-z0-9-]+$/.test(h) ? h.slice(3) : null;
   if (ap && ap !== estado.ap) { estado.ap = ap; estado.fechas.ap = {}; if ($("buscar-ap")) $("buscar-ap").value = ""; }
   const v = /^norma-\d+$/.test(h) ? "normativa" : aAnuncio ? "mercadillo" : avisoDirecto ? "avisos" : legal ? "legal" : aDelegados ? "info" : aBuzon ? "preguntas" : ap ? "apartado" : (VISTAS.includes(h) ? h : "inicio");
@@ -759,7 +759,7 @@ const quitaDonde = (t) => { const p = normal(String(t || "").replace(/[¿?¡!.,]
 function sitiosWeb() {
   const vistas = GRUPOS.flatMap(g => g.miembros.map(m => m.clave)).filter((c, i, a) => a.indexOf(c) === i && c !== "inicio");
   const extra = [
-    { t: "Hablar con un delegado", h: "delegados", donde: "Botón rojo de abajo, o Nosotros", p: "delegado telefono llamar contacto whatsapp" },
+    { t: "Preguntar en Dudas", h: "buzon", donde: "Botón de abajo, o Dudas", p: "pregunta duda contacto buzon anonimo" },
     { t: "Buzón anónimo", h: "buzon", donde: rutaDe("preguntas") + " (abajo del todo)", p: "buzon anonimo sugerencia queja pregunta escribir" },
     { t: "Activar los avisos en el móvil", h: "info", donde: "Campana de abajo, o Nosotros", p: "avisos notificaciones campana movil" },
     { t: "Restricciones de camiones por país", h: "ap-" + APARTADO_CONDUCTORES, donde: rutaDe("ap-" + APARTADO_CONDUCTORES), p: "restricciones circulacion camiones prohibiciones dgt francia" },
@@ -794,7 +794,7 @@ const numDe = (el) => { const v = parseFloat(String(el?.value || "").replace(","
 document.querySelectorAll("[data-calc]").forEach(b => b.onclick = () => { estado.calc = b.dataset.calc; estado.permiso = null; pintaCalcula(); });
 function pintaCalcula() {
   const A = D.calc.ajustes, z = $("calc-zona");
-  $("calc-aviso-txt").textContent = A.aviso || "Cálculo orientativo. Ante cualquier duda, pregunta a un delegado.";
+  $("calc-aviso-txt").textContent = A.aviso && !/delegad|sindica/i.test(A.aviso) ? A.aviso : "Cálculo orientativo. Ante cualquier duda, pregunta en «Dudas»."; // v436: el texto de la base de datos (compartida con la web del sindicato) habla de delegados
   document.querySelectorAll("[data-calc]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.calc === estado.calc)));
   if (estado.calc === "vacaciones") {
     const anyo = new Date().getFullYear();
@@ -819,14 +819,14 @@ function pintaCalcula() {
       }
       const gastados = numDe($("cv-gastados")), quedan = Math.max(0, total - gastados), unidad = A.vac_unidad || "días";
       $("cv-res").innerHTML = `<div class="resultado-calc"><span class="rc-tit">Te quedan</span><span class="rc-num">${numTxt(quedan)} <small>${esc(unidad)}</small></span>
-        <span class="rc-sub">${numTxt(total)} que te corresponden − ${numTxt(gastados)} ya disfrutados</span>${prop ? `<p>${esc(prop)}</p>` : ""}${gastados > total ? `<p><b>Has puesto más días disfrutados que los que te corresponden.</b> Revisa los datos o consúltalo con un delegado.</p>` : ""}</div>`;
+        <span class="rc-sub">${numTxt(total)} que te corresponden − ${numTxt(gastados)} ya disfrutados</span>${prop ? `<p>${esc(prop)}</p>` : ""}${gastados > total ? `<p><b>Has puesto más días disfrutados que los que te corresponden.</b> Revisa los datos o pregúntalo en «Dudas».</p>` : ""}</div>`;
     };
     $("cv-nuevo").onchange = () => { $("cv-fecha-caja").classList.toggle("oculto", !$("cv-nuevo").checked); calcula(); };
     ["cv-total", "cv-gastados", "cv-fecha"].forEach(id => $(id).oninput = calcula);
     calcula();
   } else if (estado.calc === "permisos") {
     const l = D.calc.permisos, p = l.find(x => x.id === estado.permiso);
-    if (!l.length) { z.innerHTML = `<h2>Permisos retribuidos</h2><p class="fecha-txt">Todavía no se han puesto los permisos. Pregunta a un delegado.</p>`; return; }
+    if (!l.length) { z.innerHTML = `<h2>Permisos retribuidos</h2><p class="fecha-txt">Todavía no se han puesto los permisos. Pregunta en «Dudas».</p>`; return; }
     if (!p) {
       z.innerHTML = `<h2>¿Qué ha pasado?</h2><p class="ayuda" style="margin-top:0">Toca lo que te ocurre y te decimos qué permiso pagado te corresponde.</p>
         <div class="opciones-permiso">${l.map(x => `<button class="opcion-permiso" data-permiso="${x.id}"><span>${esc(x.nombre)}</span>${icono("der", "p")}</button>`).join("")}</div>`;
@@ -844,7 +844,7 @@ function pintaCalcula() {
     res();
   } else {
     const cats = D.calc.categorias;
-    if (!cats.length) { z.innerHTML = `<h2>Horas extra</h2><p class="fecha-txt">Todavía no se han puesto los precios de las horas extra. Pregunta a un delegado.</p>`; return; }
+    if (!cats.length) { z.innerHTML = `<h2>Horas extra</h2><p class="fecha-txt">Todavía no se han puesto los precios de las horas extra. Pregunta en «Dudas».</p>`; return; }
     z.innerHTML = `<h2>Horas extra</h2>
       <label for="ce-cat">Tu categoría</label>
       <select id="ce-cat">${cats.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join("")}</select>
@@ -880,7 +880,7 @@ $("buzon-enviar").onclick = async () => {
   if (!$("buzon-acepto").checked) { $("buzon-acepto").focus(); return msg2("buzon-msg", "Para enviarlo, marca la casilla de la política de privacidad."); }
   const clave = "ccoo-buzon-" + hoyISO(); let n = 0;
   try { n = +localStorage.getItem(clave) || 0; } catch (_) {}
-  if (n >= 3) return msg2("buzon-msg", "Ya has enviado 3 mensajes hoy desde este móvil. Prueba mañana o habla con un delegado.");
+  if (n >= 3) return msg2("buzon-msg", "Ya has enviado 3 mensajes hoy desde este móvil. Prueba mañana.");
   const b = $("buzon-enviar"); b.disabled = true; msg2("buzon-msg", "Enviando…", true);
   const { error } = await sb.rpc("enviar_buzon", { p_tipo: tipo, p_texto: texto });
   b.disabled = false;
@@ -897,8 +897,8 @@ function pintaInfo() {
   $("txt-privacidad").innerHTML = textoHTML(D.paginas.privacidad || "Texto pendiente de publicar.");
   $("txt-quienes").innerHTML = textoHTML(D.paginas.quienes || "");
   $("txt-contacto").innerHTML = textoHTML(D.paginas.contacto || "");
-  $("tit-delegados").classList.toggle("oculto", !D.delegados.length);
-  $("lista-delegados").innerHTML = D.delegados.map(delegadoHTML).join("");
+  $("tit-delegados").classList.add("oculto"); // v436 (Lorena: «haz lo que recomiendes»): la lista de delegados ya no sale en la app
+  $("lista-delegados").innerHTML = "";
   $("tit-enlaces").classList.toggle("oculto", !D.enlaces.length);
   $("lista-enlaces").innerHTML = D.enlaces.map(enlaceHTML).join("");
 }
@@ -1418,7 +1418,7 @@ function pintaBanda() {
     ca.classList.toggle("on", suscrito);
     ca.setAttribute("aria-label", suscrito ? "Avisos activados en este móvil" : iosSinInstalar ? "Instalar la app para recibir avisos" : "Activar avisos en este móvil");
   }
-  $("barra-acciones").innerHTML = `<a class="accion-baja principal" href="#delegados">${icono("telefono")}Hablar con un delegado</a>` + campana;
+  $("barra-acciones").innerHTML = `<a class="accion-baja principal" href="#buzon">${icono("pregunta")}Preguntar en Dudas</a>` + campana;
   // Sugerencia de instalar (solo si no está instalada), arriba del tablón
   const banda = inst ? "" : `<div class="banda-instalar"><span class="ic">${icono("movil", "p")}</span>
       <span class="txt"><b>Tenla como una app</b> con su icono en el móvil.</span>
@@ -1653,8 +1653,8 @@ const PALABRAS_VISTA = { inicio: "inicio portada principal", avisos: "avisos com
   mercadillo: "mercadillo vender comprar regalar cambiar busco anuncios segunda mano whatsapp",
   aparcar: "aparcar aparcamiento aparcamientos parking parquing camion camiones area de servicio area de descanso dormir pernoctar plaza plazas cerca de mi donde aparco",
   ganancias: "incentivos ganancias dinero cobrar sueldo salario dietas dieta suplementos pluses kilometros km nocturnidad adr carga descarga festivo fin de semana calculadora euros", actas: "actas reuniones comite acuerdos",
-  preguntas: "dudas preguntas frecuentes", info: "nosotros delegados contacto telefono buzon sugerencias quienes somos" };
-const BUSQUEDAS_UTILES = ["Vacaciones", "Nómina", "Descansos", "Permisos", "Convenio", "Asamblea", "Delegados"];
+  preguntas: "dudas preguntas frecuentes", info: "nosotros contacto buzon sugerencias dudas quienes somos" };
+const BUSQUEDAS_UTILES = ["Vacaciones", "Nómina", "Descansos", "Permisos", "Convenio", "Asamblea", "Dudas"];
 const estadoBusca = { abiertos: {} };
 const nomVista = (clave) => clave.startsWith("ap-") ? ((a => a && tituloAp(a))(D.apartados.find(a => "ap-" + a.slug === clave)) || clave) : NOMBRE_FIJO[clave] || clave;
 // «Grupo › Sección» según las pestañas de arriba

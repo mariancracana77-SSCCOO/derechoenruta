@@ -211,7 +211,7 @@ if (typeof module !== "undefined") module.exports = NOMINA;
     const bruto = r.tb.d - r.ta.d;
     if (Math.abs(bruto) >= 0.005 && Math.sign(bruto) !== Math.sign(dl) && Math.abs(dl) >= 0.005) frases.push(bruto > 0 ? TH("Ojo: en «{b}» cobras **más en bruto** pero te llega **menos al banco**. Mira lo que te quitan.", { b: n2 }) : TH("En «{b}» cobras menos en bruto pero te llega más al banco: te quitan menos.", { b: n2 }));
     if (frases.length) h += `<h3 class="nom-sec">${esc(T("5. En resumen"))}</h3><div class="zc-aviso nom-resumen"><ul>${frases.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
-    h += `<div class="nl-botones nl-compartir"><button type="button" class="btn sec" id="nom-compartir">${esc(T("Compartir el informe"))}</button></div><p class="zc-pista">${esc(T("Por ejemplo, para enseñárselo a un delegado. Solo van los importes, sin tu nombre."))}</p>`;
+    h += `<div class="nl-botones nl-compartir"><button type="button" class="btn sec" id="nom-compartir">${esc(T("Compartir el informe"))}</button></div><p class="zc-pista">${esc(T("Por ejemplo, para enseñárselo a quien quieras. Solo van los importes, sin tu nombre."))}</p>`;
     informeTxt = [T("Comparadora de nóminas"), `${n1}: ${eur(r.ta.l)} · ${n2}: ${eur(r.tb.l)} (${T("Diferencia")}: ${difTxt(dl)})`,
       ...frases.map(x => x.replace(/<[^>]+>/g, "").replace(/&laquo;|&raquo;/g, "")).map(x => "- " + x.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))].join("\n");
     out.innerHTML = h;
@@ -424,7 +424,7 @@ if (typeof module !== "undefined") module.exports = NOMINA;
     }
     h += `</table></div></div>`;
     const faltan = lin.filter(([k]) => !puestas.some(p => p[0] === k) && k !== "hx").map(([, n]) => n);
-    if (bajo.length) h += `<div class="zc-mal"><p>${TH("Hay **{n}** por debajo del mínimo del convenio:", { n: bajo.length === 1 ? T("una línea") : T("{n} líneas", { n: bajo.length }) })}</p><ul>${bajo.map(([n, d, k]) => `<li>${esc(k === "hx" ? T("{n}: {d} menos por cada hora extra.", { n, d: eur(d) }) : T("{n}: {d} menos al mes.", { n, d: eur(d) }))}</li>`).join("")}</ul><p>${esc(T("Puede haber un motivo (un mes con baja o con días sin sueldo, otra categoría…). Si no lo ves claro, habla con un delegado."))}</p></div>`;
+    if (bajo.length) h += `<div class="zc-mal"><p>${TH("Hay **{n}** por debajo del mínimo del convenio:", { n: bajo.length === 1 ? T("una línea") : T("{n} líneas", { n: bajo.length }) })}</p><ul>${bajo.map(([n, d, k]) => `<li>${esc(k === "hx" ? T("{n}: {d} menos por cada hora extra.", { n, d: eur(d) }) : T("{n}: {d} menos al mes.", { n, d: eur(d) }))}</li>`).join("")}</ul><p>${esc(T("Puede haber un motivo (un mes con baja o con días sin sueldo, otra categoría…). Si no lo ves claro, pregunta en «Dudas»."))}</p></div>`;
     else h += `<div class="zc-ok">${esc(T("Lo que has puesto llega al mínimo del convenio de tu categoría. Bien."))}</div>`;
     if (faltan.length) h += `<div class="zc-aviso">${esc(T("No has puesto: {l}. Si sale en tu nómina, cópialo para compararlo.", { l: faltan.join(", ") }))}</div>`;
     if (!pro) h += `<div class="zc-aviso">${esc(T("Las pagas extra van aparte: el convenio marca 3 al año de {e} cada una (30 días de salario base, plus convenio y antigüedad).", { e: eur(m.base + m.plus + m.antig) }))}</div>`;
@@ -440,8 +440,8 @@ if (typeof module !== "undefined") module.exports = NOMINA;
   // comparadora) y, en cada tarjeta, cómo sale en la nómina de Calsina, de dónde sale y lo que falta comprobar.
   // [detrás de qué clave va, clave, nombre, grupo, explicación, fuente o "", sin comprobar o ""]
   const SOLO_EXPLICA = [ /* textos */
-    ["noct", "incentivo", "Incentivo a la conducción", "d", "Paga el tiempo de más que trabajas conduciendo: lo que pasa o puede pasar de la jornada anual máxima del convenio de Girona. Se calcula con una cantidad por cada kilómetro recorrido, pero eso es solo la forma de calcularlo. En la nómina sale como «Incentivo a la conducción», con los kilómetros (cuantía) y lo que vale cada kilómetro (precio). Lleva un «*» delante: es salarial.", "Acuerdo firmado aportado por el delegado (documento de la sección), punto segundo.", "Cuánto vale cada kilómetro no lo dice el texto del acuerdo: mira el precio en tu nómina."],
-    ["incentivo", "productividad", "Productividad", "d", "Paga las operaciones de carga y descarga, los tiempos de espera y de estar a disposición en ellas, y lo que se alarguen esos tiempos. Se calcula con una cantidad por cada operación de carga y descarga. En la nómina sale como «Productividad». Lleva un «*» delante: es salarial.", "Acuerdo firmado aportado por el delegado (documento de la sección), punto tercero.", "Cuánto vale cada operación no lo dice el texto del acuerdo: mira el precio en tu nómina."],
+    ["noct", "incentivo", "Incentivo a la conducción", "d", "Paga el tiempo de más que trabajas conduciendo: lo que pasa o puede pasar de la jornada anual máxima del convenio de Girona. Se calcula con una cantidad por cada kilómetro recorrido, pero eso es solo la forma de calcularlo. En la nómina sale como «Incentivo a la conducción», con los kilómetros (cuantía) y lo que vale cada kilómetro (precio). Lleva un «*» delante: es salarial.", "Acuerdo firmado, punto segundo.", "Cuánto vale cada kilómetro no lo dice el texto del acuerdo: mira el precio en tu nómina."],
+    ["incentivo", "productividad", "Productividad", "d", "Paga las operaciones de carga y descarga, los tiempos de espera y de estar a disposición en ellas, y lo que se alarguen esos tiempos. Se calcula con una cantidad por cada operación de carga y descarga. En la nómina sale como «Productividad». Lleva un «*» delante: es salarial.", "Acuerdo firmado, punto tercero.", "Cuánto vale cada operación no lo dice el texto del acuerdo: mira el precio en tu nómina."],
     ["liquido", "remtotal", "Remuneración total", "i", "La suma de lo que cobras este mes que cuenta como sueldo (sin las dietas). Sumándole la parte de las pagas extra (P.P.EXTRAS) suele salir la base de cotización.", "", ""],
     ["empresa", "coste", "Coste empresa", "i", "Lo que le cuestas a la empresa ese mes: lo que cobras en bruto más lo que la empresa paga por ti a la Seguridad Social. No te lo quitan a ti: es informativo.", "", ""],
     ["coste", "leyenda", "Qué quieren decir «*» y «-»", "i", "Delante del nombre de cada concepto: «*» es un concepto salarial (es sueldo: cotiza y paga IRPF) y «-» es no salarial (como las dietas: compensa gastos y, dentro de los límites de la ley, no cotiza).", "", ""]
@@ -458,7 +458,7 @@ if (typeof module !== "undefined") module.exports = NOMINA;
         + (EN_NOMINA[c.k] ? `<span class="nom-en">${esc(T("En tu nómina:"))} <i>${esc(EN_NOMINA[c.k])}</i></span>` : "") + `<p>${esc(T(c.ex))}</p>`
         + (c.f ? `<p class="nom-fuente">${esc(T("Fuente:"))} ${esc(T(c.f))}</p>` : "") + (c.s ? `<p class="nom-sin">${esc(T("Sin comprobar:"))} ${esc(T(c.s))}</p>` : "") + `</div>`).join("");
     }
-    $("nom-lista").innerHTML = h || `<div class="zc-aviso">${esc(T("No hay ningún concepto con esa palabra. Prueba con otra o pregunta a un delegado."))}</div>`;
+    $("nom-lista").innerHTML = h || `<div class="zc-aviso">${esc(T("No hay ningún concepto con esa palabra. Prueba con otra o pregunta en «Dudas»."))}</div>`;
   }
   $("nom-q").addEventListener("input", pintaLista);
   pintaLista();

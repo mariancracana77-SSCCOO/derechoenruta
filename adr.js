@@ -164,7 +164,7 @@
       li(TH("**Elige un centro autorizado con fechas cercanas** y pregunta si ya incluye la inscripción al examen.")) +
       li(TH("**Practica con el test** en los ratos de espera de carga. Repasa solo los fallos.")) +
       li(TH("**Pregunta por la bonificación.** Muchas empresas pueden descontar parte del curso de sus cuotas de formación.")) + `</ol>` +
-      `<div class="zc-aviso">${TH("**Si la empresa se niega** a pagarlo o a darte las horas, pulsa «Hablar con un delegado». Guarda por escrito lo que te contesten.")}</div></div>`;
+      `<div class="zc-aviso">${TH("**Si la empresa se niega** a pagarlo o a darte las horas, pulsa «Preguntar en Dudas». Guarda por escrito lo que te contesten.")}</div></div>`;
   }
 
   const tabs = document.querySelectorAll("[data-adr-tab]");
