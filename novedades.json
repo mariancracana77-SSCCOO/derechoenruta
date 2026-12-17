@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 442,
+   "fecha": "2026-12-17",
+   "titulo": "Privacidad: el buzón se borra al año",
+   "cambios": [
+    {
+     "que": "La Privacidad dice ahora que los mensajes del buzón se borran solos al cumplir un año.",
+     "ver": "Privacidad"
+    }
+   ]
+  },
+  {
    "v": 431,
    "fecha": "2026-12-16",
    "titulo": "Logo nuevo de Derecho en Ruta",
