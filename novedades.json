@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 443,
+   "fecha": "2026-12-17",
+   "titulo": "Iconos de Mis incentivos con su color",
+   "cambios": [
+    {
+     "que": "Cada concepto de Mis incentivos tiene su icono propio y de colores (ADR en naranja, dormir con su cama, carga con su palet…), fáciles de reconocer.",
+     "ver": "Mis incentivos"
+    }
+   ]
+  },
+  {
    "v": 442,
    "fecha": "2026-12-17",
    "titulo": "Privacidad: el buzón se borra al año",

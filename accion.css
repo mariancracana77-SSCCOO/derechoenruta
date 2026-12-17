@@ -3396,3 +3396,9 @@ html, body { overscroll-behavior-y: none; }
 .gan-ic-cena { background: #1d3561; }
 .gan-ic-diet-gb { background: transparent; }
 .gan-ic-diet-gb svg, .gan-ic-comi svg, .gan-ic-cena svg { width: 26px; height: 26px; }
+
+/* v443: iconos de Mis incentivos con su propio color (ADR en naranja ADR); fondo claro neutro para que se vean igual en claro y oscuro */
+.gan-ic-conc.gan-ic-adr, .gan-ic-conc.gan-ic-dorm, .gan-ic-conc.gan-ic-desa, .gan-ic-conc.gan-ic-noch, .gan-ic-conc.gan-ic-finde, .gan-ic-conc.gan-ic-km, .gan-ic-conc.gan-ic-carga { background: #fff; box-shadow: 0 0 0 1px rgba(11, 30, 60, .18); }
+.gan-ic-conc.gan-ic-adr svg, .gan-ic-conc.gan-ic-dorm svg, .gan-ic-conc.gan-ic-desa svg, .gan-ic-conc.gan-ic-noch svg, .gan-ic-conc.gan-ic-finde svg, .gan-ic-conc.gan-ic-km svg, .gan-ic-conc.gan-ic-carga svg { width: 26px; height: 26px; }
+:root[data-theme="dark"] .gan-ic-conc.gan-ic-adr, :root[data-theme="dark"] .gan-ic-conc.gan-ic-dorm, :root[data-theme="dark"] .gan-ic-conc.gan-ic-desa, :root[data-theme="dark"] .gan-ic-conc.gan-ic-noch, :root[data-theme="dark"] .gan-ic-conc.gan-ic-finde, :root[data-theme="dark"] .gan-ic-conc.gan-ic-km, :root[data-theme="dark"] .gan-ic-conc.gan-ic-carga { background: #f4f1ea; box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-adr, :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-dorm, :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-desa, :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-noch, :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-finde, :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-km, :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-carga { background: #f4f1ea; box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); } }
