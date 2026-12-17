@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 438
+
+- Mis incentivos (el padre, por Lorena: «Si a todo»): icono y color propio delante del título de Nocturnidad (azul oscuro con luna y estrellas), Festivo (bandera de España con confeti) y ADR (naranja suave con el triángulo de aviso). Dibujos en SVG, solo adorno (`aria-hidden`). Solo aspecto: importes, cálculos y datos guardados sin tocar.
+
 ## Versión 437
 
 - Mis incentivos (el padre, por Lorena: «nacional con bandera de España y Internacional con la de Europa»): «Carga o descarga nacional» lleva delante la bandera de España y «Carga o descarga internacional» la de la Unión Europea (las mismas banderas dibujadas del calendario de Mis incentivos, `.gan-zb`, no emoji), con nombre para lectores de pantalla («España», «Unión Europea») y el texto igual. Solo aspecto: importes, cálculos y datos guardados sin tocar. Prueba `pruebas/banderas-carga.cjs` (claro, oscuro y 320 px con letra muy grande).
