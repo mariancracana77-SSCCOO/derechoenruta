@@ -19,9 +19,9 @@
   /* textos */
   const PAISES = [["ES", "España"], ["RO", "Rumanía"], ["PT", "Portugal"], ["FR", "Francia"], ["IT", "Italia"], ["DE", "Alemania"], ["PL", "Polonia"], ["BG", "Bulgaria"], ["MA", "Marruecos"], ["UA", "Ucrania"], ["LT", "Lituania"], ["CO", "Colombia"], ["AR", "Argentina"], ["VE", "Venezuela"], ["OT", "Otro país"]];
   const ERRORES = {
-    codigo: "El código del grupo no es correcto. Pídeselo a la sección sindical.",
-    sin_codigo: "Todavía no está abierto: la sección sindical no ha puesto el código del grupo.",
-    apagado: "Ahora mismo está apagado por la sección sindical.",
+    codigo: "El código del grupo no es correcto. Pídeselo a un compañero del grupo.",
+    sin_codigo: "Todavía no está abierto: aún no hay código del grupo.",
+    apagado: "Ahora mismo está apagado.",
     horario: "Solo funciona de noche, de 18:00 a 6:00.",
     apodo: "El apodo tiene que tener entre 2 y 20 letras.",
     marca: "La marca del camión puede tener como mucho 20 letras.",

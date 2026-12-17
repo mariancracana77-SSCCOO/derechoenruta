@@ -982,7 +982,7 @@
     for (const k of ["maniobra", "dormir", "banos"]) if (f[k]) l.push(T(NOMBRE_DATO[k]) + ": " + T(NOMBRE_OPC[k][f[k]]));
     for (const k of ["espera", "epis"]) if (f[k]) l.push(T(NOMBRE_DATO[k]) + ": " + f[k]);
     if (mapa(f)) l.push(T("Mapa") + ": " + mapa(f));
-    return l.join("\n") + "\n\n" + T("Apuntado por un conductor, sin comprobar. Para meterlo en tu libreta de la web de CCOO:") + "\n" + exporta([f], fotos);
+    return l.join("\n") + "\n\n" + T("Apuntado por un conductor, sin comprobar. Para meterlo en tu libreta de Derecho en Ruta:") + "\n" + exporta([f], fotos);
   }
 
   lee(); leyenda(); chips(); lista();

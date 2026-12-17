@@ -11,7 +11,7 @@ window.PT_MAS = {
   "Recuperar una copia": "Recuperar uma cópia",
   "Borrar todo": "Apagar tudo",
   "Guarda una copia de vez en cuando (y antes de cambiar de móvil): si se borran los datos del navegador, se pierde lo apuntado.": "Guarda uma cópia de vez em quando (e antes de mudares de telemóvel): se os dados do navegador forem apagados, perde-se o que registaste.",
-  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes los pone la sección sindical según la tabla de la empresa. Manda tu nómina: si no cuadra, pregunta a un delegado.": "Valores indicativos e brutos (antes de impostos e descontos). Os montantes são definidos pela secção sindical segundo a tabela da empresa. Manda o teu recibo de vencimento: se não bater certo, pergunta a um delegado.",
+  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes salen de la tabla de la empresa. Si no te cuadra con la nómina, pon tu importe en «Ajustes».": "Valores indicativos e brutos (antes de impostos e descontos). Os montantes saem da tabela da empresa. Se não bater certo com o recibo de vencimento, põe o teu montante em «Ajustes».",
   "Cada día": "Cada dia",
   "En «Día», marca lo que has hecho: dieta completa o partes (dormir, desayuno, comida, cena), noche fuera, cargas… El total sale arriba y se guarda solo. Los kilómetros van aparte, en «Km».": "Em «Dia», marca o que fizeste: ajuda de custo completa ou partes (dormir, pequeno-almoço, almoço, jantar), noite fora, cargas… O total aparece em cima e guarda-se sozinho. Os quilómetros vão à parte, em «Km».",
   "Día libre": "Dia livre",

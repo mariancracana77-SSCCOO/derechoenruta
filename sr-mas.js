@@ -11,7 +11,7 @@ window.SR_MAS = {
   "Recuperar una copia": "Vrati kopiju",
   "Borrar todo": "Obriši sve",
   "Guarda una copia de vez en cuando (y antes de cambiar de móvil): si se borran los datos del navegador, se pierde lo apuntado.": "Sačuvaj kopiju s vremena na vreme (i pre promene telefona): ako se podaci pregledača obrišu, upisano se gubi.",
-  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes los pone la sección sindical según la tabla de la empresa. Manda tu nómina: si no cuadra, pregunta a un delegado.": "Okvirno i bruto (pre poreza i odbitaka). Iznose određuje sindikalna sekcija prema tabeli firme. Pošalji svoj platni listić: ako se ne slaže, pitaj delegata.",
+  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes salen de la tabla de la empresa. Si no te cuadra con la nómina, pon tu importe en «Ajustes».": "Okvirno i bruto (pre poreza i odbitaka). Iznosi su iz tabele firme. Ako se ne slaže sa platnim listićem, upiši svoj iznos u «Podešavanja».",
   "Cada día": "Svaki dan",
   "En «Día», marca lo que has hecho: dieta completa o partes (dormir, desayuno, comida, cena), noche fuera, cargas… El total sale arriba y se guarda solo. Los kilómetros van aparte, en «Km».": "U «Dan» označi šta si radio: pune dnevnice ili delove (spavanje, doručak, ručak, večera), noć van kuće, utovare… Ukupno se prikazuje gore i čuva se samo. Kilometri su posebno, u «Km».",
   "Día libre": "Slobodan dan",

@@ -12,7 +12,7 @@ window.RO_MAS = {
   "Recuperar una copia": "Recuperează o copie",
   "Borrar todo": "Șterge tot",
   "Guarda una copia de vez en cuando (y antes de cambiar de móvil): si se borran los datos del navegador, se pierde lo apuntado.": "Salvează o copie din când în când (și înainte să schimbi telefonul): dacă se șterg datele browserului, se pierde ce ai notat.",
-  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes los pone la sección sindical según la tabla de la empresa. Manda tu nómina: si no cuadra, pregunta a un delegado.": "Orientativ și brut (înainte de impozite și rețineri). Sumele le pune secția sindicală conform tabelului firmei. Verifică-ți fluturașul de salariu: dacă nu se potrivește, întreabă un delegat.",
+  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes salen de la tabla de la empresa. Si no te cuadra con la nómina, pon tu importe en «Ajustes».": "Orientativ și brut (înainte de impozite și rețineri). Sumele vin din tabelul firmei. Dacă nu se potrivește cu fluturașul de salariu, pune suma ta la «Setări».",
   "Cada día": "În fiecare zi",
   "En «Día», marca lo que has hecho: dieta completa o partes (dormir, desayuno, comida, cena), noche fuera, cargas… El total sale arriba y se guarda solo. Los kilómetros van aparte, en «Km».": "În «Día», bifează ce ai făcut: diurnă completă sau pe părți (somn, mic dejun, prânz, cină), noapte în afara casei, încărcări… Totalul apare sus și se salvează singur. Kilometrii merg separat, în «Km».",
   "Día libre": "Zi liberă",

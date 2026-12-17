@@ -13,7 +13,7 @@ window.EN_MAS = {
   "Recuperar una copia": "Restore a copy",
   "Borrar todo": "Delete everything",
   "Guarda una copia de vez en cuando (y antes de cambiar de móvil): si se borran los datos del navegador, se pierde lo apuntado.": "Save a copy from time to time (and before you change phone). If the browser data is deleted, what you logged is lost.",
-  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes los pone la sección sindical según la tabla de la empresa. Manda tu nómina: si no cuadra, pregunta a un delegado.": "Approximate and gross (before tax and deductions). The amounts are set by the union branch from the company's table. Send your payslip: if it does not match, ask a delegate.",
+  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes salen de la tabla de la empresa. Si no te cuadra con la nómina, pon tu importe en «Ajustes».": "Approximate and gross (before tax and deductions). The amounts come from the company's table. If it does not match your payslip, enter your own amount in «Settings».",
   "Cada día": "Every day",
   "En «Día», marca lo que has hecho: dieta completa o partes (dormir, desayuno, comida, cena), noche fuera, cargas… El total sale arriba y se guarda solo. Los kilómetros van aparte, en «Km».": "In «Day», mark what you have done: full per diem or parts (sleeping, breakfast, lunch, dinner), night away, loadings… The total appears at the top and is saved automatically. Kilometres are separate, in «Km».",
   "Día libre": "Day off",

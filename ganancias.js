@@ -44,7 +44,7 @@
     tabdia: T("Día"), tabsemana: T("Semana"), tabmes: T("Mes"), tabkm: T("Km"), tabajustes: T("Ajustes"),
     copia: T("Copia de todo (PDF)"), recupera: T("Recuperar una copia"), borrar: T("Borrar todo"),
     ayudacopia: T("Guarda una copia de vez en cuando (y antes de cambiar de móvil): si se borran los datos del navegador, se pierde lo apuntado."),
-    oficial: T("Orientativo y en bruto (antes de impuestos y descuentos). Los importes los pone la sección sindical según la tabla de la empresa. Manda tu nómina: si no cuadra, pregunta a un delegado."),
+    oficial: T("Orientativo y en bruto (antes de impuestos y descuentos). Los importes salen de la tabla de la empresa. Si no te cuadra con la nómina, pon tu importe en «Ajustes»."),
   });
   // v95: cada paso lleva su botón «Ir» (pestaña y sitio al que lleva)
   const GUIA = () => [

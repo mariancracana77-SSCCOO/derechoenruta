@@ -273,7 +273,7 @@
     if (t.dataset.denunciaSi) {
       const id = +t.dataset.denunciaSi, m = $("mer-mot-" + id).value;
       try { await sb.rpc("mercadillo_denunciar", { p_id: id, p_motivo: m, p_token: token() }); } catch (er) { /* */ }
-      pregunta(id, ""); msg(T("Gracias. La sección sindical lo revisará."));
+      pregunta(id, ""); msg(T("Gracias. Se revisará."));
       return;
     }
     if (t.dataset.cerrar || t.dataset.borrar) {

@@ -11,7 +11,7 @@ window.DE_MAS = {
   "Recuperar una copia": "Sicherung wiederherstellen",
   "Borrar todo": "Alles löschen",
   "Guarda una copia de vez en cuando (y antes de cambiar de móvil): si se borran los datos del navegador, se pierde lo apuntado.": "Mach ab und zu eine Sicherung (und vor einem Handywechsel). Wenn die Browserdaten gelöscht werden, sind deine Einträge weg.",
-  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes los pone la sección sindical según la tabla de la empresa. Manda tu nómina: si no cuadra, pregunta a un delegado.": "Nur zur Orientierung und brutto (vor Steuern und Abzügen). Die Beträge legt die Gewerkschaftsgruppe nach der Tabelle der Firma fest. Schick deine Lohnabrechnung: Wenn sie nicht stimmt, frag einen Vertrauensmann.",
+  "Orientativo y en bruto (antes de impuestos y descuentos). Los importes salen de la tabla de la empresa. Si no te cuadra con la nómina, pon tu importe en «Ajustes».": "Nur zur Orientierung und brutto (vor Steuern und Abzügen). Die Beträge kommen aus der Tabelle der Firma. Wenn es nicht zu deiner Lohnabrechnung passt, trag deinen Betrag unter «Einstellungen» ein.",
   "Cada día": "Jeden Tag",
   "En «Día», marca lo que has hecho: dieta completa o partes (dormir, desayuno, comida, cena), noche fuera, cargas… El total sale arriba y se guarda solo. Los kilómetros van aparte, en «Km».": "Markiere unter «Tag», was du gemacht hast: volle Spesen oder Teile davon (Übernachten, Frühstück, Mittagessen, Abendessen), Nacht auswärts, Beladungen… Die Summe steht oben und wird automatisch gespeichert. Die Kilometer stehen getrennt unter «Km».",
   "Día libre": "Freier Tag",
