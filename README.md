@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 439
+
+- Textos propios de Derecho en Ruta (aprobados por Lorena) para Nosotros, Contacto, la introducción de Convenio, Aviso legal y Privacidad (`TEXTOS_DR` en `app.js`). Ya no se leen de la tabla `paginas`, que es de la web del sindicato (compartida; no se toca). Responsable y correo de contacto los que dio Lorena; sin sindicato ni delegados. Privacidad dice lo que es verdad hoy del buzón: «Se guarda hasta que se borra a mano; todavía no se borra solo».
+
 ## Versión 438
 
 - Mis incentivos (el padre, por Lorena: «Si a todo»): icono y color propio delante del título de Nocturnidad (azul oscuro con luna y estrellas), Festivo (bandera de España con confeti) y ADR (naranja suave con el triángulo de aviso). Dibujos en SVG, solo adorno (`aria-hidden`). Solo aspecto: importes, cálculos y datos guardados sin tocar.
