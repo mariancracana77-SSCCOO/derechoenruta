@@ -3392,3 +3392,7 @@ html, body { overscroll-behavior-y: none; }
 .gan-ic-carga { background: #fff3df; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-carga { background: #f3e6cf; } }
 :root[data-theme="dark"] .gan-ic-carga { background: #f3e6cf; }
+/* v441: comer (fondo claro de día) y cenar (fondo azul noche), cada uno distinto */
+.gan-ic-cena { background: #1d3561; }
+.gan-ic-diet-gb { background: transparent; }
+.gan-ic-diet-gb svg, .gan-ic-comi svg, .gan-ic-cena svg { width: 26px; height: 26px; }
