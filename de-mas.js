@@ -1357,6 +1357,7 @@ window.DE_MAS = {
   "Parada": "Halt",
   "3 h de conducción acumulada": "3 h Lenkzeit insgesamt",
   "Cruce de frontera": "Grenzübertritt",
+  "Unión Europea": "Europäische Union",
   "España": "Spanien",
   "Andorra": "Andorra",
   "Luxemburgo": "Luxemburg",

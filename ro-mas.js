@@ -1056,6 +1056,7 @@ window.RO_MAS = {
   "Parada": "Oprire",
   "3 h de conducción acumulada": "3 h de condus acumulate",
   "Cruce de frontera": "Trecere de frontieră",
+  "Unión Europea": "Uniunea Europeană",
   "España": "Spania",
   "Andorra": "Andorra",
   "Luxemburgo": "Luxemburg",

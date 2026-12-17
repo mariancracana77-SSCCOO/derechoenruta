@@ -1357,6 +1357,7 @@ window.PT_MAS = {
   "Parada": "Paragem",
   "3 h de conducción acumulada": "3 h de condução acumulada",
   "Cruce de frontera": "Passagem de fronteira",
+  "Unión Europea": "União Europeia",
   "España": "Espanha",
   "Andorra": "Andorra",
   "Luxemburgo": "Luxemburgo",

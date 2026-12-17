@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 437
+
+- Mis incentivos (el padre, por Lorena: «nacional con bandera de España y Internacional con la de Europa»): «Carga o descarga nacional» lleva delante la bandera de España y «Carga o descarga internacional» la de la Unión Europea (las mismas banderas dibujadas del calendario de Mis incentivos, `.gan-zb`, no emoji), con nombre para lectores de pantalla («España», «Unión Europea») y el texto igual. Solo aspecto: importes, cálculos y datos guardados sin tocar. Prueba `pruebas/banderas-carga.cjs` (claro, oscuro y 320 px con letra muy grande).
+
 ## Versión 436
 
 - Delegados (Lorena: «haz lo que recomiendes» = opción 2): los 11 botones «Hablar con un delegado» de las herramientas, el de la barra de abajo, el del pie y el del aviso de Calcula pasan a «Preguntar en Dudas» (`#buzon`, el buzón anónimo); las frases «pregunta/habla/consulta con un delegado» pasan a «pregunta en «Dudas»» (y traducciones de la nota de Mis descansos y de la ayuda de Mis incentivos). La lista «Delegados» ya no sale en la app (`pintaInfo`) y `#delegados` lleva a «Dudas». El aviso de Calcula de la base de datos (compartida) habla de delegados: en la app se usa el texto propio si lo menciona. Nómina: «para enseñárselo a quien quieras» y «Acuerdo firmado, punto segundo/tercero». Se queda la palabra «Delegado» en el Diccionario (es un término del sector).

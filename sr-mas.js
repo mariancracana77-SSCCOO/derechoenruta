@@ -1357,6 +1357,7 @@ window.SR_MAS = {
   "Parada": "Zaustavljanje",
   "3 h de conducción acumulada": "3 h vožnje ukupno",
   "Cruce de frontera": "Prelazak granice",
+  "Unión Europea": "Evropska unija",
   "España": "Španija",
   "Andorra": "Andora",
   "Luxemburgo": "Luksemburg",

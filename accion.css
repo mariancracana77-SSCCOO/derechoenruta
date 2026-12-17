@@ -3352,3 +3352,9 @@ html, body { overscroll-behavior-y: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gd-logo .ar-logo-claro { display: none; } :root:not([data-theme="light"]) .gd-logo .ar-logo-oscuro { display: block; } }
 :root[data-theme="dark"] .gd-logo .ar-logo-claro { display: none; }
 :root[data-theme="dark"] .gd-logo .ar-logo-oscuro { display: block; }
+
+/* v437 (el padre, por Lorena): bandera de España / de la Unión Europea delante de «Carga o descarga nacional / internacional» (Mis incentivos) */
+.gan-band-carga.gan-zb { width: 30px; height: 20px; margin: 0 8px 0 0; vertical-align: -4px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .28); }
+.gan-band-carga.gan-zb.z-int { background-size: 17px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-band-carga.gan-zb { box-shadow: 0 0 0 1px rgba(255, 255, 255, .45); } }
+:root[data-theme="dark"] .gan-band-carga.gan-zb { box-shadow: 0 0 0 1px rgba(255, 255, 255, .45); }

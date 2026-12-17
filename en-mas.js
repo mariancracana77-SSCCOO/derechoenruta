@@ -1360,6 +1360,7 @@ window.EN_MAS = {
   "Parada": "Stop",
   "3 h de conducción acumulada": "3 h of driving so far",
   "Cruce de frontera": "Border crossing",
+  "Unión Europea": "European Union",
   "España": "Spain",
   "Andorra": "Andorra",
   "Luxemburgo": "Luxembourg",
