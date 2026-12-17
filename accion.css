@@ -3359,12 +3359,12 @@ html, body { overscroll-behavior-y: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-band-carga.gan-zb { box-shadow: 0 0 0 1px rgba(255, 255, 255, .45); } }
 :root[data-theme="dark"] .gan-band-carga.gan-zb { box-shadow: 0 0 0 1px rgba(255, 255, 255, .45); }
 
-/* PREPARADO SIN PUBLICAR: icono y color de Nocturnidad (azul noche), Festivo (rojo calendario) y ADR (naranja de la placa ADR) en Mis incentivos */
-.gan-ic-conc { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 0 8px 0 0; vertical-align: -8px; border-radius: 8px; color: #fff; }
+/* Icono y color de Nocturnidad (azul oscuro con luna y estrellas), Festivo (bandera de España con confeti) y ADR (naranja suave) en Mis incentivos. Solo aspecto */
+.gan-ic-conc { display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 0 8px 0 0; vertical-align: -9px; border-radius: 8px; }
+.gan-ic-conc svg { width: 26px; height: 26px; }
 .gan-ic-conc .icono { width: 18px; height: 18px; }
-.gan-ic-noct { background: #2a3f9e; }
-.gan-ic-fest { background: #b3261e; }
-.gan-ic-adr { background: #e8710a; color: #1a1a1a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-noct { background: #4c63c9; } :root:not([data-theme="light"]) .gan-ic-fest { background: #d9483f; } }
-:root[data-theme="dark"] .gan-ic-noct { background: #4c63c9; }
-:root[data-theme="dark"] .gan-ic-fest { background: #d9483f; }
+.gan-ic-noct { background: #0b1e3c; }
+.gan-ic-fest { background: transparent; }
+.gan-ic-adr { background: #f4a259; color: #3a2105; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-noct { background: #16305e; box-shadow: 0 0 0 1px rgba(255,255,255,.3); } }
+:root[data-theme="dark"] .gan-ic-noct { background: #16305e; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }

@@ -216,8 +216,10 @@
   const BANDERA_CARGA = (t) => { if (!/^Carga o descarga/i.test(t.concepto || "")) return ""; const z = zonaTxt(t.concepto); if (z !== "nac" && z !== "int") return "";
     return `<i class="gan-zb gan-band-carga z-${z}" role="img" aria-label="${esc(z === "nac" ? T("España") : T("Unión Europea"))}"></i>`; };
   // PREPARADO SIN PUBLICAR (espera confirmación de Lorena): icono y color propio para Nocturnidad, Festivo y ADR, delante del título. Solo aspecto.
-  const IC_CONCEPTO = (t) => { const c = t.concepto || ""; const k = /^Nocturnidad/i.test(c) ? ["noct", "luna"] : /^ADR/i.test(c) ? ["adr", "alerta"] : /^Festiv/i.test(c) ? ["fest", "calendario"] : null;
-    return k ? `<span class="gan-ic-conc gan-ic-${k[0]}" aria-hidden="true">${icono(k[1], "p")}</span>` : ""; };
+  const IC_LUNA = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M17.5 6.5a8 8 0 1 0 4.2 13.4A9 9 0 0 1 17.5 6.5z" fill="#ffe08a"/><path d="M7 7l.6 1.4L9 9l-1.4.6L7 11l-.6-1.4L5 9l1.4-.6zM22 4.5l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45zM23.5 13l.35.8.8.35-.8.35-.35.8-.35-.8-.8-.35.8-.35z" fill="#fff"/></svg>';
+  const IC_FIESTA = '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="9" width="18" height="12" rx="2" fill="#c60b1e"/><rect x="5" y="12" width="18" height="6" fill="#ffc400"/><circle cx="5" cy="5" r="1.4" fill="#e8710a"/><rect x="11" y="3" width="2.4" height="2.4" rx=".5" fill="#2a8f5a" transform="rotate(20 12 4)"/><circle cx="18" cy="4.5" r="1.3" fill="#3b6fd6"/><rect x="23" y="5" width="2.2" height="2.2" rx=".5" fill="#c60b1e" transform="rotate(-25 24 6)"/><circle cx="3.5" cy="24" r="1.2" fill="#3b6fd6"/><circle cx="25" cy="24" r="1.3" fill="#2a8f5a"/></svg>';
+  const IC_CONCEPTO = (t) => { const c = t.concepto || ""; const k = /^Nocturnidad/i.test(c) ? ["noct", IC_LUNA] : /^ADR/i.test(c) ? ["adr", icono("alerta", "p")] : /^Festiv/i.test(c) ? ["fest", IC_FIESTA] : null;
+    return k ? `<span class="gan-ic-conc gan-ic-${k[0]}" aria-hidden="true">${k[1]}</span>` : ""; };
   const zonaHTML = (t) => { const z = zona(t), f = esFest(t); if (!z || !(f || !(zonaTxt(t.grupo) && zonaTxt(t.concepto) === z))) return "";
     const zh = `<span class="gan-zona z-${z}">${z === "gb" ? `<span class="sr-only">${esc(ZONA_TXT()[z])}</span>` : esc(ZONA_TXT()[z])}</span>`;
     return f ? `<span class="gan-zonas">${zh}<span class="gan-fest-etq">${icono("calendario", "p")}${esc(T("Festivo"))}</span></span>` : zh; };
