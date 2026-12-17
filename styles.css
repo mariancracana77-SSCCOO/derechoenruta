@@ -4329,3 +4329,7 @@ body.pr-visor-abierto { overflow: hidden; }
 .cg-suelto { display: block; margin-top: 3px; font-size: .9rem; font-weight: 700; color: var(--rojo); }
 .cg-hp { display: block; margin-top: 4px; font-size: .9rem; font-weight: 700; color: var(--rojo); }
 .cg-hp[hidden] { display: none; }
+
+/* v445 (Lorena y su padre: el mapa de «Grabar mi ruta» ocupa casi toda la pantalla; lo quiere más pequeño, sin pantalla completa): en el modo sencillo la capa del mapa
+   es una ventana intermedia, pegada abajo, de ~58 % de la altura, con el botón cerrar visible, el mapa dentro y los botones +, − y centrar. Solo tamaño. */
+body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inset: auto 0 0 0; height: 58vh; height: 58dvh; min-height: 300px; max-height: 100%; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); border-top: 3px solid var(--cond-azul, #0e5fae); }
