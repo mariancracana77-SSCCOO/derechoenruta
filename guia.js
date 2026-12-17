@@ -74,7 +74,9 @@
   ];
 
   function pinta() {
-    v.innerHTML = `<h1 class="ar-tit">${E("Guía en imágenes")}</h1>
+    // v434 (Lorena: el logo nuevo también en la guía): arriba, el logo horizontal (claro u oscuro según el modo; solo adorno)
+    v.innerHTML = `<p class="gd-logo" aria-hidden="true"><img class="ar-logo-h ar-logo-claro" src="logo-dr-claro.webp" alt="" width="720" height="196" loading="lazy" decoding="async"><img class="ar-logo-h ar-logo-oscuro" src="logo-dr-oscuro.webp" alt="" width="720" height="209" loading="lazy" decoding="async"></p>
+      <h1 class="ar-tit">${E("Guía en imágenes")}</h1>
       <p class="gd-intro">${E("Paso a paso, con dibujos. Sin saber de móviles.")}</p>
       <button type="button" class="gd-video" data-gd-video>${icono("siguiente")}<span><b>${E("Ver el vídeo que te lleva por la app")}</b><small>${E("Con voz y en tu idioma")}</small></span></button>
       <ol class="gd-pasos">${PASOS.map((s, i) => `<li class="gd-paso">

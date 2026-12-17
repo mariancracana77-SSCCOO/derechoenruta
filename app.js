@@ -425,7 +425,7 @@ function pintaEncuestas(recien) {
 }
 $("inicio-encuesta").addEventListener("click", async (ev) => {
   const c = ev.target.closest("[data-compartir-enc]");
-  if (c) { const x = D.encuestas.find(e => e.id == c.dataset.compartirEnc); if (x) compartir(x.pregunta, `*Encuesta anónima de la Sección Sindical*\n\n${limpioTxt(x.pregunta)}\n${opcionesEncuesta(x).map(o => "- " + o).join("\n")}\n\nVota aquí (nadie sabe qué votas): ${WEB_URL}#encuesta-${x.id}`); return; }
+  if (c) { const x = D.encuestas.find(e => e.id == c.dataset.compartirEnc); if (x) compartir(x.pregunta, `*Encuesta anónima de Derecho en Ruta*\n\n${limpioTxt(x.pregunta)}\n${opcionesEncuesta(x).map(o => "- " + o).join("\n")}\n\nVota aquí (nadie sabe qué votas): ${WEB_URL}#encuesta-${x.id}`); return; }
   const b = ev.target.closest("[data-voto]"); if (!b) return;
   const [id, op] = b.dataset.voto.split(":").map(Number), caja = b.closest(".encuesta");
   caja.querySelectorAll(".enc-op").forEach(x => x.disabled = true); b.classList.add("elegida");
@@ -887,7 +887,7 @@ $("buzon-enviar").onclick = async () => {
   if (error) return msg2("buzon-msg", /[a-záéíóú]/i.test(error.message || "") && !/fetch|network/i.test(error.message) ? error.message : "No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.");
   try { Object.keys(localStorage).filter(k => k.startsWith("ccoo-buzon-") && k !== clave).forEach(k => localStorage.removeItem(k)); localStorage.setItem(clave, String(n + 1)); } catch (_) {}
   $("buzon-texto").value = ""; $("buzon-cuenta").textContent = "0"; $("buzon-acepto").checked = false;
-  msg2("buzon-msg", "Enviado. Gracias. Lo leerá la Sección Sindical.", true);
+  msg2("buzon-msg", "Enviado. Gracias. Lo leeremos en Derecho en Ruta.", true);
   $("buzon-texto").focus({ preventScroll: true }); // el foco no se pierde: se queda en el cuadro, listo para otro mensaje
 };
 
@@ -1285,8 +1285,8 @@ async function instalar() {
 // Textos del aviso de privacidad y de las casillas: se pueden cambiar en el panel (Textos). Vacíos = estos.
 const TXT_CONSENTIMIENTO = {
   aviso: "Esta web usa solo lo necesario para funcionar.",
-  buzon: "He leído la política de privacidad y acepto que traten mis datos para que la Sección Sindical lea mi mensaje y pueda responderlo en «Dudas», sin saber quién lo envía.",
-  avisos: "He leído la política de privacidad y acepto que traten mis datos para enviarme a este móvil los avisos de la Sección Sindical.",
+  buzon: "He leído la política de privacidad y acepto que traten mis datos para que Derecho en Ruta lea mi mensaje y pueda responderlo en «Dudas», sin saber quién lo envía.", // v434: sin «Sección Sindical» (Lorena)
+  avisos: "He leído la política de privacidad y acepto que traten mis datos para enviarme a este móvil los avisos de Derecho en Ruta.",
   // v307: en Derecho en Ruta los avisos son los de Mis descansos y la Normativa importante (el texto del panel es el del sindicato)
   avisos_dr: "He leído la política de privacidad y acepto que traten mis datos para enviarme a este móvil los avisos de Derecho en Ruta: mis descansos y la normativa importante para conductores.",
 };
