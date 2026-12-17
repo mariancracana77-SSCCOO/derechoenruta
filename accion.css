@@ -3368,3 +3368,27 @@ html, body { overscroll-behavior-y: none; }
 .gan-ic-adr { background: #f4a259; color: #3a2105; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-noct { background: #16305e; box-shadow: 0 0 0 1px rgba(255,255,255,.3); } }
 :root[data-theme="dark"] .gan-ic-noct { background: #16305e; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+/* v440: iconos del resto de conceptos (mismo tamaño que los de la v438) */
+.gan-ic-conc svg[stroke] { width: 19px; height: 19px; }
+.gan-ic-dorm { background: #e3ecf8; color: #24406b; }
+.gan-ic-desa, .gan-ic-comi, .gan-ic-diet { background: #fdeedd; color: #8a4b0f; }
+.gan-ic-noch { background: #e6eefb; color: #1f4f9c; }
+.gan-ic-finde { background: #fbe4e2; color: #9c2a20; }
+.gan-ic-km { background: #e4f3ea; color: #19603d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.gan-ic-dorm, .gan-ic-desa, .gan-ic-comi, .gan-ic-diet, .gan-ic-noch, .gan-ic-finde, .gan-ic-km) { background: #252b36; color: #e8edf5; box-shadow: 0 0 0 1px rgba(255,255,255,.25); } }
+:root[data-theme="dark"] :is(.gan-ic-dorm, .gan-ic-desa, .gan-ic-comi, .gan-ic-diet, .gan-ic-noch, .gan-ic-finde, .gan-ic-km) { background: #252b36; color: #e8edf5; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+.gan-desglose .gan-ic-conc, .gan-desglose .gan-band-carga, .gan-ap-lista .gan-ic-conc { transform: scale(.85); }
+/* v440 (Lorena: «arreglar los títulos partidos»): en móvil estrecho con letra grande, el título ocupa todo el ancho y los botones bajan debajo; las palabras ya no se parten a trozos */
+@media (max-width: 400px) {
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) .gan-fila { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "txt txt" "ctrl imp"; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) .gan-fila > .gan-ctrl { justify-self: start; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) .gan-fila.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; }
+}
+.gan-fila > label b { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+/* v440: dieta completa con su bandera (nacional / internacional) y carga o descarga con carro */
+.gan-ic-diet-nac, .gan-ic-diet-int { background: transparent; }
+.gan-ic-diet-nac svg, .gan-ic-diet-int svg { width: 28px; height: 28px; }
+.gan-ic-diet-gb { background: #1b2433; color: #fff; }
+.gan-ic-carga { background: #fff3df; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-carga { background: #f3e6cf; } }
+:root[data-theme="dark"] .gan-ic-carga { background: #f3e6cf; }

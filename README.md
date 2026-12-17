@@ -85,6 +85,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 440
+
+- Mis incentivos (Lorena: «Si a todo»): las banderas de carga o descarga (España / Unión Europea) y los iconos de los conceptos también en las listas de Semana y Mes; en el PDF de la hoja semanal (que no lleva dibujos) delante pone «ES ·» o «UE ·».
+- Iconos del resto de conceptos, del mismo estilo: Dormir (cama), Desayuno (taza), Comer/Cenar (cubiertos), Dieta completa con cubiertos sobre la bandera de España (nacional) o de la UE (internacional), Carga o descarga con un carro con cajas, Noche fuera (lugar), Fin de semana fuera (calendario) y Kilómetros (ruta). «Horas sindicales» sigue con su logo (lo dijo Lorena).
+- Títulos que se partían a trozos («descarg-a») con letra grande en móviles estrechos: ahora el título ocupa todo el ancho y los botones bajan debajo. Solo aspecto: importes, cálculos y datos guardados sin tocar.
+
 ## Versión 439
 
 - Textos propios de Derecho en Ruta (aprobados por Lorena) para Nosotros, Contacto, la introducción de Convenio, Aviso legal y Privacidad (`TEXTOS_DR` en `app.js`). Ya no se leen de la tabla `paginas`, que es de la web del sindicato (compartida; no se toca). Responsable y correo de contacto los que dio Lorena; sin sindicato ni delegados. Privacidad dice lo que es verdad hoy del buzón: «Se guarda hasta que se borra a mano; todavía no se borra solo».
