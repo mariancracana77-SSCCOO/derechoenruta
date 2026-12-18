@@ -36,7 +36,10 @@
   let MAPA = {}, LOC = "es-ES";
   const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
   const TH = (s, v) => esc(T(s, v)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  const TD = (s) => MAPA[s] || s; // textos de la tabla (los pone el panel)
+  // v448 (Lorena por el Coordinador v2): en la tabla el concepto se llama «Plaça», pero en la app se lee «Plaza». Solo cambia lo que se ve
+  // (pantalla, listas y PDF); la tabla, los importes y lo apuntado siguen igual. Con otro idioma manda su traducción.
+  const TD_VER = { "Plaça": "Plaza" };
+  const TD = (s) => MAPA[s] || TD_VER[s] || s; // textos de la tabla (los pone el panel)
   const FIJOS = () => ({
     titulo: T("Mis incentivos"),
     intro: T("Apunta lo que haces cada día y te calculo lo que ganas: dietas, suplementos y pluses, por día, por semana y por mes. Se guarda solo en este móvil."),
