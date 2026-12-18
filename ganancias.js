@@ -259,7 +259,9 @@
       : /^Dormir/i.test(c) ? ["dorm", DOT_DORM] : /^Desayun/i.test(c) ? ["desa", DOT_DESA] : /^(Comer|Comida)\b/i.test(c) ? ["comi", DOT_COMI] : /^(Cenar|Cena)\b/i.test(c) ? ["cena", DOT_CENA] : /^Dieta completa/i.test(c) ? ["diet", DOT_DIET]
       : /^Carga o descarga/i.test(c) ? ["carga", DOT_CARGA] : /^Placa/i.test(c) ? ["placa", DOT_PLACA]
       : /^Noche fuera/i.test(c) ? ["noch", DOT_NOCH] : /^Fin de semana/i.test(c) ? ["finde", DOT_FINDE] : /^(Kil[oó]metros|Km\b)/i.test(c) ? ["km", DOT_KM] : null;
-    return k ? `<span class="gan-ic-conc gan-ic-${k[0]} gan-ic-dot" aria-hidden="true">${k[1]}</span>` : ""; };
+    // v448 (V18 de Dot, pedido por Lorena): el icono es solo el dibujo de Dot (archivo dib/ic-*.svg, sin recuadro, fondo, sombra ni filtro). Los DOT_* de la v447 quedan sin usar.
+    return k ? `<span class="gan-ic-conc gan-ic-${k[0]} gan-ic-v18" aria-hidden="true"><img src="dib/ic-${IC_V18[k[0]]}.svg" alt="" width="26" height="26" decoding="async"></span>` : ""; };
+  const IC_V18 = { noct: "nocturnidad", adr: "adr", fest: "festivo", dorm: "dormir", desa: "desayuno", comi: "comer", cena: "cenar", diet: "dieta-completa", carga: "carga-descarga", placa: "placa-aparcamiento", noch: "noche-fuera", finde: "fin-de-semana", km: "kilometros" };
   // v448 (Lorena por el Coordinador v2: «filas animadas de Mis incentivos», maqueta V17 de Dot, bloque 1: Dormir y ADR).
   // Al marcar la fila sale una escena en la parte derecha de la MISMA fila (capa de fondo: no cambia la altura ni los textos, banderas, cálculos o importes).
   // Solo se anima la fila que se acaba de marcar; las que ya estaban marcadas salen quietas. Imágenes locales y precacheadas (dib/inc-*.webp).
@@ -286,6 +288,7 @@
     + `<g class="gan-esc-rueda"><g transform="rotate(2.49) scale(.58) translate(-64 -217)"><image x="0" y="0" width="560" height="227" href="dib/inc-camion.webp"/><g class="gan-esc-faro"><ellipse cx="497" cy="169" rx="15" ry="9" fill="url(#${id}l)"/><ellipse cx="551" cy="170" rx="10" ry="9" fill="url(#${id}l)"/></g>`
     + ANIM_RUEDA(63, 195, 1.125, 1.625) + ANIM_RUEDA(106, 194, 1.125, 1.625) + ANIM_RUEDA(154, 195, 1.25, 1.75) + ANIM_RUEDA(319, 195, 1.25, 1.75) + ANIM_RUEDA(438, 196, 1.5, 1.875) + `</g></g></svg>`;
   const ANIM_RUTA = (cat) => ANIM_VISTA("gan-esc-ruta", `<path class="gan-esc-traza" pathLength="1" d="M188 320Q317 286 375 305T533 270q42-13 95-7" fill="none" stroke="${cat ? "#ffd27d" : "#b9eff7"}" stroke-width="10" stroke-linecap="round"/><circle class="gan-esc-pin" cx="627" cy="263" r="12" fill="#fff1d2"/>`);
+  const ANIM_IMG2 = (f, cls) => `<img class="${cls}" src="dib/${f}" alt="" decoding="async">`; // v448: la escena del aparcamiento de Dot (V18) sustituye a la ficha brillante
   const ANIM_IMG = (f, cls) => `<img class="${cls}" src="dib/inc-${f}.webp" alt="" decoding="async">`;
   const ANIM_LUZ = (c) => `<span class="gan-esc-calor"${c ? ` style="--lampara:${c}"` : ""}></span>`;
   const ANIM_DORM = (id) => `<svg class="gan-esc-svg" viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><defs><clipPath id="${id}" clipPathUnits="userSpaceOnUse"><path d="M501.5 122.8Q530 122 547 131Q562 136 563.4 145L563.3 208Q563 211 552 216L536 224L522 234L501.5 247Z"/><path d="M625 111Q628 105 647 97L775 42L776 68L800 62L800 265Q760 254 735 250Q720 247 704 255Q682 248 664 241L643 233L634 188L624 129Q621 116 625 111Z"/></clipPath><linearGradient id="${id}a" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#081b41"/><stop offset=".7" stop-color="#17335e"/><stop offset="1" stop-color="#0e2043"/></linearGradient><radialGradient id="${id}f"><stop stop-color="#ffe2a1" stop-opacity=".85"/><stop offset="1" stop-color="#efac58" stop-opacity="0"/></radialGradient></defs>`
@@ -303,7 +306,7 @@
     const plato = ["desayuno", "comer", "cenar", "dieta-completa"].includes(k), ctl = CASILLA.includes(t.unidad) ? "casilla" : t.unidad === "vez" ? "paso" : "numero";
     const dentro = k === "dorm" ? ANIM_DORM(id) : k === "adr" ? ANIM_ADR(id) : k === "noct" ? ANIM_NOCT(id)
       : plato ? `<span class="gan-esc-mesa"></span><span class="gan-esc-hueco gan-esc-plato gan-esc-${k}">${ANIM_IMG(k + "-" + z, "gan-esc-delante")}${ANIM_VAPOR}</span>`
-      : k === "placa" ? ANIM_LUZ("#8bc4e7a5") + `<span class="gan-esc-hueco gan-esc-hueco-placa">${ANIM_PLACA}</span>`
+      : k === "placa" ? ANIM_LUZ("#8bc4e7a5") + `<span class="gan-esc-hueco gan-esc-hueco-placa">${ANIM_IMG2("ic-placa-escena.svg", "gan-esc-aparca")}</span>`
       : k === "noche" ? ANIM_IMG("areadescanso", "gan-esc-fondo") + `<span class="gan-esc-sombra"></span>` + ANIM_LUZ() + ANIM_LUNA
       : k === "finde" ? ANIM_IMG("hostal", "gan-esc-fondo") + `<span class="gan-esc-aclara"></span>` + ANIM_SOL
       : k === "festivo" ? ANIM_IMG("plaza-festiva", "gan-esc-fondo") + ANIM_FIESTA
@@ -320,7 +323,8 @@
   const kmCat = (t) => t.unidad === "km" && /catalu/i.test(t.concepto || "");
   const nombreCat = () => TD((TARIFAS.find(kmCat) || {}).concepto || "Km Catalunya");
   const esPlaza = (t) => /^pla[cçz]a\b/i.test(t.concepto || "");
-  const SENAL_P = '<span class="gan-p" aria-hidden="true">P</span>';
+  // v448 (V18 de Dot): la Plaza lleva la P suelta de Dot, sin la señal con recuadro (antes: <span class="gan-p">P</span>)
+  const SENAL_P = '<span class="gan-ic-conc gan-ic-placa gan-ic-v18" aria-hidden="true"><img src="dib/ic-placa-aparcamiento.svg" alt="" width="26" height="26" decoding="async"></span>';
   // v372 (borrador 5): «Ver el detalle de lo aparte» en la semana: la forma de la liquidación de la empresa, día por día, con qué es cada importe.
   // Solo lectura y plegado: si no se abre, la pantalla es la de siempre.
   const NOM_COL = { dietas: "Dietas", adr: "Plus ADR", km: "Incentivo a la conducción (kilómetros)", prod: "Productividad (carga-descarga)", varios: "Varios" };

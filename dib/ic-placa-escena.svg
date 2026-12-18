@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 132" role="img">
+<title>Plaza de aparcamiento para camiones</title>
+<defs><linearGradient id="calzada" x2="0" y2="1"><stop stop-color="#38546b"/><stop offset="1" stop-color="#203349"/></linearGradient></defs>
+<path d="M15 14h175l17 91-25 16H13L1 105Z" fill="#17283c" opacity=".65"/>
+<path d="M17 7h173l16 92-20 15H20L2 99Z" fill="url(#calzada)"/>
+<path d="M17 7h173l2 9H15Z" fill="#5c7484"/>
+<path d="M31 25h140M29 25l-7 58m54-58-2 58m49-58 4 58m42-58 10 58" fill="none" stroke="#dedccc" stroke-width="2.7" stroke-linecap="round"/>
+<path d="m79 28 41 0 4 54H77Z" fill="#78a8c9" opacity=".27"/>
+<path d="M23 97h21m18 0h21m18 0h21m18 0h21m18 0h12" fill="none" stroke="#c6a579" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M94 51h8a6 6 0 0 1 0 12h-4v7h-4Zm4 4v4h4a2 2 0 1 0 0-4Z" fill="#f3e7d4" fill-rule="evenodd"/>
+<g transform="translate(49 53) rotate(5)"><path d="M-13-24h24v52h-24z" fill="#101e31" opacity=".65"/><path d="M-12-25h20a2 2 0 0 1 2 2V9h-24v-32a2 2 0 0 1 2-2Z" fill="#7ea0bb"/><path d="M-12-24h19V6h-19Z" fill="#a5bbca"/><path d="M-14 12h24l-1 13-4 3H-9l-4-3Z" fill="#f1e5d4"/><path d="M-10 19H6v4h-16Z" fill="#426784"/></g>
+<path d="M140 40v21m6-21v21m6-21v21" stroke="#54718a" stroke-width="1" opacity=".42"/>
+</svg>

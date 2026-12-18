@@ -3448,8 +3448,9 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 /* v448, resto de filas. Platos, placa y palé van en un hueco propio junto al control (no tapan el título); los fondos van detrás, como en Dormir. */
 .gan-esc-hueco { position: absolute; display: grid; place-items: center; z-index: 2; }
 #v-ganancias { --gan-plato: clamp(56px, 19vw, 100px); }
-.gan-esc-ctl-casilla .gan-esc-hueco { top: 4px; bottom: 4px; right: 50px; width: var(--gan-plato); }
-#v-ganancias .gan-fila.gan-con-hueco > label { margin-right: calc(var(--gan-plato) + 4px); }
+/* V18 de Dot: el título se queda en su bloque con todo su ancho; el hueco del plato solo se reserva abajo, al lado del precio y las notas, que es donde va el dibujo */
+.gan-esc-ctl-casilla .gan-esc-hueco { top: auto; bottom: 4px; height: min(58%, 66px); right: 78px; width: var(--gan-plato); }
+#v-ganancias .gan-fila.gan-con-hueco > label > small { margin-right: calc(var(--gan-plato) + 30px); }
 /* el palé va abajo, entre el texto y el importe, detrás de los botones */
 .gan-esc-ctl-paso .gan-esc-hueco.gan-esc-muelle { top: auto; bottom: 4px; height: 46%; right: 74px; width: 74px; z-index: 0; }
 .gan-esc-ctl-paso .gan-esc-hueco, .gan-esc-ctl-numero .gan-esc-hueco { top: 2px; height: 36%; right: 10px; width: 136px; }
@@ -3489,6 +3490,16 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 @keyframes gan-esc-llanta { from { transform: rotate(0deg); } to { transform: rotate(2700deg); } }
 /* En la letra grande con la pantalla estrecha el control pasa debajo del texto: el plato no cabe sin tapar el título y se deja solo el fondo de colores. */
 @media (max-width: 400px) { html:is([data-letra="grande"], [data-letra="muy-grande"]) :is(.gan-esc-plato, .gan-esc-hueco-placa, .gan-esc-muelle) { display: none; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-hueco > label { margin-right: 0; } }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-hueco > label > small { margin-right: 0; }
+  /* con la casilla debajo del texto queda sitio entre la casilla y el importe: ahí van el plato y la plaza */
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) .gan-esc-ctl-casilla :is(.gan-esc-plato, .gan-esc-hueco-placa) { display: grid; left: auto; right: 92px; bottom: 6px; height: 38px; width: 64px; } }
+/* v448, V18 de Dot (lo pidió Lorena): el icono del concepto es solo el dibujo, con sus colores; sin fondo, borde, sombra, brillo, opacidad ni filtro,
+   marcado o no, en claro y en oscuro. El borde de la fila y el foco no se tocan. */
+.gan-ic-conc.gan-ic-v18, .gan-ic-conc.gan-ic-v18 img, :root .gan-fila .gan-ic-conc.gan-ic-v18, :root .gan-fila.con .gan-ic-conc.gan-ic-v18 {
+  background: none !important; border: 0 !important; box-shadow: none !important; filter: none !important; opacity: 1 !important; outline: 0; border-radius: 0 !important; }
+.gan-ic-conc.gan-ic-v18 img { width: 26px; height: 26px; display: block; }
+/* la escena del aparcamiento (plaza libre marcada y el camión al lado): entra con un fundido y un leve desplazamiento */
+.gan-esc-aparca { width: 100%; height: 100%; object-fit: contain; display: block; animation: gan-esc-aparca .9s cubic-bezier(.22,.6,.35,1) .05s both; }
+@keyframes gan-esc-aparca { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
 .gan-esc.quieta, .gan-esc.quieta * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .gan-esc, .gan-esc * { animation: none !important; } }
