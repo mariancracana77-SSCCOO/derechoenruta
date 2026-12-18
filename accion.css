@@ -3435,15 +3435,38 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-gb, body.ar #v-ganancias .
 #v-ganancias .gan-fila.gan-con-esc > label small, #v-ganancias .gan-fila.gan-con-esc .gan-ctrl small { color: #e2dacf; }
 #v-ganancias .gan-fila.gan-con-esc .gan-paso > b { color: #fff; }
 body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.con.gan-con-esc .gan-imp { color: #b6f0c6; }
-/* letra grande en pantalla estrecha: el control y el importe bajan a su franja (como antes) y el dibujo se queda a la derecha del texto, como mucho un 29 % */
+/* V19 (2.ª revisión de Dot, buzón 64): en móvil estrecho (o con letra grande) el texto va arriba a todo el ancho y los controles en una franja abajo,
+   igual marcado o no. Casilla: casilla, dibujo e importe en la misma franja. Con − y +: el contador y el dibujo juntos y el importe en su línea.
+   Horas y minutos: sin dibujo. Así «cada una · cobro semanal» no se parte en trozos y el dibujo no estrecha el texto. */
+.gan-fam-a { --awc: clamp(64px, 36cqi, 104px); } .gan-fam-b { --awc: clamp(60px, 34cqi, 96px); } .gan-fam-c { --awc: clamp(64px, 36cqi, 110px); }
+@media (max-width: 359px) {
+   #v-ganancias .gan-fila.gan-con-arte { grid-template-columns: minmax(0, 1fr) auto; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-a,  #v-ganancias .gan-fila.gan-con-arte.gan-fam-c { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "txt txt txt" "ctrl arte imp"; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-a.con-zona,  #v-ganancias .gan-fila.gan-con-arte.gan-fam-c.con-zona { grid-template-areas: "zona zona zona" "txt txt txt" "ctrl arte imp"; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-b { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "txt txt" "ctrl arte" "imp imp"; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-b.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl arte" "imp imp"; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-d { grid-template-areas: "txt txt" "ctrl imp"; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-d.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; }
+   #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
+   #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; }
+   #v-ganancias .gan-fila.gan-con-arte > .gan-arte { width: min(var(--awc), 100%); height: auto; justify-self: center; }
+  #v-ganancias .gan-fila.gan-con-arte.gan-fam-a > .gan-arte { aspect-ratio: 10 / 9; } #v-ganancias .gan-fila.gan-con-arte.gan-fam-b > .gan-arte { aspect-ratio: 10 / 7; } #v-ganancias .gan-fila.gan-con-arte.gan-fam-c > .gan-arte { aspect-ratio: 25 / 13; }
+   #v-ganancias .gan-fila.gan-con-arte.gan-fam-d > .gan-arte { display: none; }
+}
 @media (max-width: 400px) {
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte { grid-template-areas: "txt arte" "ctrl imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.con-zona { grid-template-areas: "zona zona" "txt arte" "ctrl imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) .gan-con-arte > .gan-arte { --aw: min(29cqi, 92px); align-self: start; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) .gan-fam-d > .gan-arte { display: none; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte { grid-template-columns: minmax(0, 1fr) auto; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-a, html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-c { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "txt txt txt" "ctrl arte imp"; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-a.con-zona, html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-c.con-zona { grid-template-areas: "zona zona zona" "txt txt txt" "ctrl arte imp"; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "txt txt" "ctrl arte" "imp imp"; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl arte" "imp imp"; }
   html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d { grid-template-areas: "txt txt" "ctrl imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; } }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-arte { width: min(var(--awc), 100%); height: auto; justify-self: center; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-a > .gan-arte { aspect-ratio: 10 / 9; } html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b > .gan-arte { aspect-ratio: 10 / 7; } html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-c > .gan-arte { aspect-ratio: 25 / 13; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d > .gan-arte { display: none; }
+}
 /* la escena llena su hueco; cada dibujo entero y centrado */
 .gan-esc { position: absolute; inset: 0; display: block; animation: gan-esc-entra .34s cubic-bezier(.22,.6,.35,1) both; }
 .gan-esc-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -3501,6 +3524,37 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 .gan-ic-conc.gan-ic-v18, .gan-ic-conc.gan-ic-v18 img, :root .gan-fila .gan-ic-conc.gan-ic-v18, :root .gan-fila.con .gan-ic-conc.gan-ic-v18 {
   background: none !important; border: 0 !important; box-shadow: none !important; filter: none !important; opacity: 1 !important; outline: 0; border-radius: 0 !important; }
 .gan-ic-conc.gan-ic-v18 img { width: 26px; height: 26px; display: block; }
+/* V19, 2.ª revisión de Dot: las escenas no son postales. Sin recuadro: el borde izquierdo (y un poco arriba y abajo) se funde con el fondo, y cada una se encuadra en lo importante. */
+.gan-arte { border-radius: 0; }
+.gan-esc:is(.gan-esc-dorm, .gan-esc-noche, .gan-esc-finde, .gan-esc-festivo, .gan-esc-carga, .gan-esc-km, .gan-esc-noct, .gan-esc-adr) {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.gan-esc-noche .gan-esc-fondo { object-position: 16% 62%; }
+.gan-esc-finde .gan-esc-fondo { object-position: 74% 58%; }
+.gan-esc-festivo .gan-esc-fondo { object-position: 14% 68%; }
+.gan-esc-carga .gan-esc-fondo { object-position: 88% 60%; opacity: .7; }
+.gan-esc-adr .gan-esc-hueco { inset: 4% 4% 0; }
+/* los platos con 5 px de aire arriba y abajo; el tajín de GB-CG-MA viene cortado abajo en el dibujo: se funde para que no se vea el corte recto (sin deformarlo) */
+.gan-esc-plato { inset: 5px 2px; }
+.gan-esc-plato img[src$="comer-gb.webp"] { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, #000 82%, transparent 99%); }
+/* el palé entero con aire, sobre el muelle suave */
+.gan-esc-muelle { inset: 6px 10%; }
+/* modo oscuro: los botones − y +, la casilla vacía y los campos con un contorno que se vea (contraste 3:1 sobre el fondo) */
+:root[data-theme="dark"] #v-ganancias .gan-fila :is(.gan-paso .btn-ic, .gan-hm-i, .gan-num) { border: 2px solid #8ea6c6; }
+:root[data-theme="dark"] #v-ganancias .gan-fila input[type="checkbox"]:not(:checked) { outline: 2px solid #8ea6c6; outline-offset: -2px; border-radius: 4px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #v-ganancias .gan-fila :is(.gan-paso .btn-ic, .gan-hm-i, .gan-num) { border: 2px solid #8ea6c6; }
+  :root:not([data-theme="light"]) #v-ganancias .gan-fila input[type="checkbox"]:not(:checked) { outline: 2px solid #8ea6c6; outline-offset: -2px; border-radius: 4px; } }
+/* «horas» y «minutos» no se parten al lado del campo */
+#v-ganancias .gan-hm small { white-space: nowrap; }
+/* en claro y sin marcar, los iconos pastel (cama, desayuno, dietas) van con su versión de color más fuerte (la misma forma, sin fondo ni borde) */
+.gan-ic-v18 .ic-claro { display: block; } .gan-ic-v18 .ic-claro + img { display: none; }
+#v-ganancias .gan-con-esc .gan-ic-v18 .ic-claro { display: none; } #v-ganancias .gan-con-esc .gan-ic-v18 .ic-claro + img { display: block; }
+:root[data-theme="dark"] .gan-ic-v18 .ic-claro { display: none; } :root[data-theme="dark"] .gan-ic-v18 .ic-claro + img { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-v18 .ic-claro { display: none; } :root:not([data-theme="light"]) .gan-ic-v18 .ic-claro + img { display: block; } }
+/* «GB-CG-MA» no se parte entre líneas (Dot): solo en el nombre de la fila, el texto es el mismo */
+.gan-sin-partir { white-space: nowrap; }
 /* Solo se mueve la fila que se acaba de marcar; las que ya estaban marcadas salen quietas. Con «reducir movimiento», nunca se mueve. */
 .gan-esc.quieta, .gan-esc.quieta * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .gan-esc, .gan-esc * { animation: none !important; } }
