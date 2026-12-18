@@ -3541,10 +3541,10 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 /* el palé entero con aire, sobre el muelle suave */
 .gan-esc-muelle { inset: 6px 10%; }
 /* modo oscuro: los botones − y +, la casilla vacía y los campos con un contorno que se vea (contraste 3:1 sobre el fondo) */
-:root[data-theme="dark"] #v-ganancias .gan-fila :is(.gan-paso .btn-ic, .gan-hm-i, .gan-num) { border: 2px solid #8ea6c6; }
+:root[data-theme="dark"] #v-ganancias .gan-fila :is(.gan-paso .btn-ic, .gan-hm-i, .gan-num) { border: 2px solid #8ea6c6 !important; }
 :root[data-theme="dark"] #v-ganancias .gan-fila input[type="checkbox"]:not(:checked) { outline: 2px solid #8ea6c6; outline-offset: -2px; border-radius: 4px; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #v-ganancias .gan-fila :is(.gan-paso .btn-ic, .gan-hm-i, .gan-num) { border: 2px solid #8ea6c6; }
+  :root:not([data-theme="light"]) #v-ganancias .gan-fila :is(.gan-paso .btn-ic, .gan-hm-i, .gan-num) { border: 2px solid #8ea6c6 !important; }
   :root:not([data-theme="light"]) #v-ganancias .gan-fila input[type="checkbox"]:not(:checked) { outline: 2px solid #8ea6c6; outline-offset: -2px; border-radius: 4px; } }
 /* «horas» y «minutos» no se parten al lado del campo */
 #v-ganancias .gan-hm small { white-space: nowrap; }
