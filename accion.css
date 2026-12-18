@@ -3407,3 +3407,43 @@ html, body { overscroll-behavior-y: none; }
 .gan-ic-conc.gan-ic-dot, :root[data-theme="dark"] .gan-ic-conc.gan-ic-dot { background: transparent !important; box-shadow: none !important; }
 .gan-ic-conc.gan-ic-dot svg { width: 26px; height: 26px; display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-dot { background: transparent !important; box-shadow: none !important; } }
+
+/* v448: filas animadas de Mis incentivos (maqueta V17 de Dot), bloque 1: Dormir y ADR. Al marcar la fila, la escena sale en la parte
+   derecha de la MISMA fila, como capa de fondo: no cambia la altura, ni los textos, banderas, controles o importes. Igual en claro y oscuro. */
+#v-ganancias .gan-fila.gan-con-esc { position: relative; isolation: isolate; overflow: hidden; }
+#v-ganancias .gan-fila.gan-con-esc > :not(.gan-esc) { position: relative; z-index: 1; }
+body.ar #v-ganancias .gan-fila.con.gan-con-esc, body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-nac, body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-int,
+body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-gb, body.ar #v-ganancias .gan-fila.gan-festiva.con.gan-con-esc, #v-ganancias .gan-fila.con.gan-con-esc {
+  background: #172b44; box-shadow: inset 0 0 0 2px #7893aa; color: #faf3e6; border-radius: 10px; }
+#v-ganancias .gan-fila.gan-con-esc > label, #v-ganancias .gan-fila.gan-con-esc > label b { color: #faf3e6; }
+#v-ganancias .gan-fila.gan-con-esc > label small, #v-ganancias .gan-fila.gan-con-esc .gan-ctrl small { color: #e2dacf; text-shadow: 0 1px 3px #0b1626; }
+#v-ganancias .gan-fila.gan-con-esc .gan-paso > b { color: #fff; text-shadow: 0 1px 3px #0b1626; }
+body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.con.gan-con-esc .gan-imp { color: #b6f0c6; text-shadow: 0 1px 3px #0b1626; }
+.gan-esc { position: absolute; inset: 0 0 0 auto; width: min(74%, 320px); z-index: 0; pointer-events: none; overflow: hidden; border-radius: 0 10px 10px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 18%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 18%, #000 42%);
+  animation: gan-esc-entra .34s cubic-bezier(.22,.6,.35,1) both; }
+.gan-esc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,43,68,.55), rgba(23,43,68,.05) 55%, rgba(23,43,68,.3)); }
+.gan-esc-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* la cabina se corre a la izquierda para que la luna y el parabrisas no queden debajo de los botones − y + */
+.gan-esc-dorm .gan-esc-svg { width: calc(100% + 75px); transform: translateX(-75px); }
+.gan-esc-tinte { opacity: .76; animation: gan-esc-noche 1.64s cubic-bezier(.33,.1,.26,1) .38s both; }
+.gan-esc-luna { animation: gan-esc-sube 1.02s cubic-bezier(.23,.62,.33,1) .86s both; }
+.gan-esc-estrellas { opacity: .83; animation: gan-esc-luz .77s ease-out 1s both; }
+.gan-esc-luces { opacity: .83; animation: gan-esc-luz .72s ease-out 1.23s both; }
+.gan-esc-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: gan-esc-fondo 1.15s cubic-bezier(.32,0,.32,1) both; }
+.gan-esc-sombra { position: absolute; inset: 0; background: linear-gradient(90deg, #2b3455, #0b102b80); opacity: .56; animation: gan-esc-sombra 1.35s cubic-bezier(.32,0,.32,1) both; }
+/* el camión va abajo a la derecha: el panel naranja queda a la vista debajo de «minutos» */
+.gan-esc-hueco { position: absolute; top: 22%; bottom: 2%; right: 0; width: 42%; display: grid; place-items: center; }
+.gan-esc-camion { width: 100%; height: 100%; display: block; overflow: visible; animation: gan-esc-desliza 1.1s cubic-bezier(.32,.08,.28,1) both; }
+.gan-esc-reflejo { opacity: .68; animation: gan-esc-reflejo .68s ease-out .29s both; }
+@keyframes gan-esc-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gan-esc-noche { from { opacity: 0; } to { opacity: .76; } }
+@keyframes gan-esc-sube { from { opacity: 0; transform: translateY(17px); } to { opacity: 1; transform: none; } }
+@keyframes gan-esc-luz { from { opacity: 0; } to { opacity: .83; } }
+@keyframes gan-esc-fondo { from { transform: scale(1.045); opacity: .7; } to { transform: none; opacity: 1; } }
+@keyframes gan-esc-sombra { from { opacity: .12; } to { opacity: .56; } }
+@keyframes gan-esc-desliza { from { opacity: 0; transform: translate(-30%, 7%); } to { opacity: 1; transform: none; } }
+@keyframes gan-esc-reflejo { from { opacity: 0; } to { opacity: .68; } }
+/* Las filas que ya estaban marcadas (al volver al día o al cambiar otra cosa) salen quietas, con la noche ya puesta; y si el móvil pide menos movimiento, nunca se mueve. */
+.gan-esc.quieta, .gan-esc.quieta * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .gan-esc, .gan-esc * { animation: none !important; } }

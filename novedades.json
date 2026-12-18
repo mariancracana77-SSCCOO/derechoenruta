@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 448,
+   "fecha": "2026-12-18",
+   "titulo": "Dormir y ADR con dibujo animado",
+   "cambios": [
+    {
+     "que": "Al marcar «Dormir» o el ADR en Mis incentivos, en la parte derecha de la fila sale un dibujo: la cabina que anochece y el camión con el panel naranja. Los importes no cambian.",
+     "ver": "Mis incentivos"
+    }
+   ]
+  },
+  {
    "v": 447,
    "fecha": "2026-12-17",
    "titulo": "Iconos nuevos en Mis incentivos",
