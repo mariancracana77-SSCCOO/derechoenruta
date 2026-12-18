@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 448,
+   "fecha": "2026-12-18",
+   "titulo": "Mis incentivos con dibujos animados",
+   "cambios": [
+    {
+     "que": "Al marcar algo en Mis incentivos, en la parte derecha de la fila sale su dibujo: la cabina que anochece al dormir, el plato de cada comida, el camión del ADR, el muelle de carga, la plaza en fiesta y la carretera de noche. Los importes no cambian.",
+     "ver": "Mis incentivos"
+    }
+   ]
+  },
+  {
    "v": 447,
    "fecha": "2026-12-17",
    "titulo": "Iconos nuevos en Mis incentivos",
