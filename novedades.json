@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 450,
+   "fecha": "2026-12-19",
+   "titulo": "El mercadillo, con el logo en WhatsApp",
+   "cambios": [
+    {
+     "que": "Al compartir algo del mercadillo por WhatsApp sale una tarjeta con el logo de Derecho en Ruta, y el mensaje va más ordenado: el nombre de la app arriba, el anuncio y el enlace abajo.",
+     "ver": "Mercadillo de compañeros"
+    }
+   ]
+  },
+  {
    "v": 449,
    "fecha": "2026-12-19",
    "titulo": "Compartir el mercadillo por WhatsApp",
