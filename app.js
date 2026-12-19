@@ -42,7 +42,7 @@ function irA() {
     return irA();
   }
   const h = location.hash.slice(1), avisoDirecto = /^aviso-\d+$/.test(h) ? h : null;
-  const aAnuncio = /^anuncio-\d+$/.test(h); // v258: enlace a un anuncio del mercadillo (lo abre mercadillo.js)
+  const aAnuncio = /^anuncio-\d+$/.test(h) || /^anuncios-\d+(-\d+){0,59}$/.test(h); // v258: enlace a un anuncio del mercadillo (lo abre mercadillo.js); v449: o a varios (#anuncios-1-2-3)
   const legal = h === "aviso-legal" || h === "privacidad" ? h : null, aDelegados = false, aBuzon = h === "buzon" || h === "delegados" /* v436 (Lorena): sin delegados; lleva a «Dudas» */, aEncuesta = /^encuesta-\d+$/.test(h) ? h : null;
   const ap = /^ap-[a-z0-9-]+$/.test(h) ? h.slice(3) : null;
   if (ap && ap !== estado.ap) { estado.ap = ap; estado.fechas.ap = {}; if ($("buscar-ap")) $("buscar-ap").value = ""; }

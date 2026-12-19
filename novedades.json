@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 449,
+   "fecha": "2026-12-19",
+   "titulo": "Compartir el mercadillo por WhatsApp",
+   "cambios": [
+    {
+     "que": "Cada anuncio tiene su botón «Compartir». Arriba puedes compartir el mercadillo entero, todos tus anuncios de una vez o elegir varios y mandarlos juntos en un solo mensaje. El teléfono nunca va en el mensaje.",
+     "ver": "Mercadillo de compañeros"
+    }
+   ]
+  },
+  {
    "v": 448,
    "fecha": "2026-12-18",
    "titulo": "Mis incentivos con dibujos animados",

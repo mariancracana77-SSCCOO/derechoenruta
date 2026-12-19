@@ -45,6 +45,8 @@
 
   let abierto = null, vuelveA = null, editando = null;
   let anuncios = [], mios = new Map(), filtro = "", busca = "", cargando = true, fallo = false, fotos = [];
+  // v449: compartir varios. «elegidos» = los marcados en el modo «Elegir»; «soloIds» = los que llegan por un enlace #anuncios-1-2-3
+  let eligiendo = false, elegidos = new Set(), soloIds = null;
 
   function msg(t, mal) { const m = (abierto && abierto.querySelector(".mer-ab-msg")) || $("mer-msg"); m.textContent = t || ""; m.hidden = !t; m.classList.toggle("zc-error", !!mal); m.classList.toggle("zc-ok", !mal); if (t) m.scrollIntoView({ block: "nearest" }); }
 
@@ -80,13 +82,15 @@
   }
   function tarjeta(x) {
     const fs = x.fotos || [];
-    return `<article class="panel mer-item" data-id="${+x.id}">
+    return `<article class="panel mer-item${eligiendo && elegidos.has(x.id) ? " elegido" : ""}" data-id="${+x.id}">
       ${fs.length ? `<button type="button" class="mer-foto" data-abre="${+x.id}" aria-label="${esc(T("Ver el anuncio entero"))}"><img src="${esc(urlFoto(fs[0]))}" alt="" loading="lazy">${fs.length > 1 ? `<span class="mer-nfotos">${esc(T("{n} fotos", { n: fs.length }))}</span>` : ""}</button>` : ""}
       <div class="mer-cuerpo">
         ${datos(x, false)}
         <button type="button" class="mer-ver" data-abre="${+x.id}">${esc(T("Ver el anuncio entero"))}</button>
         ${botones(x)}
+        <a class="btn sec mer-comp-uno" href="${esc(enlaceWhatsApp(textoAnuncio(x)))}" target="_blank" rel="noopener"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T("Compartir"))}</a>
       </div>
+      ${eligiendo ? `<label class="mer-sel"><input type="checkbox" data-sel="${+x.id}"${elegidos.has(x.id) ? " checked" : ""}><span>${esc(T("Elegir este anuncio"))}</span></label>` : ""}
     </article>`;
   }
 
@@ -101,6 +105,44 @@
     lin.push("", T("Míralo aquí:") + " " + WEB_URL + "#anuncio-" + (+x.id));
     return lin.join("\n");
   }
+  // v449 (lo pidió el padre, por Lorena: «compartir el link del mercadillo, todo lo que has vendido tú, o seleccionar un grupo de cosas y reenviarlo»).
+  // Un solo mensaje con la lista (título, precio y sitio; nunca el teléfono) y un enlace que abre el mercadillo enseñando solo esos anuncios.
+  const MAX_COMPARTIR = 60;
+  function textoVarios(xs, cabecera) {
+    const l = xs.slice(0, MAX_COMPARTIR), lin = [`*${T("Mercadillo de compañeros")}*`, cabecera, ""];
+    l.forEach((x, i) => lin.push(`${i + 1}. *${String(x.titulo || "").trim()}*` + (x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : "") + (x.lugar ? " · " + x.lugar : "")));
+    lin.push("", T("Míralos aquí:") + " " + WEB_URL + "#anuncios-" + l.map(x => +x.id).join("-"));
+    return lin.join("\n");
+  }
+  const textoMercadillo = () => [`*${T("Mercadillo de compañeros")}*`, T("Vende, regala, cambia o busca cosas entre compañeros."), "", T("Míralo aquí:") + " " + WEB_URL + "#mercadillo"].join("\n");
+  const wa = (texto, clase, html) => `<a class="btn ${clase}" href="${esc(enlaceWhatsApp(texto))}" target="_blank" rel="noopener"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${html}</a>`;
+  function pintaComparte() {
+    const c = $("mer-comparte"); if (!c) return;
+    const misAct = anuncios.filter(x => mios.get(x.id) === "activo");
+    c.innerHTML = cargando || fallo ? "" : `<p class="mer-comparte-tit">${esc(T("Compartir por WhatsApp"))}</p>
+      <div class="mer-comparte-bot">
+        ${wa(textoMercadillo(), "sec", esc(T("El mercadillo")))}
+        ${misAct.length ? wa(textoVarios(misAct, T("Mis anuncios:")), "sec", esc(T("Mis anuncios ({n})", { n: misAct.length }))) : ""}
+        ${anuncios.length ? `<button type="button" class="btn sec" id="mer-elegir" aria-pressed="${eligiendo}">${esc(T(eligiendo ? "Dejar de elegir" : "Elegir varios"))}</button>` : ""}
+      </div>`;
+    pintaBarra();
+  }
+  function pintaBarra() {
+    const b = $("mer-sel-barra"); if (!b) return;
+    b.hidden = !eligiendo;
+    if (!eligiendo) { b.innerHTML = ""; return; }
+    const xs = anuncios.filter(x => elegidos.has(x.id)), n = xs.length;
+    b.innerHTML = `<span class="mer-sel-n" aria-live="polite">${esc(n === 1 ? T("1 anuncio elegido") : T("{n} anuncios elegidos", { n }))}</span>
+      <div class="mer-sel-bot">${n ? wa(textoVarios(xs, T("Te paso estos anuncios:")), "zc-btn", esc(T("Compartir"))) : `<button type="button" class="btn zc-btn" disabled>${esc(T("Compartir"))}</button>`}
+      <button type="button" class="btn sec" id="mer-sel-fin">${esc(T("Cancelar"))}</button></div>`;
+  }
+  function elige(on) { eligiendo = on; if (!on) elegidos = new Set(); pinta(); }
+  function marca(id, on) {
+    if (on) elegidos.add(id); else elegidos.delete(id);
+    const card = $("mer-lista").querySelector(`.mer-item[data-id="${id}"]`); if (card) card.classList.toggle("elegido", on);
+    pintaBarra();
+  }
+
   function abre(id) {
     const x = anuncios.find(a => a.id === id); if (!x) return;
     cierra(true);
@@ -134,12 +176,17 @@
 
   function pinta() {
     $("mer-chips").innerHTML = [["", "Todo"], ...TIPOS].map(([k, n]) => `<button type="button" class="zc-chip${filtro === k ? " activa" : ""}" data-f="${k}" aria-pressed="${filtro === k}">${esc(T(n))}</button>`).join("");
-    if (cargando) { $("mer-lista").innerHTML = `<p class="zc-pista">${esc(T("Cargando anuncios…"))}</p>`; return; }
+    if (cargando) { $("mer-lista").innerHTML = `<p class="zc-pista">${esc(T("Cargando anuncios…"))}</p>`; pintaComparte(); return; }
     if (fallo) { $("mer-lista").innerHTML = `<p class="zc-error">${esc(T("No se han podido cargar los anuncios. Comprueba que tienes internet."))}</p><button type="button" class="btn sec" id="mer-reintenta">${esc(T("Reintentar"))}</button>`; return; }
     const q = busca.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    const l = anuncios.filter(x => (!filtro || x.tipo === filtro) && (!q || (x.titulo + " " + (x.texto || "") + " " + (x.lugar || "")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
+    const l = anuncios.filter(x => (!soloIds || soloIds.has(x.id)) && (!filtro || x.tipo === filtro) && (!q || (x.titulo + " " + (x.texto || "") + " " + (x.lugar || "")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
+    const solo = $("mer-solo");
+    if (solo) { if (soloIds) { const hay = anuncios.filter(x => soloIds.has(x.id)).length, faltan = soloIds.size - hay;
+        solo.innerHTML = `<p>${esc(hay === 1 ? T("Estás viendo 1 anuncio que te han compartido.") : T("Estás viendo {n} anuncios que te han compartido.", { n: hay }))}${faltan ? " " + esc(faltan === 1 ? T("Otro ya no está (vendido o quitado).") : T("Otros {n} ya no están (vendidos o quitados).", { n: faltan })) : ""}</p><button type="button" class="btn sec" id="mer-ver-todo">${esc(T("Ver todo el mercadillo"))}</button>`;
+        solo.hidden = false; } else { solo.hidden = true; solo.innerHTML = ""; } }
     $("mer-lista").innerHTML = l.length ? `<div class="mer-grid">${l.map(tarjeta).join("")}</div>`
       : `<p class="zc-pista">${esc(anuncios.length ? T("No hay anuncios con eso.") : T("Todavía no hay ningún anuncio. Pon tú el primero."))}</p>`;
+    pintaComparte();
   }
 
   // ---------- Poner un anuncio ----------
@@ -244,6 +291,8 @@
   // ---------- Botones de cada anuncio ----------
   function pregunta(id, html) { const p = (abierto || $("mer-lista")).querySelector(`[data-preg="${id}"]`); if (!p) return; p.innerHTML = html; p.hidden = !html; if (html) p.querySelector("button, select")?.focus(); }
   async function acciones(e) {
+    if (e.target.closest(".mer-sel, a")) return; // la casilla «Elegir» va con su «change»; los enlaces (Compartir) se abren solos
+    if (eligiendo && !abierto && !e.target.closest("button")) { const card = e.target.closest(".mer-item"); if (card) { const i = card.querySelector("[data-sel]"); if (i) { i.checked = !i.checked; marca(+i.dataset.sel, i.checked); } return; } }
     const t = e.target.closest("button");
     if (!t) { const card = e.target.closest(".mer-item"); if (card && !e.target.closest("a, .mer-pregunta") && !getSelection().toString()) abre(+card.dataset.id); return; }
     if (t.dataset.cierra) { cierra(); return; }
@@ -295,6 +344,10 @@
     }
   }
   $("mer-lista").addEventListener("click", acciones);
+  $("mer-lista").addEventListener("change", (e) => { const i = e.target.closest("[data-sel]"); if (i) marca(+i.dataset.sel, i.checked); });
+  $("mer-comparte").addEventListener("click", (e) => { if (e.target.closest("#mer-elegir")) elige(!eligiendo); });
+  $("mer-sel-barra").addEventListener("click", (e) => { if (e.target.closest("#mer-sel-fin")) elige(false); });
+  $("mer-solo").addEventListener("click", (e) => { if (e.target.closest("#mer-ver-todo")) { soloIds = null; pinta(); } });
   $("mer-chips").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; pinta(); });
   $("mer-busca").addEventListener("input", (e) => { busca = e.target.value.trim(); pinta(); });
   let cargado = false;
@@ -302,6 +355,8 @@
   const mira = () => {
     const m = location.hash.match(/^#anuncio-(\d+)$/);
     if (m) { pendiente = +m[1]; history.replaceState(null, "", "#mercadillo"); }
+    const v = location.hash.match(/^#anuncios-(\d+(?:-\d+){0,59})$/);
+    if (v) { soloIds = new Set(v[1].split("-").map(Number)); filtro = ""; busca = ""; if ($("mer-busca")) $("mer-busca").value = ""; history.replaceState(null, "", "#mercadillo"); if (cargado && !cargando) pinta(); }
     if (location.hash !== "#mercadillo") return;
     if (!cargado) { cargado = true; carga(); } else if (pendiente && !cargando) abrePendiente();
   };

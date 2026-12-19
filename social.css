@@ -131,3 +131,25 @@ body.mer-abierto-on { overflow: hidden; }
 /* v258: compartir el anuncio por WhatsApp (vista abierta) */
 .mer-compartir { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; text-decoration: none; }
 .mer-pregunta[hidden] { display: none; }
+/* v449 (lo pidió el padre, por Lorena): compartir por WhatsApp el mercadillo, mis anuncios, cada anuncio o los que elijas */
+.mer-comparte { margin: 0 0 14px; }
+.mer-comparte:empty { display: none; }
+.mer-comparte-tit { margin: 0 0 6px; font-weight: 700; }
+.mer-comparte-bot { display: flex; flex-wrap: wrap; gap: 8px; }
+.mer-comparte-bot .btn, .mer-comp-uno { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
+.mer-comp-uno { align-self: flex-start; margin-top: 8px; }
+.mer-sel { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; margin: 0; border-top: 1px solid var(--linea); font-weight: 700; cursor: pointer; }
+.mer-sel input { width: 26px; height: 26px; margin: 0; flex: none; accent-color: #25a244; }
+.mer-item.elegido { outline: 3px solid #25a244; outline-offset: -3px; }
+.mer-solo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #25a244 12%, transparent); border: 1px solid color-mix(in srgb, #25a244 45%, transparent); }
+.mer-solo[hidden] { display: none; }
+.mer-solo p { margin: 0; flex: 1 1 14em; }
+/* la barra de los elegidos se queda abajo mientras se baja por la lista */
+.mer-sel-barra { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--fondo, #fff); border: 2px solid #25a244; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.mer-sel-barra[hidden] { display: none; }
+.mer-sel-n { font-weight: 800; }
+.mer-sel-bot { display: flex; flex-wrap: wrap; gap: 8px; }
+.mer-sel-bot .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
+:root[data-theme="dark"] .mer-sel-barra { background: #1b222c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mer-sel-barra { background: #1b222c; } }
