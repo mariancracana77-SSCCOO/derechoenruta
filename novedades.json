@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 451,
+   "fecha": "2026-12-21",
+   "titulo": "Lo aparte, sin mover la pantalla de lado",
+   "cambios": [
+    {
+     "que": "En Mis incentivos, «Ver en detalle» de la semana ya no es una tabla ancha: cada día sale en su tarjeta, con sus importes uno debajo de otro, y al final los totales.",
+     "ver": "Mis incentivos"
+    },
+    {
+     "que": "En el panel ya no salen las estadísticas del sindicato (secciones más visitadas y los contadores de avisos, actas…).",
+     "ver": "Panel"
+    }
+   ]
+  },
+  {
    "v": 450,
    "fecha": "2026-12-19",
    "titulo": "El mercadillo, con el logo en WhatsApp",

@@ -1,0 +1,24 @@
+// v451 (el padre, por Lorena: «este tipo de cosas de CCOO quítalo»): en el Inicio del panel de Derecho en Ruta, dentro de «Visitas y
+// estadísticas», ya no salen «Secciones más visitadas» ni los contadores de lo del sindicato (avisos, actas, convenios…). Lo demás sigue.
+//   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/panel-sin-sindicato.cjs [carpeta capturas]
+const { chromium } = require("playwright"), fs = require("fs");
+const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = process.env.BASE || "http://localhost:8765/", OUT = process.argv[2] || "";
+let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m); if (!c) mal++; };
+(async () => { const b = await chromium.launch();
+  for (const [n, w, tema] of [["390-claro", 390, "light"], ["390-oscuro", 390, "dark"], ["320-claro", 320, "light"]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: 900 }, colorScheme: tema, serviceWorkers: "block" });
+    await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
+    const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
+    await p.addInitScript(() => { localStorage.setItem("prueba-sesion", "1"); localStorage.setItem("ccoo-adm-est", "1"); });
+    await p.goto(BASE + "admin.html", { waitUntil: "load" }); await p.waitForTimeout(2500);
+    const r = await p.evaluate(() => ({ abierto: !!document.querySelector("#det-est")?.open, sec: !!document.querySelector("#est-secciones"), cuentas: !!document.querySelector("#cuentas"),
+      txt: document.querySelector("#det-est")?.innerText || "", visitas: !!document.querySelector("#visitas"), leido: !!document.querySelector("#est-leido"), suscritos: !!document.querySelector("#est-suscritos") }));
+    ok(r.abierto, n + ": «Visitas y estadísticas» abierto");
+    ok(!r.sec && !/Secciones más visitadas/.test(r.txt), n + ": ya no sale «Secciones más visitadas»");
+    ok(!r.cuentas && !/\d+ (avisos|actas|convenios|delegados|plantillas|encuestas)\b/.test(r.txt), n + ": ya no salen los contadores del sindicato");
+    ok(r.visitas && r.leido && r.suscritos, n + ": siguen las visitas a la web, «Lo más leído» y «Móviles con avisos»");
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": sin scroll lateral");
+    ok(!errs.length, n + ": sin errores " + errs.join("|"));
+    if (OUT) { await p.locator("#det-est").scrollIntoViewIfNeeded(); await p.screenshot({ path: `${OUT}/panel-${n}.png`, fullPage: false }); await p.locator("#det-est").screenshot({ path: `${OUT}/panel-est-${n}.png` }); }
+    await ctx.close(); }
+  await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN"); process.exit(mal ? 1 : 0); })();

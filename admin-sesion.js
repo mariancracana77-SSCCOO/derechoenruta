@@ -332,9 +332,9 @@ async function pintaResumen() {
     <div class="estadisticas">
       <section class="panel graf"><h3>Lo más leído</h3><p class="fecha-txt">Veces que se ha abierto cada cosa en la web. Anónimo: no se sabe quién.</p><div id="est-leido"><p class="fecha-txt">Cargando…</p></div></section>
       <section class="panel graf"><h3>Móviles con avisos activados</h3><p class="fecha-txt">Por semana.</p><div id="est-suscritos"><p class="fecha-txt">Cargando…</p></div></section>
-      <section class="panel graf"><h3>Secciones más visitadas</h3><p class="fecha-txt">Últimos 30 días.</p><div id="est-secciones"><p class="fecha-txt">Cargando…</p></div></section>
+      ${/* v451 (el padre, por Lorena: «este tipo de cosas de CCOO quítalo»): fuera «Secciones más visitadas» (Inicio, Avisos, Fechas, Actas, Convenio…)
+         y los contadores de lo del sindicato (avisos, calendario, convenios, actas, documentos, preguntas, plantillas, delegados, encuestas). Eso va en la web del sindicato. */""}
     </div>
-        <div class="cuentas" id="cuentas"></div>
     </details>`;
   $("zona").querySelectorAll("[data-n]").forEach(b => b.onclick = () => abrirEditor(b.dataset.n));
   // Visitas y estadísticas, plegadas al final: solo se cargan al abrirlas (y se recuerda si se dejaron abiertas)
@@ -383,7 +383,7 @@ async function pintaResumen() {
   $("ultimos").innerHTML = todos.length ? todos.map(({ k, x }) => itemHTML(k, x, true)).join("") : `<div class="panel vacio">${icono("avisos")}Todavía no has publicado nada.</div>`;
   enlazarItems($("ultimos"));
   resaltaGuardado($("ultimos"));
-  if ($("cuentas")) $("cuentas").innerHTML = CUENTAS_HTML;
+  if ($("cuentas")) $("cuentas").innerHTML = CUENTAS_HTML; // v451: ya no se pinta en Derecho en Ruta (el hueco #cuentas no está)
   // Próximos días y programados
   $("ir-cal").onclick = (e) => { e.preventDefault(); VISTA_CAL.modo = "mes"; abrir("calendario"); };
   const hoy = hoyISO(), lim = isoLocal(new Date(Date.now() + 14 * 86400000));

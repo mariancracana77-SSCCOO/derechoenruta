@@ -159,7 +159,7 @@ async function pintaEstadisticas() {
   APARTADOS.forEach(a => NOM["ap-" + a.slug] = a.titulo);
   const suma = {}; (sec.data || []).forEach(r => suma[r.seccion] = (suma[r.seccion] || 0) + r.n);
   const secs = Object.entries(suma).map(([k, n]) => ({ et: NOM[k] || k, n })).sort((a, b) => b.n - a.n).slice(0, 10);
-  $("est-secciones").innerHTML = secs.length ? barrasH(secs, "visitas") + tablaDatos(["Sección", "Visitas"], secs.map(f => [f.et, f.n]))
+  if ($("est-secciones")) $("est-secciones").innerHTML = secs.length ? barrasH(secs, "visitas") + tablaDatos(["Sección", "Visitas"], secs.map(f => [f.et, f.n]))
     : `<p class="vacio-graf">Todavía no hay visitas apuntadas. Se cuentan desde esta versión de la web.</p>`;
 }
 

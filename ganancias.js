@@ -335,12 +335,17 @@
   const NOM_COL = { dietas: "Dietas", adr: "Plus ADR", km: "Incentivo a la conducción (kilómetros)", prod: "Productividad (carga-descarga)", varios: "Varios" };
   // La tabla como la liquidación de la empresa: una fila por día (dd/mm/aa), importes con coma y sin símbolo, fila de totales
   const num2 = (n) => (+n).toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // v451 (el padre, por Lorena: «moverlo de izquierda a derecha va fatal»): la tabla ancha de la liquidación pasa a tarjetas, una por día,
+  // con sus importes uno debajo de otro y el total del día arriba; al final, la tarjeta de los totales. Mismos datos y cifras que la tabla
+  // (fecha dd/mm/aa, columnas de la empresa, «de ellos, sindicato» en Dietas). El PDF sigue con su tabla de siempre.
   const tablaLiquidacion = (c, ds, tt) => {
-    const filas = ds.map(f => { const d = detalleAparte(c, f), v = COLS_APARTE.map(k => sumaCol(d[k])), t = Math.round(v.reduce((a, x) => a + x, 0) * 100) / 100; if (!(t > 0)) return "";
+    const tarjeta = (titulo, v, sindV, total, pie) => `<section class="gan-ap-tarj${pie ? " gan-ap-pie" : ""}"><h5><span>${titulo}</span><b>${esc(num2(total))}</b></h5><dl>${COLS_APARTE.map((k, i) => v[i] > 0
+      ? `<div><dt>${esc(T(NOM_COL[k]))}${i === 0 && sindV > 0 ? ` <small class="gan-ap-sind">${esc(T("Sindicato"))}: ${esc(num2(sindV))}</small>` : ""}</dt><dd>${esc(num2(v[i]))}</dd></div>` : "").join("")}</dl></section>`;
+    const tarjetas = ds.map(f => { const d = detalleAparte(c, f), v = COLS_APARTE.map(k => sumaCol(d[k])), t = Math.round(v.reduce((a, x) => a + x, 0) * 100) / 100; if (!(t > 0)) return "";
       const sind = d.dietas.filter(it => esSind(it.t)).reduce((a, it) => a + it.imp, 0);
-      return `<tr><th scope="row">${esc(f.slice(8, 10) + "/" + f.slice(5, 7) + "/" + f.slice(2, 4))}</th>${v.map((x, i) => `<td>${x > 0 ? esc(num2(x)) : ""}${i === 0 && sind > 0 ? `<small class="gan-ap-sind">${esc(num2(sind))}</small>` : ""}</td>`).join("")}<td><b>${esc(num2(t))}</b></td></tr>`; }).join("");
-    return `<div class="gan-ap-tabla" role="region" tabindex="0" aria-label="${esc(T("Tabla de lo aparte"))}"><table><thead><tr><th scope="col">${esc(T("Fecha"))}</th>${COLS_APARTE.map(k => `<th scope="col">${esc(T(NOM_COL[k]))}</th>`).join("")}<th scope="col">${esc(T("Total"))}</th></tr></thead><tbody>${filas}</tbody>
-      <tfoot><tr><th scope="row">${esc(T("Total aparte"))}</th>${COLS_APARTE.map(k => `<td>${tt[k] > 0 ? esc(num2(tt[k])) : ""}</td>`).join("")}<td><b>${esc(num2(COLS_APARTE.reduce((a, k) => a + tt[k], 0)))}</b></td></tr></tfoot></table></div>`; };
+      return tarjeta(esc(f.slice(8, 10) + "/" + f.slice(5, 7) + "/" + f.slice(2, 4)), v, sind, t); }).join("");
+    const vt = COLS_APARTE.map(k => tt[k]);
+    return `<div class="gan-ap-tabla gan-ap-tarjetas" role="region" aria-label="${esc(T("Tabla de lo aparte"))}">${tarjetas}${tarjeta(esc(T("Total aparte")), vt, 0, COLS_APARTE.reduce((a, k) => a + tt[k], 0), true)}</div>`; };
   const aparteHTML = (c, ds) => {
     const tt = {}; COLS_APARTE.forEach(k => tt[k] = 0); let hay = false, sind = 0;
     const dias = ds.map(f => { const d = detalleAparte(c, f), ks = COLS_APARTE.filter(k => d[k].length); if (!ks.length) return ""; hay = true;
