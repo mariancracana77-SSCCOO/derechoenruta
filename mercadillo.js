@@ -110,7 +110,7 @@
   const MAX_COMPARTIR = 60;
   // v450: página con la tarjeta de vista previa (logo); pasa a la app con el mismo «#». v452: con «?t=2», para que WhatsApp no use la tarjeta
   // sin imagen que ya tenga guardada de antes (la imagen pasó a PNG). Si se cambia la imagen otra vez, subir el número.
-  const ENLACE_MER = WEB_URL + "mercadillo/?t=2";
+  const ENLACE_MER = WEB_URL + "mercadillo/?t=3"; // v453: ?t=3 (la página ya no salta a la app sin que la vea una persona)
   function textoVarios(xs, cabecera) {
     const l = xs.slice(0, MAX_COMPARTIR), lin = [`*${cabecera}*`, ""];
     l.forEach((x, i) => lin.push(`${i + 1}. *${String(x.titulo || "").trim()}*` + (x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : "") + (x.lugar ? " · " + x.lugar : "")));
