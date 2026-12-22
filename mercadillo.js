@@ -346,6 +346,20 @@
       } catch (er) { msg(T(ERRORES.red), true); }
     }
   }
+  // v454 (Lorena: en iPhone no salía la tarjeta con el logo). En iPhone, WhatsApp no prepara la vista previa de un enlace que llega ya escrito
+  // por «wa.me/?text=…», pero sí cuando llega por «Compartir» del móvil con el enlace aparte. Por eso, en iPhone y iPad, los botones de
+  // compartir abren «Compartir» (WhatsApp sale ahí) con el texto y el enlace por separado. En Android sigue yendo directo a WhatsApp.
+  const ES_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="https://wa.me/?text="]');
+    if (!a || !ES_IOS || typeof navigator.share !== "function" || !a.closest("#v-mercadillo, .mer-abierto")) return;
+    let txt = ""; try { txt = new URL(a.href).searchParams.get("text") || ""; } catch (er) { return; }
+    const lin = txt.split("\n"), i = lin.findIndex(l => /^https:\/\/\S+$/.test(l.trim()));
+    if (i < 0) return;
+    const url = lin[i].trim(), resto = lin.filter((_, k) => k !== i).join("\n").replace(/\n+$/, "");
+    e.preventDefault();
+    navigator.share({ text: resto, url }).catch((er) => { if (!er || er.name !== "AbortError") location.href = a.href; });
+  }, true);
   $("mer-lista").addEventListener("click", acciones);
   $("mer-lista").addEventListener("change", (e) => { const i = e.target.closest("[data-sel]"); if (i) marca(+i.dataset.sel, i.checked); });
   $("mer-comparte").addEventListener("click", (e) => { if (e.target.closest("#mer-elegir")) elige(!eligiendo); });

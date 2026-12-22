@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 454,
+   "fecha": "2026-12-22",
+   "titulo": "Compartir el mercadillo desde iPhone",
+   "cambios": [
+    {
+     "que": "En iPhone, los botones de compartir del mercadillo abren «Compartir» del móvil (eliges WhatsApp), para que salga la tarjeta con el logo.",
+     "ver": "Mercadillo de compañeros"
+    }
+   ]
+  },
+  {
    "v": 453,
    "fecha": "2026-12-22",
    "titulo": "Tarjeta del mercadillo en iPhone (2)",
