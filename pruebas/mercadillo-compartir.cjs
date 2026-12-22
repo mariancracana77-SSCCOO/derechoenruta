@@ -25,11 +25,11 @@ const texto = (href) => { try { return decodeURIComponent(new URL(href).searchPa
     const unos = await p.$$eval("#mer-lista .mer-comp-uno", as => as.map(a => a.href));
     const nAn = await p.locator("#mer-lista .mer-item").count();
     ok(unos.length === nAn && nAn >= 4, n + `: cada anuncio tiene «Compartir» (${unos.length}/${nAn})`);
-    ok(unos.every(h => /^https:\/\/wa\.me\/\?text=/.test(h) && /\/mercadillo\/#anuncio-\d+$/m.test(texto(h)) && /^\*Derecho en Ruta · Mercadillo de compañeros\*/.test(texto(h)) && !/600000/.test(texto(h))), n + ": el enlace de cada anuncio va a WhatsApp, con la cabecera de la app, su enlace (mercadillo/#anuncio-N) y ningún teléfono");
+    ok(unos.every(h => /^https:\/\/wa\.me\/\?text=/.test(h) && /\/mercadillo\/\?t=2#anuncio-\d+$/m.test(texto(h)) && /^\*[^*]+\*\n/.test(texto(h)) && !/Mercadillo de compañeros\*/.test(texto(h)) && !/600000/.test(texto(h))), n + ": el enlace de cada anuncio va a WhatsApp, empieza por el título (sin repetir la tarjeta), su enlace (mercadillo/?t=2#anuncio-N) y ningún teléfono");
     // 2) el mercadillo y 3) mis anuncios
     const comp = await p.$$eval("#mer-comparte a", as => as.map(a => ({ t: a.textContent.trim(), h: a.href })));
     const merc = comp.find(c => /mercadillo/i.test(c.t)), mis = comp.find(c => /Mis anuncios/.test(c.t));
-    ok(merc && /https:\/\/derechoenruta\.app\/mercadillo\/$/m.test(texto(merc.h)), n + ": «El mercadillo» comparte el enlace general (la página con la tarjeta)");
+    ok(merc && /https:\/\/derechoenruta\.app\/mercadillo\/\?t=2$/m.test(texto(merc.h)), n + ": «El mercadillo» comparte el enlace general (la página con la tarjeta)");
     ok(mis && /Mis anuncios \(2\)/.test(mis.t) && /#anuncios-11-12$/.test(texto(mis.h).trim()) && /Cadenas/.test(texto(mis.h)) && /GPS/.test(texto(mis.h)) && !/600000/.test(texto(mis.h)), n + ": «Mis anuncios (2)» lleva los dos míos y un solo enlace, sin teléfono");
     if (OUT && n === "390-claro") console.log("TEXTO MIS ANUNCIOS:\n" + texto(mis.h));
     if (OUT) { await p.locator("#mer-comparte").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -80)); await p.screenshot({ path: `${OUT}/mer-${n}-1-botones.png` }); }
@@ -54,10 +54,10 @@ const texto = (href) => { try { return decodeURIComponent(new URL(href).searchPa
     await p.click("#mer-ver-todo"); await p.waitForTimeout(200);
     ok(await p.locator("#mer-lista .mer-item").count() === nAn, n + ": «Ver todo el mercadillo» vuelve a enseñarlos todos");
     if (n === "390-claro") { // v450: la página con la tarjeta de WhatsApp lleva sus og:* y pasa a la app con el mismo «#»
-      const q = await ctx.newPage(); await q.goto(BASE + "mercadillo/#anuncios-1-13"); await q.waitForTimeout(2500);
-      ok(/index\.html#mercadillo$|\/#mercadillo$/.test(q.url()) && JSON.stringify(await q.$$eval("#mer-lista .mer-item", a => a.map(x => +x.dataset.id).sort((x, y) => x - y))) === "[1,13]", "mercadillo/#anuncios-1-13 abre la app con solo esos dos (" + q.url() + ")");
+      const q = await ctx.newPage(); await q.goto(BASE + "mercadillo/?t=2#anuncios-1-13"); await q.waitForTimeout(2500);
+      ok(/index\.html#mercadillo$|\/#mercadillo$/.test(q.url()) && JSON.stringify(await q.$$eval("#mer-lista .mer-item", a => a.map(x => +x.dataset.id).sort((x, y) => x - y))) === "[1,13]", "mercadillo/?t=2#anuncios-1-13 abre la app con solo esos dos (" + q.url() + ")");
       const r = await (await ctx.request.get(BASE + "mercadillo/")).text();
-      ok(/og:image" content="https:\/\/derechoenruta\.app\/og-mercadillo\.jpg"/.test(r) && /og:title" content="Mercadillo de compañeros · Derecho en Ruta"/.test(r) && /twitter:card" content="summary_large_image"/.test(r) && !/<script>/.test(r), "mercadillo/ lleva og:title, og:image (1200×630) y twitter:card, sin script en línea");
+      ok(/og:image" content="https:\/\/derechoenruta\.app\/og-mercadillo\.png"/.test(r) && /og:image:secure_url" content="https:\/\/derechoenruta\.app\/og-mercadillo\.png"/.test(r) && /og:image:type" content="image\/png"/.test(r) && /og:title" content="Mercadillo de compañeros · Derecho en Ruta"/.test(r) && /twitter:card" content="summary_large_image"/.test(r) && !/<script>/.test(r), "mercadillo/ lleva og:title, og:image (1200×630) y twitter:card, sin script en línea");
       await q.close(); }
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": sin scroll lateral");
     ok(!errs.length, n + ": sin errores " + errs.join("|"));

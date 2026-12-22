@@ -100,7 +100,7 @@
   function textoAnuncio(x) {
     const tipo = (TIPOS.find(t => t[0] === x.tipo) || [, ""])[1];
     // v450: mensaje más cuidado (cabecera con la app, datos ordenados, firma con el enlace) y el enlace a «mercadillo/», que enseña la tarjeta con el logo
-    const lin = [`*${T("Derecho en Ruta · Mercadillo de compañeros")}*`, "", `*${String(x.titulo || "").trim()}*`, `${T(tipo)}${x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : ""}`];
+    const lin = [`*${String(x.titulo || "").trim()}*`, `${T(tipo)}${x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : ""}`];
     if (x.lugar) lin.push(T("En {sitio}", { sitio: x.lugar }));
     lin.push("", T("Míralo aquí:"), ENLACE_MER + "#anuncio-" + (+x.id));
     return lin.join("\n");
@@ -108,14 +108,16 @@
   // v449 (lo pidió el padre, por Lorena: «compartir el link del mercadillo, todo lo que has vendido tú, o seleccionar un grupo de cosas y reenviarlo»).
   // Un solo mensaje con la lista (título, precio y sitio; nunca el teléfono) y un enlace que abre el mercadillo enseñando solo esos anuncios.
   const MAX_COMPARTIR = 60;
-  const ENLACE_MER = WEB_URL + "mercadillo/"; // v450: página con la tarjeta de vista previa (logo); pasa a la app con el mismo «#»
+  // v450: página con la tarjeta de vista previa (logo); pasa a la app con el mismo «#». v452: con «?t=2», para que WhatsApp no use la tarjeta
+  // sin imagen que ya tenga guardada de antes (la imagen pasó a PNG). Si se cambia la imagen otra vez, subir el número.
+  const ENLACE_MER = WEB_URL + "mercadillo/?t=2";
   function textoVarios(xs, cabecera) {
-    const l = xs.slice(0, MAX_COMPARTIR), lin = [`*${T("Derecho en Ruta · Mercadillo de compañeros")}*`, cabecera, ""];
+    const l = xs.slice(0, MAX_COMPARTIR), lin = [`*${cabecera}*`, ""];
     l.forEach((x, i) => lin.push(`${i + 1}. *${String(x.titulo || "").trim()}*` + (x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : "") + (x.lugar ? " · " + x.lugar : "")));
     lin.push("", T("Míralos aquí:"), ENLACE_MER + "#anuncios-" + l.map(x => +x.id).join("-"));
     return lin.join("\n");
   }
-  const textoMercadillo = () => [`*${T("Derecho en Ruta · Mercadillo de compañeros")}*`, T("Vende, regala, cambia o busca cosas entre compañeros."), "", T("Entra aquí:"), ENLACE_MER].join("\n");
+  const textoMercadillo = () => [T("Mira el Mercadillo de compañeros de Derecho en Ruta:"), ENLACE_MER].join("\n");
   const wa = (texto, clase, html) => `<a class="btn ${clase}" href="${esc(enlaceWhatsApp(texto))}" target="_blank" rel="noopener"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${html}</a>`;
   function pintaComparte() {
     const c = $("mer-comparte"); if (!c) return;

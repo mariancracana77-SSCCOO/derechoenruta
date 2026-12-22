@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 452,
+   "fecha": "2026-12-22",
+   "titulo": "La tarjeta del mercadillo también en iPhone",
+   "cambios": [
+    {
+     "que": "Al compartir el mercadillo por WhatsApp, la tarjeta con el logo sale también en iPhone, y el mensaje va más limpio, sin repetir el título.",
+     "ver": "Mercadillo de compañeros"
+    }
+   ]
+  },
+  {
    "v": 451,
    "fecha": "2026-12-21",
    "titulo": "Lo aparte, sin mover la pantalla de lado",
