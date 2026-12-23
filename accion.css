@@ -3558,3 +3558,11 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 /* Solo se mueve la fila que se acaba de marcar; las que ya estaban marcadas salen quietas. Con «reducir movimiento», nunca se mueve. */
 .gan-esc.quieta, .gan-esc.quieta * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .gan-esc, .gan-esc * { animation: none !important; } }
+/* Barra de abajo en el móvil: los dibujos (no el texto ni el fondo) en azul de la app en claro y en naranja en oscuro. El botón verde de Incentivos no cambia. */
+@media (max-width: 999px) {
+  body.ar .ar-nav > a:not(.ar-nav-inc) .icono { color: #0e5fae; }
+  :root[data-theme="dark"] body.ar .ar-nav > a:not(.ar-nav-inc) .icono { color: #ff9a4a; }
+}
+@media (max-width: 999px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.ar .ar-nav > a:not(.ar-nav-inc) .icono { color: #ff9a4a; }
+}
