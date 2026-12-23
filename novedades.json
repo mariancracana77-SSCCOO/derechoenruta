@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 455,
+   "fecha": "2026-12-23",
+   "titulo": "Dibujos de la barra de abajo en azul y naranja",
+   "cambios": [
+    {
+     "que": "Los dibujos de abajo (Inicio, Descansos, Aparcar y Más) salen en azul con el modo claro y en naranja con el modo oscuro. El fondo no cambia.",
+     "ver": "Barra de abajo"
+    }
+   ]
+  },
+  {
    "v": 454,
    "fecha": "2026-12-22",
    "titulo": "Compartir el mercadillo desde iPhone",
