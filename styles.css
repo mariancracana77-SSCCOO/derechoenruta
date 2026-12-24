@@ -4396,3 +4396,42 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 .al-form { display: flex; gap: 8px; align-items: stretch; }
 .al-form textarea { flex: 1; min-width: 0; font: inherit; resize: vertical; }
 .al-env { flex: none; }
+
+/* v461 (Lorena: «falta cambiar el diseño, se ve feo»): diseño cuidado de Sanción, Seguro y Asistente legal, con las piezas de la app */
+.sa-caja h2, .sg-caja h2, .al-caja h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.sa-caja input[type=date], .sa-caja select { min-height: 48px; }
+.sa-limite { margin: 14px 0 4px; }
+.sa-limite strong { font-size: 1.9rem; }
+.sa-limite.sa-tarde { background: var(--peligro, #c62828); }
+.sa-pres:not(:empty) { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; font-weight: 700; border-left: 5px solid var(--linea); background: var(--fondo); }
+.sa-pres.sa-malo { border-left-color: var(--peligro, #c62828); background: var(--rojo-suave); }
+.sa-pres.sa-bien { border-left-color: #2e7d4f; background: rgba(46, 125, 79, .12); }
+.sa-pres.sa-aviso { border-left-color: var(--ambar-rotulo); }
+.sa-sub { margin: -4px 0 6px; }
+.sa-c { padding: 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); min-height: 48px; }
+.sa-c:has(input:checked) { border-color: var(--cond-azul-ic); box-shadow: inset 0 0 0 1px var(--cond-azul-ic); background: color-mix(in srgb, var(--cond-azul-ic) 10%, var(--tarjeta)); }
+.sa-num { list-style: none; padding: 0; counter-reset: paso; }
+.sa-num li { counter-increment: paso; position: relative; padding: 4px 0 4px 44px; margin: 8px 0; min-height: 32px; }
+.sa-num li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--cond-azul); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.sa-btn { min-height: 52px; font-size: 1.05rem; }
+.sg-cifras { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.sg-cifras li { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--fondo); border-left: 5px solid #d9b44a; }
+.sg-cifras .sg-q { font-weight: 600; color: var(--suave); }
+.sg-cifras strong { font-size: 1.6rem; line-height: 1.2; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sg-112 { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin: 0 0 12px; border-radius: 12px; background: var(--peligro, #c62828); color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.sg-112 .icono { width: 1.4em; height: 1.4em; }
+.sg-pide { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--fondo); }
+.sg-pide .icono { flex: none; width: 1.6em; height: 1.6em; color: var(--cond-azul-ic); }
+.sg-pide p { margin: 0; }
+.al-cat { background: var(--tarjeta); min-height: 92px; padding: 14px 12px; gap: 10px; }
+.al-cat .icono { width: 40px; height: 40px; padding: 9px; border-radius: 12px; color: #fff; background: var(--al-c, var(--cond-azul)); box-sizing: border-box; }
+.al-laboral { --al-c: #1f4c8a; } .al-tacografo { --al-c: #0f766e; } .al-nomina { --al-c: #2f6b3a; }
+.al-multas { --al-c: #b45309; } .al-expediente { --al-c: #c8102e; } .al-derechos { --al-c: #5b3fa0; }
+.al-contrato { --al-c: #475569; } .al-convenio { --al-c: #1e6b4e; } .al-accidente { --al-c: #be123c; }
+.al-cat:hover, .al-cat:focus-visible { border-color: var(--al-c); outline: 2px solid var(--al-c); }
+.al-enl a, .al-rap { background: var(--tarjeta); }
+.al-rap { min-height: 44px; }
+.al-msgs { padding: 4px 2px; }
+.al-bot { border: 1px solid var(--linea); }
+.al-env { min-width: 96px; min-height: 52px; font-size: 1.05rem; }
+.sg-112, .sg-112:visited, .sg-112 span { color: #fff !important; }

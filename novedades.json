@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 461,
+   "fecha": "2026-12-24",
+   "titulo": "Sanción, Seguro y Asistente legal más cuidados",
+   "cambios": [
+    {
+     "que": "En Sanción la fecha límite sale en grande con los días que quedan; en Seguro los importes se leen mejor y hay un botón para llamar al 112; en el Asistente legal cada tema tiene su icono de color.",
+     "ver": "Más > Aprender y papeles"
+    }
+   ]
+  },
+  {
    "v": 460,
    "fecha": "2026-12-24",
    "titulo": "Asistente legal",

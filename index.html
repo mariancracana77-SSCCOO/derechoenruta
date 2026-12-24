@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=460">
-<script src="almacen.js?v=460"></script>
-<script src="lectura.js?v=460"></script>
-<link rel="stylesheet" href="styles.css?v=460">
-<link rel="stylesheet" href="social.css?v=460">
-<link rel="stylesheet" href="accion.css?v=460">
-<link rel="stylesheet" href="web.css?v=460" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=460">
-<link rel="stylesheet" href="inicio-simple.css?v=460">
-<script src="inicio-simple.js?v=460"></script>
+<link rel="stylesheet" href="fuentes.css?v=461">
+<script src="almacen.js?v=461"></script>
+<script src="lectura.js?v=461"></script>
+<link rel="stylesheet" href="styles.css?v=461">
+<link rel="stylesheet" href="social.css?v=461">
+<link rel="stylesheet" href="accion.css?v=461">
+<link rel="stylesheet" href="web.css?v=461" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=461">
+<link rel="stylesheet" href="inicio-simple.css?v=461">
+<script src="inicio-simple.js?v=461"></script>
 </head>
 <body class="publica ar">
 
@@ -1718,7 +1718,7 @@
     <div class="panel zc-caja sa-caja">
       <label for="sa-d">Día en que te la comunicaron</label>
       <input id="sa-d" type="date">
-      <p class="sa-res" id="sa-f" aria-live="polite"></p>
+      <div class="zc-grande sa-limite" id="sa-res" aria-live="polite" hidden><small>Actúa como muy tarde el</small><strong id="sa-f"></strong><small id="sa-quedan"></small></div>
       <label for="sa-g">Gravedad que pone la carta</label>
       <select id="sa-g"><option value="10">Leve</option><option value="20">Grave</option><option value="60">Muy grave</option></select>
       <label for="sa-k">Día en que la empresa se enteró de los hechos (si lo sabes)</label>
@@ -1727,6 +1727,7 @@
     </div>
     <div class="panel zc-caja sa-caja sa-casillas">
       <h2>Marca lo que te pase</h2>
+      <p class="zc-pista sa-sub">Si te pasa alguna, puede ser un defecto de la sanción.</p>
       <label class="sa-c"><input type="checkbox">Es grave o muy grave y no me la dieron por escrito, con los hechos y la fecha</label>
       <label class="sa-c"><input type="checkbox">Me descuentan dinero como multa o me quitan vacaciones o descanso</label>
       <label class="sa-c"><input type="checkbox">La falta no aparece en la ley ni en el convenio</label>
@@ -1734,7 +1735,7 @@
     </div>
     <div class="panel zc-caja sa-caja">
       <h2>Qué hacer</h2>
-      <ol class="sa-pasos"><li>Si firmas el recibí, añade «no conforme» y la fecha.</li><li>Habla con el delegado hoy mismo.</li><li>Guarda la carta, los mensajes, el tacógrafo y los testigos.</li><li>Presenta la papeleta de conciliación cuanto antes y, si no hay acuerdo, la demanda.</li></ol>
+      <ol class="sa-pasos sa-num"><li>Si firmas el recibí, añade «no conforme» y la fecha.</li><li>Habla con el delegado hoy mismo.</li><li>Guarda la carta, los mensajes, el tacógrafo y los testigos.</li><li>Presenta la papeleta de conciliación cuanto antes y, si no hay acuerdo, la demanda.</li></ol>
       <button type="button" class="btn sa-btn" id="sa-b"><svg class="icono" aria-hidden="true"><use href="#i-copia"/></svg><span>Copiar resumen para el delegado</span></button>
       <textarea id="sa-t" rows="6" hidden aria-label="Resumen para el delegado"></textarea>
       <p class="zc-pista" id="sa-s" role="status"></p>
@@ -1747,18 +1748,18 @@
     <h1 class="titulo-vista">Seguro y accidente</h1>
     <div class="panel zc-caja sg-caja">
       <h2>Seguro del convenio (accidente de trabajo)</h2>
-      <table class="zc-tabla sg-tabla">
-        <tr><td>Incapacidad permanente absoluta</td><td>45.968,93 €</td></tr>
-        <tr><td>Muerte</td><td>40.321,39 €</td></tr>
-        <tr><td>Incapacidad permanente total para la profesión habitual</td><td>28.800,06 €</td></tr>
-      </table>
+      <ul class="sg-cifras">
+        <li><span class="sg-q">Incapacidad permanente absoluta</span><strong>45.968,93 €</strong></li>
+        <li><span class="sg-q">Muerte</span><strong>40.321,39 €</strong></li>
+        <li><span class="sg-q">Incapacidad permanente total para la profesión habitual</span><strong>28.800,06 €</strong></li>
+      </ul>
       <p class="zc-pista">Convenio de transporte de mercancías de Girona 2026-2027 (artículo 25). Con una baja por accidente de trabajo, la empresa complementa lo que paga la mutua hasta el 100 % de la base reguladora, como máximo 360 días (artículo 24).</p>
     </div>
     <div class="panel zc-caja sg-caja">
       <h2>Si tienes un accidente</h2>
-      <ol class="sa-pasos"><li>Llama al <a href="tel:112">112</a> si hay heridos o peligro.</li><li>Avisa a la empresa y pide el volante de la mutua.</li><li>Ve a la mutua o a urgencias y di que ha sido trabajando.</li><li>Haz fotos, apunta testigos y guarda los informes y el tacógrafo.</li><li>Comprueba que la empresa hace el parte de accidente.</li></ol>
-      <h2>Pide a la empresa</h2>
-      <p>El certificado del seguro y el nombre de la aseguradora.</p>
+      <a class="sg-112" href="tel:112"><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg><span>Llamar al 112</span></a>
+      <ol class="sa-pasos sa-num"><li>Llama al 112 si hay heridos o peligro.</li><li>Avisa a la empresa y pide el volante de la mutua.</li><li>Ve a la mutua o a urgencias y di que ha sido trabajando.</li><li>Haz fotos, apunta testigos y guarda los informes y el tacógrafo.</li><li>Comprueba que la empresa hace el parte de accidente.</li></ol>
+      <div class="sg-pide"><svg class="icono" aria-hidden="true"><use href="#i-hoja"/></svg><p><b>Pide a la empresa</b> el certificado del seguro y el nombre de la aseguradora.</p></div>
     </div>
     <div class="panel zc-caja sg-caja">
       <label for="sg-t">Cuenta qué pasó</label>
@@ -1777,15 +1778,15 @@
     <div class="panel zc-caja al-caja">
       <h2>¿En qué necesitas ayuda?</h2>
       <div class="al-cats">
-        <button type="button" class="al-cat" data-al-tema="laboral" data-al-pregunta="Tengo un problema laboral con mi empresa. ¿Qué puedo hacer?"><svg class="icono" aria-hidden="true"><use href="#i-trabajo"/></svg><span>Problemas laborales</span></button>
-        <button type="button" class="al-cat" data-al-tema="tacografo" data-al-pregunta="Tengo dudas sobre el tacógrafo, los tiempos de conducción y los descansos."><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Tacógrafo y descansos</span></button>
-        <button type="button" class="al-cat" data-al-tema="nomina" data-al-pregunta="Quiero revisar mi nómina, el salario, las dietas o las horas extra."><svg class="icono" aria-hidden="true"><use href="#i-nominas"/></svg><span>Nóminas y dietas</span></button>
-        <button type="button" class="al-cat" data-al-tema="multas" data-al-pregunta="Me han puesto una multa o una denuncia de tráfico o de transportes. ¿Qué reviso?"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg><span>Multas</span></button>
-        <button type="button" class="al-cat" data-al-tema="expediente" data-al-pregunta="La empresa quiere sancionarme o abrirme un expediente. ¿Cómo me defiendo?"><svg class="icono" aria-hidden="true"><use href="#i-martillos"/></svg><span>Sanciones de la empresa</span></button>
-        <button type="button" class="al-cat" data-al-tema="derechos" data-al-pregunta="Quiero conocer mis derechos como conductor profesional."><svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg><span>Derechos del conductor</span></button>
-        <button type="button" class="al-cat" data-al-tema="contrato" data-al-pregunta="Tengo un problema con mi contrato, las vacaciones o la jornada."><svg class="icono" aria-hidden="true"><use href="#i-hoja"/></svg><span>Contrato y vacaciones</span></button>
-        <button type="button" class="al-cat" data-al-tema="convenio" data-al-pregunta="Quiero saber qué convenio colectivo me toca."><svg class="icono" aria-hidden="true"><use href="#i-convenio"/></svg><span>Convenios</span></button>
-        <button type="button" class="al-cat" data-al-tema="accidente" data-al-pregunta="He tenido un accidente trabajando. ¿Qué pasos sigo?"><svg class="icono" aria-hidden="true"><use href="#i-salud"/></svg><span>Accidentes</span></button>
+        <button type="button" class="al-cat al-laboral" data-al-tema="laboral" data-al-pregunta="Tengo un problema laboral con mi empresa. ¿Qué puedo hacer?"><svg class="icono" aria-hidden="true"><use href="#i-trabajo"/></svg><span>Problemas laborales</span></button>
+        <button type="button" class="al-cat al-tacografo" data-al-tema="tacografo" data-al-pregunta="Tengo dudas sobre el tacógrafo, los tiempos de conducción y los descansos."><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Tacógrafo y descansos</span></button>
+        <button type="button" class="al-cat al-nomina" data-al-tema="nomina" data-al-pregunta="Quiero revisar mi nómina, el salario, las dietas o las horas extra."><svg class="icono" aria-hidden="true"><use href="#i-nominas"/></svg><span>Nóminas y dietas</span></button>
+        <button type="button" class="al-cat al-multas" data-al-tema="multas" data-al-pregunta="Me han puesto una multa o una denuncia de tráfico o de transportes. ¿Qué reviso?"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg><span>Multas</span></button>
+        <button type="button" class="al-cat al-expediente" data-al-tema="expediente" data-al-pregunta="La empresa quiere sancionarme o abrirme un expediente. ¿Cómo me defiendo?"><svg class="icono" aria-hidden="true"><use href="#i-martillos"/></svg><span>Sanciones de la empresa</span></button>
+        <button type="button" class="al-cat al-derechos" data-al-tema="derechos" data-al-pregunta="Quiero conocer mis derechos como conductor profesional."><svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg><span>Derechos del conductor</span></button>
+        <button type="button" class="al-cat al-contrato" data-al-tema="contrato" data-al-pregunta="Tengo un problema con mi contrato, las vacaciones o la jornada."><svg class="icono" aria-hidden="true"><use href="#i-hoja"/></svg><span>Contrato y vacaciones</span></button>
+        <button type="button" class="al-cat al-convenio" data-al-tema="convenio" data-al-pregunta="Quiero saber qué convenio colectivo me toca."><svg class="icono" aria-hidden="true"><use href="#i-convenio"/></svg><span>Convenios</span></button>
+        <button type="button" class="al-cat al-accidente" data-al-tema="accidente" data-al-pregunta="He tenido un accidente trabajando. ¿Qué pasos sigo?"><svg class="icono" aria-hidden="true"><use href="#i-salud"/></svg><span>Accidentes</span></button>
       </div>
     </div>
     <div class="panel zc-caja al-caja al-chat">
@@ -2303,71 +2304,71 @@
 </nav></div>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=460"></script>
-<script src="iconos.js?v=460"></script>
-<script src="config.js?v=460"></script>
-<script src="render.js?v=460"></script>
-<script src="app.js?v=460"></script>
-<script src="tirar.js?v=460"></script>
-<script src="ro-mas.js?v=460"></script>
-<script src="ro.js?v=460"></script>
-<script src="en.js?v=460"></script>
-<script src="en-mas.js?v=460"></script>
-<script src="de.js?v=460"></script>
-<script src="de-mas.js?v=460"></script>
-<script src="pt.js?v=460"></script>
-<script src="pt-mas.js?v=460"></script>
-<script src="sr.js?v=460"></script>
-<script src="sr-mas.js?v=460"></script>
-<script src="descansos.js?v=460"></script>
-<script src="ganancias.js?v=460"></script>
-<script src="ciudades.js?v=460"></script>
-<script src="aparcar.js?v=460"></script>
-<script src="zona-idioma.js?v=460"></script>
-<script src="convenio-girona.js?v=460"></script>
-<script src="finiquito.js?v=460"></script>
-<script src="adr.js?v=460"></script>
-<script src="hora.js?v=460"></script>
-<script src="nomina-lector.js?v=460"></script>
-<script src="jubilacion.js?v=460"></script>
-<script src="baja.js?v=460"></script>
-<script src="nomina.js?v=460"></script>
-<script src="tapar.js?v=460"></script>
-<script src="diccionario.js?v=460"></script>
-<script src="carga.js?v=460"></script>
-<script src="ejes.js?v=460"></script>
-<script src="multas.js?v=460"></script>
-<script src="sobresale.js?v=460"></script>
-<script src="conversor.js?v=460"></script>
-<script src="sancion.js?v=460"></script>
-<script src="seguro.js?v=460"></script>
-<script src="asistente.js?v=460"></script>
-<script src="fiestas-iconos.js?v=460"></script>
-<script src="micalendario.js?v=460"></script>
-<script src="normativa.js?v=460"></script>
-<script src="foro.js?v=460"></script>
-<script src="registro.js?v=460"></script>
-<script src="registro-copia.js?v=460"></script>
-<script src="pruebas.js?v=460"></script>
-<script src="ruta.js?v=460"></script>
-<script src="auto.js?v=460"></script>
-<script src="muelles.js?v=460"></script>
-<script src="misdocs.js?v=460"></script>
-<script src="ferry.js?v=460"></script>
-<script src="rutasegura.js?v=460"></script>
-<script src="mapa-offline.js?v=460"></script>
-<script src="testigos-iconos.js?v=460"></script>
-<script src="testigos.js?v=460"></script>
-<script src="galibos-datos.js?v=460"></script>
-<script src="galibos.js?v=460"></script>
-<script src="companeros.js?v=460"></script>
-<script src="mercadillo.js?v=460"></script>
-<script src="mudanza.js?v=460"></script>
-<script src="guia.js?v=460"></script>
-<script src="perdido.js?v=460"></script>
-<script src="cabina.js?v=460"></script>
-<script src="tiempo-cabina.js?v=460"></script>
-<script src="accion.js?v=460"></script>
-<script src="web-pc.js?v=460"></script>
+<script src="lib/supabase.js?v=461"></script>
+<script src="iconos.js?v=461"></script>
+<script src="config.js?v=461"></script>
+<script src="render.js?v=461"></script>
+<script src="app.js?v=461"></script>
+<script src="tirar.js?v=461"></script>
+<script src="ro-mas.js?v=461"></script>
+<script src="ro.js?v=461"></script>
+<script src="en.js?v=461"></script>
+<script src="en-mas.js?v=461"></script>
+<script src="de.js?v=461"></script>
+<script src="de-mas.js?v=461"></script>
+<script src="pt.js?v=461"></script>
+<script src="pt-mas.js?v=461"></script>
+<script src="sr.js?v=461"></script>
+<script src="sr-mas.js?v=461"></script>
+<script src="descansos.js?v=461"></script>
+<script src="ganancias.js?v=461"></script>
+<script src="ciudades.js?v=461"></script>
+<script src="aparcar.js?v=461"></script>
+<script src="zona-idioma.js?v=461"></script>
+<script src="convenio-girona.js?v=461"></script>
+<script src="finiquito.js?v=461"></script>
+<script src="adr.js?v=461"></script>
+<script src="hora.js?v=461"></script>
+<script src="nomina-lector.js?v=461"></script>
+<script src="jubilacion.js?v=461"></script>
+<script src="baja.js?v=461"></script>
+<script src="nomina.js?v=461"></script>
+<script src="tapar.js?v=461"></script>
+<script src="diccionario.js?v=461"></script>
+<script src="carga.js?v=461"></script>
+<script src="ejes.js?v=461"></script>
+<script src="multas.js?v=461"></script>
+<script src="sobresale.js?v=461"></script>
+<script src="conversor.js?v=461"></script>
+<script src="sancion.js?v=461"></script>
+<script src="seguro.js?v=461"></script>
+<script src="asistente.js?v=461"></script>
+<script src="fiestas-iconos.js?v=461"></script>
+<script src="micalendario.js?v=461"></script>
+<script src="normativa.js?v=461"></script>
+<script src="foro.js?v=461"></script>
+<script src="registro.js?v=461"></script>
+<script src="registro-copia.js?v=461"></script>
+<script src="pruebas.js?v=461"></script>
+<script src="ruta.js?v=461"></script>
+<script src="auto.js?v=461"></script>
+<script src="muelles.js?v=461"></script>
+<script src="misdocs.js?v=461"></script>
+<script src="ferry.js?v=461"></script>
+<script src="rutasegura.js?v=461"></script>
+<script src="mapa-offline.js?v=461"></script>
+<script src="testigos-iconos.js?v=461"></script>
+<script src="testigos.js?v=461"></script>
+<script src="galibos-datos.js?v=461"></script>
+<script src="galibos.js?v=461"></script>
+<script src="companeros.js?v=461"></script>
+<script src="mercadillo.js?v=461"></script>
+<script src="mudanza.js?v=461"></script>
+<script src="guia.js?v=461"></script>
+<script src="perdido.js?v=461"></script>
+<script src="cabina.js?v=461"></script>
+<script src="tiempo-cabina.js?v=461"></script>
+<script src="accion.js?v=461"></script>
+<script src="web-pc.js?v=461"></script>
 </body>
 </html>

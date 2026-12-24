@@ -21,18 +21,26 @@
   if (!raiz) return;
   const F = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
+  // v461: la fecha sale en grande (caja .zc-grande, como «Mi hora ordinaria») con los días que quedan; la prescripción, en verde o rojo
+  let frase = "";
   function calc() {
-    $("sa-f").textContent = ""; $("sa-p").textContent = "";
+    frase = ""; $("sa-p").textContent = ""; $("sa-p").className = "sa-pres"; $("sa-res").hidden = true;
     const c = lee($("sa-d").value);
     if (!c) return;
-    $("sa-f").textContent = "Actúa como muy tarde el " + F(limite(c)) + ".";
+    const l = limite(c);
+    frase = "Actúa como muy tarde el " + F(l) + ".";
+    $("sa-f").textContent = F(l);
+    const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+    const q = diasEntre(hoy, l);
+    $("sa-quedan").textContent = q > 1 ? "Quedan " + q + " días (contando fines de semana)" : q === 1 ? "Queda 1 día: es mañana" : q === 0 ? "Es hoy: no lo dejes" : "Esa fecha ya ha pasado: habla hoy con el delegado";
+    $("sa-res").classList.toggle("sa-tarde", q < 0);
+    $("sa-res").hidden = false;
     const k = lee($("sa-k").value);
     if (k) {
       const dias = diasEntre(k, c);
-      if (dias < 0) $("sa-p").textContent = "La fecha en que se enteró la empresa es posterior a la de la carta: revísala.";
-      else $("sa-p").textContent = dias > +$("sa-g").value
-        ? "Pasaron " + dias + " días: la falta podría estar prescrita. Consúltalo con el delegado."
-        : "Pasaron " + dias + " días: en principio, la empresa estaba dentro de plazo para sancionar.";
+      if (dias < 0) { $("sa-p").textContent = "La fecha en que se enteró la empresa es posterior a la de la carta: revísala."; $("sa-p").classList.add("sa-aviso"); }
+      else if (dias > +$("sa-g").value) { $("sa-p").textContent = "Pasaron " + dias + " días: la falta podría estar prescrita. Consúltalo con el delegado."; $("sa-p").classList.add("sa-malo"); }
+      else { $("sa-p").textContent = "Pasaron " + dias + " días: en principio, la empresa estaba dentro de plazo para sancionar."; $("sa-p").classList.add("sa-bien"); }
     }
   }
   ["sa-d", "sa-g", "sa-k"].forEach((i) => { $(i).addEventListener("input", calc); $(i).addEventListener("change", calc); });
@@ -42,7 +50,7 @@
     const m = [...raiz.querySelectorAll(".sa-casillas input[type=checkbox]:checked")].map((e) => "- " + e.parentNode.textContent.trim());
     const c = lee($("sa-d").value);
     const x = "Me han sancionado.\nComunicada: " + (c ? F(c) : "sin fecha") + "\nGravedad: " + $("sa-g").selectedOptions[0].text +
-      ($("sa-f").textContent ? "\n" + $("sa-f").textContent : "") + ($("sa-p").textContent ? "\n" + $("sa-p").textContent : "") +
+      (frase ? "\n" + frase : "") + ($("sa-p").textContent ? "\n" + $("sa-p").textContent : "") +
       (m.length ? "\nPosibles defectos:\n" + m.join("\n") : "");
     const t = $("sa-t"), s = $("sa-s");
     const aMano = () => { t.hidden = false; t.value = x; t.focus(); t.select(); s.textContent = "Copia el texto seleccionado."; };
