@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 459,
+   "fecha": "2026-12-24",
+   "titulo": "Sanción y Seguro con el mismo diseño que los demás",
+   "cambios": [
+    {
+     "que": "«Sanción de la empresa» parece una carta con el sello rojo y «Seguro y accidente» una tarjeta de póliza azul, con el mismo estilo que las demás herramientas de Aprender y papeles.",
+     "ver": "Más > Aprender y papeles"
+    }
+   ]
+  },
+  {
    "v": 458,
    "fecha": "2026-12-24",
    "titulo": "Sanción de la empresa y Seguro y accidente",
