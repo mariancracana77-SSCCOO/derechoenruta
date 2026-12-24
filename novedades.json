@@ -4,11 +4,15 @@
   {
    "v": 458,
    "fecha": "2026-12-24",
-   "titulo": "Sanción de la empresa",
+   "titulo": "Sanción de la empresa y Seguro y accidente",
    "cambios": [
     {
      "que": "Herramienta nueva para cuando la empresa te sanciona: la fecha prudente para impugnar, si la falta puede estar prescrita, posibles defectos de la sanción y un botón para copiar un resumen para el delegado.",
      "ver": "Más > Aprender y papeles > Sanción de la empresa"
+    },
+    {
+     "que": "Herramienta nueva: lo que paga el seguro del convenio por un accidente de trabajo, qué hacer si tienes uno y un botón para copiar un resumen para el delegado.",
+     "ver": "Más > Aprender y papeles > Seguro y accidente"
     }
    ]
   },

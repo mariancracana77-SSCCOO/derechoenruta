@@ -1742,6 +1742,34 @@
     </div>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo para España, no es asesoramiento legal. <b>La fecha solo descuenta sábados y domingos</b>, no los festivos ni agosto: es una fecha prudente, no el plazo exacto. Una marca no garantiza que la sanción sea nula. Además, toda falta prescribe a los seis meses de cometerse.</span></p>
   </section>
+  <!-- SEGURO Y ACCIDENTE (Zona Conductores > Aprender y papeles, v458, petición n.º 91 del padre): capitales del seguro del convenio de Girona (arts. 24 y 25, BOP 160, 20/08/2026), pasos tras un accidente y resumen para el delegado (seguro.js). No guarda nada -->
+  <section class="vista zc-herr" id="v-seguro">
+    <h1 class="titulo-vista">Seguro y accidente</h1>
+    <div class="panel zc-caja sg-caja">
+      <h2>Seguro del convenio (accidente de trabajo)</h2>
+      <table class="zc-tabla sg-tabla">
+        <tr><td>Incapacidad permanente absoluta</td><td>45.968,93 €</td></tr>
+        <tr><td>Muerte</td><td>40.321,39 €</td></tr>
+        <tr><td>Incapacidad permanente total para la profesión habitual</td><td>28.800,06 €</td></tr>
+      </table>
+      <p class="zc-pista">Convenio de transporte de mercancías de Girona 2026-2027 (artículo 25). Con una baja por accidente de trabajo, la empresa complementa lo que paga la mutua hasta el 100 % de la base reguladora, como máximo 360 días (artículo 24).</p>
+    </div>
+    <div class="panel zc-caja sg-caja">
+      <h2>Si tienes un accidente</h2>
+      <ol class="sa-pasos"><li>Llama al <a href="tel:112">112</a> si hay heridos o peligro.</li><li>Avisa a la empresa y pide el volante de la mutua.</li><li>Ve a la mutua o a urgencias y di que ha sido trabajando.</li><li>Haz fotos, apunta testigos y guarda los informes y el tacógrafo.</li><li>Comprueba que la empresa hace el parte de accidente.</li></ol>
+      <h2>Pide a la empresa</h2>
+      <p>El certificado del seguro y el nombre de la aseguradora.</p>
+    </div>
+    <div class="panel zc-caja sg-caja">
+      <label for="sg-t">Cuenta qué pasó</label>
+      <textarea id="sg-t" rows="4" maxlength="1500" placeholder="Fecha, lugar, lesiones, si hubo testigos"></textarea>
+      <p class="zc-pista"><b>No escribas nombres ni datos personales.</b> No se guarda nada: solo se copia para que lo pegues en un mensaje.</p>
+      <button type="button" class="btn sa-btn" id="sg-b"><svg class="icono" aria-hidden="true"><use href="#i-copia"/></svg><span>Copiar resumen para el delegado</span></button>
+      <textarea id="sg-copia" rows="5" hidden aria-label="Resumen para el delegado"></textarea>
+      <p class="zc-pista" id="sg-s" role="status"></p>
+    </div>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo. Importes del <a href="https://kdfedwcskymaitvpryvg.supabase.co/storage/v1/object/public/documentos/1792089901228-9qroz-Convenio_Girona.pdf" target="_blank" rel="noopener">convenio de Girona</a> (BOP de Girona n.º 160, 20/08/2026, artículos 24 y 25), comprobados el 24/12/2026. Si trabajas en otro sector o provincia, pueden ser distintos.</span></p>
+  </section>
   <!-- COMPAÑEROS CERCA (Zona Conductores, petición 75 del panel, v250; permiso de Lorena 1/12/2026). Módulo separable: companeros.js + social.css + funciones companeros_* de Supabase. Apagado por defecto, apodo, zona de unos 5 km, solo con el código del grupo, se apaga a los 5 min o, si se elige (v252), a los 15/30/60/120 min aunque se cierre. v253: mapa a pantalla completa, permiso explicado, todas las luces sin límite de distancia -->
   <section class="vista zc-herr soc-herr" id="v-companeros">
     <h1 class="titulo-vista">Compañeros cerca</h1>
@@ -2276,6 +2304,7 @@
 <script src="sobresale.js?v=458"></script>
 <script src="conversor.js?v=458"></script>
 <script src="sancion.js?v=458"></script>
+<script src="seguro.js?v=458"></script>
 <script src="fiestas-iconos.js?v=458"></script>
 <script src="micalendario.js?v=458"></script>
 <script src="normativa.js?v=458"></script>
