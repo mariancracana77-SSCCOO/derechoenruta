@@ -1,14 +1,16 @@
 // Traductor con el cliente (v456, petición n.º 89 del padre). Lo usa traductor.js (Zona Conductores).
 // Pública (sin sesión, como «traducir»), pero solo traduce frases cortas entre los idiomas de la lista, con la IA
 // gratuita de Google (Gemini, la misma clave que «traducir» en config_privada). NO guarda el texto ni nada del móvil:
-// solo suma 1 al contador del día (privado.traductor_dia, por la RPC public.traductor_cuenta, solo service_role)
-// y corta cuando se pasa del tope diario. Copia de este archivo en git.
+// solo suma 1 al contador del día (privado.traductor_dia) y al de la hora de ese móvil (privado.traductor_hora, con una
+// huella: hash de la IP con una sal secreta y la fecha, que no deja saber la IP y cambia cada día; se borra al día),
+// por la RPC public.traductor_cuenta (solo service_role). Corta al pasar de los topes. Sí de Lorena 24/12/2026.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MODELOS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 const MAX = 450; // letras por frase
 const TOPE_DIA = 2000; // traducciones al día entre todos
+const TOPE_HORA = 60; // por móvil (huella) y hora
 const IDIOMAS: Record<string, string> = {
   es: "español", fr: "francés", en: "inglés", de: "alemán", it: "italiano", pt: "portugués", ca: "catalán", nl: "neerlandés",
   pl: "polaco", ro: "rumano", bg: "búlgaro", cs: "checo", hu: "húngaro", lt: "lituano", uk: "ucraniano", ru: "ruso", tr: "turco", ar: "árabe",
@@ -21,6 +23,12 @@ const CORS = {
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
+async function huella(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "").split(",")[0].trim();
+  const sal = (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "").slice(-24) + new Date().toISOString().slice(0, 10);
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sal + "|" + ip));
+  return Array.from(new Uint8Array(h)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 async function claveGemini() {
   const { data: cl } = await admin.from("config_privada").select("valor").eq("clave", "gemini").maybeSingle();
   return Deno.env.get("GEMINI_API_KEY") || cl?.valor;
@@ -66,9 +74,10 @@ Deno.serve(async (req) => {
   if (!texto || texto.length > MAX) return json({ error: `El texto tiene que tener entre 1 y ${MAX} letras` }, 400);
   if (!IDIOMAS[de] || !IDIOMAS[a] || de === a || (de !== "es" && a !== "es")) return json({ error: "Idioma no válido" }, 400);
 
-  const { data: n, error: e1 } = await admin.rpc("traductor_cuenta");
-  if (e1) { console.error("contador", e1.message); return json({ error: "No se ha podido traducir ahora mismo." }, 500); }
-  if (typeof n === "number" && n > TOPE_DIA) return json({ error: "Hoy ya se ha usado mucho el traductor. Prueba mañana." }, 429);
+  const { data: n, error: e1 } = await admin.rpc("traductor_cuenta", { p_huella: await huella(req) });
+  if (e1 || !n) { console.error("contador", e1?.message); return json({ error: "No se ha podido traducir ahora mismo." }, 500); }
+  if (n.dia > TOPE_DIA) return json({ error: "Hoy ya se ha usado mucho el traductor. Prueba mañana." }, 429);
+  if (n.hora > TOPE_HORA) return json({ error: "Has traducido mucho en poco rato. Espera un poco y prueba otra vez." }, 429);
 
   const clave = await claveGemini();
   if (!clave) return json({ error: "No se ha podido traducir ahora mismo." }, 500);

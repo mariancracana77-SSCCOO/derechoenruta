@@ -39,7 +39,13 @@
   async function traducir(texto, de, a) {
     if (typeof sb === "undefined" || !sb) throw new Error("sin conexión");
     const { data, error } = await sb.functions.invoke("traductor", { body: { texto: texto.slice(0, MAX), de, a } });
-    if (error || !data || typeof data.texto !== "string" || !data.texto.trim()) throw new Error(data?.error || "sin traducción");
+    if (error) {
+      // El servidor dice por qué (tope del día o de la hora, texto largo...): se enseña tal cual
+      let motivo = "";
+      try { const j = await error.context?.json?.(); if (j && typeof j.error === "string") motivo = j.error; } catch (e) { /* sin detalle */ }
+      const f = new Error("fallo"); f.motivo = motivo; throw f;
+    }
+    if (!data || typeof data.texto !== "string" || !data.texto.trim()) throw new Error("sin traducción");
     return data.texto.trim();
   }
 
@@ -50,7 +56,7 @@
     $("tr-orig").textContent = texto;
     $("tr-es").textContent = "Traduciendo…";
     try { $("tr-es").textContent = await traducir(texto, corto(), "es"); }
-    catch (e) { $("tr-es").textContent = FALLO; }
+    catch (e) { $("tr-es").textContent = e.motivo || FALLO; }
   }
 
   // Decirlo en voz alta en el idioma del cliente (si el móvil tiene esa voz)
@@ -80,7 +86,7 @@
       $("tr-suyo").lang = corto();
       $("tr-repite").hidden = false;
       hablar(t);
-    } catch (e) { $("tr-suyo").textContent = FALLO; }
+    } catch (e) { $("tr-suyo").textContent = e.motivo || FALLO; }
   }
 
   // Escuchar al cliente con el micrófono
