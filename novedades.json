@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 460,
+   "fecha": "2026-12-24",
+   "titulo": "Asistente legal",
+   "cambios": [
+    {
+     "que": "Herramienta nueva: eliges un tema (empresa, tacógrafo, nóminas, multas, sanciones, contrato, convenios, accidentes) o escribes tu duda, y te dice qué revisar y qué pasos dar. Son respuestas orientativas fijas; no se guarda nada.",
+     "ver": "Más > Aprender y papeles > Asistente legal"
+    }
+   ]
+  },
+  {
    "v": 459,
    "fecha": "2026-12-24",
    "titulo": "Sanción y Seguro con el mismo diseño que los demás",

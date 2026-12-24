@@ -4374,3 +4374,25 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 .sg-tabla { width: 100%; }
 .sg-tabla td + td { text-align: right; white-space: nowrap; font-weight: 800; }
 .sg-caja textarea { width: 100%; font: inherit; }
+
+/* v460 (petición n.º 92 del padre): «Asistente legal» (asistente.js), Zona Conductores */
+.al-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 650px) { .al-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.al-cat { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 76px; padding: 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--card); color: var(--tinta); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.al-cat .icono { width: 1.4em; height: 1.4em; color: var(--cond-azul-ic); }
+.al-cat:hover, .al-cat:focus-visible { border-color: var(--cond-azul-ic); outline: 2px solid var(--cond-azul-ic); outline-offset: -2px; }
+.al-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.al-cab h2 { margin: 0; }
+.al-borra { border: 0; background: none; color: var(--suave); text-decoration: underline; font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 0; }
+.al-msgs { position: relative; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; max-height: 60vh; overflow-y: auto; scroll-margin-top: 12px; }
+.al-msg { max-width: 92%; padding: 12px 13px; border-radius: 14px; overflow-wrap: anywhere; }
+.al-msg p { margin: 0; white-space: pre-wrap; line-height: 1.5; }
+.al-bot { align-self: flex-start; background: var(--fondo); border-bottom-left-radius: 4px; }
+.al-yo { align-self: flex-end; background: var(--cond-azul); color: #fff; border-bottom-right-radius: 4px; }
+.al-enl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.al-enl a { display: inline-block; padding: 7px 11px; border-radius: 999px; background: var(--card); color: var(--cond-azul-ic); font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 2px var(--cond-azul-ic); }
+.al-raps { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; }
+.al-rap { white-space: nowrap; border: 1px solid var(--linea); background: var(--card); color: var(--cond-azul-ic); border-radius: 999px; padding: 8px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+.al-form { display: flex; gap: 8px; align-items: stretch; }
+.al-form textarea { flex: 1; min-width: 0; font: inherit; resize: vertical; }
+.al-env { flex: none; }

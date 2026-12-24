@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=459">
-<script src="almacen.js?v=459"></script>
-<script src="lectura.js?v=459"></script>
-<link rel="stylesheet" href="styles.css?v=459">
-<link rel="stylesheet" href="social.css?v=459">
-<link rel="stylesheet" href="accion.css?v=459">
-<link rel="stylesheet" href="web.css?v=459" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=459">
-<link rel="stylesheet" href="inicio-simple.css?v=459">
-<script src="inicio-simple.js?v=459"></script>
+<link rel="stylesheet" href="fuentes.css?v=460">
+<script src="almacen.js?v=460"></script>
+<script src="lectura.js?v=460"></script>
+<link rel="stylesheet" href="styles.css?v=460">
+<link rel="stylesheet" href="social.css?v=460">
+<link rel="stylesheet" href="accion.css?v=460">
+<link rel="stylesheet" href="web.css?v=460" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=460">
+<link rel="stylesheet" href="inicio-simple.css?v=460">
+<script src="inicio-simple.js?v=460"></script>
 </head>
 <body class="publica ar">
 
@@ -1770,6 +1770,42 @@
     </div>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientativo. Importes del <a href="https://kdfedwcskymaitvpryvg.supabase.co/storage/v1/object/public/documentos/1792089901228-9qroz-Convenio_Girona.pdf" target="_blank" rel="noopener">convenio de Girona</a> (BOP de Girona n.º 160, 20/08/2026, artículos 24 y 25), comprobados el 24/12/2026. Si trabajas en otro sector o provincia, pueden ser distintos.</span></p>
   </section>
+  <!-- ASISTENTE LEGAL (Zona Conductores > Aprender y papeles, v460, petición n.º 92 del padre): respuestas PRECONFIGURADAS por tema, sin IA, sin servidor y sin guardar nada (asistente.js) -->
+  <section class="vista zc-herr" id="v-asistente">
+    <h1 class="titulo-vista">Asistente legal</h1>
+    <p class="intro-vista">Cuéntame qué problema tienes en el trabajo o en carretera y te digo qué puedes comprobar y qué pasos dar.</p>
+    <div class="panel zc-caja al-caja">
+      <h2>¿En qué necesitas ayuda?</h2>
+      <div class="al-cats">
+        <button type="button" class="al-cat" data-al-tema="laboral" data-al-pregunta="Tengo un problema laboral con mi empresa. ¿Qué puedo hacer?"><svg class="icono" aria-hidden="true"><use href="#i-trabajo"/></svg><span>Problemas laborales</span></button>
+        <button type="button" class="al-cat" data-al-tema="tacografo" data-al-pregunta="Tengo dudas sobre el tacógrafo, los tiempos de conducción y los descansos."><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><span>Tacógrafo y descansos</span></button>
+        <button type="button" class="al-cat" data-al-tema="nomina" data-al-pregunta="Quiero revisar mi nómina, el salario, las dietas o las horas extra."><svg class="icono" aria-hidden="true"><use href="#i-nominas"/></svg><span>Nóminas y dietas</span></button>
+        <button type="button" class="al-cat" data-al-tema="multas" data-al-pregunta="Me han puesto una multa o una denuncia de tráfico o de transportes. ¿Qué reviso?"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg><span>Multas</span></button>
+        <button type="button" class="al-cat" data-al-tema="expediente" data-al-pregunta="La empresa quiere sancionarme o abrirme un expediente. ¿Cómo me defiendo?"><svg class="icono" aria-hidden="true"><use href="#i-martillos"/></svg><span>Sanciones de la empresa</span></button>
+        <button type="button" class="al-cat" data-al-tema="derechos" data-al-pregunta="Quiero conocer mis derechos como conductor profesional."><svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg><span>Derechos del conductor</span></button>
+        <button type="button" class="al-cat" data-al-tema="contrato" data-al-pregunta="Tengo un problema con mi contrato, las vacaciones o la jornada."><svg class="icono" aria-hidden="true"><use href="#i-hoja"/></svg><span>Contrato y vacaciones</span></button>
+        <button type="button" class="al-cat" data-al-tema="convenio" data-al-pregunta="Quiero saber qué convenio colectivo me toca."><svg class="icono" aria-hidden="true"><use href="#i-convenio"/></svg><span>Convenios</span></button>
+        <button type="button" class="al-cat" data-al-tema="accidente" data-al-pregunta="He tenido un accidente trabajando. ¿Qué pasos sigo?"><svg class="icono" aria-hidden="true"><use href="#i-salud"/></svg><span>Accidentes</span></button>
+      </div>
+    </div>
+    <div class="panel zc-caja al-caja al-chat">
+      <div class="al-cab"><h2>Tu consulta</h2><button type="button" class="al-borra" id="al-borra">Borrar conversación</button></div>
+      <div class="al-msgs" id="al-msgs" aria-live="polite"></div>
+      <div class="al-raps" role="group" aria-label="Preguntas frecuentes">
+        <button type="button" class="al-rap" data-al-tema="expediente" data-al-pregunta="¿Me pueden sancionar sin darme explicaciones por escrito?">¿Pueden sancionarme?</button>
+        <button type="button" class="al-rap" data-al-tema="tacografo" data-al-pregunta="¿Cuándo tengo derecho al descanso semanal?">Descanso semanal</button>
+        <button type="button" class="al-rap" data-al-tema="nomina" data-al-pregunta="¿Cómo puedo reclamar dietas que no me han pagado?">Reclamar dietas</button>
+        <button type="button" class="al-rap" data-al-tema="nomina" data-al-pregunta="¿Qué hago si no estoy de acuerdo con una nómina?">Nómina incorrecta</button>
+      </div>
+      <form class="al-form" id="al-form">
+        <label class="sr-only" for="al-q">Escribe tu consulta</label>
+        <textarea id="al-q" rows="2" maxlength="800" placeholder="Escribe aquí tu duda…" required></textarea>
+        <button type="submit" class="btn al-env">Enviar</button>
+      </form>
+      <p class="zc-pista"><b>No pongas tu DNI, cuentas ni datos personales.</b> Lo que escribes no se guarda ni se envía a ningún sitio: se borra al salir.</p>
+    </div>
+    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Orientación general con respuestas fijas: no usa inteligencia artificial ni consulta la ley en directo. No sustituye a un abogado, graduado social o sindicato.</span></p>
+  </section>
   <!-- COMPAÑEROS CERCA (Zona Conductores, petición 75 del panel, v250; permiso de Lorena 1/12/2026). Módulo separable: companeros.js + social.css + funciones companeros_* de Supabase. Apagado por defecto, apodo, zona de unos 5 km, solo con el código del grupo, se apaga a los 5 min o, si se elige (v252), a los 15/30/60/120 min aunque se cierre. v253: mapa a pantalla completa, permiso explicado, todas las luces sin límite de distancia -->
   <section class="vista zc-herr soc-herr" id="v-companeros">
     <h1 class="titulo-vista">Compañeros cerca</h1>
@@ -2267,70 +2303,71 @@
 </nav></div>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=459"></script>
-<script src="iconos.js?v=459"></script>
-<script src="config.js?v=459"></script>
-<script src="render.js?v=459"></script>
-<script src="app.js?v=459"></script>
-<script src="tirar.js?v=459"></script>
-<script src="ro-mas.js?v=459"></script>
-<script src="ro.js?v=459"></script>
-<script src="en.js?v=459"></script>
-<script src="en-mas.js?v=459"></script>
-<script src="de.js?v=459"></script>
-<script src="de-mas.js?v=459"></script>
-<script src="pt.js?v=459"></script>
-<script src="pt-mas.js?v=459"></script>
-<script src="sr.js?v=459"></script>
-<script src="sr-mas.js?v=459"></script>
-<script src="descansos.js?v=459"></script>
-<script src="ganancias.js?v=459"></script>
-<script src="ciudades.js?v=459"></script>
-<script src="aparcar.js?v=459"></script>
-<script src="zona-idioma.js?v=459"></script>
-<script src="convenio-girona.js?v=459"></script>
-<script src="finiquito.js?v=459"></script>
-<script src="adr.js?v=459"></script>
-<script src="hora.js?v=459"></script>
-<script src="nomina-lector.js?v=459"></script>
-<script src="jubilacion.js?v=459"></script>
-<script src="baja.js?v=459"></script>
-<script src="nomina.js?v=459"></script>
-<script src="tapar.js?v=459"></script>
-<script src="diccionario.js?v=459"></script>
-<script src="carga.js?v=459"></script>
-<script src="ejes.js?v=459"></script>
-<script src="multas.js?v=459"></script>
-<script src="sobresale.js?v=459"></script>
-<script src="conversor.js?v=459"></script>
-<script src="sancion.js?v=459"></script>
-<script src="seguro.js?v=459"></script>
-<script src="fiestas-iconos.js?v=459"></script>
-<script src="micalendario.js?v=459"></script>
-<script src="normativa.js?v=459"></script>
-<script src="foro.js?v=459"></script>
-<script src="registro.js?v=459"></script>
-<script src="registro-copia.js?v=459"></script>
-<script src="pruebas.js?v=459"></script>
-<script src="ruta.js?v=459"></script>
-<script src="auto.js?v=459"></script>
-<script src="muelles.js?v=459"></script>
-<script src="misdocs.js?v=459"></script>
-<script src="ferry.js?v=459"></script>
-<script src="rutasegura.js?v=459"></script>
-<script src="mapa-offline.js?v=459"></script>
-<script src="testigos-iconos.js?v=459"></script>
-<script src="testigos.js?v=459"></script>
-<script src="galibos-datos.js?v=459"></script>
-<script src="galibos.js?v=459"></script>
-<script src="companeros.js?v=459"></script>
-<script src="mercadillo.js?v=459"></script>
-<script src="mudanza.js?v=459"></script>
-<script src="guia.js?v=459"></script>
-<script src="perdido.js?v=459"></script>
-<script src="cabina.js?v=459"></script>
-<script src="tiempo-cabina.js?v=459"></script>
-<script src="accion.js?v=459"></script>
-<script src="web-pc.js?v=459"></script>
+<script src="lib/supabase.js?v=460"></script>
+<script src="iconos.js?v=460"></script>
+<script src="config.js?v=460"></script>
+<script src="render.js?v=460"></script>
+<script src="app.js?v=460"></script>
+<script src="tirar.js?v=460"></script>
+<script src="ro-mas.js?v=460"></script>
+<script src="ro.js?v=460"></script>
+<script src="en.js?v=460"></script>
+<script src="en-mas.js?v=460"></script>
+<script src="de.js?v=460"></script>
+<script src="de-mas.js?v=460"></script>
+<script src="pt.js?v=460"></script>
+<script src="pt-mas.js?v=460"></script>
+<script src="sr.js?v=460"></script>
+<script src="sr-mas.js?v=460"></script>
+<script src="descansos.js?v=460"></script>
+<script src="ganancias.js?v=460"></script>
+<script src="ciudades.js?v=460"></script>
+<script src="aparcar.js?v=460"></script>
+<script src="zona-idioma.js?v=460"></script>
+<script src="convenio-girona.js?v=460"></script>
+<script src="finiquito.js?v=460"></script>
+<script src="adr.js?v=460"></script>
+<script src="hora.js?v=460"></script>
+<script src="nomina-lector.js?v=460"></script>
+<script src="jubilacion.js?v=460"></script>
+<script src="baja.js?v=460"></script>
+<script src="nomina.js?v=460"></script>
+<script src="tapar.js?v=460"></script>
+<script src="diccionario.js?v=460"></script>
+<script src="carga.js?v=460"></script>
+<script src="ejes.js?v=460"></script>
+<script src="multas.js?v=460"></script>
+<script src="sobresale.js?v=460"></script>
+<script src="conversor.js?v=460"></script>
+<script src="sancion.js?v=460"></script>
+<script src="seguro.js?v=460"></script>
+<script src="asistente.js?v=460"></script>
+<script src="fiestas-iconos.js?v=460"></script>
+<script src="micalendario.js?v=460"></script>
+<script src="normativa.js?v=460"></script>
+<script src="foro.js?v=460"></script>
+<script src="registro.js?v=460"></script>
+<script src="registro-copia.js?v=460"></script>
+<script src="pruebas.js?v=460"></script>
+<script src="ruta.js?v=460"></script>
+<script src="auto.js?v=460"></script>
+<script src="muelles.js?v=460"></script>
+<script src="misdocs.js?v=460"></script>
+<script src="ferry.js?v=460"></script>
+<script src="rutasegura.js?v=460"></script>
+<script src="mapa-offline.js?v=460"></script>
+<script src="testigos-iconos.js?v=460"></script>
+<script src="testigos.js?v=460"></script>
+<script src="galibos-datos.js?v=460"></script>
+<script src="galibos.js?v=460"></script>
+<script src="companeros.js?v=460"></script>
+<script src="mercadillo.js?v=460"></script>
+<script src="mudanza.js?v=460"></script>
+<script src="guia.js?v=460"></script>
+<script src="perdido.js?v=460"></script>
+<script src="cabina.js?v=460"></script>
+<script src="tiempo-cabina.js?v=460"></script>
+<script src="accion.js?v=460"></script>
+<script src="web-pc.js?v=460"></script>
 </body>
 </html>
