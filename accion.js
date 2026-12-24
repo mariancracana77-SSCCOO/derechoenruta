@@ -17,7 +17,7 @@
   // ---------- Grupos de «Más» (orden del mapa de la app del diseño) ----------
   const GRUPOS = [
     ["enruta", "ruta", "En ruta", ["restricciones", "muelles", "galibos", "ferry", "testigos", "multas"]],
-    ["trabajo", "trabajo", "Trabajo diario", ["registro", "misdocs", "pruebas"]],
+    ["trabajo", "trabajo", "Trabajo diario", ["registro", "misdocs", "pruebas", "traductor"]],
     ["carga", "caja", "Carga", ["carga", "ejes", "sobresale", "conversor"]],
     ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar"]],
     ["convenio", "calcu", "Mi convenio", ["finiquito", "hora", "jubilacion", "baja", "nomina"]],

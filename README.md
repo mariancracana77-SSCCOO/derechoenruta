@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 456
+
+Traductor con el cliente (petición 89 del padre, vía el Coordinador). Herramienta nueva de Zona Conductores (`traductor.js`, sección `#v-traductor`, dentro de «Utilidades en ruta» y en «Más > Trabajo diario»). Se elige el idioma del cliente (17 idiomas), se le escucha con el micrófono del navegador (Chrome; en iPhone puede no ir y se avisa) o lo escribe, y sale en español. La respuesta en español se traduce y el móvil la dice en voz alta (speechSynthesis). Traduce la función nueva `traductor` de Supabase (Gemini gratis, sin guardar nada, con topes). Guarda solo el idioma en la clave nueva `ccoo-traductor`. Icono de micrófono `i-micro` (Lucide). Antes en 0dd3d2e; se revierte con git revert.
+
 ## Versión 455
 
 Barra de abajo en el móvil (petición 88 del padre): los dibujos de Inicio, Descansos, Aparcar y Más en azul (#0e5fae) con el modo claro y en naranja (#ff9a4a) con el oscuro. No cambian el fondo, los textos ni el botón verde de Incentivos. Solo CSS al final de accion.css, solo móvil. Antes en 053200a; se revierte con git revert. Probado en 320 y 390 px, claro y oscuro; no en iPhone real.
