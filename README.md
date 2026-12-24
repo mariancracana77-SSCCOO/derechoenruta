@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 458
+
+Sanción de la empresa (petición 90 del padre, vía el Coordinador): herramienta nueva en Más > Aprender y papeles (`sancion.js`, sección `#v-sancion`). Calcula una fecha prudente para impugnar (20 días hábiles desde el día siguiente a la comunicación, art. 114 LRJS, descontando solo sábados y domingos: sale antes que el plazo exacto), avisa de la prescripción (art. 60.2 ET: 10/20/60 días desde que la empresa se enteró; 6 meses desde los hechos), casillas de posibles defectos (art. 58 ET y art. 10.3 LOLS) y copia un resumen sin datos personales. Sale del borrador del vault con las casillas limitadas a su pantalla, sin script en línea y con los estilos de la app. No guarda nada ni usa el servidor. Cuentas en `pruebas/sancion.cjs`. Antes en a01a2c4.
+
 ## Versión 457
 
 Se quita el Traductor con el cliente de la v456 (lo pidió Lorena el 24/12/2026 vía el Coordinador: la API gratis va mal). `git revert` de los dos commits de la v456 (6282103 y 39982b4) y versión nueva. La clave `ccoo-traductor` que se haya guardado en algún móvil se queda (no se toca lo que guarda el móvil); ya no la lee nada. Después de publicar se quitan la función `traductor` de Supabase y sus tablas contador `privado.traductor_dia` y `privado.traductor_hora`, y la RPC `traductor_cuenta`. Antes en 39982b4.

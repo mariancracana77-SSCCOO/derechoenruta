@@ -4359,3 +4359,15 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 .gan-ap-tarj.gan-ap-pie h5, .gan-ap-tarj.gan-ap-pie dd { color: #1b7f3b; }
 :root[data-theme="dark"] .gan-ap-tarj.gan-ap-pie h5, :root[data-theme="dark"] .gan-ap-tarj.gan-ap-pie dd { color: #7fd99a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ap-tarj.gan-ap-pie h5, :root:not([data-theme="light"]) .gan-ap-tarj.gan-ap-pie dd { color: #7fd99a; } }
+
+/* v458 (petición n.º 90 del padre): «Sanción de la empresa» (sancion.js), Zona Conductores */
+.sa-caja input[type=date], .sa-caja select, .sa-caja textarea { width: 100%; font: inherit; }
+.sa-res { font-size: 1.2rem; font-weight: 800; margin: 10px 0 0; color: var(--cond-azul-ic); }
+.sa-res:empty, .sa-pres:empty { display: none; }
+.sa-pres { margin: 10px 0 0; font-weight: 600; }
+.sa-c { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; margin: 10px 0 0; cursor: pointer; }
+.sa-c input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--cond-azul); }
+.sa-pasos { margin: 0; padding-left: 1.3em; }
+.sa-pasos li { margin: 4px 0; }
+.sa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; }
+.sa-btn .icono { width: 1.3em; height: 1.3em; }

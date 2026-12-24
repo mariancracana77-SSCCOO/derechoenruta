@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 458,
+   "fecha": "2026-12-24",
+   "titulo": "Sanción de la empresa",
+   "cambios": [
+    {
+     "que": "Herramienta nueva para cuando la empresa te sanciona: la fecha prudente para impugnar, si la falta puede estar prescrita, posibles defectos de la sanción y un botón para copiar un resumen para el delegado.",
+     "ver": "Más > Aprender y papeles > Sanción de la empresa"
+    }
+   ]
+  },
+  {
    "v": 457,
    "fecha": "2026-12-24",
    "titulo": "Se quita el Traductor con el cliente",
