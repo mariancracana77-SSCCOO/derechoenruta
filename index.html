@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=456">
-<script src="almacen.js?v=456"></script>
-<script src="lectura.js?v=456"></script>
-<link rel="stylesheet" href="styles.css?v=456">
-<link rel="stylesheet" href="social.css?v=456">
-<link rel="stylesheet" href="accion.css?v=456">
-<link rel="stylesheet" href="web.css?v=456" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=456">
-<link rel="stylesheet" href="inicio-simple.css?v=456">
-<script src="inicio-simple.js?v=456"></script>
+<link rel="stylesheet" href="fuentes.css?v=457">
+<script src="almacen.js?v=457"></script>
+<script src="lectura.js?v=457"></script>
+<link rel="stylesheet" href="styles.css?v=457">
+<link rel="stylesheet" href="social.css?v=457">
+<link rel="stylesheet" href="accion.css?v=457">
+<link rel="stylesheet" href="web.css?v=457" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=457">
+<link rel="stylesheet" href="inicio-simple.css?v=457">
+<script src="inicio-simple.js?v=457"></script>
 </head>
 <body class="publica ar">
 
@@ -1711,34 +1711,6 @@
     </div>
     <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Los resultados se redondean a dos decimales. Para la presión de los neumáticos, manda lo que diga el fabricante.</span></p>
   </section>
-  <!-- TRADUCTOR CON EL CLIENTE (Zona Conductores, v456, petición n.º 89 del padre): escuchar o escribir lo que dice el cliente y verlo en español; responder en español y que el móvil lo diga en su idioma (traductor.js; traduce la función «traductor» de Supabase). Guarda solo el idioma en «ccoo-traductor» -->
-  <section class="vista zc-herr" id="v-traductor">
-    <h1 class="titulo-vista">Traductor con el cliente</h1>
-    <p class="intro-vista">Elige el idioma del cliente. Escúchale o que lo escriba, y lo verás en español. Luego escribe tu respuesta y el móvil se la dice en su idioma.</p>
-    <div class="zc-aviso"><b>No metas datos personales</b> (nombres, DNI, teléfonos, matrículas). El texto se envía a internet para traducirlo. En cargas, horarios y documentos, confirma siempre lo entendido.</div>
-    <div class="panel zc-caja tr-caja">
-      <label for="tr-lang">Idioma del cliente</label>
-      <select id="tr-lang"></select>
-      <button type="button" class="tr-oir" id="tr-oir"><svg class="icono" aria-hidden="true"><use href="#i-micro"/></svg><span id="tr-oir-t">Escuchar al cliente</span></button>
-      <p class="zc-pista" id="tr-sin-micro" hidden>Este navegador no puede escuchar. Que el cliente lo escriba en el recuadro.</p>
-      <p class="zc-pista" id="tr-ios" hidden>En iPhone a veces el micrófono no funciona. Si no va, que el cliente lo escriba en el recuadro.</p>
-      <div class="tr-res" aria-live="polite"><b id="tr-es">Aquí saldrá en español</b><span id="tr-orig" dir="auto"></span></div>
-      <label for="tr-escrito">O que el cliente lo escriba aquí</label>
-      <textarea id="tr-escrito" rows="2" maxlength="450" dir="auto"></textarea>
-      <button type="button" class="tr-btn" id="tr-trad">Traducir al español</button>
-    </div>
-    <div class="panel zc-caja tr-caja">
-      <h2>Responderle</h2>
-      <label for="tr-mio">Tu respuesta en español</label>
-      <textarea id="tr-mio" rows="2" maxlength="450"></textarea>
-      <button type="button" class="tr-btn" id="tr-resp"><svg class="icono" aria-hidden="true"><use href="#i-avisos"/></svg><span>Traducir y decirlo en voz alta</span></button>
-      <div class="tr-res tr-suyo" aria-live="polite"><b id="tr-suyo" dir="auto"></b></div>
-      <p class="zc-pista" id="tr-voz-nota" hidden></p>
-      <button type="button" class="tr-btn tr-sec" id="tr-repite" hidden>Decirlo otra vez</button>
-      <button type="button" class="tr-btn tr-sec" id="tr-despacio">Pedirle que hable más despacio</button>
-    </div>
-    <p class="aviso-oficial"><svg class="icono p" aria-hidden="true"><use href="#i-alerta"/></svg><span>Necesita internet. La traducción la hace una inteligencia artificial y puede equivocarse: no sirve para papeles oficiales.</span></p>
-  </section>
   <!-- COMPAÑEROS CERCA (Zona Conductores, petición 75 del panel, v250; permiso de Lorena 1/12/2026). Módulo separable: companeros.js + social.css + funciones companeros_* de Supabase. Apagado por defecto, apodo, zona de unos 5 km, solo con el código del grupo, se apaga a los 5 min o, si se elige (v252), a los 15/30/60/120 min aunque se cierre. v253: mapa a pantalla completa, permiso explicado, todas las luces sin límite de distancia -->
   <section class="vista zc-herr soc-herr" id="v-companeros">
     <h1 class="titulo-vista">Compañeros cerca</h1>
@@ -2236,69 +2208,68 @@
 </nav></div>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=456"></script>
-<script src="iconos.js?v=456"></script>
-<script src="config.js?v=456"></script>
-<script src="render.js?v=456"></script>
-<script src="app.js?v=456"></script>
-<script src="tirar.js?v=456"></script>
-<script src="ro-mas.js?v=456"></script>
-<script src="ro.js?v=456"></script>
-<script src="en.js?v=456"></script>
-<script src="en-mas.js?v=456"></script>
-<script src="de.js?v=456"></script>
-<script src="de-mas.js?v=456"></script>
-<script src="pt.js?v=456"></script>
-<script src="pt-mas.js?v=456"></script>
-<script src="sr.js?v=456"></script>
-<script src="sr-mas.js?v=456"></script>
-<script src="descansos.js?v=456"></script>
-<script src="ganancias.js?v=456"></script>
-<script src="ciudades.js?v=456"></script>
-<script src="aparcar.js?v=456"></script>
-<script src="zona-idioma.js?v=456"></script>
-<script src="convenio-girona.js?v=456"></script>
-<script src="finiquito.js?v=456"></script>
-<script src="adr.js?v=456"></script>
-<script src="hora.js?v=456"></script>
-<script src="nomina-lector.js?v=456"></script>
-<script src="jubilacion.js?v=456"></script>
-<script src="baja.js?v=456"></script>
-<script src="nomina.js?v=456"></script>
-<script src="tapar.js?v=456"></script>
-<script src="diccionario.js?v=456"></script>
-<script src="carga.js?v=456"></script>
-<script src="ejes.js?v=456"></script>
-<script src="multas.js?v=456"></script>
-<script src="sobresale.js?v=456"></script>
-<script src="conversor.js?v=456"></script>
-<script src="traductor.js?v=456"></script>
-<script src="fiestas-iconos.js?v=456"></script>
-<script src="micalendario.js?v=456"></script>
-<script src="normativa.js?v=456"></script>
-<script src="foro.js?v=456"></script>
-<script src="registro.js?v=456"></script>
-<script src="registro-copia.js?v=456"></script>
-<script src="pruebas.js?v=456"></script>
-<script src="ruta.js?v=456"></script>
-<script src="auto.js?v=456"></script>
-<script src="muelles.js?v=456"></script>
-<script src="misdocs.js?v=456"></script>
-<script src="ferry.js?v=456"></script>
-<script src="rutasegura.js?v=456"></script>
-<script src="mapa-offline.js?v=456"></script>
-<script src="testigos-iconos.js?v=456"></script>
-<script src="testigos.js?v=456"></script>
-<script src="galibos-datos.js?v=456"></script>
-<script src="galibos.js?v=456"></script>
-<script src="companeros.js?v=456"></script>
-<script src="mercadillo.js?v=456"></script>
-<script src="mudanza.js?v=456"></script>
-<script src="guia.js?v=456"></script>
-<script src="perdido.js?v=456"></script>
-<script src="cabina.js?v=456"></script>
-<script src="tiempo-cabina.js?v=456"></script>
-<script src="accion.js?v=456"></script>
-<script src="web-pc.js?v=456"></script>
+<script src="lib/supabase.js?v=457"></script>
+<script src="iconos.js?v=457"></script>
+<script src="config.js?v=457"></script>
+<script src="render.js?v=457"></script>
+<script src="app.js?v=457"></script>
+<script src="tirar.js?v=457"></script>
+<script src="ro-mas.js?v=457"></script>
+<script src="ro.js?v=457"></script>
+<script src="en.js?v=457"></script>
+<script src="en-mas.js?v=457"></script>
+<script src="de.js?v=457"></script>
+<script src="de-mas.js?v=457"></script>
+<script src="pt.js?v=457"></script>
+<script src="pt-mas.js?v=457"></script>
+<script src="sr.js?v=457"></script>
+<script src="sr-mas.js?v=457"></script>
+<script src="descansos.js?v=457"></script>
+<script src="ganancias.js?v=457"></script>
+<script src="ciudades.js?v=457"></script>
+<script src="aparcar.js?v=457"></script>
+<script src="zona-idioma.js?v=457"></script>
+<script src="convenio-girona.js?v=457"></script>
+<script src="finiquito.js?v=457"></script>
+<script src="adr.js?v=457"></script>
+<script src="hora.js?v=457"></script>
+<script src="nomina-lector.js?v=457"></script>
+<script src="jubilacion.js?v=457"></script>
+<script src="baja.js?v=457"></script>
+<script src="nomina.js?v=457"></script>
+<script src="tapar.js?v=457"></script>
+<script src="diccionario.js?v=457"></script>
+<script src="carga.js?v=457"></script>
+<script src="ejes.js?v=457"></script>
+<script src="multas.js?v=457"></script>
+<script src="sobresale.js?v=457"></script>
+<script src="conversor.js?v=457"></script>
+<script src="fiestas-iconos.js?v=457"></script>
+<script src="micalendario.js?v=457"></script>
+<script src="normativa.js?v=457"></script>
+<script src="foro.js?v=457"></script>
+<script src="registro.js?v=457"></script>
+<script src="registro-copia.js?v=457"></script>
+<script src="pruebas.js?v=457"></script>
+<script src="ruta.js?v=457"></script>
+<script src="auto.js?v=457"></script>
+<script src="muelles.js?v=457"></script>
+<script src="misdocs.js?v=457"></script>
+<script src="ferry.js?v=457"></script>
+<script src="rutasegura.js?v=457"></script>
+<script src="mapa-offline.js?v=457"></script>
+<script src="testigos-iconos.js?v=457"></script>
+<script src="testigos.js?v=457"></script>
+<script src="galibos-datos.js?v=457"></script>
+<script src="galibos.js?v=457"></script>
+<script src="companeros.js?v=457"></script>
+<script src="mercadillo.js?v=457"></script>
+<script src="mudanza.js?v=457"></script>
+<script src="guia.js?v=457"></script>
+<script src="perdido.js?v=457"></script>
+<script src="cabina.js?v=457"></script>
+<script src="tiempo-cabina.js?v=457"></script>
+<script src="accion.js?v=457"></script>
+<script src="web-pc.js?v=457"></script>
 </body>
 </html>
