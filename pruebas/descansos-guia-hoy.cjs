@@ -16,12 +16,12 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     await p.locator("#desc-guia > summary").click(); await p.waitForTimeout(500);
     const t = (await p.locator("#desc-guia").innerText()).replace(/\s+/g, " ");
     if (idi === "es") {
-      ok(/misma jornada que en Inicio y en el Registro/.test(t), `${tema}/es: explica que la jornada es una sola en Inicio, Registro y Descansos`);
-      ok(/Hoy voy con otro conductor/.test(t), `${tema}/es: explica «Hoy voy con otro conductor»`);
+      ok(/La jornada se empieza en «Actividades», con «Inicio de jornada»/.test(t), `${tema}/es: explica que la jornada se empieza en Actividades`);
+      ok(/Si vas con otro conductor, márcalo ahí mismo/.test(t), `${tema}/es: explica cómo poner que vas con otro conductor`);
       ok(/No era un descanso semanal/.test(t), `${tema}/es: explica «No era un descanso semanal»`);
     } else {
-      ok(/aceeași zi de lucru ca în Acasă/.test(t) && /alt șofer/.test(t) && /Nu a fost o odihnă săptămânală/.test(t), `${tema}/ro: los tres textos nuevos salen en rumano`);
-      ok(!/misma jornada|No era un descanso|Hoy voy con otro conductor\./.test(t), `${tema}/ro: no queda esos textos en español`);
+      ok(/Ziua de lucru se începe în «Activități»/.test(t) && /alt șofer/.test(t) && /Nu a fost o odihnă săptămânală/.test(t), `${tema}/ro: los tres textos nuevos salen en rumano`);
+      ok(!/La jornada se empieza|No era un descanso|Si vas con otro conductor\./.test(t), `${tema}/ro: no queda esos textos en español`);
     }
     const lado = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(lado <= 1, `${tema}/${idi}: no se sale de lado`);
     if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.locator("#desc-guia").scrollIntoViewIfNeeded(); await p.locator("#desc-guia").screenshot({ path: `${OUT}/descansos-guia-${idi}-${tema}.png` }); }

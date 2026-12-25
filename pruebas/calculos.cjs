@@ -118,7 +118,7 @@ const igual = (nombre, v, esperado) => { const ok = JSON.stringify(v) === JSON.s
     const q = await c2.newPage(); q.on("pageerror", (e) => errores.push(e.message));
     await q.clock.install({ time: new Date(ahora[0], ahora[1], ahora[2], 8).getTime() });
     await q.goto(BASE + "index.html#descansos"); await q.waitForTimeout(1200);
-    await q.evaluate(() => { const b = document.querySelector('#desc-tabs [data-tab="lista"]'); if (b) b.click(); }); await q.waitForTimeout(300);
+    await q.evaluate(() => { const b = document.querySelector('#v-descansos [data-tab="lista"]'); if (b) b.click(); }); await q.waitForTimeout(300);
     igual("dos reducidos seguidos " + nombre + ": se avisa", await q.evaluate(() => /Dos semanas seguidas sin descanso normal/.test(document.body.textContent)), true);
     await c2.close();
   }

@@ -23,7 +23,7 @@ const CASOS = [["claro", devices["Pixel 7"], "light", "es"], ["oscuro", devices[
     const v = await p.evaluate(() => { const r = document.querySelector(".ar-reg-ver").getBoundingClientRect(); return [r.height, r.right <= innerWidth, document.documentElement.scrollWidth - innerWidth]; }); ok(v[0] >= 44 && v[1] && v[2] <= 0, t + ": «Ver todo el registro» cabe y mide " + Math.round(v[0]));
     await ir("registro"); const rg = await p.textContent("#v-registro"); ok(/De vacaciones|În concediu|En vacances/.test(rg) === vac, t + ": Registro"); await cap("2-registro");
     await ir("descansos"); const hoy = await p.textContent("#desc-hoy"); ok(/Estás de vacaciones|Ești în concediu|Tu es en vacances/.test(hoy) === vac, t + ": Descansos"); await p.locator("#desc-hoy").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 480)); await cap("3-descansos");
-    ok(!!(await p.$("#desc-empieza")), t + ": se puede empezar una jornada");
+    ok(!!(await p.$('#desc-hoy a[href="#registro"]')) && !(await p.$("#desc-empieza")), t + ": para empezar una jornada lleva a Actividades");
     const g = await p.evaluate(() => [localStorage.getItem("ccoo-descansos"), localStorage.getItem("ccoo-micalendario-mio")]);
     const d = JSON.parse(g[0]), clave = (l) => JSON.stringify(l.map(x => [x.id, x.ini, x.fin])); ok(clave(d.jornadas) === clave(j) && !(d.lista || []).length && g[1] === mio, t + ": lo guardado no cambia");
     if (vac && lang === "es") ok(/Vacaciones/.test(await p.textContent("#v-descansos")), t + ": en Descansos sale «Vacaciones»");

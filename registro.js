@@ -769,6 +769,42 @@
   const rgAbierto = () => $("rg-mano-k").value === "r" && $("rg-mano-ab").checked;
   const rgMuestraAb = () => { const r = $("rg-mano-k").value === "r"; $("rg-mano-ab-l").hidden = !r; if (!r) $("rg-mano-ab").checked = false; const ab = rgAbierto(); $("rg-mano-b").hidden = $("rg-mano-b-l").hidden = ab; $("rg-mano-b").required = !ab; };
   $("rg-mano-k").addEventListener("change", rgMuestraAb); $("rg-mano-ab").addEventListener("change", rgMuestraAb);
+  function meteTramo(k, a, b, now) {
+    cambia("apuntar a mano " + K[k].n, () => {
+      const log = st.log.map(x => ({ ...x }));
+      // lo que estaba en marcha al acabar (para que siga después)
+      let sigue = null; for (const x of log) { if (x.s <= b) sigue = x.k; else break; }
+      const nuevo = log.filter(x => x.s < a || x.s > b);
+      nuevo.push({ k, s: a, m: true });
+      if (b < now - M) { if (!nuevo.some(x => x.s === b)) nuevo.push({ k: sigue || "x", s: b, m: true }); }
+      nuevo.sort((x, y) => x.s - y.s);
+      // dos seguidos iguales: el segundo sobra
+      st.log = nuevo.filter((x, i) => i === 0 || x.k !== nuevo[i - 1].k);
+    });
+    sincroniza();
+  }
+  // v476 (Lorena: «una sola información»): la parte de Descansos apunta y corrige aquí mismo, con el «Deshacer» de siempre.
+  // Un descanso diario apuntado allí es un «Descanso» de aquí. Si en ese rato hay trabajo apuntado no se pisa: devuelve «trabajo».
+  window.DRApuntaDescanso = (a, b, encima) => {
+    const now = Date.now(); if (!isFinite(a) || !isFinite(b) || b <= a || b > now + M || b - a > DIA) return "mal";
+    if (!encima && tramos(st.log, now).some(x => TRABAJO[x.k] && x.s < b - M && x.e > a + M)) return "trabajo";
+    meteTramo("r", a, b, now); return "ok";
+  };
+  // Mueve la hora de cambios ya apuntados: movs [{de, a}]. n = cuántos había aquí. Si se pisa con otra actividad no toca nada (mal: true).
+  window.DRCambiaHoras = (movs) => {
+    const L = st.log.map(x => ({ ...x })); let n = 0;
+    movs.forEach(({ de, a }) => { let i = -1; st.log.forEach((x, j) => { if (Math.abs(x.s - de) <= M && (i < 0 || Math.abs(x.s - de) < Math.abs(st.log[i].s - de))) i = j; }); if (i >= 0) { L[i] = { ...L[i], s: a, m: 1 }; n++; } });
+    if (!n) return { n: 0 };
+    if (L.some((x, i) => x.s > Date.now() || (i && x.s <= L[i - 1].s))) return { n, mal: true };
+    cambia("Cambiar las horas", () => { st.log = L; }); sincroniza();
+    return { n };
+  };
+  // Quita un «Descanso» apuntado: ese rato queda sin apuntar (no se alarga lo de antes)
+  window.DRQuitaDescanso = (ini) => {
+    const i = st.log.findIndex(x => x.k === "r" && Math.abs(x.s - ini) <= M); if (i < 0) return false;
+    cambia("borrar un registro", () => { st.copia = { log: st.log.map(x => ({ ...x })), cuando: Date.now() }; const L = st.log.map((x, j) => j === i ? { ...x, k: "x", m: 1 } : x); st.log = L.filter((x, j) => j === 0 || x.k !== L[j - 1].k); }); sincroniza();
+    return true;
+  };
   $("rg-mano").addEventListener("submit", (e) => {
     e.preventDefault();
     const k = $("rg-mano-k").value, a = new Date($("rg-mano-a").value).getTime(), b = new Date($("rg-mano-b").value).getTime(), now = Date.now(), msg = $("rg-mano-msg");
@@ -787,18 +823,7 @@
     if (b <= a) { msg.textContent = T("El fin tiene que ser después del inicio."); return; }
     if (b > now + M) { msg.textContent = T("El fin no puede ser en el futuro."); return; }
     if (b - a > DIA) { msg.textContent = T("Como mucho 24 horas cada vez."); return; }
-    cambia("apuntar a mano " + K[k].n, () => {
-      const log = st.log.map(x => ({ ...x }));
-      // lo que estaba en marcha al acabar (para que siga después)
-      let sigue = null; for (const x of log) { if (x.s <= b) sigue = x.k; else break; }
-      const nuevo = log.filter(x => x.s < a || x.s > b);
-      nuevo.push({ k, s: a, m: true });
-      if (b < now - M) { if (!nuevo.some(x => x.s === b)) nuevo.push({ k: sigue || "x", s: b, m: true }); }
-      nuevo.sort((x, y) => x.s - y.s);
-      // dos seguidos iguales: el segundo sobra
-      st.log = nuevo.filter((x, i) => i === 0 || x.k !== nuevo[i - 1].k);
-    });
-    sincroniza();
+    meteTramo(k, a, b, now);
     $("rg-mano").hidden = true; msg.textContent = "";
     const c = $("rg-copiado"); if (c) c.textContent = T("Apuntado. Si te has equivocado, pulsa «Deshacer el último cambio».");
   });
@@ -848,10 +873,16 @@
     if (x.m) m.push(T("hora corregida a mano"));
     return m;
   }
+  // v476: descansos que solo están en la parte de Descansos (apuntados allí a mano): se ven también aquí, con un enlace para cambiarlos. No se guardan dos veces.
+  function deDescansos(a, b) {
+    const l = typeof window.DRDescansosMano === "function" ? window.DRDescansosMano(a, b) : []; if (!l.length) return "";
+    return `<h3 class="rg-h3">${esc(T("Apuntado en Descansos"))}</h3><ul class="rg-dlista">${l.map(x => `<li><b>${esc(T(x.semanal ? "Descanso semanal" : "Descanso diario"))}</b><span>${esc(dia(x.ini) + " " + hora(x.ini))} → ${esc(dia(x.fin) + " " + hora(x.fin))} · ${esc(dur(x.fin - x.ini))}</span></li>`).join("")}</ul><p class="zc-pista"><a href="#descansos">${esc(T("Cambiarlo en Descansos"))}</a></p>`;
+  }
   function diaHTML(d, now) {
     const largo = d.b - d.a;
     const deVac = window.Vacaciones && window.Vacaciones.en(d.a) ? `<p class="rg-vaca">${ico("calendario")}<span>${esc(T("Vacaciones"))}</span></p>` : ""; // v475
-    if (!d.acts.length) return deVac || `<p class="zc-pista">${esc(T("Nada apuntado este día."))}</p>`;
+    const enDesc = deDescansos(d.a, d.b); // v476
+    if (!d.acts.length) return deVac + enDesc || `<p class="zc-pista">${esc(T("Nada apuntado este día."))}</p>`;
     const barra = d.acts.map(x => `<span class="rg-bs rg-${x.t}" style="left:${((x.s - d.a) / largo * 100).toFixed(3)}%;width:${Math.max(0.3, (x.e - x.s) / largo * 100).toFixed(3)}%;height:${ALTO[x.t]}%"></span>`).join("");
     const resumen = ["c", "o", "d", "r"].map(t => `${T(TIPO[t])} ${dur(d.tot[t])}`).join(", ");
     let h = deVac + `<div class="rg-barra" role="img" aria-label="${esc(T("Barra del día: {r}", { r: resumen }))}">${barra}</div><div class="rg-escala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
@@ -860,9 +891,10 @@
     if (ds.length) h += `<h3 class="rg-h3">${esc(T("Descansos y pausas"))}</h3><ul class="rg-dlista">${ds.map(x => `<li><b>${esc(T(NOMBRE_DESCANSO[x.tipo]))}</b><span>${esc(dia(x.s) + " " + hora(x.s))} → ${esc(x.abierta ? T("ahora") : dia(x.e) + " " + hora(x.e))} · ${esc(dur(x.e - x.s))}${x.abierta ? " · " + esc(T("en curso")) : ""}</span></li>`).join("")}</ul>`;
     h += `<h3 class="rg-h3">${esc(T("Actividades"))}</h3><ul class="rg-dlista">${d.acts.map(x => { const m = marcas(x);
       return `<li class="rg-da rg-${x.t}">${ico(icx(x))}<span><b>${esc(T(nom(x)))}</b> <span class="rg-da-h">${esc(hora(x.s))} → ${esc(x.abierta && !x.sigue ? T("ahora") : (x.e === d.b ? "24:00" : hora(x.e)))} · <b>${esc(dur(x.e - x.s))}</b></span>${m.length ? `<small class="${x.m ? "rg-dudoso" : ""}">${esc(m.join(" · "))}</small>` : ""}</span></li>`; }).join("")}</ul>`;
-    return h + `<div id="rg-dia-ruta" class="rg-dia-ruta"></div>`;
+    return h + enDesc + `<div id="rg-dia-ruta" class="rg-dia-ruta"></div>`;
   }
   let diaVer = null; // inicio del día que se mira (null = hoy)
+  addEventListener("hashchange", () => { if (location.hash === "#registro") porDias(); }); // v476: lo que acabas de apuntar en Descansos ya sale en su día
   function porDias() {
     const now = Date.now(), hoy = inicioDia(now), a = diaVer == null ? hoy : diaVer, b = diaSiguiente(a);
     const primero = st.log.length ? inicioDia(st.log[0].s) : hoy;

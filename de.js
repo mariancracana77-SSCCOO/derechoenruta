@@ -748,7 +748,7 @@
   "1 día y {h} h": "1 Tag und {h} h",
   "{d} días y {h} h": "{d} Tage und {h} h",
     "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Hier ist alles andere, in Gruppen und mit einer Zeile, die jedes Werkzeug erklärt: Protokoll, Dokumente, Bußgelder, Höhenbegrenzungen, Rechner … Nutze die Suche, wenn du etwas nicht siehst.",
-  "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "Bei Ruhezeiten: «Eingetragen» > «Kopie speichern (PDF)». Bei Prämien haben «Woche» und «Monat» die Taste zum PDF-Download; bei «Woche» kannst du «PDF-Art» wählen: «Mit Details» oder «Wochenübersicht». So kannst du es zeigen oder deine Daten auf einem anderen Handy wiederherstellen.",
+  "En Descansos, abajo, «Días pasados y copia» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "Bei Ruhezeiten, unten: «Frühere Tage und Kopie» > «Kopie speichern (PDF)». Bei Prämien haben «Woche» und «Monat» die Taste zum PDF-Download; bei «Woche» kannst du «PDF-Art» wählen: «Mit Details» oder «Wochenübersicht». So kannst du es zeigen oder deine Daten auf einem anderen Handy wiederherstellen.",
 };
   const PAT = [
     [/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Nächster Schritt: Schau, wo du vor $1 anhalten kannst"],

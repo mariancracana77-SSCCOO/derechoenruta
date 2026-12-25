@@ -748,7 +748,7 @@
   "1 día y {h} h": "1 dan i {h} h",
   "{d} días y {h} h": "{d} dana i {h} h",
     "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Ovde je sve ostalo, u grupama i sa jednom linijom koja objašnjava svaki alat: evidencija, dokumenti, kazne, visine, kalkulatori… Koristi pretragu ako ga ne vidiš.",
-  "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "U «Odmori», «Upisano» > «Sačuvaj kopiju (PDF)». U «Podsticaji», «Sedmica» i «Mesec» imaju dugme za preuzimanje PDF-a; u «Sedmica» možeš izabrati «Vrsta PDF-a»: «Sa detaljima» ili «Rezime nedelje». Služi da ga pokažeš ili da vratiš svoje podatke na drugom telefonu.",
+  "En Descansos, abajo, «Días pasados y copia» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "U «Odmori», dole, «Prošli dani i kopija» > «Sačuvaj kopiju (PDF)». U «Podsticaji», «Sedmica» i «Mesec» imaju dugme za preuzimanje PDF-a; u «Sedmica» možeš izabrati «Vrsta PDF-a»: «Sa detaljima» ili «Rezime nedelje». Služi da ga pokažeš ili da vratiš svoje podatke na drugom telefonu.",
 };
   const PAT = [
     [/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Sledeći korak: pogledaj gde da staneš pre $1"],

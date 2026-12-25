@@ -13,7 +13,10 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("dialog", d => d.accept());
     await p.goto(BASE + "index.html#descansos"); await p.waitForTimeout(4500);
     const cap = async (n) => { if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: `${OUT}/${n}-${tema}.png` }); } };
-    await p.locator("#desc-empieza").click(); await p.waitForTimeout(1000); await cap("1-mis-descansos"); if (await p.locator("#desc-res-x").count()) await p.locator("#desc-res-x").click(); await p.waitForTimeout(400); // el aviso de resultado de Mis descansos se cierra como lo haría el conductor
+    // v476: en Descansos ya no hay «Inicio de jornada»; una jornada abierta sin actividad (guardada de antes) se sigue entendiendo igual
+    ok(!(await p.locator("#desc-empieza").count()), `${tema}: en Descansos no hay «Inicio de jornada»`);
+    await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("ccoo-descansos") || "{}"); localStorage.setItem("ccoo-descansos", JSON.stringify({ lista: [], jornadas: [], ...g, hoy: { ini: Date.now() - 60000, doble: false, partido: false, ferry: false } })); });
+    await p.reload(); await p.waitForTimeout(4000); await cap("1-mis-descansos");
     const antesLog = await p.evaluate(() => localStorage.getItem("ccoo-registro"));
     await p.evaluate(() => { location.hash = "registro"; }); await p.waitForTimeout(1200);
     ok(/Elige qué haces/.test(await p.locator("#rg-que").innerText()) && /ya está en marcha desde las/.test(await p.locator("#rg-desde").innerText()), `${tema}: el Registro dice «Elige qué haces» y desde qué hora está la jornada`);

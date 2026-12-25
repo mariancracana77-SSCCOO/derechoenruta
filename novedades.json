@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 476,
+   "fecha": "2026-12-25",
+   "titulo": "Descansos por temas",
+   "cambios": [
+    {
+     "que": "Descansos está ordenado por temas: Diario, Semanal y Compensaciones, y por semanas. Arriba ves cómo vas hoy y esta semana.",
+     "ver": "Registro > Descansos"
+    },
+    {
+     "que": "Botón grande «Apuntar descanso». Y si tocas un descanso ya apuntado, puedes cambiar las horas o quitarlo.",
+     "ver": "Registro > Descansos"
+    },
+    {
+     "que": "La jornada se empieza solo en Actividades. Lo que apuntas en un sitio sale en el otro: es el mismo apunte.",
+     "ver": "Registro"
+    }
+   ]
+  },
+  {
    "v": 475,
    "fecha": "2026-12-25",
    "titulo": "Vacaciones conectadas",
