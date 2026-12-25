@@ -18,7 +18,7 @@ const ES = /[ñ¿¡]|\b(los|las|del|con|tus|una|sin|hay|está|puede|hoy|aquí|m�
     await p.goto(BASE + "index.html"); await p.waitForTimeout(6500);
     const textos = async () => p.evaluate(() => { const o = []; const w = document.createTreeWalker(document.querySelector(".vista.activa, .vista:not([hidden])") || document.body, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue.replace(/\s+/g, " ").trim(); const e = n.parentElement; if (t && e && e.offsetParent !== null && !["SCRIPT", "STYLE", "OPTION"].includes(e.tagName) && getComputedStyle(e).visibility !== "hidden") o.push(t); } return o; });
     const nav = (await p.locator("#ar-nav").innerText()).replace(/\s+/g, " ");
-    ok(/Početna/.test(nav) && /Evidencija/.test(nav) && /Podsticaji/.test(nav) && /Parking/.test(nav) && /Više/.test(nav), `${tema}: la barra de abajo sale en serbio (${nav})`);
+    ok(/Početna/.test(nav) && /Rečenice/.test(nav) && /Podsticaji/.test(nav) && /Parking/.test(nav) && /Više/.test(nav), `${tema}: la barra de abajo sale en serbio (${nav})`);
     for (const [hash, nombre, cap] of [["inicio", "Inicio", "1-home"], ["registro", "Registro", "2-log"], ["descansos", "Mis descansos", "3-rest"], ["ganancias", "Mis incentivos", "4-bonuses"], ["aparcar", "Aparcar", "5-parking"], ["mas", "Más", "6-more"], ["foro", "Foro", "7-forum"], ["guia", "Guía", "8-guide"], ["micalendario", "Mi calendario", "9-calendar"]]) {
       await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(1800);
       if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: `${OUT}/${cap}-sr-${tema}.png` }); }

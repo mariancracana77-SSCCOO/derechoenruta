@@ -69,9 +69,6 @@
     guia.innerHTML = guiaPasosHTML(pasos, { ir: T("Ir"), irA: (t) => T("Ir a: {t}", { t }) });
     guia.querySelectorAll("[data-guia-ir]").forEach(b => b.onclick = () => { const d = pasos[+b.dataset.guiaIr][2]; if (d.tab) { DATOS.tab = d.tab; guarda(); pinta(); } irAGuia(d.sel); });
     v.setAttribute("dir", idi === "ar" ? "rtl" : "ltr"); v.setAttribute("lang", idi || "es");
-    const sel = $("gan-idioma");
-    if (!sel.options.length) sel.innerHTML = `<option value="">Español</option>` + Object.entries(IDIOMAS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
-    sel.value = idi;
   }
   // La caché depende también de los nombres de la tabla: si el panel los cambia, se vuelve a traducir
   // v247 (lo eligió Lorena): traducciones fijas que mandan sobre la automática. «Plaça» es la plaza de aparcamiento
@@ -1337,7 +1334,6 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
       MOVIL.al();
       DATOS = { ...DEF(), tab: "dia" }; guarda(); pinta(); msg(T("Borrado."));
     };
-    $("gan-idioma").onchange = () => ponMiIdioma($("gan-idioma").value);
     addEventListener("mi-idioma", async () => { await cargaIdioma(); pintaFijos(); pinta(); });
     // Al entrar, el día de hoy (salvo que se esté mirando otro en esta visita)
     const alEntrar = () => { if (location.hash === "#ganancias") { DATOS.dia = hoy(); DATOS.semana = ""; DATOS.mes = ""; if (["dia", "semana", "mes", "km"].includes(DATOS.inicio)) DATOS.tab = DATOS.inicio; pinta(); } };

@@ -666,14 +666,14 @@
     const u = st.log[st.log.length - 1];
     if (!K[k] || (u && u.k === k)) return;
     pideK = k; pidePara = false; reloj(); botones();
-    const si = $("rg-pide-si"); if (si) { si.scrollIntoView({ block: "nearest" }); si.focus(); }
+    const si = $("rg-pide-si"); if (si) si.focus({ preventScroll: true }); // la pantalla no se mueve (accion.js, QUIETOS)
   };
   $("rg-botones").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pregunta(b.dataset.k); });
   $("rg-rapido").addEventListener("click", (e) => {
     const b = e.target.closest("[data-k]"); if (b && !b.classList.contains("on")) pregunta(b.dataset.k); });
   $("rg-pide-k").addEventListener("click", (e) => {
-    if (e.target.closest("#rg-pide-si") && pideK) { const k = pideK; pideK = null; empieza(k); $("rg-ahora").scrollIntoView({ block: "nearest" }); const d = $("rg-deshacer"); if (d && !d.hidden) d.focus(); }
-    else if (e.target.closest("#rg-pide-no")) { const k = pideK; pideK = null; botones(); const b = document.querySelector(`#rg-botones [data-k="${k}"], #rg-rapido [data-k="${k}"]`); if (b) b.focus(); }
+    if (e.target.closest("#rg-pide-si") && pideK) { const k = pideK; pideK = null; empieza(k); const d = $("rg-deshacer"); if (d && !d.hidden) d.focus({ preventScroll: true }); }
+    else if (e.target.closest("#rg-pide-no")) { const k = pideK; pideK = null; botones(); const b = document.querySelector(`#rg-botones [data-k="${k}"], #rg-rapido [data-k="${k}"]`); if (b) b.focus({ preventScroll: true }); }
   });
   $("rg-lista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-borra]"), si = e.target.closest("[data-si-borra]");
@@ -734,9 +734,9 @@
     else if (e.target.closest("[data-ver-mas]")) { verLista += 40; lista(); }
   });
   // v275: «Parar» con una pregunta corta en la página; queda «Deshacer» a la vista
-  $("rg-parar").addEventListener("click", () => { pidePara = true; reloj(); $("rg-parar-si").focus(); });
-  $("rg-parar-no").addEventListener("click", () => { pidePara = false; reloj(); $("rg-parar").focus(); });
-  $("rg-parar-si").addEventListener("click", () => { pidePara = false; empieza("x"); $("rg-ahora").scrollIntoView({ block: "nearest" }); const d = $("rg-parar-deshacer"); if (!d.hidden) d.focus(); });
+  $("rg-parar").addEventListener("click", () => { pidePara = true; reloj(); $("rg-parar-si").focus({ preventScroll: true }); });
+  $("rg-parar-no").addEventListener("click", () => { pidePara = false; reloj(); $("rg-parar").focus({ preventScroll: true }); });
+  $("rg-parar-si").addEventListener("click", () => { pidePara = false; empieza("x"); const d = $("rg-parar-deshacer"); if (!d.hidden) d.focus({ preventScroll: true }); });
   $("rg-parar-deshacer").addEventListener("click", () => $("rg-deshacer").click());
   $("rg-deshacer").addEventListener("click", () => {
     if (!st.deshacer) return;
@@ -760,9 +760,9 @@
   const aLocalRg = (t) => { const d = new Date(t); return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) + "T" + dos(d.getHours()) + ":" + dos(d.getMinutes()); };
   $("rg-mano-abre").addEventListener("click", () => {
     const f = $("rg-mano"), now = Date.now(); f.hidden = !f.hidden; $("rg-mano-msg").textContent = "";
-    if (!f.hidden) { $("rg-mano-ab").checked = false; rgMuestraAb(); $("rg-mano-a").value = aLocalRg(now - H); $("rg-mano-b").value = aLocalRg(now); $("rg-mano-a").max = $("rg-mano-b").max = aLocalRg(now); $("rg-mano-k").focus(); }
+    if (!f.hidden) { $("rg-mano-ab").checked = false; rgMuestraAb(); $("rg-mano-a").value = aLocalRg(now - H); $("rg-mano-b").value = aLocalRg(now); $("rg-mano-a").max = $("rg-mano-b").max = aLocalRg(now); $("rg-mano-k").focus({ preventScroll: true }); }
   });
-  $("rg-mano-no").addEventListener("click", () => { $("rg-mano").hidden = true; $("rg-mano-abre").focus(); });
+  $("rg-mano-no").addEventListener("click", () => { $("rg-mano").hidden = true; $("rg-mano-abre").focus({ preventScroll: true }); });
   // 12/12/2026 (el padre, vía Lorena: «poder apuntar un descanso que empezó ayer y dejarlo abierto hasta que lo termine»; Lorena: «sí a los descansos abiertos»):
   // en un Descanso se puede marcar «Sigue en marcha: no pongo el fin». Se apunta solo el inicio (día y hora) y el descanso queda en marcha hasta que se pulse otra
   // actividad. Solo si no hay nada apuntado después de esa hora (no se pisa nada). El tope de 24 h para lo demás sigue igual.

@@ -1212,7 +1212,6 @@ body.publica.con-aviso-priv { padding-bottom: calc(84px + var(--alto-aviso, 90px
 .rot-led::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, transparent 1.25px, rgba(0, 0, 0, .7) 1.6px) 0 0 / 3px 3px; }
 @keyframes led-pasa { to { transform: translateX(-50%); } }
 
-
 /* Cambio de colores: el nuevo se extiende en círculo desde el botón */
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: tema-circulo .6s cubic-bezier(.4, 0, .2, 1); }
@@ -1519,14 +1518,13 @@ html:is([data-letra="grande"], [data-letra="muy-grande"]) .subpestanas a { font-
 /* v58: idioma de «Mis descansos» y de los avisos al móvil */
 .desc-fila.desc-ta > .desc-cab { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .desc-cab .titulo-vista { margin-bottom: 0; }
-.desc-idioma, .idioma-avisos { display: inline-flex; align-items: center; gap: 6px; }
-.desc-idioma select, .idioma-avisos select { min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; max-width: 100%; }
-.desc-idioma .icono, .idioma-avisos .icono { color: var(--rojo-ic); }
+.idioma-avisos { display: inline-flex; align-items: center; gap: 6px; }
+.idioma-avisos select { min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; max-width: 100%; }
+.idioma-avisos .icono { color: var(--rojo-ic); }
 .idioma-avisos { flex-wrap: wrap; margin: 6px 0 4px; font-weight: 600; }
 #desc-idioma-msg:empty { display: none; }
 .desc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 6px 0 10px; padding: 10px 14px; border-radius: 10px; background: var(--rojo); color: #fff; font-weight: 700; }
 .desc-total b { font-family: var(--cond); font-size: 1.5rem; }
-.desc-idioma { font-weight: 600; font-size: .9rem; color: var(--suave); }
 /* v60: Mis descansos con jornada, conducción, pausas y personalizar */
 .desc-hoy { padding: 16px; display: grid; gap: 12px; margin-bottom: 16px; }
 .desc-hoy .tit-seccion, #desc-conduccion .tit-seccion { margin: 0; }
@@ -1618,7 +1616,7 @@ button.desc-mini.fila-aviso { width: auto; border: 0; font: inherit; color: inhe
 .desc-panel > .panel { margin-bottom: 12px; }
 .desc-estado .desc-mas { padding-top: 10px; }
 @media (min-width: 900px) { .desc-panel[data-panel="hoy"] { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } .desc-panel[data-panel="hoy"] > .panel { margin: 0; } }
-@media (max-width: 420px) { .desc-idioma > span { display: none; } }
+
 .desc-form > .ayuda:first-child { margin-top: 0; }
 /* v63: «¿Dónde está…?» en Dudas */
 .donde { padding: 0; margin-bottom: 14px; overflow: hidden; }
@@ -1634,7 +1632,7 @@ button.desc-mini.fila-aviso { width: auto; border: 0; font: inherit; color: inhe
 .donde li > a:hover { background: var(--fondo); }
 #buzon { scroll-margin-top: 150px; }
 .adjunto b { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } /* v63: el nombre del archivo se ve (antes se cortaba en una línea) */
-.desc-idioma > span { white-space: nowrap; } .desc-hoy .check { margin: 0; }
+ .desc-hoy .check { margin: 0; }
 
 /* Banda «Hay una versión nueva · Actualizar» (config.js) */
 .banda-version { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1200;
@@ -2821,8 +2819,6 @@ body.solo-restr #apc-prohib-todas { margin-top: 20px; }
 /* v170: idioma de la ficha de normas por país */
 .apc-normas-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .apc-normas-cab .tit-seccion { margin: 0; }
-.apc-normas-idioma { display: inline-flex; align-items: center; gap: 6px; color: var(--azul); }
-.apc-normas-idioma select { min-height: 44px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 600; }
 #apc-normas-trad:empty { display: none; }
 .apc-prohib-todas[dir="rtl"] .apc-norma, .apc-prohib-todas[dir="rtl"] .apc-prohib-una { border-left-width: 1px; border-right: 4px solid var(--azul); }
 .apc-prohib-todas[dir="rtl"] .apc-prohib-una.ahora { border-right-color: var(--peligro, #c62828); }
@@ -2916,8 +2912,7 @@ input.zc-busca { width: 100%; margin: 0 0 4px; }
 .zc-vacio { color: var(--suave); text-align: center; padding: 24px 0; }
 
 /* v177 (petición n.º 45 del padre): idioma de las herramientas nuevas de Zona Conductores (zona-idioma.js), como en Mis descansos */
-.zc-idioma { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 12px; }
-.zc-idioma .msg { margin: 0; }
+.zc-idioma .msg { margin: 0 0 12px; }
 .zc-idioma .msg:empty { display: none; }
 
 /* v178 (petición n.º 46 del padre): Simulador de carga (carga.js), en el azul de Zona Conductores */
@@ -3257,9 +3252,7 @@ label.cg-huecos { margin: 0 0 12px; }
 .mue-ficha.mue-resalta:focus { outline: 4px solid var(--cond-azul-ic); }
 
 /* v190: idiomas en Zona Conductores (orden de Lorena): botón «Español» para volver y el nombre del selector siempre visible */
-.vuelve-es { min-height: 40px; padding: 6px 14px; border-radius: 10px; border: 1.5px solid var(--rojo-ic); background: var(--tarjeta); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; }
-.vuelve-es[hidden] { display: none; }
-@media (max-width: 420px) { .zc-idioma .desc-idioma > span, .apc-guia-idioma > span { display: inline; } }
+
 .mue-no-traduce[hidden] { display: none; }
 
 /* v191 (petición n.º 59 del padre): «Mis incentivos» con fondo de billete de 100 euros, en la tarjeta de Zona Conductores
@@ -3630,8 +3623,6 @@ label.cg-huecos { margin: 0 0 12px; }
 .modal.mudanza h3 { margin: 18px 0 8px; font-size: 1.1rem; }
 .modal.mudanza .mud-paso > h3:first-child { margin-top: 0; }
 .modal.mudanza h3:focus { outline: none; }
-.mud-idioma { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: .9rem; color: var(--suave); }
-.mud-idioma select { min-height: 44px; max-width: 100%; font: inherit; color: var(--tinta); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 8px; padding: 0 8px; }
 .mud-intro { margin: 0; line-height: 1.5; }
 .mud-pasos { margin: 0; padding-inline-start: 22px; line-height: 1.5; }
 .mud-pasos li { margin: 0 0 6px; }

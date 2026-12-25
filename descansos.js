@@ -108,9 +108,6 @@
       if (b) b.textContent = T("Leer el aviso completo");
     }
     v.setAttribute("dir", idi === "ar" ? "rtl" : "ltr"); v.setAttribute("lang", idi || "es");
-    const sel = $("desc-idioma");
-    if (!sel.options.length) sel.innerHTML = `<option value="">Español</option>` + Object.entries(IDIOMAS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
-    sel.value = idi;
   }
   async function cargaIdioma() {
     const idi = miIdioma(), m = $("desc-idioma-msg");
@@ -1392,7 +1389,6 @@
     $("desc-resumen").addEventListener("click", (e) => { const b = e.target.closest("[data-res]"); if (!b) return; SEC = b.dataset.res; ED = null; DATOS.tab = "hoy"; guarda(); pinta(); $("desc-tabs").scrollIntoView({ block: "start", behavior: "smooth" }); });
     $("desc-temas").addEventListener("click", tocaTema);
     document.querySelectorAll("#v-descansos [data-apunte]").forEach(b => b.onclick = () => { DATOS.apunte = b.dataset.apunte; guarda(); pinta(); });
-    $("desc-idioma").onchange = async () => { ponMiIdioma($("desc-idioma").value); };
     addEventListener("mi-idioma", async () => { await cargaIdioma(); pintaFijos(); pinta(); });
     pintaFijos(); pinta();
     addEventListener("load", () => { if (DATOS.hoy && !editando()) pinta(); }); // el Registro ya está cargado: si allí consta el descanso, aquí se cierra la jornada con su aviso
