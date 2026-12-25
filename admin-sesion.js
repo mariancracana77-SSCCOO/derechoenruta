@@ -318,19 +318,14 @@ async function pintaResumen() {
     <div id="aviso-propuestas"></div>
     <div id="recordatorio-copia"></div>
     <div id="banda-instalar"></div>
-    <div class="resumen-rejilla">
-      <div><h2 class="titulo-bloque">Próximos 14 días <a href="#" id="ir-cal">Ver calendario</a></h2><div class="panel proximos" id="proximos"><p class="fecha-txt">Cargando…</p></div></div>
-      <div><h2 class="titulo-bloque">Avisos programados</h2><div class="panel proximos" id="programados"><p class="fecha-txt">Cargando…</p></div></div>
-    </div>
-    <h2 class="titulo-bloque">Lo último que has publicado</h2>
-    <div class="lista-adm" id="ultimos"><p class="fecha-txt">Cargando…</p></div>
+    ${/* v464 (Lorena: «a mi padre en su panel de admin le entran cosas de sindicato»): fuera «Próximos 14 días», «Avisos programados»
+       y «Lo último que has publicado» (son del sindicato y ya salen en su panel). Más abajo, fuera también «Lo más leído». */""}
     <details class="plegable-est" id="det-est">
       <summary><h2 class="titulo-bloque">Visitas y estadísticas</h2><span class="fecha-txt">Toca para ver</span></summary>
     <h2 class="titulo-bloque">Visitas a la web</h2>
     <div class="panel visitas" id="visitas"><p class="fecha-txt">Cargando…</p></div>
     <h2 class="titulo-bloque">Estadísticas</h2>
     <div class="estadisticas">
-      <section class="panel graf"><h3>Lo más leído</h3><p class="fecha-txt">Veces que se ha abierto cada cosa en la web. Anónimo: no se sabe quién.</p><div id="est-leido"><p class="fecha-txt">Cargando…</p></div></section>
       <section class="panel graf"><h3>Móviles con avisos activados</h3><p class="fecha-txt">Por semana.</p><div id="est-suscritos"><p class="fecha-txt">Cargando…</p></div></section>
       ${/* v451 (el padre, por Lorena: «este tipo de cosas de CCOO quítalo»): fuera «Secciones más visitadas» (Inicio, Avisos, Fechas, Actas, Convenio…)
          y los contadores de lo del sindicato (avisos, calendario, convenios, actas, documentos, preguntas, plantillas, delegados, encuestas). Eso va en la web del sindicato. */""}
@@ -380,20 +375,19 @@ async function pintaResumen() {
   CUENTAS_HTML = Object.entries(SECCIONES).filter(([, s]) => !s.oculta).map(([k, s]) => `<span class="etq">${(datos[k] || []).length} ${esc(s.nombre.toLowerCase())}</span>`).join("");
   const todos = Object.entries(SECCIONES).filter(([, s]) => !s.oculta).flatMap(([k, s]) => (datos[k] || []).map(x => ({ k, x, f: s.fechas(x)[1] || s.fechas(x)[0] })))
     .sort((a, b) => new Date(b.f) - new Date(a.f)).slice(0, 6);
-  $("ultimos").innerHTML = todos.length ? todos.map(({ k, x }) => itemHTML(k, x, true)).join("") : `<div class="panel vacio">${icono("avisos")}Todavía no has publicado nada.</div>`;
-  enlazarItems($("ultimos"));
-  resaltaGuardado($("ultimos"));
+  if ($("ultimos")) $("ultimos").innerHTML = todos.length ? todos.map(({ k, x }) => itemHTML(k, x, true)).join("") : `<div class="panel vacio">${icono("avisos")}Todavía no has publicado nada.</div>`;
+  if ($("ultimos")) { enlazarItems($("ultimos")); resaltaGuardado($("ultimos")); }
   if ($("cuentas")) $("cuentas").innerHTML = CUENTAS_HTML; // v451: ya no se pinta en Derecho en Ruta (el hueco #cuentas no está)
   // Próximos días y programados
-  $("ir-cal").onclick = (e) => { e.preventDefault(); VISTA_CAL.modo = "mes"; abrir("calendario"); };
+  if ($("ir-cal")) $("ir-cal").onclick = (e) => { e.preventDefault(); VISTA_CAL.modo = "mes"; abrir("calendario"); };
   const hoy = hoyISO(), lim = isoLocal(new Date(Date.now() + 14 * 86400000));
   const prox = (datos.calendario || []).filter(e => e.fecha >= hoy && e.fecha <= lim).sort((a, b) => a.fecha.localeCompare(b.fecha) || String(a.hora || "").localeCompare(String(b.hora || "")));
   const fila = (k, x, cartelHTML, t, sub) => `<button class="fila-prox" data-k="${k}" data-id="${x.id}">${cartelHTML}<span class="txt"><b>${esc(t)}</b><small>${esc(sub)}</small></span>${icono("der", "p")}</button>`;
-  $("proximos").innerHTML = prox.length ? prox.map(e => fila("calendario", e, cartel(e.fecha, e.tipo, "evento"), e.titulo,
+  if ($("proximos")) $("proximos").innerHTML = prox.length ? prox.map(e => fila("calendario", e, cartel(e.fecha, e.tipo, "evento"), e.titulo,
       [mayus(fechaDia(e.fecha).toLocaleDateString("es-ES", { weekday: "long" })), e.hora, e.lugar].filter(Boolean).join(" · "))).join("")
     : `<p class="fecha-txt" style="margin:0">Nada en las próximas dos semanas. <a href="#" id="anadir-prox">Añadir una fecha</a></p>`;
   const prog = (datos.avisos || []).filter(a => a.publicar_en && new Date(a.publicar_en) > new Date()).sort((a, b) => new Date(a.publicar_en) - new Date(b.publicar_en));
-  $("programados").innerHTML = prog.length ? prog.map(a => fila("avisos", a, cartel(partesFecha(a.publicar_en).iso, "", "aviso").replace('class="cartel c-gris"', 'class="cartel c-ambar"'), a.titulo,
+  if ($("programados")) $("programados").innerHTML = prog.length ? prog.map(a => fila("avisos", a, cartel(partesFecha(a.publicar_en).iso, "", "aviso").replace('class="cartel c-gris"', 'class="cartel c-ambar"'), a.titulo,
       "Se publica " + new Date(a.publicar_en).toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))).join("")
     : `<p class="fecha-txt" style="margin:0">No hay avisos programados. Al crear un aviso puedes elegir día y hora para que se publique solo.</p>`;
   document.querySelectorAll(".fila-prox").forEach(b => b.onclick = () => abrirEditor(b.dataset.k, datos[b.dataset.k].find(x => x.id == b.dataset.id)));

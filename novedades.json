@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 464,
+   "fecha": "2026-12-25",
+   "titulo": "Panel sin las cosas del sindicato",
+   "cambios": [
+    {
+     "que": "En el inicio de tu panel de Derecho en Ruta ya no salen «Próximos 14 días», «Avisos programados», «Lo último que has publicado» ni «Lo más leído»: son del sindicato y los tienes en el panel del sindicato.",
+     "ver": "Panel > Inicio"
+    }
+   ]
+  },
+  {
    "v": 463,
    "fecha": "2026-12-25",
    "titulo": "Enseñar y señalar",

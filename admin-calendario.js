@@ -134,7 +134,7 @@ async function pintaEstadisticas() {
     sb.from("visitas_seccion").select("*").gte("dia", hace30),
     sb.from("suscritos_semana").select("*").order("semana", { ascending: false }).limit(12),
   ]);
-  if (!$("est-leido")) return;
+  if (!$("est-suscritos")) return; // v464: «Lo más leído» (#est-leido) ya no sale en el panel de Derecho en Ruta
   // Lo más leído: título de cada cosa según su tabla
   const titulos = {}, TIPO = { comunicados: "Aviso", actas: "Acta", documentos: "Documento" };
   (datos.avisos || []).forEach(x => titulos["comunicados:" + x.id] = [x.titulo, "Aviso"]);
@@ -144,7 +144,7 @@ async function pintaEstadisticas() {
   LECTURAS = Object.fromEntries((lec.data || []).map(r => [r.tabla + ":" + r.item_id, r.total]));
   const leidas = (lec.data || []).map(r => ({ k: r.tabla + ":" + r.item_id, n: r.total })).filter(r => titulos[r.k]).slice(0, 8)
     .map(r => ({ et: titulos[r.k][0] || "Sin título", sub: titulos[r.k][1] || TIPO[r.k.split(":")[0]], n: r.n }));
-  $("est-leido").innerHTML = leidas.length ? barrasH(leidas, "veces") + tablaDatos(["Qué", "Tipo", "Veces"], leidas.map(f => [f.et, f.sub, f.n]))
+  if ($("est-leido")) $("est-leido").innerHTML = leidas.length ? barrasH(leidas, "veces") + tablaDatos(["Qué", "Tipo", "Veces"], leidas.map(f => [f.et, f.sub, f.n]))
     : `<p class="vacio-graf">Todavía no hay lecturas. Se cuentan desde esta versión de la web.</p>`;
   // Móviles con avisos por semana (columnas)
   const semanas = (sem.data || []).slice().reverse();

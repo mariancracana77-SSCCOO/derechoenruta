@@ -1,3 +1,4 @@
+// v464: además fuera «Próximos 14 días», «Avisos programados», «Lo último que has publicado» y «Lo más leído».
 // v451 (el padre, por Lorena: «este tipo de cosas de CCOO quítalo»): en el Inicio del panel de Derecho en Ruta, dentro de «Visitas y
 // estadísticas», ya no salen «Secciones más visitadas» ni los contadores de lo del sindicato (avisos, actas, convenios…). Lo demás sigue.
 //   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/panel-sin-sindicato.cjs [carpeta capturas]
@@ -16,7 +17,11 @@ let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m);
     ok(r.abierto, n + ": «Visitas y estadísticas» abierto");
     ok(!r.sec && !/Secciones más visitadas/.test(r.txt), n + ": ya no sale «Secciones más visitadas»");
     ok(!r.cuentas && !/\d+ (avisos|actas|convenios|delegados|plantillas|encuestas)\b/.test(r.txt), n + ": ya no salen los contadores del sindicato");
-    ok(r.visitas && r.leido && r.suscritos, n + ": siguen las visitas a la web, «Lo más leído» y «Móviles con avisos»");
+    ok(r.visitas && r.suscritos, n + ": siguen las visitas a la web y «Móviles con avisos»");
+    // v464 (Lorena: «a mi padre en su panel le entran cosas de sindicato»): fuera también estas cuatro
+    const z = await p.evaluate(() => ({ t: document.querySelector("#zona")?.innerText || "", ids: ["proximos", "programados", "ultimos", "est-leido"].filter(i => document.getElementById(i)) }));
+    ok(!z.ids.length && !/Próximos 14 días|Avisos programados|Lo último que has publicado|Lo más leído/.test(z.t), n + ": fuera «Próximos 14 días», «Avisos programados», «Lo último que has publicado» y «Lo más leído» " + z.ids.join(","));
+    ok(/Pedir un cambio a Claude/.test(z.t) && /Precios de incentivos/.test(z.t), n + ": sigue lo de Derecho en Ruta (Pedir a Claude, botones)");
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": sin scroll lateral");
     ok(!errs.length, n + ": sin errores " + errs.join("|"));
     if (OUT) { await p.locator("#det-est").scrollIntoViewIfNeeded(); await p.screenshot({ path: `${OUT}/panel-${n}.png`, fullPage: false }); await p.locator("#det-est").screenshot({ path: `${OUT}/panel-est-${n}.png` }); }
