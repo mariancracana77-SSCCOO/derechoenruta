@@ -119,17 +119,16 @@ const { chromium } = require('playwright');
   const p3 = await c3.newPage(); p3.on('pageerror', e => errs.push('idioma: ' + e.message));
   await p3.goto((process.env.BASE || 'http://localhost:8765/') + '#muelles'); await p3.waitForTimeout(1500);
   try { await p3.locator('#bienvenida').click({ timeout: 1500 }); } catch {}
-  const sel = p3.locator('#v-muelles .zc-idioma select');
-  ok(await sel.inputValue() === '' && await p3.locator('#v-muelles .vuelve-es').isHidden() && await p3.locator('#mue-no-traduce').isHidden(), 'móvil en rumano: la herramienta sale en español');
-  ok((await sel.locator('option').allTextContents()).includes('Română'), 'cada idioma con su nombre en su idioma');
-  await sel.selectOption('ro'); await p3.waitForTimeout(600);
-  ok(await p3.evaluate(() => localStorage.getItem('ccoo-mi-idioma')) === 'ro' && await p3.locator('#v-muelles .vuelve-es').isVisible() && await p3.locator('#mue-no-traduce').isVisible(), 'rumano: se recuerda, sale «Español» y el aviso de que la libreta no se traduce');
-  await p3.evaluate(() => ponMiIdioma("ar")); await p3.waitForTimeout(600);
-  ok(await p3.getAttribute('#v-muelles', 'dir') === 'rtl', 'árabe de derecha a izquierda');
-  await p3.click('#v-muelles .vuelve-es'); await p3.waitForTimeout(600);
-  ok(await p3.evaluate(() => localStorage.getItem('ccoo-mi-idioma')) === null && await sel.inputValue() === '' && await p3.locator('#v-muelles .vuelve-es').isHidden() && await p3.getAttribute('#v-muelles', 'dir') !== 'rtl', '«Español» vuelve al español y lo recuerda');
-  await p3.goto((process.env.BASE || 'http://localhost:8765/') + '#descansos'); await p3.waitForTimeout(800);
-  ok(await p3.locator('#v-descansos .vuelve-es').count() === 1, '«Español» también en Mis descansos');
+  // v479 (Lorena: «quita los repetidos»): ya no hay selector dentro de cada herramienta; el idioma se cambia arriba
+  const verP3 = () => p3.evaluate(() => ({ g: localStorage.getItem('ccoo-mi-idioma'), dir: document.querySelector('#v-muelles').dir, no: document.querySelector('#mue-no-traduce').offsetParent !== null, sels: document.querySelectorAll('.zc-idioma select, .vuelve-es').length }));
+  let v3 = await verP3();
+  ok(!v3.g && !v3.no && v3.sels === 0, 'móvil en rumano: la herramienta sale en español y sin selector repetido');
+  await p3.evaluate(() => ponMiIdioma('ro')); await p3.waitForTimeout(600); v3 = await verP3();
+  ok(v3.g === 'ro' && v3.no, 'rumano: se recuerda y sale el aviso de que la libreta no se traduce');
+  await p3.evaluate(() => ponMiIdioma('ar')); await p3.waitForTimeout(600); v3 = await verP3();
+  ok(v3.dir === 'rtl', 'árabe de derecha a izquierda');
+  await p3.evaluate(() => ponMiIdioma('')); await p3.waitForTimeout(600); v3 = await verP3();
+  ok(!v3.g && !v3.no && v3.dir !== 'rtl', 'volver al español lo deja como estaba');
   await c3.close();
   // v195 (petición n.º 63): foto de cada cliente, guardada solo en el móvil (IndexedDB), sin tocar «ccoo-muelles»
   const LIB = { v: 1, fichas: [{ id: 'mfa01', nombre: 'Uno', truco: 't1', nivel: 'dificil' }, { id: 'mfa02', nombre: 'Dos', truco: 't2', nivel: 'facil' }] };
