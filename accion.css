@@ -3626,3 +3626,9 @@ body.ar .ar-bb-idi { flex: none; } body.ar .ar-bb-idi .icono { width: 20px; heig
   body.ar .ar-barra { padding-left: 8px; padding-right: 8px; } body.ar .ar-bb[data-ar-arreglar] { display: none; } body.ar .ar-bb-t { letter-spacing: -.02em; }
   html.con-cab-app body.ar .ar-bb { min-width: 43px; width: 43px; padding: 4px 0; } html.con-cab-app body.ar .ar-barra-d .btn-tab.cab-app { min-width: 50px; max-width: 58px; font-size: .625rem; }
 }
+/* v473: en alemán y serbio las palabras son más largas: en el móvil «Arreglar» se queda solo en Más y «Me he perdido» no se corta */
+body.ar .ar-perdido, html.con-cab-app body.ar .ar-perdido { min-width: min-content; }
+@media (max-width: 479px) { html:is([lang="de"], [lang="sr"]) body.ar .ar-bb[data-ar-arreglar] { display: none; } }
+@media (max-width: 479px) { html:is([lang="de"], [lang="sr"]) body.ar .ar-barra .ar-bb { width: max-content; min-width: 44px; padding-inline: 4px; } }
+@media (max-width: 379px) { html.con-cab-app:is([lang="de"], [lang="sr"]) body.ar #ar-avisos .ar-bb-t { display: none; } } /* con «Instalar» y pantalla pequeña: solo la campana (lleva su nombre en aria-label) */
+@media (max-width: 349px) { html:is([lang="de"], [lang="sr"]) body.ar .ar-barra .ar-bb { min-width: 43px; padding-inline: 0; } html:is([lang="de"], [lang="sr"]) body.ar .ar-barra { padding-left: 4px; padding-right: 4px; } }
