@@ -96,7 +96,7 @@
     }
   });
   $("en-oir").addEventListener("click", escucha);
-  $("en-otra").addEventListener("click", () => { const k = n; n = null; if (VOZ) speechSynthesis.cancel(); pintaFrase(); const b = $("en-lista").querySelector(`[data-en-n="${k}"]`) || $("en-q"); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); });
+  $("en-otra").addEventListener("click", () => { const k = n; n = null; if (VOZ) speechSynthesis.cancel(); pintaFrase(); const b = $("en-lista").querySelector(`[data-en-n="${k}"]`) || $("en-lista").querySelector("button"); if (!b) return; b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); });
   $("en-q").addEventListener("input", lista);
   $("en-q-x").addEventListener("click", () => { $("en-q").value = ""; lista(); $("en-q").focus(); });
   $("en-buscador").addEventListener("submit", (e) => { e.preventDefault(); $("en-q").blur(); });

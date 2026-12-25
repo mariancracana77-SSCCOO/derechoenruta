@@ -165,6 +165,7 @@
   "El mapa de tu ruta, en tres tamaños": "O mapa da tua rota, em três tamanhos",
   "En el Registro de actividades, el mapa sale a media pantalla. El botón de las esquinas lo pone en pantalla completa, y el de las flechas lo hace pequeño: así puedes ir a otra parte de la app con el mapa en una esquina y la ruta sigue apuntándose. Si sales de la app o apagas la pantalla, deja de apuntar la ruta hasta que vuelvas.": "No Registo de atividades, o mapa aparece a meio ecrã. O botão dos cantos põe-no em ecrã inteiro e o das setas torna-o pequeno: assim podes ir a outra parte da app com o mapa num canto e a rota continua a ser registada. Se saíres da app ou apagares o ecrã, deixa de registar a rota até voltares.",
   "Pantalla completa": "Ecrã inteiro",
+  "Salir de la pantalla completa": "Sair do ecrã inteiro",
   "Mis clientes de hoy": "Os meus clientes de hoje",
   "En «Más» > «En ruta» > «Mis clientes de hoy» haces la lista de los clientes del día: a mano, desde tu cuaderno «Clientes» o con una foto de la hoja de reparto: haces un recuadro en cada cliente y los repasas de uno en uno. De cada uno: ver en el mapa, buscar el horario y llamar. La foto no sale del móvil.": "Em «Mais» > «Na estrada» > «Os meus clientes de hoje» fazes a lista dos clientes do dia: à mão, a partir do teu caderno «Clientes» ou com uma foto da folha de entregas: fazes um retângulo em cada cliente e revês um a um. De cada um: ver no mapa, procurar o horário e ligar. A foto não sai do telemóvel.",
   "Hacer foto": "Tirar foto",

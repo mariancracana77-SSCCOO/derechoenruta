@@ -165,6 +165,7 @@
   "El mapa de tu ruta, en tres tamaños": "Mapa tvoje rute, u tri veličine",
   "En el Registro de actividades, el mapa sale a media pantalla. El botón de las esquinas lo pone en pantalla completa, y el de las flechas lo hace pequeño: así puedes ir a otra parte de la app con el mapa en una esquina y la ruta sigue apuntándose. Si sales de la app o apagas la pantalla, deja de apuntar la ruta hasta que vuelvas.": "U evidenciji aktivnosti mapa se otvara na pola ekrana. Dugme sa uglovima je širi na ceo ekran, a dugme sa strelicama je smanjuje: tako možeš da odeš u drugi deo aplikacije sa mapom u uglu, a ruta se i dalje beleži. Ako izađeš iz aplikacije ili ugasiš ekran, ruta se ne beleži dok se ne vratiš.",
   "Pantalla completa": "Ceo ekran",
+  "Salir de la pantalla completa": "Izađi iz celog ekrana",
   "Mis clientes de hoy": "Moji današnji klijenti",
   "En «Más» > «En ruta» > «Mis clientes de hoy» haces la lista de los clientes del día: a mano, desde tu cuaderno «Clientes» o con una foto de la hoja de reparto: haces un recuadro en cada cliente y los repasas de uno en uno. De cada uno: ver en el mapa, buscar el horario y llamar. La foto no sale del móvil.": "U «Više» > «Na putu» > «Moji današnji klijenti» praviš spisak klijenata za taj dan: ručno, iz svoje beležnice «Klijenti» ili slikom lista za isporuku: nacrtaj okvir oko svakog klijenta i proveri ih jednog po jednog. Za svakog: vidi na mapi, traži radno vreme i pozovi. Slika ne izlazi iz telefona.",
   "Hacer foto": "Slikaj",

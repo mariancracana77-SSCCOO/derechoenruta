@@ -123,6 +123,7 @@
     try { doc = pdf ? await abrePdf(file) : await abreImagen(file); }
     catch (e) { doc = null; estado("No se ha podido abrir este archivo. Prueba con otra foto o escríbelo a mano."); }
     finally { $("hoy-leer").classList.remove("leyendo"); ocupado = false; }
+    if (doc && location.hash !== "#hoy") doc = null; // se fue a otro apartado mientras se abría
     if (doc) { estado(""); cajas = []; pagina = 0; abreHoja(); }
   }
 
@@ -263,7 +264,7 @@
     turnos[k].t = e.target.value; $("hoy-r-vacio").hidden = !!e.target.value.trim();
     if (k === turnos.length - 1) { const con = turnos.filter(x => x.t.trim()).length; $("hoy-r-sig").disabled = !con; $("hoy-r-sig").querySelector("span").textContent = con === 1 ? "Añadir 1 a hoy" : `Añadir ${con} a hoy`; }
   });
-  $("hoy-r-ant").addEventListener("click", () => { if (k) { k--; pintaTurno(); } else { paso(1); pintaPagina(); } });
+  $("hoy-r-ant").addEventListener("click", () => { if (k) { k--; pintaTurno(); } else { paso(1); pintaPagina(); dice("Si vuelves a leer, se pierde lo que hayas corregido."); } });
   $("hoy-r-sig").addEventListener("click", () => {
     if (k < turnos.length - 1) { k++; pintaTurno(); return; }
     const si = turnos.filter(x => x.t.trim()); if (!si.length) return;

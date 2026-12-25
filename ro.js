@@ -176,6 +176,7 @@
     "El mapa de tu ruta, en tres tamaños": "Harta traseului tău, în trei mărimi",
   "En el Registro de actividades, el mapa sale a media pantalla. El botón de las esquinas lo pone en pantalla completa, y el de las flechas lo hace pequeño: así puedes ir a otra parte de la app con el mapa en una esquina y la ruta sigue apuntándose. Si sales de la app o apagas la pantalla, deja de apuntar la ruta hasta que vuelvas.": "În Registrul de activități, harta apare pe jumătate de ecran. Butonul cu colțuri o pune pe tot ecranul, iar cel cu săgeți o face mică: așa poți merge în altă parte a aplicației cu harta într-un colț, iar traseul se notează în continuare. Dacă ieși din aplicație sau stingi ecranul, traseul nu se mai notează până te întorci.",
   "Pantalla completa": "Ecran complet",
+  "Salir de la pantalla completa": "Ieși din ecranul complet",
   "Mis clientes de hoy": "Clienții mei de azi",
     "En «Más» > «En ruta» > «Mis clientes de hoy» haces la lista de los clientes del día: a mano, desde tu cuaderno «Clientes» o con una foto de la hoja de reparto: haces un recuadro en cada cliente y los repasas de uno en uno. De cada uno: ver en el mapa, buscar el horario y llamar. La foto no sale del móvil.": "În «Mai mult» > «Pe drum» > «Clienții mei de azi» faci lista clienților zilei: de mână, din caietul tău «Clienți» sau cu o poză a foii de livrare: faci câte un chenar pe fiecare client și îi verifici unul câte unul. Pentru fiecare: vezi pe hartă, cauți programul și suni. Poza nu iese din telefon.",
     "Hacer foto": "Fă o poză",
