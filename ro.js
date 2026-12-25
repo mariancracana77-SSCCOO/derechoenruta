@@ -694,7 +694,16 @@
   function huecosDe(cod) {
     if (HUECOS[cod]) return HUECOS[cod];
     const d = (window.IDIOMA_HUECOS || {})[cod]; if (!d) return [];
-    return (HUECOS[cod] = Object.entries(d).map(([es, t]) => [new RegExp("^" + es.split(/\{(\w+)\}/).map((x, i) => (i % 2 ? `(?<${x}>.+?)` : x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$"), t]));
+    // Con pocas letras fijas («{a} a {b}») o empezando por el hueco, el hueco solo vale para horas, números y medidas: si no, casaría con cualquier frase.
+    // Primero los más largos («… (al día siguiente)» antes que «{a} a {b}»).
+    const letras = (es) => es.replace(/\{\w+\}/g, "").replace(/[^\p{L}]/gu, "").length, NUM = "\\d[\\d.,:/]*(?: (?:h|min|cm|km|kg|m|t|KB|MB|GB|€|%))?(?: \\d+ min)?";
+    return (HUECOS[cod] = Object.entries(d).sort((x, y) => letras(y[0]) - letras(x[0])).map(([es, t]) => {
+      const corto = letras(es) < 8 && !es.includes(": "); let antes = "";
+      return [new RegExp("^" + es.split(/\{(\w+)\}/).map((x, i) => {
+        if (i % 2) return `(?<${x}>${corto || !/\p{L}/u.test(antes) ? NUM : ".+?"})`;
+        antes += x; return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("") + "$"), t];
+    }));
   }
   const aRo = (s) => aMano(s, "ro");
   // Rumano: con 20 o más (y 0 al final de las centenas) lleva «de» («15 zile», «20 de zile», «115 ani», «120 de ani»). Solo se mira al poner el número.
@@ -708,7 +717,7 @@
     "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
-  const origAttr = new WeakMap();
+  const puesto = new WeakMap(); // nodo de texto → lo que le hemos puesto (para no volver a traducir lo ya traducido)
   const norm = (t) => t.replace(/\s+/g, " ").trim();
   function restaura() {
     guardado.forEach((orig, n) => { if (n.nodeType === 3 && n.isConnected) n.nodeValue = orig; });
@@ -725,10 +734,11 @@
         for (let n = w.nextNode(); n; n = w.nextNode()) {
           const par = n.parentNode && n.parentNode.nodeName;
           if (par === "SCRIPT" || par === "STYLE" || (par === "OPTION" && !n.parentNode.hasAttribute("value")) || n.parentNode.closest("[translate='no'], .zc-idioma, #ar-idioma")) continue;
+          if (puesto.get(n) === n.nodeValue && guardado.has(n)) continue;
           const t = norm(n.nodeValue); if (!t) continue;
           const r = aMano(t); if (r == null || r === t) continue;
-          if (!guardado.has(n)) guardado.set(n, n.nodeValue);
-          n.nodeValue = n.nodeValue.replace(t, r);
+          guardado.set(n, n.nodeValue); // si la herramienta ha escrito algo nuevo en el mismo sitio, lo nuevo es lo que se devuelve al volver al español
+          n.nodeValue = n.nodeValue.replace(t, () => r); puesto.set(n, n.nodeValue);
         }
         raiz.querySelectorAll("[aria-label], [placeholder], [title]").forEach(el => {
           const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });

@@ -3270,6 +3270,7 @@ registraHerramientas("ro", {
   "Turquía": "Turcia",
   "5.000 TL (unos 100 €), 10.000 en reincidencia; otras fuentes dan 6.800 TL": "5.000 TL (circa 100 €), 10.000 la recidivă; alte surse dau 6.800 TL",
   "Varias fuentes de prensa dan 5.000 TL desde la ley de 2026, con reincidencia más cara; las cifras actualizadas por inflación varían. Sin confirmación oficial.": "Mai multe surse din presă dau 5.000 TL de la legea din 2026, mai scump la recidivă; cifrele actualizate cu inflația variază. Fără confirmare oficială.",
+  "Ver": "Vezi",
 }, {
   "Túnel C: depende del peso. Con más de {a} kg (masa neta de explosivo) no puedes pasar; con menos, sí.": "Tunel C: depinde de greutate. Cu peste {a} kg (masă netă de explozivi) nu poți trece; cu mai puțin, da.",
   "Túnel B: depende del peso. Con más de {a} kg (masa neta de explosivo) no puedes pasar; con menos, sí.": "Tunel B: depinde de greutate. Cu peste {a} kg (masă netă de explozivi) nu poți trece; cu mai puțin, da.",
@@ -3327,7 +3328,6 @@ registraHerramientas("ro", {
   "No se ha podido leer «{a}».": "Nu s-a putut citi «{a}».",
   "Como mucho {a} fotos o papeles en cada cosa guardada.": "Cel mult {a} poze sau hârtii la fiecare lucru salvat.",
   "Se ven {a} de {b}.": "Se văd {a} din {b}.",
-  "Ver {a}": "Vezi {a}",
   "Guardado el {a}": "Salvat pe {a}",
   "Guardado el {a} · cambiado el {b}": "Salvat pe {a} · modificat pe {b}",
   "Añadida el {a}": "Adăugată pe {a}",

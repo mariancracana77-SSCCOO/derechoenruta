@@ -288,7 +288,7 @@
       ${n.lugar ? `<p class="pr-lugar">${ico("lugar")}${esc(n.lugar)}</p>` : ""}
       ${n.texto ? `<p class="pr-texto">${esc(n.texto)}</p>` : ""}
       ${(n.archivos || []).length ? `<div class="pr-fotos">${n.archivos.map(a => /^image\//.test(a.tipo)
-        ? `<button type="button" class="pr-mini" data-pr-ver="${esc(a.id)}" aria-label="${esc("Ver " + a.nombre)}"><img alt="" data-pr-img="${esc(a.id)}"></button>`
+        ? `<button type="button" class="pr-mini" data-pr-ver="${esc(a.id)}" aria-label="${esc((window.trRO ? trRO("Ver") : "Ver") + " " + a.nombre)}"><img alt="" data-pr-img="${esc(a.id)}"></button>`
         : `<button type="button" class="btn sec pr-doc" data-pr-abre="${esc(a.id)}">${ico("archivo")}${esc(a.nombre)}</button>`).join("")}</div>` : ""}
       <p class="pr-meta">Guardado el ${esc(fechaHora(n.creado))}${n.cambiado ? ` · cambiado el ${esc(fechaHora(n.cambiado))}` : ""}</p>
       ${CONFIRMA === n.id

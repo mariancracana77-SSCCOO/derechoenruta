@@ -3601,7 +3601,7 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 @media (max-width: 340px) { .rg-partes .icono { display: none; } }
 
 /* v472 (Lorena): «Idioma» arriba a la izquierda y su lista */
-body.ar .ar-bb-idi { flex: none; } body.ar .ar-bb-idi .icono { width: 20px; height: 20px; color: var(--c-inc); }
+body.ar .ar-bb-idi { flex: none; } body.ar .ar-bb-idi .icono { width: 20px; height: 20px; }
 :root[data-letra="muy-grande"] body.ar .ar-bb-idi .ar-bb-t { display: block; }
 /* Sin instalar sale también «Instalar»: para que quepa, «Arreglar» se queda solo en «Más» > «Reparar la app» */
 @media (max-width: 559px) { html.con-cab-app body.ar .ar-bb[data-ar-arreglar] { display: none; } }
