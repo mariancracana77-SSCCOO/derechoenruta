@@ -68,7 +68,7 @@
       fig: () => tel(`<div class="gd-hoja"><span class="gd-ic">${icono("lugar")}</span><b class="gd-btn on">${E("Hacer foto")}</b></div>`, "apps") },
     { t: "Papeles: sanción, seguro y dudas legales", p: "En «Más» > «Aprender y papeles»: «Sanción de la empresa» te dice el plazo que tienes y qué hacer; «Seguro y accidente», qué hacer y qué apuntar si tienes un accidente; el «Asistente legal» responde dudas por temas. Es orientación: para tu caso, pregunta a un abogado o al sindicato.",
       fig: () => tel(`<div class="gd-hoja"><span class="gd-ic">${icono("martillos")}</span><b class="gd-btn on">${E("Sanción de la empresa")}</b></div>`, "apps") },
-    { t: "Enseñar una frase en otro idioma", p: "En «Más» > «Aprender y papeles» > «Enseñar y señalar» eliges el idioma y tocas una frase: sale en grande para enseñarla, o el móvil la dice en voz alta. Funciona sin internet.",
+    { t: "Enseñar una frase en otro idioma", p: "En «Más» > «Aprender y papeles» > «Enseñar y señalar» eliges el idioma, buscas la frase o abres un tema, y la tocas: sale en grande para enseñarla, o el móvil la dice en voz alta. Con «Al revés», la otra persona la elige en su idioma y tú la lees en español. Funciona sin internet.",
       fig: () => tel(`<div class="gd-hoja"><span class="gd-ic">${icono("idioma")}</span><b class="gd-btn on">${E("Escuchar")}</b></div>`, "apps") },
     { t: "Activa los avisos", p: "Así el móvil te avisa antes de la hora de parar. Solo te llegan los avisos que tú quieras y puedes quitarlos cuando quieras.",
       fig: () => tel(`<div class="gd-aviso-fig"><span class="gd-ic">${icono("campana")}</span><b>${E("Activa los avisos")}</b><i class="gd-sw"><u></u></i></div>`, "luna") },

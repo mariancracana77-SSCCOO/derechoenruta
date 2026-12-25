@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 470,
+   "fecha": "2026-12-25",
+   "titulo": "Enseñar y señalar, más fácil",
+   "cambios": [
+    {
+     "que": "Buscador grande arriba y los temas en tarjetas grandes que se abren de una en una, con letra más grande.",
+     "ver": "Más > Aprender y papeles > Enseñar y señalar"
+    },
+    {
+     "que": "Las frases también están en rumano.",
+     "ver": "Más > Aprender y papeles > Enseñar y señalar"
+    },
+    {
+     "que": "Con «Al revés», la otra persona elige la frase en su idioma y tú la lees en español.",
+     "ver": "Más > Aprender y papeles > Enseñar y señalar"
+    }
+   ]
+  },
+  {
    "v": 469,
    "fecha": "2026-12-25",
    "titulo": "Mis clientes de hoy: marcar en la foto",

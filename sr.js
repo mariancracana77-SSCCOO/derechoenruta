@@ -172,7 +172,7 @@
   "En «Más» > «Aprender y papeles»: «Sanción de la empresa» te dice el plazo que tienes y qué hacer; «Seguro y accidente», qué hacer y qué apuntar si tienes un accidente; el «Asistente legal» responde dudas por temas. Es orientación: para tu caso, pregunta a un abogado o al sindicato.": "U «Više» > «Učenje i papiri»: «Kazna firme» ti kaže koji rok imaš i šta da radiš; «Osiguranje i nesreća», šta da radiš i šta da zapišeš ako imaš nesreću; «Pravni pomoćnik» odgovara na pitanja po temama. To je samo smernica: za tvoj slučaj pitaj advokata ili sindikat.",
   "Sanción de la empresa": "Kazna firme",
   "Enseñar una frase en otro idioma": "Pokaži rečenicu na drugom jeziku",
-  "En «Más» > «Aprender y papeles» > «Enseñar y señalar» eliges el idioma y tocas una frase: sale en grande para enseñarla, o el móvil la dice en voz alta. Funciona sin internet.": "U «Više» > «Učenje i papiri» > «Pokaži i ukaži» biraš jezik i dodirneš rečenicu: pojavi se velika da je pokažeš, ili je telefon izgovori naglas. Radi bez interneta.",
+  "En «Más» > «Aprender y papeles» > «Enseñar y señalar» eliges el idioma, buscas la frase o abres un tema, y la tocas: sale en grande para enseñarla, o el móvil la dice en voz alta. Con «Al revés», la otra persona la elige en su idioma y tú la lees en español. Funciona sin internet.": "U «Više» > «Učenje i papiri» > «Pokaži i ukaži» biraš jezik, potražiš rečenicu ili otvoriš temu, i dodirneš je: pojavi se velika da je pokažeš, ili je telefon izgovori naglas. Sa «Obrnuto» druga osoba je bira na svom jeziku, a ti je čitaš na španskom. Radi bez interneta.",
   "Escuchar": "Slušaj",
   "Enseñar y señalar": "Pokaži i ukaži",
   "Seguro y accidente": "Osiguranje i nesreća",

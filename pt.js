@@ -172,7 +172,7 @@
   "En «Más» > «Aprender y papeles»: «Sanción de la empresa» te dice el plazo que tienes y qué hacer; «Seguro y accidente», qué hacer y qué apuntar si tienes un accidente; el «Asistente legal» responde dudas por temas. Es orientación: para tu caso, pregunta a un abogado o al sindicato.": "Em «Mais» > «Aprender e papéis»: «Sanção da empresa» diz-te o prazo que tens e o que fazer; «Seguro e acidente», o que fazer e o que apontar se tiveres um acidente; o «Assistente legal» responde a dúvidas por temas. É só orientação: para o teu caso, pergunta a um advogado ou ao sindicato.",
   "Sanción de la empresa": "Sanção da empresa",
   "Enseñar una frase en otro idioma": "Mostrar uma frase noutro idioma",
-  "En «Más» > «Aprender y papeles» > «Enseñar y señalar» eliges el idioma y tocas una frase: sale en grande para enseñarla, o el móvil la dice en voz alta. Funciona sin internet.": "Em «Mais» > «Aprender e papéis» > «Mostrar e apontar» escolhes o idioma e tocas numa frase: aparece em grande para a mostrares, ou o telemóvel di-la em voz alta. Funciona sem internet.",
+  "En «Más» > «Aprender y papeles» > «Enseñar y señalar» eliges el idioma, buscas la frase o abres un tema, y la tocas: sale en grande para enseñarla, o el móvil la dice en voz alta. Con «Al revés», la otra persona la elige en su idioma y tú la lees en español. Funciona sin internet.": "Em «Mais» > «Aprender e papéis» > «Mostrar e apontar» escolhes o idioma, procuras a frase ou abres um tema, e tocas nela: aparece em grande para a mostrares, ou o telemóvel di-la em voz alta. Com «Ao contrário», a outra pessoa escolhe-a no idioma dela e tu lês em espanhol. Funciona sem internet.",
   "Escuchar": "Ouvir",
   "Enseñar y señalar": "Mostrar e apontar",
   "Seguro y accidente": "Seguro e acidente",
