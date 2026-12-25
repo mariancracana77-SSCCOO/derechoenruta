@@ -3614,10 +3614,10 @@ body.ar .ar-bb-idi { flex: none; } body.ar .ar-bb-idi .icono { width: 20px; heig
 .idi-modal { max-height: 88vh; overflow-y: auto; }
 .idi-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; } .modal .idi-cab h2 { margin: 0; }
 .idi-x { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
-.idi-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.idi-lista button { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 700 1.0625rem/1.2 var(--fa); text-align: start; cursor: pointer; }
-.idi-lista button i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--c-inc) 14%, var(--card)); color: var(--c-inc); font: 800 .8125rem/1 var(--fa); font-style: normal; }
-.idi-lista button span { flex: 1; min-width: 0; } .idi-lista button .icono { flex: none; width: 22px; height: 22px; color: var(--c-inc); }
+.idi-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); gap: 8px; }
+.idi-lista button { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 700 1.0625rem/1.2 var(--fa); text-align: start; cursor: pointer; }
+.idi-lista button i { flex: none; width: 34px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--c-inc) 14%, var(--card)); color: var(--c-inc); font: 800 .8125rem/1 var(--fa); font-style: normal; }
+.idi-lista button span { flex: 1; min-width: 0; overflow-wrap: normal; word-break: normal; } .idi-lista button .icono { order: -1; flex: none; width: 34px; height: 24px; color: var(--c-inc); } .idi-lista button[aria-pressed="true"] i { display: none; } /* el elegido lleva la marca en el sitio de las letras: así el nombre no se parte */
 .idi-lista button[aria-pressed="true"] { border: 2.5px solid var(--c-inc); }
 .idi-lista button i, .idi-lista button .icono { color: var(--ink); }
 .idi-lista button:focus-visible, .idi-x:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }

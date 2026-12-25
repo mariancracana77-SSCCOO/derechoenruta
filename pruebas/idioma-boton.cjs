@@ -21,6 +21,8 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     if (CAP) await p.screenshot({ path: `${CAP}/barra-${n}.png` });
     const antes = await p.evaluate(() => [document.getElementById("ar-barra").innerText, ...[...document.querySelectorAll("#ar-barra [aria-label], #v-mas [placeholder]")].map(x => x.getAttribute("aria-label") + "|" + x.getAttribute("placeholder"))].join("\n"));
     await p.click("#ar-idi"); await p.waitForTimeout(250); ok(await p.locator(".idi-lista [data-idi]").count() === await p.evaluate(() => Object.keys(IDIOMAS).length + 1) && await p.evaluate(() => document.activeElement.dataset.idi === ""), n + ": lista con todos los idiomas y foco en el elegido");
+    const part = await p.evaluate(() => [...document.querySelectorAll(".idi-lista button span")].filter(x => { const r = document.createRange(); r.selectNodeContents(x); return new Set([...r.getClientRects()].map(q => Math.round(q.top))).size > 1 || x.scrollWidth > x.clientWidth + 1; }).map(x => x.textContent));
+    ok(!part.length, `${n}: ningún idioma se parte ni se corta ${part}`);
     if (CAP) await p.screenshot({ path: `${CAP}/lista-${n}.png` });
     await p.keyboard.press("Escape"); ok(await p.locator(".idi-modal").count() === 0 && await p.evaluate(() => document.activeElement.id === "ar-idi"), n + ": Escape cierra");
     await p.click("#ar-idi"); await p.click('[data-idi="ro"]'); await p.waitForTimeout(500);
