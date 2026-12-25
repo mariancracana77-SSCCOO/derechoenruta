@@ -672,7 +672,7 @@
   // v472 (Lorena: «sí, empieza los idiomas y hazlo todo»): los textos de TODAS las herramientas van en idiomas/<cod>.js, que solo se baja si ese
   // idioma está elegido (para que la app no pese más en español). Cada archivo llama a window.registraHerramientas(cod, textos, conHuecos).
   // Con él ya no hace falta la traducción automática. Si no se puede bajar, todo sigue como antes. sw.js lo guarda para usarlo sin internet.
-  const HERR = { ro: 1 }, pidiendo = {};
+  const HERR = { ro: 1, en: 1, de: 1, pt: 1, sr: 1 }, pidiendo = {};
   window.registraHerramientas = (cod, textos, conHuecos) => {
     const D = DICC[cod], M = D && D.MAS && D.MAS(); if (!M) return;
     Object.keys(textos).forEach(k => { if (!Object.prototype.hasOwnProperty.call(M, k)) M[k] = textos[k]; });
@@ -685,9 +685,10 @@
     if (!HERR[cod]) return Promise.resolve(false);
     return pidiendo[cod] || (pidiendo[cod] = new Promise(fin => {
       const s = document.createElement("script"); s.src = "idiomas/" + cod + ".js?v=" + VERSION_WEB;
-      s.onload = () => { fin(HERR[cod] === 2); if (HERR[cod] === 2 && idioma() === cod) dispatchEvent(new Event("mi-idioma")); };
+      s.onload = () => { if (HERR[cod] !== 2) delete pidiendo[cod]; fin(HERR[cod] === 2); if (HERR[cod] === 2 && idioma() === cod) dispatchEvent(new Event("mi-idioma")); };
       s.onerror = () => { delete pidiendo[cod]; s.remove(); fin(false); };
-      document.head.append(s);
+      // espera a que estén los diccionarios de siempre (de-mas.js, pt-mas.js…, que van más abajo en la página): si llega antes, no tendría dónde meter los textos
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => document.head.append(s)); else document.head.append(s);
     }));
   };
   const HUECOS = {};

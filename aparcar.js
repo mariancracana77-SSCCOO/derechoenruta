@@ -1611,6 +1611,7 @@
     if (m) { m.textContent = ""; m.className = "msg"; }
     ERR_TRAD_APC = "";
     if (!idi) { MAPA_APC = {}; return; }
+    if (window.cargaIdioma && await window.cargaIdioma(idi)) { if (miIdioma() === idi) MAPA_APC = {}; return; } // v473: idioma entero hecho a mano, sin traductor automático
     const CACHE = "ccoo-textos-aparcar";
     try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if (c && c.idioma === idi && c.v === VERSION_WEB && Date.now() - c.t < 86400000) { MAPA_APC = c.mapa; return; } } catch (_) {}
     if (m) m.textContent = "…";

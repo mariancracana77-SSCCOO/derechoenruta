@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 473,
+   "fecha": "2026-12-25",
+   "titulo": "Inglés, alemán, portugués y serbio",
+   "cambios": [
+    {
+     "que": "Todas las herramientas están ahora también en inglés, alemán, portugués y serbio, y funcionan sin internet.",
+     "ver": "Arriba a la izquierda, la bola del mundo"
+    },
+    {
+     "que": "Corregidos nombres mal traducidos, como el de la guía de testigos del cuadro.",
+     "ver": "Más > Guía de testigos"
+    }
+   ]
+  },
+  {
    "v": 472,
    "fecha": "2026-12-25",
    "titulo": "Toda la app en rumano",

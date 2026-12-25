@@ -112,6 +112,7 @@
     const idi = miIdioma(), m = $("desc-idioma-msg");
     LOC = LOCALES[idi] || "es-ES"; m.textContent = ""; m.className = "msg";
     if (!idi) { MAPA = {}; return; }
+    if (window.cargaIdioma && await window.cargaIdioma(idi)) { if (miIdioma() === idi) { MAPA = {}; LOC = window.LOC_MANO(idi); } return; } // v473: idioma entero hecho a mano, sin traductor automático
     const CACHE = "ccoo-textos-descansos";
     try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if (c && c.idioma === idi && c.v === VERSION_WEB && Date.now() - c.t < 86400000) { MAPA = c.mapa; return; } } catch (_) {}
     m.textContent = "…"; m.className = "msg";

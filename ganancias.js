@@ -83,6 +83,11 @@
     const idi = miIdioma(), m = $("gan-idioma-msg");
     LOC = LOCALES[idi] || "es-ES"; m.textContent = ""; m.className = "msg";
     if (!idi) { MAPA = {}; return; }
+    // v473: idioma entero hecho a mano, sin traductor automático (salvo si el panel ha puesto un concepto nuevo en los precios que aún no está en el diccionario)
+    if (window.cargaIdioma && await window.cargaIdioma(idi)) {
+      if (miIdioma() !== idi) return;
+      if (TARIFAS.every(t => [t.grupo, t.concepto, t.nota].every(x => !x || window.RO_T(x) != null || !/\p{L}{3}/u.test(x)))) { MAPA = fija(idi, {}); LOC = window.LOC_MANO(idi); return; }
+    }
     const CACHE = "ccoo-textos-ganancias", firma = firmaTabla();
     try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if (c && c.idioma === idi && c.v === VERSION_WEB && c.f === firma && Date.now() - c.t < 86400000) { MAPA = fija(idi, c.mapa); return; } } catch (_) {}
     m.textContent = "…";
