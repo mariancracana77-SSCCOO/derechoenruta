@@ -1,6 +1,10 @@
 // Alemán de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("de", {
+  "Esta web usa solo lo necesario para funcionar.": "Diese Website nutzt nur, was sie zum Funktionieren braucht.",
+  "Puedes leer cómo tratamos tus datos en": "Wie wir mit deinen Daten umgehen, steht unter",
+  "y en el": "und unter",
+  "Aviso de privacidad": "Datenschutzhinweis",
   "Qué quiere decir cada luz del cuadro y qué tienes que hacer.": "Was jede Leuchte im Cockpit bedeutet und was du tun musst.",
   "Todas las marcas": "Alle Marken",
   "Busca: freno, AdBlue, 28…": "Suche: Bremse, AdBlue, 28…",

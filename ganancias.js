@@ -64,7 +64,7 @@
   ];
   function pintaFijos() {
     const f = FIJOS(), v = $("v-ganancias"), idi = miIdioma();
-    v.querySelectorAll("[data-gt]").forEach(el => { const t = f[el.dataset.gt]; if (t) el.textContent = t; });
+    v.querySelectorAll("[data-gt]").forEach(el => { const t = f[el.dataset.gt]; if (!t) return; const ic = el.querySelector(".ar-hic"); el.textContent = t; if (ic) el.prepend(ic); }); // v474: el icono del título no se pierde al cambiar de idioma
     const pasos = GUIA(), guia = $("gan-guia-cuerpo");
     guia.innerHTML = guiaPasosHTML(pasos, { ir: T("Ir"), irA: (t) => T("Ir a: {t}", { t }) });
     guia.querySelectorAll("[data-guia-ir]").forEach(b => b.onclick = () => { const d = pasos[+b.dataset.guiaIr][2]; if (d.tab) { DATOS.tab = d.tab; guarda(); pinta(); } irAGuia(d.sel); });

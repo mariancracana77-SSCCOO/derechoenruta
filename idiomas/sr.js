@@ -1,6 +1,10 @@
 // Serbio de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("sr", {
+  "Esta web usa solo lo necesario para funcionar.": "Ovaj sajt koristi samo ono što je neophodno za rad.",
+  "Puedes leer cómo tratamos tus datos en": "Kako postupamo sa tvojim podacima možeš pročitati u odeljku",
+  "y en el": "i u odeljku",
+  "Aviso de privacidad": "Obaveštenje o privatnosti",
   "Qué quiere decir cada luz del cuadro y qué tienes que hacer.": "Šta znači svaka lampica na instrument tabli i šta treba da uradiš.",
   "Todas las marcas": "Sve marke",
   "Busca: freno, AdBlue, 28…": "Traži: kočnica, AdBlue, 28…",

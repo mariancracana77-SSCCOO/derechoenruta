@@ -1,6 +1,10 @@
 // Italiano de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("it", {
+  "Esta web usa solo lo necesario para funcionar.": "Questo sito usa solo il necessario per funzionare.",
+  "Puedes leer cómo tratamos tus datos en": "Puoi leggere come trattiamo i tuoi dati in",
+  "y en el": "e nelle",
+  "Aviso de privacidad": "Avviso sulla privacy",
   "Tu jornada en el camión, clara y apuntada.": "La tua giornata in camion, chiara e annotata.",
   "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "Ti dice a che ora ti devi fermare, quanto hai guadagnato di premi e dove puoi parcheggiare sul tuo percorso. Gratis, per il personale di Calsina Carré.",
   "Instalar en el móvil": "Installa sul telefono",

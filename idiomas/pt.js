@@ -1,6 +1,10 @@
 // Portugués de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("pt", {
+  "Esta web usa solo lo necesario para funcionar.": "Este site usa só o necessário para funcionar.",
+  "Puedes leer cómo tratamos tus datos en": "Podes ler como tratamos os teus dados em",
+  "y en el": "e no",
+  "Aviso de privacidad": "Aviso de privacidade",
   "Qué quiere decir cada luz del cuadro y qué tienes que hacer.": "O que quer dizer cada luz do quadro e o que tens de fazer.",
   "Todas las marcas": "Todas as marcas",
   "Busca: freno, AdBlue, 28…": "Procura: travão, AdBlue, 28…",

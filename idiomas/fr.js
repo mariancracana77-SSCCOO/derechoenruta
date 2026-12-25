@@ -1,6 +1,10 @@
 // Francés de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("fr", {
+  "Esta web usa solo lo necesario para funcionar.": "Ce site utilise seulement le nécessaire pour fonctionner.",
+  "Puedes leer cómo tratamos tus datos en": "Tu peux lire comment nous traitons tes données dans",
+  "y en el": "et dans les",
+  "Aviso de privacidad": "Avis de confidentialité",
   "Tu jornada en el camión, clara y apuntada.": "Ta journée dans le camion, claire et notée.",
   "Te dice a qué hora te toca parar, cuánto llevas ganado en incentivos y dónde puedes aparcar en tu ruta. Gratis, para la plantilla de Calsina Carré.": "Elle te dit à quelle heure tu dois t'arrêter, combien de primes tu as gagnées et où tu peux te garer sur ton trajet. Gratuit, pour le personnel de Calsina Carré.",
   "Instalar en el móvil": "Installer sur le téléphone",

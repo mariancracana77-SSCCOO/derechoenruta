@@ -1,6 +1,10 @@
 // Inglés de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("en", {
+  "Esta web usa solo lo necesario para funcionar.": "This site only uses what it needs to work.",
+  "Puedes leer cómo tratamos tus datos en": "You can read how we handle your data in",
+  "y en el": "and in the",
+  "Aviso de privacidad": "Privacy notice",
   "Qué quiere decir cada luz del cuadro y qué tienes que hacer.": "What each dashboard light means and what you have to do.",
   "Todas las marcas": "All makes",
   "Busca: freno, AdBlue, 28…": "Search: brake, AdBlue, 28…",

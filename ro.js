@@ -718,7 +718,7 @@
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
   const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-rutasegura", "#v-normativa", "#v-foro",
-    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
+    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente", "#aviso-privacidad"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const puesto = new WeakMap(); // nodo de texto → lo que le hemos puesto (para no volver a traducir lo ya traducido)

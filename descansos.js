@@ -90,7 +90,7 @@
   function pintaFijos() {
     const xb = $("ap-x"); if (xb) xb.setAttribute("aria-label", T("Cerrar"));
     const f = FIJOS(), v = $("v-descansos"), idi = miIdioma();
-    v.querySelectorAll("[data-dt]").forEach(el => { const t = f[el.dataset.dt]; if (t) el.textContent = t; });
+    v.querySelectorAll("[data-dt]").forEach(el => { const t = f[el.dataset.dt]; if (!t) return; const ic = el.querySelector(".ar-hic"); el.textContent = t; if (ic) el.prepend(ic); }); // v474: el icono del título no se pierde al cambiar de idioma
     $("desc-comp-h").placeholder = T("Ej: 9"); pintaGuia();
     // v86: a partir de la segunda visita el aviso legal sale plegado (ocupaba media pantalla cada vez); el texto no cambia
     const av = v.querySelector(".aviso-oficial");
