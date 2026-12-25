@@ -48,6 +48,7 @@ def huellas():
     nombres = []
     for lista in re.findall(r'\[([^\[\]]*)\]\.map\(f => f \+ "\?v=" \+ VERSION\)', texto):
         nombres += re.findall(r'"([^"]+)"', lista)
+    nombres += sorted(f"idiomas/{p.name}" for p in (RAIZ / "idiomas").glob("*.js"))  # v472: se bajan solo si se elige ese idioma
     faltan = [n for n in nombres if not (RAIZ / n).is_file()]
     if faltan:
         sys.exit("ERROR: sw.js lista archivos que no existen: " + ", ".join(faltan))

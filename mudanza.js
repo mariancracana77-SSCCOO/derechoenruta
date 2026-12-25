@@ -398,6 +398,8 @@
     let bt = document.getElementById("cab-app");
     if (!bt) { bt = document.createElement("button"); bt.type = "button"; bt.id = "cab-app"; bt.className = "btn-tab cab-app"; if (marca) marca.append(bt); else aa.before(bt); }
     const inst = ES_NUEVA && INSTALADA();
+    // v472 (Lorena): en la app instalada ya no sale «Mis datos» aquí: arriba va «Idioma» (accion.js) y «Mis datos» sigue en Más
+    if (inst && marca) { document.getElementById("cab-app")?.remove(); document.documentElement.classList.remove("con-cab-app"); return; }
     const txt = ES_VIEJA ? t("cab_v") : inst ? t("cab_d") : t("cab_n");
     const tit = ES_VIEJA ? t("cab_tv") : inst ? t("traer") : t("cab_tn");
     bt.innerHTML = `${typeof icono === "function" ? icono(inst ? "descargar" : "movil") : ""}<span class="cab-app-txt">${ec(txt)}</span>`;

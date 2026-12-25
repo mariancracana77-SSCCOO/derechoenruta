@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 472,
+   "fecha": "2026-12-25",
+   "titulo": "Toda la app en rumano",
+   "cambios": [
+    {
+     "que": "Todas las herramientas están ahora en rumano, también sin internet. Si alguna frase suena rara, dilo y se cambia.",
+     "ver": "Arriba a la izquierda, la bola del mundo > Română"
+    },
+    {
+     "que": "El idioma se cambia desde cualquier pantalla con el botón de la bola del mundo. «Mis datos» sigue en «Más».",
+     "ver": "Arriba a la izquierda"
+    },
+    {
+     "que": "El convenio, la normativa y las explicaciones legales de Sanción y del Asistente siguen en español hasta que los revise una persona.",
+     "ver": "Más"
+    }
+   ]
+  },
+  {
    "v": 471,
    "fecha": "2026-12-25",
    "titulo": "Los descansos, dentro del Registro",

@@ -3599,3 +3599,30 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 .ar #v-descansos > .rg-partes { order: 1; margin-top: 0; }
 @media (max-width: 380px) { .rg-partes a { font-size: 1rem; gap: 6px; padding: 6px 4px; } .rg-partes .icono { width: 20px; height: 20px; } }
 @media (max-width: 340px) { .rg-partes .icono { display: none; } }
+
+/* v472 (Lorena): «Idioma» arriba a la izquierda y su lista */
+body.ar .ar-bb-idi { flex: none; } body.ar .ar-bb-idi .icono { width: 20px; height: 20px; color: var(--c-inc); }
+:root[data-letra="muy-grande"] body.ar .ar-bb-idi .ar-bb-t { display: block; }
+/* Sin instalar sale también «Instalar»: para que quepa, «Arreglar» se queda solo en «Más» > «Reparar la app» */
+@media (max-width: 559px) { html.con-cab-app body.ar .ar-bb[data-ar-arreglar] { display: none; } }
+@media (min-width: 380px) and (max-width: 559px) {
+  body.ar .ar-perdido { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 3px 4px; border-radius: 12px; background: var(--c-inc); color: #fff; font: 800 .75rem/1.05 var(--fa); text-align: center; }
+  body.ar .ar-perdido .icono { width: 24px; height: 24px; padding: 3px; background: #fff; color: var(--c-inc); }
+  :root[data-theme="dark"] body.ar .ar-perdido { color: #0b1e3c; }
+}
+@media (min-width: 380px) and (max-width: 559px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-perdido { color: #0b1e3c; } }
+.idi-modal { max-height: 88vh; overflow-y: auto; }
+.idi-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; } .modal .idi-cab h2 { margin: 0; }
+.idi-x { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+.idi-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.idi-lista button { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 700 1.0625rem/1.2 var(--fa); text-align: start; cursor: pointer; }
+.idi-lista button i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--c-inc) 14%, var(--card)); color: var(--c-inc); font: 800 .8125rem/1 var(--fa); font-style: normal; }
+.idi-lista button span { flex: 1; min-width: 0; } .idi-lista button .icono { flex: none; width: 22px; height: 22px; color: var(--c-inc); }
+.idi-lista button[aria-pressed="true"] { border: 2.5px solid var(--c-inc); }
+.idi-lista button i, .idi-lista button .icono { color: var(--ink); }
+.idi-lista button:focus-visible, .idi-x:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+@media (max-width: 439px) { html.con-cab-app body.ar .ar-bb { min-width: 46px; padding: 4px 2px; } }
+@media (max-width: 349px) {
+  body.ar .ar-barra { padding-left: 8px; padding-right: 8px; } body.ar .ar-bb[data-ar-arreglar] { display: none; } body.ar .ar-bb-t { letter-spacing: -.02em; }
+  html.con-cab-app body.ar .ar-bb { min-width: 43px; width: 43px; padding: 4px 0; } html.con-cab-app body.ar .ar-barra-d .btn-tab.cab-app { min-width: 50px; max-width: 58px; font-size: .625rem; }
+}

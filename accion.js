@@ -87,7 +87,7 @@
       const open = DIRECTOS.includes(id) ? false : q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
         <h2><button type="button" data-grupo="${id}"${DIRECTOS.includes(id) ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
-        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${en_es() && frase(h) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
+        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${frase(h) && (en_es() || (window.RO_T && window.RO_T(frase(h)) != null)) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
     });
     const ids = grupos().map(g => g[0]);
     const html = [];
@@ -146,6 +146,31 @@
   const idiomaSel = () => { const s = $("ar-idioma"); if (s && typeof miIdioma === "function") s.value = miIdioma(); };
   $("ar-idioma").addEventListener("change", (e) => { if (typeof ponMiIdioma === "function") ponMiIdioma(e.target.value); });
   addEventListener("mi-idioma", idiomaSel); idiomaSel();
+  // v472 (Lorena): «Idioma» arriba a la izquierda, siempre a la vista. Abre la lista de idiomas; es la misma elección que la de «Más».
+  const idiB = $("ar-idi");
+  if (idiB && typeof miIdioma === "function") {
+    const nombre = (k) => (k ? IDI[k] : "Español");
+    const pinta = () => { const k = miIdioma(); $("ar-idi-t").textContent = (k || "es").toUpperCase(); idiB.setAttribute("aria-label", "Idioma · Language: " + nombre(k)); };
+    addEventListener("mi-idioma", pinta); pinta();
+    idiB.addEventListener("click", () => {
+      document.querySelectorAll(".modal-velo").forEach(x => x.remove());
+      const v = document.createElement("div"), k0 = miIdioma(); v.className = "modal-velo"; v.setAttribute("translate", "no");
+      v.innerHTML = `<div class="modal idi-modal" role="dialog" aria-modal="true" aria-labelledby="idi-tit"><div class="idi-cab"><h2 id="idi-tit">Idioma · Language</h2><button type="button" class="idi-x" data-cerrar aria-label="Cerrar">${icono("cerrar")}</button></div>
+        <div class="idi-lista">${["", ...Object.keys(IDI)].map(k => `<button type="button" data-idi="${esc(k)}" lang="${esc(k || "es")}"${k === "ar" ? ' dir="rtl"' : ""} aria-pressed="${k === k0}"><i>${esc((k || "es").toUpperCase())}</i><span>${esc(nombre(k))}</span>${k === k0 ? icono("check") : ""}</button>`).join("")}</div></div>`;
+      const fuera = () => { v.remove(); idiB.focus(); };
+      v.addEventListener("click", (e) => {
+        if (e.target === v || e.target.closest("[data-cerrar]")) { fuera(); return; }
+        const b = e.target.closest("[data-idi]"); if (!b) return;
+        fuera(); if (b.dataset.idi !== miIdioma()) ponMiIdioma(b.dataset.idi);
+      });
+      v.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { fuera(); return; } if (e.key !== "Tab") return;
+        const l = [...v.querySelectorAll("button")], a = l[0], z = l[l.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.body.append(v); v.querySelector('[aria-pressed="true"]').focus();
+    });
+  }
   const otras = ENLACES.map(([u, n]) => `<a href="${esc(urlSegura(u))}" target="_blank" rel="noopener">${icono("enlace", "p")}<span>${esc(n)}</span></a>`).join("");
   $("ar-otras").innerHTML = otras + `<p>Los cálculos son orientativos. · <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <a href="admin.html">Acceso para publicar</a> · <span>Versión ${esc(VERSION_WEB)}</span></p>`; // v304: entrada al panel (lo pidió Lorena)
   pintaMas();

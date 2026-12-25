@@ -49,7 +49,7 @@
     const vista = document.getElementById(idVista);
     let MAPA = {}, cargado = "", turno = 0;
     const PUESTO = new WeakMap(), ORIG = new WeakMap(), TOCADOS = new Set();
-    const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
+    const T = (s, v) => { const t = ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m); return v && window.IDIOMA_PLURAL ? window.IDIOMA_PLURAL(t) : t; };
     const TH = (s, v) => html(T(s, v));
     const yo = { T, TH };
     if (!vista) return yo;
@@ -66,7 +66,8 @@
     sel.addEventListener("change", () => ponMiIdioma(sel.value));
 
     function recorre(el) {
-      if (salta(el)) return;
+      const campo = /^(INPUT|TEXTAREA)$/.test(el.tagName); // v472: de los campos, solo el texto de ejemplo y las etiquetas (nunca lo escrito)
+      if (campo ? el.getAttribute("translate") === "no" : salta(el)) return;
       for (const a of ATRIBUTOS) {
         const v = el.getAttribute(a); if (!v || !LETRA.test(v)) continue;
         const clave = "@" + a, k = junta(v), hecho = PUESTO.get(el) || {};
@@ -74,6 +75,7 @@
         const orig = ORIG.get(el) || {}; orig[clave] = v; ORIG.set(el, orig);
         el.setAttribute(a, MAPA[k]); hecho[clave] = MAPA[k]; PUESTO.set(el, hecho); TOCADOS.add(el);
       }
+      if (campo) return;
       if (esBloque(el)) {
         const k = marcado(el);
         if ((PUESTO.get(el) || {}).bloque === k || !MAPA[k] || MAPA[k] === k) return;
@@ -122,7 +124,9 @@
       vista.setAttribute("dir", idi === "ar" ? "rtl" : "ltr"); vista.setAttribute("lang", idi || "es");
       caja.setAttribute("dir", "ltr");
       let mapa = {};
-      if (idi) {
+      const entero = grupo !== "multas" && !!idi && !!window.cargaIdioma && await window.cargaIdioma(idi); // v472: idioma completo a mano: sin traducción automática (menos Multas: el padre cambia sus textos en el panel)
+      if (mio !== turno || miIdioma() !== idi) return;
+      if (idi && !entero) {
         const CACHE = "ccoo-textos-" + grupo;
         try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if (c && c.idioma === idi && c.v === VERSION_WEB && Date.now() - c.t < 86400000) mapa = c.mapa; } catch (_) {}
         if (!Object.keys(mapa).length) {

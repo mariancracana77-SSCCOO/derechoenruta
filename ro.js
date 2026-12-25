@@ -171,7 +171,7 @@
     "En Incentivos, el billete verde con un «+» son los kilómetros que te han pagado: es un plus. El marco oscuro, como un cuentakilómetros, es el total de kilómetros de la semana o del mes (no es dinero). El billete morado clarito (como los de 500) es todo lo que cobras en nómina. La caja amarilla son los kilómetros de Catalunya. En «Semana» y «Mes» tienes debajo del total una lista que te lo recuerda: «Qué es cada color». El logo de CCOO marca los días con asuntos sindicales (horas sindicales).": "La Stimulente, bancnota verde cu «+» sunt kilometrii plătiți: e un plus. Rama închisă, ca un kilometraj, este totalul de kilometri din săptămână sau din lună (nu sunt bani). Bancnota mov deschis (ca cele de 500) este tot ce încasezi pe fluturașul de salariu. Caseta galbenă sunt kilometrii din Catalunya. La «Săptămână» și «Luna» ai sub total o listă care îți amintește: «Ce înseamnă fiecare culoare». Sigla CCOO marchează zilele cu activitate sindicală (ore sindicale).",
     "Pagados": "Plătiți",
     "Nómina": "Salariu",
-    "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche y «Arreglar» la vuelve a bajar si algo se ve mal.": "Mereu sus în dreapta: «Litere» face literele mai mari, «Întunecat» pune ecranul întunecat pentru noapte, iar «Repară» descarcă din nou aplicația dacă ceva se vede greșit.",
+    "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche y «Arreglar» la vuelve a bajar si algo se ve mal.": "Mereu sus în dreapta: «Litere» face literele mai mari, «Închis» pune ecranul întunecat pentru noapte, iar «Repară» descarcă din nou aplicația dacă ceva se vede greșit.",
     "Si la app se ve rara o rota": "Dacă aplicația arată ciudat sau stricat",
     "Toca «Arreglar», arriba a la derecha (o «Reparar la app» en «Más»): se vuelve a bajar con internet. Tus datos no se borran.": "Apasă «Repară», sus în dreapta (sau «Repară aplicația» la «Mai mult»): se descarcă din nou cu internet. Datele tale nu se șterg.",
     "El mapa de tu ruta, en tres tamaños": "Harta traseului tău, în trei mărimi",
@@ -238,9 +238,9 @@
     "En Inicio, «Registro de actividades». Toca lo que vas a hacer (Conducción, Carga, Descarga, Otros trabajos, Disponibilidad): la app te pregunta «¿Empiezas…?» y tocas «Sí, empezar». Así no se cambia sin querer. Si te equivocas, «Deshacer» vuelve atrás varias veces, y en «Lo apuntado» borras o apuntas a mano. Al tocar «Finalizar jornada» en Descansos, aquí se pone Descanso. Después de cada cambio sale abajo «Deshacer» durante 10 segundos, por si le diste sin querer. Arriba, «Tu jornada en colores»: toca un color para borrarlo o cambiar su hora. Y si una actividad lleva demasiado tiempo abierta, te pregunta «¿Sigues con…?»: «Sí, sigo» o «No, paré a las…» y apunta el descanso a esa hora.": "La Inicio, «Registrul de activități». Apasă ce vei face (Conducere, Încărcare, Descărcare, Alte lucrări, Disponibilitate): aplicația te întreabă «Începi…?» și apeși «Da, încep». Așa nu se schimbă din greșeală. Dacă greșești, «Anulează» te duce înapoi de mai multe ori, iar la «Ce ai notat» ștergi sau notezi de mână. Când apeși «Finalizar jornada» la Odihne, aici se pune Odihnă. După fiecare schimbare apare jos «Deshacer» timp de 10 secunde, în caz că ai apăsat din greșeală. Sus, «Ziua ta în culori»: atinge o culoare ca s-o ștergi sau să-i schimbi ora. Iar dacă o activitate e deschisă de prea mult timp, te întreabă «Mai continui cu…?»: «Da, continui» sau «Nu, m-am oprit la…» și notează odihna la ora aceea.",
     "¿Empiezas Carga ahora?": "Începi Încărcarea acum?",
     "Letra grande y pantalla oscura": "Litere mari și ecran întunecat",
-    "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche, «Contraste» marca más los colores, y «Mis datos» guarda tu copia.": "Mereu sus în dreapta: «Litere» mărește textul, «Întunecat» face ecranul întunecat pentru noapte, «Contrast» întărește culorile, iar «Datele mele» îți salvează copia.",
+    "Siempre arriba a la derecha: «Letra» hace la letra más grande, «Oscuro» pone la pantalla oscura para la noche, «Contraste» marca más los colores, y «Mis datos» guarda tu copia.": "Mereu sus în dreapta: «Litere» mărește textul, «Închis» face ecranul întunecat pentru noapte, «Contrast» întărește culorile, iar «Datele mele» îți salvează copia.",
     "¿Te has perdido? Mira el vídeo": "Te-ai pierdut? Vezi video-ul",
-    "Arriba a la izquierda, «Me he perdido». Eliges qué quieres hacer y la app se mueve sola: te lleva al sitio, lo ilumina y te lo explica con voz, en tu idioma (español, rumano, portugués, francés, inglés o árabe).": "Sus în stânga, «M-am pierdut». Alegi ce vrei să faci și aplicația se mișcă singură: te duce acolo, luminează locul și îți explică cu voce, în limba ta (spaniolă, română, portugheză, franceză, engleză sau arabă).",
+    "Arriba, el botón azul «Me he perdido». Eliges qué quieres hacer y la app se mueve sola: te lleva al sitio, lo ilumina y te lo explica con voz, en tu idioma (español, rumano, portugués, francés, inglés o árabe).": "Sus, butonul albastru «M-am pierdut». Alegi ce vrei să faci și aplicația se mișcă singură: te duce acolo, luminează locul și îți explică cu voce, în limba ta (spaniolă, română, portugheză, franceză, engleză sau arabă).",
     "Ver el vídeo que te lleva por la app": "Vezi video-ul care te poartă prin aplicație",
     "Con voz y en tu idioma": "Cu voce și în limba ta",
     "Claro": "Luminos",
@@ -405,7 +405,7 @@
     // v310: «Mi día» del Inicio
     "Mi día": "Ziua mea", "Conducido": "Condus", "en esta jornada": "în această zi de lucru", "Sin apuntar": "Nenotat", "Sin jornada": "Fără zi de lucru", "Ganado hoy": "Câștigat azi", "apuntado hoy": "notat azi", "Apunta tu día": "Notează-ți ziua", "Hoy es festivo: {fiesta}": "Azi este sărbătoare: {fiesta}", "Hoy estás de vacaciones": "Azi ești în concediu", "Hoy es tu día libre": "Azi este ziua ta liberă", "Desde las {hora}": "De la {hora}", "Conduciendo": "Conduci", "Estás conduciendo": "Conduci", "Estás trabajando": "Lucrezi", "Estás disponible": "Ești disponibil", "Estás en pausa": "Ești în pauză", "Estás descansando": "Te odihnești", "llevas": "până acum", "Descansa a las {hora}": "Pauza la {hora}", "Cargando": "Încărcare", "Descargando": "Descărcare", "Esperando": "Aștepți", "En pausa": "În pauză", "Llevas {tiempo}": "De {tiempo}", "Tu jornada sigue en marcha": "Ziua de lucru continuă", "Apunta cuándo empiezas": "Notează când începi", "Apunta cuándo empiezas mañana": "Mâine notează când începi", "esta semana {total}": "săptămâna aceasta {total}", "¿Sigues trabajando?": "Mai lucrezi?", "Llevas {tiempo} sin cambiar. Toca para revisarlo": "De {tiempo} fără schimbare. Atinge ca să verifici",
     "Jornada en marcha": "Zi de lucru în desfășurare", "Empieza tu jornada": "Începe-ți ziua de lucru",
-    "Menú": "Meniu", "Inicio": "Acasă", "Mis descansos": "Odihna mea", "Aparcamientos": "Parcări", "Mis incentivos": "Primele mele", "Más": "Mai mult", "Descansos": "Odihne", "Busca un concepto": "Caută un element", "Por ejemplo: domingo, noche, dormir": "De exemplu: duminică, noapte, dormit", "Ir a un grupo": "Mergi la un grup", "Ir a:": "Mergi la:", "con algo marcado": "cu ceva bifat", "Otros": "Altele", "No hay nada con esa palabra. Prueba con otra.": "Nu există nimic cu acest cuvânt. Încearcă altul.", "Incentivos": "Prime", "Aparcar": "Parcare", "Letra": "Litere", "Contraste": "Contrast", "Oscuro": "Întunecat", "Te quedan": "Mai ai", "hoy en carretera": "azi pe drum", "Hoy sin kilómetros": "Azi fără kilometri", "Apunta los km de hoy": "Notează km de azi",
+    "Menú": "Meniu", "Inicio": "Acasă", "Mis descansos": "Odihna mea", "Aparcamientos": "Parcări", "Mis incentivos": "Primele mele", "Más": "Mai mult", "Descansos": "Odihne", "Busca un concepto": "Caută un element", "Por ejemplo: domingo, noche, dormir": "De exemplu: duminică, noapte, dormit", "Ir a un grupo": "Mergi la un grup", "Ir a:": "Mergi la:", "con algo marcado": "cu ceva bifat", "Otros": "Altele", "No hay nada con esa palabra. Prueba con otra.": "Nu există nimic cu acest cuvânt. Încearcă altul.", "Incentivos": "Prime", "Aparcar": "Parcare", "Letra": "Litere", "Contraste": "Contrast", "Oscuro": "Închis", "Te quedan": "Mai ai", "hoy en carretera": "azi pe drum", "Hoy sin kilómetros": "Azi fără kilometri", "Apunta los km de hoy": "Notează km de azi",
     "Más herramientas": "Mai multe instrumente", "Idioma · Mis datos": "Limbă · Datele mele",
     "Derecho en Ruta": "Derecho en Ruta", "Volver arriba": "Înapoi sus", "Estás en": "Te afli la",
     // Inicio
@@ -450,7 +450,7 @@
     "Registro de actividades": "Registrul de activități", "Mis documentos": "Documentele mele", "Mi carpeta de pruebas": "Dosarul meu cu dovezi",
     "Cargas que sobresalen": "Mărfuri care depășesc gabaritul", "Peso por ejes y estiba": "Greutate pe axe și amarare", "Conversor rápido": "Convertor rapid",
     "Test de ADR": "Test ADR", "Diccionario del conductor": "Dicționarul șoferului", "Tapar datos privados": "Acoperă datele personale",
-    "Mi finiquito": "Lichidarea mea", "Mi hora ordinaria": "Ora mea normală", "Mi jubilación": "Pensionarea mea", "Mi baja médica": "Concediul meu medical",
+    "Mi finiquito": "Decontul meu final", "Mi hora ordinaria": "Ora mea normală", "Mi jubilación": "Pensionarea mea", "Mi baja médica": "Concediul meu medical",
     "Comparadora de nóminas": "Comparator de fluturași de salariu", "Compañeros cerca": "Colegi în apropiere", "Mercadillo de compañeros": "Piața colegilor",
     "Utilidades en ruta": "Utilități pe drum",
     "Avisos": "Anunțuri", "Calendario": "Calendar", "Convenio": "Contract colectiv", "Calcula": "Calculează", "Actas": "Procese-verbale",
@@ -486,7 +486,7 @@
     "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves. Abajo, los enlaces al Comité y al sindicato.": "Aici este tot restul, pe grupe și cu o linie care explică fiecare unealtă: registru, documente, amenzi, gabarite, calculatoare… Folosește căutarea dacă nu o vezi. Jos, linkurile către Comitet și sindicat.",
     "Buscar": "Caută",
     "Cámbialo al rumano (o a otro idioma)": "Schimbă în română (sau în altă limbă)",
-    "Arriba, en Descansos e Incentivos, y en «Más» > «Idioma · Language» puedes elegir Română. Los textos largos tardan unos segundos la primera vez.": "Sus, la Odihne și Stimulente, și la «Mai mult» > «Limbă · Language» poți alege Română. Textele lungi durează câteva secunde prima dată.",
+    "Arriba a la izquierda, el botón «Idioma» (el de la bola del mundo, siempre a la vista): elige Română u otro idioma y cambia toda la app. También está en «Más» > «Idioma · Language».": "Sus în stânga, butonul «Limbă» (cel cu globul, mereu la vedere): alegi Română sau altă limbă și se schimbă toată aplicația. Îl ai și în «Mai mult» > «Limbă · Language».",
     "Tus datos están solo en tu móvil": "Datele tale sunt doar pe telefonul tău",
     "No se guardan en internet. Haz una copia de vez en cuando en «Más» > «Mis datos». Si cambias de móvil, la traes de vuelta.": "Nu se salvează pe internet. Fă o copie din când în când la «Mai mult» > «Datele mele». Dacă schimbi telefonul, o aduci înapoi.",
     "Copia": "Copie",
@@ -633,6 +633,8 @@
     "Elegir de qué va": "Alege despre ce e",
     "Hecho": "Gata", "Es una ayuda para organizarte, no una prueba oficial.": "Este un ajutor pentru organizare, nu o dovadă oficială.",
     "1 día": "1 zi", "{d} días": "{d} zile", "1 día y {h} h": "1 zi și {h} h", "{d} días y {h} h": "{d} zile și {h} h",
+    "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Aici este tot restul, pe grupe și cu o linie care explică fiecare unealtă: registru, documente, amenzi, gabarite, calculatoare… Folosește căutarea dacă nu o vezi.",
+    "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "La Odihne, «Ce ai notat» > «Salvează o copie (PDF)». La Stimulente, «Săptămână» și «Luna» au butonul pentru a descărca PDF-ul; la «Săptămână» poți alege «Tip de PDF»: «Cu detalii» sau «Rezumatul săptămânii». Îl poți arăta sau îl folosești ca să-ți recuperezi datele pe alt telefon.",
   };
   // Frases con números o nombres dentro (las del Inicio que cambian con los datos)
   const PAT = [
@@ -662,14 +664,48 @@
     // v301: el diccionario de Descansos, Incentivos, Aparcar y Registro va en un segundo archivo (ro-mas.js → window.RO_MAS), también sin internet
     const M = D.MAS && D.MAS(); if (M && Object.prototype.hasOwnProperty.call(M, s)) return M[s];
     for (const [re, r] of D.PAT || []) if (re.test(s)) return s.replace(re, r);
+    // v472: textos con huecos («Leer {a} clientes») de las herramientas que escriben el texto directamente (window.IDIOMA_HUECOS[cod])
+    for (const [re, r] of huecosDe(cod || idioma())) { const m = re.exec(s); if (m) return (cod || idioma()) !== "ro" ? rellena(r, m) : deRo(rellena(r, m)); }
     return null;
   };
+  const rellena = (r, m) => r.replace(/\{(\w+)\}/g, (x, k) => (m.groups && m.groups[k] != null ? m.groups[k] : x));
+  // v472 (Lorena: «sí, empieza los idiomas y hazlo todo»): los textos de TODAS las herramientas van en idiomas/<cod>.js, que solo se baja si ese
+  // idioma está elegido (para que la app no pese más en español). Cada archivo llama a window.registraHerramientas(cod, textos, conHuecos).
+  // Con él ya no hace falta la traducción automática. Si no se puede bajar, todo sigue como antes. sw.js lo guarda para usarlo sin internet.
+  const HERR = { ro: 1 }, pidiendo = {};
+  window.registraHerramientas = (cod, textos, conHuecos) => {
+    const D = DICC[cod], M = D && D.MAS && D.MAS(); if (!M) return;
+    Object.keys(textos).forEach(k => { if (!Object.prototype.hasOwnProperty.call(M, k)) M[k] = textos[k]; });
+    Object.keys(D.M).forEach(k => { if (!Object.prototype.hasOwnProperty.call(M, k)) M[k] = D.M[k]; }); // los títulos y nombres de siempre, también para zona-idioma.js
+    (window.IDIOMA_HUECOS = window.IDIOMA_HUECOS || {})[cod] = conHuecos; HERR[cod] = 2;
+  };
+  // Da true si el idioma está entero (el archivo ya está o acaba de llegar)
+  window.cargaIdioma = (cod) => {
+    if (HERR[cod] === 2) return Promise.resolve(true);
+    if (!HERR[cod]) return Promise.resolve(false);
+    return pidiendo[cod] || (pidiendo[cod] = new Promise(fin => {
+      const s = document.createElement("script"); s.src = "idiomas/" + cod + ".js?v=" + VERSION_WEB;
+      s.onload = () => { fin(HERR[cod] === 2); if (HERR[cod] === 2 && idioma() === cod) dispatchEvent(new Event("mi-idioma")); };
+      s.onerror = () => { delete pidiendo[cod]; s.remove(); fin(false); };
+      document.head.append(s);
+    }));
+  };
+  const HUECOS = {};
+  function huecosDe(cod) {
+    if (HUECOS[cod]) return HUECOS[cod];
+    const d = (window.IDIOMA_HUECOS || {})[cod]; if (!d) return [];
+    return (HUECOS[cod] = Object.entries(d).map(([es, t]) => [new RegExp("^" + es.split(/\{(\w+)\}/).map((x, i) => (i % 2 ? `(?<${x}>.+?)` : x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("") + "$"), t]));
+  }
   const aRo = (s) => aMano(s, "ro");
-  window.RO_T = (s, v) => { if (!DICC[idioma()]) return null; const t = aMano(s); return t == null ? null : huecos(t, v); };
+  // Rumano: con 20 o más (y 0 al final de las centenas) lleva «de» («15 zile», «20 de zile», «115 ani», «120 de ani»). Solo se mira al poner el número.
+  const deRo = (s) => s.replace(/(^|[^\d.,])(\d+) (?:de )?(zile|ani|luni|săptămâni|ore|minute|clienți|fișe|poze|fotografii|cuvinte|rânduri)(?![\p{L}])/gu, (m, a, n, p) => a + n + (+n && (+n % 100 === 0 || +n % 100 >= 20) ? " de " : " ") + p);
+  window.IDIOMA_PLURAL = (s) => (idioma() === "ro" ? deRo(s) : s);
+  window.RO_T = (s, v) => { if (!DICC[idioma()]) return null; const t = aMano(s); return t == null ? null : v ? window.IDIOMA_PLURAL(huecos(t, v)) : t; };
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
-  const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-rutasegura", "#v-normativa", "#v-foro"]; // v301: también el texto fijo de las 4 pantallas principales
+  const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-rutasegura", "#v-normativa", "#v-foro",
+    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const origAttr = new WeakMap();
@@ -688,16 +724,14 @@
         const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) {
           const par = n.parentNode && n.parentNode.nodeName;
-          if (par === "SCRIPT" || par === "STYLE" || par === "OPTION") continue;
+          if (par === "SCRIPT" || par === "STYLE" || (par === "OPTION" && !n.parentNode.hasAttribute("value")) || n.parentNode.closest("[translate='no'], .zc-idioma, #ar-idioma")) continue;
           const t = norm(n.nodeValue); if (!t) continue;
           const r = aMano(t); if (r == null || r === t) continue;
           if (!guardado.has(n)) guardado.set(n, n.nodeValue);
           n.nodeValue = n.nodeValue.replace(t, r);
         }
         raiz.querySelectorAll("[aria-label], [placeholder], [title]").forEach(el => {
-          const o = {  "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves.": "Aici este tot restul, pe grupe și cu o linie care explică fiecare unealtă: registru, documente, amenzi, gabarite, calculatoare… Folosește căutarea dacă nu o vezi.",
-  "En Descansos, «Lo apuntado» > «Guardar una copia (PDF)». En Incentivos, «Semana» y «Mes» tienen el botón para descargar el PDF; en «Semana» puedes elegir «Tipo de PDF»: «Con detalles» o «Resumen de la semana». Sirve para enseñarlo o para recuperar tus datos en otro móvil.": "La Odihne, «Ce ai notat» > «Salvează o copie (PDF)». La Stimulente, «Săptămână» și «Luna» au butonul pentru a descărca PDF-ul; la «Săptămână» poți alege «Tip de PDF»: «Cu detalii» sau «Rezumatul săptămânii». Îl poți arăta sau îl folosești ca să-ți recuperezi datele pe alt telefon.",
-}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
+          const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
           if (Object.keys(o).length && !el.dataset.roOrig) el.dataset.roOrig = JSON.stringify(o);
         });
       }));
@@ -710,6 +744,8 @@
   }
   function programa() { if (pendiente) return; pendiente = requestAnimationFrame(() => { pendiente = 0; aplica(); }); }
   if (typeof MutationObserver === "function") obs = new MutationObserver(programa);
+  const pideHerr = () => { const c = idioma(); if (HERR[c] === 1) window.cargaIdioma(c); };
+  addEventListener("mi-idioma", pideHerr); addEventListener("online", pideHerr); setTimeout(pideHerr, 0);
   addEventListener("mi-idioma", () => { obs && obs.disconnect(); restaura(); aplica(); if (DICC[idioma()]) { document.documentElement.setAttribute("lang", idioma()); observa(); } else document.documentElement.setAttribute("lang", "es"); });
   addEventListener("hashchange", () => setTimeout(programa, 50));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(() => { aplica(); observa(); if (DICC[idioma()]) document.documentElement.setAttribute("lang", idioma()); }, 0)); else setTimeout(() => { aplica(); observa(); if (DICC[idioma()]) document.documentElement.setAttribute("lang", idioma()); }, 0);
