@@ -1750,6 +1750,7 @@ body.ar #ar-grupos .ar-gl a[href="#sancion"] > .icono:first-child { border-radiu
 body.ar #ar-grupos .ar-gl a[href="#seguro"] > .icono:first-child { border-radius: 6px; background: linear-gradient(#d9b44a, #d9b44a) 0 calc(100% - 6px) / 100% 4px no-repeat, #1f4c8a !important; color: #fff !important; box-shadow: var(--obj-sombra); }
 body.ar #ar-grupos .ar-gl a[href="#asistente"] > .icono:first-child { border-radius: 12px 12px 12px 3px; background: #142f49 !important; color: #f28c28 !important; box-shadow: var(--obj-sombra); }
 body.ar #ar-grupos .ar-gl a[href="#ensenar"] > .icono:first-child { border-radius: 4px; background: #ffc61a !important; color: #1b1b1b !important; box-shadow: inset 0 0 0 3px #1b1b1b, var(--obj-sombra); }
+body.ar #ar-grupos .ar-gl a[href="#hoy"] > .icono:first-child { border-radius: 4px; background: linear-gradient(#5b6470, #5b6470) 50% 0 / 40% 5px no-repeat, #fdfdfb !important; color: #1e5fb0 !important; box-shadow: inset 0 0 0 3px #8a6a45, var(--obj-sombra); }
 /* --- Registro: cada actividad es su objeto (el color de siempre; la que está en marcha, con su marco y su luz de «grabando») --- */
 #v-registro .rg-b { position: relative; border: 0 !important; color: var(--letra) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, .25); }
 #v-registro .rg-b .icono { color: var(--letra) !important; }
@@ -2526,9 +2527,9 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
    Simulador de carga = palé con la cincha naranja · Peso por ejes = báscula con pantalla roja · Carpeta de pruebas = foto
    instantánea · Normativa = documento oficial con el sello · Foro = emisora con rejilla · Mi calendario = agenda de
    espiral · Conversor = tique partido en dos · Testigos = cuadro de mandos de noche · Utilidades = caja de herramientas. */
-body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-micalendario, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar) > h1.titulo-vista {
+body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-micalendario, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar, #v-hoy) > h1.titulo-vista {
   margin-inline: 0; padding: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); overflow: visible; }
-body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-micalendario, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar) > h1.titulo-vista::after { display: none; }
+body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-micalendario, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar, #v-hoy) > h1.titulo-vista::after { display: none; }
 /* Calcula: calculadora gris con la pantalla verde arriba */
 body.ar #v-calcula > h1.titulo-vista { color: #1d2a12; border-radius: 14px; padding-top: 22px;
   background: linear-gradient(#b9d49a, #a3c381) 12px 10px / calc(100% - 24px) calc(100% - 20px) no-repeat, #3b4048;
@@ -2584,6 +2585,11 @@ body.ar #v-asistente > h1.titulo-vista .ar-hic { background: #142f49; color: #f2
 /* v463 Enseñar y señalar: el cartel que se enseña por la ventanilla, amarillo con el marco negro */
 body.ar #v-ensenar > h1.titulo-vista { color: #1b1b1b; border-radius: 6px; background: #ffc61a; box-shadow: inset 0 0 0 5px #1b1b1b, 0 2px 6px rgba(0, 0, 0, .2); padding: 22px; }
 body.ar #v-ensenar > h1.titulo-vista .ar-hic { background: #1b1b1b; color: #ffc61a; }
+/* v465 Mis clientes de hoy: la hoja de reparto en la tablilla, papel con renglones y la pinza arriba */
+body.ar #v-hoy > h1.titulo-vista { color: #1b1b1b; border-radius: 6px; padding-top: 26px;
+  background: linear-gradient(#5b6470, #5b6470) 50% 0 / 34% 10px no-repeat, repeating-linear-gradient(180deg, transparent 0 13px, rgba(30, 95, 176, .12) 13px 14px), #fdfdfb;
+  box-shadow: inset 0 0 0 4px #8a6a45, 0 2px 6px rgba(0, 0, 0, .2); }
+body.ar #v-hoy > h1.titulo-vista .ar-hic { background: #1e5fb0; color: #fff; }
 /* Simulador de carga: caja de cartón sobre palé, con la cincha naranja de trincar */
 body.ar #v-carga > h1.titulo-vista { color: #3a2410; border-radius: 4px; margin-bottom: 20px;
   background: linear-gradient(90deg, transparent 72%, #f07c13 72% 78%, transparent 78%), linear-gradient(#e2b97a, #d1a35e);

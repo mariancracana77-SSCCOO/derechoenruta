@@ -1,0 +1,2 @@
+Tesseract.js 7.0.0 (Apache 2.0), tesseract.js-core 7.0.0 (Apache 2.0) y el idioma español de tessdata «best_int» (Apache 2.0, @tesseract.js-data/spa 1.0.0).
+Alojado aquí (v465) para leer fotos de hojas de reparto EN EL MÓVIL, sin mandarlas a nadie. Solo se descarga al pulsar «Leer» en «Mis clientes de hoy».

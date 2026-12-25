@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 465,
+   "fecha": "2026-12-25",
+   "titulo": "Mis clientes de hoy",
+   "cambios": [
+    {
+     "que": "Nueva lista de los clientes del día: escríbelos o tráelos de tu cuaderno «Clientes», y de cada uno tienes «Ver en el mapa», «Buscar horario» y «Llamar». También puedes hacer una foto a la hoja de reparto o subir el PDF: el móvil lee las líneas y tú las corriges antes de pasarlas. La foto no se guarda ni sale del móvil.",
+     "ver": "Más > En ruta > Mis clientes de hoy"
+    }
+   ]
+  },
+  {
    "v": 464,
    "fecha": "2026-12-25",
    "titulo": "Panel sin las cosas del sindicato",
