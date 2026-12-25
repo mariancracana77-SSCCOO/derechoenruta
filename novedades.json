@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 463,
+   "fecha": "2026-12-25",
+   "titulo": "Enseñar y señalar",
+   "cambios": [
+    {
+     "que": "Frases grandes en francés, inglés, alemán, italiano y portugués para enseñarlas o hacerlas escuchar en el muelle, en una avería o en un control. Puedes añadir las tuyas.",
+     "ver": "Más > Aprender y papeles > Enseñar y señalar"
+    }
+   ]
+  },
+  {
    "v": 461,
    "fecha": "2026-12-24",
    "titulo": "Sanción, Seguro y Asistente legal más cuidados",
