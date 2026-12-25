@@ -268,13 +268,11 @@
     if (alAtras) { removeEventListener("popstate", alAtras); alAtras = null; }
     const v = document.createElement("div"); v.className = "modal-velo mud-velo";
     const ar = idi() === "ar";
-    const ops = `<option value="">Español</option>` + Object.entries(window.IDIOMAS || {}).map(([k, n]) => `<option value="${ec(k)}">${ec(n)}</option>`).join("");
     v.innerHTML = `<div class="modal mudanza" role="dialog" aria-modal="true" aria-labelledby="mud-tit" lang="${ar ? "ar" : idi()}" dir="${ar ? "rtl" : "ltr"}" data-paso="inicio">
       <div class="mud-cab"><h2 id="mud-tit">${ec(t("titulo"))}</h2>
         <button type="button" class="mud-x" data-cerrar aria-label="${ec(t("cerrar"))}" title="${ec(t("cerrar"))}">×</button></div>
       <div class="mud-cuerpo">
         <section class="mud-paso mud-inicio" data-p="inicio">
-          <label class="mud-idioma"><span translate="no">${ec(t("idioma"))}</span><select id="mud-idioma">${ops}</select></label>
           <p class="mud-intro">${ec(t("intro"))}</p>
           <h3>${ec(t("como"))}</h3>
           <ol class="mud-pasos"><li>${ec(t("p1"))}</li><li>${ec(t("p2"))}</li><li>${ec(t("p3"))}</li></ol>
@@ -311,11 +309,9 @@
       $m(".mud-cuerpo").scrollTop = 0;
       if (foco) $m(foco)?.focus();
     };
-    $m("#mud-idioma").value = idi() === "es" ? "" : idi();
     let pendiente = null, recargar = false, cerrada = false;
     const listo = () => { recargar = true; const b = $m("[data-pie]"); b.textContent = t("listo"); b.classList.remove("sec"); };
     leeAntes().then(a => { if (a) $m(".mud-deshacer").hidden = false; });
-    $m("#mud-idioma").onchange = (e) => { if (typeof ponMiIdioma === "function") ponMiIdioma(e.target.value); abrir(enfoque); banda(); botonCab(); };
     const cierra = (porAtras) => {
       if (cerrada) return; cerrada = true; v.remove();
       if (alAtras) { removeEventListener("popstate", alAtras); alAtras = null; }

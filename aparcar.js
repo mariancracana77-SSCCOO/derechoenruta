@@ -718,7 +718,6 @@
     filtraNormas();
   });
   document.addEventListener("input", (e) => { if (e.target.id === "apc-normas-q") filtraNormas(); });
-  document.addEventListener("change", (e) => { if (e.target.id === "apc-normas-idioma") { const m = $("apc-normas-trad"); if (m) { m.textContent = e.target.value ? "…" : ""; m.className = "msg"; } ponMiIdioma(e.target.value); } });
 
   async function cargaProhibiciones() {
     try {
@@ -795,8 +794,7 @@
     const idi = miIdioma();
     const nomIdi = idi ? nomPais : (k, n) => n;
     caja.innerHTML = `<section class="apc-prohib-todas" aria-labelledby="apc-prohib-todas-tit" lang="${esc(idi || "es")}" dir="${idi === "ar" ? "rtl" : "ltr"}">
-      <div class="apc-normas-cab"><h2 class="tit-seccion" id="apc-prohib-todas-tit">${esc(T("Prohibiciones y restricciones por país"))}</h2>
-      <label class="apc-normas-idioma">${icono("idioma", "p")}<span class="sr-only">Idioma</span><select id="apc-normas-idioma"><option value="">Español</option>${Object.entries(IDIOMAS).map(([c, n]) => `<option value="${esc(c)}"${c === idi ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
+      <div class="apc-normas-cab"><h2 class="tit-seccion" id="apc-prohib-todas-tit">${esc(T("Prohibiciones y restricciones por país"))}</h2></div>
       <p class="msg" id="apc-normas-trad" aria-live="polite"></p>
       ${orden.length ? `<p class="apc-nota">${esc(T("Las prohibiciones que tiene apuntadas la sección y la web oficial de cada país. Con una ruta calculada, arriba te digo cuáles te pillan por el camino según la hora de salida."))}</p>
       ${info.lista.length ? `<p class="aviso-oficial">${icono("alerta", "p")}<span>${esc(T("Orientativo: antes de salir, compruébalo en la web oficial. Revisado por última vez: {fecha}.", { fecha: info.revisado }))}${info.trad ? " " + esc(T("Las páginas en otro idioma se pueden traducir al abrirlas: en Android, toca «Traducir» o los tres puntos y «Traducir»; en iPhone, el botón «aA» y «Traducir».")) : ""}</span></p>` : ""}
@@ -1625,9 +1623,7 @@
   }
   function pintaGuiaApc() {
     const caja = $("apc-guia-cuerpo"); if (!caja) return;
-    const pasos = GUIA_APC(), sel = $("apc-guia-idioma");
-    if (sel && !sel.options.length) sel.innerHTML = `<option value="">Español</option>` + Object.entries(IDIOMAS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
-    if (sel) sel.value = miIdioma();
+    const pasos = GUIA_APC();
     caja.setAttribute("lang", miIdioma() || "es"); caja.setAttribute("dir", miIdioma() === "ar" ? "rtl" : "ltr");
     caja.innerHTML = guiaPasosHTML(pasos, { ir: T("Ir"), irA: (t) => T("Ir a: {t}", { t }) });
     caja.querySelectorAll("[data-guia-ir]").forEach(b => b.onclick = () => irAGuia(pasos[+b.dataset.guiaIr][2]));
@@ -1638,7 +1634,6 @@
     addEventListener("hashchange", () => { if (location.hash === "#restricciones") pintaTodasProhib(); });
     pintaFormulario();
     pintaGuiaApc();
-    if ($("apc-guia-idioma")) $("apc-guia-idioma").onchange = () => ponMiIdioma($("apc-guia-idioma").value);
     const repintaFicha = () => { if ($("apc-prohib-todas")?.childElementCount) pintaTodasProhib(); };
     addEventListener("mi-idioma", async () => { await cargaIdiomaApc(); pintaGuiaApc(); repintaFicha(); });
     cargaIdiomaApc().then(() => { pintaGuiaApc(); if (miIdioma()) repintaFicha(); });

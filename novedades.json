@@ -2,6 +2,43 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 480,
+   "fecha": "2026-12-26",
+   "titulo": "Cuántas visitas tiene cada anuncio del mercadillo",
+   "cambios": [
+    {
+     "que": "Quien pone un anuncio en el Mercadillo ve cuántas veces se ha abierto y cuántas veces han pulsado «Contactar»: hoy, esta semana y en total.",
+     "ver": "mercadillo"
+    },
+    {
+     "que": "En el panel, la lista del Mercadillo enseña las mismas cifras en cada anuncio. Empiezan a contar desde hoy y no se guarda quién lo mira."
+    }
+   ]
+  },
+  {
+   "v": 479,
+   "fecha": "2026-12-26",
+   "titulo": "«Frases» en la barra y menos botones repetidos",
+   "cambios": [
+    {
+     "que": "La pantalla ya no se mueve sola al tocar una actividad o «+ Apuntar algo a mano» en el Registro.",
+     "ver": "registro"
+    },
+    {
+     "que": "Abajo, a la izquierda, ahora está «Frases» (Frases y traducciones) en vez de «Registro». El Registro se abre desde Inicio, con «Ver todo el registro», o desde «Más».",
+     "ver": "ensenar"
+    },
+    {
+     "que": "El botón grande «Ver el vídeo» es ahora un «?» pequeño, «Ayuda». Explica la pantalla en el idioma que tengas puesto arriba.",
+     "ver": "descansos"
+    },
+    {
+     "que": "El idioma se cambia en un solo sitio: el botón de arriba a la izquierda. Se han quitado los selectores repetidos y el botón «Traducir» de actas y convenio.",
+     "ver": "mas"
+    }
+   ]
+  },
+  {
    "v": 478,
    "fecha": "2026-12-26",
    "titulo": "Guía del panel propia",
