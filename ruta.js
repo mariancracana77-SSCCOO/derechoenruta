@@ -351,13 +351,19 @@
     // tocarlo lo vuelve a poner grande y la X lo cierra. Se cuelga de <body> porque la pantalla del Registro se esconde al irte.
     minimiza() {
       const c = this.capa; if (!c || c.hidden || !this.abierto) return;
-      this.mini = true; c.classList.remove("rg-mapa-grande"); c.classList.add("rg-mapa-flota", "rg-mapa-mini"); c.removeAttribute("role"); c.removeAttribute("aria-modal");
+      this.mini = true; c.classList.remove("rg-mapa-grande", "rg-mapa-completa"); c.classList.add("rg-mapa-flota", "rg-mapa-mini"); c.removeAttribute("role"); c.removeAttribute("aria-modal");
       document.body.classList.remove("rg-mapa-abierto"); document.body.appendChild(c);
       setTimeout(() => { if (this.m) { this.m.invalidateSize(); this.encuadra(); } }, 80);
     },
     amplia() {
       const c = this.capa; if (!c || !this.mini) return;
       c.classList.remove("rg-mapa-mini"); this.mini = false; c.classList.toggle("rg-mapa-medio", sencillo()); this.grande(true);
+    },
+    completa(on) {
+      const c = this.capa; if (!c) return;
+      c.classList.toggle("rg-mapa-completa", on);
+      const b = c.querySelector("[data-m=completa]"); if (b) { b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? T("Salir de la pantalla completa") : T("Pantalla completa")); if (this.svgC) b.innerHTML = this.svgC[on ? 1 : 0]; }
+      setTimeout(() => { if (this.m) { this.m.invalidateSize(); this.encuadra(); } }, 80);
     },
     devuelve() { // vuelta a la pantalla del Registro: el mapa vuelve a su sitio
       const c = this.capa; if (!c || !c.classList.contains("rg-mapa-flota")) return;
@@ -371,6 +377,7 @@
     },
     grande(on) {
       const c = this.capa; c.classList.toggle("rg-mapa-grande", on); document.body.classList.toggle("rg-mapa-abierto", on);
+      if (!on && c.classList.contains("rg-mapa-completa")) this.completa(false);
       if (!on) { const v = $("v-registro"); if (v) v.classList.remove("rg-mapa-ver"); } // v427: al cerrar el mapa pedido solo para ver la ruta, vuelve a esconderse
       if (on) { c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); } else { c.removeAttribute("role"); c.removeAttribute("aria-modal"); }
       const g = c.querySelector("[data-m=grande]"); g.setAttribute("aria-pressed", String(on)); g.setAttribute("aria-label", on ? T("Ver el mapa más pequeño") : T("Ver el mapa en grande"));
@@ -410,6 +417,9 @@
       const SVG_X = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       const ach = document.createElement("button"); ach.type = "button"; ach.className = "rg-mb rg-mb-achica"; ach.dataset.m = "achica"; ach.setAttribute("aria-label", T("Hacer el mapa pequeño")); ach.innerHTML = SVG_ACH;
       c.querySelector(".rg-mapa-bot").appendChild(ach);
+      // v467 (Lorena: «no solo mitad y pequeño, también pantalla grande»): en el modo sencillo el mapa sale a media pantalla; este botón lo pone en pantalla completa y vuelve
+      const com = document.createElement("button"); com.type = "button"; com.className = "rg-mb rg-mb-completa"; com.dataset.m = "completa"; com.setAttribute("aria-pressed", "false"); com.setAttribute("aria-label", T("Pantalla completa")); const SVG_FULL = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SVG_SALE = '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'; com.innerHTML = SVG_FULL;
+      c.querySelector(".rg-mapa-bot").appendChild(com); this.svgC = [SVG_FULL, SVG_SALE];
       const mini = document.createElement("div"); mini.className = "rg-mini-bot";
       mini.innerHTML = `<button type="button" class="rg-mb" data-m="amplia" aria-label="${esc(T("Agrandar el mapa"))}">${SVG_AGR}</button><button type="button" class="rg-mb" data-m="x" aria-label="${esc(T("Cerrar el mapa"))}">${SVG_X}</button>`;
       c.appendChild(mini);
@@ -420,6 +430,7 @@
         const q = b.dataset.m;
         if (q === "achica") this.minimiza();
         else if (q === "amplia") this.amplia();
+        else if (q === "completa") this.completa(!c.classList.contains("rg-mapa-completa"));
         else if (q === "x") this.cierra();
         else if (q === "grande") this.grande(!c.classList.contains("rg-mapa-grande"));
         else if (q === "mas" && this.m) this.m.zoomIn();

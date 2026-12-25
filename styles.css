@@ -4504,3 +4504,7 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 .hoy-a .icono { width: 1.2em; height: 1.2em; }
 .hoy-quita { margin-left: auto; width: 44px; min-height: 44px; border: 1px solid var(--linea); border-radius: 10px; background: var(--tarjeta); color: var(--suave); cursor: pointer; }
 .hoy-quita .icono { width: 1.2em; height: 1.2em; }
+/* v467 (Lorena: «no solo mitad y pequeño, también pantalla grande»): botón de pantalla completa, solo con el mapa a media pantalla (modo sencillo) */
+.rg-mb-completa { display: none; }
+body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande .rg-mb-completa, .rg-mapa-capa.rg-mapa-flota.rg-mapa-medio.rg-mapa-grande .rg-mb-completa { display: inline-grid !important; }
+body.rg-mapa-abierto .rg-mapa-capa.rg-mapa-grande.rg-mapa-completa { inset: 0 !important; height: 100% !important; height: 100dvh !important; max-height: none !important; border-radius: 0 !important; border-top: 0 !important; }

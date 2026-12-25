@@ -15,7 +15,7 @@ const PASOS = [["Inicio: lo importante", "inicio"], ["Al empezar a trabajar", "j
     await p.goto(BASE + "index.html#guia"); await p.waitForTimeout(6000);
     if (idi === "ro") { await p.evaluate(() => window.ponMiIdioma("ro")); await p.waitForTimeout(1500); }
     const pasos = await p.locator("li.gd-paso").evaluateAll(a => a.map(e => ({ t: e.querySelector("h2").innerText, p: e.querySelector("p").innerText, w: e.getBoundingClientRect().width })));
-    const n = pasos.length; ok(n === 22, `${tema}/${idi}: la guía tiene 22 pasos (${n})`);
+    const n = pasos.length; ok(n === 26, `${tema}/${idi}: la guía tiene 26 pasos (${n})`);
     if (idi === "es") {
       for (const [t] of PASOS) ok(pasos.some(x => x.t.includes(t)), `${tema}/es: está el paso «${t}»`);
       const reg = pasos.filter(x => /^Registro/.test(x.t)); ok(reg.length === 3 && reg.every(x => x.p.length < 1100), `${tema}/es: el Registro son 3 pasos cortos (${reg.map(x => x.p.length)})`);

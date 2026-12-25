@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 467,
+   "fecha": "2026-12-25",
+   "titulo": "Mapa en pantalla completa y guías al día",
+   "cambios": [
+    {
+     "que": "El mapa de tu ruta se puede poner en pantalla completa, además de a media pantalla y pequeño.",
+     "ver": "Más > Trabajo diario > Registro de actividades"
+    },
+    {
+     "que": "La guía en imágenes y «Me he perdido» explican lo nuevo: Mis clientes de hoy, los papeles y enseñar frases en otro idioma.",
+     "ver": "Más > Guía en imágenes"
+    }
+   ]
+  },
+  {
    "v": 466,
    "fecha": "2026-12-25",
    "titulo": "Clientes y Mis clientes de hoy, unidos",
