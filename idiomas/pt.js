@@ -1,6 +1,13 @@
 // Portugués de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("pt", {
+  "¿Borrar esta ruta?": "Apagar esta rota?",
+  "Borrar esta ruta": "Apagar esta rota",
+  "No, dejarla": "Não, manter",
+  "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Sai deste telemóvel, também de «Estacionar», e não se pode desfazer. Se precisares dela outra vez, volta a calculá-la.",
+  "Ruta borrada.": "Rota apagada.",
+  "No se ha podido borrar la ruta. Prueba otra vez.": "Não foi possível apagar a rota. Tenta outra vez.",
+  "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Rota apagada. Sem internet não consegui retirar os avisos: se os tinhas pedido, podem chegar até 2 horas depois da hora de chegada.",
   "Toda la lista": "A lista toda",
   "Uno a uno": "Um a um",
   "Cómo quieres marcarlos": "Como os queres marcar",

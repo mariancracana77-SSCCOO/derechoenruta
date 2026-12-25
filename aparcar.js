@@ -449,6 +449,7 @@
     b.hidden = !u; if (!u) return;
     b.innerHTML = `Abrir la última ruta: <b>${esc(u.r.desde?.nombre || "")} → ${esc(u.r.hasta?.nombre || "")}</b><small>Calculada el ${esc(new Date(u.t).toLocaleString("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))}. Sirve aunque no tengas cobertura.</small>`;
   }
+  addEventListener("dr-ruta", pintaUltima); // la ruta se ha borrado en «Ruta segura»
   async function abreUltima() {
     const u = leeUltima(); if (!u) return;
     const b = $("apc-ultima"); b.disabled = true;

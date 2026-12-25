@@ -1,6 +1,13 @@
 // Rumano de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("ro", {
+  "¿Borrar esta ruta?": "Ștergi acest traseu?",
+  "Borrar esta ruta": "Șterge acest traseu",
+  "No, dejarla": "Nu, o păstrez",
+  "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Se șterge de pe acest telefon, și din «Parcare», și nu se poate anula. Dacă ai nevoie de el din nou, calculează-l iar.",
+  "Ruta borrada.": "Traseu șters.",
+  "No se ha podido borrar la ruta. Prueba otra vez.": "Traseul nu a putut fi șters. Încearcă din nou.",
+  "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Traseu șters. Fără internet nu am putut opri avertizările: dacă le-ai cerut, îți pot veni până la 2 ore după ora sosirii.",
   "Toda la lista": "Toată lista",
   "Uno a uno": "Unul câte unul",
   "Cómo quieres marcarlos": "Cum vrei să îi marchezi",

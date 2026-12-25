@@ -1,6 +1,13 @@
 // Serbio de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("sr", {
+  "¿Borrar esta ruta?": "Obrisati ovu rutu?",
+  "Borrar esta ruta": "Obriši ovu rutu",
+  "No, dejarla": "Ne, zadrži je",
+  "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Briše se sa ovog telefona, i iz «Parking», i ne može se poništiti. Ako ti ponovo zatreba, izračunaj je opet.",
+  "Ruta borrada.": "Ruta je obrisana.",
+  "No se ha podido borrar la ruta. Prueba otra vez.": "Ruta nije mogla da se obriše. Pokušaj ponovo.",
+  "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Ruta je obrisana. Bez interneta nisam mogao da isključim obaveštenja: ako si ih tražio, mogu da stižu do 2 sata posle vremena dolaska.",
   "Toda la lista": "Ceo spisak",
   "Uno a uno": "Jedan po jedan",
   "Cómo quieres marcarlos": "Kako želiš da ih označiš",

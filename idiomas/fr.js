@@ -1,6 +1,13 @@
 // Francés de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("fr", {
+  "¿Borrar esta ruta?": "Effacer ce trajet ?",
+  "Borrar esta ruta": "Effacer ce trajet",
+  "No, dejarla": "Non, le garder",
+  "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Il est retiré de ce téléphone, aussi de «Parking», et c'est irréversible. Si tu en as encore besoin, recalcule-le.",
+  "Ruta borrada.": "Trajet effacé.",
+  "No se ha podido borrar la ruta. Prueba otra vez.": "Impossible d'effacer le trajet. Réessaie.",
+  "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Trajet effacé. Sans internet, je n'ai pas pu retirer les alertes : si tu les avais demandées, elles peuvent arriver jusqu'à 2 heures après l'heure d'arrivée.",
   "Toda la lista": "Toute la liste",
   "Uno a uno": "Un par un",
   "Cómo quieres marcarlos": "Comment veux-tu les marquer",

@@ -1,6 +1,13 @@
 // Italiano de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("it", {
+  "¿Borrar esta ruta?": "Eliminare questo percorso?",
+  "Borrar esta ruta": "Elimina questo percorso",
+  "No, dejarla": "No, tienilo",
+  "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Viene tolto da questo telefono, anche da «Parcheggi», e non si può annullare. Se ti serve di nuovo, ricalcolalo.",
+  "Ruta borrada.": "Percorso eliminato.",
+  "No se ha podido borrar la ruta. Prueba otra vez.": "Non è stato possibile eliminare il percorso. Riprova.",
+  "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Percorso eliminato. Senza internet non ho potuto togliere gli avvisi: se li avevi chiesti, possono arrivarti fino a 2 ore dopo l'ora di arrivo.",
   "Toda la lista": "Tutta la lista",
   "Uno a uno": "Uno a uno",
   "Cómo quieres marcarlos": "Come vuoi segnarli",

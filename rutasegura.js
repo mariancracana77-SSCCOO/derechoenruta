@@ -1,6 +1,7 @@
 // Ruta segura (Zona Conductores > Utilidades en ruta). Petición del padre (12/12/2026, vía Lorena): elegir una ruta, un semáforo verde/naranja/rojo y el
 // tiempo previsto A LA HORA DE PASO por cada punto. BORRADOR de la parte REAL y segura: solo la pestaña «Tiempo».
-// - La ruta es la ÚLTIMA que calculó «Aparcamientos en mi ruta» (clave «ccoo-aparcar-ruta»): aquí solo se LEE, no se cambia ni se guarda nada.
+// - La ruta es la ÚLTIMA que calculó «Aparcamientos en mi ruta» (clave «ccoo-aparcar-ruta»): aquí se LEE y no se cambia. Solo se
+//   quita si el conductor pulsa «Borrar esta ruta» y lo confirma en la página (Lorena, 25/12/2026); también se retiran los avisos al móvil que pidió para ella.
 // - Tiempo: Open-Meteo (gratis, sin clave, datos CC BY 4.0; la CSP ya lo permite por la cabina del tiempo). Se pide UNA vez por consulta y para 4 puntos de
 //   la ruta, con la posición redondeada a 0,1° (unos 10 km), sin guardar nada. Sin internet o con un dato que no se entiende: «sin dato», nunca un tiempo inventado.
 // - Hora de paso = hora de salida + minutos de conducción hasta ese punto (los de la ruta); NO cuenta las pausas ni los descansos: es una hora aproximada.
@@ -123,7 +124,7 @@
   }
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}, AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}, AV_ABIERTO = "", PUSH = "", BORRA = null; // BORRA: la «t» de la ruta que se pregunta si borrar (null = no se pregunta) // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { try { const u = JSON.parse(localStorage.getItem(CLAVE_RUTA) || "null"); return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; } catch (_) { return null; } };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
@@ -132,14 +133,34 @@
     const u = leeRuta(), caja = $("rs-ruta");
     if (!u) {
       caja.innerHTML = `<p>${esc(T("Todavía no has calculado ninguna ruta."))}</p><a class="btn" href="#aparcar">${esc(T("Calcular una ruta"))}</a>`;
-      $("rs-formu").hidden = true; return null;
+      BORRA = null; $("rs-formu").hidden = true; return null;
     }
     const r = u.r;
     caja.innerHTML = `<p class="rs-trayecto"><b>${esc(r.desde?.nombre || "")} → ${esc(r.hasta?.nombre || "")}</b><span>${esc(r.km)} km · ${esc(Math.floor((r.min || 0) / 60))} h ${esc(String((r.min || 0) % 60).padStart(2, "0"))} ${esc(T("conduciendo"))}</span></p>
-      <a class="btn sec" href="#aparcar">${esc(T("Elegir otra ruta"))}</a>`;
+      ${BORRA !== null && BORRA === claveRuta(u) ? `<div class="borra-paso" role="group" aria-labelledby="rs-borra-tit"><p class="borra-tit" id="rs-borra-tit"><b>${esc(T("¿Borrar esta ruta?"))}</b></p>
+        <p>${esc(T("Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla."))}</p>
+        <div class="botones"><button type="button" class="btn rs-borra-si" id="rs-borra-si"${CARGANDO ? " disabled" : ""}>${esc(T("Sí, borrar la ruta"))}</button><button type="button" class="btn sec" id="rs-borra-no">${esc(T("No, dejarla"))}</button></div></div>`
+      : `<div class="botones"><a class="btn sec" href="#aparcar">${esc(T("Elegir otra ruta"))}</a><button type="button" class="btn sec rs-borra" id="rs-borra"${CARGANDO ? " disabled" : ""}><svg class="icono p" aria-hidden="true"><use href="#i-borrar"/></svg>${esc(T("Borrar esta ruta"))}</button></div>`}`;
     $("rs-formu").hidden = false;
     const s = $("rs-salida"); if (!s.value) s.value = aLocal(Math.ceil(Date.now() / 900000) * 900000);
     return r;
+  }
+
+  // Borrar la ruta guardada (Lorena, 25/12/2026: «no se puede eliminar una ruta ya creada y debe poderse»). Es la única que hay: la última calculada.
+  const claveRuta = (u) => String(u && u.t || "");
+  async function borraRuta() {
+    const u = leeRuta(), msg = $("rs-ruta-msg");
+    if (!u || BORRA === null || BORRA !== claveRuta(u)) { BORRA = null; pinta(); return; } // se ha calculado otra mientras tanto: esa no se toca
+    try { localStorage.removeItem(CLAVE_RUTA); } catch (_) { /* se mira abajo */ }
+    BORRA = null;
+    if (leeRuta()) { msg.textContent = T("No se ha podido borrar la ruta. Prueba otra vez."); pinta(); return; }
+    RES = null; MSG = ""; PUSH = ""; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; CAM = undefined; CAM_CLAVE = ""; CAM_VER = {};
+    msg.textContent = T("Ruta borrada."); pinta(); dispatchEvent(new Event("dr-ruta"));
+    $("rs-ruta").querySelector("a")?.focus({ preventScroll: true });
+    if (!endpointPush()) return;
+    // si pidió avisos para esta ruta, el servidor deja de mandarlos (la misma función de «Quitar los avisos de esta ruta»)
+    try { const { error } = await window.sb.rpc("quitar_aviso_ruta", { p_endpoint: endpointPush() }); if (error) throw error; }
+    catch (_) { if (!leeRuta()) msg.textContent = T("Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada."); }
   }
 
   async function cargaAvisos() {
@@ -377,6 +398,12 @@
     if (!$("v-rutasegura")) return;
     if (window.MapaOffline && $("rs-mapaoff")) { window.MapaOffline.pinta($("rs-mapaoff")); addEventListener("dr-mapa", () => window.MapaOffline.pinta($("rs-mapaoff"))); } // v408: mapa sin internet
     $("rs-ver").addEventListener("click", consulta);
+    $("rs-ruta").insertAdjacentHTML("afterend", `<p class="msg" id="rs-ruta-msg" role="status" aria-live="polite"></p>`);
+    $("rs-ruta").addEventListener("click", (e) => {
+      if (e.target.closest("#rs-borra")) { BORRA = claveRuta(leeRuta()); $("rs-ruta-msg").textContent = ""; pinta(); $("rs-borra-no")?.focus({ preventScroll: true }); $("rs-borra-tit")?.parentNode.scrollIntoView({ block: "center" }); }
+      else if (e.target.closest("#rs-borra-no")) { BORRA = null; pinta(); $("rs-borra")?.focus(); }
+      else if (e.target.closest("#rs-borra-si")) borraRuta();
+    });
     $("v-rutasegura").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "camaras") cargaCamaras(); } });
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
     $("rs-avisos").addEventListener("click", (e) => {
@@ -400,7 +427,7 @@
       const f = im.closest("figure"); if (f) f.innerHTML = `<figcaption>${esc(T("No se ha podido cargar la imagen de esta cámara."))}</figcaption>`;
     }, true);
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
-    addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; pinta(); } });
+    addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; BORRA = null; $("rs-ruta-msg").textContent = ""; pinta(); } });
     pinta();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia); else inicia();

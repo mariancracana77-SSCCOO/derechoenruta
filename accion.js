@@ -658,6 +658,7 @@
   addEventListener("dr-sincro", () => { pintaInicio(); pintaViva(); pintaDescEscena(); });
   // Mis incentivos carga sus importes por detrás: se repinta un poco después
   setTimeout(pintaInicio, 1500);
+  addEventListener("dr-ruta", () => pintaInicio()); // ruta borrada en «Ruta segura»
   addEventListener("mi-vacaciones", () => { pintaInicio(); pintaViva(); });
   addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); pintaViva(); });
   marca();
