@@ -17,8 +17,6 @@ if (window.top !== window.self) {
 }
 const msg = (id, t, ok) => { const el = $(id); if (!el) return; if (!el.hasAttribute("role")) { el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); } el.textContent = t; el.className = "msg " + (ok ? "ok" : "err"); };
 const MAX_MB = 20;
-// Guía del panel (página aparte con capturas): sale en el menú como «Guía del panel»
-const GUIA_URL = "https://claude.ai/artifact/92KXfVBJpw9ri9FzDnnduu";
 // Errores del servidor explicados en español (Supabase los da en inglés técnico). Si no se reconoce, se enseña tal cual.
 function errTxt(e) {
   const m = String((e && (e.message || e.error_description)) || e || "");
@@ -492,7 +490,7 @@ let PAGINAS = {};
 // «cab» pone un título encima; «sub» lo mete dentro del de arriba. Si falta el apartado de arriba, va suelto.
 const DENTRO_PANEL = { actas: "comite", convenio: "convenio-y-leyes", calculadoras: "convenio-y-leyes", camiones: "zona-conductores", ganancias: "zona-conductores", peajes: "zona-conductores", propuestas: "zona-conductores", prohibiciones: "zona-conductores", multas: "zona-conductores", social: "zona-conductores" };
 const PAG_FIJAS = { peticiones: { nombre: "Pedir a Claude", icono: "magia" }, novedades: { nombre: "Qué ha cambiado", icono: "magia" }, calculadoras: { nombre: "Calculadoras", icono: "reloj" }, camiones: { nombre: "Restricciones camiones", icono: "lugar" }, ganancias: { nombre: "Importes conductores", icono: "euro" }, peajes: { nombre: "Peajes camión", icono: "euro" }, propuestas: { nombre: "Aparcamientos de los conductores", icono: "lugar" }, social: { nombre: "Compañeros y mercadillo", icono: "grupo" }, prohibiciones: { nombre: "Prohibiciones de circular", icono: "alerta" }, multas: { nombre: "Multas en Europa", icono: "alerta" },
-  buzon: { nombre: "Buzón anónimo", icono: "correo" }, ortografia: { nombre: "Revisar ortografía", icono: "check" }, historial: { nombre: "Historial", icono: "reloj" }, textos: { nombre: "Textos", icono: "texto" }, ajustes: { nombre: "Ajustes", icono: "ajustes" } };
+  buzon: { nombre: "Buzón anónimo", icono: "correo" }, ortografia: { nombre: "Revisar ortografía", icono: "check" }, historial: { nombre: "Historial", icono: "reloj" }, textos: { nombre: "Textos", icono: "texto" }, ajustes: { nombre: "Ajustes", icono: "ajustes" }, guia: { nombre: "Guía del panel", icono: "pregunta" } };
 const SOLO_SINDICATO = ["calendario", "actas", "convenio", "calculadoras", "documentos", "preguntas", "delegados", "enlaces", "encuestas", "plantillas", "recurrentes", "apartados"]; // v466
 const padreDe = (a) => a.padre_id ? APARTADOS.find(p => p.id === a.padre_id && !p.padre_id) : null;
 function construirPaginas() {
@@ -507,7 +505,7 @@ function construirPaginas() {
   if (zona) pon("ap" + zona.id, { grupo: true, nombre: "Zona Conductores" });
   Object.keys(DENTRO_PANEL).filter(k => DENTRO_PANEL[k] === "zona-conductores").forEach(k => pon(k, zona ? { sub: true } : { grupo: true }));
   pon("buzon", { grupo: true });
-  const herr = ["ortografia", "historial", "textos", "ajustes"];
+  const herr = ["guia", "ortografia", "historial", "textos", "ajustes"]; // v478: la guía es una página del panel (admin-guia.js)
   Object.keys(SECCIONES).filter(k => !SECCIONES[k].oculta && !/^ap\d+$/.test(k) && !herr.includes(k) && !SOLO_SINDICATO.includes(k)).forEach(k => pon(k));
   herr.forEach((k, i) => pon(k, i ? {} : { cab: "Herramientas" }));
   PAGINAS = P;

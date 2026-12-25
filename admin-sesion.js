@@ -212,12 +212,10 @@ function pintaNav() {
      <div class="sep solo-pc"></div>
      <div class="quien">${esc(window.MI_EMAIL || "")}<br>Versión ${VERSION_WEB}</div>
      ${INSTALADA_A() ? "" : `<button class="solo-pc" id="b-instalar-pc">${icono("descargar")}Instalar la app</button>`}
-     <button class="solo-pc" id="b-guia">${icono("pregunta")}Guía del panel</button>
      <button class="solo-pc" id="b-salir">${icono("salir")}Salir</button>`;
   $("nav-admin").querySelectorAll("[data-p]").forEach(x => x.onclick = () => abrir(x.dataset.p));
   $("b-mas").onclick = abrirMas;
   $("b-salir").onclick = salir;
-  $("b-guia").onclick = () => window.open(GUIA_URL, "_blank", "noopener");
   if ($("b-instalar-pc")) $("b-instalar-pc").onclick = instalarApp;
 }
 function abrirMas() {
@@ -226,7 +224,7 @@ function abrirMas() {
     (PAGINAS[k].cab ? `<p class="hoja-tit hoja-cab">${esc(PAGINAS[k].cab)}</p>` : PAGINAS[k].grupo ? `<div class="hoja-sep"></div>` : "") +
     `<button data-p="${k}" class="${PAGINAS[k].sub ? "sub" : ""}${k === actual ? " actual" : ""}">${icono(esc(PAGINAS[k].icono))}${esc(PAGINAS[k].nombre)}${k === "buzon" && BUZON_SIN_LEER ? `<span class="cuenta-menu">${BUZON_SIN_LEER}</span>` : ""}</button>`).join("") +
     (INSTALADA_A() ? "" : `<button id="m-instalar">${icono("descargar")}Instalar la app</button>`) +
-    `<a href="index.html" target="_blank">${icono("ver")}Ver la web</a><a href="${GUIA_URL}" target="_blank" rel="noopener">${icono("pregunta")}Guía del panel</a><button id="m-salir">${icono("salir")}Salir (${esc(window.MI_EMAIL || "")})</button><p class="fecha-txt" style="text-align:center;margin:6px 0 0">Versión ${VERSION_WEB}</p>`;
+    `<a href="index.html" target="_blank">${icono("ver")}Ver la web</a><button id="m-salir">${icono("salir")}Salir (${esc(window.MI_EMAIL || "")})</button><p class="fecha-txt" style="text-align:center;margin:6px 0 0">Versión ${VERSION_WEB}</p>`;
   ["velo-mas", "hoja-mas"].forEach(i => $(i).classList.remove("oculto"));
   $("hoja-mas").querySelectorAll("[data-p]").forEach(x => x.onclick = () => { cerrarMas(); abrir(x.dataset.p); });
   $("buscar-menu").oninput = () => {
@@ -258,7 +256,7 @@ function abrir(k) {
     $("fab").onclick = abrirHojaNuevo; $("fab").setAttribute("aria-label", "Nuevo: elegir qué crear");
   }
   // Páginas donde no se crea nada (v79): el botón flotante solo tapaba los mensajes
-  if (["ortografia", "historial", "textos", "ajustes", "archivos", "peticiones", "social", "mercadillo", "novedades"].includes(k)) $("fab").classList.add("oculto");
+  if (["ortografia", "historial", "textos", "ajustes", "archivos", "peticiones", "social", "mercadillo", "novedades", "guia"].includes(k)) $("fab").classList.add("oculto");
   if (!window.ES_ADMIN) { $("zona").innerHTML = `<div class="panel vacio">${icono("alerta")}Esta cuenta (${esc(window.MI_EMAIL)}) no tiene permiso para publicar. Pide a la Sección Sindical que añada tu email en Ajustes.</div>`; return; }
   if (k === "resumen") pintaResumen();
   else if (k === "buzon") pintaBuzon();
@@ -269,6 +267,7 @@ function abrir(k) {
   else if (k === "propuestas") pintaPropuestas();
   else if (k === "social") pintaSocial();
   else if (k === "novedades") pintaNovedades();
+  else if (k === "guia") pintaGuia();
   else if (k === "peticiones") pintaPeticiones();
   else if (k === "prohibiciones") pintaProhibiciones();
   else if (k === "multas") pintaMultas();
@@ -326,6 +325,7 @@ async function pintaResumen() {
       <button class="panel rapido" data-abre="prohibiciones"><span class="ic">${icono("alerta")}</span><span><b>Prohibiciones</b><small>Días sin circular</small></span></button>
       <button class="panel rapido" data-abre="multas"><span class="ic">${icono("alerta")}</span><span><b>Multas</b><small>Por país</small></span></button>
       <button class="panel rapido" data-abre="propuestas"><span class="ic">${icono("lugar")}</span><span><b>Aparcamientos</b><small>Los que mandan los conductores</small></span></button>
+      <button class="panel rapido" data-abre="guia"><span class="ic">${icono("pregunta")}</span><span><b>Guía del panel</b><small>Cómo se hace cada cosa · Și în română</small></span></button>
     </div>
     <h2 class="titulo-bloque">Lo más usado de la app</h2>
     <section class="panel graf" id="mas-usado-caja"><p class="fecha-txt">Las herramientas que más abren los conductores en los últimos 30 días.</p><div id="mas-usado"><p class="fecha-txt">Cargando…</p></div></section>

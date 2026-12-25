@@ -710,7 +710,7 @@ async function pintaPeticiones() {
       <li>Si se te olvida algo, no hagas otra: búscala abajo, en «Lo que has pedido», y toca «Añadir algo a esta petición».</li>
       <li>Una foto o una captura de lo que quieres cambiar ayuda mucho.</li>
       <li>Para no escribir, toca el micrófono del teclado y dilo en voz alta.</li>
-      <li>Antes de cada cambio se guarda una copia. Si algo no te gusta, toca «Volver a como estaba antes».</li>
+      <li>Antes de cada cambio se guarda una copia. Si algo ya publicado no te gusta, ábrelo abajo y toca «No me gusta, quitarlo».</li>
     </ul></div>
     <form class="panel pet-form" id="pet-form" novalidate>
       <label for="pet-texto">¿Qué quieres?</label>
@@ -1043,6 +1043,15 @@ async function pintaHechas() {
 // v307 (lo pidió Lorena, 7/12/2026: «un panel a mi padre donde vea qué se ha hecho en las actualizaciones, con link a verlo,
 // capturas… resumido con lo cambiado y el antes y después, para que él lo entienda»). Lee novedades.json (lo escribe Claude con
 // cada versión) y las fotos de la carpeta novedades/. Solo lee; no guarda nada.
+// v478: «ver» puede ser el nombre de la pantalla (hoy) o el camino («Más > En ruta > Mis clientes de hoy»). Con el camino no salía el botón.
+function irNovedad(v) {
+  if (/^[a-z-]+$/.test(v || "")) return v === "peticiones" ? "" : v; // esa es del panel, no de la app
+  const DE = { "Registro": "registro", "Registro de actividades": "registro", "Descansos": "registro", "Mi calendario": "micalendario", "Clientes": "muelles", "Inicio": "inicio", "Más": "mas" };
+  Object.entries(NOMBRE_APP).forEach(([k, n]) => DE[n] = k);
+  const p = String(v || "").split(" > "); if (p[0] === "Panel") return "";
+  for (const x of p.reverse()) if (DE[x]) return DE[x];
+  return "";
+}
 async function pintaNovedades() {
   $("zona").innerHTML = `<div class="sec-cab"><div><h1>Qué ha cambiado</h1><p>Las mejoras de cada versión de la app, explicadas. Toca «Verlo en la app» para abrirlo, o mira el antes y el después.</p></div></div><div id="nov-lista"><p class="fecha-txt">Cargando…</p></div>`;
   const z = $("nov-lista");
@@ -1055,7 +1064,7 @@ async function pintaNovedades() {
   // v349 (Lorena: «las últimas 10»): por defecto las 10 últimas (la más reciente primero) y «Ver más» para el resto; no se borra nada
   const POR = 10; let ver = POR;
   const pinta = () => { const abiertas = [...z.querySelectorAll("details.nov-v")].map(x => x.open); z.innerHTML = vs.slice(0, ver).map((v, i) => `<details class="panel nov-v"${i === 0 ? " open" : ""}><summary><b>${esc(v.titulo || "")}</b><small class="fecha-txt">${esc(fecha(v.fecha))} · versión ${esc(String(v.v))}</small></summary>
-    <ol class="nov-cambios">${(v.cambios || []).map(c => `<li><p>${esc(c.que || "")}</p>${/^[a-z-]+$/.test(c.ver || "") ? `<a class="btn sec peq" href="index.html#${esc(c.ver)}" target="_blank" rel="noopener">${icono("der", "p")}Verlo en la app</a>` : ""}
+    <ol class="nov-cambios">${(v.cambios || []).map(c => `<li><p>${esc(c.que || "")}</p>${/ /.test(c.ver || "") || /^[A-ZÁÉÍÓÚ]/.test(c.ver || "") ? `<p class="fecha-txt nov-donde">Está en: ${esc(c.ver)}</p>` : ""}${irNovedad(c.ver) ? `<a class="btn sec peq" href="index.html#${esc(irNovedad(c.ver))}" target="_blank" rel="noopener">${icono("der", "p")}Verlo en la app</a>` : ""}
       ${c.antes || c.despues ? `<div class="nov-fotos">${foto(c.antes, "Antes")}${foto(c.despues, c.antes ? "Después" : "Así se ve")}</div>` : ""}</li>`).join("")}</ol></details>`).join("") || `<div class="panel vacio">Todavía no hay nada apuntado.</div>`;
     if (vs.length > ver) z.insertAdjacentHTML("beforeend", `<button type="button" class="btn sec" id="nov-mas">Ver más (${vs.length - ver})</button>`);
     if (abiertas.length) z.querySelectorAll("details.nov-v").forEach((x, i) => { if (i < abiertas.length) x.open = abiertas[i]; }); // «Ver más» no cierra lo que ya tenías abierto

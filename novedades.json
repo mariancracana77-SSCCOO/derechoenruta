@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 478,
+   "fecha": "2026-12-26",
+   "titulo": "Guía del panel propia",
+   "cambios": [
+    {
+     "que": "El panel ya tiene su propia guía: cómo se hace cada cosa, por temas, con buscador y un botón que te lleva al sitio. Está en español y en rumano.",
+     "ver": "Panel > Guía del panel"
+    },
+    {
+     "que": "En «Qué ha cambiado» vuelve a salir el botón «Verlo en la app», y ahora también dice dónde está cada cosa.",
+     "ver": "Panel > Qué ha cambiado"
+    },
+    {
+     "que": "En el ordenador, el menú de la izquierda ya se puede bajar: antes no se llegaba a «Ajustes» ni a «Salir».",
+     "ver": "Panel"
+    }
+   ]
+  },
+  {
    "v": 477,
    "fecha": "2026-12-25",
    "titulo": "La hoja de reparto, en dos pasos",
