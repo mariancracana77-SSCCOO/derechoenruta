@@ -19,7 +19,7 @@
     ["enruta", "ruta", "En ruta", ["restricciones", "muelles", "galibos", "ferry", "testigos", "multas"]],
     ["trabajo", "trabajo", "Trabajo diario", ["registro", "misdocs", "pruebas"]],
     ["carga", "caja", "Carga", ["carga", "ejes", "sobresale", "conversor"]],
-    ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar", "sancion", "seguro", "asistente"]],
+    ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar", "sancion", "seguro", "asistente", "ensenar"]],
     ["convenio", "calcu", "Mi convenio", ["finiquito", "hora", "jubilacion", "baja", "nomina"]],
     // v307 (Lorena: «el foro… entre los compañeros, en avisos… normativas importantes»): grupo propio para la normativa y el foro en compañeros
     ["normativa", "convenio", "Normativa importante", ["normativa"]],

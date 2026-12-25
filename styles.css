@@ -4451,3 +4451,25 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 #v-asistente[data-al="b"] .al-cn small { display: block; }
 #v-asistente[data-al="b"] .al-flecha { display: block; width: 22px; height: 22px; padding: 0; background: none; color: var(--suave); }
 #v-asistente[data-al="b"] .al-cat:hover, #v-asistente[data-al="b"] .al-cat:focus-visible { outline-offset: -2px; border-radius: 10px; }
+/* v463 (petición n.º 93 del padre): «Enseñar y señalar» (ensenar.js), Zona Conductores */
+.en-caja { text-align: center; border: 3px solid var(--tinta); scroll-margin-top: 12px; }
+.en-big { margin: 6px 0 4px; font-size: 2rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; color: var(--suave); }
+.en-caja.con .en-big { color: var(--tinta); }
+.en-big-es { margin: 0 0 6px; color: var(--suave); }
+.en-big-es:empty { display: none; }
+.en-oir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; font-size: 1.1rem; }
+.en-oir .icono { width: 1.3em; height: 1.3em; }
+.en-g { font-size: 1rem; margin: 16px 0 6px; color: var(--cond-azul-ic); }
+.en-g:first-child { margin-top: 0; }
+.en-f { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 56px; margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.en-f .en-es { font-weight: 700; }
+.en-f .en-tr { color: var(--suave); font-size: .95rem; }
+.en-f:hover, .en-f:focus-visible { border-color: var(--cond-azul-ic); outline: 2px solid var(--cond-azul-ic); outline-offset: -2px; }
+.en-mia { display: flex; gap: 8px; align-items: stretch; }
+.en-mia .en-f { flex: 1; min-width: 0; }
+.en-borra { flex: none; width: 52px; margin: 0 0 8px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--suave); cursor: pointer; }
+.en-borra.seguro { background: var(--peligro, #c62828); border-color: var(--peligro, #c62828); color: #fff; }
+.en-borra .icono { width: 1.3em; height: 1.3em; }
+.en-form input { width: 100%; font: inherit; min-height: 48px; }
+.en-aviso { margin: 12px 0 0; }
+.en-guarda { width: 100%; min-height: 52px; margin-top: 12px; }
