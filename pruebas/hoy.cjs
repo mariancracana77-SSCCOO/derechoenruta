@@ -59,6 +59,22 @@ ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") =
     const antes = await p.$$eval("#hoy-lista .hoy-c", l => l.length);
     await p.click("#hoy-lista [data-hoy-q='0']");
     ok((await p.$$eval("#hoy-lista .hoy-c", l => l.length)) === antes - 1, n + ": «Quitar» quita uno");
+    // v466: de hoy al cuaderno («Guardar en Clientes» abre el formulario con nombre y lugar) y del cuaderno a hoy
+    await p.click("#hoy-lista [data-hoy-g='0']"); await p.waitForTimeout(900);
+    const fo = await p.evaluate(() => ({ h: location.hash, vis: !document.getElementById("mue-form").hidden, nom: document.getElementById("mue-nombre").value, lug: document.getElementById("mue-lugar").value }));
+    ok(fo.h === "#muelles" && fo.vis && fo.nom && fo.lug, n + ": «Guardar en Clientes» abre el cuaderno con el nombre y el lugar (" + fo.nom + " / " + fo.lug + ")");
+    ok(await p.evaluate((c) => localStorage.getItem("ccoo-muelles") === c, cuad), n + ": sin pulsar Guardar no cambia el cuaderno");
+    await p.click("#mue-cancela");
+    await p.evaluate(() => { const d = document.querySelector("#mue-lista details.mue-ficha"); if (d) d.open = true; });
+    const antesHoy = await p.evaluate(() => { location.hash = "hoy"; return 0; }); await p.waitForTimeout(300);
+    const nAntes = await p.$$eval("#hoy-lista .hoy-c", l => l.length);
+    await p.evaluate(() => { location.hash = "muelles"; }); await p.waitForTimeout(500);
+    await p.evaluate(() => { const d = document.querySelector("#mue-lista details.mue-ficha"); if (d) d.open = true; });
+    await p.click("#mue-lista [data-ahoy]");
+    await p.evaluate(() => { location.hash = "hoy"; }); await p.waitForTimeout(300);
+    const tt = await p.$$eval("#hoy-lista .hoy-c b", l => l.map(x => x.textContent));
+    ok(tt.length === nAntes + 1 && tt[tt.length - 1] === "Frutas del Ejemplo, Banyoles", n + ": «Añadir a hoy» en la ficha del cuaderno lo pasa a la lista");
+    ok(await p.evaluate((c) => localStorage.getItem("ccoo-muelles") === c, cuad), n + ": el cuaderno sigue igual");
     ok(!fuera.length, n + ": no se manda nada fuera del móvil " + fuera.join(" "));
     const ancho = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(ancho <= 0, n + ": sin scroll de lado (" + ancho + ")");

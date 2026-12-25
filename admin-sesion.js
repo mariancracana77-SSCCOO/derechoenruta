@@ -221,7 +221,7 @@ function pintaNav() {
   if ($("b-instalar-pc")) $("b-instalar-pc").onclick = instalarApp;
 }
 function abrirMas() {
-  $("hoja-mas").innerHTML = `<div class="buscador hoja-buscar">${icono("buscar", "p")}<input type="search" id="buscar-menu" placeholder="Buscar sección (actas, PRL, ajustes…)" aria-label="Buscar sección"></div>` +
+  $("hoja-mas").innerHTML = `<div class="buscador hoja-buscar">${icono("buscar", "p")}<input type="search" id="buscar-menu" placeholder="Buscar sección (avisos, multas, ajustes…)" aria-label="Buscar sección"></div>` +
     Object.keys(PAGINAS).filter(k => !EN_MOVIL.includes(k) || PAGINAS[k].sub).map(k =>
     (PAGINAS[k].cab ? `<p class="hoja-tit hoja-cab">${esc(PAGINAS[k].cab)}</p>` : PAGINAS[k].grupo ? `<div class="hoja-sep"></div>` : "") +
     `<button data-p="${k}" class="${PAGINAS[k].sub ? "sub" : ""}${k === actual ? " actual" : ""}">${icono(esc(PAGINAS[k].icono))}${esc(PAGINAS[k].nombre)}${k === "buzon" && BUZON_SIN_LEER ? `<span class="cuenta-menu">${BUZON_SIN_LEER}</span>` : ""}</button>`).join("") +
@@ -300,6 +300,19 @@ function abrirHojaApartados() {
   $("hoja-mas").querySelectorAll("[data-pub-ap]").forEach(b => b.onclick = () => { cerrarMas(); abrirEditor("ap" + b.dataset.pubAp); });
   $("hoja-mas").querySelector("button")?.focus();
 }
+// v466 (lo pidió Lorena: «Lo más usado pero versión Derecho en Ruta»): las herramientas de la app más abiertas en 30 días.
+// Sale de visitas_seccion (cuántas veces se abre cada pantalla, sin saber quién); desde la v466 también se cuentan las herramientas.
+const NOMBRE_APP = { descansos: "Mis descansos", ganancias: "Mis incentivos", aparcar: "Aparcamientos en mi ruta", restricciones: "Restricciones en mi ruta", finiquito: "Mi finiquito", adr: "Test de ADR", hora: "Mi hora ordinaria", jubilacion: "Mi jubilación", baja: "Mi baja médica", nomina: "Comparadora de nóminas", tapar: "Tapar datos privados", sancion: "Sanción de la empresa", seguro: "Seguro y accidente", asistente: "Asistente legal", ensenar: "Enseñar y señalar", utilidades: "Utilidades en ruta", diccionario: "Diccionario del conductor", carga: "Simulador de carga", ejes: "Peso por ejes y estiba", multas: "Multas en Europa", sobresale: "Cargas que sobresalen", conversor: "Conversor rápido", registro: "Registro de actividades", pruebas: "Mi carpeta de pruebas", muelles: "Clientes", hoy: "Mis clientes de hoy", ferry: "Ferry y tren", testigos: "Guía de testigos", galibos: "Gálibos y túneles", rutasegura: "Ruta segura", companeros: "Compañeros cerca", mercadillo: "Mercadillo de compañeros", normativa: "Normativa importante", foro: "Foro de compañeros", misdocs: "Mis documentos", micalendario: "Mi calendario" };
+async function pintaMasUsado() {
+  const caja = () => $("mas-usado");
+  const { data, error } = await sb.from("visitas_seccion").select("seccion, n").gte("dia", isoLocal(new Date(Date.now() - 29 * 86400000))).in("seccion", Object.keys(NOMBRE_APP));
+  if (!caja()) return;
+  if (error) { caja().innerHTML = `<p class="vacio-graf">No se ha podido cargar. Prueba otra vez más tarde.</p>`; return; }
+  const suma = {}; (data || []).forEach(r => suma[r.seccion] = (suma[r.seccion] || 0) + r.n);
+  const l = Object.entries(suma).map(([k, n]) => ({ et: NOMBRE_APP[k], n })).sort((a, b) => b.n - a.n).slice(0, 8);
+  caja().innerHTML = l.length ? barrasH(l, "veces") + tablaDatos(["Herramienta", "Veces"], l.map(f => [f.et, f.n]))
+    : `<p class="vacio-graf">Todavía no hay datos: se cuentan desde la versión 466. En unos días verás aquí lo que más usan los conductores.</p>`;
+}
 async function pintaResumen() {
   // v303 (lo pidió Lorena, 7/12/2026): Inicio sencillo de Derecho en Ruta para su padre. Arriba, grande, «Pedir un cambio a
   // Claude» (se publica solo salvo lo peligroso); debajo, solo lo de esta app con botones grandes. Lo del sindicato va en su web.
@@ -314,6 +327,8 @@ async function pintaResumen() {
       <button class="panel rapido" data-abre="multas"><span class="ic">${icono("alerta")}</span><span><b>Multas</b><small>Por país</small></span></button>
       <button class="panel rapido" data-abre="propuestas"><span class="ic">${icono("lugar")}</span><span><b>Aparcamientos</b><small>Los que mandan los conductores</small></span></button>
     </div>
+    <h2 class="titulo-bloque">Lo más usado de la app</h2>
+    <section class="panel graf" id="mas-usado-caja"><p class="fecha-txt">Las herramientas que más abren los conductores en los últimos 30 días.</p><div id="mas-usado"><p class="fecha-txt">Cargando…</p></div></section>
     <div id="aviso-buzon"></div>
     <div id="aviso-propuestas"></div>
     <div id="recordatorio-copia"></div>
@@ -338,6 +353,7 @@ async function pintaResumen() {
   try { det.open = localStorage.getItem("ccoo-adm-est") === "1"; } catch (_) {}
   det.ontoggle = () => { try { localStorage.setItem("ccoo-adm-est", det.open ? "1" : "0"); } catch (_) {} cargaEst(); };
   cargaEst();
+  pintaMasUsado();
   pintaBandaInstalar();
   contarBuzon().then(n => {
     if (!n || !$("aviso-buzon")) return;

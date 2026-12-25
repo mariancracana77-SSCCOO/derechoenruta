@@ -419,6 +419,7 @@
         <div class="mue-bots">${[["google", "Google Maps"], ["waze", "Waze"], ["osm", "OpenStreetMap"]].map(([k, n]) => `<a class="btn sec" href="${esc(urlSegura(r[k]))}" target="_blank" rel="noopener noreferrer" translate="no">${esc(n)}</a>`).join("")}</div></details>` : ""}
       <div class="mue-bots">
         ${r ? `<button type="button" class="btn sec" data-vermapa="${esc(f.id)}">${icono("lugar", "p")}${esc(T("Ver en el mapa"))}</button>` : ""}
+        <button type="button" class="btn sec" data-ahoy="${esc(f.id)}">${icono("mas", "p")}${esc(T("Añadir a hoy"))}</button>
         <button type="button" class="btn sec" data-foto="${esc(f.id)}">${icono("camara", "p")}${esc(FOTOS.has(f.id) ? T("Cambiar la foto") : T("Añadir una foto"))}</button>
         ${FOTOS.has(f.id) ? `<button type="button" class="btn sec" data-quitafoto="${esc(f.id)}">${icono("borrar", "p")}${esc(T("Quitar la foto"))}</button>` : ""}
         <button type="button" class="btn sec" data-copia="${esc(f.id)}">${icono("copia", "p")}${esc(T("Copiar para un compañero"))}</button>
@@ -737,6 +738,9 @@
     $("mue-nombre").focus();
     $("mue-form").scrollIntoView({ block: "start", behavior: "smooth" });
   }
+  // v466: «Guardar en Clientes» desde «Mis clientes de hoy»: abre el formulario de siempre con el nombre y el lugar
+  // ya puestos; el conductor completa y guarda con el botón de siempre (mismo formato, nada nuevo en el móvil).
+  window.Muelles = { nueva(d) { abre(null); $("mue-nombre").value = String(d && d.nombre || "").slice(0, 80); $("mue-lugar").value = String(d && d.lugar || "").slice(0, 80); $("mue-truco").focus(); } };
   function cierra() { cierraElige(); $("mue-form").hidden = true; $("mue-nuevo").hidden = false; editando = null; }
   function guardaForm(e) {
     e.preventDefault();
@@ -1038,6 +1042,8 @@
     const b = e.target.closest("button"); if (!b) return;
     const f = fichas.find(x => x.id === (b.dataset.copia || b.dataset.edita || b.dataset.borra || b.dataset.si));
     if (b.dataset.vermapa) { const g = fichas.find(x => x.id === b.dataset.vermapa); if (g) { $("mue-mapa-caja").scrollIntoView({ block: "start", behavior: "smooth" }); verMapa(g); } return; }
+    // v466: «Añadir a hoy» pasa el cliente a «Mis clientes de hoy» (hoy.js, lista solo en memoria). Aquí no se guarda nada.
+    if (b.dataset.ahoy) { const g = fichas.find(x => x.id === b.dataset.ahoy); if (g && window.Hoy) { window.Hoy.anade([g.nombre, g.lugar].filter(Boolean).join(", "), g.hor ? horTexto(g.hor) : ""); aviso(T("Añadido a «Mis clientes de hoy».")); } return; }
     if (b.dataset.foto) { if (fichas.some(x => x.id === b.dataset.foto)) { fotoPara = b.dataset.foto; $("mue-foto-in").click(); } return; }
     if (b.dataset.quitafoto) { quitaFoto(b.dataset.quitafoto); return; }
     if (b.dataset.cargar) { $("mue-archivo-in").click(); return; }

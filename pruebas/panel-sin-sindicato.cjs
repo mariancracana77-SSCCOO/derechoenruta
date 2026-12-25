@@ -22,6 +22,14 @@ let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m);
     const z = await p.evaluate(() => ({ t: document.querySelector("#zona")?.innerText || "", ids: ["proximos", "programados", "ultimos", "est-leido"].filter(i => document.getElementById(i)) }));
     ok(!z.ids.length && !/Próximos 14 días|Avisos programados|Lo último que has publicado|Lo más leído/.test(z.t), n + ": fuera «Próximos 14 días», «Avisos programados», «Lo último que has publicado» y «Lo más leído» " + z.ids.join(","));
     ok(/Pedir un cambio a Claude/.test(z.t) && /Precios de incentivos/.test(z.t), n + ": sigue lo de Derecho en Ruta (Pedir a Claude, botones)");
+    // v466: «Lo más usado de la app» y el menú sin lo del sindicato (lateral, «Más» y barra de abajo)
+    ok(/Lo más usado de la app/i.test(z.t) && await p.evaluate(() => !!document.querySelector("#mas-usado") && !/Cargando/.test(document.querySelector("#mas-usado").innerText)), n + ": sale «Lo más usado de la app»");
+    const menu = await p.evaluate(() => [...document.querySelectorAll("#nav-admin [data-p]")].map(b => b.dataset.p));
+    const FUERA = ["calendario", "actas", "convenio", "calculadoras", "documentos", "preguntas", "delegados", "enlaces", "encuestas", "plantillas", "recurrentes", "apartados"];
+    ok(!menu.some(k => FUERA.includes(k)), n + ": el menú ya no lleva lo del sindicato " + menu.filter(k => FUERA.includes(k)).join(","));
+    ok(["resumen", "peticiones", "normativa", "avisos", "ganancias", "multas", "buzon", "ajustes"].every(k => menu.includes(k)), n + ": siguen Inicio, Pedir a Claude, Normativa, Avisos, incentivos, Multas, Buzón y Ajustes (" + menu.join(" ") + ")");
+    const abajo = await p.evaluate(() => [...document.querySelectorAll("#nav-admin [data-p]:not(.solo-pc)")].map(b => b.dataset.p));
+    ok(abajo.join() === "resumen,peticiones,normativa,ganancias", n + ": barra de abajo: Inicio, Pedir a Claude, Normativa, Precios de incentivos (" + abajo.join() + ")");
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), n + ": sin scroll lateral");
     ok(!errs.length, n + ": sin errores " + errs.join("|"));
     if (OUT) { await p.locator("#det-est").scrollIntoViewIfNeeded(); await p.screenshot({ path: `${OUT}/panel-${n}.png`, fullPage: false }); await p.locator("#det-est").screenshot({ path: `${OUT}/panel-est-${n}.png` }); }

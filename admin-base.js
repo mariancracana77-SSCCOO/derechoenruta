@@ -493,27 +493,26 @@ let PAGINAS = {};
 const DENTRO_PANEL = { actas: "comite", convenio: "convenio-y-leyes", calculadoras: "convenio-y-leyes", camiones: "zona-conductores", ganancias: "zona-conductores", peajes: "zona-conductores", propuestas: "zona-conductores", prohibiciones: "zona-conductores", multas: "zona-conductores", social: "zona-conductores" };
 const PAG_FIJAS = { peticiones: { nombre: "Pedir a Claude", icono: "magia" }, novedades: { nombre: "Qué ha cambiado", icono: "magia" }, calculadoras: { nombre: "Calculadoras", icono: "reloj" }, camiones: { nombre: "Restricciones camiones", icono: "lugar" }, ganancias: { nombre: "Importes conductores", icono: "euro" }, peajes: { nombre: "Peajes camión", icono: "euro" }, propuestas: { nombre: "Aparcamientos de los conductores", icono: "lugar" }, social: { nombre: "Compañeros y mercadillo", icono: "grupo" }, prohibiciones: { nombre: "Prohibiciones de circular", icono: "alerta" }, multas: { nombre: "Multas en Europa", icono: "alerta" },
   buzon: { nombre: "Buzón anónimo", icono: "correo" }, ortografia: { nombre: "Revisar ortografía", icono: "check" }, historial: { nombre: "Historial", icono: "reloj" }, textos: { nombre: "Textos", icono: "texto" }, ajustes: { nombre: "Ajustes", icono: "ajustes" } };
+const SOLO_SINDICATO = ["calendario", "actas", "convenio", "calculadoras", "documentos", "preguntas", "delegados", "enlaces", "encuestas", "plantillas", "recurrentes", "apartados"]; // v466
 const padreDe = (a) => a.padre_id ? APARTADOS.find(p => p.id === a.padre_id && !p.padre_id) : null;
 function construirPaginas() {
   const P = { resumen: { nombre: "Inicio", icono: "resumen" }, peticiones: { ...PAG_FIJAS.peticiones }, novedades: { ...PAG_FIJAS.novedades } }; // v307: «Qué ha cambiado»
   const pon = (k, extra = {}) => { if (P[k] || (!SECCIONES[k] && !PAG_FIJAS[k])) return; P[k] = { nombre: SECCIONES[k]?.nombre, icono: SECCIONES[k]?.icono, ...PAG_FIJAS[k], ...extra }; };
-  pon("normativa"); pon("avisos"); pon("calendario"); // v307: la Normativa (de Derecho en Ruta) primero
-  const principales = APARTADOS.filter(a => !padreDe(a)), afiliate = principales.filter(a => a.slug === "afiliate");
-  principales.filter(a => a.slug !== "afiliate").forEach(a => {
-    pon("ap" + a.id, { grupo: true });
-    Object.keys(DENTRO_PANEL).filter(k => DENTRO_PANEL[k] === a.slug).forEach(k => pon(k, { sub: true }));
-    APARTADOS.filter(h => padreDe(h)?.id === a.id).forEach(h => pon("ap" + h.id, { sub: true }));
-  });
-  Object.keys(DENTRO_PANEL).forEach(k => pon(k, { grupo: true }));
-  pon("documentos", { grupo: true });
-  ["preguntas", "delegados", "enlaces", "buzon"].forEach((k, i) => pon(k, i ? {} : { cab: "Nosotros" }));
-  afiliate.forEach(a => pon("ap" + a.id, { grupo: true }));
-  const herr = ["encuestas", "plantillas", "recurrentes", "apartados", "ortografia", "historial", "textos", "ajustes"];
-  Object.keys(SECCIONES).filter(k => !SECCIONES[k].oculta && !/^ap\d+$/.test(k) && !herr.includes(k)).forEach(k => pon(k));
+  // v466 (lo pidió Lorena: «quita lo del sindicato y pásalo al panel del sindicato»): el menú del panel de Derecho en Ruta
+  // solo lleva lo de la app. Lo del sindicato (calendario, actas, convenio, documentos, Nosotros, encuestas, apartados…)
+  // se edita en el panel del sindicato: las tablas son las mismas, no se borra nada. Si se entra con un enlace a una de
+  // esas páginas, el panel abre el Inicio. Se quedan Avisos y Buzón porque llegan a los conductores de la app.
+  pon("normativa"); pon("avisos"); // v307: la Normativa (de Derecho en Ruta) primero
+  const zona = APARTADOS.find(a => a.slug === "zona-conductores" && !padreDe(a));
+  if (zona) pon("ap" + zona.id, { grupo: true, nombre: "Zona Conductores" });
+  Object.keys(DENTRO_PANEL).filter(k => DENTRO_PANEL[k] === "zona-conductores").forEach(k => pon(k, zona ? { sub: true } : { grupo: true }));
+  pon("buzon", { grupo: true });
+  const herr = ["ortografia", "historial", "textos", "ajustes"];
+  Object.keys(SECCIONES).filter(k => !SECCIONES[k].oculta && !/^ap\d+$/.test(k) && !herr.includes(k) && !SOLO_SINDICATO.includes(k)).forEach(k => pon(k));
   herr.forEach((k, i) => pon(k, i ? {} : { cab: "Herramientas" }));
   PAGINAS = P;
 }
 construirPaginas();
-const EN_MOVIL = ["resumen", "peticiones", "normativa", "calendario"]; // v307: Normativa en vez de Avisos (que son del sindicato) // v303: «Pedir a Claude» en la barra de abajo (antes Actas, que es del sindicato)
+const EN_MOVIL = ["resumen", "peticiones", "normativa", "ganancias"]; // v466: Precios de incentivos en vez de Calendario (del sindicato) // v307: Normativa en vez de Avisos (que son del sindicato) // v303: «Pedir a Claude» en la barra de abajo (antes Actas, que es del sindicato)
 let actual = "resumen", datos = {};
 

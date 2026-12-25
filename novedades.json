@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 466,
+   "fecha": "2026-12-25",
+   "titulo": "Clientes y Mis clientes de hoy, unidos",
+   "cambios": [
+    {
+     "que": "En cada cliente de tu cuaderno «Clientes» hay un botón «Añadir a hoy» que lo pasa a tu lista del día.",
+     "ver": "Más > En ruta > Clientes"
+    },
+    {
+     "que": "Y al revés: en la lista de hoy, «Guardar en Clientes» abre el cuaderno con el nombre y el lugar ya puestos.",
+     "ver": "Más > En ruta > Mis clientes de hoy"
+    },
+    {
+     "que": "Tu panel solo lleva lo de Derecho en Ruta: lo del sindicato está en el panel del sindicato. En el Inicio, «Lo más usado de la app».",
+     "ver": "Panel > Inicio"
+    }
+   ]
+  },
+  {
    "v": 465,
    "fecha": "2026-12-25",
    "titulo": "Mis clientes de hoy",

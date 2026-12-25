@@ -32,6 +32,7 @@
       <div class="hoy-acc"><a class="btn hoy-a" href="${esc(urlSegura(mapa(c.t)))}" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-lugar"/></svg><span>Ver en el mapa</span></a>
       <a class="btn sec hoy-a" href="${esc(urlSegura(busca(c.t)))}" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg><span>Buscar horario</span></a>
       ${c.tel ? `<a class="btn sec hoy-a" href="${esc(urlSegura("tel:" + c.tel.replace(/[^\d+]/g, "")))}"><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg><span>Llamar</span></a>` : ""}
+      <button type="button" class="btn sec hoy-a" data-hoy-g="${i}"><svg class="icono" aria-hidden="true"><use href="#i-muelle"/></svg><span>Guardar en Clientes</span></button>
       <button type="button" class="hoy-quita" data-hoy-q="${i}" aria-label="Quitar «${esc(c.t)}» de la lista"><svg class="icono" aria-hidden="true"><use href="#i-borrar"/></svg></button></div></li>`).join("");
   }
   function anade(t, h, tel) {
@@ -58,7 +59,7 @@
   $("hoy-cuad-b").addEventListener("click", () => {
     const f = fichas()[+$("hoy-cuad-sel").value];
     if (!f) { $("hoy-st").textContent = "Elige primero un cliente del cuaderno."; return; }
-    anade([f.nombre, f.lugar].filter(Boolean).join(", "), typeof f.horario === "string" ? f.horario : "", "");
+    anade([f.nombre, f.lugar].filter(Boolean).join(", "), f.hor && window.MuellesCuentas ? window.MuellesCuentas.horTexto(f.hor) : (typeof f.horario === "string" ? f.horario : ""), "");
     $("hoy-st").textContent = "Añadido desde tu cuaderno de Clientes.";
   });
 
@@ -147,7 +148,16 @@
   zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("encima"); lee(e.dataTransfer?.files?.[0]); });
 
   // ---------- Lista ----------
-  $("hoy-lista").addEventListener("click", (e) => { const q = e.target.closest("[data-hoy-q]"); if (q) { lista.splice(+q.dataset.hoyQ, 1); pintaLista(); } });
+  // v466: «Guardar en Clientes» abre el formulario del cuaderno con el nombre y el lugar puestos (lo guarda muelles.js).
+  function aClientes(c) {
+    const p = c.t.split(",").map(x => x.trim()).filter(Boolean);
+    const d = { nombre: p[0] || c.t, lugar: p.length > 1 ? p[p.length - 1] : "" };
+    location.hash = "muelles";
+    setTimeout(() => { if (window.Muelles) window.Muelles.nueva(d); }, 350);
+  }
+  window.Hoy = { anade: (t, h) => anade(t, h, "") };
+  $("hoy-lista").addEventListener("click", (e) => { const g = e.target.closest("[data-hoy-g]"); if (g) { const c = lista[+g.dataset.hoyG]; if (c) aClientes(c); return; }
+    const q = e.target.closest("[data-hoy-q]"); if (q) { lista.splice(+q.dataset.hoyQ, 1); pintaLista(); } });
   $("hoy-vaciar").addEventListener("click", () => {
     const b = $("hoy-vaciar");
     if (!b.dataset.seguro) { b.dataset.seguro = "1"; b.textContent = "Toca otra vez para vaciar la lista"; return; }
