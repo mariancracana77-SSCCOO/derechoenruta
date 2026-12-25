@@ -329,7 +329,8 @@ SECCIONES.mercadillo = {
     { k: "fotos", l: "Fotos", t: "fotos-mer", ayuda: "Marca las que quieras quitar y pulsa Guardar. Las fotos nuevas solo las puede poner quien hizo el anuncio, desde su móvil." },
   ],
   previa: (x) => `<div class="panel calc"><div class="resultado-calc"><span class="rc-tit">${esc(x.titulo || "Anuncio")}</span><span class="rc-num">${x.precio != null && x.precio !== "" ? esc(String(x.precio)) + " <small>euros</small>" : "<small>" + esc((TIPO_MER.find(t => t[0] === x.tipo) || [, ""])[1]) + "</small>"}</span>${x.texto ? `<span class="rc-sub">${esc(x.texto)}</span>` : ""}${Number(x.denuncias) > 0 ? `<span class="rc-sub">Denuncias: ${esc(String(x.denuncias))}${x.motivos ? " (" + esc(String(x.motivos)) + ")" : ""}</span>` : ""}</div></div>`,
-  extracto: (x) => x.texto, chips: (x) => [(ESTADO_MER.find(e => e[0] === x.estado) || [, ""])[1].split(" (")[0], (TIPO_MER.find(t => t[0] === x.tipo) || [, ""])[1], Number(x.denuncias) > 0 ? x.denuncias + (x.denuncias == 1 ? " denuncia" : " denuncias") : null, (x.fotos || []).length ? (x.fotos || []).length + " fotos" : null], fechas: (x) => [x.creado, x.actualizado],
+  extracto: (x) => x.texto, chips: (x) => [(ESTADO_MER.find(e => e[0] === x.estado) || [, ""])[1].split(" (")[0], (TIPO_MER.find(t => t[0] === x.tipo) || [, ""])[1], Number(x.denuncias) > 0 ? x.denuncias + (x.denuncias == 1 ? " denuncia" : " denuncias") : null, (x.fotos || []).length ? (x.fotos || []).length + " fotos" : null,
+    ...(x.num ? [["Visitas", "visitas"], ["Han pulsado «Contactar»", "contactos"]].map(([n, c]) => `${n}: ${+x.num[c + "_hoy"] || 0} hoy · ${+x.num[c + "_semana"] || 0} esta semana · ${+x.num[c + "_total"] || 0} en total`) : [])], fechas: (x) => [x.creado, x.actualizado],
 };
 
 // v108: avisos de los conductores de que un aparcamiento está mal. «Aplicado» se cumple en todos los móviles:

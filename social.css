@@ -126,6 +126,15 @@ body.mer-abierto-on { overflow: hidden; }
 /* v255: la foto de la tarjeta no se sale de su hueco (antes tapaba el tipo, el título y el precio) */
 .mer-foto { overflow: hidden; }
 .mer-foto img { position: absolute; inset: 0; }
+/* Cómo va mi anuncio (visitas y «Contactar»): solo lo ve quien lo puso */
+.mer-nums { border: 1px solid var(--linea); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.mer-nums-tit { margin: 0 0 4px; font-weight: 700; }
+.mer-nums table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.mer-nums th, .mer-nums td { padding: 4px 2px; text-align: center; vertical-align: bottom; overflow-wrap: break-word; }
+.mer-nums thead th { font-size: .85rem; color: var(--suave); border-bottom: 1px solid var(--linea); }
+.mer-nums tbody th { text-align: left; font-weight: 400; vertical-align: middle; }
+.mer-nums tbody td { font-size: 1.15rem; font-weight: 800; }
+.mer-nums-nota { margin: 4px 0 0; font-size: .85rem; color: var(--suave); }
 /* v257: cuántos anuncios le quedan a este móvil */
 .mer-cupo { margin: -6px 0 14px; }
 /* v258: compartir el anuncio por WhatsApp (vista abierta) */
