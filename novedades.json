@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 475,
+   "fecha": "2026-12-25",
+   "titulo": "Vacaciones conectadas",
+   "cambios": [
+    {
+     "que": "Si tienes vacaciones apuntadas en Mi calendario, el Registro y los Descansos lo saben: no te piden nada ni te avisan.",
+     "ver": "Mi calendario > Mis vacaciones y días libres"
+    },
+    {
+     "que": "«Enseñar y señalar» se llama ahora «Frases y traducciones»: eliges tu idioma y el de la otra persona con una flecha.",
+     "ver": "Más > Aprender y papeles"
+    },
+    {
+     "que": "El botón «Ver todo el registro» se ve mucho mejor.",
+     "ver": "Inicio"
+    }
+   ]
+  },
+  {
    "v": 474,
    "fecha": "2026-12-25",
    "titulo": "Francés e italiano",

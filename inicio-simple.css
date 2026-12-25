@@ -36,7 +36,7 @@
         (sin cajas ni sombras duras). Usa el papel y la tinta del Inicio (--papel, --p-ink), que cambian solos en oscuro. */
   html.ini-simple body.ar #ar-reg { --band: var(--c-des); gap: 12px; padding: 16px 18px 20px; background: var(--c-des); color: #fff; }
   html.ini-simple #ar-reg .ar-reg-cab b { font: 700 1.6rem/1 var(--fc, "Barlow Condensed", sans-serif); letter-spacing: .01em; text-transform: none; opacity: 1; }
-  html.ini-simple body.ar #ar-reg .ar-reg-ver { background: none; color: #fff; padding: 0 2px; min-height: 44px; border-radius: 0; font: 600 1rem/1 var(--fa, "Archivo", sans-serif); text-decoration: underline; text-underline-offset: 4px; }
+  html.ini-simple body.ar #ar-reg .ar-reg-ver { font-size: 1rem; }
   html.ini-simple #ar-reg .ar-reg-in { position: relative; gap: 12px; padding: 22px 16px 10px; border-radius: 14px; background: var(--papel); color: var(--p-ink); box-shadow: none; }
   html.ini-simple #ar-reg .ar-reg-in::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 10px; pointer-events: none;
     background: radial-gradient(circle at 8px 0, var(--band) 5px, transparent 5.6px) 0 0 / 16px 10px repeat-x; }

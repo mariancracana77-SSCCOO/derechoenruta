@@ -1,4 +1,4 @@
-// Enseñar y señalar (Zona Conductores > Aprender y papeles, v463; petición n.º 93 del padre, vía el Coordinador).
+// «Frases y traducciones» (antes «Enseñar y señalar»; v475: el nombre y los dos desplegables «Yo hablo…» / «Él habla…», lo pidió Lorena). (Zona Conductores > Aprender y papeles, v463; petición n.º 93 del padre, vía el Coordinador).
 // Libro de frases FIJAS para enseñar o hacer escuchar a un cliente, mozo o policía: no traduce nada ni usa internet
 // (no tiene nada que ver con el traductor que se quitó en la v457). Sale del borrador «Enseñar y señalar.html» del vault,
 // con estos cambios: sin <script> en línea ni onclick (CSP), sin emojis, ids propios (en-...), las frases por temas,
@@ -35,31 +35,41 @@
 ['Deme un recibo, por favor','Donnez-moi un reçu, s’il vous plaît','Please give me a receipt','Bitte geben Sie mir eine Quittung','Mi dia una ricevuta, per favore','Dê-me um recibo, por favor','Dați-mi o chitanță, vă rog'],
 ['No entiendo. Escríbalo, por favor','Je ne comprends pas. Écrivez-le, s’il vous plaît','I don’t understand. Please write it down','Ich verstehe nicht. Bitte schreiben Sie es auf','Non capisco. Lo scriva, per favore','Não compreendo. Escreva, por favor','Nu înțeleg. Scrieți, vă rog']];
   /* fin textos */
-  const L = [["fr-FR", "Francés"], ["en-GB", "Inglés"], ["de-DE", "Alemán"], ["it-IT", "Italiano"], ["pt-PT", "Portugués"], ["ro-RO", "Rumano"]];
+  const L = [["es-ES", "Español", "Español"], ["fr-FR", "Francés", "Français"], ["en-GB", "Inglés", "English"], ["de-DE", "Alemán", "Deutsch"], ["it-IT", "Italiano", "Italiano"], ["pt-PT", "Portugués", "Português"], ["ro-RO", "Rumano", "Română"]]; // mismo orden que las columnas de F;
   const GRUPOS = [["En el muelle", [0, 1, 2, 3, 10, 11, 14, 17], "muelle"], ["Papeles", [4, 5, 9, 15, 16, 18, 23], "hoja"], ["Avería y emergencias", [6, 7, 19, 20, 21, 22, 13], "alerta"], ["Otras", [8, 12, 24], "pregunta"]];
   // Búsqueda sin acentos ni mayúsculas ni signos; todas las palabras tienen que estar (en español o en el idioma elegido)
   const llano = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
-  const busca = (q, i) => {
+  const busca = (q, i, y = 0) => {
     const p = llano(q).split(" ").filter(Boolean); if (!p.length) return [];
     const con = (t) => F.map((f, n) => n).filter(n => { const x = llano(t(n)); return p.every(w => x.includes(w)); });
-    const r = con(n => F[n][0] + " " + F[n][i]);
+    const r = con(n => F[n][0] + " " + F[n][y] + " " + F[n][i]);
     return r.length ? r : con(n => GRUPOS.find(g => g[1].includes(n))[0]); // si ninguna frase lo dice, las del tema con ese nombre
   };
   window.EnsenarDatos = { F, L, GRUPOS, busca };
   const $ = (i) => document.getElementById(i);
   if (!$("v-ensenar")) return;
-  let lang = L[0][0], n = null, abierto = -1, reves = false; // n = frase elegida; reves = busca y elige la otra persona, en su idioma
+  // Yo hablo L[yo], la otra persona L[el] (null = aún sin elegir). Se recuerda en este móvil (clave nueva «ccoo-frases-idiomas»).
+  const KEY = "ccoo-frases-idiomas", vale = (x) => Number.isInteger(x) && x >= 0 && x < L.length;
+  const deApp = () => { const c = typeof miIdioma === "function" ? miIdioma() : ""; return Math.max(0, L.findIndex(x => x[0].slice(0, 2) === c)); };
+  let yo = deApp(), el = null, abre = "", n = null, abierto = -1, reves = false; // abre = desplegable abierto («yo» | «el»); n = frase elegida; reves = busca y elige la otra persona, en su idioma
+  let elegido = false; // «Yo hablo» elegido a mano: ya no sigue al idioma de la app
+  try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (g) { if (vale(g.yo)) { yo = g.yo; elegido = true; } if (vale(g.el) && g.el !== yo) el = g.el; } } catch (_) { /* sin guardar */ }
+  const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...(elegido ? { yo } : {}), el })); } catch (_) { /* no pasa nada: solo hay que volver a elegir */ } };
   const VOZ = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
-  const col = () => L.findIndex(x => x[0] === lang) + 1, cod = () => lang.slice(0, 2);
+  const cod = (i) => L[i][0].slice(0, 2);
 
   function chips() {
-    $("en-langs").innerHTML = L.map(([c, t]) => `<button type="button" class="zc-chip${c === lang ? " activa" : ""}" data-en-l="${esc(c)}" aria-pressed="${c === lang}">${esc(t)}</button>`).join("");
+    const caja = (q, tit, i) => `<div class="en-sel${abre === q ? " abierto" : ""}"><button type="button" class="en-sel-b" data-en-abre="${q}" aria-expanded="${abre === q}" aria-controls="en-ops-${q}"><span class="en-sel-t">${tit}</span><b>${i === null ? "Elige el idioma" : esc(L[i][1])}</b>${icono("abajo")}</button>`
+      + `<div class="en-ops" id="en-ops-${q}"${abre === q ? "" : " hidden"}>${abre === q ? L.map((x, k) => `<button type="button" data-en-l="${k}" aria-pressed="${k === i}"><b>${esc(x[1])}</b><small translate="no" lang="${cod(k)}">${esc(x[2])}</small>${k === i ? icono("check") : ""}</button>`).join("") : ""}</div></div>`;
+    $("en-langs").innerHTML = caja("yo", "Yo hablo…", yo) + caja("el", "Él habla…", el);
+    $("en-todo").hidden = el === null;
     document.querySelectorAll("[data-en-modo]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.enModo === "reves") === reves)));
-    $("en-modo-t").textContent = reves ? "Dale el móvil: busca y toca la frase en su idioma, y tú la lees en español." : "Tocas la frase en español y le sale en su idioma.";
+    $("en-modo-t").textContent = reves ? "Dale el móvil: busca y toca la frase en su idioma, y tú la lees en el tuyo." : "Tocas la frase en tu idioma y le sale en el suyo.";
   }
-  const frase = (k) => { const es = `<span lang="es">${esc(F[k][0])}</span>`, tr = `<span lang="${cod()}">${esc(F[k][col()])}</span>`; return `<button type="button" class="en-f" data-en-n="${k}"><b>${reves ? tr : es}</b><small>${reves ? es : tr}</small></button>`; };
+  const frase = (k) => { const mia = `<span lang="${cod(yo)}">${esc(F[k][yo])}</span>`, suya = `<span lang="${cod(el)}">${esc(F[k][el])}</span>`; return `<button type="button" class="en-f" data-en-n="${k}" translate="no"><b>${reves ? suya : mia}</b><small>${reves ? mia : suya}</small></button>`; };
   function lista() {
-    const q = $("en-q").value, hay = !!llano(q), r = hay ? busca(q, col()) : [];
+    if (el === null) return;
+    const q = $("en-q").value, hay = !!llano(q), r = hay ? busca(q, el, yo) : [];
     $("en-q-x").hidden = !q; $("v-ensenar").classList.toggle("en-buscando", hay);
     $("en-q-n").textContent = !hay ? "" : !r.length ? "No hay ninguna frase con esa palabra. Prueba con otra, como «muelle» o «taller»." : r.length === 1 ? "1 frase" : r.length + " frases";
     $("en-lista").innerHTML = hay ? r.map(frase).join("")
@@ -67,14 +77,14 @@
   }
   function pintaFrase() {
     $("en-caja").hidden = n === null; if (n === null) return;
-    const g = $("en-big"), p = $("en-big-es"), tr = F[n][col()];
-    g.textContent = reves ? F[n][0] : tr; g.lang = reves ? "es" : cod();
-    p.textContent = reves ? tr : F[n][0]; p.lang = reves ? cod() : "es";
+    const g = $("en-big"), p = $("en-big-es"), [de, a] = reves ? [el, yo] : [yo, el]; // en grande, lo que tiene que leer quien mira
+    g.textContent = F[n][a]; g.lang = cod(a);
+    p.textContent = F[n][de]; p.lang = cod(de);
     $("en-voz").textContent = "";
   }
   function escucha() {
     if (n === null) return;
-    const nota = $("en-voz"), l = reves ? "es-ES" : lang;
+    const nota = $("en-voz"), l = L[reves ? yo : el][0];
     if (!VOZ) { nota.textContent = "Este móvil no puede hablar en voz alta. Enséñale la pantalla."; return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance($("en-big").textContent); u.lang = l; u.rate = 0.9;
@@ -86,7 +96,14 @@
   $("v-ensenar").addEventListener("click", (e) => {
     const de = (a) => e.target.closest(`[data-en-${a}]`);
     let b;
-    if ((b = de("l"))) { lang = b.dataset.enL; chips(); lista(); pintaFrase(); $("en-langs").querySelector(".activa").focus({ preventScroll: true }); }
+    if ((b = de("abre"))) { const q = b.dataset.enAbre; abre = abre === q ? "" : q; chips(); $("en-langs").querySelector(`[data-en-abre="${q}"]`).focus({ preventScroll: true }); }
+    else if ((b = de("l"))) {
+      const k = +b.dataset.enL, q = abre, antes = [yo, el];
+      if (q === "yo") { yo = k; elegido = true; if (el === k) el = antes[0] !== k ? antes[0] : null; } else { el = k; if (yo === k) { yo = antes[1] !== null && antes[1] !== k ? antes[1] : k ? 0 : 1; elegido = true; } } // los dos nunca son el mismo: se cambian
+      abre = el === null ? "el" : ""; guarda(); chips(); lista(); pintaFrase();
+      $("en-langs").querySelector(`[data-en-abre="${abre || q}"]`).focus({ preventScroll: true });
+      if (antes[1] === null && el !== null) $("en-todo").scrollIntoView({ block: "start", behavior: "smooth" }); // la primera vez, al elegir se ven los temas
+    }
     else if ((b = de("modo"))) { reves = b.dataset.enModo === "reves"; chips(); lista(); pintaFrase(); }
     else if ((b = de("n"))) { n = +b.dataset.enN; pintaFrase(); $("en-caja").scrollIntoView({ block: "start", behavior: "smooth" }); $("en-oir").focus({ preventScroll: true }); }
     else if ((b = de("g"))) {
@@ -101,5 +118,6 @@
   $("en-q-x").addEventListener("click", () => { $("en-q").value = ""; lista(); $("en-q").focus(); });
   $("en-buscador").addEventListener("submit", (e) => { e.preventDefault(); $("en-q").blur(); });
   window.addEventListener("hashchange", () => { if (location.hash !== "#ensenar" && VOZ) speechSynthesis.cancel(); });
+  addEventListener("mi-idioma", () => { if (elegido) return; const i = deApp(); if (i === yo) return; if (i === el) el = null; yo = i; n = null; chips(); lista(); pintaFrase(); }); // «Yo hablo» sigue al idioma de la app mientras no lo elijas tú
   chips(); lista();
 })();

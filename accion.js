@@ -422,8 +422,10 @@
       const log = reg.log.filter(x => x && RC.K[x.k] && isFinite(x.s)).sort((a, b) => a.s - b.s), u = log[log.length - 1];
       if (u && u.k === "c") { const c = RC.calcula(log, Date.now()); if (c.quedaSeguida < 45 * M) return ["#aparcar", c.quedaSeguida > 0 ? `Siguiente paso: pausa de 45 min dentro de ${largo(c.quedaSeguida)}` : "Siguiente paso: toca la pausa de 45 min"]; }
     }
+    const vac = !desc && window.Vacaciones && window.Vacaciones.en(Date.now());
     const MD = window.MisDocsCuentas, md = leeJSON("ccoo-misdocs");
     if (MD && md && Array.isArray(md.docs)) { const pr = MD.pronto(md.docs.map(MD.limpia).filter(Boolean)); if (pr.length) return ["#misdocs", pr.length === 1 ? "Siguiente paso: tienes un documento que caduca pronto" : `Siguiente paso: tienes ${pr.length} documentos que caducan pronto`]; }
+    if (vac) return ["#micalendario", "Estás de vacaciones: hoy no hay nada que apuntar"]; // v475
     if (!desc) return ["#descansos", "Siguiente paso: apunta cuándo empiezas la jornada"];
     return ["#restricciones", "Siguiente paso: mira si hay prohibiciones en tu ruta"];
   }
@@ -554,6 +556,8 @@
     const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
     const elige = !!x && (!u || !reciente), nombre = elige ? tr("Elige qué haces") : !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : u.k === "r" && ahora - u.s >= 24 * H ? tr("Descanso semanal") : tr(R.nombre(u.k)); // v395 (Lorena: pasadas 24 h es «librar», descanso semanal)
     const sub = elige ? tr("La jornada ya está en marcha: toca una actividad") : !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) + (new Date(u.s).toDateString() === new Date(ahora).toDateString() ? "" : " (" + dos(new Date(u.s).getDate()) + "/" + dos(new Date(u.s).getMonth() + 1) + ")") }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
+    // v475: día de vacaciones (Mi calendario) sin jornada ni trabajo en marcha: se dice, y no se pide apuntar nada
+    const vac = !x && !(reciente && u.k !== "r" && !parado) && window.Vacaciones ? window.Vacaciones.en(ahora) : null;
     // v333 (Lorena: «como el tacógrafo»): una pantallita con lo que haces ahora y, debajo, la cinta del día en colores (como la hoja del
     // tacógrafo). La cinta solo dibuja lo que ya hay apuntado en el Registro (mismos tramos y colores que el Registro); nada se calcula de nuevo.
     const RC = window.RegistroCuentas, dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;
@@ -566,7 +570,7 @@
       });
     } catch (_) { cinta = ""; }
     const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
-    let h = `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(!u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(nombre)}</b><span${u && reciente ? ' class="ar-reg-desde"' : ""}>${esc(sub)}</span>${sub2 ? `<span class="ar-reg-limite">${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente ? u.s : ""}">${u && reciente ? esc(crono(ahora - u.s)) : ""}</b></div>`
+    let h = `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(vac ? "calendario" : !u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(vac ? tr("De vacaciones") : nombre)}</b><span${u && reciente && !vac ? ' class="ar-reg-desde"' : ""}>${esc(vac ? tr("Hasta el {d}. No tienes que apuntar nada.", { d: new Date(vac.hasta).getDate() + "/" + (new Date(vac.hasta).getMonth() + 1) }) : sub)}</span>${sub2 ? `<span class="ar-reg-limite">${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente && !vac ? u.s : ""}">${u && reciente && !vac ? esc(crono(ahora - u.s)) : ""}</b></div>`
       + `<div class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></div></div>`;
     if (pideIn && pideIn.que === "ini") {
       // v343 (el padre: «pulso Inicio de jornada y lo primero es elegir la actividad»): no empieza nada solo; la primera actividad abre la jornada como siempre
@@ -579,7 +583,7 @@
       h += `<div class="ar-reg-pide ar-rt-${pideIn.que === "k" ? R.tipo(pideIn.k) : "n"}" role="alert"><p>${esc(q)}</p><div class="ar-reg-acc"><button type="button" class="ar-rsi" data-ar-si>${esc(si)}</button><button type="button" class="ar-rno" data-ar-no>${esc(tr("No"))}</button></div></div>`;
     }
     // v344 (Lorena: «Finalizar jornada, junto a Inicio»): los dos botones siempre a la vista, uno al lado del otro; el que no toca está apagado y dice por qué
-    h += `<div class="ar-reg-jor"><button type="button" class="ar-rp ar-rini${x ? " off" : ""}" data-ar-ini${x ? ' disabled aria-disabled="true"' : ""}>${esc(tr("Inicio de jornada"))}</button><button type="button" class="ar-rp ar-rfin${x ? "" : " off"}" data-ar-fin${x ? "" : ' disabled aria-disabled="true"'}>${esc(tr("Finalizar jornada"))}</button></div><p class="ar-reg-jor-n">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`;
+    h += `<div class="ar-reg-jor"><button type="button" class="ar-rp ar-rini${x ? " off" : ""}" data-ar-ini${x ? ' disabled aria-disabled="true"' : ""}>${esc(tr("Inicio de jornada"))}</button><button type="button" class="ar-rp ar-rfin${x ? "" : " off"}" data-ar-fin${x ? "" : ' disabled aria-disabled="true"'}>${esc(tr("Finalizar jornada"))}</button></div>${vac ? "" : `<p class="ar-reg-jor-n">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`}`;
     h += `<div class="ar-reg-bot${elige ? " ar-elige" : ""}">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${(k === o || (o === "o" && (k === "ca" || k === "de"))) && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${(k === o || (o === "o" && (k === "ca" || k === "de"))) && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
     const pie = [];
     if (R.puedeDeshacer() && u && ahora - u.s < 10 * 60000) pie.push(`<button type="button" class="ar-rp" data-ar-des>${esc(tr("Deshacer"))}</button>`);
@@ -654,6 +658,7 @@
   addEventListener("dr-sincro", () => { pintaInicio(); pintaViva(); pintaDescEscena(); });
   // Mis incentivos carga sus importes por detrás: se repinta un poco después
   setTimeout(pintaInicio, 1500);
+  addEventListener("mi-vacaciones", () => { pintaInicio(); pintaViva(); });
   addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); pintaViva(); });
   marca();
 })();

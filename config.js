@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "474"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "475"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -669,3 +669,20 @@ window.irAGuia = (sel) => {
 };
 // tx = { ir, irA(t) }: los textos del botón, ya traducidos por cada sección (tienen que estar escritos como T("…") en su archivo para que se traduzcan)
 window.guiaPasosHTML = (pasos, tx) => `<ol class="desc-guia-pasos">${pasos.map(([t, d, ir], i) => `<li><b>${esc(t)}</b><span>${esc(d)}</span>${ir ? `<button type="button" class="guia-ir" data-guia-ir="${i}" aria-label="${esc(tx.irA(t))}">${esc(tx.ir)}<svg class="icono p" aria-hidden="true"><use href="#i-der"/></svg></button>` : ""}</li>`).join("")}</ol>`;
+
+// v475 (Lorena: «vincular las vacaciones; no hay por qué iniciar descanso cuando hay vacaciones»): las vacaciones se apuntan solo en «Mi calendario»
+// («ccoo-micalendario-mio», mismo formato de siempre). Aquí se LEEN para que Registro, Descansos e Inicio digan lo mismo. No guarda nada.
+window.Vacaciones = {
+  // [{ini, fin, hasta}] en milisegundos: de las 00:00 del primer día a las 00:00 del día siguiente al último; juntas si van seguidas
+  lista() {
+    let v = []; try { const o = JSON.parse(localStorage.getItem("ccoo-micalendario-mio") || "null"); v = o && Array.isArray(o.vac) ? o.vac : []; } catch (_) { return []; }
+    const ok = (x) => /^\d{4}-\d\d-\d\d$/.test(x), f = (x, mas) => { const [a, m, d] = x.split("-").map(Number); return new Date(a, m - 1, d + mas).getTime(); };
+    const res = [];
+    v.filter(x => x && ok(x.d) && ok(x.h) && x.d <= x.h).map(x => ({ ini: f(x.d, 0), fin: f(x.h, 1), hasta: f(x.h, 0) })).sort((a, b) => a.ini - b.ini).forEach(x => {
+      const u = res[res.length - 1];
+      if (u && x.ini <= u.fin) { if (x.fin > u.fin) { u.fin = x.fin; u.hasta = x.hasta; } } else res.push(x);
+    });
+    return res;
+  },
+  en(t) { return this.lista().find(x => t >= x.ini && t < x.fin) || null; },
+};

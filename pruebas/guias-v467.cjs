@@ -1,5 +1,5 @@
 // v467 (Lorena: «al cambiar cosas de la app, la guía por texto y la de movimiento, modificarla»): la guía en imágenes lleva
-// «Mis clientes de hoy», los papeles y «Enseñar y señalar» (traducidos), y «Me he perdido» tiene los temas «hoy» y «papeles»,
+// «Mis clientes de hoy», los papeles y «Frases y traducciones» (traducidos), y «Me he perdido» tiene los temas «hoy» y «papeles»,
 // con cada paso señalando algo que existe.
 //   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/guias-v467.cjs [carpeta capturas]
 const { chromium } = require("playwright"), fs = require("fs");

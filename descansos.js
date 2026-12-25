@@ -151,6 +151,10 @@
   // (se calcula cada vez), salvo la casilla «en casa» de cada descanso (DATOS.casaAuto).
   // v342 (lo pidió Lorena: «todo lo automático se puede corregir»): «No era un descanso semanal» (p. ej. un día que no apuntaste y fabricó un semanal falso).
   // Se guarda solo la marca (DATOS.noSem); el descanso no se borra ni se pierde: sale en «Descansos que dijiste que no eran semanales» con «Volver a contarlo».
+  // v475 (Lorena: «vincular las vacaciones»): un descanso que cae en tus vacaciones (Mi calendario) es «Vacaciones»: puede durar más de 14 días, no
+  // cuenta para compensar horas que debes ni en «en casa», y mientras duran no se pide ni se avisa de nada. No se guarda nada: se lee del calendario.
+  const vacEntre = (a, b) => window.Vacaciones ? window.Vacaciones.lista().find(v => v.ini < b && v.fin > a) || null : null;
+  const vacHoy = () => ((DATOS.hoy && Date.now() - DATOS.hoy.ini <= 30 * H) || !window.Vacaciones) ? null : window.Vacaciones.en(Date.now()); // si empiezas una jornada, manda la jornada
   let DESCARTADOS = [];
   function autoSemanales() {
     const ahora = Date.now(), man = DATOS.lista.filter(x => x.tipo !== "comp"), res = []; DESCARTADOS = [];
@@ -158,11 +162,21 @@
     js.forEach((j, i) => {
       const nj = js[i + 1], sigue = nj && nj.ini >= j.fin - MIN ? nj.ini : (!nj && DATOS.hoy && DATOS.hoy.ini >= j.fin - MIN ? DATOS.hoy.ini : null);
       const curso = sigue == null, fin = curso ? ahora : sigue;
-      if (fin - j.fin < 24 * H || (curso && fin - j.fin > 14 * DIA)) return;
+      // Es «Vacaciones» si dura 45 h o más y la mitad o más cae en ellas; en curso, además, si no hace más de 14 días que acabaron
+      const v = vacEntre(j.fin, fin), dentro = v && window.Vacaciones ? window.Vacaciones.lista().reduce((t, x) => t + Math.max(0, Math.min(x.fin, fin) - Math.max(x.ini, j.fin)), 0) : 0;
+      const ultV = v && window.Vacaciones.lista().reduce((m, x) => x.ini < fin ? Math.max(m, x.fin) : m, 0);
+      const vac = v && fin - j.fin >= 45 * H && dentro * 2 >= fin - j.fin && !(curso && fin - ultV > 14 * DIA) ? v : null;
+      if (fin - j.fin < 24 * H || (curso && !vac && fin - j.fin > 14 * DIA)) return;
       if (man.some(x => x.ini < fin && x.fin > j.fin)) return;
-      const x = { id: "auto-" + j.id, ini: j.fin, fin, auto: true, curso, casa: !!(DATOS.casaAuto || {})["auto-" + j.id] };
+      const x = { id: "auto-" + j.id, ini: j.fin, fin, auto: true, curso, casa: !!(DATOS.casaAuto || {})["auto-" + j.id], ...(vac ? { vac } : {}) };
       if ((DATOS.noSem || {})[x.id] && !curso) { DESCARTADOS.push(x); return; } // en curso no se descarta: aún no se sabe cuánto durará
       res.push(x);
+    });
+    // Vacaciones sin ninguna jornada apuntada al lado: también son un descanso (de su primer día al último)
+    if (window.Vacaciones) window.Vacaciones.lista().forEach(v => {
+      const fin = Math.min(v.fin, ahora), choca = (x) => x.ini < fin && x.fin > v.ini;
+      if (fin - v.ini < 24 * H || js.some(choca) || man.some(choca) || res.some(choca) || (DATOS.hoy && DATOS.hoy.ini < fin)) return;
+      res.push({ id: "auto-vac-" + v.ini, ini: v.ini, fin, auto: true, curso: ahora < v.fin, casa: false, vac: v });
     });
     return res;
   }
@@ -174,7 +188,7 @@
     const curso = sem.find(x => x.curso) || null;
     const validos = sem.filter(x => x.clase !== "corto" && !x.curso), alertas = [];
     // Empezar tarde: después de 6 periodos de 24 h (144 h) desde el final del anterior
-    validos.forEach((x, i) => { if (i) { const lim = validos[i - 1].fin + 144 * H; if (x.ini > lim + 60000) x.tarde = (x.ini - lim) / H; } });
+    validos.forEach((x, i) => { if (i) { const lim = validos[i - 1].fin + 144 * H; if (x.ini > lim + 60000 && !x.vac) x.tarde = (x.ini - lim) / H; } });
     // Dos semanas seguidas sin descanso normal (en internacional se permiten dos reducidos seguidos fuera de España)
     validos.forEach((x, i) => {
       const p = validos[i - 1], pp = validos[i - 2];
@@ -185,7 +199,7 @@
     // Deudas de los reducidos: lo que falta hasta 45 h, antes de que acabe la 3.ª semana siguiente
     const deudas = validos.filter(x => x.clase === "reducido").map(x => ({ de: x, horas: 45 - x.h, queda: 45 - x.h, plazo: masSemanas(x.ini, 4) }));
     // Con qué se compensa: horas de más en un descanso semanal (por encima de 45 h) o las que se apuntan sumadas a un descanso diario
-    const fuentes = [...validos.filter(x => x.h > 45).map(x => ({ t: x.ini, h: x.h - 45 })),
+    const fuentes = [...validos.filter(x => x.h > 45 && !x.vac).map(x => ({ t: x.ini, h: x.h - 45 })),
       ...DATOS.lista.filter(x => x.tipo === "comp").map(x => ({ t: x.fin - x.horas * H, h: +x.horas || 0 }))].sort((a, b) => a.t - b.t);
     fuentes.forEach(f => { for (const d of deudas) { if (f.h <= 0) break; if (d.queda > 0 && d.de.fin <= f.t + 60000 && f.t <= d.plazo) { const u = Math.min(d.queda, f.h); d.queda -= u; f.h -= u; } } });
     const pendientes = deudas.filter(d => d.queda > 0.05);
@@ -203,7 +217,7 @@
       if (Number.isFinite(prim)) prox = { limite: prim + 144 * H, normal: false, casa: false, estimado: true };
     }
     // II Acuerdo Marco: de cada 12 descansos semanales, en casa al menos 7 (nacional) o 5 (internacional); uno en fin de semana cada 12 semanas
-    const ultimos12 = validos.slice(-12), enCasa = ultimos12.filter(x => x.casa).length, findeCasa = ultimos12.filter(x => x.casa && tocaFinde(x.ini, x.fin)).length;
+    const ultimos12 = validos.filter(x => !x.vac || x.casa).slice(-12), enCasa = ultimos12.filter(x => x.casa).length, findeCasa = ultimos12.filter(x => x.casa && tocaFinde(x.ini, x.fin)).length;
     const ultimoNormalCasa = [...validos].reverse().find(x => x.casa && x.h >= 45);
     validos.forEach(x => { if (x.cabina && x.h >= 45) x.enCabina = true; });
     return { sem, validos, deudas, pendientes, prox, ultimos12, enCasa, findeCasa, ultimoNormalCasa, alertas, auto, curso };
@@ -256,12 +270,12 @@
     tAvisos = setTimeout(async () => {
       const ep = endpoint(); if (!ep || typeof suscrito === "undefined" || !suscrito) return;
       const lista = [], ahora = Date.now(), A = DATOS.aviso, V = DATOS.ver;
-      const pon = (cuando, titulo, cuerpo) => { if (cuando > ahora + MIN) lista.push({ cuando: new Date(Math.round(cuando / MIN) * MIN).toISOString(), titulo: titulo.slice(0, 80), cuerpo: cuerpo.slice(0, 180) }); };
-      if (DATOS.avisos && V.semanal && c.prox && !c.prox.estimado) { // v329: sin avisos de un semanal estimado (no se sabe cuándo acabó el último)
+      const pon = (cuando, titulo, cuerpo) => { if (cuando > ahora + MIN && (DATOS.hoy || !(window.Vacaciones && window.Vacaciones.en(cuando)))) lista.push({ cuando: new Date(Math.round(cuando / MIN) * MIN).toISOString(), titulo: titulo.slice(0, 80), cuerpo: cuerpo.slice(0, 180) }); };
+      if (DATOS.avisos && V.semanal && c.prox && !c.prox.estimado && !vacEntre(ahora, c.prox.limite)) { // v475: si antes del límite empiezan tus vacaciones, ese descanso ya está // v329: sin avisos de un semanal estimado (no se sabe cuándo acabó el último)
         const fecha = fmt(c.prox.limite), cuerpo = c.prox.normal ? T("Tu descanso semanal tiene que empezar antes del {fecha} y tiene que ser normal (45 h).", { fecha }) : T("Tu descanso semanal tiene que empezar antes del {fecha}.", { fecha });
         [...new Set((A.semanal || []).map(Number).filter(n => n > 0))].slice(0, 2).forEach(n => pon(c.prox.limite - n * H, T("Descanso semanal: quedan {tiempo}", { tiempo: falta(n * H) }), cuerpo));
       }
-      if (DATOS.avisos && V.semanal) c.pendientes.slice(0, 3).forEach(d => pon(d.plazo - 3 * DIA, T("Compensación de descanso pendiente"), T("Te quedan {horas} por compensar antes del {dia} a medianoche.", { horas: horas(d.queda), dia: fmtDia(d.plazo - 1) })));
+      if (DATOS.avisos && V.semanal) c.pendientes.slice(0, 3).forEach(d => pon(((v) => v ? v.ini - 14 * H : d.plazo - 3 * DIA)(window.Vacaciones && window.Vacaciones.en(d.plazo - 3 * DIA)) /* v475: si cae en vacaciones, el día de antes a las 10 */, T("Compensación de descanso pendiente"), T("Te quedan {horas} por compensar antes del {dia} a medianoche.", { horas: horas(d.queda), dia: fmtDia(d.plazo - 1) })));
       const h = DATOS.hoy;
       if (DATOS.avisos && V.diario && h && +A.diario > 0 && ahora - h.ini <= 30 * H && !descansandoConJornada(h)) { // v328: sin avisos de una jornada olvidada
         const lim = h.ini + (h.doble ? 21 : 13) * H, hora = new Date(lim).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" });
@@ -378,21 +392,25 @@
       // v288 («es un lío», dijo el padre): una sola cosa grande (lo que llevas descansando, o el botón de empezar) y lo demás plegado
       const ult = dd.js[dd.js.length - 1], desc = ult && ult.enCurso && !ult.semanal ? ult : null, llevas = desc ? ahora - desc.fin : 0;
       let tarjeta = "";
-      if (desc && llevas < 11 * H) {
+      const vh = vacHoy();
+      if (vh) tarjeta = `<div class="desc-cuenta desc-vaca"><span class="desc-cuenta-et">${esc(T("Estás de vacaciones"))}</span><b class="desc-cuenta-num">${esc(T("Hasta el {dia}", { dia: new Date(vh.hasta).toLocaleDateString(LOC, { day: "numeric", month: "long" }) }))}</b>
+          <span class="desc-cuenta-sub">${esc(T("No tienes que apuntar nada ni te aviso de ningún descanso. Al volver, empieza tu jornada como siempre."))}</span></div>
+          <p class="desc-vaca-ir"><a class="enlace-desact" href="#micalendario">${esc(T("Cambiar mis vacaciones"))}</a></p>`;
+      else if (desc && llevas < 11 * H) {
         tarjeta = relojGrande(desc.fin + 11 * H - ahora, T("Descanso normal de 11 h: acaba a las {hora}", { hora: hora(desc.fin + 11 * H) }), 0)
           + `<div class="desc-chips">${llevas < 9 * H ? `<span class="desc-chip red">${esc(T("Reducido de 9 h: a las {hora}", { hora: hora(desc.fin + 9 * H) }))}</span>` : `<span class="desc-chip ok">${esc(T("Reducido de 9 h: ya cumplido"))}</span>`}</div>`;
       } else if (desc) {
         tarjeta = `<div class="desc-cuenta"><span class="desc-cuenta-et">${esc(T("Llevas descansando"))}</span><b class="desc-cuenta-num">${esc(falta(llevas))}</b>
           <span class="desc-cuenta-sub">${esc(T("El descanso diario de 11 h ya está hecho. A las 24 h seguidas cuenta como descanso semanal."))}</span></div>`;
       }
-      $("desc-hoy").innerHTML = `<h2 class="desc-tit">${icono("reloj", "p")}${esc(desc ? T("Estás descansando") : T("Descanso diario"))}</h2>
+      $("desc-hoy").innerHTML = `<h2 class="desc-tit">${icono("reloj", "p")}${esc(vh ? T("Vacaciones") : desc ? T("Estás descansando") : T("Descanso diario"))}</h2>
         ${tarjeta || `<p class="desc-vacio">${esc(T("Pulsa al empezar a trabajar y te digo hasta qué hora puedes estar antes de parar para el descanso diario."))}</p>`}
-        <button class="btn grande" id="desc-empieza">${icono("reloj", "p")}${esc(T("Inicio de jornada"))}</button>
+        <button class="btn grande${vh ? " sec" : ""}" id="desc-empieza">${icono("reloj", "p")}${esc(vh ? T("Hoy sí trabajo: inicio de jornada") : T("Inicio de jornada"))}</button>
         <p class="msg" id="desc-hoy-msg" role="alert"></p>
         <details class="desc-mas"><summary>${esc(T("Más opciones"))}</summary>
           <label class="desc-antes"><span>${esc(T("¿Empezaste antes? Pon la hora real (si lo dejas vacío, cuenta desde ahora)"))}</span><input type="time" id="desc-hoy-hora"></label>
           <label class="check"><input type="checkbox" id="desc-hoy-doble" ${DATOS.doble ? "checked" : ""}><span>${esc(T("Hoy voy con otro conductor (doble tripulación)"))}</span></label></details>
-        ${red}`;
+        ${vh ? "" : red}`;
       $("desc-empieza").onclick = () => {
         const v = $("desc-hoy-hora").value, ini = v ? horaAMs(v) : Date.now();
         if (ini == null || Date.now() - ini > 30 * H) return avisoHoy(T("Esa hora es de hace más de 30 horas. Si fue antes, apúntala en «Apuntar» > «Una jornada»."));
@@ -602,7 +620,18 @@
 
     // Estado
     let h = `<h2 class="desc-tit">${icono("calendario", "p")}${esc(T("Descanso semanal"))}</h2>`;
-    if (!c.validos.length && !c.curso && !c.prox) h += `<p class="desc-vacio">${esc(T("Todavía no hay ningún descanso semanal. Los calculo yo solo: cuando pases 24 h o más sin trabajar entre dos jornadas, cuenta como descanso semanal."))}</p><button class="btn sec" data-ir-apunte="semanal">${esc(T("Descansé antes de usar la app: apuntarlo a mano"))}</button>`;
+    const deudas = () => {
+      let h = "";
+      const total = c.pendientes.reduce((t, d) => t + d.queda, 0);
+      if (c.pendientes.length) h += `<div class="desc-bloque"><h3>${esc(T("Horas por compensar"))}</h3>
+        <p class="desc-total"><span>${esc(T("Total por compensar"))}</span><b>${esc(horas(total))}</b></p><ul class="desc-deudas">${c.pendientes.map(d => { const v = { horas: horas(d.queda), desde: fmt(d.de.ini), dia: fmtDia(d.plazo - 1) };
+          return `<li class="${d.plazo < ahora ? "vencida" : ""}">${d.plazo < ahora ? TH("**{horas}** del descanso del {desde}. El plazo acabó el {dia} a medianoche.", v) : TH("**{horas}** del descanso del {desde}. Antes del {dia} a medianoche.", v)}</li>`; }).join("")}</ul>
+        <p class="ayuda">${esc(T("Se compensan de una vez, sumándolas a otro descanso de al menos 9 horas (por ejemplo, a tu próximo descanso semanal)."))}</p></div>`;
+      return h;
+    };
+    const vS = vacHoy();
+    if (vS) h += `<p class="desc-vacio">${esc(T("Estás de vacaciones: no tienes que empezar ningún descanso semanal. Cuando vuelvas, cuento los 6 días desde que empieces la primera jornada."))}</p>` + deudas();
+    else if (!c.validos.length && !c.curso && !c.prox) h += `<p class="desc-vacio">${esc(T("Todavía no hay ningún descanso semanal. Los calculo yo solo: cuando pases 24 h o más sin trabajar entre dos jornadas, cuenta como descanso semanal."))}</p><button class="btn sec" data-ir-apunte="semanal">${esc(T("Descansé antes de usar la app: apuntarlo a mano"))}</button>`;
     else {
       // v288: descanso semanal en curso (24 h o más desde que acabó la última jornada): sale lo que llevas y cuándo llegas a las 45 h
       if (c.curso) {
@@ -611,6 +640,7 @@
           <span class="desc-cuenta-sub">${esc(hh >= 45 ? T("Ya es un descanso semanal normal (45 h o más).") : T("Ya cuenta como reducido (24 h). Será normal a las {fecha} (45 h).", { fecha: fmt(a45) }))}</span></div>
           <p class="desc-tipo">${esc(T("Se calcula solo con tu última jornada. Se cierra cuando empiezas la siguiente."))}</p>`;
       }
+      if (c.curso && c.curso.vac) h += `<p class="desc-tipo">${esc(T("Cuenta también tus vacaciones."))}</p>`;
       const p = c.prox, quedan = p ? p.limite - ahora : 0, tarde = quedan < 0;
       const tipo = !p ? "" : p.normal
         ? (p.casa ? TH("Tiene que ser **normal: 45 horas seguidas** o más, en tu casa o en la base de la empresa, sumando las horas que debes.") : TH("Tiene que ser **normal: 45 horas seguidas** o más."))
@@ -624,11 +654,7 @@
       else if (p && !c.curso) h += `${relojGrande(quedan, tarde ? T("Tenía que empezar antes del {fecha}", { fecha: fmt(p.limite) }) : T("Empieza el descanso semanal antes del {fecha}", { fecha: fmt(p.limite) }), 12 * H)}
         ${diasSemanal(ahora, p.limite)}
         <p class="desc-tipo">${tipo}</p>`;
-      const total = c.pendientes.reduce((t, d) => t + d.queda, 0);
-      if (c.pendientes.length) h += `<div class="desc-bloque"><h3>${esc(T("Horas por compensar"))}</h3>
-        <p class="desc-total"><span>${esc(T("Total por compensar"))}</span><b>${esc(horas(total))}</b></p><ul class="desc-deudas">${c.pendientes.map(d => { const v = { horas: horas(d.queda), desde: fmt(d.de.ini), dia: fmtDia(d.plazo - 1) };
-          return `<li class="${d.plazo < ahora ? "vencida" : ""}">${d.plazo < ahora ? TH("**{horas}** del descanso del {desde}. El plazo acabó el {dia} a medianoche.", v) : TH("**{horas}** del descanso del {desde}. Antes del {dia} a medianoche.", v)}</li>`; }).join("")}</ul>
-        <p class="ayuda">${esc(T("Se compensan de una vez, sumándolas a otro descanso de al menos 9 horas (por ejemplo, a tu próximo descanso semanal)."))}</p></div>`;
+      h += deudas();
       const min = DATOS.internacional ? 5 : 7, n = c.ultimos12.length;
       h += `<details class="desc-bloque desc-mas"><summary>${esc(T("En casa y en fin de semana"))} · ${c.enCasa}/${n}</summary><div class="desc-cifras">
         <div><b>${c.enCasa}<small> ${esc(T("de {n}", { n }))}</small></b><span>${esc(n < 12 ? T("descansos en casa. Mínimo {min} de cada 12.", { min }) : T("descansos en casa (últimos 12). Mínimo {min} de cada 12.", { min }))}</span></div>
@@ -704,17 +730,17 @@
       if (x.tipo === "comp") return `<div class="ds-banda g"><div class="ds-banda-cab"><span>${esc(T("Compensación"))}</span><b>${esc(hCorta(+x.horas))}</b></div>
         <small>${esc(T("Sumadas al descanso que acabó"))} ${esc(fmt(x.fin))}</small><span class="ds-bots">${quitar(x.id, T("Quitar"))}</span></div>`;
       const s = c.sem.find(y => y.id === x.id), et = s.clase === "normal" ? T("Normal") : s.clase === "reducido" ? T("Reducido") : T("No llega a 24 h"), deuda = c.deudas.find(d => d.de.id === x.id);
-      const notas = [x.auto ? (x.curso ? T("En curso") : T("Calculado con tus jornadas")) : "", x.casa ? T("En casa") : "", tocaFinde(x.ini, x.fin) ? T("Fin de semana") : T("Entre semana"), x.cabina ? T("En la cabina") : "",
+      const notas = [x.auto ? (x.curso ? T("En curso") : x.vac ? T("De Mi calendario") : T("Calculado con tus jornadas")) : "", x.casa ? T("En casa") : "", tocaFinde(x.ini, x.fin) ? T("Fin de semana") : T("Entre semana"), x.cabina ? T("En la cabina") : "",
         deuda ? (deuda.queda > 0.05 ? T("faltan {horas} por compensar", { horas: horas(deuda.queda) }) : T("compensado")) : ""].filter(Boolean);
       const malas = [s.clase === "corto" ? T("Un descanso semanal tiene que ser de 24 horas o más.") : "",
         s.tarde ? T("Empezó {horas} tarde: tenía que empezar antes de 6 días (144 h) desde el anterior.", { horas: horas(s.tarde) }) : "",
         s.seguidos ? T("Dos semanas seguidas sin descanso normal: en dos semanas tiene que haber al menos uno normal.") : "",
         s.enCabina ? T("El descanso normal (45 h o más) no se puede hacer en la cabina: la empresa paga un alojamiento.") : ""].filter(Boolean);
-      return `<div class="ds-banda ${COLOR[s.clase] || "g"}"><div class="ds-banda-cab"><span>${esc(T("Descanso semanal"))} · ${esc(et)}</span><b>${esc(hCorta(s.h))}</b></div>
+      return `<div class="ds-banda ${COLOR[s.clase] || "g"}"><div class="ds-banda-cab"><span>${esc(x.vac ? T("Vacaciones") : T("Descanso semanal") + " · " + et)}</span><b>${esc(hCorta(s.h))}</b></div>
         <small>${esc(diaH(x.ini))} → ${esc(diaH(x.fin))}</small>
         ${notas.length ? `<div class="desc-pills">${notas.map(t => `<i>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</i>`).join("")}</div>` : ""}
         ${malas.map(m => `<span class="desc-mal">${icono("alerta", "p")}${esc(m)}</span>`).join("")}
-        ${x.auto ? `<label class="check ds-casa"><input type="checkbox" data-casa-auto="${esc(x.id)}" ${x.casa ? "checked" : ""}><span>${esc(T("Lo hice en casa (o en la base de la empresa)"))}</span></label>${x.curso ? "" : `<button type="button" class="btn sec ds-nosem" data-no-sem="${esc(x.id)}">${esc(T("No era un descanso semanal"))}</button>`}`
+        ${x.auto ? `<label class="check ds-casa"><input type="checkbox" data-casa-auto="${esc(x.id)}" ${x.casa ? "checked" : ""}><span>${esc(T("Lo hice en casa (o en la base de la empresa)"))}</span></label>${x.curso || x.vac ? "" : `<button type="button" class="btn sec ds-nosem" data-no-sem="${esc(x.id)}">${esc(T("No era un descanso semanal"))}</button>`}`
           : `<span class="ds-bots">${quitar(x.id, T("Quitar este descanso"), 1)}</span>`}</div>`;
     };
     $("desc-lista").innerHTML = claves.length ? claves.map((k, i) => {
@@ -852,7 +878,7 @@
         <p class="ayuda">${esc(T("Si el fin es antes que el inicio, se apunta que acabaste al día siguiente."))}</p>
         <p class="msg" id="dsd-msg" role="alert"></p>`;
       if (MODO === "nueva" || (!js.length && SEL <= hoy)) {
-        det += `<h3 class="dsd-sub">${esc(js.length ? T("Otra jornada este día") : T("Sin apuntar"))}</h3>${campos(null)}
+        det += `${!js.length && window.Vacaciones && window.Vacaciones.en(SEL) ? `<div class="dsd-caja v"><b>${esc(T("Vacaciones"))}</b><small>${esc(T("No hace falta apuntar nada. Si trabajaste, ponlo aquí debajo."))}</small></div>` : `<h3 class="dsd-sub">${esc(js.length ? T("Otra jornada este día") : T("Sin apuntar"))}</h3>`}${campos(null)}
           <div class="botones"><button type="button" class="btn" id="dsd-guarda">${esc(T("Guardar jornada"))}</button>${js.length ? `<button type="button" class="enlace-desact" data-dsd-cancela>${esc(T("Cancelar"))}</button>` : ""}</div>`;
       } else if (!js.length) {
         det += `<p class="desc-vacio">${esc(T("Este día todavía no ha llegado."))}</p>`;
@@ -891,6 +917,7 @@
         const js = deDia(d), e = estado(js), ult = js[js.length - 1];
         const tot = js.reduce((t, j) => t + (j.fin - j.ini) / H, 0);
         const centro = js.length ? `<b><bdi>${esc(hc(tot))}</bdi></b><span>${js.map(j => "<bdi>" + esc(hora(j.ini)) + " → " + esc(hora(j.fin)) + "</bdi>" + esc(otroDia(j))).join(" · ")}</span>`
+          : window.Vacaciones && window.Vacaciones.en(d) ? `<b>${esc(T("Vacaciones"))}</b><span></span>`
           : `<b class="ds-sin">${esc(T("Sin apuntar"))}</b><span>${esc(d > hoy ? "" : d === hoy ? T("Hoy · toca para apuntar") : T("Toca para apuntar"))}</span>`;
         const der = !ult ? "" : ult.clase === "pendiente" ? `<b>${esc(ult.enCurso ? T("Descansando") : T("Falta"))}</b>${esc(ult.enCurso ? "" : T("descanso"))}` : ult.semanal ? `<b>${esc(T("Semanal"))}</b>${esc(T("descanso"))}` : `<b><bdi>${esc(hc(ult.descanso))}</bdi></b>${esc(T("descanso"))}`;
         return `<button type="button" class="dsd-fila${d === hoy ? " hoy" : ""}" data-dia-lista="${d}"><i class="dsd-p ${e}"></i><span class="dsd-nom">${esc(corto(d, { weekday: "short", day: "numeric" }))}</span><span class="dsd-centro">${centro}</span><span class="dsd-der ${e}">${der}</span></button>`;
@@ -1021,7 +1048,7 @@
       lineas.push({ fila: [
         { t: fmt(x.ini), x: 8, tam: 9, neg: true }, { t: fmt(x.fin), x: 112, tam: 9, neg: true },
         { t: horas(sd.h), x: 216, tam: 10.5, neg: true, color: AZUL },
-        { t: sd.clase === "normal" ? "Normal" : sd.clase === "reducido" ? "Reducido" : "No llega a 24 h", x: 282, tam: 9, neg: true, color: sd.clase === "normal" ? VERDE : sd.clase === "reducido" ? NARANJA : ROJO },
+        { t: x.vac ? "Vacaciones" : sd.clase === "normal" ? "Normal" : sd.clase === "reducido" ? "Reducido" : "No llega a 24 h", x: 282, tam: 9, neg: true, color: sd.clase === "normal" ? VERDE : sd.clase === "reducido" ? NARANJA : ROJO },
         { t: det || "-", x: 392, tam: 8.5 }], alto: 18, fondo: ix % 2 ? FONDO2 : null, linea: [0.88, 0.9, 0.93], junto: 40 });
       if (sd.clase !== "normal" && sd.clase !== "reducido") L("Atención: un descanso semanal tiene que ser de 24 horas o más.", 9, true, 8, ROJO);
       if (deuda) L(deuda.queda > 0.05 ? "Faltan " + horas(deuda.queda) + " por compensar" : "Compensado", 9, true, 8, deuda.queda > 0.05 ? ROJO : VERDE);
@@ -1156,6 +1183,7 @@
     DATOS.hoy = null; guarda(); pinta();
     x.deshaz = () => { MOVIL.al(); DATOS = lee(); if (id) DATOS.jornadas = DATOS.jornadas.filter(j => j.id !== id); DATOS.hoy = antesHoy; guarda(); pinta(); dispatchEvent(new Event("dr-sincro")); };
   });
+  addEventListener("mi-vacaciones", () => pinta()); // v475: al cambiar las vacaciones se repinta y se reprograman los avisos
   addEventListener("dr-trabajo", (e) => {
     const t = e.detail || {}; if (!Number.isFinite(t.s)) return;
     MOVIL.al(); DATOS = lee();

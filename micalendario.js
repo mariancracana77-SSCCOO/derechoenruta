@@ -226,7 +226,7 @@
   const KEY_M = "ccoo-micalendario-mio";
   const leeMio = () => { try { const o = JSON.parse(localStorage.getItem(KEY_M) || "null") || {}; const okF = (x) => /^\d{4}-\d\d-\d\d$/.test(x);
     return { vac: Array.isArray(o.vac) ? o.vac.filter(v => v && okF(v.d) && okF(v.h) && v.d <= v.h) : [], libres: Array.isArray(o.libres) ? o.libres.filter(n => Number.isInteger(n) && n >= 0 && n <= 6) : [] }; } catch (_) { return { vac: [], libres: [] }; } };
-  const guardaMio = (o) => { try { localStorage.setItem(KEY_M, JSON.stringify(o)); return true; } catch (_) { return false; } };
+  const guardaMio = (o) => { try { localStorage.setItem(KEY_M, JSON.stringify(o)); setTimeout(() => dispatchEvent(new Event("mi-vacaciones")), 0); return true; } catch (_) { return false; } };
   const enVac = (f, mio) => mio.vac.some(v => f >= v.d && f <= v.h);
   const deDia = (f) => lee().filter(x => x.f === f).sort((a, b) => (a.h || "99").localeCompare(b.h || "99"));
   // v310: «Mi día» del Inicio pregunta qué es hoy (solo lectura: festivo con su dibujo, vacaciones, día libre y recordatorios)

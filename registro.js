@@ -436,6 +436,8 @@
   // (no se sabe cuál). Entonces el Registro lo dice («Elige qué haces») en vez de «Sin actividad»; no se apunta nada inventado.
   const jorIni = () => { try { const d = JSON.parse(localStorage.getItem("ccoo-descansos") || "null"), h = d && d.hoy; return h && Number.isFinite(h.ini) && Date.now() - h.ini <= 30 * H ? h.ini : null; } catch (_) { return null; } };
   const sinActividad = (u) => { const j = jorIni(); return j !== null && (!u || u.s < j - 60000) ? j : null; };
+  // v475 (Lorena: «vincular las vacaciones»): hoy es día de vacaciones en Mi calendario y no estás trabajando (sin jornada ni actividad de trabajo abierta)
+  const vacR = (u) => { const v = window.Vacaciones && window.Vacaciones.en(Date.now()); return v && jorIni() === null && !(u && TRABAJO[u.k] && Date.now() - u.s < 16 * H) ? v : null; };
   function reloj() {
     const now = Date.now(), u = st.log[st.log.length - 1], jSin = sinActividad(u);
     $("rg-botones").classList.toggle("ar-elige", jSin !== null); // también aquí (cada segundo): si la jornada se abre o se cierra con el Registro ya abierto, los botones se enteran
@@ -443,6 +445,10 @@
       $("rg-que").innerHTML = ico("reloj") + `<span>${esc(T("Elige qué haces"))}</span>`;
       $("rg-desde").textContent = T("La jornada ya está en marcha desde las {h}", { h: hora(jSin) });
       $("rg-tiempo").textContent = "0:00:00";
+    } else if (vacR(u)) {
+      $("rg-que").innerHTML = ico("calendario") + `<span>${esc(T("De vacaciones"))}</span>`;
+      $("rg-desde").textContent = T("Hasta el {d}. No tienes que apuntar nada.", { d: dia(vacR(u).hasta) });
+      $("rg-tiempo").textContent = "";
     } else if (u) {
       $("rg-que").innerHTML = ico(icx(u)) + `<span>${esc(T(u.k === "r" && now - u.s >= 24 * H ? "Descanso semanal" : nom(u)))}</span>`; // v395: pasadas 24 h, «librar»
       $("rg-desde").textContent = T("desde las {h} ({d})", { h: hora(u.s), d: dia(u.s) });
@@ -460,7 +466,7 @@
     $("rg-parar-pide").hidden = !pidePara || !u || parado;
     $("rg-parar-deshacer").hidden = !(parado && st.deshacer && now - u.s < 10 * M); // recién parado: deshacer a la vista
     $("rg-ahora").className = "rg-ahora" + (u ? " rg-" + K[u.k].t : "");
-    const a = avisos(st.log, now);
+    const a = vacR(u) ? [] : avisos(st.log, now); // v475: de vacaciones no hay nada que avisar
     if (fallo) a.unshift({ n: "er", x: fallo });
     $("rg-avisos").innerHTML = a.map(x => `<p class="rg-al rg-${x.n}">${ico(x.n === "ok" ? "check" : "alerta")}<span>${esc(T(x.x))}</span></p>`).join("");
     $("rg-cifras").innerHTML = cifras(calcula(st.log, now), now, st.log, !!$("rg-cifras").querySelector("details[open]"));
@@ -844,10 +850,11 @@
   }
   function diaHTML(d, now) {
     const largo = d.b - d.a;
-    if (!d.acts.length) return `<p class="zc-pista">${esc(T("Nada apuntado este día."))}</p>`;
+    const deVac = window.Vacaciones && window.Vacaciones.en(d.a) ? `<p class="rg-vaca">${ico("calendario")}<span>${esc(T("Vacaciones"))}</span></p>` : ""; // v475
+    if (!d.acts.length) return deVac || `<p class="zc-pista">${esc(T("Nada apuntado este día."))}</p>`;
     const barra = d.acts.map(x => `<span class="rg-bs rg-${x.t}" style="left:${((x.s - d.a) / largo * 100).toFixed(3)}%;width:${Math.max(0.3, (x.e - x.s) / largo * 100).toFixed(3)}%;height:${ALTO[x.t]}%"></span>`).join("");
     const resumen = ["c", "o", "d", "r"].map(t => `${T(TIPO[t])} ${dur(d.tot[t])}`).join(", ");
-    let h = `<div class="rg-barra" role="img" aria-label="${esc(T("Barra del día: {r}", { r: resumen }))}">${barra}</div><div class="rg-escala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
+    let h = deVac + `<div class="rg-barra" role="img" aria-label="${esc(T("Barra del día: {r}", { r: resumen }))}">${barra}</div><div class="rg-escala" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
     h += `<div class="rg-tot">${["c", "o", "d", "r"].map(t => `<div class="rg-tot-${t}">${ico({ c: "volante", o: "martillos", d: "dispon", r: "cama" }[t])}<span>${esc(T(TIPO[t]))}</span><b>${esc(dur(d.tot[t]))}</b></div>`).join("")}</div>`;
     const ds = d.descansos.filter(x => !x.tipo.startsWith("pausa15"));
     if (ds.length) h += `<h3 class="rg-h3">${esc(T("Descansos y pausas"))}</h3><ul class="rg-dlista">${ds.map(x => `<li><b>${esc(T(NOMBRE_DESCANSO[x.tipo]))}</b><span>${esc(dia(x.s) + " " + hora(x.s))} → ${esc(x.abierta ? T("ahora") : dia(x.e) + " " + hora(x.e))} · ${esc(dur(x.e - x.s))}${x.abierta ? " · " + esc(T("en curso")) : ""}</span></li>`).join("")}</ul>`;
@@ -1110,7 +1117,8 @@
       for (let d0 = inicioDia(a); d0 < b; d0 = diaSiguiente(d0), n++) {
         const d1 = diaSiguiente(d0), d = tramo(st.log, Math.max(a, d0), Math.min(b, d1), now), fondo = n % 2 ? CLARO : undefined;
         const f = fechaCorta(d0);
-        if (!d.acts.length) { L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, { t: T("Sin datos"), x: 94, tam: 10, color: GRIS }], alto: 17, fondo }); continue; }
+        const vacD = window.Vacaciones && window.Vacaciones.en(d0 + 12 * H); // v475: las vacaciones de Mi calendario
+        if (!d.acts.length) { L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, { t: T(vacD ? "Vacaciones" : "Sin datos"), x: 94, tam: 10, neg: !!vacD, color: vacD ? ASFALTO : GRIS }], alto: 17, fondo }); continue; }
         // un día sin ningún apunte propio (solo sigue lo del día anterior): los tiempos son de esa actividad que continúa; se dice «Sin apuntes», no se presenta como jornada
         const apuntes = st.log.some(x => x.s >= d0 && x.s < d1);
         const dm = pm.filter(m => m && m.t >= d0 && m.t < d1), p1 = dm.find(m => m.que === "inicio" && m.pais), p2 = [...dm].reverse().find(m => m.que === "fin" && m.pais), pasos = [...new Set(dm.filter(m => m.que === "frontera" && m.pais).map(m => m.pais))];
@@ -1125,8 +1133,8 @@
           const antes = crudos.some(g => g.s < p.s && g.e > p.s - 1 && g.s < d0 && p.s <= d0), sigue = !(u.abierta && !u.sigue) && crudos.some(g => g.s <= u.e - 1 && g.e > d1 && u.e >= d1);
           ini = hora(p.s) + (antes ? "*" : ""); fin = (u.abierta && !u.sigue ? T("ahora") : u.e >= d1 ? "24:00" : hora(u.e)) + (sigue ? "*" : ""); if (antes || sigue) nota = true;
         }
-        const gris = !apuntes; if (!apuntes) sinAp = true;
-        L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, ini ? { t: ini, x: 94, tam: 10 } : { t: apuntes ? T("Sin trabajo") : T("Sin apuntes"), x: 94, tam: 9, color: GRIS }, ini && { t: fin, x: 138, tam: 10 }, { t: dur(d.tot.c), x: 236, a: "r", tam: 10, color: gris ? GRIS : AZUL, neg: true }, { t: dur(d.tot.o), x: 292, a: "r", tam: 10, color: gris ? GRIS : NARANJA, neg: true }, { t: dur(d.tot.d), x: 350, a: "r", tam: 10, color: gris ? GRIS : MORADO, neg: true }, { t: dur(d.tot.r), x: 404, a: "r", tam: 10, color: gris ? GRIS : VERDE, neg: true }, { t: paises || T("Sin datos"), x: 412, tam: 9, color: paises ? ASFALTO : GRIS }].filter(Boolean), alto: 17, fondo });
+        const gris = !apuntes; if (!apuntes && !vacD) sinAp = true;
+        L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, ini ? { t: ini, x: 94, tam: 10 } : { t: vacD ? T("Vacaciones") : apuntes ? T("Sin trabajo") : T("Sin apuntes"), x: 94, tam: 9, color: vacD ? ASFALTO : GRIS }, ini && { t: fin, x: 138, tam: 10 }, { t: dur(d.tot.c), x: 236, a: "r", tam: 10, color: gris ? GRIS : AZUL, neg: true }, { t: dur(d.tot.o), x: 292, a: "r", tam: 10, color: gris ? GRIS : NARANJA, neg: true }, { t: dur(d.tot.d), x: 350, a: "r", tam: 10, color: gris ? GRIS : MORADO, neg: true }, { t: dur(d.tot.r), x: 404, a: "r", tam: 10, color: gris ? GRIS : VERDE, neg: true }, { t: paises || T("Sin datos"), x: 412, tam: 9, color: paises ? ASFALTO : GRIS }].filter(Boolean), alto: 17, fondo });
       }
       L.slice(i0).forEach(o => { if (o && o.fila) o.tabla = "dias"; });
       if (nota) L.push([T("* La actividad empezó el día anterior o sigue al día siguiente."), 8, false, 8, GRIS]);
@@ -1139,7 +1147,7 @@
     for (let d0 = inicioDia(a); d0 < b; d0 = diaSiguiente(d0)) {
       const d1 = diaSiguiente(d0), d = tramo(st.log, Math.max(a, d0), Math.min(b, d1), now), largo = d1 - d0;
       if (!d.acts.length) continue;
-      L.push({ fila: [{ t: fechaLarga(d0), x: 8, tam: 11, neg: true, color: ASFALTO }, (a > d0 || b < d1) ? { t: T("de {a} a {b}", { a: hora(d.a), b: d.b === d1 ? "24:00" : hora(d.b) }), x: 507, a: "r", tam: 9, color: GRIS } : null], alto: 20, fondo: CLARO, junto: 90 });
+      L.push({ fila: [{ t: fechaLarga(d0) + (window.Vacaciones && window.Vacaciones.en(d0 + 12 * H) ? " · " + T("Vacaciones") : ""), x: 8, tam: 11, neg: true, color: ASFALTO }, (a > d0 || b < d1) ? { t: T("de {a} a {b}", { a: hora(d.a), b: d.b === d1 ? "24:00" : hora(d.b) }), x: 507, a: "r", tam: 9, color: GRIS } : null], alto: 20, fondo: CLARO, junto: 90 });
       L.push({ barra: d.acts.map(x => ({ a: (x.s - d0) / largo, b: (x.e - d0) / largo, h: ALTO[x.t] / 100, color: COLOR[x.t] })), alto: 34 }, ["", 2]);
       L.push({ fila: [{ t: T("Empieza"), x: 8, tam: 8, color: GRIS }, { t: T("Acaba"), x: 62, tam: 8, color: GRIS }, { t: T("Actividad"), x: 116, tam: 8, color: GRIS }, { t: T("Duración"), x: 507, a: "r", tam: 8, color: GRIS }], alto: 14 });
       d.acts.forEach(x => {
@@ -1308,7 +1316,7 @@
   }
   // Mira los avisos de los dos registros y avisa de los nuevos. «de»: "a" (escrito) o "b" (automático)
   function vigila(log, de, now) {
-    if (!av.on || !log.length) return [];
+    if (!av.on || !log.length || vacR(log[log.length - 1])) return []; // v475: de vacaciones no se avisa
     const ini = calcula(log, now).jIni;
     const nuevos = avisos(log, now).filter(x => x.n !== "ok" && !x.info).filter(x => !av.dados[de + "|" + ini + "|" + x.x]);
     nuevos.forEach(x => { av.dados[de + "|" + ini + "|" + x.x] = now; });
