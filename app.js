@@ -720,7 +720,7 @@ const TARJETAS_COND = [
   ["sancion", "martillos", "Sanción de la empresa", "Te han sancionado: la fecha prudente para impugnar, si la falta puede estar prescrita, posibles defectos y un resumen para el delegado."],
   ["seguro", "escudo", "Seguro y accidente", "Lo que paga el seguro del convenio por un accidente de trabajo, qué hacer si tienes uno y un resumen para el delegado."],
   ["asistente", "pregunta", "Asistente legal", "Elige un tema o escribe tu duda: problemas con la empresa, tacógrafo, nóminas, multas, sanciones, contrato o accidentes. Respuestas orientativas."],
-  ["ensenar", "idioma", "Frases y traducciones", "Frases grandes en francés, inglés, alemán, italiano, portugués y rumano para enseñar en el muelle, en una avería o en un control."],
+  ["ensenar", "frases", "Frases y traducciones", "Frases grandes en francés, inglés, alemán, italiano, portugués y rumano para enseñar en el muelle, en una avería o en un control."],
   ["diccionario", "texto", "Diccionario del conductor", "Siglas y palabras de papeles, controles y nómina, explicadas en una frase. Con buscador."],
   ["carga", "archivo", "Simulador de carga", "Mira el remolque desde arriba y cómo se llena con cada recogida: europalets, industriales, apilados, huecos y peso."],
   ["ejes", "check", "Peso por ejes y estiba", "Cuánto pesa cada eje con tu carga antes de la báscula y cuántas cinchas necesitas para sujetarla."],

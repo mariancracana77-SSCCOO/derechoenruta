@@ -35,7 +35,7 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     if (tema === "light") { // v358: el tour en rumano usa los nombres de los botones EN RUMANO, como la app (no los españoles entre comillas)
       await p.evaluate(() => window.MeHePerdido.cierra()); await p.waitForTimeout(500);
       await p.evaluate(() => window.MeHePerdido.abre()); await p.waitForTimeout(600);
-      await p.locator('[data-tut-idioma-sel]').selectOption('ro'); await p.waitForTimeout(300); await p.locator('button.tut-tema[data-tut-tema="registro"]').click(); await p.waitForTimeout(1500);
+      await p.evaluate(() => ponMiIdioma('ro')); await p.waitForTimeout(500); await p.evaluate(() => MeHePerdido.abre()); await p.waitForTimeout(300); await p.locator('button.tut-tema[data-tut-tema="registro"]').click(); await p.waitForTimeout(1500);
       await p.locator('[data-tut="pausa"]').click().catch(() => {});
       const ro = []; for (let g = 0; g < 30; g++) { await p.waitForTimeout(700); const t = (await p.locator(".tut-txt").innerText()).replace(/\s+/g, " "); ro.push(t); const sig = p.locator('[data-tut="sig"]'); if (!(await sig.isEnabled().catch(() => false))) break; await sig.click(); await p.waitForTimeout(400); if (ro.length > 2 && (await p.locator(".tut-txt").innerText()).replace(/\s+/g, " ") === t) break; }
       const rt = ro.join(" || "), esp = (rt.match(/«[^»]+»/g) || []).filter(q => /^«(Inicio|Registro|Finalizar|Descans|Deshacer|Lo apuntado|Más|Mis datos|Elige|Ver todo|Aparcar|Incentivos|Ajustes|Semana|Mes»|Hoy|Apuntar|Letra»|Oscuro|Arreglar)/.test(q));

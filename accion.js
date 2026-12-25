@@ -30,7 +30,7 @@
     ["rutasegura", "escudo", "Ruta segura", ["rutasegura"]],
   ];
   const DIRECTOS = ["micalendario", "rutasegura"]; // grupos sin lista: van directo a su pantalla
-  const BARRA = ["inicio", "registro", "descansos", "aparcar", "ganancias", "mas"];
+  const BARRA = ["inicio", "ensenar", "aparcar", "ganancias", "mas"]; // v479 (Lorena): «Frases» en el sitio de «Registro», que sigue en Inicio y en «Más»
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
@@ -109,8 +109,7 @@
   });
   // Idioma (el mismo de todas las herramientas: «ccoo-mi-idioma»), letra y colores, y mis datos
   const IDI = typeof IDIOMAS === "object" ? IDIOMAS : {};
-  $("ar-ajustes").innerHTML = `<label class="ar-tarj">${icono("idioma")}<span><b>Idioma · Language</b><select id="ar-idioma" aria-label="Idioma · Language"><option value="">Español</option>${Object.entries(IDI).map(([k, n]) => `<option value="${esc(k)}" lang="${esc(k)}">${esc(n)}</option>`).join("")}</select></span></label>
-    <button type="button" class="ar-tarj" data-guarda-archivo>${icono("copia")}<span><b>Guardar mis datos en un archivo</b><small id="ar-ga-msg">Un toque: a Descargas, Drive o WhatsApp</small></span></button>
+  $("ar-ajustes").innerHTML = `<button type="button" class="ar-tarj" data-guarda-archivo>${icono("copia")}<span><b>Guardar mis datos en un archivo</b><small id="ar-ga-msg">Un toque: a Descargas, Drive o WhatsApp</small></span></button>
     <button type="button" class="ar-tarj" data-mudanza>${icono("copia")}<span><b>Mis datos</b><small>Hacer copia o traerla de otro móvil</small></span></button>
     <button type="button" class="ar-tarj" data-aa>${icono("ajustes")}<span><b>Letra y colores</b><small>Tamaño, modo oscuro y sin conexión</small></span></button>
     <button type="button" class="ar-tarj" data-reparar>${icono("recuperar")}<span><b>Reparar la app</b><small>Si se ve rara o rota. Tus datos no se borran</small></span></button>`;
@@ -143,9 +142,6 @@
       el.querySelector("[data-rc-luego]").onclick = () => { try { localStorage.setItem("ccoo-copia-recuerdo", hoy); } catch (_) {} el.hidden = true; };
     } catch (_) {}
   };
-  const idiomaSel = () => { const s = $("ar-idioma"); if (s && typeof miIdioma === "function") s.value = miIdioma(); };
-  $("ar-idioma").addEventListener("change", (e) => { if (typeof ponMiIdioma === "function") ponMiIdioma(e.target.value); });
-  addEventListener("mi-idioma", idiomaSel); idiomaSel();
   // v472 (Lorena): «Idioma» arriba a la izquierda, siempre a la vista. Abre la lista de idiomas; es la misma elección que la de «Más».
   const idiB = $("ar-idi");
   if (idiB && typeof miIdioma === "function") {
@@ -190,7 +186,7 @@
   let prevVista = "", entraT = 0, pilaVolver = [];
   function marca() {
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
-    const clave = v === "descansos" ? "registro" : BARRA.includes(v) ? v : "mas"; // v471: los descansos van dentro del Registro
+    const clave = BARRA.includes(v) ? v : "mas";
     document.querySelectorAll("#ar-nav [data-ar]").forEach(a => { const on = a.dataset.ar === clave; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     const g = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "");
     document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && g === a.dataset.arGrupo));
@@ -216,7 +212,7 @@
     document.body.dataset.zona = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "enruta");
     const h1 = v === "inicio" || v === "mas" ? null : document.querySelector("#v-" + v + " h1.titulo-vista, #v-" + v + " h1.ar-tit");
     if (h1 && !h1.querySelector(".ar-hic")) h1.insertAdjacentHTML("afterbegin", `<span class="ar-hic" aria-hidden="true">${icono(v === "guia" ? "pregunta" : ic(v))}</span>`);
-    if (v === "mas") { idiomaSel(); pintaMas(); }
+    if (v === "mas") pintaMas();
     pintaViva();
   }
   addEventListener("hashchange", () => setTimeout(marca, 0));
@@ -595,9 +591,9 @@
       const R = window.RegistroInicio; if (!R) return;
       if (Date.now() - tSi < 450 && e.target.closest("[data-ar-k], [data-ar-fin]")) return; // doble toque en «Sí»: el segundo toque no abre otra pregunta
       const b = e.target.closest("[data-ar-k]");
-      if (b) { if (!b.classList.contains("on")) { pideIn = { que: "k", k: b.dataset.arK }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); } return; }
+      if (b) { if (!b.classList.contains("on")) { pideIn = { que: "k", k: b.dataset.arK }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus({ preventScroll: true }); } return; }
       if (e.target.closest("[data-ar-ini]")) { pideIn = { que: "ini" }; pintaRegistro(); return; }
-      if (e.target.closest("[data-ar-fin]")) { pideIn = { que: "fin" }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); return; }
+      if (e.target.closest("[data-ar-fin]")) { pideIn = { que: "fin" }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus({ preventScroll: true }); return; }
       if (e.target.closest("[data-ar-no]")) { pideIn = null; pintaRegistro(); return; }
       if (e.target.closest("[data-ar-des]")) { R.deshace(); return; }
       if (e.target.closest("[data-ar-si]") && pideIn) {
@@ -619,12 +615,39 @@
     if (c) c.addEventListener("click", (e) => {
       if (e.target.closest("[data-rj-ini]")) {
         const m = $("rg-jor-msg"); if (m) m.textContent = tr("Elige con qué empiezas la jornada: toca una actividad.");
-        const b = $("rg-ahora"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
       if (e.target.closest("[data-rj-fin]") && typeof window.DRTerminaJornada === "function") { window.DRTerminaJornada(false); setTimeout(pintaJornadaReg, 400); }
     });
   }
+  // v479 (el padre: «cuando pulso el + para apuntar, la pantalla se mueve sola»): al apuntar algo, lo que has tocado se queda en
+  // el mismo sitio de la pantalla aunque arriba aparezca o desaparezca texto (el iPhone no lo compensa solo). [lo que se toca, lo
+  // que no se mueve, lo que además tiene que verse]. Si mientras tanto mueves tú la pantalla, no se toca nada.
+  const QUIETOS = [
+    ["#rg-botones, #rg-rapido", "#rg-botones", "#rg-pide-k"], ["#rg-pide-k", "#rg-botones"], ["#rg-jornada", "#rg-jornada", "#rg-botones"],
+    ["#rg-parar-caja, #rg-parar-deshacer", "#rg-ahora", "#rg-parar-pide"], ["#rg-deshacer", "#rg-botones"],
+    ["#rg-mano, #rg-mano-abre", "#rg-mano-abre"], ["#rg-lista", "#rg-mano-abre"], ["#rg-pide-todo, #rg-recupera, #rg-borra-todo", "#rg-mano-abre"],
+    ["#ar-reg-in", "#ar-reg-in .ar-reg-bot", "#ar-reg-in .ar-reg-pide"],
+  ];
+  let suelta = null;
+  function quieto(ev) {
+    const t = ev.target.closest && QUIETOS.find(([s]) => ev.target.closest(s)); if (!t) return;
+    const visible = (s) => { const e = s && document.querySelector(s); return e && e.offsetParent ? e.getBoundingClientRect() : null; };
+    const r0 = visible(t[1]); if (!r0) return;
+    if (suelta) suelta();
+    const y0 = r0.top, fin = performance.now() + 700, cab = document.getElementById("ar-barra"), arriba = Math.max(0, cab ? cab.getBoundingClientRect().bottom : 0) + 8;
+    let vivo = true; const para = () => { vivo = false; ["wheel", "touchmove", "keydown"].forEach(k => removeEventListener(k, para)); if (suelta === para) suelta = null; };
+    ["wheel", "touchmove", "keydown"].forEach(k => addEventListener(k, para, { passive: true })); suelta = para;
+    const paso = () => {
+      if (!vivo) return; const a = visible(t[1]); if (!a) return para();
+      let d = a.top - y0; const v = visible(t[2]), abajo = innerHeight - 96;
+      if (v) { if (v.bottom - d > abajo) d = v.bottom - abajo; if (v.top - d < arriba) d = v.top - arriba; }
+      if (Math.abs(d) > 1) scrollBy({ top: d, behavior: "instant" });
+      if (performance.now() < fin) requestAnimationFrame(paso); else para();
+    };
+    requestAnimationFrame(paso);
+  }
+  document.addEventListener("click", quieto, true); document.addEventListener("submit", quieto, true);
   addEventListener("dr-sincro", () => setTimeout(pintaJornadaReg, 50));
   addEventListener("hashchange", () => setTimeout(pintaJornadaReg, 100));
   setInterval(() => { if (!document.hidden) pintaJornadaReg(); }, 4000);

@@ -109,7 +109,7 @@ window.apartadoHTML = (s, qr = "", abierto = false) => `<details class="panel ap
     ${icono("abajo", "flecha")}</summary>
   <div class="contenido"><div data-campo="contenido">${textoHTML(s.contenido, qr)}</div>
     ${adjuntosHTML(s.adjuntos)}
-    <div class="pie-tarjeta" style="margin-top:12px">${s.actualizado ? `<span class="fechas">Actualizado ${haceTxt(s.actualizado)}</span>` : "<span></span>"}<span class="acciones-tarjeta">${botonTraducir()}</span></div></div></details>`;
+    <div class="pie-tarjeta" style="margin-top:12px">${s.actualizado ? `<span class="fechas">Actualizado ${haceTxt(s.actualizado)}</span>` : "<span></span>"}</div></div></details>`;
 
 // ---------- Actas ----------
 window.actaHTML = (a, qr = "") => `<article class="panel acta" data-reg="actas:${a.id}" data-lectura="actas:${a.id}">
@@ -120,7 +120,7 @@ window.actaHTML = (a, qr = "") => `<article class="panel acta" data-reg="actas:$
     ${a.resumen ? `<div style="margin-top:8px" data-campo="resumen">${textoHTML(a.resumen, qr)}</div>` : ""}
     ${a.acuerdos ? `<div class="acuerdos"><b>Acuerdos</b><div data-campo="acuerdos">${textoHTML(a.acuerdos, qr)}</div></div>` : ""}
     ${adjuntosHTML(a.adjuntos)}
-    <div class="pie-tarjeta">${fechasHTML(a.creado, a.actualizado)}<span class="acciones-tarjeta">${botonesCompartir("acta", a.id, a.titulo, a.resumen || a.acuerdos, "actas")}${botonTraducir()}</span></div>
+    <div class="pie-tarjeta">${fechasHTML(a.creado, a.actualizado)}<span class="acciones-tarjeta">${botonesCompartir("acta", a.id, a.titulo, a.resumen || a.acuerdos, "actas")}</span></div>
   </div></article>`;
 
 // ---------- Documentos ----------

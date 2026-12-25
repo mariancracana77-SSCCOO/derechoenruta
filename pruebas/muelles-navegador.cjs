@@ -124,7 +124,7 @@ const { chromium } = require('playwright');
   ok((await sel.locator('option').allTextContents()).includes('Română'), 'cada idioma con su nombre en su idioma');
   await sel.selectOption('ro'); await p3.waitForTimeout(600);
   ok(await p3.evaluate(() => localStorage.getItem('ccoo-mi-idioma')) === 'ro' && await p3.locator('#v-muelles .vuelve-es').isVisible() && await p3.locator('#mue-no-traduce').isVisible(), 'rumano: se recuerda, sale «Español» y el aviso de que la libreta no se traduce');
-  await p3.selectOption('#v-muelles .zc-idioma select', 'ar'); await p3.waitForTimeout(600);
+  await p3.evaluate(() => ponMiIdioma("ar")); await p3.waitForTimeout(600);
   ok(await p3.getAttribute('#v-muelles', 'dir') === 'rtl', 'árabe de derecha a izquierda');
   await p3.click('#v-muelles .vuelve-es'); await p3.waitForTimeout(600);
   ok(await p3.evaluate(() => localStorage.getItem('ccoo-mi-idioma')) === null && await sel.inputValue() === '' && await p3.locator('#v-muelles .vuelve-es').isHidden() && await p3.getAttribute('#v-muelles', 'dir') !== 'rtl', '«Español» vuelve al español y lo recuerda');
