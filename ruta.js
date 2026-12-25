@@ -351,7 +351,7 @@
     // tocarlo lo vuelve a poner grande y la X lo cierra. Se cuelga de <body> porque la pantalla del Registro se esconde al irte.
     minimiza() {
       const c = this.capa; if (!c || c.hidden || !this.abierto) return;
-      this.mini = true; c.classList.remove("rg-mapa-grande", "rg-mapa-completa"); c.classList.add("rg-mapa-flota", "rg-mapa-mini"); c.removeAttribute("role"); c.removeAttribute("aria-modal");
+      this.mini = true; if (c.classList.contains("rg-mapa-completa")) this.completa(false); c.classList.remove("rg-mapa-grande"); c.classList.add("rg-mapa-flota", "rg-mapa-mini"); c.removeAttribute("role"); c.removeAttribute("aria-modal");
       document.body.classList.remove("rg-mapa-abierto"); document.body.appendChild(c);
       setTimeout(() => { if (this.m) { this.m.invalidateSize(); this.encuadra(); } }, 80);
     },

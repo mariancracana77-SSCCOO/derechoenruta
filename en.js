@@ -166,6 +166,7 @@
   "El mapa de tu ruta, en tres tamaños": "Your route map, in three sizes",
   "En el Registro de actividades, el mapa sale a media pantalla. El botón de las esquinas lo pone en pantalla completa, y el de las flechas lo hace pequeño: así puedes ir a otra parte de la app con el mapa en una esquina y la ruta sigue apuntándose. Si sales de la app o apagas la pantalla, deja de apuntar la ruta hasta que vuelvas.": "In the activity log, the map opens on half the screen. The corners button makes it full screen, and the arrows button makes it small: that way you can go to another part of the app with the map in a corner and the route keeps recording. If you leave the app or turn off the screen, the route stops recording until you come back.",
   "Pantalla completa": "Full screen",
+  "Salir de la pantalla completa": "Exit full screen",
   "Mis clientes de hoy": "My customers today",
   "En «Más» > «En ruta» > «Mis clientes de hoy» haces la lista de los clientes del día: a mano, desde tu cuaderno «Clientes» o con una foto de la hoja de reparto, que corriges antes de pasarla. De cada uno: ver en el mapa, buscar el horario y llamar. La foto no sale del móvil.": "In “More” > “On the road” > “My customers today” you make the list of the day's customers: by hand, from your “Customers” notebook or with a photo of the delivery sheet, which you correct before adding it. For each one: see it on the map, find the opening hours and call. The photo never leaves the phone.",
   "Hacer foto": "Take a photo",

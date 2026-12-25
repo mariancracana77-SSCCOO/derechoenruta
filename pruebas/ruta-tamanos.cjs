@@ -38,6 +38,8 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     ok(await p.isVisible(".rg-mapa-capa [data-m=completa]"), n + ": desde pequeño se agranda y vuelve a tener «Pantalla completa»");
     await p.click(".rg-mapa-capa [data-m=completa]"); await p.waitForTimeout(300);
     ok((await alto()) >= 98, n + ": también en pantalla completa desde otro apartado");
+    await p.click(".rg-mapa-capa [data-m=achica]"); await p.waitForTimeout(200); await p.click(".rg-mapa-capa [data-m=amplia]"); await p.waitForTimeout(300);
+    ok(await p.getAttribute(".rg-mapa-capa [data-m=completa]", "aria-pressed") === "false" && (await alto()) < 98, n + ": de completa a pequeño y a grande, el botón vuelve a «Pantalla completa»");
     ok(!errs.length, n + ": sin errores " + errs.join(" | "));
     await ctx.close();
   }
