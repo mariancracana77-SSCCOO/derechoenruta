@@ -77,7 +77,7 @@
   }
   $("v-ensenar").addEventListener("click", (e) => {
     const l = e.target.closest("[data-en-l]");
-    if (l) { lang = l.dataset.enL; chips(); lista(); if (actual && actual.n !== undefined) { const i = L.findIndex(x => x[0] === lang) + 1; ensena(F[actual.n][i], F[actual.n][0], lang); actual.n = +actual.n; } return; }
+    if (l) { lang = l.dataset.enL; chips(); lista(); if (actual && Number.isInteger(actual.n)) { const n = actual.n, i = L.findIndex(x => x[0] === lang) + 1; ensena(F[n][i], F[n][0], lang); actual.n = n; } return; }
     const f = e.target.closest("[data-en-n]");
     if (f) { const n = +f.dataset.enN, i = L.findIndex(x => x[0] === lang) + 1; ensena(F[n][i], F[n][0], lang); actual.n = n; return; }
     const p = e.target.closest("[data-en-p]");

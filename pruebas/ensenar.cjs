@@ -34,6 +34,9 @@ ok(D.F[21][3].includes("112") && D.F[21][5].includes("112"), "accidente: alemán
     ok(/quai/.test(await p.textContent("#en-big")) && /muelle/.test(await p.textContent("#en-big-es")), n + ": la frase sale en grande en francés con el español debajo");
     await p.click('#en-langs [data-en-l="de-DE"]'); await p.waitForTimeout(150);
     ok(/Rampe/.test(await p.textContent("#en-big")), n + ": al cambiar a alemán, la misma frase cambia de idioma");
+    await p.click('#en-langs [data-en-l="it-IT"]'); await p.waitForTimeout(150);
+    ok(/banchina/.test(await p.textContent("#en-big")), n + ": al cambiar otra vez (italiano) también cambia");
+    await p.click('#en-langs [data-en-l="de-DE"]'); await p.waitForTimeout(150);
     await p.click("#en-oir"); await p.waitForTimeout(100);
     const d = await p.evaluate(() => window.__dicho);
     ok(d.length === 1 && d[0].l === "de-DE" && /Rampe/.test(d[0].t), n + ": suena en alemán");
