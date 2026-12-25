@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 462,
+   "fecha": "2026-12-25",
+   "titulo": "Asistente legal con diseño nuevo",
+   "cambios": [
+    {
+     "que": "Los temas del Asistente legal salen ahora en una lista: cada uno con su icono de color, una frase corta de qué incluye y una flecha.",
+     "ver": "Más > Aprender y papeles > Asistente legal"
+    }
+   ]
+  },
+  {
    "v": 461,
    "fecha": "2026-12-24",
    "titulo": "Sanción, Seguro y Asistente legal más cuidados",

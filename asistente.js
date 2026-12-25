@@ -118,33 +118,7 @@ También puedes tocar una de las categorías de arriba. Estas respuestas son fij
   const $ = (i) => document.getElementById(i);
   if (!$("v-asistente")) return;
   const lista = $("al-msgs"), caja = $("al-q");
-  // v462 (Lorena: «el de asistente legal no me gusta nada»): tres propuestas de pantalla para que elija.
-  // A = chat de mensajería con los temas en burbujas; B = lista limpia de temas con flecha; C = un cuadro grande
-  // «Cuéntame tu problema» arriba y los temas debajo en chips. Para verlas: ?al=a, ?al=b o ?al=c. Cuando elija, se deja una.
-  const sec = $("v-asistente"), temas = sec.querySelector(".al-temas"), chat = sec.querySelector(".al-chat");
-  const cats = sec.querySelector(".al-cats"), form = $("al-form"), raps = sec.querySelector(".al-raps");
-  const pide = new URLSearchParams(location.search).get("al");
-  const ESTILO = /^[abc]$/.test(pide || "") ? pide : (sec.dataset.al || "b");
-  sec.dataset.al = ESTILO;
-  if (ESTILO === "a") {
-    // El chat es la pantalla: saludo, los temas como burbujas de respuesta rápida y el cuadro de escribir abajo
-    temas.hidden = true;
-    cats.classList.add("al-burbujas");
-    chat.insertBefore(cats, raps);
-    raps.hidden = true;
-  } else if (ESTILO === "c") {
-    // Primero el cuadro grande para contarlo; los temas, debajo, en chips; las respuestas, después
-    sec.insertBefore(chat, temas);
-    chat.insertBefore(form, chat.firstChild);
-    const t = document.createElement("p"); t.className = "al-o"; t.textContent = "O elige un tema:";
-    const cab = chat.querySelector(".al-cab");
-    chat.insertBefore(chat.querySelector(".zc-pista"), cab);
-    chat.insertBefore(t, cab);
-    chat.insertBefore(cats, cab);
-    cats.classList.add("al-chips");
-    temas.hidden = true; raps.hidden = true;
-    caja.rows = 4; caja.placeholder = "Cuéntame tu problema con tus palabras…";
-  }
+  // v462 (Lorena eligió la B de tres propuestas): lista limpia de temas con icono de color, frase corta y flecha (estilos en styles.css)
   const INICIO = "Hola, compañero. Toca una categoría o escribe tu duda con tus palabras. Para orientarte mejor, dime también en qué país y provincia trabajas.";
 
   function burbuja(texto, quien, enlaces) {

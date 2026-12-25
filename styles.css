@@ -4436,8 +4436,7 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 .al-env { min-width: 96px; min-height: 52px; font-size: 1.05rem; }
 .sg-112, .sg-112:visited, .sg-112 span { color: #fff !important; }
 
-/* v462: tres propuestas del Asistente legal (A chat, B lista, C cuadro grande). Título nuevo para las tres:
-   bocadillo blanco con borde azul marino (ya no la caja azul) */
+/* v462: Asistente legal en lista (la B que eligió Lorena). El título nuevo, bocadillo blanco con borde azul marino, está en accion.css */
 #v-asistente .al-raps[hidden], #v-asistente .al-temas[hidden] { display: none !important; }
 .al-cn { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .al-cn small { display: none; font-weight: 500; color: var(--suave); }
@@ -4452,22 +4451,3 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 #v-asistente[data-al="b"] .al-cn small { display: block; }
 #v-asistente[data-al="b"] .al-flecha { display: block; width: 22px; height: 22px; padding: 0; background: none; color: var(--suave); }
 #v-asistente[data-al="b"] .al-cat:hover, #v-asistente[data-al="b"] .al-cat:focus-visible { outline-offset: -2px; border-radius: 10px; }
-/* A: el chat es la pantalla, temas en burbujas de respuesta rápida dentro del chat */
-#v-asistente[data-al="a"] .al-chat { background: color-mix(in srgb, #142f49 6%, var(--tarjeta)); }
-#v-asistente[data-al="a"] .al-msgs { max-height: none; }
-#v-asistente[data-al="a"] .al-bot { background: var(--tarjeta); }
-#v-asistente[data-al="a"] .al-burbujas { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
-#v-asistente[data-al="a"] .al-burbujas .al-cat { flex-direction: row; align-items: center; min-height: 44px; padding: 6px 14px 6px 6px; border-radius: 999px; gap: 8px; border: 1.5px solid var(--al-c); color: var(--tinta); }
-#v-asistente[data-al="a"] .al-burbujas .al-cat .icono:first-child { width: 32px; height: 32px; padding: 7px; border-radius: 50%; }
-#v-asistente[data-al="a"] .al-burbujas .al-cn b { font-weight: 700; font-size: .95rem; }
-/* C: cuadro grande arriba, temas en chips, respuestas debajo */
-#v-asistente[data-al="c"] .al-chat { padding: 18px; }
-#v-asistente[data-al="c"] .al-form { flex-direction: column; }
-#v-asistente[data-al="c"] .al-form textarea { min-height: 120px; font-size: 1.1rem; border-radius: 14px; padding: 14px; }
-#v-asistente[data-al="c"] .al-env { width: 100%; min-height: 56px; font-size: 1.15rem; }
-#v-asistente[data-al="c"] .al-o { margin: 16px 0 8px; font-weight: 700; }
-#v-asistente[data-al="c"] .al-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-#v-asistente[data-al="c"] .al-chips .al-cat { flex-direction: row; align-items: center; min-height: 44px; padding: 8px 14px 8px 10px; border-radius: 999px; gap: 8px; }
-#v-asistente[data-al="c"] .al-chips .al-cat .icono:first-child { width: 22px; height: 22px; padding: 0; background: none; color: var(--al-c); }
-#v-asistente[data-al="c"] .al-chips .al-cn b { font-size: .95rem; }
-#v-asistente[data-al="c"] .al-cab { margin-top: 18px; }
