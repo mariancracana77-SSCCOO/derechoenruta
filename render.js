@@ -206,7 +206,7 @@ window.avisoMapaSinTeselas = (capa, mapa, texto) => {
   if (window.MapaOffline) window.MapaOffline.adjunta(window.L, mapa, capa); // v408: si hay un mapa descargado del corredor, se dibuja por debajo (se ve sin internet)
   return capa;
 };
-window.IDIOMAS = { ca: "Català", en: "English", ro: "Română", ar: "العربية", fr: "Français", pt: "Português", de: "Deutsch", pl: "Polski", sr: "Srpski" };
+window.IDIOMAS = { ca: "Català", en: "English", ro: "Română", ar: "العربية", fr: "Français", it: "Italiano", pt: "Português", de: "Deutsch", pl: "Polski", sr: "Srpski" };
 // WhatsApp y Compartir (lo que sea: aviso, acta, publicación). «Compartir» usa el menú del móvil (app.js, data-compartir).
 window.botonesCompartir = (tipo, id, titulo, cuerpo, ancla) => `<a class="accion wa" href="${enlaceWhatsApp(textoCompartir(titulo, cuerpo || "", ancla))}" target="_blank" rel="noopener">${icono("whatsapp", "p")}WhatsApp</a>
   <button class="accion" data-compartir="${tipo}" data-id="${id}">${icono("compartir", "p")}Compartir</button>`;

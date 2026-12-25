@@ -19,7 +19,7 @@
   const EN = () => { try { const i = typeof miIdioma === "function" ? miIdioma() : ""; return i !== "ro" && !!i && typeof window.TIENE_MANO === "function" && window.TIENE_MANO(i); } catch (_) { return false; } };
   const X = (es, ro) => (RO() ? ro : EN() ? L(es) : es);
   const IDI = () => { try { return typeof miIdioma === "function" ? miIdioma() : ""; } catch (_) { return ""; } };
-  const XE = (es, ro, en, de, pt, sr) => (RO() ? ro : EN() ? (IDI() === "de" && de != null ? de : IDI() === "pt" && pt != null ? pt : IDI() === "sr" && sr != null ? sr : en) : es); // cuando la traducción inglesa no es «la del diccionario»
+  const XE = (es, ro, en, de, pt, sr, fr, it) => (RO() ? ro : EN() ? ({ de, pt, sr, fr, it }[IDI()] ?? en) : es); // cuando la traducción inglesa no es «la del diccionario»
   const MESES_RO = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
   const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const DIAS_ES = ["L", "M", "X", "J", "V", "S", "D"], DIAS_RO = ["L", "Ma", "Mi", "J", "V", "S", "D"];
@@ -27,6 +27,8 @@
   const MESES_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"], DIAS_DE = ["M", "D", "M", "D", "F", "S", "S"], DSEM_DE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]; // v369
   const MESES_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], DIAS_PT = ["S", "T", "Q", "Q", "S", "S", "D"], DSEM_PT = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"]; // v370
   const MESES_SR = ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"], DIAS_SR = ["P", "U", "S", "Č", "P", "S", "N"], DSEM_SR = ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"]; // v371
+  const MESES_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], DIAS_FR = ["L", "M", "M", "J", "V", "S", "D"], DSEM_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]; // v474
+  const MESES_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"], DIAS_IT = ["L", "M", "M", "G", "V", "S", "D"], DSEM_IT = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"]; // v474
   const DSEM_ES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], DSEM_RO = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
   const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   const deISO = (s) => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
@@ -256,7 +258,11 @@
   let MESES = MESES_ES, DIAS = DIAS_ES, DSEM = DSEM_ES, DE = " de ";
   let proxTodo = false;
   function pinta() {
-    const ro = RO(), en = EN(); const de = en && IDI() === "de", pt = en && IDI() === "pt", sr = en && IDI() === "sr"; MESES = ro ? MESES_RO : de ? MESES_DE : pt ? MESES_PT : sr ? MESES_SR : en ? MESES_EN : MESES_ES; DIAS = ro ? DIAS_RO : de ? DIAS_DE : pt ? DIAS_PT : sr ? DIAS_SR : en ? DIAS_EN : DIAS_ES; DSEM = ro ? DSEM_RO : de ? DSEM_DE : pt ? DSEM_PT : sr ? DSEM_SR : en ? DSEM_EN : DSEM_ES; DE = de || sr ? ". " : pt ? " de " : ro || en ? " " : " de ";
+    const i = RO() ? "ro" : EN() ? IDI() : "", va = (o) => o[i] || (i ? o.en : o.es);
+    MESES = va({ ro: MESES_RO, de: MESES_DE, pt: MESES_PT, sr: MESES_SR, fr: MESES_FR, it: MESES_IT, en: MESES_EN, es: MESES_ES });
+    DIAS = va({ ro: DIAS_RO, de: DIAS_DE, pt: DIAS_PT, sr: DIAS_SR, fr: DIAS_FR, it: DIAS_IT, en: DIAS_EN, es: DIAS_ES });
+    DSEM = va({ ro: DSEM_RO, de: DSEM_DE, pt: DSEM_PT, sr: DSEM_SR, fr: DSEM_FR, it: DSEM_IT, en: DSEM_EN, es: DSEM_ES });
+    DE = va({ ro: " ", de: ". ", pt: " de ", sr: ". ", fr: " ", it: " ", en: " ", es: " de " });
     const y = mes.getFullYear(), m = mes.getMonth(), hoy = hoyISO();
     let fest = Object.assign({}, festivos(y - 1), festivos(y), festivos(y + 1));
     const elegidos = paisesElegidos();
@@ -279,7 +285,7 @@
       if (i >= 35 && d.getMonth() !== m) break;
       const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [], va = enVac(f, mio), li = !va && mio.libres.includes(dow);
       const ce = (cel[f] || []).filter(x => x.tipo === "c"), es = fe ? estilo(fe) : null, c0 = ce[0];
-      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (va ? ", " + X("vacaciones", "concediu") : "") + (li ? ", " + X("día libre", "zi liberă") : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (ce.length ? ", " + ce.map(x => nomFest(x)).join(", ") : "") + (s ? XE(", fecha del sindicato", ", data sindicatului", ", union date", ", Gewerkschaftstermin", ", data do sindicato", ", datum sindikata") : "") + (r ? ", " + r + (EN() ? (IDI() === "de" ? (r === 1 ? " Erinnerung" : " Erinnerungen") : IDI() === "pt" ? (r === 1 ? " lembrete" : " lembretes") : IDI() === "sr" ? (r === 1 ? " podsetnik" : " podsetnika") : (r === 1 ? " reminder" : " reminders")) : (r === 1 ? " recordatorio" : " recordatorios")) : "");
+      const lbl = d.getDate() + DE + MESES[d.getMonth()] + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (va ? ", " + X("vacaciones", "concediu") : "") + (li ? ", " + X("día libre", "zi liberă") : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (ce.length ? ", " + ce.map(x => nomFest(x)).join(", ") : "") + (s ? XE(", fecha del sindicato", ", data sindicatului", ", union date", ", Gewerkschaftstermin", ", data do sindicato", ", datum sindikata", ", date du syndicat", ", data del sindacato") : "") + (r ? ", " + r + (EN() ? (IDI() === "de" ? (r === 1 ? " Erinnerung" : " Erinnerungen") : IDI() === "pt" ? (r === 1 ? " lembrete" : " lembretes") : IDI() === "sr" ? (r === 1 ? " podsetnik" : " podsetnika") : (r === 1 ? " reminder" : " reminders")) : (r === 1 ? " recordatorio" : " recordatorios")) : "");
       h += `<button type="button" class="mc-dia${fx.length ? " mc-hay-fuera" : ""}${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe ? " fest fiesta" : dow === 0 && !ver ? " fest" : ""}${va ? " mc-vac" : ""}${li ? " mc-libre" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}${!fe && c0 ? " mc-cel" : ""}${fe || c0 ? " mc-con-forma mc-f-" + (fe ? es[0] : c0.ic) : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
         ${fe || c0 ? `<span class="mc-forma" aria-hidden="true"></span>` : ""}<span class="n">${d.getDate()}</span>${fe ? "" : va ? `<span class="mc-fiesta mc-fiesta-vac" aria-hidden="true">${ES(X("Vacac.", "Concediu"))}</span>` : li ? `<span class="mc-fiesta mc-fiesta-libre" aria-hidden="true">${ES(X("Libre", "Liber"))}</span>` : c0 ? "" : f === hoy ? `<span class="mc-fiesta mc-fiesta-hoy" aria-hidden="true">${ES(X("Hoy", "Azi"))}</span>` : ""}${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => `<i class="bandera b-${String(x.p).toLowerCase()} mc-mini"></i>`).join("")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
@@ -329,7 +335,7 @@
     sindicato().filter(e => e.fecha >= hoy && e.fecha <= lim).forEach(e => l.push({ f: e.fecha, t: e.titulo || e.tipo, k: "sind", h: e.hora ? String(e.hora).slice(0, 5) : "" }));
     lee().filter(x => x.f >= hoy).forEach(x => l.push({ f: x.f, t: x.t, k: "rec", h: x.h || "" }));
     // Mis vacaciones que empiezan pronto (o en las que estás)
-    leeMio().vac.filter(v => v.h >= hoy && v.d <= lim).forEach(v => { const dd = deISO(v.h); l.push({ f: v.d < hoy ? hoy : v.d, t: XE("Vacaciones hasta el ", "Concediu până la ", "Holiday until ", "Urlaub bis ", "Férias até ", "Odmor do ") + dd.getDate() + DE + MESES[dd.getMonth()], k: "mio" }); });
+    leeMio().vac.filter(v => v.h >= hoy && v.d <= lim).forEach(v => { const dd = deISO(v.h); l.push({ f: v.d < hoy ? hoy : v.d, t: XE("Vacaciones hasta el ", "Concediu până la ", "Holiday until ", "Urlaub bis ", "Férias até ", "Odmor do ", "Vacances jusqu'au ", "Ferie fino al ") + dd.getDate() + DE + MESES[dd.getMonth()], k: "mio" }); });
     if (ver) { const k = ver; for (let i = l.length - 1; i >= 0; i--) if (l[i].k !== k) l.splice(i, 1); }
     l.sort((a, b) => (a.f + (a.h || "")).localeCompare(b.f + (b.h || "")));
     // v308 (Lorena: «mejorar un poco el diseño del calendario»): «Ir a hoy» solo si estás en otro mes, y «Lo que viene» por meses,
@@ -353,7 +359,7 @@
     const fmt = (f) => { const d = deISO(f); return d.getDate() + DE + MESES[d.getMonth()] + " " + d.getFullYear(); };
     c.innerHTML = `<details class="mc-paises mc-mio"${abierto ? " open" : ""}><summary><b>${ES(X("Mis vacaciones y días libres", "Concediul și zilele mele libere"))}</b> <small>${ES(m.vac.length || m.libres.length ? (m.vac.length ? m.vac.length + (ro ? (m.vac.length === 1 ? " perioadă de concediu" : " perioade de concediu") : EN() ? (IDI() === "de" ? (m.vac.length === 1 ? " Urlaubszeitraum" : " Urlaubszeiträume") : IDI() === "pt" ? (m.vac.length === 1 ? " período de férias" : " períodos de férias") : IDI() === "sr" ? (m.vac.length === 1 ? " period odmora" : " perioda odmora") : (m.vac.length === 1 ? " holiday period" : " holiday periods")) : m.vac.length === 1 ? " periodo de vacaciones" : " periodos de vacaciones") : "") + (m.vac.length && m.libres.length ? " · " : "") + (m.libres.length ? (X("libres: ", "zile libere: ")) + DSEM_L.filter(x => m.libres.includes(x[0])).map(x => (X(x[1], x[2])).toLowerCase()).join(", ") : "") : (X("Apunta tus vacaciones y tus días libres", "Notează-ți concediul și zilele libere")))}</small></summary>
       <h3 class="mc-mio-t">${ES(X("Vacaciones", "Concediu"))}</h3>
-      ${m.vac.length ? `<ul class="mc-lista">${m.vac.map((v, i) => `<li><span class="mc-txt">${ES(v.d === v.h ? fmt(v.d) : (XE("Del ", "De la ", "From ", "Vom ", "De ", "Od ")) + fmt(v.d) + (XE(" al ", " până la ", " to ", " bis zum ", " a ", " do ")) + fmt(v.h))}</span>
+      ${m.vac.length ? `<ul class="mc-lista">${m.vac.map((v, i) => `<li><span class="mc-txt">${ES(v.d === v.h ? fmt(v.d) : (XE("Del ", "De la ", "From ", "Vom ", "De ", "Od ", "Du ", "Dal ")) + fmt(v.d) + (XE(" al ", " până la ", " to ", " bis zum ", " a ", " do ", " au ", " al ")) + fmt(v.h))}</span>
         ${vacBorra === i ? `<span class="mc-seguro"><b>${ES(L("¿Seguro?"))}</b><button type="button" class="mc-btn mc-rojo" data-mc-vac-si="${i}">${ES(L("Sí, borrar"))}</button><button type="button" class="mc-btn" data-mc-vac-no>${ES(L("No"))}</button></span>`
           : `<span class="mc-acc"><button type="button" class="mc-btn" data-mc-vac-borra="${i}">${ic("borrar", "p")}${ES(L("Borrar"))}</button></span>`}</li>`).join("")}</ul>` : ""}
       <form class="mc-form mc-vac-form" data-mc-vac autocomplete="off"><div class="mc-fila"><label for="mc-vd">${ES(X("Desde", "De la"))}</label><input id="mc-vd" name="d" type="date" required value="${ES(sel)}"></div>
