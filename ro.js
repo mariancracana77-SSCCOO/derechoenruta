@@ -114,6 +114,7 @@
     "Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.": "Notezi când începi și îți spune la ce oră să te oprești, pauza de 45 de minute și odihna zilnică și săptămânală.",
     "Lo que ganas cada día, semana y mes, con los precios de tu convenio.": "Cât câștigi în fiecare zi, săptămână și lună, cu prețurile din contractul tău colectiv.",
     "Registro": "Registru",
+  "Actividades": "Activități",
     "Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.": "Atingi ce faci (condus, alte munci, odihnă) și ziua ta rămâne notată, cu copie în PDF.",
     "Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.": "Pune traseul și vezi unde să oprești, drumurile închise, taxele și interdicțiile.",
     "Lo que apuntas se queda en tu móvil.": "Ce notezi rămâne în telefonul tău.",

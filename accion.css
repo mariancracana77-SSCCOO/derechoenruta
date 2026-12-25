@@ -1873,16 +1873,17 @@ body.ar #ar-grupos .ar-grupo.z-sindicato h2::before { content: ""; left: 50%; to
   background: radial-gradient(circle at 35% 35%, #ff9b8c 0 2px, #e0332b 3.5px, #a5180f 100%); box-shadow: 1px 3px 3px rgba(0, 0, 0, .45), -60px 0 0 -3px #2f7fd1, 60px 0 0 -3px #2f9d57; }
 /* v297 (Lorena: «más encabezados por la web con este tipo de cosas»): la cabecera de cada herramienta tiene la forma de su
    objeto, como la carpeta de Mis documentos. Registro = el ticket que imprime el tacógrafo (papel térmico rasgado) ·
-   Mis incentivos = un billete · Mis descansos = la litera de la cabina con su cortina · Aparcamientos = la señal azul de
+   Mis incentivos = un billete · los descansos van dentro del Registro (v471) y llevan su mismo ticket · Aparcamientos = la señal azul de
    aparcamiento con su poste · Restricciones = una señal redonda de prohibido. Solo aspecto. */
 body.ar #v-registro > h1.titulo-vista, body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab, body.ar #v-aparcar > h1.titulo-vista { margin-inline: 0; }
 /* Registro: ticket del tacógrafo */
-body.ar #v-registro > h1.titulo-vista { color: #1a1914; border-radius: 0; box-shadow: none; padding: 24px 18px 26px; min-height: 108px;
+body.ar #v-registro > h1.titulo-vista, body.ar #v-descansos > .desc-cab { color: #1a1914; border-radius: 0; box-shadow: none; padding: 24px 18px 26px; min-height: 108px;
   background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(0, 0, 0, .035) 9px 10px), #fbf8ef;
   -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / 14px 8px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 15px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 14px 8px repeat-x;
   mask: conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / 14px 8px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 15px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 14px 8px repeat-x; }
-body.ar #v-registro > h1.titulo-vista::after { display: none; }
-body.ar #v-registro > h1.titulo-vista .ar-hic { background: #1a1914; color: #fbf8ef; }
+body.ar #v-registro > h1.titulo-vista::after, body.ar #v-descansos > .desc-cab::after { display: none; }
+body.ar #v-descansos > .desc-cab .titulo-vista { color: #1a1914; }
+body.ar #v-registro > h1.titulo-vista .ar-hic, body.ar #v-descansos > .desc-cab .ar-hic { background: #1a1914; color: #fbf8ef; }
 /* Mis incentivos: un billete, igual que el recuadro del total (Lorena: «que se vea con lo del euro que había, no lo quites»):
    € de marca de agua, ondas y marco verde */
 body.ar #v-ganancias > .desc-cab { border-radius: 10px; color: #14300b;
@@ -1891,13 +1892,6 @@ body.ar #v-ganancias > .desc-cab { border-radius: 10px; color: #14300b;
 body.ar #v-ganancias > .desc-cab::after { display: none; }
 body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .desc-idioma, body.ar #v-ganancias > .desc-cab .desc-idioma .icono { color: #14300b; }
 body.ar #v-ganancias > .desc-cab .ar-hic { background: #1b6340; color: #fff; }
-/* Mis descansos: la litera de noche, con la barra y la cortina a un lado */
-body.ar #v-descansos > .desc-cab { border-radius: 14px; color: #fff;
-  background: linear-gradient(#c9a86a, #8f7444) 0 0 / 100% 5px no-repeat,
-    linear-gradient(90deg, transparent calc(100% - 64px), rgba(0, 0, 0, .35) calc(100% - 64px) calc(100% - 60px), transparent 0) 0 0 / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, #6d2638 0 7px, #8a3449 7px 12px, #521b2a 12px 16px) 100% 0 / 60px 100% no-repeat,
-    #18203a; }
-body.ar #v-descansos > .desc-cab::after { display: none; }
 /* Aparcamientos: señal azul de aparcamiento con su poste */
 body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista { overflow: visible; margin-bottom: 30px; border-radius: 12px; background: #1d5fb0; box-shadow: inset 0 0 0 5px #1d5fb0, inset 0 0 0 8px #fff; }
 body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista::after { left: auto; right: 22%; top: 100%; bottom: auto; width: 12px; height: 18px; z-index: -1;
@@ -1908,7 +1902,6 @@ body.ar.solo-restr #v-aparcar > h1.titulo-vista::after { display: none; }
 body.ar.solo-restr #v-aparcar > h1.titulo-vista .ar-hic { background: #c8102e; color: #fff; }
 body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab { flex-wrap: wrap; row-gap: 10px; }
 body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-descansos > .desc-cab .titulo-vista { flex: 1 1 12ch; overflow-wrap: normal; word-break: normal; hyphens: none; }
-body.ar #v-descansos > .desc-cab { padding-right: 76px; }
 /* v297b (Lorena: «diseña encabezados para otras partes de la web, sin imagen, del mismo tipo»): forma y color del objeto
    de cada herramienta, sin dibujo dentro. Multas = la boleta amarilla con sus agujeros · Ferry y tren = la tarjeta de
    embarque con las muescas · Gálibos = la boca del túnel con la franja de peligro · Clientes = la libreta con su goma ·
@@ -3595,3 +3588,14 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 @media (max-width: 999px) and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.ar .ar-nav > a:not(.ar-nav-inc) .icono { color: #ff9a4a; }
 }
+
+/* v471: Registro de actividades con dos partes, Actividades y Descansos */
+.rg-partes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 14px; padding: 6px; border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--linea); }
+.rg-partes a { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 56px; padding: 6px 8px; border-radius: 11px; color: var(--tinta); font-weight: 800; font-size: 1.05rem; text-decoration: none; overflow-wrap: anywhere; }
+.rg-partes a[aria-current] { background: var(--cond-azul); color: #fff; }
+.rg-partes a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.rg-partes .icono { flex: none; width: 24px; height: 24px; }
+.desc-opciones .desc-idioma { display: flex; margin: 0 0 12px; }
+.ar #v-descansos > .rg-partes { order: 1; margin-top: 0; }
+@media (max-width: 380px) { .rg-partes a { font-size: 1rem; gap: 6px; padding: 6px 4px; } .rg-partes .icono { width: 20px; height: 20px; } }
+@media (max-width: 340px) { .rg-partes .icono { display: none; } }

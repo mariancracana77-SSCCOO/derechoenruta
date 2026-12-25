@@ -105,6 +105,7 @@
   "Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.": "Regista quando começas e diz-te a que horas parar, a pausa de 45 minutos e o descanso diário e semanal.",
   "Lo que ganas cada día, semana y mes, con los precios de tu convenio.": "O que ganhas cada dia, semana e mês, com os preços da tua convenção coletiva.",
   "Registro": "Registo",
+  "Actividades": "Atividades",
   "Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.": "Toca no que fazes (conduzir, outros trabalhos, pausa/descanso) e o teu dia fica registado, com cópia em PDF.",
   "Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.": "Põe a tua rota e vê onde parar, os cortes, as portagens e as proibições.",
   "Lo que apuntas se queda en tu móvil.": "O que registas fica no teu telemóvel.",

@@ -105,6 +105,7 @@
   "Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.": "Upiši kada počinješ i kaže ti u koliko sati da staneš, pauzu od 45 minuta i dnevni i nedeljni odmor.",
   "Lo que ganas cada día, semana y mes, con los precios de tu convenio.": "Šta zaradiš svakog dana, sedmice i meseca, sa iznosima iz tvog kolektivnog ugovora.",
   "Registro": "Evidencija",
+  "Actividades": "Aktivnosti",
   "Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.": "Dodirni šta radiš (Vožnja, Ostali poslovi, Pauza/Odmor) i tvoj dan je upisan, sa kopijom u PDF-u.",
   "Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.": "Unesi rutu i pogledaj gde da staneš, zatvaranja puteva, naplatne stanice i zabrane.",
   "Lo que apuntas se queda en tu móvil.": "Ono što upišeš ostaje na tvom telefonu.",

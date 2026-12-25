@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 471
+
+Mis descansos, dentro del Registro de actividades (lo pidió Lorena: «Sí, únelo en Registro de actividad»). `index.html`, `accion.js`, `accion.css`, `descansos.js`: el Registro tiene dos partes arriba, «Actividades» y «Descansos» (`.rg-partes`), con la misma cabecera. En la barra de abajo, «Descansos» pasa a ser «Registro». Todo lo de los descansos sigue: hoy, apuntar, lo apuntado, copia, avisos y ajustes (el idioma está ahora en sus Ajustes). `#descansos` y los enlaces de antes abren esa parte. Los datos no cambian: `ccoo-descansos` y las demás claves, igual. Guías al día. Prueba: `pruebas/registro-descansos.cjs`.
+
 ## Versión 470
 
 Enseñar y señalar, más fácil (lo pidió Lorena, vía el Coordinador). `ensenar.js`, `index.html`, `styles.css`: buscador grande arriba que filtra al escribir, sin importar acentos ni mayúsculas, en español y en el idioma elegido, con botón de borrar; temas en tarjetas grandes con icono que se abren de una en una; letra más grande y pocas frases a la vista; rumano (25 frases, `ro-RO`); y «Al revés»: la otra persona busca y toca la frase en su idioma y el conductor la lee en español. Se quita «Mis frases»: lo que hubiera en `ccoo-frases` se queda en el móvil, ni se lee ni se borra. Guías (`guia.js`, `perdido.js` y traducciones) al día. Prueba: `pruebas/ensenar.cjs`.

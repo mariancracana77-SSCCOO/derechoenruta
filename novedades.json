@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 471,
+   "fecha": "2026-12-25",
+   "titulo": "Los descansos, dentro del Registro",
+   "cambios": [
+    {
+     "que": "El Registro de actividades tiene ahora dos partes: «Actividades» y «Descansos». No se pierde nada de lo que ya tenías apuntado.",
+     "ver": "Más > Trabajo diario > Registro de actividades"
+    },
+    {
+     "que": "En la barra de abajo, el botón «Descansos» pasa a ser «Registro».",
+     "ver": "Barra de abajo"
+    }
+   ]
+  },
+  {
    "v": 470,
    "fecha": "2026-12-25",
    "titulo": "Enseñar y señalar, más fácil",

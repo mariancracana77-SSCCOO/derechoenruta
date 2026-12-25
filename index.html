@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=470">
-<script src="almacen.js?v=470"></script>
-<script src="lectura.js?v=470"></script>
-<link rel="stylesheet" href="styles.css?v=470">
-<link rel="stylesheet" href="social.css?v=470">
-<link rel="stylesheet" href="accion.css?v=470">
-<link rel="stylesheet" href="web.css?v=470" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=470">
-<link rel="stylesheet" href="inicio-simple.css?v=470">
-<script src="inicio-simple.js?v=470"></script>
+<link rel="stylesheet" href="fuentes.css?v=471">
+<script src="almacen.js?v=471"></script>
+<script src="lectura.js?v=471"></script>
+<link rel="stylesheet" href="styles.css?v=471">
+<link rel="stylesheet" href="social.css?v=471">
+<link rel="stylesheet" href="accion.css?v=471">
+<link rel="stylesheet" href="web.css?v=471" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=471">
+<link rel="stylesheet" href="inicio-simple.css?v=471">
+<script src="inicio-simple.js?v=471"></script>
 </head>
 <body class="publica ar">
 
@@ -542,9 +542,10 @@
   <!-- MIS DESCANSOS (Zona Conductores): descanso semanal, solo en este móvil (descansos.js) -->
   <section class="vista" id="v-descansos">
     <div class="desc-cab">
-      <h1 class="titulo-vista" data-dt="titulo">Mis descansos</h1>
-      <label class="desc-idioma"><svg class="icono p" aria-hidden="true"><use href="#i-idioma"/></svg><span>Idioma · Language</span><select id="desc-idioma" aria-label="Idioma · Language"></select></label>
+      <h1 class="titulo-vista" data-dt="titulo">Registro de actividades</h1>
     </div>
+    <!-- v471 (Lorena: «únelo en Registro de actividad»): los descansos van dentro del Registro. Son dos partes de la misma herramienta; #descansos abre la segunda -->
+    <nav class="rg-partes" aria-label="Partes del registro"><a href="#registro"><svg class="icono" aria-hidden="true"><use href="#i-volante"/></svg><span>Actividades</span></a><a href="#descansos" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg><span>Descansos</span></a></nav>
     <p class="msg" id="desc-idioma-msg" role="status"></p>
     <div class="ar-desc-escena" id="ar-desc-escena" aria-hidden="true"></div>
     <p class="intro-vista" data-dt="intro">Tu descanso diario y semanal: cuándo te toca y cuántas horas tienes que compensar. Se guarda solo en este móvil.</p>
@@ -614,6 +615,7 @@
 
     <div class="desc-panel" data-panel="ajustes">
       <div class="panel desc-opciones">
+        <label class="desc-idioma"><svg class="icono p" aria-hidden="true"><use href="#i-idioma"/></svg><span>Idioma · Language</span><select id="desc-idioma" aria-label="Idioma · Language"></select></label>
         <label class="check"><input type="checkbox" id="desc-internacional"><span data-dt="internacional">Hago transporte internacional</span></label>
         <label class="check"><input type="checkbox" id="desc-doble"><span data-dt="doble">Suelo ir con otro conductor (doble tripulación)</span></label>
         <label class="check" id="desc-avisar-caja"><input type="checkbox" id="desc-avisar"><span data-dt="avisar">Avisarme en el móvil antes de mis descansos y de los plazos de compensación. Al servidor solo va cuándo avisarte y el texto del aviso, sin tu nombre; se borra al enviarse.</span></label>
@@ -1367,6 +1369,8 @@
   <!-- REGISTRO DE ACTIVIDADES (Zona Conductores, v262; petición n.º 95 del padre): apuntar la actividad cuando el tacógrafo no funciona; guarda en «ccoo-registro» (registro.js) -->
   <section class="vista zc-herr" id="v-registro">
     <h1 class="titulo-vista">Registro de actividades</h1>
+    <!-- v471 (Lorena: «únelo en Registro de actividad»): los descansos van dentro del Registro. Son dos partes de la misma herramienta; #descansos abre la segunda -->
+    <nav class="rg-partes" aria-label="Partes del registro"><a href="#registro" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-volante"/></svg><span>Actividades</span></a><a href="#descansos"><svg class="icono" aria-hidden="true"><use href="#i-luna"/></svg><span>Descansos</span></a></nav>
     <p class="intro-vista">Para apuntar lo que haces mientras el tacógrafo no funciona. Pulsa la actividad al empezarla: sigue contando aunque bloquees el móvil o cierres la web.</p>
     <div class="rg-alerta" id="rg-alerta" role="alert" hidden></div>
     <!-- Petición n.º 97 (panel 80, el padre): «un modo simple y eficiente». Sencillo esconde lo de .rg-solo-todo (registro.js) -->
@@ -2377,7 +2381,7 @@
 <div class="ar-nav-ancla" id="ar-nav-ancla"><nav class="ar-nav" id="ar-nav" aria-label="Menú">
   <p class="ar-nav-marca"><img class="ar-logo-h ar-logo-claro" src="logo-dr-claro.webp" alt="" width="720" height="196" loading="lazy" decoding="async"><img class="ar-logo-h ar-logo-oscuro" src="logo-dr-oscuro.webp" alt="" width="720" height="209" loading="lazy" decoding="async"><span class="sr-only">Derecho en Ruta</span></p>
   <a href="#inicio" data-ar="inicio"><span data-i="inicio"></span><span>Inicio</span></a>
-  <a href="#descansos" data-ar="descansos"><span data-i="luna"></span><span>Descansos</span></a>
+  <a href="#registro" data-ar="registro"><span data-i="volante"></span><span>Registro</span></a>
   <a href="#ganancias" data-ar="ganancias" class="ar-nav-inc"><span data-i="euro"></span><span>Incentivos</span></a>
   <a href="#aparcar" data-ar="aparcar"><span data-i="aparca"></span><span>Aparcar</span></a>
   <a href="#mas" data-ar="mas" class="ar-nav-mas"><span data-i="apps"></span><span>Más</span></a>
@@ -2385,73 +2389,73 @@
 </nav></div>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=470"></script>
-<script src="iconos.js?v=470"></script>
-<script src="config.js?v=470"></script>
-<script src="render.js?v=470"></script>
-<script src="app.js?v=470"></script>
-<script src="tirar.js?v=470"></script>
-<script src="ro-mas.js?v=470"></script>
-<script src="ro.js?v=470"></script>
-<script src="en.js?v=470"></script>
-<script src="en-mas.js?v=470"></script>
-<script src="de.js?v=470"></script>
-<script src="de-mas.js?v=470"></script>
-<script src="pt.js?v=470"></script>
-<script src="pt-mas.js?v=470"></script>
-<script src="sr.js?v=470"></script>
-<script src="sr-mas.js?v=470"></script>
-<script src="descansos.js?v=470"></script>
-<script src="ganancias.js?v=470"></script>
-<script src="ciudades.js?v=470"></script>
-<script src="aparcar.js?v=470"></script>
-<script src="zona-idioma.js?v=470"></script>
-<script src="convenio-girona.js?v=470"></script>
-<script src="finiquito.js?v=470"></script>
-<script src="adr.js?v=470"></script>
-<script src="hora.js?v=470"></script>
-<script src="nomina-lector.js?v=470"></script>
-<script src="jubilacion.js?v=470"></script>
-<script src="baja.js?v=470"></script>
-<script src="nomina.js?v=470"></script>
-<script src="tapar.js?v=470"></script>
-<script src="diccionario.js?v=470"></script>
-<script src="carga.js?v=470"></script>
-<script src="ejes.js?v=470"></script>
-<script src="multas.js?v=470"></script>
-<script src="sobresale.js?v=470"></script>
-<script src="conversor.js?v=470"></script>
-<script src="sancion.js?v=470"></script>
-<script src="seguro.js?v=470"></script>
-<script src="asistente.js?v=470"></script>
-<script src="ensenar.js?v=470"></script>
-<script src="fiestas-iconos.js?v=470"></script>
-<script src="micalendario.js?v=470"></script>
-<script src="normativa.js?v=470"></script>
-<script src="foro.js?v=470"></script>
-<script src="registro.js?v=470"></script>
-<script src="registro-copia.js?v=470"></script>
-<script src="pruebas.js?v=470"></script>
-<script src="ruta.js?v=470"></script>
-<script src="auto.js?v=470"></script>
-<script src="muelles.js?v=470"></script>
-<script src="hoy.js?v=470"></script>
-<script src="misdocs.js?v=470"></script>
-<script src="ferry.js?v=470"></script>
-<script src="rutasegura.js?v=470"></script>
-<script src="mapa-offline.js?v=470"></script>
-<script src="testigos-iconos.js?v=470"></script>
-<script src="testigos.js?v=470"></script>
-<script src="galibos-datos.js?v=470"></script>
-<script src="galibos.js?v=470"></script>
-<script src="companeros.js?v=470"></script>
-<script src="mercadillo.js?v=470"></script>
-<script src="mudanza.js?v=470"></script>
-<script src="guia.js?v=470"></script>
-<script src="perdido.js?v=470"></script>
-<script src="cabina.js?v=470"></script>
-<script src="tiempo-cabina.js?v=470"></script>
-<script src="accion.js?v=470"></script>
-<script src="web-pc.js?v=470"></script>
+<script src="lib/supabase.js?v=471"></script>
+<script src="iconos.js?v=471"></script>
+<script src="config.js?v=471"></script>
+<script src="render.js?v=471"></script>
+<script src="app.js?v=471"></script>
+<script src="tirar.js?v=471"></script>
+<script src="ro-mas.js?v=471"></script>
+<script src="ro.js?v=471"></script>
+<script src="en.js?v=471"></script>
+<script src="en-mas.js?v=471"></script>
+<script src="de.js?v=471"></script>
+<script src="de-mas.js?v=471"></script>
+<script src="pt.js?v=471"></script>
+<script src="pt-mas.js?v=471"></script>
+<script src="sr.js?v=471"></script>
+<script src="sr-mas.js?v=471"></script>
+<script src="descansos.js?v=471"></script>
+<script src="ganancias.js?v=471"></script>
+<script src="ciudades.js?v=471"></script>
+<script src="aparcar.js?v=471"></script>
+<script src="zona-idioma.js?v=471"></script>
+<script src="convenio-girona.js?v=471"></script>
+<script src="finiquito.js?v=471"></script>
+<script src="adr.js?v=471"></script>
+<script src="hora.js?v=471"></script>
+<script src="nomina-lector.js?v=471"></script>
+<script src="jubilacion.js?v=471"></script>
+<script src="baja.js?v=471"></script>
+<script src="nomina.js?v=471"></script>
+<script src="tapar.js?v=471"></script>
+<script src="diccionario.js?v=471"></script>
+<script src="carga.js?v=471"></script>
+<script src="ejes.js?v=471"></script>
+<script src="multas.js?v=471"></script>
+<script src="sobresale.js?v=471"></script>
+<script src="conversor.js?v=471"></script>
+<script src="sancion.js?v=471"></script>
+<script src="seguro.js?v=471"></script>
+<script src="asistente.js?v=471"></script>
+<script src="ensenar.js?v=471"></script>
+<script src="fiestas-iconos.js?v=471"></script>
+<script src="micalendario.js?v=471"></script>
+<script src="normativa.js?v=471"></script>
+<script src="foro.js?v=471"></script>
+<script src="registro.js?v=471"></script>
+<script src="registro-copia.js?v=471"></script>
+<script src="pruebas.js?v=471"></script>
+<script src="ruta.js?v=471"></script>
+<script src="auto.js?v=471"></script>
+<script src="muelles.js?v=471"></script>
+<script src="hoy.js?v=471"></script>
+<script src="misdocs.js?v=471"></script>
+<script src="ferry.js?v=471"></script>
+<script src="rutasegura.js?v=471"></script>
+<script src="mapa-offline.js?v=471"></script>
+<script src="testigos-iconos.js?v=471"></script>
+<script src="testigos.js?v=471"></script>
+<script src="galibos-datos.js?v=471"></script>
+<script src="galibos.js?v=471"></script>
+<script src="companeros.js?v=471"></script>
+<script src="mercadillo.js?v=471"></script>
+<script src="mudanza.js?v=471"></script>
+<script src="guia.js?v=471"></script>
+<script src="perdido.js?v=471"></script>
+<script src="cabina.js?v=471"></script>
+<script src="tiempo-cabina.js?v=471"></script>
+<script src="accion.js?v=471"></script>
+<script src="web-pc.js?v=471"></script>
 </body>
 </html>

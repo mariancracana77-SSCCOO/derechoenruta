@@ -106,6 +106,7 @@
   "Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.": "Log when you start and it tells you what time to stop, the 45-minute break and the daily and weekly rest.",
   "Lo que ganas cada día, semana y mes, con los precios de tu convenio.": "What you earn each day, week and month, with the prices from your collective agreement.",
   "Registro": "Log",
+  "Actividades": "Activities",
   "Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.": "Tap what you are doing (driving, other work, rest) and your day is logged, with a copy as PDF.",
   "Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.": "Enter your route and see where to stop, the road closures, the tolls and the bans.",
   "Lo que apuntas se queda en tu móvil.": "What you log stays on your phone.",

@@ -30,7 +30,7 @@
     ["rutasegura", "escudo", "Ruta segura", ["rutasegura"]],
   ];
   const DIRECTOS = ["micalendario", "rutasegura"]; // grupos sin lista: van directo a su pantalla
-  const BARRA = ["inicio", "descansos", "aparcar", "ganancias", "mas"];
+  const BARRA = ["inicio", "registro", "descansos", "aparcar", "ganancias", "mas"];
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
@@ -56,7 +56,7 @@
   const TARJ = {}; (typeof TARJETAS_COND !== "undefined" ? TARJETAS_COND : []).forEach(t => { TARJ[t[0]] = t; });
   const nombre = (h) => (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
   // v286: cada herramienta con su propio dibujo (sin repetir iconos dentro de «Más»)
-  const IC_PROPIO = { registro: "volante", hora: "reloj2", multas: "martillos", ejes: "balanza", restricciones: "prohibido", conversor: "cambio", sobresale: "medida" };
+  const IC_PROPIO = { registro: "volante", descansos: "volante", hora: "reloj2", multas: "martillos", ejes: "balanza", restricciones: "prohibido", conversor: "cambio", sobresale: "medida" };
   const ic = (h) => IC_PROPIO[h] || (TARJ[h] && TARJ[h][1]) || (EXTRA[h] && EXTRA[h][1]) || IC_SIND[h] || "der";
   const GRUPO_DE = {}; GRUPOS.forEach(g => g[3].forEach(h => { GRUPO_DE[h] = g[0]; }));
   const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
@@ -165,7 +165,7 @@
   let prevVista = "", entraT = 0, pilaVolver = [];
   function marca() {
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
-    const clave = BARRA.includes(v) ? v : "mas";
+    const clave = v === "descansos" ? "registro" : BARRA.includes(v) ? v : "mas"; // v471: los descansos van dentro del Registro
     document.querySelectorAll("#ar-nav [data-ar]").forEach(a => { const on = a.dataset.ar === clave; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     const g = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "");
     document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && g === a.dataset.arGrupo));
@@ -179,7 +179,7 @@
     const vol = $("ar-volver"), dentro = !BARRA.includes(v);
     vol.hidden = !dentro;
     if (dentro) {
-      const a = pilaVolver[pilaVolver.length - 1] || "mas", NOM = { inicio: "Inicio", descansos: "Descansos", ganancias: "Incentivos", aparcar: "Aparcar", mas: "Más" };
+      const a = pilaVolver[pilaVolver.length - 1] || "mas", NOM = { inicio: "Inicio", registro: "Registro", descansos: "Descansos", ganancias: "Incentivos", aparcar: "Aparcar", mas: "Más" };
       const h = document.querySelector("#v-" + a + " h1"), t = (h && h.textContent || "").replace(/\s+/g, " ").trim();
       const nom = NOM[a] ? tr(NOM[a]) : t && t.length <= 26 ? t : tr("Volver");
       vol.setAttribute("href", "#" + a); vol.innerHTML = icono("izq", "p") + esc(nom); vol.setAttribute("aria-label", tr("Volver a {sitio}", { sitio: nom }));

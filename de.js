@@ -105,6 +105,7 @@
   "Apunta cuándo empiezas y te dice a qué hora parar, la pausa de 45 minutos y el descanso diario y semanal.": "Trag ein, wann du anfängst, und sie sagt dir, wann du anhalten musst, die Pause von 45 Minuten und die tägliche und wöchentliche Ruhezeit.",
   "Lo que ganas cada día, semana y mes, con los precios de tu convenio.": "Was du jeden Tag, jede Woche und jeden Monat verdienst, mit den Preisen deines Tarifvertrags.",
   "Registro": "Protokoll",
+  "Actividades": "Tätigkeiten",
   "Toca lo que haces (conducir, otros trabajos, descanso) y tu día queda apuntado, con copia en PDF.": "Tippe, was du tust (Lenken, Sonstige Arbeiten, Pause/Ruhezeit), und dein Tag wird eingetragen, mit PDF-Kopie.",
   "Pon tu ruta y mira dónde parar, los cortes, los peajes y las prohibiciones.": "Gib deine Route ein und sieh, wo du anhalten kannst, die Sperrungen, die Maut und die Verbote.",
   "Lo que apuntas se queda en tu móvil.": "Was du einträgst, bleibt auf deinem Handy.",
