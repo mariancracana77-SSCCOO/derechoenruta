@@ -17,7 +17,12 @@
   // «1 Cliente…, 2 Cliente…»: quita el número de orden de la hoja solo si las líneas van seguidas (no toca «12 rue…»)
   const sinOrden = (l) => { const n = l.map(t => { const m = t.match(/^(\d{1,3})[\s.,)-]+(?=[a-zà-ü])/i); return m ? [+m[1], m[0].length] : null; });
     return l.length > 1 && n.every((x, i) => x && x[0] === n[0][0] + i) ? l.map((t, i) => t.slice(n[i][1])) : l; };
-  window.HoyCuentas = { PARECE, limpiaLineas, telDe, sinOrden };
+  // v477: reparte los renglones leídos (l = [{t, x, y, w, h, base(x)}]) entre los toques (p = [{x, y}], de arriba abajo): cada renglón es del último
+  // toque que está a su altura o más arriba. base = por dónde va el pie del renglón en esa x (así vale con la foto algo torcida).
+  const reparte = (l, p) => { const r = p.map(() => []), antes = [];
+    l.forEach(x => { let q = -1; p.forEach((t, i) => { if (t.y <= (x.base ? x.base(t.x) : x.y + x.h) + x.h * .15) q = i; }); if (q < 0) antes.push(x); else r[q].push(x); });
+    return { grupos: r, antes }; };
+  window.HoyCuentas = { PARECE, limpiaLineas, telDe, sinOrden, reparte };
 
   const $ = (i) => document.getElementById(i);
   if (!$("v-hoy")) return;
@@ -53,16 +58,29 @@
   function fichas() {
     try { const d = JSON.parse(localStorage.getItem("ccoo-muelles") || "null"); return d && Array.isArray(d.fichas) ? d.fichas.filter(f => f && typeof f.nombre === "string" && f.nombre.trim()) : []; } catch (e) { return []; }
   }
-  function pintaCuaderno() {
-    const f = fichas();
-    $("hoy-cuad").hidden = !f.length;
-    $("hoy-cuad-sel").innerHTML = `<option value="">Elige un cliente…</option>` + f.map((x, i) => `<option value="${i}">${esc(x.nombre + (x.lugar ? " · " + x.lugar : ""))}</option>`).join("");
+  // v477 (Lorena: «casillas para poder elegir varios a la vez»): la lista del cuaderno con una casilla por cliente
+  const sinAcento = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let elegidos = new Set();
+  const claveF = (f) => String(f.id || f.nombre + "|" + (f.lugar || ""));
+  function botonCuaderno() {
+    const n = elegidos.size, b = $("hoy-cuad-b"); b.disabled = !n;
+    b.textContent = !n ? "Marca los clientes de hoy" : n === 1 ? "Añadir 1 a hoy" : `Añadir ${n} a hoy`;
   }
+  function pintaCuaderno() {
+    const f = fichas(), q = f.length < 9 ? "" : sinAcento($("hoy-cuad-q").value.trim());
+    elegidos = new Set([...elegidos].filter(k => f.some(x => claveF(x) === k)));
+    $("hoy-cuad").hidden = !f.length; $("hoy-cuad-q-caja").hidden = f.length < 9;
+    const l = f.filter(x => !q || sinAcento(x.nombre + " " + (x.lugar || "")).includes(q));
+    $("hoy-cuad-lista").innerHTML = l.map(x => `<li><label class="hoy-cas"><input type="checkbox" value="${esc(claveF(x))}"${elegidos.has(claveF(x)) ? " checked" : ""}><span><b>${esc(x.nombre)}</b>${x.lugar ? `<small>${esc(x.lugar)}</small>` : ""}</span></label></li>`).join("") || `<li class="zc-pista">Ningún cliente con ese nombre.</li>`;
+    botonCuaderno();
+  }
+  $("hoy-cuad-q").addEventListener("input", pintaCuaderno);
+  $("hoy-cuad-lista").addEventListener("change", (e) => { const c = e.target.closest("input[type=checkbox]"); if (!c) return; if (c.checked) elegidos.add(c.value); else elegidos.delete(c.value); botonCuaderno(); });
   $("hoy-cuad-b").addEventListener("click", () => {
-    const f = fichas()[+$("hoy-cuad-sel").value];
-    if (!f) { $("hoy-st").textContent = "Elige primero un cliente del cuaderno."; return; }
-    anade([f.nombre, f.lugar].filter(Boolean).join(", "), f.hor && window.MuellesCuentas ? window.MuellesCuentas.horTexto(f.hor) : (typeof f.horario === "string" ? f.horario : ""), "");
-    $("hoy-st").textContent = "Añadido desde tu cuaderno de Clientes.";
+    const l = fichas().filter(x => elegidos.has(claveF(x))); if (!l.length) return;
+    l.forEach(f => anade([f.nombre, f.lugar].filter(Boolean).join(", "), f.hor && window.MuellesCuentas ? window.MuellesCuentas.horTexto(f.hor) : (typeof f.horario === "string" ? f.horario : ""), ""));
+    elegidos.clear(); $("hoy-cuad-q").value = ""; pintaCuaderno();
+    $("hoy-st").textContent = l.length === 1 ? "1 cliente añadido a la lista de hoy." : l.length + " clientes añadidos a la lista de hoy.";
   });
 
   // ---------- Leer una hoja en el móvil ----------
@@ -83,11 +101,14 @@
     return worker;
   }
   // v469 (Lorena: «poder recortar y marcar las zonas donde está escrito cada cliente» y «uno cada vez, por turnos»): la hoja se abre a pantalla
-  // completa; se arrastra un recuadro por cliente, solo se lee lo de dentro y después se repasa cliente a cliente viendo su trozo de foto.
+  // completa; se arrastra (en «Uno a uno») un recuadro por cliente, solo se lee lo de dentro y después se repasa cliente a cliente viendo su trozo de foto.
   // doc.pags = [{c: canvas, items: null | [{t, x, y, h}]}] (items = texto que ya trae el PDF, en puntos del canvas: ese no hace falta leerlo).
   // Todo en memoria: al cerrar se suelta la foto.
   const LADO = 3000, MAX_CAJAS = 40;
   let doc = null, cajas = [], pagina = 0, turnos = [], fuera = [], k = 0, vuelta = 0, mueve = false, ocupado = false;
+  // v477 (Lorena): lo principal es UN recuadro grande para toda la lista (zonas[página]) y un toque donde empieza cada cliente (puntos).
+  // «Uno a uno» es lo de la v469 (un recuadro por cliente, en cajas). Se cambia de uno a otro sin perder lo marcado.
+  let modo = "lista", zonas = [], puntos = [], sel = null, acc = null;
   const Z = { k: 1, x: 0, y: 0 };
   function lienzo(w, h) { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); return c; }
   async function abreImagen(file) {
@@ -124,7 +145,7 @@
     catch (e) { doc = null; estado("No se ha podido abrir este archivo. Prueba con otra foto o escríbelo a mano."); }
     finally { $("hoy-leer").classList.remove("leyendo"); ocupado = false; }
     if (doc && location.hash !== "#hoy") doc = null; // se fue a otro apartado mientras se abría
-    if (doc) { estado(""); cajas = []; pagina = 0; abreHoja(); }
+    if (doc) { estado(""); cajas = []; zonas = []; puntos = []; sel = null; modo = "lista"; pagina = 0; abreHoja(); }
   }
 
   // ---------- Paso 1: marcar cada cliente ----------
@@ -140,13 +161,13 @@
   function cierra() {
     if (M.hidden) return;
     vuelta++; ocupado = false; M.hidden = true; document.documentElement.classList.remove("hoy-abierta");
-    doc = null; cajas = []; turnos = []; fuera = []; P.querySelector("canvas")?.remove();
+    doc = null; cajas = []; zonas = []; puntos = []; sel = acc = null; turnos = []; fuera = []; P.querySelector("canvas")?.remove();
     const t = $("hoy-trozo"); t.width = t.height = 1; dice("");
     if (antesFoco && antesFoco.isConnected) antesFoco.focus({ preventScroll: true });
   }
   function paso(n) {
     $("hoy-p1").hidden = n !== 1; $("hoy-p2").hidden = n !== 2;
-    $("hoy-m-tit").textContent = n === 1 ? "Marca cada cliente" : "Repasa lo leído"; dice("");
+    $("hoy-m-tit").textContent = n === 1 ? "Marca los clientes" : "Repasa lo leído"; dice("");
   }
   function pintaPagina() {
     P.querySelector("canvas")?.remove(); const c = doc[pagina].c; P.prepend(c);
@@ -162,26 +183,78 @@
     P.style.transform = `translate(${Z.x}px, ${Z.y}px) scale(${Z.k})`; P.style.setProperty("--z", Z.k);
   }
   function zoom(nk, cx, cy) { nk = Math.min(6, Math.max(1, nk)); Z.x = cx - (cx - Z.x) * nk / Z.k; Z.y = cy - (cy - Z.y) * nk / Z.k; Z.k = nk; coloca(); }
+  // Con el recuadro hecho, si es pequeño se acerca solo: así los renglones se tocan bien con el dedo
+  function encaja(b) {
+    const r = V.getBoundingClientRect(), w = P.offsetWidth, h = P.offsetHeight, n = Math.min(3, (r.width - 70) / (b.w * w), (r.height - 60) / (b.h * h)); if (n < Z.k * 1.25) return;
+    Z.k = n; Z.x = r.width / 2 - (b.x + b.w / 2) * w * n; Z.y = r.height / 2 - (b.y + b.h / 2) * h * n; coloca();
+  }
   const pct = (b) => `left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%`;
+  const dentroDe = (q, b) => b && q.x >= b.x && q.x <= b.x + b.w && q.y >= b.y && q.y <= b.y + b.h;
+  const validos = () => puntos.filter(q => dentroDe(q, zonas[q.p])).sort((a, b) => a.p - b.p || a.y - b.y || a.x - b.x);
   function pintaCajas() {
-    P.querySelectorAll(".hoy-mc").forEach(x => x.remove());
-    cajas.forEach((b, i) => { if (b.p !== pagina) return; const d = document.createElement("div"); d.className = "hoy-mc"; d.style.cssText = pct(b);
-      d.innerHTML = `<b>${i + 1}</b><button type="button" data-hoy-qc="${i}" aria-label="Quitar el recuadro ${i + 1}">${icono("cerrar")}</button>`; P.append(d); });
-    const n = cajas.length, l = $("hoy-m-lee"); l.disabled = !n || ocupado;
-    l.textContent = !n ? "Marca al menos un cliente" : n === 1 ? "Leer 1 cliente" : `Leer ${n} clientes`;
-    $("hoy-m-des").disabled = !n || ocupado; $("hoy-m-toda").disabled = ocupado;
+    P.querySelectorAll(".hoy-mc, .hoy-zona-g, .hoy-pt").forEach(x => x.remove());
+    M.querySelectorAll("[data-hoy-modo]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.hoyModo === modo)); b.disabled = ocupado; });
+    const l = $("hoy-m-lee"), z = zonas[pagina]; let n;
+    if (modo === "lista") {
+      const v = validos(); n = v.length;
+      if (z) { const d = document.createElement("div"); d.className = "hoy-zona-g"; d.style.cssText = pct(z); d.innerHTML = "<i></i><i></i><i></i><i></i>"; P.append(d); }
+      puntos.forEach(q => { if (q.p !== pagina) return; const k = v.indexOf(q), d = document.createElement("div"); d.className = "hoy-pt" + (k < 0 ? " fuera" : "") + (q === sel ? " sel" : ""); d.style.cssText = `left:${q.x * 100}%;top:${q.y * 100}%`;
+        d.innerHTML = `<b>${k < 0 ? "" : k + 1}</b>${q === sel ? `<button type="button" data-hoy-qp aria-label="Quitar el punto ${(k < 0 ? puntos.indexOf(q) : k) + 1}">${icono("borrar")}</button>` : ""}`; P.append(d); });
+      $("hoy-m-pista").textContent = !z ? "Arrastra el dedo y haz un recuadro grande que coja toda la lista." : !puntos.some(q => q.p === pagina) ? "Ahora toca donde empieza cada cliente: un toque, un cliente." : sel ? "Arrástralo para moverlo o pulsa la papelera para quitarlo." : "Un toque por cliente. Toca un número para moverlo o quitarlo.";
+      l.textContent = !n ? (!z ? "1. Haz el recuadro grande" : "2. Toca cada cliente") : n === 1 ? "Leer 1 cliente" : `Leer ${n} clientes`;
+    } else {
+      n = cajas.length;
+      cajas.forEach((b, i) => { if (b.p !== pagina) return; const d = document.createElement("div"); d.className = "hoy-mc"; d.style.cssText = pct(b);
+        d.innerHTML = `<b>${i + 1}</b><button type="button" data-hoy-qc="${i}" aria-label="Quitar el recuadro ${i + 1}">${icono("cerrar")}</button>`; P.append(d); });
+      $("hoy-m-pista").textContent = "Arrastra el dedo y haz un recuadro en cada cliente. Con dos dedos, zoom.";
+      l.textContent = !n ? "Marca al menos un cliente" : n === 1 ? "Leer 1 cliente" : `Leer ${n} clientes`;
+    }
+    l.disabled = !n || ocupado;
+    $("hoy-m-des").disabled = ocupado || !(modo === "lista" ? puntos.length || zonas.some(Boolean) : cajas.length); $("hoy-m-toda").disabled = ocupado;
   }
   // Un dedo dibuja (o mueve la foto con «Mover»); dos dedos, zoom y mover
   const dedos = new Map(); let dib = null, pel = null;
   const enPlano = (e) => { const r = V.getBoundingClientRect(); return { x: Math.min(1, Math.max(0, (e.clientX - r.left - Z.x) / (P.offsetWidth * Z.k))), y: Math.min(1, Math.max(0, (e.clientY - r.top - Z.y) / (P.offsetHeight * Z.k))) }; };
   const mide = () => { const [a, b] = [...dedos.values()], r = V.getBoundingClientRect(); return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top }; };
   const quitaDib = () => { if (dib) { dib.el.remove(); dib = null; } };
+  // Con el recuadro grande ya hecho: arrastrar una esquina lo cambia de tamaño, arrastrar dentro lo mueve, arrastrar un número mueve ese punto,
+  // arrastrar fuera mueve la foto y un toque dentro pone un punto. Lo que está más cerca del dedo es lo que se coge.
+  const ESQ = [[0, 0], [1, 0], [0, 1], [1, 1]];
+  function coge(e) {
+    const z = zonas[pagina], a = enPlano(e), W = P.offsetWidth * Z.k, H = P.offsetHeight * Z.k; let mejor = null, dmin = 30;
+    puntos.forEach(q => { if (q.p !== pagina) return; const dx = Math.abs(q.x - a.x) * W, dy = Math.abs(q.y - a.y) * H, d = Math.hypot(dx * .7, dy); if (dx < 38 && dy < 22 && d < dmin) { dmin = d; mejor = { que: "punto", q, cerca: dy < ((q.x - a.x) * W > 6 ? 12 : 8) }; } });
+    if (!mejor) ESQ.forEach(([i, j]) => { const d = Math.hypot((z.x + z.w * i - a.x) * W, (z.y + z.h * j - a.y) * H); if (d < dmin) { dmin = d; mejor = { que: "esq", i, j }; } });
+    acc = { ...(mejor || { que: dentroDe(a, z) ? "zona" : "foto" }), id: e.pointerId, a, z: { ...z }, x: e.clientX, y: e.clientY, movido: false };
+    if (acc.q) acc.de = { x: acc.q.x, y: acc.q.y };
+  }
+  function arrastra(e, dx, dy) {
+    if (!acc.movido && Math.hypot(e.clientX - acc.x, e.clientY - acc.y) < 9) return;
+    acc.movido = true; const b = enPlano(e), z = acc.z, lim = (v, a, c) => Math.min(c, Math.max(a, v)), mx = b.x - acc.a.x, my = b.y - acc.a.y;
+    if (acc.que === "foto") { Z.x += dx; Z.y += dy; coloca(); return; }
+    if (acc.que === "zona") zonas[pagina] = { ...z, x: lim(z.x + mx, 0, 1 - z.w), y: lim(z.y + my, 0, 1 - z.h) };
+    if (acc.que === "punto") { acc.q.x = lim(acc.de.x + mx, 0, 1); acc.q.y = lim(acc.de.y + my, 0, 1); sel = acc.q; }
+    if (acc.que === "esq") {
+      const min = 40 / (P.offsetWidth * Z.k), mih = 40 / (P.offsetHeight * Z.k), x2 = z.x + z.w, y2 = z.y + z.h;
+      const x = acc.i ? z.x : lim(z.x + mx, 0, x2 - min), y = acc.j ? z.y : lim(z.y + my, 0, y2 - mih);
+      zonas[pagina] = { x, y, w: (acc.i ? lim(x2 + mx, z.x + min, 1) : x2) - x, h: (acc.j ? lim(y2 + my, z.y + mih, 1) : y2) - y };
+    }
+    pintaCajas();
+  }
+  function toque() {
+    const { que, q, a, cerca } = acc;
+    // un poco más arriba o más abajo del número es ya el renglón de otro cliente: ahí se pone un punto nuevo
+    if (que === "punto" && cerca) { sel = sel === q ? null : q; pintaCajas(); return; }
+    if (!dentroDe(a, zonas[pagina])) { if (sel) { sel = null; pintaCajas(); } else dice("Toca dentro del recuadro, donde empieza cada cliente."); return; }
+    if (puntos.length >= MAX_CAJAS) { dice(`Como mucho ${MAX_CAJAS} clientes cada vez.`); return; }
+    sel = null; puntos.push({ p: pagina, x: a.x, y: a.y }); dice(""); pintaCajas();
+  }
   V.addEventListener("pointerdown", (e) => {
     if (ocupado || e.target.closest("button") || (e.pointerType === "mouse" && e.button)) return;
     e.preventDefault(); V.setPointerCapture(e.pointerId); dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (dedos.size === 2) { quitaDib(); pel = mide(); return; }
+    if (dedos.size === 2) { quitaDib(); acc = null; pel = mide(); return; }
     if (dedos.size > 2 || mueve) return;
-    if (cajas.length >= MAX_CAJAS) { dice(`Como mucho ${MAX_CAJAS} recuadros cada vez.`); return; }
+    if (modo === "lista" && zonas[pagina]) { coge(e); return; }
+    if (modo === "uno" && cajas.length >= MAX_CAJAS) { dice(`Como mucho ${MAX_CAJAS} recuadros cada vez.`); return; }
     const a = enPlano(e), el = document.createElement("div"); el.className = "hoy-mc nueva"; P.append(el); dib = { a, el, id: e.pointerId };
   });
   V.addEventListener("pointermove", (e) => {
@@ -189,12 +262,18 @@
     const dx = e.clientX - d.x, dy = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY;
     if (dedos.size === 2 && pel) { const m = mide(); Z.x += m.x - pel.x; Z.y += m.y - pel.y; zoom(Z.k * m.d / pel.d, m.x, m.y); pel = m; return; }
     if (dib && dib.id === e.pointerId) { const b = enPlano(e); dib.b = { x: Math.min(dib.a.x, b.x), y: Math.min(dib.a.y, b.y), w: Math.abs(dib.a.x - b.x), h: Math.abs(dib.a.y - b.y) }; dib.el.style.cssText = pct(dib.b); return; }
+    if (acc && acc.id === e.pointerId) { arrastra(e, dx, dy); return; }
     if (mueve && dedos.size === 1) { Z.x += dx; Z.y += dy; coloca(); }
   });
   const suelta = (e) => {
     if (!dedos.delete(e.pointerId)) return; pel = null;
+    if (acc && acc.id === e.pointerId) { if (!acc.movido && e.type === "pointerup") toque(); acc = null; return; }
     if (!dib || dib.id !== e.pointerId) return;
     const b = dib.b, bien = e.type === "pointerup" && b && b.w * P.offsetWidth * Z.k > 24 && b.h * P.offsetHeight * Z.k > 12; quitaDib();
+    if (modo === "lista") {
+      if (bien && b.h * P.offsetHeight * Z.k > 40) { zonas[pagina] = b; dice(""); encaja(b); pintaCajas(); } else if (e.type === "pointerup") dice("Arrastra el dedo de una esquina de la lista a la otra.");
+      return;
+    }
     if (bien) { cajas.push({ ...b, p: pagina }); dice(""); pintaCajas(); } else if (e.type === "pointerup") dice("Arrastra el dedo para hacer un recuadro alrededor del cliente.");
   };
   V.addEventListener("pointerup", suelta); V.addEventListener("pointercancel", suelta);
@@ -209,6 +288,50 @@
     const z = Math.min(3, Math.max(1, 1600 / w)), m = 24, t = lienzo(w * z + m * 2, h * z + m * 2); t.getContext("2d").drawImage(c, x, y, w, h, m, m, w * z, h * z);
     const l = await lector(); await l.setParameters({ tessedit_pageseg_mode: "6" });
     return (await l.recognize(t)).data.text;
+  }
+  // Los renglones de un trozo de la hoja, con su sitio en ella (0 a 1). El trozo se lee entero de una vez y luego se reparte entre los toques.
+  async function leeZona(p, b) {
+    const { c, items } = doc[p], x = b.x * c.width, y = b.y * c.height, w = b.w * c.width, h = b.h * c.height; let l;
+    if (items) l = renglones(items.filter(i => i.x + i.w / 2 > x && i.x + i.w / 2 < x + w && i.y + i.h / 2 > y && i.y + i.h / 2 < y + h));
+    else {
+      // Con rayas de tabla, agrandar estropea la lectura: primero a su tamaño; si sale mal, se prueba de otras formas y se queda la mejor
+      const q = await lector(), chica = Math.max(1, 700 / w); let mejor = null;
+      for (const [z0, modoL] of [[chica, "4"], [chica, "3"], [chica * 2, "4"]]) {
+        const z = Math.min(3, z0), m = 24, t = lienzo(w * z + m * 2, h * z + m * 2); t.getContext("2d").drawImage(c, x, y, w, h, m, m, w * z, h * z);
+        await q.setParameters({ tessedit_pageseg_mode: modoL });
+        const d = (await q.recognize(t, {}, { text: true, blocks: true })).data, de = (v, o) => (v - m) / z + o;
+        const n = (d.blocks || []).flatMap(k => k.paragraphs.flatMap(r => r.lines)).map(r => { const k = r.bbox, s = r.baseline;
+          return { t: r.text, x: de(k.x0, x), y: de(k.y0, y), w: (k.x1 - k.x0) / z, h: (k.y1 - k.y0) / z, inc: s && s.x1 > s.x0 ? (s.y1 - s.y0) / (s.x1 - s.x0) : 0, y0: s ? de((s.y0 + s.y1) / 2, y) : de(k.y1, y) }; });
+        const nota = (d.confidence || 0) * Math.min(1, n.reduce((a, r) => a + r.t.trim().length, 0) / 40);
+        if (!mejor || nota > mejor.nota) mejor = { nota, n }; if (nota >= 75 || !doc) break;
+      }
+      // La inclinación de la hoja (la de en medio de los renglones largos): así cada trozo de la fila cae en su cliente
+      const inc = mejor.n.filter(r => r.w > w * .15 && Math.abs(r.inc) < .2).map(r => r.inc).sort((a, b) => a - b), k = inc.length ? inc[inc.length >> 1] : 0;
+      l = mejor.n.map(r => { const xm = r.x + r.w / 2, hh = Math.max(8, r.h - Math.abs(k) * r.w); return { ...r, h: hh, y: r.y0 - hh * .8, base: (v) => (r.y0 + (v * c.width - xm) * k) / c.height }; });
+    }
+    return l.map(r => ({ ...r, t: limpiaLineas(r.t).join(" "), x: r.x / c.width, y: r.y / c.height, w: r.w / c.width, h: r.h / c.height })).filter(r => r.t);
+  }
+  // Los trozos de un cliente en orden: los de la misma fila de izquierda a derecha y luego la fila de abajo
+  function junta(g, x) {
+    const alto = (r) => r.base ? r.base(x) : r.y + r.h, f = [];
+    g.slice().sort((a, b) => alto(a) - alto(b)).forEach(r => { const u = f[f.length - 1]; if (u && Math.abs(alto(u[0]) - alto(r)) < Math.max(u[0].h, r.h) * .5) u.push(r); else f.push([r]); });
+    return f.map(r => r.sort((a, b) => a.x - b.x).map(i => i.t).join(", ")).join(", ");
+  }
+  async function leeLista(v) {
+    const sale = [], otras = [];
+    for (let p = 0; p < doc.length; p++) {
+      const q = validos().filter(x => x.p === p), b = zonas[p]; if (!q.length) continue;
+      dice(doc.length > 1 ? `Leyendo la página ${p + 1} de ${doc.length}…` : "Leyendo la lista…");
+      const l = await leeZona(p, b); if (v !== vuelta) return null;
+      const { grupos, antes } = reparte(l, q);
+      antes.forEach(r => otras.push({ t: r.t, p, x: r.x, y: r.y, w: r.w, h: r.h }));
+      grupos.forEach((g, i) => {
+        const pie = (r) => r.base ? [r.base(b.x), r.base(b.x + b.w)] : [r.y + r.h]; // con la hoja torcida, el recuadro coge la fila entera
+        const y1 = g.length ? Math.max(0, Math.min(...g.map(r => Math.min(...pie(r)) - r.h))) : Math.max(b.y, q[i].y - .012), y2 = g.length ? Math.max(...g.map(r => Math.max(...pie(r)) + r.h * .2)) : Math.min(b.y + b.h, q[i + 1] ? q[i + 1].y - .012 : q[i].y + .03);
+        sale.push({ t: junta(g, q[i].x), p, x: b.x, y: y1, w: b.w, h: Math.max(.012, y2 - y1) }); });
+    }
+    sinOrden(sale.map(x => x.t)).forEach((t, i) => { sale[i].t = t; });
+    return { sale, otras };
   }
   async function leeToda() {
     const r = [];
@@ -231,6 +354,7 @@
     let sale = null;
     try {
       if (toda) { dice("Leyendo toda la hoja…"); const l = await leeToda(), si = l.filter(x => PARECE.test(x.t)); if (v !== vuelta) return; sale = si.length ? si : l; sinOrden(sale.map(x => x.t)).forEach((t, i) => { sale[i].t = t; }); fuera = si.length ? l.filter(x => !si.includes(x)) : []; }
+      else if (modo === "lista") { const r = await leeLista(v); if (v !== vuelta || !r) return; sale = r.sale; fuera = r.otras; }
       else {
         sale = []; fuera = [];
         for (let i = 0; i < cajas.length; i++) { dice(`Leyendo el cliente ${i + 1} de ${cajas.length}…`); const t = await leeCaja(cajas[i]); if (v !== vuelta) return; sale.push({ ...cajas[i], t: limpiaLineas(t).join(", ") }); }
@@ -275,12 +399,19 @@
   $("hoy-r-quita").addEventListener("click", () => { turnos.splice(k, 1); if (!turnos.length) { paso(1); pintaPagina(); dice("Has quitado todos. Marca otra vez los clientes."); return; } k = Math.min(k, turnos.length - 1); pintaTurno(); });
   $("hoy-r-fuera").addEventListener("click", () => { const a = turnos[k]; turnos = turnos.concat(fuera).sort((x, y) => x.p - y.p || x.y - y.y); fuera = []; k = turnos.indexOf(a); pintaTurno(); });
   M.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-hoy-modo]"); if (o) { if (!ocupado) { modo = o.dataset.hoyModo; sel = null; dice(""); pintaCajas(); } return; }
+    if (e.target.closest("[data-hoy-qp]")) { if (!ocupado && sel) { puntos = puntos.filter(q => q !== sel); sel = null; pintaCajas(); } return; }
     const q = e.target.closest("[data-hoy-qc]"); if (q) { if (!ocupado) { cajas.splice(+q.dataset.hoyQc, 1); pintaCajas(); } return; }
     const z = e.target.closest("[data-hoy-z]"); if (z) { const r = V.getBoundingClientRect(); zoom(Z.k * (z.dataset.hoyZ === "mas" ? 1.5 : 1 / 1.5), r.width / 2, r.height / 2); return; }
-    const g = e.target.closest("[data-hoy-pag]"); if (g) { const n = pagina + +g.dataset.hoyPag; if (doc[n]) { pagina = n; pintaPagina(); } }
+    const g = e.target.closest("[data-hoy-pag]"); if (g) { const n = pagina + +g.dataset.hoyPag; if (doc[n]) { pagina = n; sel = null; pintaPagina(); } }
   });
   $("hoy-mueve").addEventListener("click", () => { mueve = !mueve; $("hoy-mueve").setAttribute("aria-pressed", String(mueve)); V.classList.toggle("mueve", mueve); });
-  $("hoy-m-des").addEventListener("click", () => { cajas.pop(); pintaCajas(); });
+  $("hoy-m-des").addEventListener("click", () => {
+    if (modo === "uno") cajas.pop();
+    else if (puntos.length) { const q = puntos.pop(); if (q.p !== pagina) { pagina = q.p; sel = null; pintaPagina(); } } // el último punto; si ya no hay, el recuadro grande
+    else { if (!zonas[pagina]) { pagina = zonas.findIndex(Boolean); pintaPagina(); } zonas[pagina] = null; }
+    sel = null; dice(""); pintaCajas();
+  });
   $("hoy-m-lee").addEventListener("click", () => empiezaLectura(false));
   $("hoy-m-toda").addEventListener("click", () => empiezaLectura(true));
   $("hoy-m-x").addEventListener("click", cierra);

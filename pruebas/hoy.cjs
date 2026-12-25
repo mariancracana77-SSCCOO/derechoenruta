@@ -10,6 +10,11 @@ const H = window.HoyCuentas;
 ok(H.PARECE.test("Calle Mayor 12, 17003 Girona") && H.PARECE.test("Pol. Can Prat, nave 4") && !H.PARECE.test("HOJA DE REPARTO"), "reconoce lo que parece una dirección");
 ok(H.limpiaLineas("  | Hola  mundo |\n\n12\n--- \nCalle  X ").join("|") === "Hola mundo|Calle X", "limpia las líneas leídas");
 ok(H.sinOrden(["1 Uno", "2, Dos"]).join("|") === "Uno|Dos" && H.sinOrden(["12 rue Haute", "3 rue Basse"])[0] === "12 rue Haute", "quita el número de orden de la hoja, no el de la calle");
+const lin = (t, y, inc = 0) => ({ t, x: .1, y, w: .8, h: .02, base: (x) => y + .02 + (x - .1) * inc });
+const rep = H.reparte([lin("cab", .05), lin("a1", .1), lin("a2", .13), lin("b1", .16), lin("b2", .19)], [{ x: .1, y: .112 }, { x: .1, y: .17 }]);
+ok(rep.antes.length === 1 && rep.grupos.map(g => g.map(r => r.t).join("+")).join("|") === "a1+a2|b1+b2", "reparte los renglones entre toque y toque");
+const tor = H.reparte([lin("a", .1, .06), lin("b", .13, .06)], [{ x: .8, y: .152 }, { x: .8, y: .182 }]);
+ok(tor.grupos.map(g => g.map(r => r.t).join("+")).join("|") === "a|b", "también con la foto torcida");
 ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") === "", "saca el teléfono de una línea");
 
 (async () => {
@@ -21,7 +26,7 @@ ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") =
     const ctx = await b.newContext({ ...disp, colorScheme: tema, serviceWorkers: "block" });
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
     const fuera = []; await ctx.route(/^https?:\/\/(?!localhost)/, r => { fuera.push(r.request().url()); r.abort(); });
-    const cuad = JSON.stringify({ v: 1, fichas: [{ id: "a1", nombre: "Frutas del Ejemplo", lugar: "Banyoles", truco: "Entrar de mano", horario: "6-12" }] });
+    const cuad = JSON.stringify({ v: 1, fichas: [{ id: "a1", nombre: "Frutas del Ejemplo", lugar: "Banyoles", truco: "Entrar de mano", horario: "6-12" }, { id: "a2", nombre: "Maderas de Prueba", lugar: "Olot" }] });
     await ctx.addInitScript((c) => { localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-muelles", c); }, cuad);
     const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|net::ERR_FAILED|Estimating resolution/.test(m.text())) errs.push(m.text()); });
     await p.goto(BASE + "index.html#hoy"); await p.waitForTimeout(1800);
@@ -43,8 +48,24 @@ ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") =
       ok(toda.some(l => /Calle Mayor 12/.test(l)) && toda.some(l => /Banyoles/.test(l)) && !toda.some(l => /HOJA DE REPARTO/i.test(l)), n + ": «Leer toda la foto» deja lo que parece un cliente (" + toda.join(" / ") + ")");
       if (await p.isVisible("#hoy-r-fuera")) { await p.click("#hoy-r-fuera"); ok((await de())[1] > toda.length, n + ": «Ver también» trae las demás líneas"); }
       await p.keyboard.press("Escape"); ok(await p.isHidden("#hoy-marca") && await p.$$eval("#hoy-lista .hoy-c", l => !l.length), n + ": cerrar no añade nada");
+      // v477: un recuadro grande y un toque donde empieza cada cliente
+      const toca = async (x, y) => { const r = await p.locator("#hoy-plano").boundingBox(); await p.mouse.click(r.x + r.width * x, r.y + r.height * y); };
+      const lleva = async (x1, y1, x2, y2) => marca(x1, y1, x2, y2), nPts = () => p.$$eval("#hoy-plano .hoy-pt", l => l.length), zona = () => p.$eval("#hoy-plano .hoy-zona-g", e => ["left", "top", "width", "height"].map(k => parseFloat(e.style[k])));
+      const PT = [.147, .18, .211, .243];
+      await abre("hoja-reparto-prueba.png"); ok(/recuadro grande/.test(await p.textContent("#hoy-m-pista")), n + ": primero pide el recuadro grande"); await cap("v1-pide");
+      await lleva(.05, .10, .90, .30); const z1 = await zona(); ok(/toca donde empieza/.test(await p.textContent("#hoy-m-pista")) && await p.isDisabled("#hoy-m-lee"), n + ": después pide un toque por cliente"); await cap("v2-recuadro");
+      await lleva(.90, .30, .94, .56); const z2 = await zona(); ok(z2[2] > z1[2] + 2 && z2[3] > z1[3] + 20 && Math.abs(z2[0] - z1[0]) < .6, n + ": la esquina cambia el tamaño sin rehacerlo");
+      await lleva(.6, .5, .58, .49); const z3 = await zona(); ok(z3[0] < z2[0] && Math.abs(z3[2] - z2[2]) < .1 && await nPts() === 0, n + ": arrastrar dentro mueve el recuadro y no pone puntos");
+      for (const y of PT) await toca(.09, y); await toca(.5, .45);
+      ok(await nPts() === 5 && /Leer 5 clientes/.test(await p.textContent("#hoy-m-lee")), n + ": un toque, un cliente"); await cap("v3-puntos");
+      await toca(.5, .45); ok(await p.isVisible("[data-hoy-qp]"), n + ": tocar un número lo elige y sale la papelera"); await cap("v4-quitar"); await p.click("[data-hoy-qp]"); ok(await nPts() === 4, n + ": la papelera quita ese punto");
+      await toca(.4, .4); await lleva(.4, .4, .4, .5); ok(await nPts() === 5 && await p.$eval("#hoy-plano .hoy-pt.sel", e => parseFloat(e.style.top)) > 45, n + ": arrastrar un número lo mueve"); await p.click("#hoy-m-des"); ok(await nPts() === 4, n + ": «Deshacer» quita el último punto");
+      await p.click('[data-hoy-modo="uno"]'); ok(await nPts() === 0 && await p.isDisabled("#hoy-m-lee"), n + ": «Uno a uno» sigue estando"); await p.click('[data-hoy-modo="lista"]'); ok(await nPts() === 4, n + ": y al volver no se pierde lo marcado");
+      await p.click("#hoy-m-lee"); await leido(); await cap("v5-repaso"); const tres3 = await repasa();
+      ok(tres3.length === 4 && [/^Transportes Ejemplo.*Calle Mayor 12/, /^Almacenes Prueba.*Can Prat/, /^Distribuciones.*Salt/, /^Frutas.*Banyoles/].every((r, i) => r.test(tres3[i])) && !/Almacenes/.test(tres3[0]), n + ": reparte el texto entre punto y punto (" + tres3.join(" / ") + ")");
+      await p.click("#hoy-m-x");
       // Un recuadro por cliente (nombre y dirección, sin el horario): se lee ese y nada más
-      await abre("hoja-reparto-prueba.png");
+      await abre("hoja-reparto-prueba.png"); await p.click('[data-hoy-modo="uno"]');
       await marca(.077, .121, .77, .158); await marca(.077, .219, .775, .257);
       ok(await cuantos() === 2 && /Leer 2 clientes/.test(await p.textContent("#hoy-m-lee")), n + ": dos recuadros marcados"); await cap("2-marcada");
       const z = () => p.evaluate(() => new DOMMatrix(getComputedStyle(document.getElementById("hoy-plano")).transform).a);
@@ -72,12 +93,12 @@ ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") =
     ok(await p.isHidden("#hoy-marca") && hoy.includes("Transportes Ejemplo SL, Calle Mayor 12, Girona") && hoy.length === lp.length, n + ": al final se añaden todos, con la corrección (" + hoy.length + ")");
     // A mano y desde el cuaderno
     await p.fill("#hoy-t", "Cliente de prueba, Carrer Nou 1, Olot"); await p.fill("#hoy-tel", "972 000 000"); await p.click("#hoy-form button[type=submit]");
-    await p.selectOption("#hoy-cuad-sel", "0"); await p.click("#hoy-cuad-b"); await p.waitForTimeout(100);
+    ok(await p.isDisabled("#hoy-cuad-b"), n + ": sin marcar ninguno no se añade"); await p.locator("#hoy-cuad").scrollIntoViewIfNeeded(); for (const c of await p.$$("#hoy-cuad-lista input")) await c.check(); await cap("v6-cuaderno"); ok(/Añadir 2 a hoy/.test(await p.textContent("#hoy-cuad-b")), n + ": casillas para elegir varios a la vez"); await p.click("#hoy-cuad-b"); await p.waitForTimeout(100);
     const tarj = await p.$$eval("#hoy-lista .hoy-c", l => l.map(x => x.textContent));
-    ok(tarj.some(t => /Carrer Nou 1/.test(t) && /972 000 000/.test(t)) && tarj.some(t => /Frutas del Ejemplo, Banyoles/.test(t) && /6-12/.test(t)), n + ": añade a mano y desde el cuaderno «Clientes»");
+    ok(tarj.some(t => /Carrer Nou 1/.test(t) && /972 000 000/.test(t)) && tarj.some(t => /Frutas del Ejemplo, Banyoles/.test(t) && /6-12/.test(t)) && tarj.some(t => /Maderas de Prueba, Olot/.test(t)), n + ": añade a mano y desde el cuaderno «Clientes»");
     ok(await p.evaluate((c) => localStorage.getItem("ccoo-muelles") === c, cuad), n + ": el cuaderno «Clientes» no cambia");
     const hrefs = await p.$$eval("#hoy-lista .hoy-c:last-child a", l => l.map(a => a.href));
-    ok(hrefs.some(h => h.startsWith("https://www.google.com/maps/search/?api=1&query=Frutas")) && hrefs.some(h => h.startsWith("https://www.google.com/search?q=Frutas")), n + ": «Ver en el mapa» y «Buscar horario»");
+    ok(hrefs.some(h => h.startsWith("https://www.google.com/maps/search/?api=1&query=Maderas")) && hrefs.some(h => h.startsWith("https://www.google.com/search?q=Maderas")), n + ": «Ver en el mapa» y «Buscar horario»");
     ok((await p.$$eval("#hoy-lista a[href^='tel:']", l => l.map(a => a.href))).includes("tel:972000000"), n + ": «Llamar» con el teléfono");
     if (CAP) await p.locator("#v-hoy").screenshot({ path: `${CAP}/hoy-${n}.png` });
     const antes = await p.$$eval("#hoy-lista .hoy-c", l => l.length);

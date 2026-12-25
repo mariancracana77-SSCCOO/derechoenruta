@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 477,
+   "fecha": "2026-12-25",
+   "titulo": "La hoja de reparto, en dos pasos",
+   "cambios": [
+    {
+     "que": "Al leer la foto de la hoja, haces un recuadro grande en toda la lista y tocas donde empieza cada cliente. El móvil separa los textos solo.",
+     "ver": "Más > En ruta > Mis clientes de hoy"
+    },
+    {
+     "que": "Desde el cuaderno Clientes puedes marcar varios y añadirlos de una vez.",
+     "ver": "Más > En ruta > Mis clientes de hoy"
+    }
+   ]
+  },
+  {
    "v": 476,
    "fecha": "2026-12-25",
    "titulo": "Descansos por temas",
