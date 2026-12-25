@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 469,
+   "fecha": "2026-12-25",
+   "titulo": "Mis clientes de hoy: marcar en la foto",
+   "cambios": [
+    {
+     "que": "Al hacer la foto de la hoja de reparto, pasas el dedo haciendo un recuadro en cada cliente y solo se lee eso. También puedes leer toda la foto.",
+     "ver": "Más > En ruta > Mis clientes de hoy"
+    },
+    {
+     "que": "Lo leído se repasa de uno en uno, viendo el trozo de foto de cada cliente, y al final se añaden todos.",
+     "ver": "Más > En ruta > Mis clientes de hoy"
+    }
+   ]
+  },
+  {
    "v": 467,
    "fecha": "2026-12-25",
    "titulo": "Mapa en pantalla completa y guías al día",

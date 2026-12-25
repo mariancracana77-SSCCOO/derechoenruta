@@ -1,6 +1,6 @@
 // v465 (petición n.º 94): «Mis clientes de hoy» (hoy.js). Con el navegador y la CSP de verdad: leer la hoja inventada
-// pruebas/hoja-reparto-prueba.png con Tesseract EN LA PÁGINA, el PDF pruebas/hoja-reparto-prueba.pdf por su texto, corregir
-// una línea, pasar las marcadas, añadir a mano y desde el cuaderno «Clientes» (sin cambiar «ccoo-muelles»), enlaces y quitar.
+// pruebas/hoja-reparto-prueba.png con Tesseract EN LA PÁGINA, el PDF pruebas/hoja-reparto-prueba.pdf por su texto, marcar
+// un recuadro por cliente, repasar uno a uno (v469), añadir a mano y desde el cuaderno «Clientes» (sin cambiar «ccoo-muelles»), enlaces y quitar.
 //   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/hoy.cjs [carpeta-capturas]
 const fs = require("fs"), path = require("path");
 let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
@@ -9,6 +9,7 @@ new Function(fs.readFileSync(path.join(__dirname, "..", "hoy.js"), "utf8"))();
 const H = window.HoyCuentas;
 ok(H.PARECE.test("Calle Mayor 12, 17003 Girona") && H.PARECE.test("Pol. Can Prat, nave 4") && !H.PARECE.test("HOJA DE REPARTO"), "reconoce lo que parece una dirección");
 ok(H.limpiaLineas("  | Hola  mundo |\n\n12\n--- \nCalle  X ").join("|") === "Hola mundo|Calle X", "limpia las líneas leídas");
+ok(H.sinOrden(["1 Uno", "2, Dos"]).join("|") === "Uno|Dos" && H.sinOrden(["12 rue Haute", "3 rue Basse"])[0] === "12 rue Haute", "quita el número de orden de la hoja, no el de la calle");
 ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") === "", "saca el teléfono de una línea");
 
 (async () => {
@@ -22,30 +23,53 @@ ok(H.telDe("Llamar al 972 123 456 antes") === "972123456" && H.telDe("Nave 4") =
     const fuera = []; await ctx.route(/^https?:\/\/(?!localhost)/, r => { fuera.push(r.request().url()); r.abort(); });
     const cuad = JSON.stringify({ v: 1, fichas: [{ id: "a1", nombre: "Frutas del Ejemplo", lugar: "Banyoles", truco: "Entrar de mano", horario: "6-12" }] });
     await ctx.addInitScript((c) => { localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-muelles", c); }, cuad);
-    const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|net::ERR_FAILED/.test(m.text())) errs.push(m.text()); });
+    const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|net::ERR_FAILED|Estimating resolution/.test(m.text())) errs.push(m.text()); });
     await p.goto(BASE + "index.html#hoy"); await p.waitForTimeout(1800);
     await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" });
+    // v469: la hoja se abre a pantalla completa. marca() arrastra un recuadro (en tanto por uno de la hoja)
+    const marca = async (x1, y1, x2, y2) => { const r = await p.locator("#hoy-plano").boundingBox(); await p.mouse.move(r.x + r.width * x1, r.y + r.height * y1); await p.mouse.down(); await p.mouse.move(r.x + r.width * x2, r.y + r.height * y2, { steps: 5 }); await p.mouse.up(); };
+    const abre = async (f) => { await p.setInputFiles("#hoy-archivo", path.join(__dirname, f)); await p.waitForSelector("#hoy-marca:not([hidden]) #hoy-plano canvas", { timeout: 60000 }); };
+    const leido = () => p.waitForFunction(() => !document.getElementById("hoy-p2").hidden || /No he podido|No se ha podido/.test(document.getElementById("hoy-m-st").textContent), null, { timeout: 120000 });
+    const cap = async (t) => { if (CAP) await p.screenshot({ path: `${CAP}/${t}-${n}.png` }); };
+    const cuantos = () => p.$$eval("#hoy-plano .hoy-mc", l => l.length);
+    const de = async () => (await p.textContent("#hoy-r-n")).match(/\d+/g).map(Number);
+    // Recorre el repaso con «Siguiente» y devuelve los textos; cambia(t) corrige. Se queda en el último, sin añadir.
+    const repasa = async (cambia) => { const l = []; for (;;) { let t = await p.inputValue("#hoy-r-t"); const c = cambia && cambia(t); if (c) { await p.fill("#hoy-r-t", c); t = c; } l.push(t); const [k, m] = await de(); if (k === m) return l; await p.click("#hoy-r-sig"); } };
     if (lento) {
-      // Foto: Tesseract en la página (descarga el lector de lib/tesseract)
-      await p.setInputFiles("#hoy-archivo", path.join(__dirname, "hoja-reparto-prueba.png"));
-      await p.waitForFunction(() => /He leído|No he podido|No se ha podido/.test(document.getElementById("hoy-leer-st").textContent), null, { timeout: 120000 });
-      const st = await p.textContent("#hoy-leer-st");
-      const lineas = await p.$$eval("#hoy-lineas .hoy-l-t", l => l.map(x => x.value));
-      ok(/He leído/.test(st) && lineas.some(l => /Calle Mayor 12/.test(l)) && lineas.some(l => /Banyoles/.test(l)), n + ": la foto se lee en el móvil (" + lineas.length + " líneas: " + lineas.slice(0, 4).join(" / ") + ")");
-      ok(await p.$$eval("#hoy-lineas [data-hoy-si]", c => c.some(x => x.checked)), n + ": deja marcadas las que parecen direcciones");
-      await p.click("#hoy-descarta");
+      await abre("hoja-reparto-prueba.png"); await cap("1-foto");
+      ok(await p.isDisabled("#hoy-m-lee"), n + ": sin recuadros no se puede leer lo marcado");
+      await p.click("#hoy-m-toda"); await leido();
+      const toda = await repasa();
+      ok(toda.some(l => /Calle Mayor 12/.test(l)) && toda.some(l => /Banyoles/.test(l)) && !toda.some(l => /HOJA DE REPARTO/i.test(l)), n + ": «Leer toda la foto» deja lo que parece un cliente (" + toda.join(" / ") + ")");
+      if (await p.isVisible("#hoy-r-fuera")) { await p.click("#hoy-r-fuera"); ok((await de())[1] > toda.length, n + ": «Ver también» trae las demás líneas"); }
+      await p.keyboard.press("Escape"); ok(await p.isHidden("#hoy-marca") && await p.$$eval("#hoy-lista .hoy-c", l => !l.length), n + ": cerrar no añade nada");
+      // Un recuadro por cliente (nombre y dirección, sin el horario): se lee ese y nada más
+      await abre("hoja-reparto-prueba.png");
+      await marca(.077, .121, .77, .158); await marca(.077, .219, .775, .257);
+      ok(await cuantos() === 2 && /Leer 2 clientes/.test(await p.textContent("#hoy-m-lee")), n + ": dos recuadros marcados"); await cap("2-marcada");
+      const z = () => p.evaluate(() => new DOMMatrix(getComputedStyle(document.getElementById("hoy-plano")).transform).a);
+      await p.click('[data-hoy-z="mas"]'); ok(await z() > 1.4, n + ": acerca con el botón");
+      const cdp = await ctx.newCDPSession(p), v = await p.locator("#hoy-visor").boundingBox(), cx = v.x + v.width / 2, cy = v.y + 90;
+      const dedos = (type, d) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: d ? [{ x: cx - d, y: cy, id: 1 }, { x: cx + d, y: cy, id: 2 }] : [] });
+      await dedos("touchStart", 30); await dedos("touchMove", 45); await dedos("touchMove", 60); await dedos("touchEnd", 0);
+      ok(await z() > 2.2 && await cuantos() === 2, n + ": dos dedos amplían sin marcar nada (" + await z() + ")"); await cap("3-zoom");
+      for (let q = 0; q < 6; q++) await p.click('[data-hoy-z="menos"]');
+      await marca(.3, .7, .6, .8); const tres = await cuantos(); await p.click("#hoy-m-des"); ok(tres === 3 && await cuantos() === 2, n + ": «Deshacer» quita el último");
+      await p.click("#hoy-m-lee"); await leido(); await cap("4-repaso");
+      const dos = await repasa(); await cap("5-ultimo");
+      ok(dos.length === 2 && /Calle Mayor 12/.test(dos[0]) && !/14:00|Polígono/.test(dos[0]) && /Banyoles/.test(dos[1]), n + ": cada recuadro se lee aparte y solo lo de dentro (" + dos.join(" / ") + ")");
+      await p.click("#hoy-r-ant"); ok((await de())[0] === 1, n + ": «Atrás» vuelve al anterior");
+      await p.click("#hoy-r-quita"); ok((await de())[1] === 1, n + ": «No es un cliente» lo quita");
+      await p.click("#hoy-m-x");
     }
-    // PDF con texto: se lee por su texto (sin lector de fotos)
-    await p.setInputFiles("#hoy-archivo", path.join(__dirname, "hoja-reparto-prueba.pdf"));
-    await p.waitForFunction(() => /He leído|No he podido|No se ha podido/.test(document.getElementById("hoy-leer-st").textContent), null, { timeout: 60000 });
-    const lp = await p.$$eval("#hoy-lineas .hoy-l-t", l => l.map(x => x.value));
-    ok(lp.some(l => /Almacenes Prueba SA/.test(l) && /Figueres/.test(l)), n + ": el PDF se lee por su texto (" + lp.length + " líneas)");
-    // Corregir una línea marcada y pasar las marcadas
-    const i = lp.findIndex(l => /Girona/.test(l));
-    await p.fill(`#hoy-lineas [data-hoy-t="${i}"]`, "Transportes Ejemplo SL, Calle Mayor 12, Girona");
-    await p.click("#hoy-pasa"); await p.waitForTimeout(150);
+    // PDF con texto: se lee por su texto (sin lector de fotos), se corrige uno y se añaden todos al final
+    await abre("hoja-reparto-prueba.pdf"); await cap("6-pdf");
+    await p.click("#hoy-m-toda"); await leido(); await cap("7-pdf-repaso");
+    const lp = await repasa(t => /Girona/.test(t) ? "Transportes Ejemplo SL, Calle Mayor 12, Girona" : "");
+    ok(lp.some(l => /Almacenes Prueba SA/.test(l) && /Figueres/.test(l)), n + ": el PDF se lee por su texto (" + lp.length + " clientes)");
+    await p.click("#hoy-r-sig"); await p.waitForTimeout(200);
     const hoy = await p.$$eval("#hoy-lista .hoy-c b", l => l.map(x => x.textContent));
-    ok(hoy.includes("Transportes Ejemplo SL, Calle Mayor 12, Girona") && hoy.length >= 2, n + ": pasa las marcadas, con la corrección (" + hoy.length + ")");
+    ok(await p.isHidden("#hoy-marca") && hoy.includes("Transportes Ejemplo SL, Calle Mayor 12, Girona") && hoy.length === lp.length, n + ": al final se añaden todos, con la corrección (" + hoy.length + ")");
     // A mano y desde el cuaderno
     await p.fill("#hoy-t", "Cliente de prueba, Carrer Nou 1, Olot"); await p.fill("#hoy-tel", "972 000 000"); await p.click("#hoy-form button[type=submit]");
     await p.selectOption("#hoy-cuad-sel", "0"); await p.click("#hoy-cuad-b"); await p.waitForTimeout(100);
