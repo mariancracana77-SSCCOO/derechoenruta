@@ -426,5 +426,6 @@
   addEventListener("hashchange", alEntrar);
   addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P || e.key === KEY_M) pinta(); });
   addEventListener("focus", alEntrar);
+  addEventListener("mi-idioma", pinta); // v474: al cambiar de idioma o cuando acaba de llegar su archivo (meses y días)
   pinta(); setTimeout(pinta, 2500);
 })();

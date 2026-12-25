@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 474,
+   "fecha": "2026-12-25",
+   "titulo": "Francés e italiano",
+   "cambios": [
+    {
+     "que": "Toda la app está ahora también en francés y en italiano, y funciona sin internet.",
+     "ver": "Arriba a la izquierda, la bola del mundo"
+    },
+    {
+     "que": "La explicación paso a paso, en italiano.",
+     "ver": "Me he perdido"
+    }
+   ]
+  },
+  {
    "v": 473,
    "fecha": "2026-12-25",
    "titulo": "Inglés, alemán, portugués y serbio",
