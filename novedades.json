@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 492,
+   "fecha": "2026-12-26",
+   "titulo": "Toda la app en polaco",
+   "cambios": [
+    {
+     "que": "Al elegir «Polski» arriba a la izquierda, toda la app sale en polaco con textos revisados, sin traductor automático, y también los vídeos de «Me he perdido»",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": 491,
    "fecha": "2026-12-26",
    "titulo": "Toda la app en catalán",

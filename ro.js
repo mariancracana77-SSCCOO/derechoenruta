@@ -672,9 +672,9 @@
   // v472 (Lorena: «sí, empieza los idiomas y hazlo todo»): los textos de TODAS las herramientas van en idiomas/<cod>.js, que solo se baja si ese
   // idioma está elegido (para que la app no pese más en español). Cada archivo llama a window.registraHerramientas(cod, textos, conHuecos).
   // Con él ya no hace falta la traducción automática. Si no se puede bajar, todo sigue como antes. sw.js lo guarda para usarlo sin internet.
-  const HERR = { ro: 1, en: 1, de: 1, pt: 1, sr: 1, fr: 1, it: 1, ca: 1 }, pidiendo = {};
+  const HERR = { ro: 1, en: 1, de: 1, pt: 1, sr: 1, fr: 1, it: 1, ca: 1, pl: 1 }, pidiendo = {};
   // Francés e italiano (v474) no tienen diccionario aparte: su archivo lo trae todo, con sus frases con datos (pat)
-  const SOLOS = { fr: "fr-FR", it: "it-IT", ca: "ca-ES" };
+  const SOLOS = { fr: "fr-FR", it: "it-IT", ca: "ca-ES", pl: "pl-PL" };
   window.registraHerramientas = (cod, textos, conHuecos, pat) => {
     if (!DICC[cod] && SOLOS[cod]) DICC[cod] = { M: textos, MAS: () => textos, PAT: pat || [], loc: SOLOS[cod] };
     const D = DICC[cod], M = D && D.MAS && D.MAS(); if (!M) return;
