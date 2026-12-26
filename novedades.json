@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 482,
+   "fecha": "2026-12-26",
+   "titulo": "El Registro, como siempre también en vacaciones",
+   "cambios": [
+    {
+     "que": "En vacaciones, el Registro ya no cambia: mismos botones y textos de siempre. Solo sale arriba una línea fina, «De vacaciones hasta el…». Sigue sin avisar de descansos.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
    "v": 481,
    "fecha": "2026-12-26",
    "titulo": "«Mis clientes de hoy», más ordenado",

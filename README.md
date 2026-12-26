@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 482
+Lo pidió Lorena (26/12/2026). **De vacaciones, el Registro queda como antes de la v475**: mismos botones, textos y orden, también en la tarjeta de Inicio. Las vacaciones son solo una línea fina arriba (`.rg-vac`, con la casa y «De vacaciones hasta el 8/1»). Sigue sin avisar de descansos en vacaciones. Siguen los botones grandes Actividades / Descansos (v476) y el «?» de ayuda (v479). Guía y 7 idiomas al día.
+
 ## Versión 481
 Lo pidió Lorena (25/12/2026). **«Mis clientes de hoy»** (`hoy.js`): cada cliente en nueve casillas que se corrigen (nombre, calle, número, código postal, ciudad, país, teléfono, horario, notas), con limpieza al leer (rótulos, correos y símbolos fuera; teléfonos y direcciones de España, Francia y resto de Europa; lo demás a Notas, y el texto original se puede ver). Tarjeta corta (nombre, ciudad, hora) que se abre al tocarla. La foto sigue abierta hasta «Terminar». **«Ver todos en el mapa»**: enlace de Google Maps con las paradas en orden, por tramos (10; 4 en iPhone); no se manda nada hasta tocarlo. La lista sigue solo en memoria y el cuaderno `ccoo-muelles` no cambia.
 
