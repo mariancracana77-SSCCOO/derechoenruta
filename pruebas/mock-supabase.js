@@ -176,6 +176,15 @@
     if (n === "companeros_cuantas") return ok(Object.keys(SOC.luces).length);
     if (n === "companeros_fallos") return ok(window.__SOC_FALLOS || 0);
     if (n === "companeros_quitar") { delete SOC.luces[p.p_token]; return ok({ ok: true }); }
+    // contador de cada anuncio: visitas y «Contactar» (el propio no cuenta); los números, solo al dueño y al panel
+    if (/^mercadillo_(contar|mis_numeros|numeros_panel)$/.test(n)) {
+      if (window.__MER_SIN_CONTADOR) return { data: null, error: { message: "no existe la función" } };
+      const C = SOC.cuentas || (SOC.cuentas = {}), de = (id) => C[id] || (C[id] = { visita: 0, contacto: 0 });
+      const num = (a) => { const c = de(a.id), antes = window.__MER_ANTES || { semana: 0, total: 0 }; return { id: a.id, visitas_hoy: c.visita, visitas_semana: c.visita + antes.semana, visitas_total: c.visita + antes.total, contactos_hoy: c.contacto, contactos_semana: c.contacto, contactos_total: c.contacto }; };
+      if (n === "mercadillo_contar") { (window.__CONTADO = window.__CONTADO || []).push(p); const a = SOC.anuncios.find(x => x.id === p.p_id); if (!a) return ok({ error: "no_hay" }); if (a.huella !== p.p_token) de(a.id)[p.p_tipo]++; return ok({ ok: true }); }
+      if (n === "mercadillo_mis_numeros") return ok(SOC.anuncios.filter(a => a.huella === p.p_token).map(num));
+      return ok((window.__MER_PANEL || [{ id: 1 }, { id: 3 }]).map(num));
+    }
     if (n === "mercadillo_lista") return ok(SOC.anuncios.filter(a => !a.estado || a.estado === "activo").map(({ tel, huella, estado, ...a }) => a));
     // v257: cupo de anuncios por móvil (los topes los elige el padre en el panel; null = sin límite)
     if (n === "mercadillo_cupo") { const hoy = SOC.anuncios.filter(a => a.huella === p.p_token && a.estado !== "borrado").length; return ok({ admin: false, tope_dia: SOC.ajustes.mer_tope_dia === undefined ? 3 : SOC.ajustes.mer_tope_dia, hoy, tope_activos: SOC.ajustes.mer_tope_activos === undefined ? 10 : SOC.ajustes.mer_tope_activos, activos: hoy }); }

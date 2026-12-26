@@ -414,7 +414,7 @@ async function pintaSocial() {
     <h2 class="titulo-bloque" style="margin-top:28px">Foro de conductores</h2>
     <div id="foro-adm"><p class="fecha-txt">Cargando…</p></div>
     <h2 class="titulo-bloque" style="margin-top:28px">Mercadillo de compañeros</h2>
-    <p class="fecha-txt">Los anuncios los ponen los conductores y se quitan solos a los 30 días. El teléfono no se ve ni aquí ni en la web: solo se abre WhatsApp si alguien pulsa «Contactar». Con 3 denuncias de móviles que ya conocía la web un anuncio se oculta solo hasta que lo mires (las de móviles nuevos se ven aquí, pero no lo ocultan).</p>
+    <p class="fecha-txt">Los anuncios los ponen los conductores y se quitan solos a los 30 días. El teléfono no se ve ni aquí ni en la web: solo se abre WhatsApp si alguien pulsa «Contactar». En cada anuncio salen sus visitas y las veces que han pulsado «Contactar» (cada móvil cuenta una vez al día; no se sabe quién es). Con 3 denuncias de móviles que ya conocía la web un anuncio se oculta solo hasta que lo mires (las de móviles nuevos se ven aquí, pero no lo ocultan).</p>
     <form class="panel" id="f-mer-topes" novalidate>
       <label for="mer-tope-dia">Anuncios que puede poner cada móvil al día</label>
       <select id="mer-tope-dia"></select>
@@ -468,6 +468,11 @@ async function pintaSocial() {
   pintaForoAdmin();
   const z = $("lista-mercadillo");
   try { await cargarDatos("mercadillo"); } catch (e) { z.innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(e.message)}</p>`; return; }
+  // visitas y «Contactar» de cada anuncio (solo números); si no se pueden pedir, la lista sale igual sin ellos
+  try {
+    const { data, error } = await sb.rpc("mercadillo_numeros_panel");
+    if (!error && Array.isArray(data)) { const n = new Map(data.map(x => [x.id, x])); datos.mercadillo.forEach(x => { x.num = n.get(x.id); }); }
+  } catch (e) { /* sin números */ }
   const l = datos.mercadillo, grupo = (est, tit) => { const g = l.filter(x => est.includes(x.estado)); return g.length ? `<h3 class="titulo-bloque">${esc(tit)} (${g.length})</h3><div class="lista-adm">${g.map(x => itemHTML("mercadillo", x)).join("")}</div>` : ""; };
   z.innerHTML = l.length ? grupo(["oculto"], "Ocultos: míralos") + grupo(["activo"], "Se ven en la web") + grupo(["cerrado", "caducado", "borrado"], "Ya no se ven")
     : `<div class="panel vacio">${icono("carro")}Todavía nadie ha puesto ningún anuncio.</div>`;

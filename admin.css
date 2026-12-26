@@ -909,3 +909,6 @@ details.pet-item > summary:focus-visible { outline: 3px solid var(--rojo-ic, var
 .guia-f > .btn { margin: 14px 16px 16px; min-height: 48px; }
 /* v478: en el ordenador el menú lateral es más alto que la pantalla; sin esto no se llegaba a «Ajustes» ni a «Salir» */
 @media (min-width: 1000px) { #nav-admin { overflow-y: auto; overscroll-behavior: contain; align-content: start; } #nav-admin button { flex: none; } }
+
+/* mercadillo: la línea de visitas y «Contactar» es larga y tiene que poder partirse en el móvil */
+#lista-mercadillo .item-adm .etq { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }

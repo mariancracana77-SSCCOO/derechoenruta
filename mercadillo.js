@@ -43,6 +43,41 @@
   const precioTxt = (p) => Number(p) === 0 ? T("Gratis") : Number(p).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " €";
   const hace = (f) => { const d = Math.floor((Date.now() - new Date(f)) / 864e5); return d < 1 ? T("hoy") : d === 1 ? T("ayer") : T("hace {n} días", { n: d }); };
 
+  // Contador de cada anuncio (lo pidió Lorena): veces que se abre en grande y que se pulsa «Contactar». Solo números, nada de quién.
+  // Cada móvil cuenta una vez al día por anuncio (claves apuntadas en «ccoo-contado-mer»; «contado» = no viaja al mudarse de móvil).
+  // Lo de uno mismo no cuenta, ni el navegador del panel. Si el servidor no responde, el mercadillo va igual.
+  const CUENTA = "ccoo-contado-mer", contando = new Set();
+  let numeros = new Map();
+  async function cuenta(id, tipo) {
+    if (mios.has(id) || (typeof ES_ADMIN !== "undefined" && ES_ADMIN) || (typeof ES_BOT !== "undefined" && ES_BOT)) return;
+    const dia = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date()), k = tipo + ":" + id;
+    const apuntado = () => { let a = null; try { a = JSON.parse(localStorage.getItem(CUENTA) || "null"); } catch (e) { /* */ } return a && a.d === dia && Array.isArray(a.v) ? a : { d: dia, v: [] }; };
+    if (contando.has(dia + k) || apuntado().v.includes(k)) return;
+    contando.add(dia + k);
+    try {
+      const { data, error } = await sb.rpc("mercadillo_contar", { p_id: id, p_tipo: tipo, p_token: g.token || null });
+      if (!error && data?.ok) { const a = apuntado(); a.v.push(k); try { localStorage.setItem(CUENTA, JSON.stringify(a)); } catch (e) { /* */ } }
+    } catch (e) { /* sin contar */ }
+    contando.delete(dia + k);
+  }
+  // Los números de mis anuncios: solo se piden si este móvil tiene alguno, y el servidor solo da los de su token
+  async function misNumeros() {
+    numeros = new Map();
+    if (!mios.size) return;
+    try {
+      const { data, error } = await sb.rpc("mercadillo_mis_numeros", { p_token: g.token });
+      if (!error && Array.isArray(data)) numeros = new Map(data.map(n => [n.id, n]));
+    } catch (e) { /* sin números */ }
+  }
+  function cifras(id) {
+    const n = numeros.get(id); if (!n) return "";
+    const fila = (t, c) => `<tr><th scope="row">${esc(T(t))}</th><td>${+n["visitas_" + c] || 0}</td><td>${+n["contactos_" + c] || 0}</td></tr>`;
+    return `<div class="mer-nums"><p class="mer-nums-tit">${esc(T("Cómo va tu anuncio"))}</p>
+          <table><thead><tr><td></td><th scope="col">${esc(T("Visitas"))}</th><th scope="col">${esc(T("Han pulsado «Contactar»"))}</th></tr></thead>
+          <tbody>${fila("Hoy", "hoy")}${fila("Esta semana", "semana")}${fila("Total", "total")}</tbody></table>
+          <p class="mer-nums-nota">${esc(T("Cada móvil cuenta una vez al día. No se sabe quién es, y las tuyas no cuentan."))}</p></div>`;
+  }
+
   let abierto = null, vuelveA = null, editando = null;
   let anuncios = [], mios = new Map(), filtro = "", busca = "", cargando = true, fallo = false, fotos = [];
   // v449: compartir varios. «elegidos» = los marcados en el modo «Elegir»; «soloIds» = los que llegan por un enlace #anuncios-1-2-3
@@ -57,6 +92,7 @@
       if (a.error) throw a.error;
       anuncios = Array.isArray(a.data) ? a.data : [];
       mios = new Map((Array.isArray(b.data) ? b.data : []).map(x => [x.id, x.estado]));
+      await misNumeros();
     } catch (e) { fallo = true; }
     cargando = false; pinta(); cupo();
     if (pendiente && !fallo) abrePendiente();
@@ -66,7 +102,7 @@
   // (fotos enteras, que se pasan con el dedo, y todo el texto) al tocarlo.
   function botones(x) {
     const mio = mios.has(x.id);
-    return `<div class="mer-botones">
+    return `${mio ? cifras(x.id) : ""}<div class="mer-botones">
           ${x.whatsapp ? `<button type="button" class="btn zc-btn mer-wa" data-wa="${+x.id}"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T("Contactar por WhatsApp"))}</button>` : ""}
           ${mio ? `${mios.get(x.id) === "activo" ? `<button type="button" class="btn sec" data-editar="${+x.id}">${esc(T("Editar mi anuncio"))}</button>` : ""}<button type="button" class="btn sec" data-cerrar="${+x.id}">${esc(T(x.tipo === "vendo" ? "Ya está vendido" : "Ya no lo necesito"))}</button><button type="button" class="btn sec" data-borrar="${+x.id}">${esc(T("Borrar mi anuncio"))}</button>` : `<button type="button" class="mer-denuncia" data-denuncia="${+x.id}">${esc(T("Denunciar anuncio"))}</button>`}
         </div>
@@ -149,6 +185,7 @@
   function abre(id) {
     const x = anuncios.find(a => a.id === id); if (!x) return;
     cierra(true);
+    cuenta(id, "visita");
     const fs = x.fotos || [];
     const c = document.createElement("div");
     c.className = "mer-abierto"; c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); c.setAttribute("aria-labelledby", "mer-ab-tit");
@@ -308,7 +345,11 @@
         const { data, error } = await sb.rpc("mercadillo_contacto", { p_id: +t.dataset.wa });
         if (error) throw error;
         if (data?.error) msg(T(ERRORES[data.error] || ERRORES.red), true);
-        else location.href = "https://wa.me/" + String(data.telefono).replace(/\D/g, "") + "?text=" + encodeURIComponent(T("Hola, te escribo por tu anuncio del mercadillo de compañeros."));
+        else {
+          // se apunta antes de salir a WhatsApp, pero sin hacer esperar más de un segundo
+          await Promise.race([cuenta(+t.dataset.wa, "contacto"), new Promise(ok => setTimeout(ok, 1000))]);
+          location.href = "https://wa.me/" + String(data.telefono).replace(/\D/g, "") + "?text=" + encodeURIComponent(T("Hola, te escribo por tu anuncio del mercadillo de compañeros."));
+        }
       } catch (er) { msg(T(ERRORES.red), true); }
       t.disabled = false; return;
     }

@@ -2,6 +2,34 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 481,
+   "fecha": "2026-12-26",
+   "titulo": "Menos texto en español en los otros idiomas",
+   "cambios": [
+    {
+     "que": "Aparcamientos en mi ruta: el resultado de la ruta, las ventanas «Decir qué tiene» y «¿Algo está mal?» y el formulario de añadir aparcamiento salen ya en los 7 idiomas.",
+     "ver": "aparcar"
+    },
+    {
+     "que": "Los botones que nombran la guía y «Me he perdido» se llaman igual que en la pantalla, en cada idioma. Corregido también el tiempo («hace 7 min») del foro."
+    }
+   ]
+  },
+  {
+   "v": 480,
+   "fecha": "2026-12-26",
+   "titulo": "Cuántas visitas tiene cada anuncio del mercadillo",
+   "cambios": [
+    {
+     "que": "Quien pone un anuncio en el Mercadillo ve cuántas veces se ha abierto y cuántas veces han pulsado «Contactar»: hoy, esta semana y en total.",
+     "ver": "mercadillo"
+    },
+    {
+     "que": "En el panel, la lista del Mercadillo enseña las mismas cifras en cada anuncio. Empiezan a contar desde hoy y no se guarda quién lo mira."
+    }
+   ]
+  },
+  {
    "v": 479,
    "fecha": "2026-12-26",
    "titulo": "«Frases» en la barra y menos botones repetidos",
