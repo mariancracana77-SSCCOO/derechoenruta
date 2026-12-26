@@ -156,7 +156,7 @@
     BORRA = null;
     if (leeRuta()) { msg.textContent = T("No se ha podido borrar la ruta. Prueba otra vez."); pinta(); return; }
     RES = null; MSG = ""; PUSH = ""; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; CAM = undefined; CAM_CLAVE = ""; CAM_VER = {};
-    msg.textContent = T("Ruta borrada."); pinta(); dispatchEvent(new Event("dr-ruta"));
+    msg.textContent = T("Ruta borrada."); pinta(); window.MapaOffline?.refresca($("rs-mapaoff")); dispatchEvent(new Event("dr-ruta"));
     $("rs-ruta").querySelector("a")?.focus({ preventScroll: true });
     if (!endpointPush()) return;
     // si pidió avisos para esta ruta, el servidor deja de mandarlos (la misma función de «Quitar los avisos de esta ruta»)
@@ -431,7 +431,7 @@
     }, true);
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
     addEventListener("mi-vacaciones", () => pinta());
-    addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; BORRA = null; $("rs-ruta-msg").textContent = ""; pinta(); } });
+    addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; BORRA = null; $("rs-ruta-msg").textContent = ""; pinta(); window.MapaOffline?.refresca($("rs-mapaoff")); } });
     pinta();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia); else inicia();

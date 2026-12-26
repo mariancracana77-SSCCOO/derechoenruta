@@ -3734,3 +3734,10 @@ html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
 .mc-lista .mc-vac-form { width: 100%; }
 .mc-vac-preg b, .mc-vac-preg small { flex: 1 1 100%; }
 .mc-vac-form[hidden] { display: none; }
+
+/* ===== v489: «Mapa sin internet» por tramos: casilla, tramo y tamaño ===== */
+.mo-elige { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.mo-elige input { flex: none; width: 24px; height: 24px; margin: 0; }
+.mo-baja { width: 100%; }
+.mo-caja .mo-lista { padding: 0; }
+.mo-caja .mo-lista li { margin: 0; }

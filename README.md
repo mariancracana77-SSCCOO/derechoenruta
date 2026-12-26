@@ -85,6 +85,13 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 489
+
+- **Mapa sin internet por tramos** (lo pidió Lorena, 26/12/2026: elegir la ruta que se quiere descargar). En «Ruta segura», una lista de 10 tramos con casilla: los de la última ruta calculada salen los primeros y ya marcados; antes de bajar nada dice cuántos MB son y pregunta; los bajados ponen «Descargado» y se quitan con «Borrar» (también pregunta). Tope de 150 MB en el móvil. Quien ya tenía Girona–Barcelona lo conserva.
+- Los mapas están en un sitio de Cloudflare solo para mapas (`derechoenruta-mapas`, plan gratis, archivos de 25 MB como mucho), lo eligió Lorena; esa dirección es la única que se añade a la CSP (`connect-src`). Los archivos no se cambian nunca: un mapa nuevo va en otra carpeta (`v2/`). Cómo se hacen: `herramientas/mapas-tramos.py`.
+- Arreglado: con varios mapas bajados, uno tapaba a los otros (ahora van en una sola capa) y al acercar mucho el mapa sin internet se quedaba en blanco.
+- Textos en los siete idiomas, guía y «Me he perdido» al día. Prueba nueva: `pruebas/mapa-tramos.cjs` (`MAPAS=` carpeta con los archivos).
+
 ## Versión 488
 - Mi calendario: al tocar un día de vacaciones salen «Quitar este día», «Cambiar fechas» y «Borrar todo el periodo» (siempre pregunta antes de quitar); en un día normal, «Poner vacaciones». En la lista, «Cambiar fechas» junto a «Borrar». Los periodos seguidos se juntan.
 - Si un día tiene trabajo apuntado (jornada, Registro o Mis incentivos), manda el trabajo en toda la app: no sale la casa ni cuenta como vacaciones. Se calcula al mirarlo: no cambia nada guardado. Al poner vacaciones sobre días trabajados, pregunta y los deja fuera.

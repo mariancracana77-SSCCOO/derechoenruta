@@ -2,6 +2,23 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 489,
+   "fecha": "2026-12-26",
+   "titulo": "Mapa sin internet: elige los tramos",
+   "cambios": [
+    {
+     "que": "En «Ruta segura» puedes marcar los tramos por donde pasas y descargar solo esos mapas. Antes de descargar te dice cuánto ocupan",
+     "ver": "rutasegura"
+    },
+    {
+     "que": "Los mapas descargados salen marcados y se pueden borrar cuando quieras"
+    },
+    {
+     "que": "El mapa sin internet ya no se queda en blanco al acercar mucho"
+    }
+   ]
+  },
+  {
    "v": 488,
    "fecha": "2026-12-26",
    "titulo": "Tus vacaciones, más fáciles de cambiar",

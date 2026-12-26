@@ -35,6 +35,8 @@
     // v485: Ruta segura y «Borrar esta ruta» (v484)
     { t: "Ruta segura: el tiempo y los avisos de tu ruta", p: "En «Inicio» o en «Más» > «Ruta segura» ves el tiempo que hará en tu ruta a la hora a la que pasarás por cada punto, y los accidentes y obras. Usa la última ruta que calculaste en «Aparcar»: pon el día y la hora de salida y toca «Ver el tiempo en mi ruta». Si ya no la quieres, toca «Borrar esta ruta» y confírmalo: se quita también de Inicio y de «Aparcar», y con ella los avisos que pediste.",
       fig: () => tel(`<div class="gd-hoja"><span class="gd-ic">${icono("escudo")}</span><b class="gd-btn on">${E("Borrar esta ruta")}</b></div>`, "inicio") },
+    { t: "Mapa sin internet: elige los tramos", p: "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.",
+      fig: () => tel(`<div class="gd-hoja"><span class="gd-ic">${icono("escudo")}</span><b class="gd-btn on">${E("Descargar los marcados")}</b></div>`, "mas") },
     { t: "Apunta lo que ganas", p: "Toca el botón redondo del centro, «Incentivos», y apunta cada día lo que has hecho. En «Semana» y «Mes» ves lo que llevas.",
       fig: () => tel(`<div class="gd-euro"><b>+ 25,00 €</b><small>${E("esta semana")}</small></div>`, "euro") },
     // v290: lo nuevo, explicado igual (Lorena: «una guía muy detallada»)
