@@ -17,7 +17,7 @@ html:not(.es-app) #bienvenida { display: none !important; }
 html:not(.es-app):not(.dw-no) .ar-web { display: none; }
 /* v356 (lo pidió Lorena): mientras se ve la presentación, debajo no sale el Inicio de la app (Mi día, registro, tarjetas):
    eso es de la app. Se llega a él con «Usar ya en el navegador» o «Ir a mis herramientas» (web-pc.js pone html.dw-no). */
-html:not(.es-app):not(.dw-no) #v-inicio > .ar-inicio, html:not(.es-app):not(.dw-no) #v-inicio > .portada { display: none; }
+html:not(.es-app):not(.dw-no) #v-inicio > .ar-inicio, html:not(.es-app):not(.dw-no) #v-inicio > #banda-nueva, html:not(.es-app):not(.dw-no) #v-inicio > .portada { display: none; }
 html:not(.es-app):not(.dw-no) .dw { margin-bottom: 0; } /* el titular repetido de debajo: la presentación ya lo dice */
 
 /* ---------- Aparecer al bajar (solo con html.dw-anim) ---------- */

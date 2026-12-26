@@ -3711,7 +3711,7 @@ html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
   html:root body.ar .ar-barra-d .btn-tab.cab-app { font-size: min(.6875rem, 11px); }
   :root:root:root body.ar .ar-nav > a > span:last-child { font-size: min(.78rem, 12.5px); letter-spacing: -.01em; }
 }
-@media (max-width: 359px) { :root:root:root body.ar .ar-nav > a > span:last-child { font-size: min(.6875rem, 11px); } }
+@media (max-width: 340px) { :root:root:root body.ar .ar-nav > a > span:last-child { font-size: min(.6875rem, 11px); } }
 @media (max-width: 439px) { html.con-cab-app:root body.ar .ar-barra .ar-perdido { font-size: min(.75rem, 12px); } }
 @media (max-width: 379px) { :root:root body.ar .ar-bb .ar-bb-t { font-size: min(.6875rem, 11px); } html:root body.ar .ar-barra .ar-perdido { font-size: min(.75rem, 12px); } }
 @media (max-width: 349px) { html:root body.ar .ar-barra-d .btn-tab.cab-app { font-size: min(.625rem, 10px); } }
