@@ -20,7 +20,7 @@
     ["trabajo", "trabajo", "Trabajo diario", ["registro", "misdocs", "pruebas"]],
     ["carga", "caja", "Carga", ["carga", "ejes", "sobresale", "conversor"]],
     ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar", "sancion", "seguro", "asistente", "ensenar"]],
-    ["convenio", "calcu", "Mi convenio", ["finiquito", "hora", "jubilacion", "baja", "nomina"]],
+    ["convenio", "calcu", "Mi convenio", ["app-ccoo", "finiquito", "hora", "jubilacion", "baja", "nomina"]],
     // v307 (Lorena: «el foro… entre los compañeros, en avisos… normativas importantes»): grupo propio para la normativa y el foro en compañeros
     ["normativa", "convenio", "Normativa importante", ["normativa"]],
     ["companeros", "grupo", "Entre compañeros", ["foro", "companeros", "mercadillo"]],
@@ -29,6 +29,8 @@
     // 12/12/2026 (el padre y Lorena: «lo de Ruta segura es un apartado nuevo»): apartado propio, va directo como «Mi calendario»
     ["rutasegura", "escudo", "Ruta segura", ["rutasegura"]],
   ];
+  // v494 (lo pidió Lorena: «desde Más, Mi convenio tener acceso a la aplicación de CCOO Calsina Carré»): se abre aparte, con su logo de siempre
+  const FUERA = { "app-ccoo": ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "App de CCOO Calsina Carré", "logo-ccoo.png"] };
   const DIRECTOS = ["micalendario", "rutasegura"]; // grupos sin lista: van directo a su pantalla
   const BARRA = ["inicio", "ensenar", "aparcar", "ganancias", "mas"]; // v479 (Lorena): «Frases» en el sitio de «Registro», que sigue en Inicio y en «Más»
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
@@ -54,7 +56,7 @@
     return GRUPOS;
   }
   const TARJ = {}; (typeof TARJETAS_COND !== "undefined" ? TARJETAS_COND : []).forEach(t => { TARJ[t[0]] = t; });
-  const nombre = (h) => (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
+  const nombre = (h) => (FUERA[h] && FUERA[h][1]) || (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
   // v286: cada herramienta con su propio dibujo (sin repetir iconos dentro de «Más»)
   const IC_PROPIO = { registro: "volante", descansos: "volante", hora: "reloj2", multas: "martillos", ejes: "balanza", restricciones: "prohibido", conversor: "cambio", sobresale: "medida" };
   const ic = (h) => IC_PROPIO[h] || (TARJ[h] && TARJ[h][1]) || (EXTRA[h] && EXTRA[h][1]) || IC_SIND[h] || "der";
@@ -70,7 +72,7 @@
   try { if (!localStorage.getItem("ccoo-mas-normativa")) { if (!abiertos.includes("normativa")) abiertos = abiertos.concat("normativa"); localStorage.setItem("ccoo-mas-normativa", "1"); } } catch (_) { /* sin almacenamiento: no pasa nada */ }
   const guardaAbiertos = () => { try { localStorage.setItem("ccoo-mas-grupos2", JSON.stringify(abiertos)); } catch (_) { /* sin almacenamiento: no pasa nada */ } };
   const en_es = () => { try { return !localStorage.getItem("ccoo-mi-idioma"); } catch (_) { return true; } };
-  const FRASE_FIJA = { avisos: "Lo importante que se publica para los conductores, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
+  const FRASE_FIJA = { "app-ccoo": "Avisos, convenio, actas y dudas de la sección sindical. Se abre aparte.", avisos: "Lo importante que se publica para los conductores, del más reciente al más antiguo.", buzon: "Haz una pregunta, una sugerencia o una queja sin dar tu nombre.", utilidades: "Todas las herramientas para el camino juntas: restricciones, clientes, ADR, peso por ejes, multas, ferry y tren, y más." };
   const frase = (h) => { if (FRASE_FIJA[h]) return FRASE_FIJA[h]; const t = (TARJ[h] && TARJ[h][3]) || ""; const m = t.match(/^[^.]{12,200}[.]/); if (m) return m[0]; if (t.length <= 200) return t; const c = t.slice(0, 200); return c.slice(0, Math.max(c.lastIndexOf(", "), c.lastIndexOf(" "))) + "…"; };
 
   // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los
@@ -78,7 +80,7 @@
   const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "normativa", "companeros", "micalendario", "rutasegura"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
-    const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || ""), q) : nombre(h).toLowerCase().includes(q));
+    const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || (FUERA[h] && frase(h)) || ""), q) : nombre(h).toLowerCase().includes(q));
     let hay = 0;
     // v410: «Mi calendario» y «Ruta segura» van siempre juntas, en una fila propia, para que no quede ningún hueco a su lado
     const PAR = ["micalendario", "rutasegura"]; let par = [];
@@ -87,7 +89,7 @@
       const open = DIRECTOS.includes(id) ? false : q ? true : abiertos.includes(id);
       return `<section class="ar-grupo z-${id}${open ? " abierto" : ""}" id="ar-g-${id}">
         <h2><button type="button" data-grupo="${id}"${DIRECTOS.includes(id) ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
-        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a href="#${esc(h)}">${icono(ic(h))}<span class="ar-fn"><b>${esc(nombre(h))}</b>${frase(h) && (en_es() || (window.RO_T && window.RO_T(frase(h)) != null)) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono("der", "p ar-ch")}</a>`).join("")}</div></section>`;
+        <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a ${FUERA[h] ? `href="${esc(urlSegura(FUERA[h][0]))}" target="_blank" rel="noopener" data-app-ext="${esc(h)}"><img class="icono ar-logo-fuera" src="${esc(FUERA[h][2])}" alt="" width="96" height="96" decoding="async">` : `href="#${esc(h)}">${icono(ic(h))}`}<span class="ar-fn"><b>${esc(nombre(h))}</b>${frase(h) && (en_es() || (window.RO_T && window.RO_T(frase(h)) != null)) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono(FUERA[h] ? "enlace" : "der", "p ar-ch")}</a>`).join("")}</div></section>`;
     });
     const ids = grupos().map(g => g[0]);
     const html = [];

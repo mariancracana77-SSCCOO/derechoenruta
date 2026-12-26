@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 494,
+   "fecha": "2026-12-26",
+   "titulo": "La app de CCOO Calsina Carré, a mano",
+   "cambios": [
+    {
+     "que": "En «Más» > «Mi convenio» hay un acceso a la app de CCOO Calsina Carré (avisos, convenio, actas y dudas). Se abre aparte",
+     "ver": "mas"
+    }
+   ]
+  },
+  {
    "v": 493,
    "fecha": "2026-12-26",
    "titulo": "El árabe ya no está",

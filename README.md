@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 494
+- **La app de CCOO Calsina Carré desde «Más» > «Mi convenio»** (lo pidió Lorena): primera fila, con su logo original; se abre aparte (https://mariancracana77-ssccoo.github.io/SSCCOO/). También en la guía en imágenes y en el vídeo «Encontrar otra herramienta», en los 10 idiomas.
+
 ## Versión 493
 - **Fuera el árabe** (lo pidió Lorena: «quita el árabe por completo»): ya no está en el selector de idioma, en «Traducir» de los avisos, en «Me he perdido» ni en «Mudar mis datos». Quien lo tuviera elegido ve la app en español; no se toca nada de lo guardado en su móvil.
 - Quedan 10 idiomas y todos con textos fijos, sin traductor automático: español, rumano, inglés, alemán, portugués, serbio, francés, italiano, catalán y polaco.
