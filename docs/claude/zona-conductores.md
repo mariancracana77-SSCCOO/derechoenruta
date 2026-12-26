@@ -131,6 +131,13 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 ## v504: números en las tarjetas de Inicio (Lorena, 26/12/2026)
 - `pintaCuentas` en `accion.js` (`#ar-n-muelles`, `#ar-n-mercadillo`): clientes de `ccoo-muelles` (solo lectura) y anuncios de la RPC `mercadillo_lista`, como mucho cada 5 minutos. Con 0 o sin saberlo, no sale número. Prueba: `inicio-cuentas.cjs`.
 
+## v507: foto del tique del tacógrafo (Lorena, 26/12/2026)
+- `tique.js`. Botones `[data-tq-abre]`: Inicio (`#ar-reg`) y `#rg-dia-tique` («Día a día»; lo pinta con el evento `rg-dia` de registro.js).
+- Lee con el Tesseract de `hoy.js` (`window.DRLector`). Formato: Reglamento 2016/799, anexo IC, apéndice 4: «símbolo hh:mm hhhmm» en UTC y los totales. `TiqueCuentas` (sin pantalla): `lee`, `encaja` (inicio + duración = inicio siguiente: arregla cifras y marca huecos), `tipos` (los símbolos no se leen: salen de los totales y de lo apuntado), `une` (mezcla con el Registro sin perder Carga/Descarga ni tocar otros días).
+- Guarda el Registro con `window.DRPonRegistro` (registro.js): un solo «Deshacer», también para Mis descansos.
+- Fotos: IndexedDB `ccoo-tiques`/`fotos`, clave AAAA-MM-DD, 4 por día y unos 150 KB cada una. Van en «Pasar mis datos» (`mudanza.js`).
+- Prueba: `tique.cjs` con `tique-inventado.jpg` (inventado). Pendiente: probar con un tique de verdad.
+
 ## v506: «Abrir en Google Maps» sin ruta (Lorena, 26/12/2026)
 - `mapsHref` (`aparcar.js`) abre solo el punto (`maps/search/?api=1&query=lat,lon`). La ruta la hace «Llevarme aquí» (`llevarHref`), igual que antes, también en iPhone (`maps/dir`). Prueba: `cerca.cjs`.
 

@@ -27,9 +27,10 @@
   // herramienta, queda igual. Nunca se sube la versión de ninguna base ni se borra ninguna (así no se vacía nada).
   const BASES = { "ccoo-ganancias-hojas": ["ccoo-ganancias-hojas", "hojas"], "ccoo-muelles-fotos": ["ccoo-muelles-fotos", "fotos"],
     "ccoo-misdocs-fotos": ["ccoo-misdocs-fotos", "fotos"], "ccoo-pruebas/notas": ["ccoo-pruebas", "notas"], "ccoo-pruebas/archivos": ["ccoo-pruebas", "archivos"],
-    "ccoo-registro-copia/kv": ["ccoo-registro-copia", "kv"], "ccoo-registro-copia/p": ["ccoo-registro-copia", "p"], "ccoo-ruta/p": ["ccoo-ruta", "p"] };
+    "ccoo-registro-copia/kv": ["ccoo-registro-copia", "kv"], "ccoo-registro-copia/p": ["ccoo-registro-copia", "p"], "ccoo-ruta/p": ["ccoo-ruta", "p"],
+    "ccoo-tiques": ["ccoo-tiques", "fotos"] }; // v507: fotos del tique del tacógrafo
   const ESQUEMA = { "ccoo-ganancias-hojas": { hojas: null }, "ccoo-muelles-fotos": { fotos: null }, "ccoo-misdocs-fotos": { fotos: null },
-    "ccoo-pruebas": { notas: "id", archivos: "id" }, "ccoo-registro-copia": { kv: null, p: "t" }, "ccoo-ruta": { p: "t" }, "ccoo-mudanza": { antes: null } };
+    "ccoo-pruebas": { notas: "id", archivos: "id" }, "ccoo-registro-copia": { kv: null, p: "t" }, "ccoo-ruta": { p: "t" }, "ccoo-tiques": { fotos: null }, "ccoo-mudanza": { antes: null } };
   const ES_VIEJA = location.hostname === VIEJA, ES_NUEVA = location.hostname === NUEVA || location.hostname === "www." + NUEVA;
 
   /* ---------- Textos (español + los 9 idiomas de Zona Conductores) ---------- */
@@ -179,7 +180,7 @@
     "ccoo-misdocs": { u: "u_docs", listas: ["docs"], cuenta: (d) => na(d?.docs) },
   };
   const U_IDB = { "ccoo-ganancias-hojas": "u_hojas", "ccoo-muelles-fotos": "u_fotos", "ccoo-misdocs-fotos": "u_docs", "ccoo-pruebas/notas": "u_pru",
-    "ccoo-pruebas/archivos": "u_pru", "ccoo-registro-copia/kv": "u_reg", "ccoo-registro-copia/p": "u_reg", "ccoo-ruta/p": "u_reg" };
+    "ccoo-pruebas/archivos": "u_pru", "ccoo-registro-copia/kv": "u_reg", "ccoo-registro-copia/p": "u_reg", "ccoo-ruta/p": "u_reg", "ccoo-tiques": "u_reg" };
   const cuenta = (k, s) => { const d = s == null ? null : js(s); return d && typeof d === "object" ? REALES[k].cuenta(d) : 0; };
   const aqui = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   // Juntar por entradas: de las listas, las del archivo que aquí no están (por id, o iguales si no tienen id); de los mapas

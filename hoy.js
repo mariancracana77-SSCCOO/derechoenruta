@@ -313,6 +313,7 @@
     });
     return worker;
   }
+  window.DRLector = lector; // v507: la foto del tique del tacógrafo (tique.js) usa el mismo lector
   // v469 (Lorena: «poder recortar y marcar las zonas donde está escrito cada cliente» y «uno cada vez, por turnos»): la hoja se abre a pantalla
   // completa; se arrastra (en «Uno a uno») un recuadro por cliente, solo se lee lo de dentro y después se repasa cliente a cliente viendo su trozo de foto.
   // doc.pags = [{c: canvas, items: null | [{t, x, y, h}]}] (items = texto que ya trae el PDF, en puntos del canvas: ese no hace falta leerlo).

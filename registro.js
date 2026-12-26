@@ -804,6 +804,15 @@
     cambia("Cambiar las horas", () => { st.log = L; }); sincroniza();
     return { n };
   };
+  // v507: tique.js deja el día como dice el tique del tacógrafo. Solo cambia entre a y b; lo demás tiene que venir igual. Con «Deshacer», como todo.
+  window.DRPonRegistro = (que, log, a, b) => {
+    const L = (log || []).filter(x => x && K[x.k] && isFinite(x.s)), now = Date.now(); if (!L.length || L.some((x, i) => x.s > now || (i && x.s <= L[i - 1].s))) return false;
+    // si la hora en que empezaste a trabajar cambia, Mis descansos la cambia también (y «Deshacer» devuelve las dos)
+    const W = (l) => l.find(x => x.s >= a && x.s < b && TRABAJO[x.k]), de = W(st.log), ha = W(L);
+    cambia(que, () => { st.log = L.map(x => ({ ...x })); }); sincroniza();
+    if (de && ha && de.s !== ha.s) { st.deshacer.horas = [{ de: de.s, a: ha.s }]; guarda(); dispatchEvent(new CustomEvent("dr-cambia-hora", { detail: { de: de.s, a: ha.s } })); }
+    dispatchEvent(new Event("dr-sincro")); return true;
+  };
   // Quita un «Descanso» apuntado: ese rato queda sin apuntar (no se alarga lo de antes)
   window.DRQuitaDescanso = (ini) => {
     const i = st.log.findIndex(x => x.k === "r" && Math.abs(x.s - ini) <= M); if (i < 0) return false;
@@ -908,6 +917,7 @@
     $("rg-dant").disabled = a <= primero; $("rg-dsig").disabled = a >= hoy; $("rg-dhoy").hidden = a === hoy;
     $("rg-dia").innerHTML = diaHTML(tramo(st.log, a, b, now), now);
     rutaDia(a, b);
+    dispatchEvent(new CustomEvent("rg-dia", { detail: { a, b } })); // v507: tique.js pinta las fotos del tique de ese día
   }
   // La ruta de ese día (la guarda ruta.js en el móvil). Se pinta cuando llega, si aún se mira el mismo día.
   // v264: distancia y velocidad (calculadas, o corregidas a mano guardando la calculada) y los lugares de cada cambio.

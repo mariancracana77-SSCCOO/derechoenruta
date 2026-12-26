@@ -649,6 +649,8 @@
     if (Object.prototype.hasOwnProperty.call(D.M, s)) return D.M[s];
     // v301: el diccionario de Descansos, Incentivos, Aparcar y Registro va en un segundo archivo (ro-mas.js → window.RO_MAS), también sin internet
     const M = D.MAS && D.MAS(); if (M && Object.prototype.hasOwnProperty.call(M, s)) return M[s];
+    // v507: la plantilla tal cual («{n} diferencias…»). Las que empiezan por un hueco no casaban abajo y salían un momento en español
+    const H = s.includes("{") && (window.IDIOMA_HUECOS || {})[cod || idioma()]; if (H && Object.prototype.hasOwnProperty.call(H, s)) return H[s];
     for (const [re, r] of D.PAT || []) if (re.test(s)) return s.replace(re, r);
     // v472: textos con huecos («Leer {a} clientes») de las herramientas que escriben el texto directamente (window.IDIOMA_HUECOS[cod])
     for (const [re, r] of huecosDe(cod || idioma())) { const m = re.exec(s); if (m) return (cod || idioma()) !== "ro" ? rellena(r, m) : deRo(rellena(r, m)); }

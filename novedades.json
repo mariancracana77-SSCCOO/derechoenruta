@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 507,
+   "fecha": "2026-12-26",
+   "titulo": "Foto del tique del tacógrafo",
+   "cambios": [
+    {
+     "que": "En Inicio, al lado de «Ver todo el registro», botón «Tique»: haces una foto al tique de 24 horas y la app te enseña lo que no coincide con tu registro. Si dices que sí, lo corrige, y puedes darle a «Deshacer»",
+     "ver": "inicio"
+    },
+    {
+     "que": "La foto del tique se queda guardada en su día, en «Día a día» del Registro, solo en el móvil",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
    "v": 506,
    "fecha": "2026-12-26",
    "titulo": "Google Maps abre solo el sitio",

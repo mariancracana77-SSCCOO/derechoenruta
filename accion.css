@@ -3840,3 +3840,43 @@ body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--f
 .apc-pleg-x { width: 100%; margin-top: 14px; }
 @media (max-width: 359px) { .apc-pleg > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 10px; justify-items: center; } .apc-pleg-p, .apc-pleg-t { grid-row: 1 / 3; } .apc-pleg-t { justify-self: stretch; } .apc-pleg-p { width: 38px; height: 38px; font-size: 1.4rem; } .apc-pleg-n { grid-area: 1 / 3; align-self: end; } .apc-pleg > summary .icono { grid-area: 2 / 3; align-self: start; } .apc-todos .apc-pleg-t h2 { font-size: min(1.25rem, 6.6vw); } }
 @media (prefers-reduced-motion: reduce) { .apc-pleg > summary .icono { transition: none; } }
+
+/* v507 (Lorena): foto del tique del tacógrafo (tique.js). El botón es el mismo claro de «Ver todo el registro» */
+.ar-reg .ar-reg-tq { border: 0; cursor: pointer; }
+.modal.tq { max-width: 560px; max-height: calc(100vh - 12px); max-height: calc(100dvh - max(12px, env(safe-area-inset-top))); overflow-y: auto; overscroll-behavior: contain; }
+.modal.tq { --tq-mal: #b3201c; } :root[data-theme="dark"] .modal.tq { --tq-mal: #ff9c94; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .modal.tq { --tq-mal: #ff9c94; } }
+.modal.tq h2:focus { outline: none; }
+.modal.tq h3 { font-size: 1.15rem; margin: 20px 0 4px; }
+.modal.tq .tq-pasos { margin: 10px 0 0; padding-left: 22px; } .modal.tq .tq-pasos li { margin: 4px 0; }
+.tq-fotos { display: grid; gap: 10px; margin: 18px 0 14px; } .tq-fotos .btn { justify-content: center; min-height: 52px; cursor: pointer; }
+.modal.tq .tq-nota { display: flex; align-items: center; gap: 8px; color: var(--suave); } .tq-nota .icono { flex: none; }
+.modal.tq .tq-sub { color: var(--suave); font-size: .95rem; }
+.tq-campo { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; font-weight: 700; margin: 12px 0; }
+.tq-campo input, .tq-ed select, .tq-ed input { min-height: 48px; padding: 8px 12px; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: 700 1.05rem/1.2 var(--fa); max-width: 100%; }
+.modal.tq .tq-aviso { padding: 12px 14px; border-radius: 12px; background: #fff1d6; color: #4a2f00; font-weight: 700; margin: 12px 0; }
+.tq-tot { width: 100%; border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.tq-tot th, .tq-tot td { padding: 9px 6px; border-bottom: 1px solid var(--linea); text-align: right; font-size: 1.05rem; }
+.tq-tot thead th { color: var(--suave); font-size: .92rem; font-weight: 700; vertical-align: bottom; }
+.tq-tot tbody th { text-align: left; font-weight: 700; } .tq-tot tbody th > span { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; } .tq-tot tbody th .icono { flex: none; color: var(--tq); }
+.tq-tot .tq-no td { font-weight: 800; } .tq-tot .tq-no td:last-child { color: var(--tq-mal); }
+.tq-c { --tq: var(--act-c); --tq-tx: #fff; } .tq-o { --tq: #b36b00; --tq-tx: #fff; } .tq-d { --tq: var(--act-d); --tq-tx: #fff; } .tq-r { --tq: var(--act-r); --tq-tx: #fff; } .tq-x { --tq: #6b7280; --tq-tx: #fff; }
+:root[data-theme="dark"] .tq-tot .tq-c { --tq: #7db7f7; } :root[data-theme="dark"] .tq-tot .tq-o { --tq: #f5a524; } :root[data-theme="dark"] .tq-tot .tq-d { --tq: #bd98ea; } :root[data-theme="dark"] .tq-tot .tq-r { --tq: #6fd39a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tq-tot .tq-c { --tq: #7db7f7; } :root:not([data-theme="light"]) .tq-tot .tq-o { --tq: #f5a524; } :root:not([data-theme="light"]) .tq-tot .tq-d { --tq: #bd98ea; } :root:not([data-theme="light"]) .tq-tot .tq-r { --tq: #6fd39a; } }
+.modal.tq .tq-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.modal.tq .tq-f { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px; border-radius: 14px; background: var(--fondo); }
+.tq-ic { flex: none; width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: var(--tq); color: var(--tq-tx); }
+.tq-tx { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; line-height: 1.25; overflow-wrap: anywhere; } .tq-h { font-variant-numeric: tabular-nums; }
+.tq-tx small { font-size: .92rem; font-weight: 700; color: var(--tq-mal); }
+.modal.tq .tq-f.tq-dif { box-shadow: inset 0 0 0 2px var(--tq-mal); }
+.tq-cam { flex: none; width: 48px; height: 48px; border: 0; border-radius: 12px; background: var(--tarjeta); color: var(--tinta); display: grid; place-items: center; cursor: pointer; }
+.modal.tq .tq-ed { display: grid; gap: 10px; padding: 14px; box-shadow: inset 0 0 0 2px var(--tq); } .tq-ed label { display: grid; gap: 4px; font-weight: 700; } .modal.tq .tq-ed .msg:empty, .modal.tq #tq-msg:empty { display: none; }
+.tq-edb, .tq-fin { display: grid; gap: 10px; } .tq-fin { margin-top: 18px; } .tq-edb .btn, .tq-fin .btn { justify-content: center; min-height: 50px; }
+.tq-carga { height: 10px; border-radius: 99px; margin: 18px 0; background: linear-gradient(90deg, var(--linea) 30%, #0b63c4 50%, var(--linea) 70%) 0 0 / 300% 100%; animation: tq-va 1.6s linear infinite; }
+@keyframes tq-va { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .tq-carga { animation-duration: 6s; } }
+.tq-cam:focus-visible, .tq-ver:focus-visible, .tq-fotos label:focus-visible { outline: 3px solid #ffc266; outline-offset: 2px; }
+.tq-dia { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; } .tq-dia li { display: grid; gap: 4px; justify-items: center; max-width: 160px; }
+.tq-ver { padding: 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; } .tq-ver img { display: block; height: 150px; width: 110px; object-fit: cover; object-position: top; }
+.tq-tot td { white-space: nowrap; } #rg-dia-tique > .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+@media (max-width: 359px) { .tq-tot th, .tq-tot td { padding-inline: 4px; } .modal.tq .tq-tot tbody th { font-size: .95rem; } .tq-tot tbody th > span { gap: 5px; overflow-wrap: normal; } .tq-tot thead th { font-size: .85rem; } }

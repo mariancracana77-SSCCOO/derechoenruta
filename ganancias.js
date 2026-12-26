@@ -587,6 +587,7 @@
     if (!desdeAtras && history.state && history.state.ganVisor) history.back();
     if (v.antes && v.antes.focus) try { v.antes.focus(); } catch (_) {}
   }
+  window.VisorFoto = abreVisor; // v507: también para el tique del tacógrafo (tique.js)
   function abreVisor(urls, inicio, modo, acciones) {
     cierraVisor(true);
     const caja = document.createElement("div");
@@ -618,7 +619,7 @@
     const pagina = (i) => {
       v.i = (i + urls.length) % urls.length; v.z = 1; v.x = 0; v.y = 0; v.giro = 0;
       if (img) { img.src = urls[v.i]; img.alt = T("Página {n} de la hoja", { n: v.i + 1 }); aplica(); }
-      tit.textContent = modo === "pdf" ? T("Así queda la hoja en PDF") : (urls.length > 1 ? T("Página {n} de {t}", { n: v.i + 1, t: urls.length }) : T("Foto de la hoja"));
+      tit.textContent = modo === "pdf" ? T("Así queda la hoja en PDF") : (urls.length > 1 ? T("Página {n} de {t}", { n: v.i + 1, t: urls.length }) : (acciones && acciones.titulo) || T("Foto de la hoja"));
     };
     pagina(v.i);
     caja.addEventListener("click", (e) => {

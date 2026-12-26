@@ -76,6 +76,9 @@
     // v485: el Mercadillo y las visitas de tus anuncios (v480)
     { t: "Mercadillo de compañeros", p: "En «Inicio» o en «Más» > «Entre compañeros» vendes, regalas, cambias o buscas algo. Toca «Poner un anuncio»; quien lo quiera toca «Contactar por WhatsApp». Tu número no sale escrito en el anuncio. En los tuyos, «Cómo va tu anuncio» dice cuántas veces lo han abierto y cuántas han pulsado para hablar contigo: hoy, esta semana y en total. Los compañeros no ven esos números, y no se sabe quién ha sido. Los anuncios se quitan solos a los 30 días.",
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("carro")}</span><b>${E("Cómo va tu anuncio")}</b></div>`, "apps") },
+    // v507: foto del tique del tacógrafo
+    { t: "Foto del tique del tacógrafo", p: "En «Inicio», el botón «Tique» lee la foto del tique de 24 horas del tacógrafo, te enseña lo que no coincide con tu registro y, si dices que sí, corrige ese día. La foto se queda guardada en su día, solo en tu móvil.",
+      fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("camara")}</span><b>${E("Tique")}</b></div>`, "inicio") },
     // v505: los días de vacaciones
     { t: "Tus días de vacaciones", p: "En «Inicio», la tarjeta «Mi calendario» dice cuántos días de vacaciones llevas este año y cuántos te faltan. Dentro, en «Mis vacaciones», pones los días que te tocan según tu convenio y apuntas los que coges.",
       fig: () => tel(`<div class="gd-idi"><span class="gd-ic">${icono("calendario")}</span><b>${E("Mis vacaciones")}</b></div>`, "apps") },
