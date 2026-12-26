@@ -663,8 +663,19 @@
   setInterval(() => { const t = $("ar-reg-tm"); if (t && !document.hidden && t.dataset.s && document.body.dataset.vista === "inicio") t.textContent = crono(Date.now() - (+t.dataset.s)); }, 1000);
   // v286: Mis descansos lleva arriba la misma escena que Inicio (camión en carretera con jornada, aparcado en la gasolinera sin ella)
   function pintaDescEscena() { const el = $("ar-desc-escena"); if (el) el.innerHTML = ""; return; /* v397 (el padre/Lorena: quitar la animación del camión en Mis descansos; se oculta, el código sigue: git revert para volver) */ if (el) el.innerHTML = `<span class="ar-ruta">${escena(estadoAhora(), "descansos")}</span>`; }
+  // v504 (Lorena): en las tarjetas de Inicio, cuántos anuncios hay en el Mercadillo y cuántos clientes en tu cuaderno, con el número de los grupos de «Más».
+  // Clientes: solo se cuenta lo guardado en el móvil (ccoo-muelles, sin tocarlo). Anuncios: la lista pública, como mucho cada 5 minutos; sin internet, el último número de esta visita.
+  let ANUNCIOS = null, anunciosT = 0;
+  const ponCuenta = (id, n) => { const b = $("ar-n-" + id); if (!b) return; b.hidden = !(n > 0); b.textContent = n > 0 ? n : ""; };
+  function pintaCuentas() {
+    let n = 0; try { const d = JSON.parse(localStorage.getItem("ccoo-muelles") || "null"); n = d && Array.isArray(d.fichas) ? d.fichas.length : 0; } catch (_) { /* sin cuaderno */ }
+    ponCuenta("muelles", n); ponCuenta("mercadillo", ANUNCIOS);
+    if (Date.now() - anunciosT < 300000 || document.hidden || !$("v-inicio").classList.contains("activa") || typeof sb === "undefined" || !sb) return;
+    anunciosT = Date.now();
+    sb.rpc("mercadillo_lista").then(({ data, error }) => { if (error || !Array.isArray(data)) { anunciosT = 0; return; } ANUNCIOS = data.length; ponCuenta("mercadillo", ANUNCIOS); }, () => { anunciosT = 0; });
+  }
   function pintaInicio() {
-    pintaDescEscena();
+    pintaDescEscena(); pintaCuentas();
     try {
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);

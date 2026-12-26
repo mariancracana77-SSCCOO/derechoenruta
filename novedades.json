@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 504,
+   "fecha": "2026-12-26",
+   "titulo": "Cuántos anuncios y clientes hay, en Inicio",
+   "cambios": [
+    {
+     "que": "En Inicio, la tarjeta del Mercadillo dice cuántos anuncios hay y la de Clientes, cuántos tienes apuntados",
+     "ver": "inicio"
+    },
+    {
+     "que": "Se quitan el despertador y el temporizador",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": 503,
    "fecha": "2026-12-26",
    "titulo": "De dónde se entra en la app, en el mapa",
