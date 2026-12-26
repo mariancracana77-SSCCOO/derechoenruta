@@ -253,7 +253,7 @@ window.DE_MAS = {
   "Pueblos con el mismo nombre": "Orte mit demselben Namen",
   "Si hay varios sitios que se llaman igual, pon el código postal o elige el bueno de la lista que te sale.": "Wenn mehrere Orte gleich heißen, gib die Postleitzahl ein oder wähle den richtigen aus der Liste, die erscheint.",
   "Prohibiciones de circular": "Fahrverbote",
-  "Si el día del viaje hay prohibición para camiones en algún país por donde pasas (fines de semana, festivos…), te aviso con la hora. Cambia «Salgo a las» para ver si te pilla.": "Wenn am Tag der Fahrt in einem Land auf deiner Strecke ein Fahrverbot für Lkw gilt (Wochenenden, Feiertage …), warne ich dich mit der Uhrzeit. Ändere «Ich fahre um … ab», um zu sehen, ob es dich trifft.",
+  "Si el día del viaje hay prohibición para camiones en algún país por donde pasas (fines de semana, festivos…), te aviso con la hora. Cambia «Salgo a las» para ver si te pilla.": "Wenn am Tag der Fahrt in einem Land auf deiner Strecke ein Fahrverbot für Lkw gilt (Wochenenden, Feiertage …), warne ich dich mit der Uhrzeit. Ändere «Abfahrt um», um zu sehen, ob es dich trifft.",
   "Dónde te toca parar": "Wo du anhalten musst",
   "Con la ruta hecha te digo en qué kilómetro y a qué hora te toca la pausa de 45 minutos (cada 4 h 30 de conducción) y el descanso diario, con los aparcamientos que tienes justo antes. Si ya has conducido hoy, ponlo en «¿Ya has conducido hoy?».": "Wenn die Route fertig ist, sage ich dir, bei welchem Kilometer und um wie viel Uhr du die Pause von 45 Minuten machen musst (alle 4 h 30 Lenken) und die tägliche Ruhezeit, mit den Parkplätzen kurz davor. Wenn du heute schon gefahren bist, gib es bei «Bist du heute schon gefahren?» ein.",
   "Los aparcamientos de la ruta": "Die Parkplätze auf der Route",

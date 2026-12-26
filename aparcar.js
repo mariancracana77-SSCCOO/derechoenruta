@@ -883,9 +883,9 @@
       </details>
       <p class="apc-llegada">${esc(T("Llegas a {x}", { x: RUTA.hasta.nombre }))} <b>${esc(diaHora(fin))}</b>${PARADAS.length ? " " + esc(T("con {x}", { x: [nP ? (nP === 1 ? T("1 pausa") : T("{n} pausas", { n: nP })) : "", nD ? (nD === 1 ? T("1 descanso diario") : T("{n} descansos diarios", { n: nD })) : ""].filter(Boolean).reduce((a, b) => T("{a} y {b}", { a, b })) })) : esc(T(", sin parar"))}.</p>
       ${PARADAS.length ? `<ol class="apc-paradas-lista">${PARADAS.map(q => { const ll = new Date(t0 + (q.min + q.antes) * 60000), c = candidatos(q);
-        return `<li class="apc-parada ${q.tipo}"><div class="apc-parada-cab"><b>${q.tipo === "pausa" ? "Pausa de 45 min" : `Descanso diario (${q.dura / 60} h)`}</b><span>km ${Math.round(q.km)} · ${esc(diaHora(ll))}</span></div>
-          ${c.length ? `<p class="apc-nota">Aparcamientos en los 40 km de antes:</p><ul class="apc-lista">${c.map(x => tarjeta(x, x.kmRuta, llegaA(t0, x.minRuta))).join("")}</ul>`
-            : `<p class="apc-nota">No hay aparcamientos apuntados en los 40 km de antes: busca sitio un poco antes.</p>`}</li>`; }).join("")}</ol>`
+        return `<li class="apc-parada ${q.tipo}"><div class="apc-parada-cab"><b>${esc(q.tipo === "pausa" ? T("Pausa de 45 min") : T("Descanso diario ({a} h)", { a: q.dura / 60 }))}</b><span>km ${Math.round(q.km)} · ${esc(diaHora(ll))}</span></div>
+          ${c.length ? `<p class="apc-nota">${esc(T("Aparcamientos en los 40 km de antes:"))}</p><ul class="apc-lista">${c.map(x => tarjeta(x, x.kmRuta, llegaA(t0, x.minRuta))).join("")}</ul>`
+            : `<p class="apc-nota">${esc(T("No hay aparcamientos apuntados en los 40 km de antes: busca sitio un poco antes."))}</p>`}</li>`; }).join("")}</ol>`
         : `<p class="apc-nota">Con lo que llevas conducido, haces esta ruta sin tener que parar.</p>`}`;
     caja.querySelectorAll("[data-hm]").forEach(i => i.onchange = () => {
       const k = i.dataset.hm, h = caja.querySelector(`[data-hm="${k}"][data-p=h]`).value, m = caja.querySelector(`[data-hm="${k}"][data-p=m]`).value;
@@ -1179,16 +1179,16 @@
     f.onsubmit = async (e) => {
       e.preventDefault();
       const tipo = f.tipo.value, pl = parseInt(f.plazas.value, 10), nota = f.nota.value.trim(), err = (t) => { msg.textContent = t; msg.classList.add("err"); };
-      if (tipo === "plazas" && !(pl >= 0 && pl <= 500)) return err("Pon cuántas plazas para camiones tiene (de 0 a 500).");
-      if (f.plazas.value.trim() && !(pl >= 0 && pl <= 500)) return err("Las plazas tienen que ser un número entre 0 y 500.");
-      if (tipo === "otro" && nota.length < 5) return err("Explica en la nota qué está mal.");
+      if (tipo === "plazas" && !(pl >= 0 && pl <= 500)) return err(T("Pon cuántas plazas para camiones tiene (de 0 a 500)."));
+      if (f.plazas.value.trim() && !(pl >= 0 && pl <= 500)) return err(T("Las plazas tienen que ser un número entre 0 y 500."));
+      if (tipo === "otro" && nota.length < 5) return err(T("Explica en la nota qué está mal."));
       const b = f.querySelector("[type=submit]"); b.disabled = true; msg.classList.remove("err"); msg.textContent = "Enviando…";
       try {
         const { data, error } = await sb.rpc("corregir_aparcamiento", { p_osm: x.osm, p_nombre: nombre(x), p_lat: x.lat, p_lon: x.lon, p_tipo: tipo, p_plazas: pl >= 0 && pl <= 500 ? pl : null, p_nota: nota });
         if (error) throw new Error(error.message);
-        f.innerHTML = `<h2>Gracias</h2><p>${data === "ya" ? "Otro compañero ya había avisado de lo mismo. La sección lo revisará." : "Enviado a la sección. Cuando lo revisen, se corregirá para todos."}</p><div class="botones"><button type="button" class="btn" data-no>Cerrar</button></div>`;
+        f.innerHTML = `<h2>Gracias</h2><p>${esc(data === "ya" ? T("Otro compañero ya había avisado de lo mismo. La sección lo revisará.") : T("Enviado a la sección. Cuando lo revisen, se corregirá para todos."))}</p><div class="botones"><button type="button" class="btn" data-no>Cerrar</button></div>`;
         f.querySelector("[data-no]").onclick = cierra; f.querySelector("[data-no]").focus();
-      } catch (er) { b.disabled = false; err(/Failed to fetch|NetworkError|Load failed/i.test(er.message) ? "No hay conexión. Prueba cuando tengas internet." : er.message); }
+      } catch (er) { b.disabled = false; err(errRed(er)); }
     };
   }
 
@@ -1216,7 +1216,7 @@
       p_aseos: op.aseos ?? null, p_duchas: op.duchas ?? null, p_vigilado: op.vigilado ?? null, p_comida: op.comida ?? null });
     if (error) throw new Error(error.message);
   }
-  const errRed = (e) => /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? "No hay conexión. Prueba cuando tengas internet." : e.message;
+  const errRed = (e) => /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? T("No hay conexión. Prueba cuando tengas internet.") : T(e.message); // el servidor contesta en español: si la frase está en el idioma, sale traducida
   async function confirmaApc(b) {
     const x = VISTOS.get(b.dataset.confirma); if (!x) return;
     b.disabled = true; const antes = b.innerHTML; b.textContent = "Enviando…";
@@ -1253,12 +1253,12 @@
       e.preventDefault();
       const op = { confirma: !!f.confirma?.checked }, quita = [];
       const plT = f.plazas.value.trim(), pl = parseInt(plT, 10);
-      if (plT && !(String(pl) === plT && pl >= 0 && pl <= 500)) { msg.textContent = "Las plazas tienen que ser un número entre 0 y 500."; msg.classList.add("err"); f.plazas.focus(); return; }
+      if (plT && !(String(pl) === plT && pl >= 0 && pl <= 500)) { msg.textContent = T("Las plazas tienen que ser un número entre 0 y 500."); msg.classList.add("err"); f.plazas.focus(); return; }
       const quitaPl = miasPl != null && (plT === "" || pl !== miasPl); if (plT && pl !== miasPl) op.plazas = pl;
       for (const [k] of SERVICIOS) { const r = f.querySelector(`[name=${k}]:checked`)?.value; if (r === "si") op[k] = true; else if (r === "no") op[k] = false; }
       // Solo se manda lo que ha cambiado respecto a lo que ya dijo este móvil; si cambia o pasa a «No lo sé», se quita lo de antes
       for (const [k] of SERVICIOS) { if (op[k] != null && mio[k] === op[k]) delete op[k]; else if (typeof mio[k] === "boolean") quita.push(k); }
-      if (!op.confirma && !quita.length && !quitaPl && op.plazas == null && !SERVICIOS.some(([k]) => op[k] != null)) { msg.textContent = "Marca «Sí» o «No» en algo, o pon las plazas, antes de enviar."; msg.classList.add("err"); return; }
+      if (!op.confirma && !quita.length && !quitaPl && op.plazas == null && !SERVICIOS.some(([k]) => op[k] != null)) { msg.textContent = T("Marca «Sí» o «No» en algo, o pon las plazas, antes de enviar."); msg.classList.add("err"); return; }
       const b = f.querySelector("[type=submit]"); b.disabled = true; msg.classList.remove("err"); msg.textContent = "Enviando…";
       try {
         for (const k of quita) { await quitarOpinion(x, k, mio[k]); delete OPINO[x.osm].s[k]; }
@@ -1337,16 +1337,16 @@
   }
   async function guardaAnadir(id) {
     const f = document.querySelector(`.apc-nuevo[data-mapa="${id}"]`); if (!f) return;
-    if (!f.dataset.lat) { msgAnadir(id, "Primero toca en el mapa el sitio del aparcamiento (o usa tu posición).", true); return; }
+    if (!f.dataset.lat) { msgAnadir(id, T("Primero toca en el mapa el sitio del aparcamiento (o usa tu posición)."), true); return; }
     const v = (n) => f.querySelector(`[name=${n}]`), nom = v("nombre").value.trim(), nota = v("nota").value.trim(), pl = parseInt(v("plazas").value, 10);
-    if (nom.length < 3) { msgAnadir(id, "Escribe un nombre para el aparcamiento (mínimo 3 letras).", true); v("nombre").focus(); return; }
-    if (v("plazas").value.trim() && !(pl >= 1 && pl <= 500)) { msgAnadir(id, "Las plazas tienen que ser un número entre 1 y 500.", true); v("plazas").focus(); return; }
+    if (nom.length < 3) { msgAnadir(id, T("Escribe un nombre para el aparcamiento (mínimo 3 letras)."), true); v("nombre").focus(); return; }
+    if (v("plazas").value.trim() && !(pl >= 1 && pl <= 500)) { msgAnadir(id, T("Las plazas tienen que ser un número entre 1 y 500."), true); v("plazas").focus(); return; }
     const x = { id: "mio:" + Date.now().toString(36), lat: +f.dataset.lat, lon: +f.dataset.lon, nombre: nom, nota, plazas: pl > 0 ? pl : null, vigilado: v("vigilado").checked, duchas: v("duchas").checked, aseos: v("aseos").checked, propuesto: "", t: Date.now() };
-    let aviso = "Guardado en tu móvil.";
+    let aviso = T("Guardado en tu móvil.");
     if (v("proponer").checked) {
-      f.querySelector("[type=submit]").disabled = true; msgAnadir(id, "Enviando a la sección…");
-      try { x.propuesto = await proponer(x); aviso = x.propuesto === "ya" ? "Guardado. Otro compañero ya había propuesto este sitio." : "Guardado. Ya sale en el mapa de todos."; }
-      catch (e) { f.querySelector("[type=submit]").disabled = false; msgAnadir(id, e.message, true); if (!/conexión/.test(e.message)) return; aviso = e.message; }
+      f.querySelector("[type=submit]").disabled = true; msgAnadir(id, T("Enviando a la sección…"));
+      try { x.propuesto = await proponer(x); aviso = x.propuesto === "ya" ? T("Guardado. Otro compañero ya había propuesto este sitio.") : T("Guardado. Ya sale en el mapa de todos."); }
+      catch (e) { f.querySelector("[type=submit]").disabled = false; msgAnadir(id, T(e.message), true); if (!/conexión/.test(e.message)) return; aviso = T(e.message); }
     }
     MOVIL_MIOS.al(); MIOS.push(x); guardaMios();
     terminaAnadir(id);
@@ -1419,10 +1419,10 @@
         .map(m => ({ id: /^mio:[a-z0-9]+$/.test(m.id) ? m.id : "mio:" + Math.random().toString(36).slice(2, 10), lat: +m.lat, lon: +m.lon, nombre: txt(m.nombre, 80), nota: txt(m.nota, 300), plazas: +m.plazas > 0 && +m.plazas <= 500 ? Math.round(+m.plazas) : null,
           vigilado: !!m.vigilado, duchas: !!m.duchas, aseos: !!m.aseos, propuesto: ["ok", "ya"].includes(m.propuesto) ? m.propuesto : "", t: +m.t || Date.now() }))
         .filter(m => !MIOS.some(z => z.id === m.id || cercaDe(z, m)));
-      if (!nuevos.length) { avisoMios("Esa copia no tiene aparcamientos nuevos: ya los tienes todos."); return; }
-      if (!confirm(`La copia tiene ${nuevos.length === 1 ? "1 aparcamiento que no tienes" : nuevos.length + " aparcamientos que no tienes"}. Se añaden a los de este móvil. ¿Seguir?`)) return;
-      MIOS.push(...nuevos); guardaMios(); await refrescaMios(); avisoMios(nuevos.length === 1 ? "Recuperado 1 aparcamiento." : `Recuperados ${nuevos.length} aparcamientos.`);
-    } catch (_) { const p = $("apc-mios-msg"); if (p) { p.textContent = "Ese archivo no es una copia de «Mis aparcamientos»."; p.classList.add("err"); } }
+      if (!nuevos.length) { avisoMios(T("Esa copia no tiene aparcamientos nuevos: ya los tienes todos.")); return; }
+      if (!confirm(nuevos.length === 1 ? T("La copia tiene 1 aparcamiento que no tienes. Se añaden a los de este móvil. ¿Seguir?") : T("La copia tiene {n} aparcamientos que no tienes. Se añaden a los de este móvil. ¿Seguir?", { n: nuevos.length }))) return;
+      MIOS.push(...nuevos); guardaMios(); await refrescaMios(); avisoMios(nuevos.length === 1 ? T("Recuperado 1 aparcamiento.") : T("Recuperados {n} aparcamientos.", { n: nuevos.length }));
+    } catch (_) { const p = $("apc-mios-msg"); if (p) { p.textContent = T("Ese archivo no es una copia de «Mis aparcamientos»."); p.classList.add("err"); } }
   }
 
   // Botones de «Mis aparcamientos» (en la lista, en las tarjetas y en las ventanitas del mapa)
@@ -1439,7 +1439,7 @@
     }
     if (b.dataset.mioBorra) {
       const todos = m.propuesto === "ok" && m.co;
-      if (!confirm(`¿Borrar «${m.nombre}»?` + (todos ? " Se quita de tu móvil y del mapa de todos." : m.propuesto === "ok" ? " Se quita de tu móvil. Lo enviaste antes de que se pudiera quitar desde aquí: para quitarlo del mapa de todos, avisa a la sección." : ""))) return;
+      if (!confirm(T("¿Borrar «{x}»?", { x: m.nombre }) + (todos ? " " + T("Se quita de tu móvil y del mapa de todos.") : m.propuesto === "ok" ? " " + T("Se quita de tu móvil. Lo enviaste antes de que se pudiera quitar desde aquí: para quitarlo del mapa de todos, avisa a la sección.") : ""))) return;
       if (todos) {
         b.disabled = true;
         try { const { error } = await sb.rpc("quitar_mi_aparcamiento", { p_id: m.co.id, p_llave: m.co.llave }); if (error) throw new Error(error.message); COMPAS = null; }
@@ -1448,7 +1448,7 @@
       MOVIL_MIOS.al(); MIOS = MIOS.filter(z => z.id !== idm); guardaMios(); await refrescaMios(); avisoMios(todos ? "Borrado de tu móvil y del mapa de todos." : "Borrado de tu móvil."); return;
     }
     b.disabled = true;
-    try { m.propuesto = await proponer(m); guardaMios(); await refrescaMios(); avisoMios(m.propuesto === "ya" ? "Otro compañero ya había propuesto este sitio." : "Enviado. Ya sale en el mapa de todos."); }
+    try { m.propuesto = await proponer(m); guardaMios(); await refrescaMios(); avisoMios(m.propuesto === "ya" ? T("Otro compañero ya había propuesto este sitio.") : T("Enviado. Ya sale en el mapa de todos.")); }
     catch (er) { b.disabled = false; const p = $("apc-mios-msg"); if (p) { p.textContent = er.message; p.classList.add("err"); } estado(er.message, true); }
   }
 
@@ -1484,9 +1484,11 @@
 
   // ---------- Viaje en marcha ----------
   async function pideCandado() { try { if ("wakeLock" in navigator) CANDADO = await navigator.wakeLock.request("screen"); } catch (_) { CANDADO = null; } }
+  // La voz va en el idioma de la app; si de ese idioma no hay texto (todo sale en español), voz española
+  const vozIdioma = () => { const i = miIdioma(); return i && T("Te avisaré en voz alta del próximo aparcamiento abierto.") !== "Te avisaré en voz alta del próximo aparcamiento abierto." ? (window.LOC_MANO?.(i) || i) : "es-ES"; };
   function habla(t) {
     if (!AJ.voz || !("speechSynthesis" in window)) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; u.rate = 0.95; speechSynthesis.speak(u); } catch (_) {}
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = vozIdioma(); u.rate = 0.95; speechSynthesis.speak(u); } catch (_) {}
   }
   function empiezaViaje(sinDestino = false) {
     if (!("geolocation" in navigator)) { estado("Este móvil no deja saber dónde estás.", true); return; }
@@ -1525,7 +1527,7 @@
       // Cortes graves por delante (los 3 primeros) y aviso en voz del siguiente
       const delante = (CORTES || []).filter(x => GRAVE.includes(x.tipo) && x.kmRuta > yaKm - 0.3);
       $("apc-cortes-viaje").innerHTML = delante.length ? `<ul class="apc-lista apc-cortes">${delante.slice(0, 3).map(x => corteHTML(x, x.kmRuta - yaKm)).join("")}</ul>` : "";
-      if (delante[0] && delante[0].id !== VIAJE.ultCorte) { VIAJE.ultCorte = delante[0].id; habla(`Atención: ${TIPO_CORTE[delante[0].tipo]}${delante[0].via ? " en la " + delante[0].via : ""}, a ${Math.round(delante[0].kmRuta - yaKm)} kilómetros.`); }
+      if (delante[0] && delante[0].id !== VIAJE.ultCorte) { VIAJE.ultCorte = delante[0].id; const v = { a: T(TIPO_CORTE[delante[0].tipo] || "Aviso"), v: delante[0].via, k: Math.round(delante[0].kmRuta - yaKm) }; habla(v.v ? T("Atención: {a} en la {v}, a {k} kilómetros.", v) : T("Atención: {a}, a {k} kilómetros.", v)); }
       $("apc-viaje-info").textContent = mejor > 3 ? "Te has salido de la ruta calculada: los kilómetros pueden no cuadrar." : T("Quedan {k} km hasta {x}.", { k: Math.round(pts[pts.length - 1][2] - yaKm), x: RUTA.hasta.nombre });
     } else {
       // Sin destino: los que hay delante en la dirección en la que vas (rumbo del GPS o de los dos últimos puntos)
@@ -1560,7 +1562,7 @@
     const primero = vale[0];
     if (primero && primero.x.osm !== ULT_VOZ) {
       ULT_VOZ = primero.x.osm;
-      habla(`Próximo aparcamiento abierto: ${nombre(primero.x)}, a ${Math.round(primero.falta)} kilómetros.${primero.x.plazas ? ` ${primero.x.plazas} plazas para camiones.` : ""}`);
+      habla(T("Próximo aparcamiento abierto: {x}, a {k} kilómetros.", { x: nombre(primero.x), k: Math.round(primero.falta) }) + (primero.x.plazas ? " " + T("{n} plazas para camiones.", { n: primero.x.plazas }) : ""));
     }
   }
 
@@ -1570,17 +1572,18 @@
   const YA = {}; // lo que ya ha avisado este móvil (para no repetir por error)
   async function avisar(osm, tipo) {
     const x = buscaEn(osm); if (!x) return;
-    const que = { cerrado: "está cerrado", lleno: "está lleno", abierto: "está abierto" }[tipo];
-    if (YA[osm + tipo] && Date.now() - YA[osm + tipo] < 30 * 60000) { estado("Ya lo has avisado hace poco. Gracias."); return; }
-    if (!confirm(`¿Avisar a los compañeros de que «${nombre(x)}» ${que}?`)) return;
+    const n = { x: nombre(x), h: VALE_H[tipo] };
+    const pregunta = { cerrado: T("¿Avisar a los compañeros de que «{x}» está cerrado?", n), lleno: T("¿Avisar a los compañeros de que «{x}» está lleno?", n), abierto: T("¿Avisar a los compañeros de que «{x}» está abierto?", n) }[tipo];
+    if (YA[osm + tipo] && Date.now() - YA[osm + tipo] < 30 * 60000) { estado(T("Ya lo has avisado hace poco. Gracias.")); return; }
+    if (!confirm(pregunta)) return;
     try {
       const { data, error } = await sb.rpc("avisar_aparcamiento", { p_osm: osm, p_tipo: tipo });
       if (error || !["ok", "ya avisado"].includes(data)) throw error || new Error(String(data));
       YA[osm + tipo] = Date.now();
       AVISOS[osm] = { tipo, t: Date.now() };
-      estado(`Gracias: tus compañeros verán que ${que} durante ${VALE_H[tipo]} horas.`);
+      estado({ cerrado: T("Gracias: tus compañeros verán que está cerrado durante {h} horas.", n), lleno: T("Gracias: tus compañeros verán que está lleno durante {h} horas.", n), abierto: T("Gracias: tus compañeros verán que está abierto durante {h} horas.", n) }[tipo]);
       repinta();
-    } catch (_) { estado("No se ha podido enviar el aviso. Comprueba que tienes internet.", true); }
+    } catch (_) { estado(T("No se ha podido enviar el aviso. Comprueba que tienes internet."), true); }
   }
 
   // v95: guía rápida con un botón «Ir» en cada paso (si aún no hay ruta, lleva al formulario)
@@ -1654,7 +1657,7 @@
     $("apc-ultima").onclick = abreUltima;
     pintaUltima();
     $("apc-terminar").onclick = terminaViaje;
-    $("apc-voz").onchange = () => { AJ.voz = $("apc-voz").checked; guarda(); if (AJ.voz) habla("Te avisaré en voz alta del próximo aparcamiento abierto."); };
+    $("apc-voz").onchange = () => { AJ.voz = $("apc-voz").checked; guarda(); if (AJ.voz) habla(T("Te avisaré en voz alta del próximo aparcamiento abierto.")); };
     $("apc-cerrados").onchange = () => { AJ.cerrados = $("apc-cerrados").checked; guarda(); if (VIAJE) { VIAJE.firma = ""; repinta(); } };
     // Al volver a la app con el viaje en marcha, la pantalla vuelve a quedarse encendida
     document.addEventListener("visibilitychange", () => { if (VIAJE && document.visibilityState === "visible") pideCandado(); });

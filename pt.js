@@ -582,7 +582,7 @@
   "Aquí está todo lo demás, en grupos y con una línea que explica cada herramienta: registro, documentos, multas, gálibos, calculadoras… Usa el buscador si no la ves. Abajo, los enlaces al Comité y al sindicato.": "Aqui está tudo o resto, em grupos e com uma linha a explicar cada ferramenta: registo, documentos, multas, alturas máximas e larguras, calculadoras… Usa a pesquisa se não a encontrares. Em baixo, as ligações ao Comité e ao sindicato.",
   "Buscar": "Procurar",
   "Cámbialo al rumano (o a otro idioma)": "Muda para romeno (ou para outro idioma)",
-  "Arriba a la izquierda, el botón «Idioma» (el de la bola del mundo, siempre a la vista): elige Română u otro idioma y cambia toda la app.": "Em cima à esquerda, o botão «Idioma» (o do globo, sempre à vista): escolhe Română ou outro idioma e muda toda a app.",
+  "Arriba a la izquierda, el botón «Idioma» (el de la bola del mundo, siempre a la vista): elige Română u otro idioma y cambia toda la app.": "Em cima à esquerda, o botão «Língua» (o do globo, sempre à vista): escolhe Română ou outro idioma e muda toda a app.",
   "Tus datos están solo en tu móvil": "Os teus dados estão só no teu telemóvel",
   "No se guardan en internet. Haz una copia de vez en cuando en «Más» > «Mis datos». Si cambias de móvil, la traes de vuelta.": "Não são guardados na internet. Faz uma cópia de vez em quando em «Mais» > «Os meus dados». Se mudares de telemóvel, voltas a trazê-la.",
   "Copia": "Cópia",
