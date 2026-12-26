@@ -880,7 +880,7 @@
   }
   function diaHTML(d, now) {
     const largo = d.b - d.a;
-    const deVac = window.Vacaciones && window.Vacaciones.en(d.a) ? `<p class="rg-vaca">${ico("calendario")}<span>${esc(T("Vacaciones"))}</span></p>` : ""; // v475
+    const deVac = window.Vacaciones && window.Vacaciones.en(d.a) ? `<p class="rg-vaca">${window.Vacaciones.chapa()}</p>` : ""; // v475
     const enDesc = deDescansos(d.a, d.b); // v476
     if (!d.acts.length) return deVac + enDesc || `<p class="zc-pista">${esc(T("Nada apuntado este día."))}</p>`;
     const barra = d.acts.map(x => `<span class="rg-bs rg-${x.t}" style="left:${((x.s - d.a) / largo * 100).toFixed(3)}%;width:${Math.max(0.3, (x.e - x.s) / largo * 100).toFixed(3)}%;height:${ALTO[x.t]}%"></span>`).join("");
@@ -894,6 +894,7 @@
     return h + enDesc + `<div id="rg-dia-ruta" class="rg-dia-ruta"></div>`;
   }
   let diaVer = null; // inicio del día que se mira (null = hoy)
+  addEventListener("mi-vacaciones", () => porDias());
   addEventListener("hashchange", () => { if (location.hash === "#registro") porDias(); }); // v476: lo que acabas de apuntar en Descansos ya sale en su día
   function porDias() {
     const now = Date.now(), hoy = inicioDia(now), a = diaVer == null ? hoy : diaVer, b = diaSiguiente(a);
@@ -1150,7 +1151,7 @@
         const d1 = diaSiguiente(d0), d = tramo(st.log, Math.max(a, d0), Math.min(b, d1), now), fondo = n % 2 ? CLARO : undefined;
         const f = fechaCorta(d0);
         const vacD = window.Vacaciones && window.Vacaciones.en(d0 + 12 * H); // v475: las vacaciones de Mi calendario
-        if (!d.acts.length) { L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, { t: T(vacD ? "Vacaciones" : "Sin datos"), x: 94, tam: 10, neg: !!vacD, color: vacD ? ASFALTO : GRIS }], alto: 17, fondo }); continue; }
+        if (!d.acts.length) { L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, { t: T(vacD ? "Vacaciones" : "Sin datos"), casa: !!vacD, x: 94, tam: 10, neg: !!vacD, color: vacD ? ASFALTO : GRIS }], alto: 17, fondo }); continue; }
         // un día sin ningún apunte propio (solo sigue lo del día anterior): los tiempos son de esa actividad que continúa; se dice «Sin apuntes», no se presenta como jornada
         const apuntes = st.log.some(x => x.s >= d0 && x.s < d1);
         const dm = pm.filter(m => m && m.t >= d0 && m.t < d1), p1 = dm.find(m => m.que === "inicio" && m.pais), p2 = [...dm].reverse().find(m => m.que === "fin" && m.pais), pasos = [...new Set(dm.filter(m => m.que === "frontera" && m.pais).map(m => m.pais))];
@@ -1166,7 +1167,7 @@
           ini = hora(p.s) + (antes ? "*" : ""); fin = (u.abierta && !u.sigue ? T("ahora") : u.e >= d1 ? "24:00" : hora(u.e)) + (sigue ? "*" : ""); if (antes || sigue) nota = true;
         }
         const gris = !apuntes; if (!apuntes && !vacD) sinAp = true;
-        L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, ini ? { t: ini, x: 94, tam: 10 } : { t: vacD ? T("Vacaciones") : apuntes ? T("Sin trabajo") : T("Sin apuntes"), x: 94, tam: 9, color: vacD ? ASFALTO : GRIS }, ini && { t: fin, x: 138, tam: 10 }, { t: dur(d.tot.c), x: 236, a: "r", tam: 10, color: gris ? GRIS : AZUL, neg: true }, { t: dur(d.tot.o), x: 292, a: "r", tam: 10, color: gris ? GRIS : NARANJA, neg: true }, { t: dur(d.tot.d), x: 350, a: "r", tam: 10, color: gris ? GRIS : MORADO, neg: true }, { t: dur(d.tot.r), x: 404, a: "r", tam: 10, color: gris ? GRIS : VERDE, neg: true }, { t: paises || T("Sin datos"), x: 412, tam: 9, color: paises ? ASFALTO : GRIS }].filter(Boolean), alto: 17, fondo });
+        L.push({ fila: [{ t: f, x: 8, tam: 10, neg: true }, ini ? { t: ini, x: 94, tam: 10 } : { t: vacD ? T("Vacaciones") : apuntes ? T("Sin trabajo") : T("Sin apuntes"), casa: !!vacD, x: 94, tam: 9, color: vacD ? ASFALTO : GRIS }, ini && { t: fin, x: 138, tam: 10 }, { t: dur(d.tot.c), x: 236, a: "r", tam: 10, color: gris ? GRIS : AZUL, neg: true }, { t: dur(d.tot.o), x: 292, a: "r", tam: 10, color: gris ? GRIS : NARANJA, neg: true }, { t: dur(d.tot.d), x: 350, a: "r", tam: 10, color: gris ? GRIS : MORADO, neg: true }, { t: dur(d.tot.r), x: 404, a: "r", tam: 10, color: gris ? GRIS : VERDE, neg: true }, { t: paises || T("Sin datos"), x: 412, tam: 9, color: paises ? ASFALTO : GRIS }].filter(Boolean), alto: 17, fondo });
       }
       L.slice(i0).forEach(o => { if (o && o.fila) o.tabla = "dias"; });
       if (nota) L.push([T("* La actividad empezó el día anterior o sigue al día siguiente."), 8, false, 8, GRIS]);
@@ -1179,7 +1180,7 @@
     for (let d0 = inicioDia(a); d0 < b; d0 = diaSiguiente(d0)) {
       const d1 = diaSiguiente(d0), d = tramo(st.log, Math.max(a, d0), Math.min(b, d1), now), largo = d1 - d0;
       if (!d.acts.length) continue;
-      L.push({ fila: [{ t: fechaLarga(d0) + (window.Vacaciones && window.Vacaciones.en(d0 + 12 * H) ? " · " + T("Vacaciones") : ""), x: 8, tam: 11, neg: true, color: ASFALTO }, (a > d0 || b < d1) ? { t: T("de {a} a {b}", { a: hora(d.a), b: d.b === d1 ? "24:00" : hora(d.b) }), x: 507, a: "r", tam: 9, color: GRIS } : null], alto: 20, fondo: CLARO, junto: 90 });
+      L.push({ fila: [{ t: fechaLarga(d0), x: 8, tam: 11, neg: true, color: ASFALTO }, window.Vacaciones && window.Vacaciones.en(d0 + 12 * H) ? { t: T("Vacaciones"), casa: true, x: 8, tam: 10, neg: true, color: ASFALTO, tras: { t: fechaLarga(d0), tam: 11, neg: true } } : null, (a > d0 || b < d1) ? { t: T("de {a} a {b}", { a: hora(d.a), b: d.b === d1 ? "24:00" : hora(d.b) }), x: 507, a: "r", tam: 9, color: GRIS } : null], alto: 20, fondo: CLARO, junto: 90 });
       L.push({ barra: d.acts.map(x => ({ a: (x.s - d0) / largo, b: (x.e - d0) / largo, h: ALTO[x.t] / 100, color: COLOR[x.t] })), alto: 34 }, ["", 2]);
       L.push({ fila: [{ t: T("Empieza"), x: 8, tam: 8, color: GRIS }, { t: T("Acaba"), x: 62, tam: 8, color: GRIS }, { t: T("Actividad"), x: 116, tam: 8, color: GRIS }, { t: T("Duración"), x: 507, a: "r", tam: 8, color: GRIS }], alto: 14 });
       d.acts.forEach(x => {

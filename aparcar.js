@@ -872,6 +872,8 @@
   const diaHora = (d) => { const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const dd = new Date(d); dd.setHours(0, 0, 0, 0); const dif = Math.round((dd - hoy) / 864e5);
     return (dif === 0 ? "hoy" : dif === 1 ? "mañana" : d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric" })) + " a las " + hora(d); };
   const campoHM = (k, txt) => { const v = +AJ[k] || 0; return `<label class="apc-hm-campo"><span>${txt}</span><span class="apc-hm"><input inputmode="numeric" maxlength="2" data-hm="${k}" data-p="h" value="${Math.floor(v / 60) || ""}" placeholder="0" aria-label="${txt}: horas"><small>h</small><input inputmode="numeric" maxlength="2" data-hm="${k}" data-p="m" value="${v % 60 || ""}" placeholder="0" aria-label="${txt}: minutos"><small>min</small></span></label>`; };
+  const CHAPA = (d) => window.Vacaciones && window.Vacaciones.en(+d) ? " " + window.Vacaciones.chapa() : ""; // llegada o parada en un día de vacaciones (Mi calendario)
+  addEventListener("mi-vacaciones", () => { if (RUTA && $("apc-salida")) refrescaParadas(); });
   function pintaParadas() {
     const caja = $("apc-sec-paradas"); if (!caja || !RUTA) return;
     planParadas();
@@ -884,9 +886,9 @@
         <label class="check"><input type="checkbox" id="apc-diez"${AJ.diezHoras ? " checked" : ""}> Hoy puedo conducir 10 h (dos veces por semana)</label>
         <label class="check"><input type="checkbox" id="apc-reducido"${AJ.reducido ? " checked" : ""}> Mi descanso diario será reducido (9 h)</label>
       </details>
-      <p class="apc-llegada">Llegas a ${esc(RUTA.hasta.nombre)} <b>${esc(diaHora(fin))}</b>${PARADAS.length ? ` con ${[nP ? (nP === 1 ? "1 pausa" : nP + " pausas") : "", nD ? (nD === 1 ? "1 descanso diario" : nD + " descansos diarios") : ""].filter(Boolean).join(" y ")}` : ", sin parar"}.</p>
+      <p class="apc-llegada">Llegas a ${esc(RUTA.hasta.nombre)} <b>${esc(diaHora(fin))}</b>${PARADAS.length ? ` con ${[nP ? (nP === 1 ? "1 pausa" : nP + " pausas") : "", nD ? (nD === 1 ? "1 descanso diario" : nD + " descansos diarios") : ""].filter(Boolean).join(" y ")}` : ", sin parar"}.${CHAPA(fin)}</p>
       ${PARADAS.length ? `<ol class="apc-paradas-lista">${PARADAS.map(q => { const ll = new Date(t0 + (q.min + q.antes) * 60000), c = candidatos(q);
-        return `<li class="apc-parada ${q.tipo}"><div class="apc-parada-cab"><b>${q.tipo === "pausa" ? "Pausa de 45 min" : `Descanso diario (${q.dura / 60} h)`}</b><span>km ${Math.round(q.km)} · ${esc(diaHora(ll))}</span></div>
+        return `<li class="apc-parada ${q.tipo}"><div class="apc-parada-cab"><b>${q.tipo === "pausa" ? "Pausa de 45 min" : `Descanso diario (${q.dura / 60} h)`}</b><span>km ${Math.round(q.km)} · ${esc(diaHora(ll))}${CHAPA(ll)}</span></div>
           ${c.length ? `<p class="apc-nota">Aparcamientos en los 40 km de antes:</p><ul class="apc-lista">${c.map(x => tarjeta(x, x.kmRuta, llegaA(t0, x.minRuta))).join("")}</ul>`
             : `<p class="apc-nota">No hay aparcamientos apuntados en los 40 km de antes: busca sitio un poco antes.</p>`}</li>`; }).join("")}</ol>`
         : `<p class="apc-nota">Con lo que llevas conducido, haces esta ruta sin tener que parar.</p>`}`;

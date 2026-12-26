@@ -403,13 +403,13 @@
     const max = Math.max(1, ...g.dias.map(d => d.t || d.v)), loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
     const hoyD = g.dias.find(d => d.hoy), hoyT = (hoyD && hoyD.t) || 0; // lo ganado hoy (con kilómetros), solo lectura
     const nKm = (n) => Math.round(n).toLocaleString(loc);
-    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${(d.t || d.v) ? "" : " ar-sin"}" style="--h:${Math.max(.1, (d.t || d.v) / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span>${d.t > 0 ? `<b class="ar-bd">${esc(d.t.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</b>` : (d.t || d.v) ? "" : `<s class="ar-lb"><small>${esc(tr("Libre"))}</small></s>`}</i>`; }).join("");
+    const barras = g.dias.map((d, i) => { const l = new Date(d.f + "T12:00:00").toLocaleDateString(loc, { weekday: "short" }).replace(/\./g, ""); return `<i class="${d.hoy ? "hoy" : ""}${(d.t || d.v) ? "" : " ar-sin"}${window.Vacaciones.dia(d.f) ? " ar-vac" : ""}" style="--h:${Math.max(.1, (d.t || d.v) / max).toFixed(2)};--i:${i}"><span>${esc(l.charAt(0).toUpperCase() + l.slice(1, 2))}</span>${d.t > 0 ? `<b class="ar-bd">${esc(d.t.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</b>` : (d.t || d.v) ? "" : window.Vacaciones.dia(d.f) ? "" : `<s class="ar-lb"><small>${esc(tr("Libre"))}</small></s>`}${window.Vacaciones.dia(d.f) ? window.Vacaciones.casa() : ""}</i>`; }).join("");
     // los kilómetros de hoy, a la vista: una carretera con el camión; el camión avanza según los km (tope 800 km, solo para el dibujo)
     const ruta = `<span class="ar-ruta${g.kmHoy ? "" : " sin"}" style="--km:${Math.min(1, g.kmHoy / 800).toFixed(2)}">${VER_ESCENA_INC ? escena(g.kmHoy ? estadoAhora() : (estadoAhora() === "conduce" ? "gasolinera" : estadoAhora()), "incentivos") : ""}<span class="ar-ruta-t"><b>${g.kmHoy ? esc(nKm(g.kmHoy)) + " km" : esc(tr("Hoy sin kilómetros"))}</b><span>${esc(g.kmHoy ? tr("hoy en carretera") : tr("Apunta los km de hoy"))}</span></span></span>`;
     c.innerHTML = `<span class="ar-sello" aria-hidden="true"><b>Calsina</b><b>Carré</b></span><span class="ar-gtxt">${esc(tr("Esta semana llevas"))}</span><b class="ar-cifra" id="ar-cifra">${esc(g.eur)}</b>${hoyT > 0 ? `<span class="ar-hoy">${esc(tr("Hoy llevas"))} <b>${esc(hoyT.toLocaleString(loc, { style: "currency", currency: "EUR" }))}</b></span>` : ""}
       <span class="ar-corte" aria-hidden="true"></span>
       ${ruta}
-      <span class="ar-barras" aria-hidden="true">${barras}</span>
+      <span class="ar-barras" aria-hidden="true">${barras}</span>${g.dias.some(d => window.Vacaciones.dia(d.f)) ? window.Vacaciones.ley() : ""}
       <span class="ar-cta">${esc(tr("Apuntar mi día"))}</span>`;
     cuenta($("ar-cifra"), g.total, g.eur);
   }
@@ -522,7 +522,7 @@
     const arranca = !cabPintada || document.body.classList.contains("ar-entra");
     cabPintada = true;
     window.Cabina.pinta(c, {
-      modo, luz, tq, tqNom, arranca, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href, h: lleva },
+      modo, luz, tq, tqNom, arranca, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href, h: lleva, casa: cal && cal.vac ? (cal.festivo ? "chapa" : "casa") : "" },
       cond: { f: cond / (9 * H), v: cond > 0 ? largo(cond) : "0 min", t: tr("Conducido"), s: cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"), tope: "9 h", href: "#registro" },
       des: { f: x ? (Date.now() - x.ini) / (x.lim - x.ini) : 0, v: x ? hhmm(x.lim) : "--:--", t: tr("Descansa a las"), s: x ? (x.queda < 0 ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"), tope: tot + " h", href: "#descansos", est: x && x.queda < 0 ? "mal" : x && x.queda < H ? "pronto" : "" },
       gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },
@@ -638,6 +638,7 @@
     try {
       const d = new Date(), f = d.toLocaleDateString((typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "").replace(",", "");
       $("ar-fecha").textContent = f.charAt(0).toUpperCase() + f.slice(1);
+      if (window.Vacaciones.en(Date.now())) $("ar-fecha").insertAdjacentHTML("beforeend", " " + window.Vacaciones.chapa());
       const desc = descanso(), paso = $("ar-paso");
       pintaDescanso(desc); juntaRegistroEnMiDia(); pintaRegistro(); pintaAparcar(); pintaIncentivos(); pintaMiDia(); pintaBarraMiDia(); window.recuerdoCopia && window.recuerdoCopia();
       if (!enLinea()) {
@@ -645,7 +646,7 @@
         paso.innerHTML = `${icono("nube")}<span><b>Sin conexión:</b> todo sigue funcionando</span>`;
       } else {
         const [h, t] = siguiente(desc); paso.classList.remove("sin-red"); paso.href = h;
-        paso.innerHTML = `${icono("siguiente")}<span>${esc(t)}</span>`;
+        paso.innerHTML = `${h === "#micalendario" ? window.Vacaciones.casa(true) : icono("siguiente")}<span>${esc(t)}</span>`;
       }
       document.querySelectorAll(".ar-atajos [data-red]").forEach(a => a.classList.toggle("sin-red", !enLinea())); // los que necesitan internet
     } catch (e) { /* si algo falla, se queda lo que había: la pantalla nunca se queda en blanco */ }

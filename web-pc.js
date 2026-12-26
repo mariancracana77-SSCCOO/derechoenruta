@@ -9,9 +9,11 @@
     if (!p) { p = document.createElement("p"); p.className = "cab-fecha"; fila.insertBefore(p, fila.querySelector(".cab-acciones")); }
     const t = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     p.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    if (window.Vacaciones && window.Vacaciones.en(Date.now())) p.insertAdjacentHTML("beforeend", " " + window.Vacaciones.chapa());
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ponFecha); else ponFecha();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) ponFecha(); });
+  addEventListener("mi-vacaciones", ponFecha); addEventListener("mi-idioma", ponFecha);
   // v189 (lo pidió Lorena): sin pantalla de bienvenida en el ordenador. web-pc.css la oculta desde el principio;
   // aquí se marca como «saltada» para que app.js la quite en cuanto cargue, sin esperar a la animación ni hacer volar el logo.
   // v336 (lo pidió Lorena: «no hace falta la animación de iniciar desde web, solo app»): en la web del navegador, en

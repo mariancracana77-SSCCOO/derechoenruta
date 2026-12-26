@@ -68,6 +68,8 @@
     });
     const lcd = cab.querySelector(".cb-lcd"), lt = lcd.querySelector(".cb-lcd-t");
     lcd.href = d.lcd.href; cab.querySelector("#cb-lcd-1").textContent = d.lcd.a; cab.querySelector("#cb-lcd-2").textContent = d.lcd.b;
+    if (d.lcd.casa && window.Vacaciones) { // de vacaciones: la casa; si además es festivo, con la palabra, porque el texto habla de la fiesta
+      if (d.lcd.casa === "chapa") cab.querySelector("#cb-lcd-2").insertAdjacentHTML("afterbegin", window.Vacaciones.chapa() + (d.lcd.b ? " · " : "")); else cab.querySelector("#cb-lcd-1").insertAdjacentHTML("afterbegin", window.Vacaciones.casa(true) + " "); }
     lcd.classList.toggle("cb-con-barra", d.lcd.barra != null); lcd.querySelector(".cb-lcd-barra i").style.setProperty("--p", d.lcd.barra || 0);
     if (cambia) { lt.classList.remove("cb-cambia"); void lt.offsetWidth; lt.classList.add("cb-cambia"); }
     const ico = lcd.querySelector(".cb-lcd-ico"), h = lcd.querySelector(".cb-lcd-h");

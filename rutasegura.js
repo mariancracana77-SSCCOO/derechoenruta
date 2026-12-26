@@ -371,18 +371,20 @@
     const nv = f.v.n, cls = nv < 0 ? "sin" : CLS[nv];
     const dato = f.h ? `${Number.isFinite(+f.h.temp) ? Math.round(f.h.temp) + " °C" : ""}${Number.isFinite(+f.h.viento) ? " · " + T("viento {v} km/h", { v: Math.round(f.h.viento) }) : ""}${Number.isFinite(+f.h.racha) ? " (" + T("rachas {v}", { v: Math.round(f.h.racha) }) + ")" : ""}${Number.isFinite(+f.h.lluvia) && f.h.lluvia > 0 ? " · " + T("lluvia {v} mm/h", { v: String(Math.round(f.h.lluvia * 10) / 10).replace(".", ",") }) : ""}` : "";
     return `<li class="rs-punto ${cls}"><span class="rs-semaf" role="img" aria-label="${esc(nv < 0 ? T("Sin dato") : T(NOM[nv]))}"></span>
-      <div><b>${esc(nombrePunto(f, i, n, res))}</b><span class="rs-hora">${esc(T("Pasarás sobre las {h}", { h: diaHora(f.ms) }))}</span>
+      <div><b>${esc(nombrePunto(f, i, n, res))}</b><span class="rs-hora">${esc(T("Pasarás sobre las {h}", { h: diaHora(f.ms) }))}</span>${CHAPA(f.ms)}
       <span class="rs-nivel">${esc(nv < 0 ? T("Sin dato para esa hora") : T(NOM[nv]) + (f.v.motivos.length ? ": " + f.v.motivos.map((m) => T(m)).join(", ") : ""))}</span>
       ${dato ? `<small>${esc(dato)}</small>` : ""}</div></li>`;
   }
 
+  const CHAPA = (ms) => window.Vacaciones && Number.isFinite(ms) && window.Vacaciones.en(ms) ? window.Vacaciones.chapa() : ""; // el día es de vacaciones (Mi calendario)
+  const pintaVacSalida = () => { const s = $("rs-salida"); let c = $("rs-salida-vac"); if (!c) { s.insertAdjacentHTML("afterend", `<div id="rs-salida-vac" aria-live="polite"></div>`); c = $("rs-salida-vac"); } const h = CHAPA(new Date(s.value).getTime()); if (c.innerHTML !== h) c.innerHTML = h; };
   function pinta() {
     const v = $("v-rutasegura"); if (!v) return;
     const r = cabecera();
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
     $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-camaras").hidden = TAB !== "camaras";
     $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;
-    pintaAvisos(); pintaCamaras();
+    pintaAvisos(); pintaCamaras(); pintaVacSalida();
     const out = $("rs-res");
     if (!RES) { out.innerHTML = ""; return; }
     const todos = RES.filas.map((f) => f.v.n).concat(AV && AV.lista ? [nivelAvisos(AV.lista)] : []), g = peor(todos);
@@ -427,6 +429,7 @@
       const f = im.closest("figure"); if (f) f.innerHTML = `<figcaption>${esc(T("No se ha podido cargar la imagen de esta cámara."))}</figcaption>`;
     }, true);
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
+    addEventListener("mi-vacaciones", () => pinta());
     addEventListener("hashchange", () => { if (location.hash.replace("#", "") === "rutasegura") { RES = null; MSG = ""; BORRA = null; $("rs-ruta-msg").textContent = ""; pinta(); } });
     pinta();
   }

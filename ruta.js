@@ -462,6 +462,7 @@
       if (!this.abierto) return;
       const hoy = inicioDia(Date.now()), d = new Date(this.dia).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
       this.capa.querySelector(".rg-mapa-tit").textContent = sencillo() ? T("Mi ubicación") : this.dia === hoy ? T("Hoy") : d.charAt(0).toUpperCase() + d.slice(1);
+      if (!sencillo() && window.Vacaciones && window.Vacaciones.en(this.dia + 12 * H)) this.capa.querySelector(".rg-mapa-tit").insertAdjacentHTML("beforeend", " " + window.Vacaciones.chapa());
       this.capa.querySelector("[data-m=sig]").disabled = this.dia >= hoy;
       const [a, b] = this.tramo();
       let p = [];

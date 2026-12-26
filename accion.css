@@ -3238,7 +3238,7 @@ body.ar .tut-ver-idi-t { width: auto; }
 body.ar #ar-grupos .ar-par { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 body.ar #ar-grupos .ar-par > .ar-grupo { margin: 0; }
 body.ar #ar-grupos .ar-par > .ar-grupo:only-child { grid-column: 1 / -1; }
-body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { height: 100%; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { height: auto; min-height: 96px; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura { align-self: stretch; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura h2 { height: 100%; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button { height: 100%; background: linear-gradient(180deg, #0a6a85 0%, #0a5f7e 55%, #08495f 100%) !important; }
@@ -3709,3 +3709,40 @@ body.ar .ar-perdido, html.con-cab-app body.ar .ar-perdido { min-width: min-conte
 @media (max-width: 479px) { html:is([lang="de"], [lang="sr"]) body.ar .ar-barra .ar-bb { width: max-content; min-width: 44px; padding-inline: 4px; } }
 @media (max-width: 379px) { html.con-cab-app:is([lang="de"], [lang="sr"]) body.ar #ar-avisos .ar-bb-t { display: none; } } /* con «Instalar» y pantalla pequeña: solo la campana (lleva su nombre en aria-label) */
 @media (max-width: 349px) { html:is([lang="de"], [lang="sr"]) body.ar .ar-barra .ar-bb { min-width: 43px; padding-inline: 0; } html:is([lang="de"], [lang="sr"]) body.ar .ar-barra { padding-left: 4px; padding-right: 4px; } }
+
+/* 25/12/2026 (Lorena: «si ese día es de vacaciones, una casa y Vacaciones»): la misma marca en todas las pantallas (window.Vacaciones, config.js).
+   Cuadro petróleo relleno con la casa en blanco: no se confunde con el botón «Inicio», que es la casa suelta en línea. */
+:root { --vac: #0b6b74; --vac-i: #fff; --vac-t: #0b5a62; }
+:root[data-theme="dark"] { --vac: #6fd3dc; --vac-i: #06282c; --vac-t: #8fe3ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --vac: #6fd3dc; --vac-i: #06282c; --vac-t: #8fe3ea; } }
+.vac-casa { display: inline-grid !important; place-items: center; flex: none !important; width: 1.35em; height: 1.35em; margin: 0; padding: 0; min-width: 18px; min-height: 18px; border-radius: .32em; background: var(--vac); color: var(--vac-i); vertical-align: -.3em; opacity: 1; }
+.vac-casa svg.icono { display: block !important; width: 78% !important; height: 78% !important; margin: 0; color: var(--vac-i) !important; stroke: currentColor; stroke-width: 2.4; opacity: 1; }
+.vac-chapa { display: inline-flex !important; flex-wrap: wrap; align-items: center; gap: .4em; max-width: 100%; color: var(--vac-t); font-weight: 700; font-style: normal; text-transform: none; letter-spacing: normal; line-height: 1.2; vertical-align: middle; }
+.vac-chapa > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.vac-ley { margin: 8px 2px; font-size: .95rem; }
+.mc-dia .vac-casa { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 5px; z-index: 2; }
+.mc-dia.mc-vac:not(.mc-con-forma) .n { position: relative; top: -8px; }
+.mc-dia.mc-con-forma .vac-casa { left: -3px; bottom: -3px; transform: none; }
+body.ar .ar-inc .ar-barras i.ar-vac { min-height: 28px; }
+body.ar .ar-inc .ar-barras i .vac-casa { position: absolute; left: 50%; right: auto; top: auto; bottom: 5px; transform: translateX(-50%); width: 20px; height: 20px; margin: 0; }
+.mc-mio-t .vac-casa, .mc-pfila .vac-casa { font-size: 1rem; }
+.gan-tira button.activa .vac-chapa { color: inherit; }
+.gan-tira .vac-chapa { justify-self: center; justify-content: center; gap: 2px .4em; font-size: min(.85rem, 14px); }
+.gan-fecha .vac-chapa { justify-content: center; }
+.gan-tira7 .gan-marcas .vac-casa { width: 20px; height: 20px; }
+.gan-dias .vac-chapa .vac-casa, .gan-cal-mio .vac-casa { display: inline-grid !important; width: 1.35em; }
+.gan-cal-dia .vac-casa, .gan-desp-p button.gan-micalx-fila .vac-casa { position: absolute; left: 50%; top: auto; bottom: 6px; transform: translateX(-50%); width: 16px; height: 16px; min-width: 0; min-height: 0; padding: 0; border-radius: 4px; }
+.gan-cal-dia:has(> .vac-casa) { min-height: 48px; padding-bottom: 20px; }
+.gan-micalx-fila span:has(> .vac-casa) { padding: 4px 0 23px; }
+.gan-cal-dia.con:has(> .vac-casa)::after, .gan-micalx-fila span.con:has(> .vac-casa)::after { left: 50%; bottom: 1px; width: 5px; height: 4px; margin-left: -2.5px; }
+.gan-cal-ley { flex-wrap: wrap; }
+.ar .gan-tira7 li:has(.vac-casa) button { height: auto; min-height: 96px; }
+.gan-cal-dia { overflow-wrap: normal; word-break: keep-all; }
+.desc-tit > .vac-casa { width: 1.15em; height: 1.15em; }
+@media (max-width: 360px) { .dr-res b { font-size: min(1.25rem, 6vw); } }
+.dsd-centro .vac-chapa, .dsd-centro .vac-chapa > span:last-child { color: var(--vac-t); }
+.dsd-der:empty { display: none; }
+@media (max-width: 360px) { .dsd-centro .vac-chapa, .ds-tabla .vac-chapa { font-size: min(1rem, 14px); } .dsd-fila:has(.vac-casa) { flex-wrap: wrap; } .dsd-fila:has(.vac-casa) .dsd-der { flex-basis: 100%; } }
+.cb-lcd .vac-chapa { color: #8fe3ea; font-weight: 700; }
+.dia .vac-casa { width: 18px; height: 18px; }
+.rg-mapa-tit .vac-chapa { color: inherit; justify-content: center; font-size: 14px; }

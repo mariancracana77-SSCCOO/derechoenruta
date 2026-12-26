@@ -432,7 +432,10 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
     const usa = [];
     const n = base + i * 2, cont = (logo && i === 0 ? "q 58 0 0 58 40 744 cm /Im1 Do Q\n" : "") + ls.map(r => {
       if (r.fila) return (r.caja ? `q ${rgb(r.caja.fondo || [1, 1, 1])} rg ${rgb(r.caja.borde || [0, 0, 0])} RG 1.1 w ${40 + r.caja.x} ${(r.y + 2).toFixed(1)} ${r.caja.w} ${r.alto - 4} re B Q\n` : "") + (r.fondo ? `q ${rgb(r.fondo)} rg 40 ${r.y.toFixed(1)} ${ANCHO} ${r.alto} re f Q\n` : "") + (r.linea ? `q ${rgb(r.linea)} RG 0.6 w 40 ${r.y.toFixed(1)} m ${40 + ANCHO} ${r.y.toFixed(1)} l S Q\n` : "")
-        + r.fila.filter(k => k && k.t).map(k => { const tam = k.tam || 10, x = 40 + (k.a === "r" ? (k.x ?? ANCHO) - ancho(k.t, tam, k.neg) : (k.x || 0)) ; return `BT /${k.neg ? "F2" : "F1"} ${tam} Tf ${k.blanco ? "1 1 1" : rgb(k.color)} rg ${x.toFixed(1)} ${(r.y + (r.alto - tam * 0.72) / 2).toFixed(1)} Td (${cp(k.t)}) Tj ET`; }).join("\n");
+        // casa: true = la casa de las vacaciones delante del texto; tras = { t, tam, neg }: el texto va a continuación de ese otro
+        + r.fila.filter(k => k && k.t).map(k => { const tam = k.tam || 10, lado = tam * 0.95, xt = 40 + (k.a === "r" ? (k.x ?? ANCHO) - ancho(k.t, tam, k.neg) : (k.x || 0)) + (k.tras ? ancho(k.tras.t, k.tras.tam || 10, k.tras.neg) + 9 : 0), x = xt + (k.casa && k.a !== "r" ? lado * 1.3 : 0), yb = r.y + (r.alto - tam * 0.72) / 2;
+          const xc = k.a === "r" ? xt - lado * 1.3 : xt, P = (a, b) => `${(xc + a * lado).toFixed(2)} ${(yb + (b - 0.08) * lado).toFixed(2)}`;
+          return (k.casa ? `q ${k.blanco ? "1 1 1" : rgb([0.043, 0.42, 0.455])} rg ${P(0, 0.45)} m ${P(0.5, 1)} l ${P(1, 0.45)} l ${P(0.85, 0.45)} l ${P(0.85, 0)} l ${P(0.6, 0)} l ${P(0.6, 0.35)} l ${P(0.4, 0.35)} l ${P(0.4, 0)} l ${P(0.15, 0)} l ${P(0.15, 0.45)} l h f Q\n` : "") + `BT /${k.neg ? "F2" : "F1"} ${tam} Tf ${k.blanco ? "1 1 1" : rgb(k.color)} rg ${x.toFixed(1)} ${(r.y + (r.alto - tam * 0.72) / 2).toFixed(1)} Td (${cp(k.t)}) Tj ET`; }).join("\n");
       if (r.barra) { // fondo gris, cada actividad con su alto y color, y las marcas de 0, 6, 12, 18 y 24 h debajo
         const x0 = 48, W = ANCHO - 16, y0 = r.y + 10, h = r.alto - 12;
         return `q 0.93 0.93 0.94 rg ${x0} ${y0.toFixed(1)} ${W} ${h} re f Q\n` + r.barra.map(g => `q ${rgb(g.color)} rg ${(x0 + g.a * W).toFixed(2)} ${y0.toFixed(1)} ${Math.max(0.6, (g.b - g.a) * W).toFixed(2)} ${(h * (g.h || 1)).toFixed(1)} re f Q`).join("\n")
@@ -685,4 +688,12 @@ window.Vacaciones = {
     return res;
   },
   en(t) { return this.lista().find(x => t >= x.ini && t < x.fin) || null; },
+  // 25/12/2026 (Lorena: «en todo sitio donde se vea un día, si es de vacaciones, una casa y Vacaciones»): lo mismo para una fecha «AAAA-MM-DD» y cómo se pinta en
+  // todas las pantallas. «casa» = solo el dibujo (celdas pequeñas, con su nombre para lectores de pantalla); «chapa» = la casa y la palabra; «ley» = la leyenda.
+  dia(f) { const [a, m, d] = String(f).split("-").map(Number); return this.en(new Date(a, m - 1, d, 12).getTime()); },
+  txt: () => typeof window.trRO === "function" ? window.trRO("Vacaciones") : "Vacaciones",
+  casa(muda) { return `<span class="vac-casa"${muda ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(this.txt())}"`}><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg></span>`; },
+  chapa() { return `<span class="vac-chapa">${this.casa(true)}<span>${esc(this.txt())}</span></span>`; },
+  ley() { return `<p class="vac-ley">${this.chapa()}</p>`; },
 };
+addEventListener("storage", (e) => { if (e.key === "ccoo-micalendario-mio") dispatchEvent(new Event("mi-vacaciones")); }); // cambiadas en otra pestaña
