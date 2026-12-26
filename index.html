@@ -1857,29 +1857,30 @@
       <p class="zc-pista" id="hoy-leer-st" role="status" aria-live="polite"></p>
       <p class="zc-pista"><b>La foto no sale del móvil y no se guarda.</b> Haces un recuadro en la lista, tocas cada cliente y solo se lee eso. La primera vez se descargan unos 5 MB para poder leer.</p>
     </div>
-    <div class="panel zc-caja hoy-caja">
-      <h2>Añadir a mano</h2>
+    <details class="panel zc-caja hoy-caja hoy-pliega" id="hoy-mano">
+      <summary><h2>Añadir a mano</h2><svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary>
       <form id="hoy-form">
         <label for="hoy-t">Cliente y dirección</label>
         <input id="hoy-t" type="text" maxlength="200" autocomplete="off" placeholder="Ej: Almacenes López, Pol. Can Prat, Figueres">
         <div class="zc-dos">
           <div><label for="hoy-h">Horario (si lo sabes)</label><input id="hoy-h" type="text" maxlength="60" autocomplete="off"></div>
-          <div><label for="hoy-tel">Teléfono (si lo sabes)</label><input id="hoy-tel" type="tel" maxlength="20" autocomplete="off"></div>
+          <div><label for="hoy-tel">Teléfono (si lo sabes)</label><input id="hoy-tel" type="tel" maxlength="25" autocomplete="off"></div>
         </div>
         <button type="submit" class="btn hoy-ancho">Añadir a hoy</button>
       </form>
-      <div class="hoy-cuad" id="hoy-cuad" hidden>
-        <h3>O desde tu cuaderno de Clientes</h3>
-        <p class="zc-pista">Marca todos los que tengas hoy y añádelos de una vez.</p>
-        <div id="hoy-cuad-q-caja" hidden><label for="hoy-cuad-q">Buscar en el cuaderno</label><input id="hoy-cuad-q" type="text" autocomplete="off"></div>
-        <ul class="hoy-cuad-lista" id="hoy-cuad-lista"></ul>
-        <button type="button" class="btn hoy-ancho" id="hoy-cuad-b" disabled>Marca los clientes de hoy</button>
-      </div>
-      <p class="zc-pista" id="hoy-st" role="status"></p>
-    </div>
-    <div class="panel zc-caja hoy-caja">
+    </details>
+    <details class="panel zc-caja hoy-caja hoy-pliega" id="hoy-cuad" hidden>
+      <summary><h2>Desde tu cuaderno de Clientes</h2><svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+      <p class="zc-pista">Marca todos los que tengas hoy y añádelos de una vez.</p>
+      <div id="hoy-cuad-q-caja" hidden><label for="hoy-cuad-q">Buscar en el cuaderno</label><input id="hoy-cuad-q" type="text" autocomplete="off"></div>
+      <ul class="hoy-cuad-lista" id="hoy-cuad-lista"></ul>
+      <button type="button" class="btn hoy-ancho" id="hoy-cuad-b" disabled>Marca los clientes de hoy</button>
+    </details>
+    <p class="hoy-st" id="hoy-st" role="status"></p>
+    <div class="panel zc-caja hoy-caja" id="hoy-caja-lista">
       <h2>Hoy <span class="hoy-n" id="hoy-n"></span></h2>
       <p class="zc-pista" id="hoy-vacia">Todavía no hay clientes en la lista de hoy.</p>
+      <div id="hoy-todos"></div>
       <ol class="hoy-lista" id="hoy-lista"></ol>
       <button type="button" class="btn sec hoy-ancho" id="hoy-vaciar" hidden>Vaciar la lista</button>
     </div>
@@ -1897,11 +1898,12 @@
       <div class="hoy-p2" id="hoy-p2" hidden>
         <p class="hoy-r-cab"><b id="hoy-r-n" aria-live="polite"></b><span class="hoy-r-pista"><i id="hoy-r-barra"></i></span></p>
         <div class="hoy-trozo-caja" id="hoy-trozo-caja"><canvas id="hoy-trozo" role="img" aria-label="El trozo de la hoja donde está este cliente"></canvas></div>
-        <label for="hoy-r-t">Corrígelo si está mal</label>
-        <textarea id="hoy-r-t" rows="3" maxlength="200"></textarea>
-        <p class="hoy-r-vacio" id="hoy-r-vacio" hidden>Aquí no he podido leer nada: escríbelo o quítalo.</p>
-        <button type="button" class="hoy-r-quita" id="hoy-r-quita"><svg class="icono" aria-hidden="true"><use href="#i-borrar"/></svg><span>No es un cliente, quitar</span></button>
-        <button type="button" class="hoy-r-quita" id="hoy-r-fuera" hidden></button>
+        <div class="hoy-r-caja" id="hoy-r-caja">
+          <p class="hoy-r-vacio" id="hoy-r-vacio" hidden>Aquí no he podido leer nada: escríbelo o quítalo.</p>
+          <div id="hoy-r-campos" role="group" aria-label="Corrígelo si está mal"></div>
+          <button type="button" class="hoy-r-quita" id="hoy-r-quita"><svg class="icono" aria-hidden="true"><use href="#i-borrar"/></svg><span>No es un cliente, quitar</span></button>
+          <button type="button" class="hoy-r-quita" id="hoy-r-fuera" hidden></button>
+        </div>
       </div>
       <p class="hoy-m-st" id="hoy-m-st" role="status" aria-live="polite"></p>
       <div class="hoy-m-bot hoy-solo1"><button type="button" class="btn hoy-m-gr" id="hoy-m-lee" disabled>Marca al menos un cliente</button><button type="button" class="btn sec" id="hoy-m-des" disabled>Deshacer</button><button type="button" class="btn sec" id="hoy-m-toda">Leer toda la foto</button></div>
