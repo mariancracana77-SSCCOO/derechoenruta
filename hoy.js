@@ -81,7 +81,7 @@
   const NUM_T = "(\\(?(?:\\+|00)?\\(?\\d[\\d ().\\-/]{5,}\\d)";
   const RE_TEL = new RegExp(`(?:^|[^a-z0-9])((?:(?:tele?phone|telefono?|telefoon|telefone|tel|tlfn?|tfn?o?|telf|phone|fon|movil|mobile?|mobiltelefon|mobil|mob|gsm|handy|cell(?:ulare)?|cel|telemovel|portable|port|rufnummer|t(?=[.:]))(?![a-z])[ .:/)]*(?:(?:tele)?fax[ .:]*)?(?:(?:n[.ºo°]+|no|nr|numero|number)[ .:]*)?)+)${NUM_T}`);
   const RE_FAX = new RegExp(`(?:^|[^a-z0-9])((?:tele)?fax(?![a-z])[ .:]*)${NUM_T}`);
-  const RE_SUELTO = /(?:^|[^\w+.\-/])((?:\+|00)\(?\d{2}[\d ().-]{6,}\d|0\d(?:[ .-]?\d{2}){4}(?!\d)|[6-9]\d{2}(?:[ .-]?\d{3}){2}(?![\d])|[6-9]\d(?:[ .-]?\d{2,3}){3}(?!\d))/;
+  const RE_SUELTO = /(?:^|[^\w+.\-/])((?:\+|00)\(?\d{2}[\d ().-]{6,}\d|0\d(?:[ .-]?\d{2}){4}(?!\d)|[6-9]\d{2}(?:[ .-]?\d{3}){2}(?![\d])|[6-9]\d{2}(?:[ .-]?\d{2}){3}(?!\d)|[6-9]\d(?:[ .-]?\d{2,3}){3}(?!\d))/;
   // Horarios: «8:00-14:00 y 16:00-18:00», «8h à 12h», «Mo-Fr 7.00 bis 15.30», «de 8:00 a 13:00»
   const HH = "(?:[01]?\\d|2[0-4])(?: ?[:.h] ?[0-5]\\d(?!\\d))?(?: ?(?:h(?:rs|oras)?|uhr)\\b)?", RANGO = `${HH} ?(?:-|–|—|/|a|bis|to|until|till|al|alle|as|do|la|tot) ?${HH}`;
   const DIA = "(?:(?:lunes|lundi|lunedi|luni|lun|lu|monday|montag|mon|mo|segunda|seg|martes|mar|miercoles|jueves|jue|viernes|vendredi|venerdi|vineri|vie|ven|ve|vi|friday|freitag|fri|fr|sexta|sex|sabado|samedi|sabato|sambata|samstag|saturday|sab|sam|sat|sa|domingo|dimanche|domenica|sunday|sonntag|dom|dim|sun|so|l|v|s|d|x|j)\\b\\.?)", DIAS = `(?:${DIA}(?: ?(?:-|–|a|to|bis|al|au|/) ?${DIA})?[ .:,]*)`;
@@ -236,7 +236,7 @@
       ${original(c.t)}<button type="button" class="hoy-r-quita" data-hoy-q="${c.id}">${ico("borrar")}<span>Quitar de la lista</span></button>`;
   }
   // En el navegador de un iPhone sin Google Maps solo caben 3 paradas intermedias; en la app, 9. No se puede saber cuál se abrirá: en iPhone, de 4 en 4.
-  const PARADAS = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 4 : 10;
+  const PARADAS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 4 : 10;
   function pintaLista() {
     $("hoy-vacia").hidden = lista.length > 0;
     $("hoy-n").textContent = lista.length ? String(lista.length) : "";
