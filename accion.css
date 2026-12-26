@@ -3178,7 +3178,7 @@ body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 body.ar #ar-grupos .ar-par { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 body.ar #ar-grupos .ar-par > .ar-grupo { margin: 0; }
 body.ar #ar-grupos .ar-par > .ar-grupo:only-child { grid-column: 1 / -1; }
-body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { height: auto; min-height: 96px; }
+body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { height: 100%; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura { align-self: stretch; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura h2 { height: 100%; }
 body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button { height: 100%; background: linear-gradient(180deg, #0a6a85 0%, #0a5f7e 55%, #08495f 100%) !important; }
@@ -3679,9 +3679,9 @@ body.ar .ar-inc .ar-barras i .vac-casa { position: absolute; left: 50%; right: a
 .ar .gan-tira7 li:has(.vac-casa) button { height: auto; min-height: 96px; }
 .gan-cal-dia { overflow-wrap: normal; word-break: keep-all; }
 .desc-tit > .vac-casa { width: 1.15em; height: 1.15em; }
-@media (max-width: 360px) { .dr-res b { font-size: min(1.25rem, 6vw); } }
+@media (max-width: 360px) { .dr-res:has(.vac-casa) b { font-size: min(1.25rem, 6vw); } }
 .dsd-centro .vac-chapa, .dsd-centro .vac-chapa > span:last-child { color: var(--vac-t); }
-.dsd-der:empty { display: none; }
+.dsd-fila:has(.vac-casa) .dsd-der:empty { display: none; }
 @media (max-width: 360px) { .dsd-centro .vac-chapa, .ds-tabla .vac-chapa { font-size: min(1rem, 14px); } .dsd-fila:has(.vac-casa) { flex-wrap: wrap; } .dsd-fila:has(.vac-casa) .dsd-der { flex-basis: 100%; } }
 .cb-lcd .vac-chapa { color: #8fe3ea; font-weight: 700; }
 .dia .vac-casa { width: 18px; height: 18px; }
