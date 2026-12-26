@@ -101,7 +101,6 @@
       document.head.appendChild(js);
     }));
   }
-  window.CompanerosMapa = cargaLeaflet; // v503: accesos.js usa el mismo cargador
   async function mapa(yo) {
     let L; try { L = await cargaLeaflet(); } catch (e) { $("cmp-mapa-msg").textContent = T("No se ha podido cargar el mapa. La lista de abajo sí funciona."); $("cmp-mapa-msg").hidden = false; return; }
     if (!MAPA) {
@@ -145,7 +144,6 @@
       if (!datos) $("cmp-cuenta-g").textContent = T("Sin ubicación: mira que el GPS esté encendido");
       return;
     }
-    if (window.Accesos) window.Accesos.con(c.latitude, c.longitude); // v503: solo si lo ha activado, redondeado a unos 25 km
     try {
       const { data: r1, error: e1 } = await sb.rpc("companeros_poner", { p_token: token(), p_codigo: g.codigo || "", p_apodo: g.apodo || "", p_pais: g.pais || "", p_marca: g.marca || "", p_lat: c.latitude, p_lon: c.longitude, ...(g.precisa ? { p_minutos: g.tiempo ? +g.tiempo : null, p_precisa: true } : g.tiempo ? { p_minutos: +g.tiempo } : {}) }); // petición 79: p_precisa solo si lo marca
       if (e1) throw e1;

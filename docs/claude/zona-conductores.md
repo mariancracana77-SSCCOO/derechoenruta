@@ -131,12 +131,9 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 ## v504: números en las tarjetas de Inicio (Lorena, 26/12/2026)
 - `pintaCuentas` en `accion.js` (`#ar-n-muelles`, `#ar-n-mercadillo`): clientes de `ccoo-muelles` (solo lectura) y anuncios de la RPC `mercadillo_lista`, como mucho cada 5 minutos. Con 0 o sin saberlo, no sale número. Prueba: `inicio-cuentas.cjs`.
 
-## v503: puntos rojos en «Compañeros cerca» (Lorena, 26/12/2026)
-- `accesos.js` + `#acc` (estilos al final de `social.css`). Clave nueva `ccoo-accesos` «1»/«0» (y `ccoo-accesos-ya` en sessionStorage: una vez por visita). Apagado por defecto: solo cuenta quien marca la casilla.
-- La posición se redondea en el móvil a 0,25° (unos 25 km) y otra vez en el servidor. Al abrir la app nunca pide el permiso: si no está dado, no cuenta. En iPhone se da cada vez, por eso también llaman a `Accesos.con(lat, lon)` la ruta de Aparcamientos y la luz.
-- Supabase (`herramientas/sql/accesos-v503.sql`): tabla `accesos_zona` (dia, lat, lon, n; RLS sin políticas), RPC públicas `contar_zona` (tope 3000 al día) y `zonas_semana`, tarea `limpiar-accesos-zona` (30 días).
-- No se usa la IP: con datos móviles saldría Madrid o el país de la tarjeta, no dónde está el camión.
-- Prueba: `accesos.cjs`.
+## v503–v505: mapa de entradas, quitado (Lorena, 26/12/2026)
+- La v503 puso en «Compañeros cerca» un mapa de zonas desde donde se entraba en la app. En la v505 pidió quitarlo por completo y no preguntar nada a los compañeros al entrar («creará dudas»). No volver a proponerlo.
+- Fuera `accesos.js`, su prueba y, en Supabase, `accesos_zona`, `contar_zona`, `zonas_semana` y la tarea `limpiar-accesos-zona`. En algún móvil puede quedar la clave `ccoo-accesos`: no se toca.
 
 ## v502: mapa de las rutas (Lorena, 26/12/2026)
 - El despertador y el temporizador de esta versión se quitaron en la v504 (Lorena: «no suenan y no sirve»): una web no puede sonar con seguridad con el móvil bloqueado. Las claves `ccoo-tempo` y `ccoo-despierta` que queden en algún móvil no se tocan ni se usan.
