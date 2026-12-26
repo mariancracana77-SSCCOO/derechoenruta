@@ -546,14 +546,15 @@
   const TIPO_CORTE = { cortada: "Carretera cortada", sentido: "Cortada en un sentido", accidente: "Accidente", restriccion: "Restricción de peso",
     carril: "Carril cortado", obstaculo: "Obstáculo en la vía", retencion: "Retención", obras: "Obras", aviso: "Aviso" };
   const GRAVE = ["cortada", "sentido", "accidente", "restriccion"];
-  const FUENTE_CORTE = { dgt: "DGT", sct: "Servei Català de Trànsit", autobahn: "Autobahn GmbH (Alemania)", bison: "Bison Futé (Francia)", "bison-peaje": "Bison Futé (Francia)" };
+  const FUENTE_CORTE = { dgt: "DGT", sct: "Servei Català de Trànsit", autobahn: "Autobahn GmbH (Alemania)", bison: "Bison Futé (Francia)", "bison-peaje": "Bison Futé (Francia)", euskadi: "Gobierno Vasco (Open Data Euskadi)", cita: "CITA (Luxemburgo)", vlaanderen: "Vlaams Verkeerscentrum (Bélgica)", ndw: "NDW (Países Bajos)", a22: "Autostrada del Brennero (Open Data Hub)", bolzano: "Provincia de Bolzano (Italia)" };
   // ¿Está el aviso EN la carretera de la ruta (no en una que la cruza)? Un punto a ≤ 80 m, o un tramo con los dos extremos a ≤ 150 m.
   // v497: los de las autopistas de peaje de Francia vienen por kilómetro (posición calculada entre dos hitos): hasta 400 m, pero solo si la ruta va por esa misma autopista. Lo usa también rutasegura.js. Va aquí porque este archivo carga antes: al entrar directo por un enlace, la ruta se pinta sin esperar al otro.
-  window.FUENTES_AVISOS = "DGT, Servei Català de Trànsit, Autobahn GmbH, Bison Futé";
+  window.FUENTES_AVISOS = "DGT, Servei Català de Trànsit, Gobierno Vasco (Open Data Euskadi), Autobahn GmbH, Bison Futé, CITA Luxembourg, Vlaams Verkeerscentrum, NDW, Autostrada del Brennero (Open Data Hub), Provincia di Bolzano";
+  const PK_AVISO = { "bison-peaje": 1, euskadi: 1, a22: 1, bolzano: 1 }; // las que dan el sitio por punto kilométrico: hasta 400 m, si es la misma carretera
   window.avisoEnRuta = (x, r, fina, dist) => {
     if (x.fuente === "bison-peaje" && x.lat2 != null && Math.hypot((x.lat2 - x.lat) * 111, (x.lon2 - x.lon) * 78) > 60) x.lat2 = x.lon2 = null; // un tramo así de largo es un cambio de numeración, no un aviso
     const d1 = dist(x.lat, x.lon, fina), d2 = x.lat2 != null ? dist(x.lat2, x.lon2, fina) : null;
-    if (x.fuente === "bison-peaje") { const v = (r.tramos || []).map((t) => String(t.via || "").replace(/\s/g, "")); return v.length ? v.includes(x.via) && (d1 <= 0.4 || (d2 != null && d2 <= 0.4)) : d1 <= 0.15; }
+    if (PK_AVISO[x.fuente]) { const v = (r.tramos || []).map((t) => String(t.via || "").replace(/[\s-]/g, "")), va = v.includes(String(x.via || "").replace(/-/g, "")); if (va || x.fuente === "bison-peaje") return v.length ? va && (d1 <= 0.4 || (d2 != null && d2 <= 0.4)) : d1 <= 0.15; }
     return d1 <= 0.08 || (d2 != null && d1 <= 0.15 && d2 <= 0.15);
   };
   // Todos los avisos del recuadro de la ruta [lat mín, lat máx, lon mín, lon máx], de 1000 en 1000 (el servidor no da más de una vez). Lo usa también rutasegura.js.
@@ -672,7 +673,7 @@
         ${salto("apc-sec-paradas", PARADAS.length ? `Paradas <b>${PARADAS.length}</b>` : "Paradas: ninguna")}
         ${salto("apc-sec-aparc", `Aparcamientos <b>${EN_RUTA.length}</b>`)}
         ${CORTES == null ? "" : salto("rs-enruta", graves ? `Accidentes y cortes <b>${graves}</b>` : "Accidentes y cortes", graves ? " alerta no-restr" : " no-restr")}
-        ${CORTES == null ? "" : salto("apc-sec-cortes", graves ? `Cortes <b>${graves}</b>` : "Cortes: ninguno", graves ? " alerta si-restr" : " si-restr")}
+        ${CORTES == null ? "" : salto("apc-sec-cortes", graves ? `Cortes <b>${graves}</b>` : "Cortes", graves ? " alerta si-restr" : " si-restr")}
         ${c?.conDatos ? salto("apc-sec-peajes", c.total > 0 ? `Peajes <b>≈ ${euros(c.total)}</b>` : "Peajes: 0 €") : ""}
         ${RUTAS.length > 1 ? salto("apc-sec-rutas", `Otras rutas <b>${RUTAS.length - 1}</b>`) : ""}
       </nav>
@@ -690,7 +691,7 @@
       <p class="apc-camion">Ruta calculada para tu camión: ${esc(AJ.camion.alto)} m de alto, ${esc(AJ.camion.peso)} t${AJ.camion.adr ? ", con ADR" : ""}.</p>
       <details class="panel apc-tramos"><summary>Carreteras de la ruta (${RUTA.tramos.length})</summary>
         <ol class="apc-linea">${RUTA.tramos.map(t => `<li><b>${t.via ? `<span class="apc-via">${esc(t.via)}</span>` : "Carreteras locales"}</b>${t.hacia ? ` ${esc(T("hacia {x}", { x: t.hacia }))}` : ""}<small>${t.km} km</small></li>`).join("")}</ol></details>`;
-    $("apc-rs-hueco").appendChild(rs); if (foco) foco.focus({ preventScroll: true });
+    $("apc-rs-hueco").appendChild(rs); if (window.pintaCobRestr) window.pintaCobRestr(); if (foco) foco.focus({ preventScroll: true });
     $("apc-empezar").onclick = empiezaViaje;
     $("apc-cambiar").onclick = () => preguntaBorra(!$("apc-borra-caja").firstChild);
     caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.id === "rs-enruta") d.querySelector('[data-rs-tab="avisos"]').click(); if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });

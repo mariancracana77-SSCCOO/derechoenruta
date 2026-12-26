@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
     if (op.cortes !== false && Array.isArray(r.fina) && r.fina.length > 1) {
       const fina = r.fina as number[][];
       const c = fina.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
-      const { data: cortes } = await admin.from("cortes").select("id,tipo,via,lat,lon,texto,fin").in("tipo", GRAVE)
+      const { data: cortes } = await admin.from("cortes").select("id,tipo,via,lat,lon,texto,fin").in("tipo", GRAVE).not("fuente", "in", "(euskadi,cita,vlaanderen,ndw,a22,bolzano)") // v498: las fuentes nuevas no: aquí la ruta va muy redondeada (1 km) y en Bélgica o Países Bajos saltaría por carreteras de al lado
         .gte("lat", c[0] - 0.03).lte("lat", c[1] + 0.03).gte("lon", c[2] - 0.04).lte("lon", c[3] + 0.04).limit(2000);
       for (const x of cortes ?? []) {
         if (x.fin && Date.parse(x.fin) < ahora) continue;

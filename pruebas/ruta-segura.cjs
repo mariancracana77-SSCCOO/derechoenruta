@@ -97,6 +97,14 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(/Desde aquí/.test(await p.locator("#rs-mapa").innerText().catch(() => "")) || await p.locator(".leaflet-tooltip").count() >= 2, tema + ": se ven «Desde aquí» y «Hasta aquí»");
     ok(/Cerca de|Zona de|del km 40 al km|Aviso en el km|Tramo afectado/.test(await p.locator("#rs-mapa-pie").innerText()), tema + ": dice de qué km a qué km (" + (await p.locator("#rs-mapa-pie").innerText()) + ")");
     await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
+    // v498 (Lorena): dentro de «Carriles cortados, obras y retenciones», abrir y cerrar un tramo no cierra la lista ni mueve la tarjeta
+    await p.click(".rs-mas > summary"); await p.waitForTimeout(200);
+    const dentroMas = async () => { const h = await p.evaluate(() => { const b = document.querySelector(".rs-mas [data-rs-av]"); return { a: b.closest("details").open, x: b.getAttribute("aria-expanded"), t: b.getBoundingClientRect().top, v: b.checkVisibility() }; }); return h; };
+    await p.click(".rs-mas [data-rs-av]"); await p.waitForTimeout(1200); const m1 = await dentroMas();
+    ok(m1.a && m1.v && m1.x === "true" && m1.t > 0 && await p.locator(".rs-mas #rs-mapa").count() === 1, tema + ": al ver un tramo de la lista de obras, la lista sigue abierta con su mapa");
+    await p.click(".rs-mas [data-rs-av]"); await p.waitForTimeout(900); const m2 = await dentroMas();
+    ok(m2.a && m2.v && m2.x === "false" && Math.abs(m2.t - m1.t) < 5, tema + ": al ocultarlo, la lista sigue abierta y la tarjeta no se mueve (" + Math.round(m1.t) + " → " + Math.round(m2.t) + ")");
+    await p.click(".rs-mas > summary"); await p.waitForTimeout(100);
     await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(800);
     const tc = await p.locator("#rs-camaras").innerText();
     ok(/1 cámaras en tu ruta|1 cámara/.test(tc) && /AP-7/.test(tc) && !/N-II/.test(tc), tema + ": Cámaras enseña la de la ruta, no la de otra carretera ni la de otro servidor (" + tc.replace(/\n/g, " | ").slice(0, 120) + ")");

@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 498,
+   "fecha": "2026-12-26",
+   "titulo": "Accidentes y cortes de más países",
+   "cambios": [
+    {
+     "que": "Al calcular una ruta salen también los accidentes, cortes, atascos y obras del País Vasco, Luxemburgo, Bélgica (Flandes y Bruselas), Países Bajos, la autopista A22 de Italia y las carreteras de Bolzano, con datos oficiales cada 15 minutos",
+     "ver": "aparcar"
+    },
+    {
+     "que": "Si en tu ruta hay un país del que todavía no tenemos avisos, la app te lo dice con más precisión, también si es solo una parte, como el sur de Bélgica o el resto de Italia",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En «Carriles cortados, obras y retenciones», al ver u ocultar el tramo de un aviso la lista ya no se cierra",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": 497,
    "fecha": "2026-12-26",
    "titulo": "Accidentes y atascos en las autopistas de peaje de Francia",
