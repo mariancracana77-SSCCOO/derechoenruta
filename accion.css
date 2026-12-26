@@ -3721,6 +3721,7 @@ html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
   html body.ar .ar-inicio .ar-reg-jor, html.ini-simple body.ar #ar-reg .ar-reg-jor:has(.ar-rp) { grid-template-columns: minmax(0, 1fr); }
   body.ar .ar-inicio .ar-inc .ar-cta { height: auto; padding: 10px 14px; line-height: 1.15; text-align: center; }
   body.ar .ar-inicio .ar-rsc .ar-rsc-mapa { opacity: .3; }
+  html body.ar .ar-inicio .ar-reg-pant .ar-reg-tx .ar-reg-limite { white-space: normal; }
 }
 @media (min-width: 1000px) {
   .ar .banda-nueva { margin: 0 0 20px; padding: 16px 64px 16px 20px; border-radius: 14px; }
