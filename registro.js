@@ -447,7 +447,7 @@
     $("rg-resumen").hidden = !!vac; $("rg-avisa").hidden = !!vac;
     $("rg-botones").classList.toggle("ar-elige", jSin !== null); // también aquí (cada segundo): si la jornada se abre o se cierra con el Registro ya abierto, los botones se enteran
     if (vac) {
-      $("rg-que").innerHTML = ico("inicio");
+      if (!$("rg-que").querySelector(".vac-casa")) $("rg-que").innerHTML = window.Vacaciones.casa(true); // se repinta cada segundo: la misma casa, sin parpadeo
       $("rg-tiempo").textContent = T("Vacaciones");
       $("rg-desde").textContent = hastaVac(vac);
     } else if (jSin !== null) {

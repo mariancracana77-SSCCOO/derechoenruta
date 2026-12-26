@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "508"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "509"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -428,6 +428,8 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
   const numPag = (i) => typeof op.pagina === "function" ? op.pagina(i, totalPag) : "Página " + i + " de " + totalPag; // v243: op.pagina, para el PDF en otro idioma
   if (logo) objs[5] = `<< /Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.jpeg.length} >>\nstream\n${logo.jpeg}\nendstream`;
   const mapas = [], mapaObj = (j) => base + paginas.length * 2 + fotos.length * 3 + j; // v271: mapas de fondo de los dibujos de ruta, al final
+  // v509: la misma casa que en la app: tejado, chimenea, paredes, puerta y ventana (estas dos, huecas: relleno par-impar)
+  const CASA_PDF = [[[0, 0.47], [0.5, 0.96], [1, 0.47], [0.94, 0.4], [0.5, 0.83], [0.06, 0.4]], [[0.15, 0.7], [0.15, 0.95], [0.27, 0.95], [0.27, 0.81]], [[0.16, 0.42], [0.5, 0.75], [0.84, 0.42], [0.84, 0], [0.16, 0]], [[0.27, 0], [0.45, 0], [0.45, 0.32], [0.27, 0.32]], [[0.56, 0.18], [0.73, 0.18], [0.73, 0.34], [0.56, 0.34]]];
   paginas.forEach((ls, i) => {
     const usa = [];
     const n = base + i * 2, cont = (logo && i === 0 ? "q 58 0 0 58 40 744 cm /Im1 Do Q\n" : "") + ls.map(r => {
@@ -435,7 +437,7 @@ window.pdfSencillo = (lineas, marca, op = {}) => {
         // casa: true = la casa de las vacaciones delante del texto; tras = { t, tam, neg }: el texto va a continuación de ese otro
         + r.fila.filter(k => k && k.t).map(k => { const tam = k.tam || 10, lado = tam * 0.95, xt = 40 + (k.a === "r" ? (k.x ?? ANCHO) - ancho(k.t, tam, k.neg) : (k.x || 0)) + (k.tras ? ancho(k.tras.t, k.tras.tam || 10, k.tras.neg) + 9 : 0), x = xt + (k.casa && k.a !== "r" ? lado * 1.3 : 0), yb = r.y + (r.alto - tam * 0.72) / 2;
           const xc = k.a === "r" ? xt - lado * 1.3 : xt, P = (a, b) => `${(xc + a * lado).toFixed(2)} ${(yb + (b - 0.08) * lado).toFixed(2)}`;
-          return (k.casa ? `q ${k.blanco ? "1 1 1" : rgb([0.043, 0.42, 0.455])} rg ${P(0, 0.45)} m ${P(0.5, 1)} l ${P(1, 0.45)} l ${P(0.85, 0.45)} l ${P(0.85, 0)} l ${P(0.6, 0)} l ${P(0.6, 0.35)} l ${P(0.4, 0.35)} l ${P(0.4, 0)} l ${P(0.15, 0)} l ${P(0.15, 0.45)} l h f Q\n` : "") + `BT /${k.neg ? "F2" : "F1"} ${tam} Tf ${k.blanco ? "1 1 1" : rgb(k.color)} rg ${x.toFixed(1)} ${(r.y + (r.alto - tam * 0.72) / 2).toFixed(1)} Td (${cp(k.t)}) Tj ET`; }).join("\n");
+          return (k.casa ? `q ${k.blanco ? "1 1 1" : rgb([0.043, 0.42, 0.455])} rg ${CASA_PDF.map(c => c.map(([a, b], n) => P(a, b) + (n ? " l" : " m")).join(" ") + " h").join(" ")} f* Q\n` : "") + `BT /${k.neg ? "F2" : "F1"} ${tam} Tf ${k.blanco ? "1 1 1" : rgb(k.color)} rg ${x.toFixed(1)} ${(r.y + (r.alto - tam * 0.72) / 2).toFixed(1)} Td (${cp(k.t)}) Tj ET`; }).join("\n");
       if (r.barra) { // fondo gris, cada actividad con su alto y color, y las marcas de 0, 6, 12, 18 y 24 h debajo
         const x0 = 48, W = ANCHO - 16, y0 = r.y + 10, h = r.alto - 12;
         return `q 0.93 0.93 0.94 rg ${x0} ${y0.toFixed(1)} ${W} ${h} re f Q\n` + r.barra.map(g => `q ${rgb(g.color)} rg ${(x0 + g.a * W).toFixed(2)} ${y0.toFixed(1)} ${Math.max(0.6, (g.b - g.a) * W).toFixed(2)} ${(h * (g.h || 1)).toFixed(1)} re f Q`).join("\n")
@@ -715,11 +717,12 @@ window.Vacaciones = {
   en(t) { return this.lista().find(x => t >= x.ini && t < x.fin) || null; },
   // 25/12/2026 (Lorena: «en todo sitio donde se vea un día, si es de vacaciones, una casa y Vacaciones»): lo mismo para una fecha «AAAA-MM-DD» y cómo se pinta en
   // todas las pantallas. «casa» = solo el dibujo (celdas pequeñas, con su nombre para lectores de pantalla); «chapa» = la casa y la palabra; «ley» = la leyenda.
+  // Dibujo de la casa (v509, la eligió la usuaria): Game-icons, «house», de Delapouite (CC BY 3.0, https://game-icons.net).
   dia(f) { const [a, m, d] = String(f).split("-").map(Number); return this.en(new Date(a, m - 1, d, 12).getTime()); },
   // v508: lo mismo, pero solo los días que gastan vacaciones (sin sábados, domingos ni festivos, salvo que cuente en naturales): para marcar los calendarios
   gasta(f) { return !!this.dia(f) && (!window.VacacionGasta || window.VacacionGasta(f)); },
   txt: () => typeof window.trRO === "function" ? window.trRO("Vacaciones") : "Vacaciones",
-  casa(muda) { return `<span class="vac-casa"${muda ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(this.txt())}"`}><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg></span>`; },
+  casa(muda) { return `<span class="vac-casa"${muda ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(this.txt())}"`}><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 19.27L25.637 249.638L19.27 256L32 268.73l6.363-6.367L256 44.727l217.637 217.636L480 268.73L492.73 256l-6.367-6.363zM96 48v107.273l64-64.002V48zm160 20.727l-192 192V486h64V320h96v166h224V260.727zM288 320h96v80h-96z"/></svg></span>`; },
   chapa() { return `<span class="vac-chapa">${this.casa(true)}<span>${esc(this.txt())}</span></span>`; },
   ley() { return `<p class="vac-ley">${this.chapa()}</p>`; },
 };

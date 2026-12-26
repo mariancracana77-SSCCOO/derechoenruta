@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 509,
+   "fecha": "2026-12-26",
+   "titulo": "Dibujos de las fiestas más profesionales",
+   "cambios": [
+    {
+     "que": "En «Mi calendario», los festivos salen con la casilla llena del color de la fiesta y un dibujo más serio. Si el color es flojo, se celebra pero se trabaja",
+     "ver": "micalendario"
+    },
+    {
+     "que": "Tus vacaciones salen con la casilla llena de color y una casa nueva, que cambia en toda la app",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
    "v": 508,
    "fecha": "2026-12-26",
    "titulo": "Las vacaciones no cuentan los fines de semana",

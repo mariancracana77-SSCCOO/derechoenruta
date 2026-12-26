@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 509
+
+Mi calendario: dibujos de las 23 fiestas con un estilo serio y único. Festivo = casilla llena del color de la fiesta con número y dibujo en blanco; si solo se celebra, color flojo. Vacaciones, igual: casilla llena de petróleo con una casa nueva en blanco; la casa cambia en toda la app y en los PDF (Game-icons, CC BY 3.0). Luces de Navidad en un solo tono, sin parpadeo. Guía y ayuda al día en los 10 idiomas.
+
 ## Versión 508
 
 Vacaciones: sábados, domingos y festivos no se descuentan ni salen marcados en «Mi calendario», el calendario de CCOO y «Mis incentivos». Al elegir las fechas y en cada periodo se ven los días que se descuentan. Los fines de semana de dentro de las vacaciones van en gris, con leyenda debajo del mes; los demás, como siempre. Enlace al convenio de la app de CCOO en «Mis vacaciones».

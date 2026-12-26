@@ -60,7 +60,7 @@
 
   // ---------- v308: cada fiesta con su dibujo y sus colores (lo pidió Lorena: «pon todas las fiestas de España…
   // navidad que se vea diferente, más original y personalizado según la fiesta, en pascua que sea un huevo») ----------
-  // Dibujos en fiestas-iconos.js (Phosphor, MIT). [dibujo, nota es, nota ro]
+  // Dibujos en fiestas-iconos.js. [dibujo, nota es, nota ro]
   const ESTILO = {
     "Año Nuevo": ["anonuevo", "Empieza el año nuevo.", "Începe anul nou."],
     "Reyes": ["reyes", "Los Reyes Magos traen los regalos.", "Regii Magi aduc darurile."],
@@ -115,10 +115,9 @@
   }
   window.MiCalendarioCelebra = celebraciones; // para las pruebas
   const estilo = (nombre) => ESTILO[nombre] || ["anonuevo", "", ""];
-  // Dibujo a dos tonos (rutas de fiestas-iconos.js). El color NO lo elige cada fiesta: lo pone el CSS según lo que significa
-  // (Lorena: «que cada color tenga un significado»; «rojo para sindicato»): morado = fiesta, no se trabaja; gris = solo informa.
-  // Pegatinas de cada fiesta (v309, fiestas-iconos.js; Lorena: «las versiones mini son sosas, no tienen que ser iconos»).
-  const dib = (n, cls) => { const p = (window.FIESTA_IC || {})[n]; return p ? `<svg class="mc-dib ${cls || ""}" viewBox="${p[0]}" aria-hidden="true" focusable="false">${p[1]}</svg>` : ""; };
+  // v509: insignia de cada fiesta (fiestas-iconos.js): dibujo blanco sobre el color de su tema; el color lo pone el CSS (.mc-f-<fiesta>).
+  // Casilla llena del color de la fiesta = no se trabaja; color flojo = se celebra pero se trabaja.
+  const dib = (n) => { const p = (window.FIESTA_IC || {})[n]; return p ? `<span class="mc-insig mc-f-${n}" aria-hidden="true"><svg viewBox="${p[0]}" focusable="false">${p[1]}</svg></span>` : ""; };
 
   // ---------- Festivos de otros países (v304, lo pidió Lorena: «las fiestas nacionales, internacionales») ----------
   // Solo los festivos de todo el país (no los de cada región), calculados en el móvil, sin internet. Cada conductor elige
@@ -318,8 +317,8 @@
       const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [], ev = enVac(f, mio), va = ev && window.VacacionGasta(f), li = !va && mio.libres.includes(dow);
       const ce = (cel[f] || []).filter(x => x.tipo === "c"), es = fe ? estilo(fe) : null, c0 = ce[0];
       const lbl = d.getDate() + mesF(d.getMonth()) + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (va ? ", " + window.Vacaciones.txt() : "") + (li ? ", " + X("día libre", "zi liberă") : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (ce.length ? ", " + ce.map(x => nomFest(x)).join(", ") : "") + (s ? XE(", fecha del sindicato", ", data sindicatului", ", union date", ", Gewerkschaftstermin", ", data do sindicato", ", datum sindikata", ", date du syndicat", ", data del sindacato", ", data del sindicat", ", termin związku zawodowego") : "") + (r ? ", " + r + (EN() ? (IDI() === "de" ? (r === 1 ? " Erinnerung" : " Erinnerungen") : IDI() === "pt" ? (r === 1 ? " lembrete" : " lembretes") : IDI() === "sr" ? (r === 1 ? " podsetnik" : " podsetnika") : IDI() === "ca" ? (r === 1 ? " recordatori" : " recordatoris") : IDI() === "pl" ? (r === 1 ? " przypomnienie" : r % 10 > 1 && r % 10 < 5 && (r % 100 < 12 || r % 100 > 14) ? " przypomnienia" : " przypomnień") : IDI() === "fr" ? (r === 1 ? " rappel" : " rappels") : IDI() === "it" ? " promemoria" : (r === 1 ? " reminder" : " reminders")) : (r === 1 ? " recordatorio" : " recordatorios")) : "");
-      h += `<button type="button" class="mc-dia${fx.length ? " mc-hay-fuera" : ""}${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe ? " fest fiesta" : dow === 0 && !ver ? " fest" : ""}${ev && !va && !fe && dow % 6 === 0 ? " mc-finde" : ""}${va ? " mc-vac" : ""}${li ? " mc-libre" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}${!fe && c0 ? " mc-cel" : ""}${fe || c0 ? " mc-con-forma mc-f-" + (fe ? es[0] : c0.ic) : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
-        ${fe || c0 ? `<span class="mc-forma" aria-hidden="true"></span>` : ""}<span class="n">${d.getDate()}</span>${fe ? "" : va ? "" : li ? `<span class="mc-fiesta mc-fiesta-libre" aria-hidden="true">${ES(X("Libre", "Liber"))}</span>` : c0 ? "" : f === hoy ? `<span class="mc-fiesta mc-fiesta-hoy" aria-hidden="true">${ES(X("Hoy", "Azi"))}</span>` : ""}${va ? CASA(true) : ""}${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => `<i class="bandera b-${String(x.p).toLowerCase()} mc-mini"></i>`).join("")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
+      h += `<button type="button" class="mc-dia${fx.length ? " mc-hay-fuera" : ""}${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe ? " fest fiesta" : dow === 0 && !ver ? " fest" : ""}${ev && !va && !fe && dow % 6 === 0 ? " mc-finde" : ""}${va ? " mc-vac" : ""}${li ? " mc-libre" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}${!fe && c0 ? " mc-cel" : ""}${fe || c0 ? " mc-con-dib mc-f-" + (fe ? es[0] : c0.ic) : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
+        ${fe || c0 ? dib(fe ? es[0] : c0.ic) : ""}<span class="n">${d.getDate()}</span>${fe ? "" : va ? "" : li && !c0 ? `<span class="mc-fiesta mc-fiesta-libre" aria-hidden="true">${ES(X("Libre", "Liber"))}</span>` : c0 ? "" : f === hoy ? `<span class="mc-fiesta mc-fiesta-hoy" aria-hidden="true">${ES(X("Hoy", "Azi"))}</span>` : ""}${va ? CASA(true) : ""}${fx.length ? `<span class="mc-fuera" aria-hidden="true">${fx.slice(0, 2).map(x => `<i class="bandera b-${String(x.p).toLowerCase()} mc-mini"></i>`).join("")}${fx.length > 2 ? "+" : ""}</span>` : ""}${s ? logo("lc-dia") : ""}${r ? `<span class="mc-rec" aria-hidden="true">${r > 1 ? r : ""}</span>` : ""}</button>`;
     }
     $("mc-dias").innerHTML = h;
     if (!$("mc-ley-vac")) $("mc-dias").insertAdjacentHTML("afterend", `<div id="mc-ley-vac"></div>`);
@@ -337,7 +336,7 @@
     // v309: guirnalda de luces en las tarjetas de Navidad (Lorena: «el árbol es soso, unas luces de Navidad»). A mano: Figma no deja exportar ahora.
     const LUCES = ["navidad", "nochebuena", "nochevieja", "esteban", "reyes"];
     const guirnalda = () => { let b = ""; for (let i = 0; i < 9; i++) { const x = 12 + i * 34.5, y = 9 + 7 * Math.sin(Math.PI * ((i * 34.5 + 12) % 69) / 69); b += `<g class="mc-bom mc-bom${i % 4}"><rect x="${(x - 2.5).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="5" height="4" rx="1"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 5).toFixed(1)}" rx="5" ry="6.5"/></g>`; } return `<svg class="mc-guirnalda" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 Q34.5 22 69 4 T138 4 T207 4 T276 4 T345 4"/>${b}</svg>`; };
-    const tarj = (n, nom, que, nota, cls) => `<div class="mc-ftarj ${cls}${LUCES.includes(n) ? " mc-ft-luces" : ""}">${LUCES.includes(n) ? guirnalda() : ""}${dib(n, "mc-dib-grande")}<span><small>${ES(que)}</small><b>${ES(nom)}</b>${nota ? `<span>${ES(nota)}</span>` : ""}</span></div>`;
+    const tarj = (n, nom, que, nota, cls) => `<div class="mc-ftarj ${cls}${LUCES.includes(n) ? " mc-ft-luces" : ""}">${LUCES.includes(n) ? guirnalda() : ""}${dib(n)}<span><small>${ES(que)}</small><b>${ES(nom)}</b>${nota ? `<span>${ES(nota)}</span>` : ""}</span></div>`;
     if (fe) { const e = estilo(fe); h += tarj(e[0], L(fe), X("Fiesta: no se trabaja", "Sărbătoare: nu se lucrează"), RO() ? e[2] : EN() ? L(e[1]) : e[1], "mc-ft-fest"); }
     ((cel || {})[sel] || []).forEach(x => { h += tarj(x.ic, nomFest(x), x.tipo === "r" ? X("En otra comunidad", "În altă regiune") : X("Se celebra, pero se trabaja", "Se sărbătorește, dar se lucrează"), RO() ? x.n_ro : EN() ? L(x.n_es) : x.n_es, x.tipo === "r" ? "mc-ft-reg" : "mc-ft-cel"); });
     const mioD = ver && ver !== "mio" ? { vac: [], libres: [] } : leeMio();
@@ -361,8 +360,8 @@
 
   function pintaProx(fest, fuera, cel) {
     const hoy = hoyISO(), lim = iso(new Date(Date.now() + 60 * 86400000)), l = [];
-    Object.keys(fest).filter(f => f >= hoy && f <= lim).forEach(f => { const e = estilo(fest[f]); l.push({ f, t: L(fest[f]), k: "fest", d: dib(e[0], "mc-dib-prox") }); });
-    Object.keys(cel || {}).filter(f => f >= hoy && f <= lim).forEach(f => cel[f].filter(x => x.tipo === "c").forEach(x => l.push({ f, t: nomFest(x), k: "fest", cel: 1, d: dib(x.ic, "mc-dib-prox mc-dib-cel") })));
+    Object.keys(fest).filter(f => f >= hoy && f <= lim).forEach(f => { const e = estilo(fest[f]); l.push({ f, t: L(fest[f]), k: "fest", d: dib(e[0]) }); });
+    Object.keys(cel || {}).filter(f => f >= hoy && f <= lim).forEach(f => cel[f].filter(x => x.tipo === "c").forEach(x => l.push({ f, t: nomFest(x), k: "fest", cel: 1, d: dib(x.ic) })));
     // Los de otros países, juntos si se llaman igual el mismo día («Navidad · Francia, Italia»)
     Object.keys(fuera || {}).filter(f => f >= hoy && f <= lim).forEach(f => {
       const g = {}; fuera[f].forEach(x => { (g[nomFest(x)] ||= []).push(nomPais(x.p)); });

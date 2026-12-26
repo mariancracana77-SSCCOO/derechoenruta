@@ -2192,15 +2192,11 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
 #v-micalendario.mc-navidad .mc-cab { position: relative; padding-top: 22px; }
 #v-micalendario.mc-navidad .mc-cab::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 22px;
   background:
-    radial-gradient(circle at 50% 70%, #d93025 0 5px, transparent 6px) 0 0 / 56px 22px repeat-x,
-    radial-gradient(circle at 50% 70%, #1e8e3e 0 5px, transparent 6px) 14px 0 / 56px 22px repeat-x,
-    radial-gradient(circle at 50% 70%, var(--mc-oro) 0 5px, transparent 6px) 28px 0 / 56px 22px repeat-x,
-    radial-gradient(circle at 50% 70%, #1a73e8 0 5px, transparent 6px) 42px 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, #e0b040 0 4px, transparent 5px) 0 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, #e0b040 0 4px, transparent 5px) 14px 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, #e0b040 0 4px, transparent 5px) 28px 0 / 56px 22px repeat-x,
+    radial-gradient(circle at 50% 70%, #e0b040 0 4px, transparent 5px) 42px 0 / 56px 22px repeat-x,
     radial-gradient(ellipse 52% 14px at 50% 0, transparent 9px, color-mix(in srgb, var(--tinta, #333) 45%, transparent) 10px, transparent 11px) 0 0 / 28px 22px repeat-x; }
-@media (prefers-reduced-motion: no-preference) {
-  #v-micalendario.mc-navidad .mc-cab::before { animation: mcLuces 2.4s steps(2, jump-none) infinite; }
-}
-@keyframes mcLuces { 50% { filter: brightness(1.35) saturate(1.2); } }
 
 /* v304: fiestas en las que no se trabaja, bien visibles; mis vacaciones y mis días libres fijos */
 #v-micalendario { --mc-vac: #0b6b74; --mc-vac-f: #d5eef0; --mc-libre-f: #e9f5f6; --mc-fiesta-f: #ece3fa; }
@@ -2334,11 +2330,6 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel .n, :root:not([data-theme="light"]) .mc-dia.sel .mc-fiesta { color: #0d1b2d; } }
 
 /* v308: cada fiesta con su dibujo. El color sale del significado, no de la fiesta: morado = no se trabaja, gris = solo informa */
-.mc-dib { display: block; flex: none; }
-.mc-dia:has(.mc-dib-dia) { overflow: visible; }
-.mc-dia .mc-dib-dia { position: absolute; right: -5px; bottom: -5px; width: 30px; height: 30px; z-index: 1; pointer-events: none; }
-.mc-dia .mc-dib-cel { width: 24px; height: 24px; right: -3px; bottom: -3px; }
-.mc-dia:has(.mc-dib-dia) .n { display: block; transform: translate(-6px, -6px); }
 .mc-dia.sel { color: #fff; }
 .mc-ftarj { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 12px; border-radius: 14px; border: 2px solid var(--mc-fest); background: var(--mc-fiesta-f); }
 .mc-ftarj > span { display: flex; flex-direction: column; gap: 2px; }
@@ -2347,9 +2338,6 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 .mc-ftarj.mc-ft-cel, .mc-ftarj.mc-ft-reg { border: 1px solid var(--linea); background: var(--tarjeta); }
 .mc-ftarj.mc-ft-cel small, .mc-ftarj.mc-ft-reg small { color: var(--suave); }
 .mc-ftarj.mc-ft-reg { padding: 8px 10px; }
-.mc-ftarj.mc-ft-reg .mc-dib-grande { width: 34px; height: 34px; padding: 4px; }
-.mc-dib-grande { width: 64px; height: 64px; padding: 2px; border-radius: 50%; background: var(--tarjeta); }
-.mc-plogo .mc-dib-prox { width: 40px; height: 40px; }
 :root[data-theme="dark"] .mc-dia.sel { color: #0d1b2d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel { color: #0d1b2d; } }
 /* v308: al pulsar un día, la casilla se hunde un poco (se nota que la has tocado) */
@@ -2362,114 +2350,43 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
 .mc-guirnalda { position: absolute; left: 0; right: 0; top: 2px; width: 100%; height: 30px; overflow: visible; }
 .mc-guirnalda path { fill: none; stroke: color-mix(in srgb, var(--tinta, #333) 55%, transparent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .mc-guirnalda rect { fill: color-mix(in srgb, var(--tinta, #333) 60%, transparent); }
-.mc-bom0 ellipse { fill: #d93025; } .mc-bom1 ellipse { fill: #1e8e3e; } .mc-bom2 ellipse { fill: var(--mc-oro); } .mc-bom3 ellipse { fill: #1a73e8; }
-.mc-bom ellipse { filter: drop-shadow(0 0 3px currentColor); }
-.mc-bom0 { color: #ff6b5e; } .mc-bom1 { color: #5ad17a; } .mc-bom2 { color: #ffd36b; } .mc-bom3 { color: #6aa8ff; }
-@media (prefers-reduced-motion: no-preference) {
-  .mc-bom ellipse { animation: mcBombilla 1.6s ease-in-out infinite; }
-  .mc-bom1 ellipse { animation-delay: .4s; } .mc-bom2 ellipse { animation-delay: .8s; } .mc-bom3 ellipse { animation-delay: 1.2s; }
-}
-@keyframes mcBombilla { 50% { opacity: .45; } }
+.mc-bom ellipse { fill: #e0b040; } /* v509: luz cálida, sin colores ni parpadeo */
 
-/* v309 (Lorena: «quiero el encuadre del calendario bien decorado, no iconos sosos; en vez de cuadrado que sea un huevo»):
-   la casilla de cada fiesta tiene la forma de su cosa (huevo en Pascua, árbol en Navidad, corona en Reyes…), hecha con
-   CSS (formas recortadas y fondos). Borde morado = fiesta, no se trabaja; sin borde = se celebra pero se trabaja.
-   Inspirado en Food Holidays y Advent App (dibujo que llena el día). Hecho a mano: Figma y Canva sin créditos. */
-.mc-dia.mc-con-forma { background: transparent; border-color: transparent; overflow: visible; isolation: isolate; }
-.mc-dia.mc-con-forma.fiesta { background: transparent; border-color: transparent; }
-.mc-forma { position: absolute; inset: 1px; z-index: -1; pointer-events: none; --borde: transparent; }
-#v-micalendario .mc-con-forma { --tinta-f: #1b1b1b; }
-.mc-dia.fiesta .mc-forma { --borde: var(--mc-fest); }
-.mc-forma::before, .mc-forma::after { content: ""; position: absolute; inset: 0; clip-path: var(--forma, none); border-radius: var(--radio, 0); }
-.mc-forma::before { background: var(--borde); }
-.mc-forma::after { inset: 2.5px; background: var(--fondo); }
-.mc-dia:not(.fiesta) .mc-forma::after { inset: 0; }
-#v-micalendario .mc-dia.mc-con-forma .n, #v-micalendario .mc-dia.mc-con-forma.sel .n { position: relative; z-index: 1; color: var(--tinta-f); }
-.mc-dia.mc-con-forma.fuera { opacity: .45; }
-.mc-dia.mc-con-forma.sel, .mc-dia.mc-con-forma.sel.fiesta { background: transparent; border-color: transparent; box-shadow: 0 0 0 3px var(--mc-azul); }
-.mc-dia.mc-con-forma.sel .n { color: var(--tinta-f); }
-.mc-dia.mc-con-forma.hoy { box-shadow: 0 0 0 3px var(--mc-azul); }
-:root[data-theme="dark"] .mc-dia.mc-con-forma.sel .n { color: var(--tinta-f); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.mc-con-forma.sel .n { color: var(--tinta-f); } }
-/* Pascua: huevo pintado con franja en zigzag y lunares */
-.mc-f-pascua .mc-forma { --radio: 50% 50% 50% 50% / 62% 62% 40% 40%;
-  --fondo: radial-gradient(circle, #ff7aa8 0 2.5px, transparent 3px) 4px 74% / 10px 8px repeat-x,
-    linear-gradient(135deg, #8fd6c4 33%, transparent 33%) 0 40% / 10px 10px repeat-x, linear-gradient(225deg, #8fd6c4 33%, transparent 33%) 0 40% / 10px 10px repeat-x,
-    linear-gradient(#ffe27a, #ffd04d); }
-/* Navidad: abeto con bolas de colores */
-#v-micalendario .mc-f-navidad { --tinta-f: #fff; }
-.mc-f-navidad .mc-forma { --forma: polygon(50% 0, 70% 26%, 62% 26%, 84% 52%, 74% 52%, 98% 84%, 58% 84%, 58% 100%, 42% 100%, 42% 84%, 2% 84%, 26% 52%, 16% 52%, 38% 26%, 30% 26%);
-  --fondo: radial-gradient(circle, #ff4d4d 0 2.5px, transparent 3px) 30% 58% / 8px 8px no-repeat, radial-gradient(circle, #ffd23f 0 2.5px, transparent 3px) 74% 70% / 8px 8px no-repeat,
-    radial-gradient(circle, #6ab7ff 0 2.5px, transparent 3px) 62% 36% / 8px 8px no-repeat, radial-gradient(circle, #ffd23f 0 2.5px, transparent 3px) 22% 76% / 8px 8px no-repeat,
-    linear-gradient(90deg, #6b3d17 0 0) 50% 100% / 18% 18% no-repeat, linear-gradient(#2f9e55, #1b6e35); }
-.mc-f-navidad .n { text-shadow: 0 1px 2px rgba(0, 0, 0, .6); top: 4px; }
-/* Reyes: corona dorada con joyas */
-.mc-f-reyes .mc-forma { --forma: polygon(2% 22%, 26% 50%, 50% 6%, 74% 50%, 98% 22%, 90% 98%, 10% 98%);
-  --fondo: radial-gradient(circle, #d93025 0 3px, transparent 3.5px) 50% 84% / 10px 10px no-repeat, radial-gradient(circle, #1a73e8 0 2.5px, transparent 3px) 24% 86% / 8px 8px no-repeat,
-    radial-gradient(circle, #1e8e3e 0 2.5px, transparent 3px) 76% 86% / 8px 8px no-repeat, linear-gradient(#ffe07a, #e8b21c); }
-.mc-f-reyes .n { top: 5px; }
-/* Nochebuena: campana */
-.mc-f-nochebuena .mc-forma { --radio: 50% 50% 10% 10% / 70% 70% 10% 10%;
-  --fondo: radial-gradient(circle, #b07a12 0 3px, transparent 3.5px) 50% 96% / 10px 10px no-repeat, linear-gradient(#ffe07a, #f0b429); }
-/* Nochevieja y Año Nuevo: estallido de fuegos con confeti */
-.mc-f-nochevieja .mc-forma, .mc-f-anonuevo .mc-forma { --forma: polygon(50% 0%,59% 17%,75% 7%,74% 26%,93% 25%,83% 41%,100% 50%,83% 59%,93% 75%,74% 74%,75% 93%,59% 83%,50% 100%,41% 83%,25% 93%,26% 74%,7% 75%,17% 59%,0% 50%,17% 41%,7% 25%,26% 26%,25% 7%,41% 17%);
-  --fondo: radial-gradient(circle, #ff7aa8 0 1.5px, transparent 2px) 0 0 / 9px 9px, radial-gradient(circle, #6ab7ff 0 1.5px, transparent 2px) 4px 5px / 11px 10px, radial-gradient(circle, #fff4c2, #ffd23f 60%, #f0a500); }
-/* La Inmaculada: estrella */
-.mc-f-inmaculada .mc-forma { --forma: polygon(50% 0, 63% 34%, 99% 36%, 70% 58%, 81% 96%, 50% 74%, 19% 96%, 30% 58%, 1% 36%, 37% 34%); --fondo: radial-gradient(circle, #fff, #cfe6ff 45%, #7fb2ec); }
-.mc-f-inmaculada .n { top: 3px; }
-/* Sant Esteve: regalo con lazo */
-#v-micalendario .mc-f-esteban { --tinta-f: #fff; }
-.mc-f-esteban .mc-forma { --radio: 6px;
-  --fondo: linear-gradient(90deg, transparent 43%, #ffd23f 43% 57%, transparent 57%), linear-gradient(transparent 26%, #ffd23f 26% 36%, transparent 36%), linear-gradient(#e0453b, #b3261e); }
-.mc-f-esteban .n { text-shadow: 0 1px 2px rgba(0, 0, 0, .6); top: 5px; }
-/* Corazón: San Valentín, Día del Padre, Día de la Madre */
-.mc-f-corazon .mc-forma { --forma: polygon(50% 98%, 8% 58%, 1% 36%, 6% 14%, 22% 3%, 38% 5%, 50% 20%, 62% 5%, 78% 3%, 94% 14%, 99% 36%, 92% 58%); --fondo: linear-gradient(#ff8fb7, #e5487f); }
-.mc-f-corazon .n { top: -3px; }
-/* San Juan (y su noche): llama de hoguera */
-.mc-f-sanjuan .mc-forma, .mc-f-castanyada .mc-forma { --forma: polygon(50% 0, 66% 22%, 82% 38%, 92% 60%, 86% 82%, 70% 97%, 50% 100%, 30% 97%, 14% 82%, 8% 60%, 20% 40%, 30% 48%, 34% 22%);
-  --fondo: radial-gradient(ellipse at 50% 80%, #fff3b0 0 22%, #ffc94d 40%, #ff7a1a 70%, #e0451b); }
-.mc-f-sanjuan .n, .mc-f-castanyada .n { top: 6px; }
-/* Fiesta del Trabajo: bandera roja ondeando */
-#v-micalendario .mc-f-trabajo { --tinta-f: #fff; }
-.mc-f-trabajo .mc-forma { --forma: polygon(3% 10%, 30% 2%, 62% 12%, 97% 4%, 97% 84%, 64% 94%, 32% 84%, 3% 92%); --fondo: linear-gradient(100deg, #e0453b, #b3261e 60%, #d93a30); }
-/* Fiesta Nacional: bandera de España ondeando */
-.mc-f-nacional .mc-forma { --forma: polygon(3% 10%, 30% 2%, 62% 12%, 97% 4%, 97% 84%, 64% 94%, 32% 84%, 3% 92%); --fondo: linear-gradient(#c8102e 0 28%, #ffc400 28% 72%, #c8102e 72%); }
-/* Diada: senyera */
-.mc-f-diada .mc-forma { --forma: polygon(3% 10%, 30% 2%, 62% 12%, 97% 4%, 97% 84%, 64% 94%, 32% 84%, 3% 92%); --fondo: repeating-linear-gradient(#ffd23f 0 11%, #d1121e 11% 22%); }
-.mc-f-diada .n { background: rgba(255, 255, 255, .85); border-radius: 6px; padding: 0 3px; }
-/* Fiesta de otra comunidad: banderín gris */
-.mc-f-region .mc-forma { --forma: polygon(3% 10%, 30% 2%, 62% 12%, 97% 4%, 97% 84%, 64% 94%, 32% 84%, 3% 92%); --fondo: linear-gradient(#e3e8ef, #c9d2de); }
-/* La Asunción: sol de verano con rayos */
-.mc-f-asuncion .mc-forma { --radio: 50%; --fondo: radial-gradient(circle, #ffe680 0 46%, transparent 47%), repeating-conic-gradient(#ffb02e 0 15deg, #ffd23f 15deg 30deg); }
-/* Todos los Santos: castaña */
-#v-micalendario .mc-f-santos { --tinta-f: #fff; }
-.mc-f-santos .mc-forma { --radio: 50% 50% 46% 46% / 64% 64% 36% 36%; --fondo: linear-gradient(transparent 72%, #e9cf9f 72%), radial-gradient(circle at 35% 25%, #a8643a, #6b3a1a 70%); }
-.mc-f-santos .n { text-shadow: 0 1px 2px rgba(0, 0, 0, .6); top: -4px; }
-/* Constitución: pergamino enrollado */
-.mc-f-constitucion .mc-forma { --radio: 8px; --fondo: linear-gradient(#c99a4b, #f3dca6 22%, #fbf0d2 30% 70%, #f3dca6 78%, #c99a4b); }
-/* Viernes y Jueves Santo: cruz */
-#v-micalendario .mc-f-santo { --tinta-f: #fff; }
-.mc-f-santo .mc-forma { --forma: polygon(32% 0, 68% 0, 68% 22%, 96% 22%, 96% 48%, 68% 48%, 68% 100%, 32% 100%, 32% 48%, 4% 48%, 4% 22%, 32% 22%); --fondo: linear-gradient(#8f5bc4, #5b2a86); }
-.mc-f-santo .n { top: 4px; font-size: .95rem; }
-/* Domingo de Ramos: hoja de palma */
-.mc-f-ramos .mc-forma { --forma: polygon(50% 0, 80% 18%, 96% 50%, 80% 82%, 50% 100%, 20% 82%, 4% 50%, 20% 18%);
-  --fondo: linear-gradient(90deg, transparent 48%, #2e7d32 48% 52%, transparent 52%), linear-gradient(#b5e39a, #6cc04a); }
-.mc-f-ramos .n { background: rgba(255, 255, 255, .85); border-radius: 6px; padding: 0 3px; }
-/* Carnaval: antifaz con los dos ojos */
-.mc-f-carnaval .mc-forma { --radio: 46% 46% 50% 50% / 38% 38% 62% 62%;
-  --fondo: radial-gradient(ellipse 13% 11% at 28% 40%, #3a0f2e 90%, transparent 100%), radial-gradient(ellipse 13% 11% at 72% 40%, #3a0f2e 90%, transparent 100%),
-    radial-gradient(circle, #fff 0 1.5px, transparent 2px) 0 0 / 8px 8px, linear-gradient(135deg, #ff7ac6, #a0297a); }
-.mc-f-carnaval .n { top: 9px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
-/* Sant Jordi: libro abierto con una rosa */
-.mc-f-santjordi .mc-forma { --radio: 4px 4px 8px 8px; --fondo: radial-gradient(circle, #d93025 0 4px, transparent 4.5px) 86% 18% / 12px 12px no-repeat,
-    linear-gradient(90deg, #fff 0 48%, #c9b48a 48% 52%, #fff 52%), linear-gradient(#f7ecd4, #f7ecd4); }
-/* Día de los Inocentes: carita sonriente */
-.mc-f-inocentes .mc-forma { --radio: 50%; --fondo: radial-gradient(ellipse 30% 18% at 50% 74%, #7a4a00 0 60%, transparent 66%), linear-gradient(#ffe680, #ffc93c); }
-.mc-f-inocentes .n { top: -4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .mc-f-nochevieja .mc-forma::after, .mc-f-anonuevo .mc-forma::after { animation: mcBrilla 2.4s ease-in-out infinite; }
-}
-@keyframes mcBrilla { 50% { filter: brightness(1.15) saturate(1.2); } }
+/* v509 (Lorena y su padre: «más profesionales, parecen de niños, sin quitarlos y que representen bien cada tema»): cada fiesta lleva su insignia,
+   un cuadrito con el color de su tema y el dibujo en blanco, igual que la casa de las vacaciones. */
+.mc-insig { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--fc, #55606e); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+.mc-insig svg { width: 74%; height: 74%; display: block; }
+/* la casilla (la usuaria eligió la «A»): festivo = casilla entera del color de la fiesta, con número y dibujo en blanco; si solo se celebra, el mismo color muy flojo.
+   Con vacaciones, los dos dibujos uno al lado del otro. */
+.mc-dia.mc-con-dib { --k: #fff; }
+.mc-dia.mc-con-dib:not(.sel) { background: var(--fc); border-color: transparent; }
+.mc-dia.mc-cel:not(.sel, .mc-vac) { --k: var(--fc); background: color-mix(in srgb, var(--fc) 14%, var(--tarjeta)); }
+.mc-dia.mc-cel.mc-libre:not(.sel) { background: var(--mc-vac-f); border-color: var(--mc-vac); }
+.mc-dia.mc-con-dib .mc-insig { position: absolute; inset: auto 0 3px; width: auto; height: 19px; border-radius: 0; background: none; box-shadow: none; color: var(--k); }
+.mc-dia.mc-con-dib .mc-insig svg { width: 18px; height: 18px; }
+.mc-dia.mc-con-dib .n { position: relative; top: -9px; } .mc-dia.mc-con-dib:not(.sel) .n { color: var(--k); }
+/* con banderas de otros países encima, la casilla es más alta: banderas, número y dibujo sin pisarse */
+.mc-dia.mc-con-dib.mc-hay-fuera { min-height: 64px; } .mc-dia.mc-con-dib.mc-hay-fuera .n { top: -6px; } .mc-dia.mc-con-dib.fuera { opacity: .6; }
+.mc-dia:is(.mc-con-dib, .mc-vac) .mc-rec { bottom: -3px; left: auto; right: -2px; transform: none; min-width: 12px; height: 12px; line-height: 12px; z-index: 3; box-shadow: 0 0 0 1.5px var(--tarjeta); } /* el recordatorio, en la esquina */
+.mc-dia.mc-con-dib.hoy:not(.sel) { box-shadow: 0 0 0 3px var(--mc-azul); }
+:root[data-theme="dark"] .mc-dia.mc-cel:not(.sel, .mc-vac) { --k: color-mix(in srgb, var(--fc) 40%, #fff); } :root[data-theme="dark"] .mc-dia.mc-con-dib.sel { --k: #0d1b2d; }
+:root[data-theme="dark"] .mc-dia.mc-cel:not(.sel, .mc-vac, .mc-libre) { background: color-mix(in srgb, var(--fc) 30%, var(--tarjeta)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.mc-cel:not(.sel, .mc-vac) { --k: color-mix(in srgb, var(--fc) 40%, #fff); } :root:not([data-theme="light"]) .mc-dia.mc-con-dib.sel { --k: #0d1b2d; }
+  :root:not([data-theme="light"]) .mc-dia.mc-cel:not(.sel, .mc-vac, .mc-libre) { background: color-mix(in srgb, var(--fc) 30%, var(--tarjeta)); } }
+/* v509: las vacaciones, igual que las fiestas: casilla llena de su color, con el número y la casa en blanco */
+.mc-dia.mc-vac:not(.sel, .fiesta) { --k: #fff; background: #0b6b74; border-color: transparent; } .mc-dia.mc-vac:not(.sel) .n { color: #fff; }
+.mc-dia .vac-casa { width: 19px; height: 19px; bottom: 3px; color: #fff; } :root[data-theme="dark"] .mc-dia.sel .vac-casa { color: #0d1b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-dia.sel .vac-casa { color: #0d1b2d; } }
+:is(.mc-ley, .mc-pfila, .mc-mio-t) .vac-casa { background: #0b6b74; color: #fff; border-radius: 6px; } :is(.mc-ley, .mc-pfila, .mc-mio-t) .vac-casa svg { width: 74%; height: 74%; }
+.mc-pfila .vac-casa { width: 34px; height: 34px; border-radius: 9px; }
+.mc-dia.mc-con-dib .vac-casa { left: calc(50% - 20px); right: auto; transform: none; width: 19px; height: 19px; min-width: 0; min-height: 0; } .mc-dia.mc-con-dib.mc-vac .mc-insig { padding-left: 20px; }
+@media (max-width: 350px) { .mc-dia.mc-con-dib .vac-casa { width: 16px; height: 16px; bottom: 4px; left: calc(50% - 16.5px); } .mc-dia.mc-con-dib.mc-vac .mc-insig { padding-left: 17px; } .mc-dia.mc-con-dib.mc-vac .mc-insig svg { width: 15px; height: 15px; } }
+.mc-ftarj > .mc-insig { display: grid; gap: 0; width: 56px; height: 56px; border-radius: 14px; } .mc-ftarj.mc-ft-reg > .mc-insig { width: 36px; height: 36px; border-radius: 9px; }
+.mc-plogo:has(> .mc-insig) { width: 34px; height: 34px; } .mc-plogo .mc-insig { width: 34px; height: 34px; border-radius: 9px; }
+.mc-f-anonuevo { --fc: #23457a; } .mc-f-reyes { --fc: #8a6206; } .mc-f-santo { --fc: #4f3a70; } .mc-f-pascua { --fc: #2c7180; } .mc-f-trabajo { --fc: #8c4a17; } .mc-f-sanjuan { --fc: #a8431a; } 
+.mc-f-asuncion { --fc: #a35c00; } .mc-f-diada { --fc: #5d2020; } .mc-f-santos { --fc: #54463a; } .mc-f-constitucion { --fc: #33506f; } .mc-f-inmaculada { --fc: #2d6795; } .mc-f-navidad { --fc: #1c6240; } 
+.mc-f-esteban { --fc: #8c2f3a; } .mc-f-nacional { --fc: #33415c; } .mc-f-ramos { --fc: #466b2a; } .mc-f-carnaval { --fc: #742f72; } .mc-f-corazon { --fc: #a52c50; } .mc-f-santjordi { --fc: #93202c; } 
+.mc-f-nochebuena { --fc: #93661a; } .mc-f-nochevieja { --fc: #4c3a86; } .mc-f-inocentes { --fc: #4b6170; } .mc-f-region { --fc: #55606e; } .mc-f-castanyada { --fc: #a8431a; }
 
 /* v309 (Lorena: «sigue lo que nos quedó pendiente de los encabezados»): el resto de herramientas con la forma y el color de
    su objeto, sin dibujo dentro, igual que v297. Calcula = calculadora con su pantalla · Mi hora ordinaria = reloj de pared ·
@@ -3027,9 +2944,9 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 :root[data-theme="dark"] #v-micalendario { --mc-pais: #1fb6cc; --mc-pais-f: rgba(31, 182, 204, .22); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-pais: #1fb6cc; --mc-pais-f: rgba(31, 182, 204, .22); } }
 .mc-mini { display: inline-block; width: 15px; height: 10px; border-radius: 2px; margin-right: 2px; vertical-align: top; box-shadow: 0 0 0 1px rgb(0 0 0 / .3); }
-.mc-dia.mc-hay-fuera:not(.sel) { background: var(--mc-pais-f); }
+.mc-dia.mc-hay-fuera:not(.sel, .mc-con-dib) { background: var(--mc-pais-f); }
 .mc-fuera { right: 2px; white-space: nowrap; }
-.mc-dia.mc-hay-fuera:not(.sel)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 0 0 9px 9px; background: var(--mc-pais); }
+.mc-dia.mc-hay-fuera:not(.sel, .mc-con-dib)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 0 0 9px 9px; background: var(--mc-pais); }
 /* 12/12/2026: en «Apuntar algo a mano», lo escondido (casilla «Sigue en marcha» y el fin) se esconde de verdad aunque otras reglas le den display */
 #rg-mano [hidden] { display: none !important; }
 #rg-mano .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
@@ -3629,14 +3546,17 @@ body.ar .ar-perdido, html.con-cab-app body.ar .ar-perdido { min-width: min-conte
 :root { --vac: #0b6b74; --vac-i: #fff; --vac-t: #0b5a62; }
 :root[data-theme="dark"] { --vac: #6fd3dc; --vac-i: #06282c; --vac-t: #8fe3ea; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --vac: #6fd3dc; --vac-i: #06282c; --vac-t: #8fe3ea; } }
-.vac-casa { display: inline-grid !important; place-items: center; flex: none !important; width: 1.35em; height: 1.35em; margin: 0; padding: 0; min-width: 18px; min-height: 18px; border-radius: .32em; background: var(--vac); color: var(--vac-i); vertical-align: -.3em; opacity: 1; }
-.vac-casa svg.icono { display: block !important; width: 78% !important; height: 78% !important; margin: 0; color: var(--vac-i) !important; stroke: currentColor; stroke-width: 2.4; opacity: 1; }
+.vac-casa { display: inline-grid !important; place-items: center; flex: none !important; width: 1.35em; height: 1.35em; margin: 0; padding: 0; min-width: 18px; min-height: 18px; color: var(--vac-t); vertical-align: -.3em; opacity: 1; }
+.vac-casa svg { display: block; width: 100%; height: 100%; margin: 0; }
+.vac-chapa .vac-casa, .desc-tit > .vac-casa, .ar-paso .vac-casa, .gan-cal-dia.sel .vac-casa { color: inherit; }
+body.ar .ar-inc .ar-barras i .vac-casa { color: var(--vac-t); opacity: 1; } body.ar .ar-inc .ar-barras i:not(.ar-sin) .vac-casa { color: #0b5a62; } /* sobre el billete, siempre claro */
+.ar-reg-pant .vac-casa { color: #8fe3ea; } @media (max-width: 999px) { html.ini-simple #ar-reg .ar-reg-pant .vac-casa { color: var(--vac-t); } } /* solo ahí la pantalla es clara */
+.ar .gan-tira7 .fest .vac-casa { color: #fff; }
 .vac-chapa { display: inline-flex !important; flex-wrap: wrap; align-items: center; gap: .4em; max-width: 100%; color: var(--vac-t); font-weight: 700; font-style: normal; text-transform: none; letter-spacing: normal; line-height: 1.2; vertical-align: middle; }
 .vac-chapa > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .vac-ley { margin: 8px 2px; font-size: .95rem; }
-.mc-dia .vac-casa { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 5px; z-index: 2; }
-.mc-dia.mc-vac:not(.mc-con-forma) .n { position: relative; top: -8px; }
-.mc-dia.mc-con-forma .vac-casa { left: -3px; bottom: -3px; transform: none; }
+.mc-dia .vac-casa { position: absolute; left: 50%; transform: translateX(-50%); z-index: 2; }
+.mc-dia.mc-vac:not(.mc-con-dib) .n { position: relative; top: -8px; }
 body.ar .ar-inc .ar-barras i.ar-vac { min-height: 28px; }
 body.ar .ar-inc .ar-barras i .vac-casa { position: absolute; left: 50%; right: auto; top: auto; bottom: 5px; transform: translateX(-50%); width: 20px; height: 20px; margin: 0; }
 .mc-mio-t .vac-casa, .mc-pfila .vac-casa { font-size: 1rem; }
@@ -3798,6 +3718,7 @@ body.ar #v-cerca .cer-ruta { min-height: 64px; border: 0; border-radius: 16px; b
 #v-registro .rg-ahora.rg-vac-gr { --tono: var(--p-des-s); --letra: var(--p-des-t); }
 #v-registro .rg-ahora.rg-vac-gr :is(.rg-que, .rg-tiempo, .rg-desde) { color: var(--letra); }
 #v-registro .rg-ahora.rg-vac-gr .rg-tiempo { font-size: clamp(1.7rem, 9.5vw, 3.2rem); }
+#v-registro .rg-vac-gr .rg-que .vac-casa { width: 44px; height: 44px; } .ar-reg-ic:has(> .vac-casa), .gd-ic:has(> .vac-casa) { background: none; box-shadow: none; } .ar-reg-ic > .vac-casa { width: 42px; height: 42px; } .gd-ic > .vac-casa { width: 36px; height: 36px; }
 #v-registro .rg-cf-vac { display: grid; justify-items: center; gap: 2px; margin: 0; padding: 10px 0; text-align: center; }
 #v-registro .rg-cf-vac b { font: 800 1.6rem/1.15 var(--fa); color: var(--p-des-t); }
 #v-descansos .desc-estado .desc-vaca .desc-vac-gr { font-size: clamp(1.5rem, 9vw, 3rem); }
