@@ -3731,6 +3731,28 @@ html body.ar .ar-inicio .ar-atajos a.sin-red { filter: grayscale(.85); }
 html body.ar .ar-inicio .ar-atajos .ar-at-n { position: absolute; top: 10px; right: 10px; min-width: 30px; padding: 5px 7px 4px; border-radius: 6px; background: #fff; color: #302522; font: 900 1rem/1 var(--fa); text-align: center; text-shadow: none; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
 html body.ar .ar-inicio .ar-atajos .ar-at-n[hidden] { display: none; }
 html body.ar .ar-inicio .ar-atajos a[href="#mercadillo"] .ar-at-n { color: #4a2a10; }
+/* v505: vacaciones en «Mi calendario»: disfrutados y los que faltan, uno al lado del otro */
+html body.ar .ar-inicio .ar-atajos .ar-at-v { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; text-shadow: none; }
+html body.ar .ar-inicio .ar-atajos .ar-at-v[hidden] { display: none; }
+html body.ar .ar-inicio .ar-atajos .ar-at-v > span { display: grid; justify-items: center; gap: 2px; min-width: 42px; padding: 5px 5px 4px; border-radius: 6px; background: #fff; color: #0c3a63; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+/* en rojo los hechos y en verde los que faltan (Lorena) */
+html body.ar .ar-inicio .ar-atajos .ar-at-v > span { background: #b3201c; color: #fff; }
+html body.ar .ar-inicio .ar-atajos .ar-at-v > span + span { background: #17743a; }
+html body.ar .ar-inicio .ar-atajos .ar-at-v b { font: 900 1rem/1 var(--fa); font-variant-numeric: tabular-nums; }
+html body.ar .ar-inicio .ar-atajos .ar-at-v small { font: 700 .6875rem/1.1 var(--fa); white-space: nowrap; }
+@container (max-width: 19em) { html body.ar .ar-inicio .ar-atajos .ar-at-v { right: 6px; gap: 4px; } html body.ar .ar-inicio .ar-atajos .ar-at-v > span { min-width: 36px; padding: 5px 4px 4px; } }
+/* v505: «Mis vacaciones» de este año, arriba en Mi calendario */
+.mc-ano { margin: 0 0 14px; padding: 14px 16px 10px; }
+.mc-ano h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.mc-ano-n { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mc-ano-n p { margin: 0; padding: 10px 8px; border-radius: 12px; background: #b3201c; color: #fff; text-align: center; }
+.mc-ano-n p + p { background: #17743a; }
+.mc-ano-n b { display: block; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.mc-ano summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.mc-ano summary i { margin-left: auto; color: var(--mc-azul, var(--azul)); font-style: normal; font-weight: 700; text-decoration: underline; }
+.mc-ano details[open] summary i { display: none; }
+.mc-ano-u { display: grid; gap: 8px; margin: 10px 0; }
+.mc-ano-mas b { color: var(--rojo); }
 
 /* v496: el tiempo, los avisos y las cámaras, dentro del resultado de «Aparcamientos en mi ruta» */
 #rs-enruta { margin: 22px 0 16px; } #rs-enruta > h2 { margin: 0 0 12px; } .zc-herr#rs-enruta > *, #rs-mapaoff-sitio > * { max-width: none; }

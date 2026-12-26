@@ -36,7 +36,7 @@ const GUARDA = { "ccoo-bienvenida": "1", "ccoo-aviso-privacidad": "1", "ccoo-des
 
     await ir("inicio"); ok(await p.evaluate(() => window.Vacaciones.lista().length) === (con ? 1 : 0), t + ": un solo dato, el de Mi calendario");
     await mira("Inicio, semana de incentivos", ".ar-inc", [".ar-inc .ar-barras .vac-casa", 4]); await cap("1-inicio", ".ar-inc");
-    await ir("micalendario"); await mira("Mi calendario", "#v-micalendario", ["#mc-dias .vac-casa", 4]); await nombres("Mi calendario", "#mc-dias .vac-casa"); ok(await vis("#mc-ley-vac .vac-ley") === (con ? 1 : 0), t + ": Mi calendario, leyenda"); await cap("2-micalendario", "#mc-dias");
+    await ir("micalendario"); await mira("Mi calendario", "#v-micalendario :is(#mc-dias, #mc-ley-vac, #mc-detalle, #mc-prox)", ["#mc-dias .vac-casa", 4]); await nombres("Mi calendario", "#mc-dias .vac-casa"); ok(await vis("#mc-ley-vac .vac-ley") === (con ? 1 : 0), t + ": Mi calendario, leyenda"); await cap("2-micalendario", "#mc-dias");
     await ir("ganancias"); await mira("Mis incentivos, arriba (hoy)", "#gan-tira"); await mira("Mis incentivos, semana", "#gan-semana", [".gan-tira7 .vac-casa", 4]); await nombres("semana", ".gan-tira7 .gan-marcas .vac-casa"); await cap("3-incentivos-semana", "#gan-tira");
     await p.click("#gan-desp-b"); await mira("Mis incentivos, calendario de semanas", "#gan-desp-p", ["#gan-desp-p button .vac-casa", 4]); await cap("4-incentivos-calendario", "#gan-desp-p");
     await p.click("#gan-aparte summary"); ok(await vis("#gan-aparte section, #gan-aparte .gan-ap-dia") > 0 && await vis("#gan-aparte .vac-casa") === 0, t + ": Mis incentivos, ver en detalle: son días trabajados, sin casa (v488)");

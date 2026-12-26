@@ -4,8 +4,16 @@
   {
    "v": 505,
    "fecha": "2026-12-26",
-   "titulo": "Sin el mapa de entradas",
+   "titulo": "Tus días de vacaciones, en Inicio",
    "cambios": [
+    {
+     "que": "En Inicio, la tarjeta «Mi calendario» lleva dos números: los días de vacaciones que llevas y los que te faltan este año",
+     "ver": "inicio"
+    },
+    {
+     "que": "Al abrir «Mi calendario», arriba, un recuadro para poner los días que te tocan según tu convenio (salen 25 laborables)",
+     "ver": "micalendario"
+    },
     {
      "que": "En «Compañeros cerca» ya no está el mapa de puntos rojos de dónde se entra en la app. «Encender mi luz» sigue igual",
      "ver": "companeros"

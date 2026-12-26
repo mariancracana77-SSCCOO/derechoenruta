@@ -670,6 +670,9 @@
   function pintaCuentas() {
     let n = 0; try { const d = JSON.parse(localStorage.getItem("ccoo-muelles") || "null"); n = d && Array.isArray(d.fichas) ? d.fichas.length : 0; } catch (_) { /* sin cuaderno */ }
     ponCuenta("muelles", n); ponCuenta("mercadillo", ANUNCIOS);
+    // v505 (Lorena): en «Mi calendario», los días de vacaciones disfrutados y, al lado, los que faltan (micalendario.js)
+    let q = null; try { q = window.MisVacaciones && window.MisVacaciones(); } catch (_) { /* sin número */ } const bv = $("ar-n-vac");
+    if (bv && q) { bv.hidden = false; bv.innerHTML = [[q.hechos, "hechos"], [q.faltan, "faltan"]].map(([k, t]) => `<span><b>${k}</b><small>${esc(tr(t))}</small></span>`).join(""); }
     if (Date.now() - anunciosT < 300000 || document.hidden || !$("v-inicio").classList.contains("activa") || typeof sb === "undefined" || !sb) return;
     anunciosT = Date.now();
     sb.rpc("mercadillo_lista").then(({ data, error }) => { if (error || !Array.isArray(data)) { anunciosT = 0; return; } ANUNCIOS = data.length; ponCuenta("mercadillo", ANUNCIOS); }, () => { anunciosT = 0; });

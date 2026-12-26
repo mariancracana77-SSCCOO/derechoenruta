@@ -238,6 +238,21 @@
   window.MiCalendarioHoy = () => { const d = new Date(), f = hoyISO(), fe = festivos(d.getFullYear())[f] || null, mio = leeMio();
     return { f, festivo: fe, dib: fe ? estilo(fe)[0] : null, vac: enVac(f, mio), libre: mio.libres.includes(d.getDay()), recs: deDia(f).length }; };
 
+  // v505 (Lorena, 26/12/2026): cuántos días de vacaciones llevas y cuántos te faltan este año, para la tarjeta de Inicio y el recuadro de arriba.
+  // Clave NUEVA «ccoo-vacaciones-ano» {n: días al año, u: "lab" | "nat"}, solo en este móvil. Sin ella: 25 laborables, los del convenio (calc_ajustes).
+  // Se cuentan los días apuntados en este calendario: disfrutados = hasta hoy; los que tienen trabajo apuntado no cuentan (manda el trabajo).
+  const KEY_A = "ccoo-vacaciones-ano";
+  const leeAno = () => { try { const o = JSON.parse(localStorage.getItem(KEY_A) || "null"); if (o && Number.isInteger(o.n) && o.n >= 1 && o.n <= 99) return { n: o.n, u: o.u === "nat" ? "nat" : "lab", puesto: true }; } catch (_) { /* los del convenio */ } return { n: 25, u: "lab", puesto: false }; };
+  function cuentaVac() {
+    const a = leeAno(), hoy = hoyISO(), y = +hoy.slice(0, 4), fe = festivos(y); let hechos = 0, luego = 0;
+    if (window.Vacaciones) for (const v of window.Vacaciones.lista()) for (const d = new Date(v.ini); +d < v.fin; d.setDate(d.getDate() + 1)) {
+      const f = iso(d); if (d.getFullYear() !== y || (a.u === "lab" && (d.getDay() % 6 === 0 || fe[f]))) continue;
+      if (f <= hoy) hechos++; else luego++;
+    }
+    return { ...a, ano: y, hechos, luego, faltan: Math.max(0, a.n - hechos), demas: Math.max(0, hechos + luego - a.n) };
+  }
+  window.MisVacaciones = cuentaVac;
+
   // ---------- Fechas del sindicato (lo que publica el padre en el panel) ----------
   const sindicato = () => (typeof D === "object" && Array.isArray(D.eventos) ? D.eventos : []).filter(e => typeof esSindical === "function" ? esSindical(e) : false);
   const logo = (c) => (typeof logoCCOO === "function" ? logoCCOO(c) : "");
@@ -302,7 +317,7 @@
     pintaDia(fest, sin, fuera, cel);
     pintaProx(fest, fuera, cel);
     pintaPaises(elegidos);
-    pintaMio();
+    pintaMio(); pintaAno();
   }
 
   function pintaDia(fest, sin, fuera, cel) {
@@ -415,6 +430,20 @@
       <p class="mc-nota">${ES(X("Marca los días de la semana que siempre libras.", "Bifează zilele pe care le ai mereu libere."))}</p>
       <div class="mc-paises-l mc-libres-l">${DSEM_L.map(([n, es, r]) => `<label class="mc-pchip"><input type="checkbox" data-mc-libre="${n}"${m.libres.includes(n) ? " checked" : ""}>${ES(X(es, r))}</label>`).join("")}</div></details>`;
   }
+  // v505: recuadro de arriba, «Mis vacaciones de este año»: lo disfrutado, lo que falta y cuántos días tocan
+  function pintaAno(aviso) {
+    const c = $("mc-ano"); if (!c) return;
+    const q = cuentaVac(), abierto = c.querySelector("details")?.open, Lv = (t, v) => typeof window.trRO === "function" ? window.trRO(t, v) : t.replace(/\{(\w+)\}/g, (m, k) => v[k]);
+    c.innerHTML = `<h2>${CASA(true)} ${ES(L("Mis vacaciones"))} ${q.ano}</h2>
+      <div class="mc-ano-n"><p><b>${q.hechos}</b><span>${ES(L("días disfrutados"))}</span></p><p><b>${q.faltan}</b><span>${ES(L("días que te faltan"))}</span></p></div>
+      ${Math.min(q.luego, q.faltan) ? `<p class="mc-nota">${ES(Lv("De los que te faltan, ya apuntados para más adelante: {n}", { n: Math.min(q.luego, q.faltan) }))}</p>` : ""}${q.demas ? `<p class="mc-nota mc-ano-mas"><b>${ES(Lv("Tienes apuntados días de más: {n}", { n: q.demas }))}</b></p>` : ""}
+      <p class="mc-acc">${btnV("data-mc-vac-pon", "mas", "Poner vacaciones")}</p>
+      <details${abierto || aviso ? " open" : ""}><summary>${ES(L("Días que te tocan al año"))}: <b>${q.n} ${ES(L(q.u === "nat" ? "naturales" : "laborables"))}</b><i>${ES(L("Cambiar"))}</i></summary>
+        <form class="mc-form" data-mc-ano autocomplete="off"><div class="mc-fila"><label for="mc-ano-d">${ES(L("Días de vacaciones al año, según tu convenio"))}</label><input id="mc-ano-d" name="n" type="number" inputmode="numeric" min="1" max="99" step="1" required value="${q.n}"></div>
+          <div class="mc-ano-u" role="radiogroup" aria-label="${ES(L("Cómo se cuentan"))}">${[["lab", "Laborables: de lunes a viernes, sin festivos"], ["nat", "Naturales: todos los días"]].map(([k, t]) => `<label class="mc-pchip"><input type="radio" name="u" value="${k}"${q.u === k ? " checked" : ""}>${ES(L(t))}</label>`).join("")}</div>
+          <button type="submit" class="mc-btn mc-guardar">${ic("check", "p")}${ES(L("Guardar"))}</button><p class="mc-aviso" id="mc-ano-aviso" role="status">${ES(aviso || "")}</p></form>
+        <p class="mc-nota">${ES(L("El convenio de aquí dice 25 días laborables al año. Se cuentan los días que apuntas en este calendario; los que tienen trabajo apuntado, no. La fiesta de tu pueblo no se descuenta sola."))}</p></details>`;
+  }
   function pintaPaises(elegidos) {
     const c = $("mc-paises"); if (!c) return;
     const abierto = c.querySelector("details")?.open;
@@ -467,6 +496,10 @@
     if (fv) { e.preventDefault(); let d = fv.d.value, h = fv.h.value; const okF = (x) => /^\d{4}-\d\d-\d\d$/.test(x);
       if (!okF(d) || !okF(h)) return; if (h < d) [d, h] = [h, d];
       ponVac(d, h, fv.dataset.mcVacEd == null ? null : +fv.dataset.mcVacEd); return; }
+    const fa = e.target.closest("[data-mc-ano]");
+    if (fa) { e.preventDefault(); const n = Math.round(+fa.n.value); if (!(n >= 1 && n <= 99)) return; let bien = true;
+      try { localStorage.setItem(KEY_A, JSON.stringify({ n, u: fa.u.value === "nat" ? "nat" : "lab" })); } catch (_) { bien = false; }
+      pintaAno(L(bien ? "Guardado." : "No se ha podido guardar en este móvil.")); dispatchEvent(new Event("mi-vacaciones")); return; }
     const f = e.target.closest("[data-mc-form]"); if (!f) return; e.preventDefault();
     const t = f.t.value.replace(/\s+/g, " ").trim().slice(0, 140), h = /^\d\d:\d\d$/.test(f.h.value) ? f.h.value : "";
     if (!t) return;
@@ -479,7 +512,7 @@
   const alEntrar = () => { if (location.hash.replace("#", "") === "micalendario") { if (!V.querySelector("form:focus-within")) pinta(); if (irVac) { irVac = false; setTimeout(veMio, 350); } } };
   let irVac = false; document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-vac-ir]")) irVac = true; }); // «Cambiar mis vacaciones» de Descansos: abre la lista
   addEventListener("hashchange", alEntrar);
-  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P || e.key === KEY_M) { vacBorra = vacEdita = vacPreg = diaVac = null; pinta(); } });
+  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P || e.key === KEY_M || e.key === KEY_A) { vacBorra = vacEdita = vacPreg = diaVac = null; pinta(); } });
   addEventListener("focus", alEntrar);
   addEventListener("mi-idioma", pinta); // v474: al cambiar de idioma o cuando acaba de llegar su archivo (meses y días)
   pinta(); setTimeout(pinta, 2500);

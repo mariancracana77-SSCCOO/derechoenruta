@@ -87,7 +87,7 @@ Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Ad
 
 ## Versión 505
 
-Se quita por completo el mapa de dónde se entra en la app («Compañeros cerca»). «Encender mi luz» sigue igual.
+Se quita por completo el mapa de dónde se entra en la app («Compañeros cerca»). «Encender mi luz» sigue igual. En Inicio, la tarjeta «Mi calendario» lleva los días de vacaciones disfrutados y los que faltan; dentro, un recuadro para poner los días del convenio.
 
 ## Versión 504
 

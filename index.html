@@ -404,7 +404,7 @@
         </a>
       </div>
       <div class="ar-atajos" aria-label="Atajos">
-        <a href="#micalendario"><span data-i="calendario"></span><span>Mi calendario</span></a>
+        <a href="#micalendario"><span data-i="calendario"></span><span>Mi calendario</span><span class="ar-at-v" id="ar-n-vac" hidden></span></a>
         <a href="#muelles"><span data-i="muelle"></span><span>Clientes</span><b class="ar-at-n" id="ar-n-muelles" translate="no" hidden></b></a>
         <a href="#mercadillo" data-red><span data-i="carro"></span><span>Mercadillo de compañeros</span><b class="ar-at-n" id="ar-n-mercadillo" translate="no" hidden></b></a>
         <a href="#companeros" data-red><span data-i="grupo"></span><span>Compañeros cerca</span></a>
@@ -1740,6 +1740,7 @@
   <section class="vista zc-herr" id="v-micalendario">
     <h1 class="titulo-vista">Mi calendario</h1>
     <p class="intro-vista">Los festivos, tus recordatorios y las fechas del sindicato. Toca un día para ver qué hay o apuntar algo. Lo que apuntas se queda solo en este móvil.</p>
+    <div class="panel mc-ano" id="mc-ano"></div>
     <div class="mc-cab"><button type="button" class="btn-ic" id="mc-ant" aria-label="Mes anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq"/></svg></button><b id="mc-mes" aria-live="polite"></b><button type="button" class="btn-ic" id="mc-sig" aria-label="Mes siguiente"><svg class="icono" aria-hidden="true"><use href="#i-der"/></svg></button></div>
     <button type="button" class="mc-btn mc-hoybtn" id="mc-hoy">Ir a hoy</button>
     <div class="mc-ver" id="mc-ver" role="group" aria-label="Qué ver en el calendario"></div>
