@@ -30,7 +30,7 @@
     if (!/^[a-f0-9]{48}$/.test(g.token || "")) { const b = new Uint8Array(24); crypto.getRandomValues(b); g.token = [...b].map(x => x.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (_) { /* */ } }
     return g.token;
   };
-  const hace = (f) => { const m = Math.floor((Date.now() - new Date(f)) / 60000); return m < 60 ? (m < 2 ? L("ahora") : L("hace") + " " + m + " min") : m < 1440 ? L("hace") + " " + Math.floor(m / 60) + " h" : new Date(f).toLocaleDateString("es-ES", { day: "numeric", month: "short" }); };
+  const hace = (f) => { const m = Math.floor((Date.now() - new Date(f)) / 60000); return m < 60 ? (m < 2 ? L("ahora") : trRO("hace {n} min", { n: m })) : m < 1440 ? trRO("hace {n} h", { n: Math.floor(m / 60) }) : new Date(f).toLocaleDateString("es-ES", { day: "numeric", month: "short" }); };
   const antigua = (f) => (Date.now() - new Date(f)) > DIAS_ANTIGUA * 864e5;
   const chipAntigua = (f) => antigua(f) ? ` <span class="nor-chip foro-antigua">${esc(L("Antigua: puede estar desactualizada"))}</span>` : "";
   const normas = () => `<p class="zc-pista foro-normas"><b>${esc(L("Normas del foro, en corto."))}</b> ${esc(L(NORMAS))}</p>`;
@@ -50,7 +50,9 @@
     catch (_) { detalle = { fallo: true }; }
     pinta(); const t = $("foro-detalle"); if (t) t.scrollIntoView({ block: "start" });
   }
-  const quien = (x) => x.mio ? `<b class="foro-yo">${esc(L("Tú"))}</b>` : `<b>${esc(x.quien)}</b>`;
+  // El servidor manda «Compañero 5E0»: la palabra se traduce, las tres letras no
+  const nom = (q) => String(q || "").replace(/^Compañero(?= )/, () => L("Compañero"));
+  const quien = (x) => x.mio ? `<b class="foro-yo">${esc(L("Tú"))}</b>` : `<b>${esc(nom(x.quien))}</b>`;
   const acciones = (tipo, x) => x.mio ? `<button type="button" class="enlace-desact" data-foro-quita="${tipo}:${x.id}">${esc(L("Quitar lo mío"))}</button>`
     : `<button type="button" class="enlace-desact" data-foro-denuncia="${tipo}:${x.id}">${esc(L("Denunciar"))}</button>`;
   function pinta() {
@@ -81,7 +83,7 @@
     f.innerHTML = temas.length ? [["", "Todo"], ...hay.map(c => [c, CAT[c]])].map(([c, t]) => `<button type="button" class="filtro${cat === c ? " activo" : ""}" data-foro-cat="${esc(c)}" aria-pressed="${cat === c}">${esc(L(t))}</button>`).join("") : "";
     const vis = temas.filter(t => !cat || t.categoria === cat);
     z.innerHTML = vis.length ? vis.map(t => `<button type="button" class="panel foro-item" data-foro-abre="${t.id}"><span class="nor-chip">${esc(L(CAT[t.categoria] || CAT.otras))}</span>${chipAntigua(t.creado)}<b>${esc(t.titulo)}</b>
-      <small>${t.mio ? esc(L("Tú")) : esc(t.quien)} · ${t.respuestas ? esc(t.respuestas === 1 ? L("1 respuesta") : t.respuestas + " " + L("respuestas")) : esc(L("sin respuestas"))} · ${esc(hace(t.ultima))}</small>${ic("der", "p foro-ch")}</button>`).join("")
+      <small>${t.mio ? esc(L("Tú")) : esc(nom(t.quien))} · ${t.respuestas ? esc(t.respuestas === 1 ? L("1 respuesta") : t.respuestas + " " + L("respuestas")) : esc(L("sin respuestas"))} · ${esc(hace(t.ultima))}</small>${ic("der", "p foro-ch")}</button>`).join("")
       : `<div class="panel nor-vacia">${ic("grupo")}<p><b>${esc(L("Todavía no hay preguntas."))}</b></p><p>${esc(L("Pregunta algo a otros conductores: una duda del tacógrafo, de los descansos, del convenio o de los incentivos."))}</p></div>`;
     z.insertAdjacentHTML("beforeend", normas());
   }

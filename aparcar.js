@@ -447,7 +447,7 @@
   function pintaUltima() {
     const b = $("apc-ultima"), u = leeUltima(); if (!b) return;
     b.hidden = !u; if (!u) return;
-    b.innerHTML = `Abrir la última ruta: <b>${esc(u.r.desde?.nombre || "")} → ${esc(u.r.hasta?.nombre || "")}</b><small>Calculada el ${esc(new Date(u.t).toLocaleString("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))}. Sirve aunque no tengas cobertura.</small>`;
+    b.innerHTML = `${esc(T("Abrir la última ruta:"))} <b>${esc(u.r.desde?.nombre || "")} → ${esc(u.r.hasta?.nombre || "")}</b><small>${esc(T("Calculada el {f}. Sirve aunque no tengas cobertura.", { f: new Date(u.t).toLocaleString(LOC(), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) }))}</small>`;
   }
   async function abreUltima() {
     const u = leeUltima(); if (!u) return;
@@ -647,7 +647,7 @@
       ${rutasHTML()}
       <p class="apc-camion">Ruta calculada para tu camión: ${esc(AJ.camion.alto)} m de alto, ${esc(AJ.camion.peso)} t${AJ.camion.adr ? ", con ADR" : ""}.</p>
       <details class="panel apc-tramos"><summary>Carreteras de la ruta (${RUTA.tramos.length})</summary>
-        <ol class="apc-linea">${RUTA.tramos.map(t => `<li><b>${t.via ? `<span class="apc-via">${esc(t.via)}</span>` : "Carreteras locales"}</b>${t.hacia ? ` hacia ${esc(t.hacia)}` : ""}<small>${t.km} km</small></li>`).join("")}</ol></details>`;
+        <ol class="apc-linea">${RUTA.tramos.map(t => `<li><b>${t.via ? `<span class="apc-via">${esc(t.via)}</span>` : "Carreteras locales"}</b>${t.hacia ? ` ${esc(T("hacia {x}", { x: t.hacia }))}` : ""}<small>${t.km} km</small></li>`).join("")}</ol></details>`;
     $("apc-empezar").onclick = empiezaViaje;
     $("apc-cambiar").onclick = borraRuta;
     caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -867,7 +867,7 @@
   const retraso = (minRuta) => PARADAS.filter(q => q.min <= minRuta).reduce((s, q) => s + q.dura, 0);
   const llegaA = (t0, minRuta) => new Date(t0 + (minRuta + retraso(minRuta)) * 60000);
   const diaHora = (d) => { const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const dd = new Date(d); dd.setHours(0, 0, 0, 0); const dif = Math.round((dd - hoy) / 864e5);
-    return (dif === 0 ? "hoy" : dif === 1 ? "mañana" : d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric" })) + " a las " + hora(d); };
+    const h = hora(d); return dif === 0 ? T("hoy a las {h}", { h }) : dif === 1 ? T("mañana a las {h}", { h }) : T("{d} a las {h}", { d: d.toLocaleDateString(LOC(), { weekday: "long", day: "numeric" }), h }); };
   const campoHM = (k, txt) => { const v = +AJ[k] || 0; return `<label class="apc-hm-campo"><span>${txt}</span><span class="apc-hm"><input inputmode="numeric" maxlength="2" data-hm="${k}" data-p="h" value="${Math.floor(v / 60) || ""}" placeholder="0" aria-label="${txt}: horas"><small>h</small><input inputmode="numeric" maxlength="2" data-hm="${k}" data-p="m" value="${v % 60 || ""}" placeholder="0" aria-label="${txt}: minutos"><small>min</small></span></label>`; };
   function pintaParadas() {
     const caja = $("apc-sec-paradas"); if (!caja || !RUTA) return;
@@ -881,7 +881,7 @@
         <label class="check"><input type="checkbox" id="apc-diez"${AJ.diezHoras ? " checked" : ""}> Hoy puedo conducir 10 h (dos veces por semana)</label>
         <label class="check"><input type="checkbox" id="apc-reducido"${AJ.reducido ? " checked" : ""}> Mi descanso diario será reducido (9 h)</label>
       </details>
-      <p class="apc-llegada">Llegas a ${esc(RUTA.hasta.nombre)} <b>${esc(diaHora(fin))}</b>${PARADAS.length ? ` con ${[nP ? (nP === 1 ? "1 pausa" : nP + " pausas") : "", nD ? (nD === 1 ? "1 descanso diario" : nD + " descansos diarios") : ""].filter(Boolean).join(" y ")}` : ", sin parar"}.</p>
+      <p class="apc-llegada">${esc(T("Llegas a {x}", { x: RUTA.hasta.nombre }))} <b>${esc(diaHora(fin))}</b>${PARADAS.length ? " " + esc(T("con {x}", { x: [nP ? (nP === 1 ? T("1 pausa") : T("{n} pausas", { n: nP })) : "", nD ? (nD === 1 ? T("1 descanso diario") : T("{n} descansos diarios", { n: nD })) : ""].filter(Boolean).reduce((a, b) => T("{a} y {b}", { a, b })) })) : esc(T(", sin parar"))}.</p>
       ${PARADAS.length ? `<ol class="apc-paradas-lista">${PARADAS.map(q => { const ll = new Date(t0 + (q.min + q.antes) * 60000), c = candidatos(q);
         return `<li class="apc-parada ${q.tipo}"><div class="apc-parada-cab"><b>${q.tipo === "pausa" ? "Pausa de 45 min" : `Descanso diario (${q.dura / 60} h)`}</b><span>km ${Math.round(q.km)} · ${esc(diaHora(ll))}</span></div>
           ${c.length ? `<p class="apc-nota">Aparcamientos en los 40 km de antes:</p><ul class="apc-lista">${c.map(x => tarjeta(x, x.kmRuta, llegaA(t0, x.minRuta))).join("")}</ul>`
@@ -1171,7 +1171,7 @@
       <p class="apc-nota">Le llega a la sección sin saber quién lo manda. Si está bien, lo corrigen para todos. No pongas teléfonos ni nombres de personas.</p>
       <p class="msg" role="status" aria-live="polite"></p>
       <div class="botones"><button type="submit" class="btn">Enviar</button><button type="button" class="btn sec" data-no>Cancelar</button></div></form>`;
-    document.body.appendChild(v);
+    document.body.appendChild(v); window.RO_APLICA?.(); // la ventana está fuera de la vista: se traduce al abrirla
     const f = v.querySelector("form"), msg = f.querySelector(".msg"), cierra = () => v.remove();
     v.onclick = (e) => { if (e.target === v) cierra(); };
     f.querySelector("[data-no]").onclick = cierra;
@@ -1243,7 +1243,7 @@
       <p class="apc-nota">Sale enseguida para todos, sin saber quién lo manda. Si varios compañeros dicen cosas distintas, sale lo que diga la mayoría. Para quitar lo que dijiste, elige «No lo sé» o borra las plazas.</p>
       <p class="msg" role="status" aria-live="polite"></p>
       <div class="botones"><button type="submit" class="btn">Enviar</button><button type="button" class="btn sec" data-no>Cancelar</button></div></form>`;
-    document.body.appendChild(v);
+    document.body.appendChild(v); window.RO_APLICA?.(); // la ventana está fuera de la vista: se traduce al abrirla
     const f = v.querySelector("form"), msg = f.querySelector(".msg"), cierra = () => v.remove();
     v.onclick = (e) => { if (e.target === v) cierra(); };
     f.querySelector("[data-no]").onclick = cierra;
@@ -1526,7 +1526,7 @@
       const delante = (CORTES || []).filter(x => GRAVE.includes(x.tipo) && x.kmRuta > yaKm - 0.3);
       $("apc-cortes-viaje").innerHTML = delante.length ? `<ul class="apc-lista apc-cortes">${delante.slice(0, 3).map(x => corteHTML(x, x.kmRuta - yaKm)).join("")}</ul>` : "";
       if (delante[0] && delante[0].id !== VIAJE.ultCorte) { VIAJE.ultCorte = delante[0].id; habla(`Atención: ${TIPO_CORTE[delante[0].tipo]}${delante[0].via ? " en la " + delante[0].via : ""}, a ${Math.round(delante[0].kmRuta - yaKm)} kilómetros.`); }
-      $("apc-viaje-info").textContent = mejor > 3 ? "Te has salido de la ruta calculada: los kilómetros pueden no cuadrar." : `Quedan ${Math.round(pts[pts.length - 1][2] - yaKm)} km hasta ${RUTA.hasta.nombre}.`;
+      $("apc-viaje-info").textContent = mejor > 3 ? "Te has salido de la ruta calculada: los kilómetros pueden no cuadrar." : T("Quedan {k} km hasta {x}.", { k: Math.round(pts[pts.length - 1][2] - yaKm), x: RUTA.hasta.nombre });
     } else {
       // Sin destino: los que hay delante en la dirección en la que vas (rumbo del GPS o de los dos últimos puntos)
       if (!CERCA.length) CERCA = await cargaPaises(paisesDe([[a, o]]));

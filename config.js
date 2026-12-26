@@ -609,8 +609,10 @@ window.coincide = (texto, q) => {
     let b = document.getElementById("banda-version");
     if (!b) { b = document.createElement("div"); b.id = "banda-version"; b.className = "banda-version"; b.setAttribute("role", "status"); document.body.appendChild(b); }
     if (b.dataset.lista && !actualizar) return; // si ya pide «Actualizar», no se vuelve a «Bajando…»
-    b.innerHTML = `<span></span>${actualizar ? `<button type="button" class="btn">Actualizar</button>` : ""}`;
-    b.querySelector("span").textContent = texto;
+    const tr = (s) => window.trRO ? window.trRO(s) : s; // la banda está fuera de lo que traduce ro.js
+    b.innerHTML = `<span></span>${actualizar ? `<button type="button" class="btn"></button>` : ""}`;
+    b.querySelector("span").textContent = tr(texto);
+    if (actualizar) b.querySelector("button").textContent = tr("Actualizar");
     if (actualizar) { b.dataset.lista = "1"; b.querySelector("button").addEventListener("click", () => location.reload()); }
   }
   const listo = () => banda("Hay una versión nueva.", true);

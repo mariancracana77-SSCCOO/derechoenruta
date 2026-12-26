@@ -440,7 +440,7 @@
     // Más
     "Buscar herramienta": "Caută un instrument", "No hay ninguna herramienta con ese nombre.": "Nu există niciun instrument cu acest nume.",
     "Buscar en toda la app": "Caută în toată aplicația",
-    "En ruta": "Pe drum", "Trabajo diario": "Munca de zi cu zi", "Carga": "Încărcătura", "Aprender y papeles": "Învățare și acte",
+    "En ruta": "Pe drum", "Trabajo diario": "Munca de zi cu zi", "Carga": "Încărcare", "Aprender y papeles": "Învățare și acte",
     "Mi convenio": "Contractul meu", "Entre compañeros": "Între colegi", "Del sindicato (CCOO)": "De la sindicat (CCOO)", "Del sindicato": "De la sindicat",
     "Publicaciones para conductores": "Publicații pentru șoferi",
     "Restricciones en mi ruta": "Restricții pe traseul meu", "Clientes": "Clienți", "Gálibos y túneles": "Gabarite și tuneluri",
@@ -577,7 +577,7 @@
     "Todavía nadie ha contestado": "Încă nu a răspuns nimeni",
     "abrió el tema": "a deschis subiectul",
     "Tu respuesta": "Răspunsul tău",
-    "Sin teléfonos, emails ni enlaces. Sale como «Compañero» con tres letras, no con tu nombre.": "Fără telefoane, emailuri sau linkuri. Apari ca «Compañero» cu trei litere, nu cu numele tău.",
+    "Sin teléfonos, emails ni enlaces. Sale como «Compañero» con tres letras, no con tu nombre.": "Fără telefoane, emailuri sau linkuri. Apari ca «Coleg» cu trei litere, nu cu numele tău.",
     "Contestar": "Răspunde",
     "sin respuestas": "fără răspunsuri",
     "Todavía no hay temas.": "Încă nu sunt subiecte.",
@@ -716,7 +716,7 @@
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
   const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-rutasegura", "#v-normativa", "#v-foro",
-    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente", "#aviso-privacidad"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
+    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente", "#aviso-privacidad", ".apc-mal-velo"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const puesto = new WeakMap(); // nodo de texto → lo que le hemos puesto (para no volver a traducir lo ya traducido)
@@ -738,7 +738,9 @@
           if (par === "SCRIPT" || par === "STYLE" || (par === "OPTION" && !n.parentNode.hasAttribute("value")) || n.parentNode.closest("[translate='no'], .zc-idioma, #ar-idioma")) continue;
           if (puesto.get(n) === n.nodeValue && guardado.has(n)) continue;
           const t = norm(n.nodeValue); if (!t) continue;
-          const r = aMano(t); if (r == null || r === t) continue;
+          let r = aMano(t); if (r == null || r === t) continue;
+          // v479: «Carga» es la actividad del registro («Încărcare»), salvo en el grupo de «Más», que es la mercancía
+          if (t === "Carga" && idioma() === "ro" && n.parentNode.closest(".ar-grupo h2")) r = "Încărcătura";
           guardado.set(n, n.nodeValue); // si la herramienta ha escrito algo nuevo en el mismo sitio, lo nuevo es lo que se devuelve al volver al español
           n.nodeValue = n.nodeValue.replace(t, () => r); puesto.set(n, n.nodeValue);
         }
@@ -750,6 +752,7 @@
     } finally { observa(); }
   }
   let obs = null, pendiente = 0;
+  window.RO_APLICA = () => aplica(); // para lo que se abre fuera de las vistas (ventanas de Aparcar)
   function observa() {
     if (!obs || !DICC[idioma()]) return;
     RAICES.forEach(sel => document.querySelectorAll(sel).forEach(r => obs.observe(r, { childList: true, subtree: true, characterData: true })));
