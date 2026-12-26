@@ -71,7 +71,7 @@ registraHerramientas("fr", {
   "Gracias: tus compañeros verán que está lleno durante {h} horas.": "Merci : tes collègues verront qu'il est complet pendant {h} heures.",
   "Gracias: tus compañeros verán que está abierto durante {h} horas.": "Merci : tes collègues verront qu'il est ouvert pendant {h} heures.",
   "No se ha podido enviar el aviso. Comprueba que tienes internet.": "L'alerte n'a pas pu être envoyée. Vérifie ta connexion internet.",
-  "Atención: {a} en la {v}, a {k} kilómetros.": "Attention : {a} sur la {v}, à {k} kilomètres.",
+  "Atención: {a} en la {v}, a {k} kilómetros.": "Attention : {a} sur {v}, à {k} kilomètres.",
   "Atención: {a}, a {k} kilómetros.": "Attention : {a}, à {k} kilomètres.",
   "Próximo aparcamiento abierto: {x}, a {k} kilómetros.": "Prochain parking ouvert : {x}, à {k} kilomètres.",
   "{n} plazas para camiones.": "{n} places pour camions.",
