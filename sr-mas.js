@@ -201,7 +201,7 @@ window.SR_MAS = {
   "Elige días o semanas": "Izaberi dane ili sedmice",
   "En los días elegidos no hay nada apuntado.": "U izabranim danima nema ničeg upisanog.",
   "Idioma del PDF": "Jezik PDF-a",
-  "En árabe y en serbio no se puede: la letra del PDF no tiene esas letras.": "Na arapskom i srpskom nije moguće: font u PDF-u nema ta slova.",
+  "En serbio no se puede: la letra del PDF no tiene esas letras.": "Na srpskom ne može: font PDF-a nema ta slova.",
   "Enviar por WhatsApp u otra app": "Pošalji preko WhatsApp-a ili druge aplikacije",
   "¿Dónde lo guardo?": "Gde da ga sačuvam?",
   "Elegir la carpeta y el nombre": "Izaberi fasciklu i naziv",

@@ -103,7 +103,7 @@
     async function carga() {
       const idi = miIdioma(), mio = ++turno;
       msg.textContent = ""; msg.className = "msg";
-      vista.setAttribute("dir", idi === "ar" ? "rtl" : "ltr"); vista.setAttribute("lang", idi || "es");
+      vista.setAttribute("dir", "ltr"); vista.setAttribute("lang", idi || "es");
       caja.setAttribute("dir", "ltr");
       let mapa = {};
       const entero = grupo !== "multas" && !!idi && !!window.cargaIdioma && await window.cargaIdioma(idi); // v472: idioma completo a mano: sin traducción automática (menos Multas: el padre cambia sus textos en el panel)

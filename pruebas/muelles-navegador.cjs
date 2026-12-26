@@ -125,8 +125,9 @@ const { chromium } = require('playwright');
   ok(!v3.g && !v3.no && v3.sels === 0, 'móvil en rumano: la herramienta sale en español y sin selector repetido');
   await p3.evaluate(() => ponMiIdioma('ro')); await p3.waitForTimeout(600); v3 = await verP3();
   ok(v3.g === 'ro' && v3.no, 'rumano: se recuerda y sale el aviso de que la libreta no se traduce');
-  await p3.evaluate(() => ponMiIdioma('ar')); await p3.waitForTimeout(600); v3 = await verP3();
-  ok(v3.dir === 'rtl', 'árabe de derecha a izquierda');
+  // v493 (Lorena: «quita el árabe por completo»): quien lo tenía elegido ve la app en español y no se toca lo que guardó
+  await p3.evaluate(() => { localStorage.setItem('ccoo-mi-idioma', 'ar'); dispatchEvent(new Event('mi-idioma')); }); await p3.reload(); await p3.waitForTimeout(1200);
+  ok(await p3.evaluate(() => miIdioma() === '' && !IDIOMAS.ar && localStorage.getItem('ccoo-mi-idioma') === 'ar' && !document.querySelector('[dir=rtl]')), 'el árabe ya no está: quien lo tenía ve la app en español');
   await p3.evaluate(() => ponMiIdioma('')); await p3.waitForTimeout(600); v3 = await verP3();
   ok(!v3.g && !v3.no && v3.dir !== 'rtl', 'volver al español lo deja como estaba');
   await c3.close();

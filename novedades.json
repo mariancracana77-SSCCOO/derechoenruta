@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 493,
+   "fecha": "2026-12-26",
+   "titulo": "El árabe ya no está",
+   "cambios": [
+    {
+     "que": "Se ha quitado el árabe de toda la app. Quien lo tuviera puesto la verá en español. Quedan 10 idiomas, todos con textos revisados",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": 492,
    "fecha": "2026-12-26",
    "titulo": "Toda la app en polaco",

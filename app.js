@@ -1494,7 +1494,7 @@ function colocaMenuIdiomas(menu, btn) {
 function menuIdiomas(caja, btn) {
   let ult = ""; try { ult = localStorage.getItem("ccoo-ultimo-idioma") || ""; } catch (_) {}
   const lista = Object.entries(IDIOMAS).filter(([k]) => k !== "it" /* v474: la función «traducir» aún no tiene italiano */).sort((x, y) => (y[0] === ult) - (x[0] === ult));
-  caja.insertAdjacentHTML("beforeend", `<div class="menu-idiomas" role="menu"><p class="menu-aviso">Traducción automática con IA: puede tener errores. Si hay dudas, vale el texto en español.</p>${lista.map(([k, n]) => `<button role="menuitem" data-idioma="${k}" class="${k === ult ? "activo" : ""}" ${k === "ar" ? 'dir="rtl"' : ""}>${n}</button>`).join("")}</div>`);
+  caja.insertAdjacentHTML("beforeend", `<div class="menu-idiomas" role="menu"><p class="menu-aviso">Traducción automática con IA: puede tener errores. Si hay dudas, vale el texto en español.</p>${lista.map(([k, n]) => `<button role="menuitem" data-idioma="${k}" class="${k === ult ? "activo" : ""}">${n}</button>`).join("")}</div>`);
   colocaMenuIdiomas(caja.querySelector(".menu-idiomas"), btn);
   btn.setAttribute("aria-expanded", "true");
   caja.querySelector(".menu-idiomas [role=menuitem]")?.focus();
@@ -1559,7 +1559,7 @@ async function traduceReg(reg, idioma) {
       const t = texto[el.dataset.campo]; if (t == null) return;
       if (el.dataset.original == null) el.dataset.original = el.innerHTML;
       el.innerHTML = el.dataset.resumen ? esc(resumenPlano(t, +el.dataset.resumen)) : (el.tagName === "H3" || el.hasAttribute("data-plano")) ? esc(t) : textoHTML(t);
-      if (idioma === "ar") el.setAttribute("dir", "rtl"); else el.removeAttribute("dir");
+      el.removeAttribute("dir");
     });
     reg.dataset.idiomaActual = idioma;
     if (!reg.closest("[data-reg-lista]") && !reg.querySelector(".aviso-trad")) {

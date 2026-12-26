@@ -88,7 +88,7 @@
     try { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000); return; } catch (e) {}
     try { if (navigator.share) navigator.share({ files: [new File([blob], nombre, { type: "application/json" })], title: nombre }); } catch (e) {}
   }
-  // ---- textos del aviso y de la guía «¿Cómo lo arreglo?» (en todos los idiomas hechos a mano; el árabe, en español) ----
+  // ---- textos del aviso y de la guía «¿Cómo lo arreglo?» (en todos los idiomas) ----
   var TX = {
     es: { corto: "Este aparato no deja guardar. Lo que apuntes se guarda en una memoria de reserva, pero guárdalo también en un archivo.", como: "¿Cómo lo arreglo?", guarda: "Guardar mis datos en un archivo", cierra: "Cerrar", gt: "Cómo arreglar el guardado", gs: "Tus datos no se borran. No toques nada que diga «Borrar datos».", sol: "Mientras tanto la app funciona y lo que apuntas queda en la reserva.", img: "Dibujo del paso",
       sec: ["Abre derechoenruta.app con Chrome (no desde WhatsApp ni en modo incógnito).", "Toca los tres puntos y entra en «Configuración».", "Entra en «Privacidad y seguridad» y después en «Cookies de terceros».", "Elige «Permitir cookies de terceros» (o al menos NO «Bloquear») y, en «Sitios que pueden usar cookies», toca «Añadir» y escribe derechoenruta.app.", "Vuelve a la app y recárgala. Si ya no sale el aviso rojo, está arreglado. Si sigue, escribe chrome://policy en Chrome y mándanos una foto (puede ser una tablet de empresa)."],

@@ -201,7 +201,7 @@ window.PT_MAS = {
   "Elige días o semanas": "Escolhe dias ou semanas",
   "En los días elegidos no hay nada apuntado.": "Nos dias escolhidos não há nada registado.",
   "Idioma del PDF": "Idioma do PDF",
-  "En árabe y en serbio no se puede: la letra del PDF no tiene esas letras.": "Em árabe e em sérvio não é possível: a letra do PDF não tem essas letras.",
+  "En serbio no se puede: la letra del PDF no tiene esas letras.": "Em sérvio não é possível: a letra do PDF não tem essas letras.",
   "Enviar por WhatsApp u otra app": "Enviar por WhatsApp ou outra app",
   "¿Dónde lo guardo?": "Onde o guardo?",
   "Elegir la carpeta y el nombre": "Escolher a pasta e o nome",

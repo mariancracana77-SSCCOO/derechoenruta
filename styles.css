@@ -422,11 +422,9 @@ a.proxima:hover { border-color: var(--azul); }
 .traducir { position: relative; display: inline-flex; }
 .menu-idiomas { position: absolute; bottom: calc(100% + 6px); right: 0; z-index: 15; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: 6px; display: grid; min-width: 150px; }
 .menu-idiomas button { border: 0; background: none; text-align: left; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-.menu-idiomas button[dir=rtl] { text-align: right; }
 .menu-idiomas button:hover { background: var(--fondo); }
 /* Con nueve idiomas el menú se hacía tan alto que se salía por arriba en el móvil: dos columnas y, si aun así no cabe, se desplaza */
 .menu-idiomas { grid-template-columns: 1fr 1fr; max-height: min(58vh, 320px); overflow-y: auto; overscroll-behavior: contain; }
-[dir=rtl] ul { padding-right: 20px; padding-left: 0; }
 .accesos { grid-template-columns: repeat(2, 1fr) !important; }
 @media (min-width: 620px) and (max-width: 859px) { .accesos { grid-template-columns: repeat(3, 1fr) !important; } }
 
@@ -1731,7 +1729,6 @@ b.gan-fecha { cursor: default; }
 .gan-checks small { color: var(--suave); }
 #gan-ajustes > label { font-weight: 700; margin: 0; }
 #gan-ajustes > .ayuda { margin: -6px 0 0; }
-[dir="rtl"] .gan-fila.con { border-left: 0; border-right: 4px solid var(--rojo); padding: 10px 10px 10px 0; }
 
 /* Mis incentivos v83: resumen del mes, «Lo que cobras tú» y calendario para descargar */
 /* v231 (Lorena): pestaña «Km» de Mis incentivos: los km del día, la semana y el mes, aparte */
@@ -1834,7 +1831,6 @@ b.gan-fecha { cursor: default; }
 .gan-tira .gan-pulsa { transform-origin: center; }
 .gan-fila { transition: border-color .25s, background .25s; border-left: 4px solid transparent; padding-left: 10px; }
 .gan-fila.con { background: linear-gradient(90deg, color-mix(in srgb, var(--rojo) 7%, transparent), transparent 60%); }
-[dir="rtl"] .gan-fila { border-left: 0; border-right: 4px solid transparent; padding: 10px 10px 10px 0; }
 .gan-ctrl input[type="checkbox"], .gan-paso .btn-ic { transition: transform .15s ease; }
 .gan-ctrl input[type="checkbox"]:active, .gan-paso .btn-ic:active { transform: scale(.85); }
 .gan-cal-dia, .gan-cal-sem { transition: background .15s, color .15s, transform .15s; }
@@ -2304,7 +2300,6 @@ html[data-theme="dark"] .gan-fila.fila-z-int { --zc: #5B7FD6; }
 .gan-fila.gan-placa::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 3px; background: repeating-linear-gradient(90deg, #1565c0 0 14px, transparent 14px 24px); border-radius: 2px; opacity: .55; }
 .gan-fila.gan-placa > label small, .gan-fila.gan-placa .gan-imp { color: #2c4a6e; }
 .gan-fila.gan-placa.con { border: 3px solid #1565c0; background: #d6e7fa; padding-left: 14px; }
-[dir="rtl"] .gan-fila.gan-placa.con { border-right: 3px solid #1565c0; padding: 14px 14px 18px; }
 .gan-precio.gan-placa { padding: 10px 12px; border: 2px solid #1565c0; border-radius: 10px; background: #e8f1fb; color: #0d2f57; }
 .gan-precio.gan-placa small { color: #2c4a6e; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-fila.gan-placa, :root:not([data-theme="light"]) .gan-precio.gan-placa { background: #10294a; color: #e6f0fb; border-color: #4f9dff; }
@@ -2507,9 +2502,6 @@ p.desc-tipo { margin: 6px 0 0; }
 .dsd-cab small { color: var(--suave); }
 .dsd-cab .btn-ic { width: 44px; height: 44px; display: grid; place-items: center; }
 .dsd-cab .btn-ic[disabled] { opacity: .3; cursor: default; }
-[dir="rtl"] .dsd-cab .btn-ic .icono { transform: scaleX(-1); }
-[dir="rtl"] .dsd-fila { text-align: right; }
-[dir="rtl"] .dsd-der { text-align: left; }
 .dsd-hoy { text-align: center; margin: -4px 0 8px; }
 .dsd-tira { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
 .dsd-d { display: grid; justify-items: center; gap: 1px; min-height: 64px; padding: 7px 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: inherit; cursor: pointer; min-width: 0; }
@@ -2822,16 +2814,12 @@ body.solo-restr #apc-prohib-todas { margin-top: 20px; }
 .apc-normas-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .apc-normas-cab .tit-seccion { margin: 0; }
 #apc-normas-trad:empty { display: none; }
-.apc-prohib-todas[dir="rtl"] .apc-norma, .apc-prohib-todas[dir="rtl"] .apc-prohib-una { border-left-width: 1px; border-right: 4px solid var(--azul); }
-.apc-prohib-todas[dir="rtl"] .apc-prohib-una.ahora { border-right-color: var(--peligro, #c62828); }
-.apc-prohib-todas[dir="rtl"] .apc-prohib-pais summary::after { margin-left: 0; margin-right: auto; }
 
 /* v171 (petición n.º 36): «Km Catalunya», km a 0 € con los colores de la senyera para distinguirlos de los km pagados */
 :root { --cat-tinta: #8a5a00; --cat-fondo: color-mix(in srgb, #FCDD09 20%, var(--tarjeta)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cat-tinta: #FCDD09; --cat-fondo: color-mix(in srgb, #FCDD09 12%, var(--tarjeta)); } }
 :root[data-theme="dark"] { --cat-tinta: #FCDD09; --cat-fondo: color-mix(in srgb, #FCDD09 12%, var(--tarjeta)); }
 .gan-fila.gan-km-cat, .gan-fila.gan-km-cat.con { border-left-color: transparent; border-radius: 8px; padding-left: 16px; background: repeating-linear-gradient(#FCDD09 0 11.11%, #DA121A 11.11% 22.22%) left / 7px 100% no-repeat, #fbf3cc; background: repeating-linear-gradient(#FCDD09 0 11.11%, #DA121A 11.11% 22.22%) left / 7px 100% no-repeat, var(--cat-fondo); }
-[dir="rtl"] .gan-fila.gan-km-cat, [dir="rtl"] .gan-fila.gan-km-cat.con { border-right-color: transparent; background-position: right; padding: 10px 16px 10px 0; }
 .gan-fila.gan-km-cat > label b, .gan-fila.gan-km-cat .gan-imp { color: var(--cat-tinta); }
 .gan-fila .gan-km-suma { font-style: normal; font-weight: 700; color: var(--tinta); }
 .desc-cifras > div.gan-km-cat { background: repeating-linear-gradient(#FCDD09 0 11.11%, #DA121A 11.11% 22.22%) left / 6px 100% no-repeat, #fbf3cc; background: repeating-linear-gradient(#FCDD09 0 11.11%, #DA121A 11.11% 22.22%) left / 6px 100% no-repeat, var(--cat-fondo); padding-left: 16px; }
@@ -3612,7 +3600,6 @@ label.cg-huecos { margin: 0 0 12px; }
 @media (max-width: 639px) { .modal.mudanza { max-height: calc(100vh - max(10px, env(safe-area-inset-top))); }
   @supports (height: 100dvh) { .modal.mudanza { max-height: calc(100dvh - max(10px, env(safe-area-inset-top))); } } }
 .mud-cab { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--linea); }
-.mudanza[dir="rtl"] .mud-cab { padding: 12px 20px 12px 12px; }
 .modal.mudanza .mud-cab h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
 .mud-x { flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--linea); border-radius: 50%; background: var(--fondo); color: var(--tinta); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
 .mud-x:hover { border-color: var(--rojo); color: var(--rojo); }
@@ -3659,8 +3646,6 @@ label.cg-huecos { margin: 0 0 12px; }
 .banda-nueva { position: relative; }
 .banda-nueva .bn-txt { padding-right: 44px; }
 .banda-nueva .bd-cerrar { position: absolute; top: 6px; right: 6px; }
-.banda-nueva[dir="rtl"] .bn-txt { padding-right: 0; padding-left: 44px; }
-.banda-nueva[dir="rtl"] .bd-cerrar { right: auto; left: 6px; }
 
 /* v237 (lo pidió Lorena, 28/11): en github.io el aviso de dirección nueva ya no se quita nunca. Abierto: icono, título,
    una línea de explicación, los dos botones y abajo a la derecha (arriba en el móvil) el botón de plegar. Plegado: una
@@ -4202,7 +4187,6 @@ body.pr-visor-abierto { overflow: hidden; }
 .aviso.urgente, .rotulo.es-urgente, .apc-corte.grave, .apc-prohib.hay, .borra-paso, .zc-opc.mal, .desc-fila.falta, .ej-eje.mal { border-color: var(--peligro); }
 .aviso.urgente { border-left-color: var(--peligro); }
 .apc-prohib-una, .apc-prohib-una.ahora, .apc-aviso-sec, .zc-mal { border-left-color: var(--peligro); }
-.apc-prohib-todas[dir="rtl"] .apc-prohib-una.ahora { border-right-color: var(--peligro); }
 .rg-cf.rg-mal { border-left-color: var(--peligro); }
 .desc-cifras > div.mal { box-shadow: inset 0 0 0 2px var(--peligro); }
 .ej-eje.mal .ej-barra i { background: var(--peligro); }

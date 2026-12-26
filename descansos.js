@@ -33,7 +33,7 @@
   // Los textos van escritos con T(texto) o TH(texto con **negrita**) y huecos {así}. La función «traducir» (modo textos) saca ella misma
   // esas frases de este archivo publicado y las traduce de una vez (solo estas: no acepta texto de fuera).
   // El idioma elegido (localStorage «ccoo-mi-idioma») vale también para los avisos al móvil. La copia en PDF va en español.
-  const LOCALES = { ca: "ca-ES", en: "en-GB", ro: "ro-RO", ar: "ar-u-nu-latn", fr: "fr-FR", pt: "pt-PT", de: "de-DE", pl: "pl-PL", sr: "sr-Cyrl-RS" };
+  const LOCALES = { ca: "ca-ES", en: "en-GB", ro: "ro-RO", fr: "fr-FR", pt: "pt-PT", de: "de-DE", pl: "pl-PL", sr: "sr-Cyrl-RS" };
   let MAPA = {}, LOC = "es-ES";
   const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
   const TH = (s, v) => esc(T(s, v)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -107,7 +107,7 @@
       }
       if (b) b.textContent = T("Leer el aviso completo");
     }
-    v.setAttribute("dir", idi === "ar" ? "rtl" : "ltr"); v.setAttribute("lang", idi || "es");
+    v.setAttribute("dir", "ltr"); v.setAttribute("lang", idi || "es");
   }
   async function cargaIdioma() {
     const idi = miIdioma(), m = $("desc-idioma-msg");
@@ -1211,7 +1211,7 @@
   // con «Recuperar una copia» (también valen las copias antiguas en .json).
   const MARCA = "%CCOO-DESCANSOS:";
   function hazPDF() {
-    const locAntes = LOC; LOC = "es-ES"; // la copia va siempre en español (y la letra del PDF no tiene alfabetos como el árabe)
+    const locAntes = LOC; LOC = "es-ES"; // la copia va siempre en español (y la letra del PDF no tiene todos los alfabetos)
     try { return hazPDFes(); } finally { LOC = locAntes; }
   }
   function hazPDFes() {

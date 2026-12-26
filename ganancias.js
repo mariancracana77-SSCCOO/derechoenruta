@@ -32,7 +32,7 @@
   // ---------- Idioma (como «Mis descansos») ----------
   // Textos con T("...") literal: la función «traducir» (modo textos, grupo ganancias) los saca de este archivo publicado
   // y añade los nombres de los conceptos de la tabla. Nada de texto de fuera.
-  const LOCALES = { ca: "ca-ES", en: "en-GB", ro: "ro-RO", ar: "ar-u-nu-latn", fr: "fr-FR", it: "it-IT", pt: "pt-PT", de: "de-DE", pl: "pl-PL", sr: "sr-Cyrl-RS" };
+  const LOCALES = { ca: "ca-ES", en: "en-GB", ro: "ro-RO", fr: "fr-FR", it: "it-IT", pt: "pt-PT", de: "de-DE", pl: "pl-PL", sr: "sr-Cyrl-RS" };
   let MAPA = {}, LOC = "es-ES";
   const T = (s, v) => ((typeof window.RO_T === "function" && window.RO_T(s)) || MAPA[s] || s).replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
   const TH = (s, v) => esc(T(s, v)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -68,7 +68,7 @@
     const pasos = GUIA(), guia = $("gan-guia-cuerpo");
     guia.innerHTML = guiaPasosHTML(pasos, { ir: T("Ir"), irA: (t) => T("Ir a: {t}", { t }) });
     guia.querySelectorAll("[data-guia-ir]").forEach(b => b.onclick = () => { const d = pasos[+b.dataset.guiaIr][2]; if (d.tab) { DATOS.tab = d.tab; guarda(); pinta(); } irAGuia(d.sel); });
-    v.setAttribute("dir", idi === "ar" ? "rtl" : "ltr"); v.setAttribute("lang", idi || "es");
+    v.setAttribute("dir", "ltr"); v.setAttribute("lang", idi || "es");
   }
   // La caché depende también de los nombres de la tabla: si el panel los cambia, se vuelve a traducir
   // v247 (lo eligió Lorena): traducciones fijas que mandan sobre la automática. «Plaça» es la plaza de aparcamiento
@@ -1004,7 +1004,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
 
   // ---------- PDF ----------
   // v242 (lo pidió Lorena, 29/11/2026): más limpio (sin el desglose por conceptos: días, totales y km a la vista) y en el idioma
-  // que se elija al descargar. Los textos van aquí mismo (no dependen de internet ni de «traducir»). Árabe y serbio no:
+  // que se elija al descargar. Los textos van aquí mismo (no dependen de internet ni de «traducir»). Serbio no:
   // la letra del PDF (Helvetica) no tiene esas letras. El rumano y el polaco sí (config.js, «EXTRA»).
   // Lleva dentro (en la «marca») los días que salen, para poder recuperarlos con «Recuperar una copia» (igual que antes).
   const MARCA = "%CCOO-GANANCIAS:";
@@ -1078,7 +1078,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
   // Tipo de PDF de la semana: «detalle» (lo de siempre) o «resumen» (lo ganado por día + lo aparte, como la liquidación)
   let TIPO_PDF = "resumen"; // v406 (Lorena: «que por defecto salga la resumida»): sale primero y preseleccionado el resumen; «Con detalles» sigue disponible (no se guarda ninguna elección, así que no se pisa ninguna)
   const tipoPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Tipo de PDF"))}</span><select data-pdf-tipo><option value="resumen"${TIPO_PDF === "resumen" ? " selected" : ""}>${esc(T("Resumen de la semana"))}</option><option value="detalle"${TIPO_PDF === "detalle" ? " selected" : ""}>${esc(T("Con detalles"))}</option></select></label>`;
-  const idiomaPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Idioma del PDF"))}</span><select data-pdf-idioma>${Object.entries(PDF_NOMBRE).map(([k, n]) => `<option value="${k}" lang="${k}"${k === pdfIdi() ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>${PDF_TXT[miIdioma() || "es"] ? "" : `<p class="ayuda">${esc(T("En árabe y en serbio no se puede: la letra del PDF no tiene esas letras."))}</p>`}`;
+  const idiomaPDF = () => `<label class="gan-pdf-idioma"><span>${esc(T("Idioma del PDF"))}</span><select data-pdf-idioma>${Object.entries(PDF_NOMBRE).map(([k, n]) => `<option value="${k}" lang="${k}"${k === pdfIdi() ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>${PDF_TXT[miIdioma() || "es"] ? "" : `<p class="ayuda">${esc(T("En serbio no se puede: la letra del PDF no tiene esas letras."))}</p>`}`;
   // op.titulo: encabezado grande propio; op.mes: «AAAA-MM» para las cuentas del mes; op.fotos: la hoja de trabajo
   function hazPDF(elegidos, op = {}) {
     const idi = op.idioma || pdfIdi(), P = (k, v) => pdfT(idi, k, v);

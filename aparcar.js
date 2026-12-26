@@ -815,7 +815,7 @@
     const cuenta = (o) => [o.normas.length ? (o.normas.length === 1 ? T("1 norma") : T("{n} normas", { n: o.normas.length })) : "", o.prohib.length ? (o.prohib.length === 1 ? T("1 prohibición") : T("{n} prohibiciones", { n: o.prohib.length })) : "", o.enlaces.length ? T("web oficial") : ""].filter(Boolean).join(" · ");
     const idi = miIdioma();
     const nomIdi = idi ? nomPais : (k, n) => n;
-    caja.innerHTML = `<section class="apc-prohib-todas" aria-labelledby="apc-prohib-todas-tit" lang="${esc(idi || "es")}" dir="${idi === "ar" ? "rtl" : "ltr"}">
+    caja.innerHTML = `<section class="apc-prohib-todas" aria-labelledby="apc-prohib-todas-tit" lang="${esc(idi || "es")}" dir="ltr">
       <div class="apc-normas-cab"><h2 class="tit-seccion" id="apc-prohib-todas-tit">${esc(T("Prohibiciones y restricciones por país"))}</h2></div>
       <p class="msg" id="apc-normas-trad" aria-live="polite"></p>
       ${orden.length ? `<p class="apc-nota">${esc(T("Las prohibiciones que tiene apuntadas la sección y la web oficial de cada país. Con una ruta calculada, arriba te digo cuáles te pillan por el camino según la hora de salida."))}</p>
@@ -1651,7 +1651,7 @@
   function pintaGuiaApc() {
     const caja = $("apc-guia-cuerpo"); if (!caja) return;
     const pasos = GUIA_APC();
-    caja.setAttribute("lang", miIdioma() || "es"); caja.setAttribute("dir", miIdioma() === "ar" ? "rtl" : "ltr");
+    caja.setAttribute("lang", miIdioma() || "es"); caja.setAttribute("dir", "ltr");
     caja.innerHTML = guiaPasosHTML(pasos, { ir: T("Ir"), irA: (t) => T("Ir a: {t}", { t }) });
     caja.querySelectorAll("[data-guia-ir]").forEach(b => b.onclick = () => irAGuia(pasos[+b.dataset.guiaIr][2]));
   }

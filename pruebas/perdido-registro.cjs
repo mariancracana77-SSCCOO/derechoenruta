@@ -9,8 +9,8 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
   // todos los pasos del archivo llevan los 6 idiomas
   const src = fs.readFileSync(__dirname + "/../perdido.js", "utf8");
   const pasos = [...src.matchAll(/x: ?\{ ?"?es"?: "((?:[^"\\]|\\.)*)"([^\n]*?)\} \},?\s*$/gm)];
-  const sin = pasos.filter(m => !["ro", "pt", "fr", "en", "ar"].every(k => new RegExp('"?' + k + '"?: "').test(m[2])));
-  ok(pasos.length > 60 && sin.length === 0, `los ${pasos.length} pasos de «Me he perdido» llevan los 6 idiomas (sin alguno: ${sin.map(m => m[1].slice(0, 30)).join(" | ") || "ninguno"})`);
+  const sin = pasos.filter(m => !["ro", "pt", "fr", "en"].every(k => new RegExp('"?' + k + '"?: "').test(m[2])));
+  ok(pasos.length > 60 && sin.length === 0, `los ${pasos.length} pasos de «Me he perdido» llevan los idiomas (sin alguno: ${sin.map(m => m[1].slice(0, 30)).join(" | ") || "ninguno"})`);
   const b = await chromium.launch();
   for (const tema of ["light", "dark"]) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: "block", colorScheme: tema });

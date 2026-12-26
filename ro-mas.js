@@ -203,7 +203,7 @@ window.RO_MAS = {
   "Elige días o semanas": "Alege zile sau săptămâni",
   "En los días elegidos no hay nada apuntado.": "În zilele alese nu este nimic notat.",
   "Idioma del PDF": "Limba PDF-ului",
-  "En árabe y en serbio no se puede: la letra del PDF no tiene esas letras.": "În arabă și în sârbă nu se poate: fontul PDF-ului nu are acele litere.",
+  "En serbio no se puede: la letra del PDF no tiene esas letras.": "În sârbă nu se poate: fontul PDF-ului nu are acele litere.",
   "Enviar por WhatsApp u otra app": "Trimite pe WhatsApp sau în altă aplicație",
   "¿Dónde lo guardo?": "Unde îl salvez?",
   "Elegir la carpeta y el nombre": "Alege folderul și numele",

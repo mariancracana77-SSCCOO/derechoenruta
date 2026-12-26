@@ -1282,7 +1282,6 @@ body.ar .rg-grupo { border-left: 0; padding-left: 0; }
 body.ar .mue-ayuda { border-left: 0; }
 body.ar .apc-prohib-todas .apc-prohib-una:not(.ahora) { border: 1px solid var(--line); }
 body.ar .apc-prohib-todas .apc-prohib-una.ahora, body.ar .apc-prohib-una.ahora { border: 2px solid var(--peligro, #c62828); }
-body.ar .apc-prohib-todas[dir="rtl"] :is(.apc-norma, .apc-prohib-una) { border-right-width: 1px; }
 body.ar .ga-tunel { border-left-width: 1px; } body.ar .ga-tunel.no { border: 2px solid var(--peligro, #c62828); }
 .rg-mas-li { list-style: none; padding: 10px 0; } .rg-mas-li .btn { width: 100%; }
 
@@ -3563,7 +3562,6 @@ body.ar .rg-partes a .rg-p-n { color: var(--ink); } body.ar .rg-partes a[aria-cu
 /* v476: Descansos por tema: resumen, botón grande, pestañas y listas por semanas */
 .dr-resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
 .dr-res { display: grid; align-content: start; gap: 3px; min-width: 0; min-height: 112px; padding: 12px; border: 1px solid var(--line); border-top: 6px solid var(--p-des); border-radius: 16px; background: var(--card); color: var(--ink); text-align: left; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
-[dir="rtl"] .dr-res { text-align: right; }
 .dr-res-et { display: flex; align-items: center; gap: 6px; font: 700 .95rem var(--fa); color: var(--p-des-t); }
 .dr-res-et .icono { width: 20px; height: 20px; }
 .dr-res b { font: 800 1.5rem/1.1 var(--fa); font-variant-numeric: tabular-nums; }
@@ -3572,7 +3570,6 @@ body.ar .rg-partes a .rg-p-n { color: var(--ink); } body.ar .rg-partes a[aria-cu
 .dr-res.ancha { grid-column: 1 / -1; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 12px; } .dr-res.ancha b { font-size: 1.25rem; }
 .dr-res:focus-visible, .desc-apunta:focus-visible, .ap-tile:focus-visible, .dt-b:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .desc-apunta { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; margin: 0 0 16px; padding: 12px 16px; border: 0; border-radius: 18px; background: var(--p-des); color: #fff; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 8px 20px -8px rgba(11, 110, 117, .8); }
-[dir="rtl"] .desc-apunta, [dir="rtl"] .ap-tile, [dir="rtl"] .dt-b { text-align: right; }
 .desc-apunta:active { transform: scale(.98); }
 .desc-apunta-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--p-des); }
 .desc-apunta-ic .icono { width: 30px; height: 30px; }

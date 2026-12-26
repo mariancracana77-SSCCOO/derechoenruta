@@ -1341,7 +1341,7 @@ registraHerramientas("pl", {
   "Elige días o semanas": "Wybierz dni lub tygodnie",
   "En los días elegidos no hay nada apuntado.": "W wybranych dniach nic nie jest zapisane.",
   "Idioma del PDF": "Język PDF",
-  "En árabe y en serbio no se puede: la letra del PDF no tiene esas letras.": "Po arabsku i serbsku się nie da: czcionka PDF nie ma tych liter.",
+  "En serbio no se puede: la letra del PDF no tiene esas letras.": "Po serbsku się nie da: czcionka w PDF nie ma tych liter.",
   "Enviar por WhatsApp u otra app": "Wyślij przez WhatsApp lub inną aplikację",
   "¿Dónde lo guardo?": "Gdzie zapisać?",
   "Elegir la carpeta y el nombre": "Wybierz folder i nazwę",

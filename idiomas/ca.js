@@ -1341,7 +1341,7 @@ registraHerramientas("ca", {
   "Elige días o semanas": "Tria dies o setmanes",
   "En los días elegidos no hay nada apuntado.": "Als dies triats no hi ha res apuntat.",
   "Idioma del PDF": "Idioma del PDF",
-  "En árabe y en serbio no se puede: la letra del PDF no tiene esas letras.": "En àrab i en serbi no es pot: la lletra del PDF no té aquestes lletres.",
+  "En serbio no se puede: la letra del PDF no tiene esas letras.": "En serbi no es pot: la lletra del PDF no té aquestes lletres.",
   "Enviar por WhatsApp u otra app": "Envia per WhatsApp o una altra app",
   "¿Dónde lo guardo?": "On el deso?",
   "Elegir la carpeta y el nombre": "Tria la carpeta i el nom",

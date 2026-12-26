@@ -152,7 +152,7 @@
       document.querySelectorAll(".modal-velo").forEach(x => x.remove());
       const v = document.createElement("div"), k0 = miIdioma(); v.className = "modal-velo"; v.setAttribute("translate", "no");
       v.innerHTML = `<div class="modal idi-modal" role="dialog" aria-modal="true" aria-labelledby="idi-tit"><div class="idi-cab"><h2 id="idi-tit">Idioma · Language</h2><button type="button" class="idi-x" data-cerrar aria-label="Cerrar">${icono("cerrar")}</button></div>
-        <div class="idi-lista">${["", ...Object.keys(IDI)].map(k => `<button type="button" data-idi="${esc(k)}" lang="${esc(k || "es")}"${k === "ar" ? ' dir="rtl"' : ""} aria-pressed="${k === k0}"><i>${esc((k || "es").toUpperCase())}</i><span>${esc(nombre(k))}</span>${k === k0 ? icono("check") : ""}</button>`).join("")}</div></div>`;
+        <div class="idi-lista">${["", ...Object.keys(IDI)].map(k => `<button type="button" data-idi="${esc(k)}" lang="${esc(k || "es")}" aria-pressed="${k === k0}"><i>${esc((k || "es").toUpperCase())}</i><span>${esc(nombre(k))}</span>${k === k0 ? icono("check") : ""}</button>`).join("")}</div></div>`;
       const fuera = () => { v.remove(); idiB.focus(); };
       v.addEventListener("click", (e) => {
         if (e.target === v || e.target.closest("[data-cerrar]")) { fuera(); return; }

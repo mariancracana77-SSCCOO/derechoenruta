@@ -57,7 +57,7 @@ Ojo: en el plan gratuito Google puede usar lo que se le envía para mejorar sus 
 - **Archivo**: los avisos de hace más de 3 meses pasan a la pestaña «Archivo» (se cambia en Ajustes; los fijados nunca se archivan). Al buscar o filtrar por fecha se busca también en el archivo.
 - **Preguntas frecuentes**: sección propia en la web; se escriben en el panel → Preguntas.
 - **Plantillas**: panel → Plantillas. Al crear un aviso nuevo, «Empezar desde una plantilla». Lo que va entre [corchetes] es lo que hay que rellenar (el panel avisa si se queda alguno).
-- **Traducir**: botón en avisos, actas, preguntas y convenio. Catalán, inglés, rumano, árabe, francés y portugués. Usa la IA gratuita de Google y guarda cada traducción para no repetirla.
+- **Traducir**: botón en avisos, actas, preguntas y convenio. Catalán, inglés, rumano, francés y portugués. Usa la IA gratuita de Google y guarda cada traducción para no repetirla.
 - **Copia de seguridad**: panel → Ajustes → «Descargar copia con archivos» (ZIP con todo) o «Solo los textos». El panel recuerda hacerla si pasa más de un mes.
 
 ## Actualizar la web (importante)
@@ -84,6 +84,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
+
+## Versión 493
+- **Fuera el árabe** (lo pidió Lorena: «quita el árabe por completo»): ya no está en el selector de idioma, en «Traducir» de los avisos, en «Me he perdido» ni en «Mudar mis datos». Quien lo tuviera elegido ve la app en español; no se toca nada de lo guardado en su móvil.
+- Quedan 10 idiomas y todos con textos fijos, sin traductor automático: español, rumano, inglés, alemán, portugués, serbio, francés, italiano, catalán y polaco.
 
 ## Versión 492
 - **Polaco entero** (lo pidió Lorena: «te faltaban idiomas»): `idiomas/pl.js`, unos 6.400 textos fijos revisados, sin traductor automático. También en «Me he perdido» (vídeos y voz), el aviso de guardado, «Tira para actualizar» y Mi calendario («1 stycznia»).

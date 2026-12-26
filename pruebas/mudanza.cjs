@@ -162,11 +162,11 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   }
   await cap(n, "8-archivo-malo", ".modal.mudanza");
 
-  // 5) Idioma: la ventana sale en el idioma de Zona Conductores (árabe, de derecha a izquierda)
+  // 5) Idioma: la ventana sale en el idioma de Zona Conductores (rumano)
   const enIdioma = async (k) => { await n.click(".modal.mudanza .mud-x"); await n.evaluate(x => ponMiIdioma(x), k); await n.evaluate(() => { location.hash = "mas"; }); await n.waitForTimeout(300); await n.click("#v-mas [data-mudanza]"); await n.waitForTimeout(300); };
-  await enIdioma("ar"); // v479: ya no hay selector en la ventana, sigue el idioma de la app
-  bien(await n.$eval(".modal.mudanza", e => e.dir === "rtl" && /بياناتي/.test(e.textContent)), "en árabe y de derecha a izquierda");
-  await cap(n, "9-arabe", ".modal.mudanza");
+  await enIdioma("ro"); // v479: ya no hay selector en la ventana, sigue el idioma de la app
+  bien(await n.$eval(".modal.mudanza", e => e.lang === "ro" && /datele/.test(e.textContent)), "en rumano");
+  await cap(n, "9-rumano", ".modal.mudanza");
   await enIdioma("");
 
   // v237: el aviso no se quita nunca (ni al llevarse los datos ni al cerrarlo): como mucho se pliega

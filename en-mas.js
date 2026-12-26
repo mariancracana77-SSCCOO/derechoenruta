@@ -203,7 +203,7 @@ window.EN_MAS = {
   "Elige días o semanas": "Choose days or weeks",
   "En los días elegidos no hay nada apuntado.": "Nothing is logged on the chosen days.",
   "Idioma del PDF": "PDF language",
-  "En árabe y en serbio no se puede: la letra del PDF no tiene esas letras.": "It is not possible in Arabic and Serbian: the PDF font does not have those letters.",
+  "En serbio no se puede: la letra del PDF no tiene esas letras.": "It is not possible in Serbian: the PDF font does not have those letters.",
   "Enviar por WhatsApp u otra app": "Send by WhatsApp or another app",
   "¿Dónde lo guardo?": "Where do I save it?",
   "Elegir la carpeta y el nombre": "Choose the folder and the name",
