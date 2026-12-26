@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "487"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "488"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -678,16 +678,39 @@ window.guiaPasosHTML = (pasos, tx) => `<ol class="desc-guia-pasos">${pasos.map((
 // v475 (Lorena: «vincular las vacaciones; no hay por qué iniciar descanso cuando hay vacaciones»): las vacaciones se apuntan solo en «Mi calendario»
 // («ccoo-micalendario-mio», mismo formato de siempre). Aquí se LEEN para que Registro, Descansos e Inicio digan lo mismo. No guarda nada.
 window.Vacaciones = {
-  // [{ini, fin, hasta}] en milisegundos: de las 00:00 del primer día a las 00:00 del día siguiente al último; juntas si van seguidas
+  // v488 (Lorena: «si un día tiene trabajo apuntado, manda el trabajo»): los días con trabajo, «AAAA-MM-DD»: una jornada de Mis descansos, una actividad
+  // que no sea descanso en el Registro o algo apuntado en Mis incentivos. Se mira cada vez y no se guarda: si se borra ese trabajo, el día vuelve a ser de vacaciones.
+  _m: { k: null, tr: null, v: null },
+  _lee(k) { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } },
+  _mira() {
+    const crudo = ["ccoo-micalendario-mio", "ccoo-descansos", "ccoo-registro", "ccoo-ganancias"].map(this._lee), min = Math.floor(Date.now() / 6e4), m = this._m;
+    if (m.k && m.min === min && crudo.every((x, i) => x === m.k[i])) return m;
+    const js = crudo.map(x => { try { return JSON.parse(x || "null") || {}; } catch (_) { return {}; } }), H = 36e5, ahora = Date.now(), tr = new Set();
+    const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const pon = (a, b) => { if (!Number.isFinite(a) || !Number.isFinite(b) || b < a || b - a > 60 * H) return; const d = new Date(a); d.setHours(0, 0, 0, 0); do { tr.add(iso(d)); d.setDate(d.getDate() + 1); } while (+d < b); };
+    (Array.isArray(js[1].jornadas) ? js[1].jornadas : []).forEach(j => j && pon(j.ini, j.fin));
+    const h = js[1].hoy; if (h && ahora - h.ini <= 30 * H) pon(h.ini, ahora);
+    const log = (Array.isArray(js[2].log) ? js[2].log : []).filter(x => x && x.k && Number.isFinite(+x.s)).sort((x, y) => x.s - y.s);
+    log.forEach((x, i) => { if (!/^(c|ca|de|o|d)$/.test(x.k)) return; const fin = i < log.length - 1 ? +log[i + 1].s : ahora; pon(+x.s, fin - x.s <= 15 * H ? fin : +x.s); }); // más de 15 h sin tocar nada es un olvido (como en Mis descansos): solo cuenta el día en que empezó
+    Object.entries(js[3].dias && typeof js[3].dias === "object" ? js[3].dias : {}).forEach(([f, o]) => { if (o && typeof o === "object" && Object.values(o).some(Boolean)) tr.add(f); });
+    return (this._m = { k: crudo, min, tr, v: Array.isArray(js[0].vac) ? js[0].vac : [], l: null });
+  },
+  trabajo(f) { return this._mira().tr.has(f); },
+  trabajos(d, h) { return [...this._mira().tr].filter(f => f >= d && f <= h).sort(); },
+  // [{ini, fin, hasta}] en milisegundos: de las 00:00 del primer día a las 00:00 del día siguiente al último; juntas si van seguidas y sin los días trabajados
   lista() {
-    let v = []; try { const o = JSON.parse(localStorage.getItem("ccoo-micalendario-mio") || "null"); v = o && Array.isArray(o.vac) ? o.vac : []; } catch (_) { return []; }
+    const M = this._mira(); if (M.l) return M.l.map(x => ({ ...x }));
     const ok = (x) => /^\d{4}-\d\d-\d\d$/.test(x), f = (x, mas) => { const [a, m, d] = x.split("-").map(Number); return new Date(a, m - 1, d + mas).getTime(); };
-    const res = [];
-    v.filter(x => x && ok(x.d) && ok(x.h) && x.d <= x.h).map(x => ({ ini: f(x.d, 0), fin: f(x.h, 1), hasta: f(x.h, 0) })).sort((a, b) => a.ini - b.ini).forEach(x => {
+    const antes = (x) => { const d = new Date(x); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1).getTime(); }, res = [], tr = [...M.tr].filter(ok).sort();
+    M.v.filter(x => x && ok(x.d) && ok(x.h) && x.d <= x.h).flatMap(x => { // se parte por los días trabajados
+      const t = []; let ini = f(x.d, 0); const fin = f(x.h, 1);
+      tr.filter(q => q >= x.d && q <= x.h).forEach(q => { if (f(q, 0) > ini) t.push({ ini, fin: f(q, 0) }); ini = f(q, 1); });
+      if (ini < fin) t.push({ ini, fin }); return t;
+    }).map(x => ({ ...x, hasta: antes(x.fin) })).sort((a, b) => a.ini - b.ini).forEach(x => {
       const u = res[res.length - 1];
       if (u && x.ini <= u.fin) { if (x.fin > u.fin) { u.fin = x.fin; u.hasta = x.hasta; } } else res.push(x);
     });
-    return res;
+    M.l = res; return res.map(x => ({ ...x }));
   },
   en(t) { return this.lista().find(x => t >= x.ini && t < x.fin) || null; },
   // 25/12/2026 (Lorena: «en todo sitio donde se vea un día, si es de vacaciones, una casa y Vacaciones»): lo mismo para una fecha «AAAA-MM-DD» y cómo se pinta en

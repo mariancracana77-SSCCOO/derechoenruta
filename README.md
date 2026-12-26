@@ -85,6 +85,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 488
+- Mi calendario: al tocar un día de vacaciones salen «Quitar este día», «Cambiar fechas» y «Borrar todo el periodo» (siempre pregunta antes de quitar); en un día normal, «Poner vacaciones». En la lista, «Cambiar fechas» junto a «Borrar». Los periodos seguidos se juntan.
+- Si un día tiene trabajo apuntado (jornada, Registro o Mis incentivos), manda el trabajo en toda la app: no sale la casa ni cuenta como vacaciones. Se calcula al mirarlo: no cambia nada guardado. Al poner vacaciones sobre días trabajados, pregunta y los deja fuera.
+- «Cambiar mis vacaciones» de Descansos abre la lista directamente. Prueba nueva `pruebas/vacaciones-editar.cjs`.
+
 ## Versión 487
 - Inicio en derechoenruta.app: la tarjeta «Bienvenido a la app nueva» sale justo debajo del logo (en el ordenador, encima de las columnas) y se ve sin bajar. Lo que hace y cómo se cierra, igual.
 - Letra muy grande (la de la app o la del teléfono) en pantallas estrechas: ya no se montan ni se cortan los textos de la barra de arriba, la de abajo, «Mi día», los accesos, los botones de la jornada y las actividades. Con la letra normal no cambia nada.

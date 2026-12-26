@@ -455,7 +455,7 @@
       const vh = vacHoy();
       if (vh) tarjeta = `<div class="desc-cuenta desc-vaca"><span class="desc-cuenta-et">${esc(T("Estás de vacaciones"))}</span><b class="desc-cuenta-num">${esc(T("Hasta el {dia}", { dia: new Date(vh.hasta).toLocaleDateString(LOC, { day: "numeric", month: "long" }) }))}</b>
           <span class="desc-cuenta-sub">${esc(T("No tienes que apuntar nada ni te aviso de ningún descanso. Al volver, empieza tu jornada como siempre."))}</span></div>
-          <p class="desc-vaca-ir"><a class="enlace-desact" href="#micalendario">${esc(T("Cambiar mis vacaciones"))}</a></p>`;
+          <p class="desc-vaca-ir"><a class="enlace-desact" href="#micalendario" data-vac-ir>${esc(T("Cambiar mis vacaciones"))}</a></p>`;
       else if (desc && llevas < 11 * H) {
         tarjeta = relojGrande(desc.fin + 11 * H - ahora, T("Descanso normal de 11 h: acaba a las {hora}", { hora: hora(desc.fin + 11 * H) }), 0)
           + `<div class="desc-chips">${llevas < 9 * H ? `<span class="desc-chip red">${esc(T("Reducido de 9 h: a las {hora}", { hora: hora(desc.fin + 9 * H) }))}</span>` : `<span class="desc-chip ok">${esc(T("Reducido de 9 h: ya cumplido"))}</span>`}</div>`;
@@ -724,7 +724,7 @@
       ${malas.map(m => `<span class="desc-mal">${icono("alerta", "p")}${esc(m)}</span>`).join("")}${ab ? formTema(x) : ""}</li>`;
   }
   function formTema(x) {
-    if (x.vac) return `<div class="dt-ed"><p>${esc(T("Estos días salen de tus vacaciones en «Mi calendario»."))}</p><p><a class="btn sec" href="#micalendario">${esc(T("Cambiar mis vacaciones"))}</a></p></div>`;
+    if (x.vac) return `<div class="dt-ed"><p>${esc(T("Estos días salen de tus vacaciones en «Mi calendario»."))}</p><p><a class="btn sec" href="#micalendario" data-vac-ir>${esc(T("Cambiar mis vacaciones"))}</a></p></div>`;
     if (ED.q) { const que = x.j ? T("Este descanso sale de tu jornada del {a} al {b}. Si lo quitas, esa jornada deja de contar en Descansos. En «Actividades» no se borra nada.", { a: fCorto(x.j.ini), b: fCorto(x.j.fin) }) : x.solo ? T("Se quita también de «Actividades»: es el mismo apunte.") : "";
       return `<div class="dt-ed dt-q" role="alert"><p><b>${esc(T("¿Quitar este descanso?"))}</b></p>${que ? `<p>${esc(que)}</p>` : ""}<div class="botones"><button type="button" class="btn peligro" data-ed-quita>${esc(T("Sí, quitarlo"))}</button><button type="button" class="btn sec" data-ed-no>${esc(T("No"))}</button></div></div>`; }
     const casa = x.tema === "semanal" ? `<label class="check"><input type="checkbox" id="dt-casa" ${x.casa ? "checked" : ""}><span>${esc(T("Lo hice en casa (o en la base de la empresa)"))}</span></label>${x.man ? `<label class="check"><input type="checkbox" id="dt-cab" ${x.cabina ? "checked" : ""}><span>${esc(T("Lo hice en la cabina del camión"))}</span></label>` : ""}` : "";

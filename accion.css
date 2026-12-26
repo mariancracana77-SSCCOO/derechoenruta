@@ -3727,3 +3727,10 @@ html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
   .ar .banda-nueva { margin: 0 0 20px; padding: 16px 64px 16px 20px; border-radius: 14px; }
   .banda-nueva .bn-txt { padding-right: 0; }
 }
+
+/* v488: quitar, cambiar y poner vacaciones al tocar un día de Mi calendario y en la lista (los mismos botones de siempre) */
+.mc-vac-acc { margin: 8px 0 12px; }
+.mc-vac-tr { display: block; margin-top: 2px; font-weight: 400; opacity: .85; }
+.mc-lista .mc-vac-form { width: 100%; }
+.mc-vac-preg b, .mc-vac-preg small { flex: 1 1 100%; }
+.mc-vac-form[hidden] { display: none; }

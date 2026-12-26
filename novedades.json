@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 488,
+   "fecha": "2026-12-26",
+   "titulo": "Tus vacaciones, más fáciles de cambiar",
+   "cambios": [
+    {
+     "que": "En Mi calendario, toca un día de vacaciones para quitarlo, cambiar las fechas o borrar todo el periodo",
+     "ver": "micalendario"
+    },
+    {
+     "que": "Si un día tiene trabajo apuntado, manda el trabajo: ya no sale como vacaciones",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
    "v": 487,
    "fecha": "2026-12-26",
    "titulo": "Se lee mejor con la letra muy grande",
