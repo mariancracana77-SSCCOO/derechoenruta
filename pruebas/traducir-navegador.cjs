@@ -41,11 +41,10 @@ const PERMITIDOS = [/^[\d.,\s]+ h$/, /^\*\*ZZ /, /^X?\d+$/, /^[\d.]+ kg$/, /^(Mo
       sb.functions.invoke = async (n, op) => n === "traducir" && op?.body?.modo === "textos" && op.body.grupo === g
         ? { data: { textos: Object.fromEntries(lista.map(s => [s, "ZZ " + s])) }, error: null } : o(n, op);
     }, [g, TEXTOS[g]]);
-    const sel = `#v-${g} .zc-idioma select`;
     if (g === "finiquito") { await p.fill("#fin-alta", "2015-03-01"); await p.fill("#fin-baja", "2026-10-20"); }
     if (g === "hora") await p.fill("#ho-hx", "10");
     if (g === "carga") { await p.evaluate(() => { try { localStorage.removeItem("ccoo-remolque"); } catch (_) {} }); await p.reload(); await p.waitForTimeout(700); await p.evaluate(([g, lista]) => { const o = sb.functions.invoke.bind(sb.functions); sb.functions.invoke = async (n, op) => n === "traducir" && op?.body?.modo === "textos" && op.body.grupo === g ? { data: { textos: Object.fromEntries(lista.map(s => [s, "ZZ " + s])) }, error: null } : o(n, op); }, [g, TEXTOS[g]]); await p.fill("#cg-0-q", "10"); await p.fill("#cg-0-w", "500"); await p.click("#v-carga .cg-ajustes summary"); await p.fill("#cg-pay", "4000"); }
-    await p.selectOption(sel, "en"); await p.waitForTimeout(500);
+    await p.evaluate(() => ponMiIdioma("en")); await p.waitForTimeout(500);
     await comprueba(g + " en inglés", true);
     if (g === "finiquito") { await p.selectOption("#fin-tipo", "dis"); await p.waitForTimeout(300); await comprueba("finiquito disciplinario", true); await p.selectOption("#fin-cat", "man"); await p.waitForTimeout(300); await comprueba("finiquito importes a mano", true); }
     if (g === "misdocs") {
@@ -82,7 +81,7 @@ const PERMITIDOS = [/^[\d.,\s]+ h$/, /^\*\*ZZ /, /^X?\d+$/, /^[\d.]+ kg$/, /^(Mo
     if (g === "conversor") { await p.fill("#cv-a", "8"); await p.click("#cv-chips [data-i='6']"); await p.fill("#cv-a", "20"); await p.waitForTimeout(300); await comprueba("conversor temperatura", true); }
     if (g === "ejes") { await p.fill("#ej-kg", "12000"); await p.click("#ej-pos [data-v='centro']"); await p.waitForTimeout(300); await comprueba("ejes correcto", true); await p.fill("#ej-kg", "24500"); await p.click("#ej-pos [data-v='uniforme']"); await p.waitForTimeout(300); await comprueba("ejes al límite o exceso", true); await p.click("#ej-pos [data-v='cabina']"); await p.click("[data-paso='-0.1']"); await p.waitForTimeout(300); await comprueba("ejes exceso delante", true); }
     if (g === "carga") { await p.click("#cg-add"); await p.selectOption("#cg-1-t", "ind"); await p.fill("#cg-1-q", "3"); await p.waitForTimeout(300); await comprueba("carga dos recogidas", true); await p.click("#cg-cero"); await p.waitForTimeout(200); await comprueba("carga borrar", true); await p.click("#cg-no"); await p.fill("#cg-0-q", "40"); await p.waitForTimeout(300); await comprueba("carga no cabe", true); }
-    await p.selectOption(sel, ""); await p.waitForTimeout(500);
+    await p.evaluate(() => ponMiIdioma("")); await p.waitForTimeout(500);
     await comprueba(g + " vuelta al español", false);
   }
   if (errores.length) { mal++; console.log("MAL errores de consola:", errores.slice(0, 5)); }

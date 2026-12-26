@@ -30,7 +30,7 @@
     ["rutasegura", "escudo", "Ruta segura", ["rutasegura"]],
   ];
   const DIRECTOS = ["micalendario", "rutasegura"]; // grupos sin lista: van directo a su pantalla
-  const BARRA = ["inicio", "registro", "descansos", "aparcar", "ganancias", "mas"];
+  const BARRA = ["inicio", "ensenar", "aparcar", "ganancias", "mas"]; // v479 (Lorena): «Frases» en el sitio de «Registro», que sigue en Inicio y en «Más»
   const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
@@ -109,8 +109,7 @@
   });
   // Idioma (el mismo de todas las herramientas: «ccoo-mi-idioma»), letra y colores, y mis datos
   const IDI = typeof IDIOMAS === "object" ? IDIOMAS : {};
-  $("ar-ajustes").innerHTML = `<label class="ar-tarj">${icono("idioma")}<span><b>Idioma · Language</b><select id="ar-idioma" aria-label="Idioma · Language"><option value="">Español</option>${Object.entries(IDI).map(([k, n]) => `<option value="${esc(k)}" lang="${esc(k)}">${esc(n)}</option>`).join("")}</select></span></label>
-    <button type="button" class="ar-tarj" data-guarda-archivo>${icono("copia")}<span><b>Guardar mis datos en un archivo</b><small id="ar-ga-msg">Un toque: a Descargas, Drive o WhatsApp</small></span></button>
+  $("ar-ajustes").innerHTML = `<button type="button" class="ar-tarj" data-guarda-archivo>${icono("copia")}<span><b>Guardar mis datos en un archivo</b><small id="ar-ga-msg">Un toque: a Descargas, Drive o WhatsApp</small></span></button>
     <button type="button" class="ar-tarj" data-mudanza>${icono("copia")}<span><b>Mis datos</b><small>Hacer copia o traerla de otro móvil</small></span></button>
     <button type="button" class="ar-tarj" data-aa>${icono("ajustes")}<span><b>Letra y colores</b><small>Tamaño, modo oscuro y sin conexión</small></span></button>
     <button type="button" class="ar-tarj" data-reparar>${icono("recuperar")}<span><b>Reparar la app</b><small>Si se ve rara o rota. Tus datos no se borran</small></span></button>`;
@@ -143,9 +142,6 @@
       el.querySelector("[data-rc-luego]").onclick = () => { try { localStorage.setItem("ccoo-copia-recuerdo", hoy); } catch (_) {} el.hidden = true; };
     } catch (_) {}
   };
-  const idiomaSel = () => { const s = $("ar-idioma"); if (s && typeof miIdioma === "function") s.value = miIdioma(); };
-  $("ar-idioma").addEventListener("change", (e) => { if (typeof ponMiIdioma === "function") ponMiIdioma(e.target.value); });
-  addEventListener("mi-idioma", idiomaSel); idiomaSel();
   // v472 (Lorena): «Idioma» arriba a la izquierda, siempre a la vista. Abre la lista de idiomas; es la misma elección que la de «Más».
   const idiB = $("ar-idi");
   if (idiB && typeof miIdioma === "function") {
@@ -190,7 +186,7 @@
   let prevVista = "", entraT = 0, pilaVolver = [];
   function marca() {
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
-    const clave = v === "descansos" ? "registro" : BARRA.includes(v) ? v : "mas"; // v471: los descansos van dentro del Registro
+    const clave = BARRA.includes(v) ? v : "mas";
     document.querySelectorAll("#ar-nav [data-ar]").forEach(a => { const on = a.dataset.ar === clave; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     const g = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "");
     document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && g === a.dataset.arGrupo));
@@ -216,7 +212,7 @@
     document.body.dataset.zona = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "enruta");
     const h1 = v === "inicio" || v === "mas" ? null : document.querySelector("#v-" + v + " h1.titulo-vista, #v-" + v + " h1.ar-tit");
     if (h1 && !h1.querySelector(".ar-hic")) h1.insertAdjacentHTML("afterbegin", `<span class="ar-hic" aria-hidden="true">${icono(v === "guia" ? "pregunta" : ic(v))}</span>`);
-    if (v === "mas") { idiomaSel(); pintaMas(); }
+    if (v === "mas") pintaMas();
     pintaViva();
   }
   addEventListener("hashchange", () => setTimeout(marca, 0));
@@ -556,7 +552,7 @@
     const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
     const elige = !!x && (!u || !reciente), nombre = elige ? tr("Elige qué haces") : !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : u.k === "r" && ahora - u.s >= 24 * H ? tr("Descanso semanal") : tr(R.nombre(u.k)); // v395 (Lorena: pasadas 24 h es «librar», descanso semanal)
     const sub = elige ? tr("La jornada ya está en marcha: toca una actividad") : !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) + (new Date(u.s).toDateString() === new Date(ahora).toDateString() ? "" : " (" + dos(new Date(u.s).getDate()) + "/" + dos(new Date(u.s).getMonth() + 1) + ")") }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
-    // v475: día de vacaciones (Mi calendario) sin jornada ni trabajo en marcha: se dice, y no se pide apuntar nada
+    // v475 y 26/12/2026 (Lorena): día de vacaciones sin jornada ni trabajo en marcha: solo una línea fina arriba; la tarjeta no cambia
     const vac = !x && !(reciente && u.k !== "r" && !parado) && window.Vacaciones ? window.Vacaciones.en(ahora) : null;
     // v333 (Lorena: «como el tacógrafo»): una pantallita con lo que haces ahora y, debajo, la cinta del día en colores (como la hoja del
     // tacógrafo). La cinta solo dibuja lo que ya hay apuntado en el Registro (mismos tramos y colores que el Registro); nada se calcula de nuevo.
@@ -570,7 +566,7 @@
       });
     } catch (_) { cinta = ""; }
     const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
-    let h = `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(vac ? "calendario" : !u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(vac ? tr("De vacaciones") : nombre)}</b><span${u && reciente && !vac ? ' class="ar-reg-desde"' : ""}>${esc(vac ? tr("Hasta el {d}. No tienes que apuntar nada.", { d: new Date(vac.hasta).getDate() + "/" + (new Date(vac.hasta).getMonth() + 1) }) : sub)}</span>${sub2 ? `<span class="ar-reg-limite">${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente && !vac ? u.s : ""}">${u && reciente && !vac ? esc(crono(ahora - u.s)) : ""}</b></div>`
+    let h = (vac ? `<p class="rg-al rg-vac">${svgReg("inicio")}<span>${esc(tr("De vacaciones hasta el {d}", { d: new Date(vac.hasta).getDate() + "/" + (new Date(vac.hasta).getMonth() + 1) }))}</span></p>` : "") + `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(!u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(nombre)}</b><span${u && reciente ? ' class="ar-reg-desde"' : ""}>${esc(sub)}</span>${sub2 ? `<span class="ar-reg-limite">${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente ? u.s : ""}">${u && reciente ? esc(crono(ahora - u.s)) : ""}</b></div>`
       + `<div class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></div></div>`;
     if (pideIn && pideIn.que === "ini") {
       // v343 (el padre: «pulso Inicio de jornada y lo primero es elegir la actividad»): no empieza nada solo; la primera actividad abre la jornada como siempre
@@ -583,7 +579,7 @@
       h += `<div class="ar-reg-pide ar-rt-${pideIn.que === "k" ? R.tipo(pideIn.k) : "n"}" role="alert"><p>${esc(q)}</p><div class="ar-reg-acc"><button type="button" class="ar-rsi" data-ar-si>${esc(si)}</button><button type="button" class="ar-rno" data-ar-no>${esc(tr("No"))}</button></div></div>`;
     }
     // v344 (Lorena: «Finalizar jornada, junto a Inicio»): los dos botones siempre a la vista, uno al lado del otro; el que no toca está apagado y dice por qué
-    h += `<div class="ar-reg-jor"><button type="button" class="ar-rp ar-rini${x ? " off" : ""}" data-ar-ini${x ? ' disabled aria-disabled="true"' : ""}>${esc(tr("Inicio de jornada"))}</button><button type="button" class="ar-rp ar-rfin${x ? "" : " off"}" data-ar-fin${x ? "" : ' disabled aria-disabled="true"'}>${esc(tr("Finalizar jornada"))}</button></div>${vac ? "" : `<p class="ar-reg-jor-n">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`}`;
+    h += `<div class="ar-reg-jor"><button type="button" class="ar-rp ar-rini${x ? " off" : ""}" data-ar-ini${x ? ' disabled aria-disabled="true"' : ""}>${esc(tr("Inicio de jornada"))}</button><button type="button" class="ar-rp ar-rfin${x ? "" : " off"}" data-ar-fin${x ? "" : ' disabled aria-disabled="true"'}>${esc(tr("Finalizar jornada"))}</button></div><p class="ar-reg-jor-n">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`;
     h += `<div class="ar-reg-bot${elige ? " ar-elige" : ""}">${ACT4.map(o => `<button type="button" class="ar-rb ar-rb-${esc(R.tipo(o))}${(k === o || (o === "o" && (k === "ca" || k === "de"))) && reciente ? " on" : ""}" data-ar-k="${esc(o)}" aria-pressed="${(k === o || (o === "o" && (k === "ca" || k === "de"))) && reciente}"><span class="ar-rb-ic">${svgReg(R.icono(o))}</span><span class="ar-rb-n">${esc(tr(R.nombre(o)))}</span></button>`).join("")}</div>`;
     const pie = [];
     if (R.puedeDeshacer() && u && ahora - u.s < 10 * 60000) pie.push(`<button type="button" class="ar-rp" data-ar-des>${esc(tr("Deshacer"))}</button>`);
@@ -595,9 +591,9 @@
       const R = window.RegistroInicio; if (!R) return;
       if (Date.now() - tSi < 450 && e.target.closest("[data-ar-k], [data-ar-fin]")) return; // doble toque en «Sí»: el segundo toque no abre otra pregunta
       const b = e.target.closest("[data-ar-k]");
-      if (b) { if (!b.classList.contains("on")) { pideIn = { que: "k", k: b.dataset.arK }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); } return; }
+      if (b) { if (!b.classList.contains("on")) { pideIn = { que: "k", k: b.dataset.arK }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus({ preventScroll: true }); } return; }
       if (e.target.closest("[data-ar-ini]")) { pideIn = { que: "ini" }; pintaRegistro(); return; }
-      if (e.target.closest("[data-ar-fin]")) { pideIn = { que: "fin" }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus(); return; }
+      if (e.target.closest("[data-ar-fin]")) { pideIn = { que: "fin" }; pintaRegistro(); const si = c.querySelector("[data-ar-si]"); if (si) si.focus({ preventScroll: true }); return; }
       if (e.target.closest("[data-ar-no]")) { pideIn = null; pintaRegistro(); return; }
       if (e.target.closest("[data-ar-des]")) { R.deshace(); return; }
       if (e.target.closest("[data-ar-si]") && pideIn) {
@@ -619,12 +615,39 @@
     if (c) c.addEventListener("click", (e) => {
       if (e.target.closest("[data-rj-ini]")) {
         const m = $("rg-jor-msg"); if (m) m.textContent = tr("Elige con qué empiezas la jornada: toca una actividad.");
-        const b = $("rg-ahora"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
       if (e.target.closest("[data-rj-fin]") && typeof window.DRTerminaJornada === "function") { window.DRTerminaJornada(false); setTimeout(pintaJornadaReg, 400); }
     });
   }
+  // v479 (el padre: «cuando pulso el + para apuntar, la pantalla se mueve sola»): al apuntar algo, lo que has tocado se queda en
+  // el mismo sitio de la pantalla aunque arriba aparezca o desaparezca texto (el iPhone no lo compensa solo). [lo que se toca, lo
+  // que no se mueve, lo que además tiene que verse]. Si mientras tanto mueves tú la pantalla, no se toca nada.
+  const QUIETOS = [
+    ["#rg-botones, #rg-rapido", "#rg-botones", "#rg-pide-k"], ["#rg-pide-k", "#rg-botones"], ["#rg-jornada", "#rg-jornada", "#rg-botones"],
+    ["#rg-parar-caja, #rg-parar-deshacer", "#rg-ahora", "#rg-parar-pide"], ["#rg-deshacer", "#rg-botones"],
+    ["#rg-mano, #rg-mano-abre", "#rg-mano-abre"], ["#rg-lista", "#rg-mano-abre"], ["#rg-pide-todo, #rg-recupera, #rg-borra-todo", "#rg-mano-abre"],
+    ["#ar-reg-in", "#ar-reg-in .ar-reg-bot", "#ar-reg-in .ar-reg-pide"],
+  ];
+  let suelta = null;
+  function quieto(ev) {
+    const t = ev.target.closest && QUIETOS.find(([s]) => ev.target.closest(s)); if (!t) return;
+    const visible = (s) => { const e = s && document.querySelector(s); return e && e.offsetParent ? e.getBoundingClientRect() : null; };
+    const r0 = visible(t[1]); if (!r0) return;
+    if (suelta) suelta();
+    const y0 = r0.top, fin = performance.now() + 700, cab = document.getElementById("ar-barra"), arriba = Math.max(0, cab ? cab.getBoundingClientRect().bottom : 0) + 8;
+    let vivo = true; const para = () => { vivo = false; ["wheel", "touchmove", "keydown"].forEach(k => removeEventListener(k, para)); if (suelta === para) suelta = null; };
+    ["wheel", "touchmove", "keydown"].forEach(k => addEventListener(k, para, { passive: true })); suelta = para;
+    const paso = () => {
+      if (!vivo) return; const a = visible(t[1]); if (!a) return para();
+      let d = a.top - y0; const v = visible(t[2]), abajo = innerHeight - 96;
+      if (v) { if (v.bottom - d > abajo) d = v.bottom - abajo; if (v.top - d < arriba) d = v.top - arriba; }
+      if (Math.abs(d) > 1) scrollBy({ top: d, behavior: "instant" });
+      if (performance.now() < fin) requestAnimationFrame(paso); else para();
+    };
+    requestAnimationFrame(paso);
+  }
+  document.addEventListener("click", quieto, true); document.addEventListener("submit", quieto, true);
   addEventListener("dr-sincro", () => setTimeout(pintaJornadaReg, 50));
   addEventListener("hashchange", () => setTimeout(pintaJornadaReg, 100));
   setInterval(() => { if (!document.hidden) pintaJornadaReg(); }, 4000);

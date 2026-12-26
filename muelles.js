@@ -1043,7 +1043,7 @@
     const f = fichas.find(x => x.id === (b.dataset.copia || b.dataset.edita || b.dataset.borra || b.dataset.si));
     if (b.dataset.vermapa) { const g = fichas.find(x => x.id === b.dataset.vermapa); if (g) { $("mue-mapa-caja").scrollIntoView({ block: "start", behavior: "smooth" }); verMapa(g); } return; }
     // v466: «Añadir a hoy» pasa el cliente a «Mis clientes de hoy» (hoy.js, lista solo en memoria). Aquí no se guarda nada.
-    if (b.dataset.ahoy) { const g = fichas.find(x => x.id === b.dataset.ahoy); if (g && window.Hoy) { window.Hoy.anade([g.nombre, g.lugar].filter(Boolean).join(", "), g.hor ? horTexto(g.hor) : ""); aviso(T("Añadido a «Mis clientes de hoy».")); } return; }
+    if (b.dataset.ahoy) { const g = fichas.find(x => x.id === b.dataset.ahoy); if (g && window.Hoy) { window.Hoy.ficha(g, g.hor ? horTexto(g.hor) : ""); aviso(T("Añadido a «Mis clientes de hoy».")); } return; }
     if (b.dataset.foto) { if (fichas.some(x => x.id === b.dataset.foto)) { fotoPara = b.dataset.foto; $("mue-foto-in").click(); } return; }
     if (b.dataset.quitafoto) { quitaFoto(b.dataset.quitafoto); return; }
     if (b.dataset.cargar) { $("mue-archivo-in").click(); return; }

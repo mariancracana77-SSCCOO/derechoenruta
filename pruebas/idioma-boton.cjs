@@ -26,7 +26,7 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     if (CAP) await p.screenshot({ path: `${CAP}/lista-${n}.png` });
     await p.keyboard.press("Escape"); ok(await p.locator(".idi-modal").count() === 0 && await p.evaluate(() => document.activeElement.id === "ar-idi"), n + ": Escape cierra");
     await p.click("#ar-idi"); await p.click('[data-idi="ro"]'); await p.waitForTimeout(500);
-    m = await mide(); ok(await p.textContent("#ar-idi-t") === "RO" && await p.inputValue("#ar-idioma") === "ro" && !m.fuera && !m.pisa && !m.lat, `${n}: en rumano también cabe (${m.ancho})`);
+    m = await mide(); ok(await p.textContent("#ar-idi-t") === "RO" && !m.fuera && !m.pisa && !m.lat, `${n}: en rumano también cabe (${m.ancho})`);
     if (CAP) await p.screenshot({ path: `${CAP}/barra-ro-${n}.png` });
     for (const l of (await p.evaluate(() => Object.keys(IDIOMAS))).filter(x => x !== "ro")) {
       await p.click("#ar-idi"); await p.click(`[data-idi="${l}"]`); await p.waitForTimeout(350); const q = await mide();

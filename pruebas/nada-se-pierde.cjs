@@ -67,7 +67,7 @@ const ir = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); a
     const t = alcance(h) || (h.startsWith("ap-") && todo.includes(h) ? 3 : 0);
     fila(`${n} (#${h})`, "pestaña de arriba", t ? `Más › Del sindicato (${t} toque${t > 1 ? "s" : ""})` : "NO ESTÁ", t > 0 || h === "ap-zona-conductores");
   }
-  const extra = [["Idioma", "#ar-idioma"], ["Mis datos (llevar / traer)", "#v-mas [data-mudanza]"], ["Letra y colores", "#v-mas [data-aa]"], ["App del Comité", "#ar-otras a[href*='Comite']"], ["Web del sindicato", "#ar-otras a[href*='SSCCOO']"], ["Buscar en toda la app", "#v-mas a[href='#buscar']"], ["Aviso legal y privacidad", "#ar-otras a[href='#privacidad']"]];
+  const extra = [["Idioma", "#ar-idi"], ["Mis datos (llevar / traer)", "#v-mas [data-mudanza]"], ["Letra y colores", "#v-mas [data-aa]"], ["App del Comité", "#ar-otras a[href*='Comite']"], ["Web del sindicato", "#ar-otras a[href*='SSCCOO']"], ["Buscar en toda la app", "#v-mas a[href='#buscar']"], ["Aviso legal y privacidad", "#ar-otras a[href='#privacidad']"]];
   for (const [n, sel] of extra) fila(n, "cabecera o pie", (await pn.$(sel)) ? "en Más" : "NO ESTÁ", !!(await pn.$(sel)));
   fila("Sin errores de JavaScript (nueva)", "", en.length ? en.join(" | ") : "ninguno", !en.length);
   await cn.close();

@@ -2,6 +2,100 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 484,
+   "fecha": "2026-12-26",
+   "titulo": "La casa de vacaciones en todos los calendarios, y borrar la ruta guardada",
+   "cambios": [
+    {
+     "que": "Los días que apuntas como vacaciones llevan una casa y «Vacaciones» en todas partes: Mi calendario, Mis incentivos, Registro, Descansos, Inicio, las llegadas de tus rutas y los PDF.",
+     "ver": "micalendario"
+    },
+    {
+     "que": "Ruta segura: botón «Borrar esta ruta» en la ruta guardada. Antes de borrar te lo pregunta.",
+     "ver": "rutasegura"
+    }
+   ]
+  },
+  {
+   "v": 483,
+   "fecha": "2026-12-26",
+   "titulo": "Menos texto en español en los otros idiomas",
+   "cambios": [
+    {
+     "que": "Aparcamientos en mi ruta: el resultado de la ruta, las ventanas «Decir qué tiene» y «¿Algo está mal?» y el formulario de añadir aparcamiento salen ya en los 7 idiomas.",
+     "ver": "aparcar"
+    },
+    {
+     "que": "Los botones que nombran la guía y «Me he perdido» se llaman igual que en la pantalla, en cada idioma. Corregido también el tiempo («hace 7 min») del foro."
+    }
+   ]
+  },
+  {
+   "v": 482,
+   "fecha": "2026-12-26",
+   "titulo": "El Registro, como siempre también en vacaciones",
+   "cambios": [
+    {
+     "que": "En vacaciones, el Registro ya no cambia: mismos botones y textos de siempre. Solo sale arriba una línea fina, «De vacaciones hasta el…». Sigue sin avisar de descansos.",
+     "ver": "registro"
+    }
+   ]
+  },
+  {
+   "v": 481,
+   "fecha": "2026-12-26",
+   "titulo": "«Mis clientes de hoy», más ordenado",
+   "cambios": [
+    {
+     "que": "Cada cliente tiene sus casillas (nombre, calle, número, código postal, ciudad, país, teléfono, horario y notas) y se pueden corregir.",
+     "ver": "hoy"
+    },
+    {
+     "que": "Al leer la foto se quitan solos los correos y los rótulos como «Destinatario», y se reconocen el teléfono y la dirección."
+    },
+    {
+     "que": "La foto ya no se cierra después de cada cliente. Y con «Ver todos en el mapa» se abren las paradas en Google Maps."
+    }
+   ]
+  },
+  {
+   "v": 480,
+   "fecha": "2026-12-26",
+   "titulo": "Cuántas visitas tiene cada anuncio del mercadillo",
+   "cambios": [
+    {
+     "que": "Quien pone un anuncio en el Mercadillo ve cuántas veces se ha abierto y cuántas veces han pulsado «Contactar»: hoy, esta semana y en total.",
+     "ver": "mercadillo"
+    },
+    {
+     "que": "En el panel, la lista del Mercadillo enseña las mismas cifras en cada anuncio. Empiezan a contar desde hoy y no se guarda quién lo mira."
+    }
+   ]
+  },
+  {
+   "v": 479,
+   "fecha": "2026-12-26",
+   "titulo": "«Frases» en la barra y menos botones repetidos",
+   "cambios": [
+    {
+     "que": "La pantalla ya no se mueve sola al tocar una actividad o «+ Apuntar algo a mano» en el Registro.",
+     "ver": "registro"
+    },
+    {
+     "que": "Abajo, a la izquierda, ahora está «Frases» (Frases y traducciones) en vez de «Registro». El Registro se abre desde Inicio, con «Ver todo el registro», o desde «Más».",
+     "ver": "ensenar"
+    },
+    {
+     "que": "El botón grande «Ver el vídeo» es ahora un «?» pequeño, «Ayuda». Explica la pantalla en el idioma que tengas puesto arriba.",
+     "ver": "descansos"
+    },
+    {
+     "que": "El idioma se cambia en un solo sitio: el botón de arriba a la izquierda. Se han quitado los selectores repetidos y el botón «Traducir» de actas y convenio.",
+     "ver": "mas"
+    }
+   ]
+  },
+  {
    "v": 478,
    "fecha": "2026-12-26",
    "titulo": "Guía del panel propia",

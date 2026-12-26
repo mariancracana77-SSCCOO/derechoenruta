@@ -161,7 +161,6 @@ body.ar { font-family: var(--fb); font-size: 1.0625rem; background: var(--bg); c
 .ar-grupo[class*="z-"] h2 button > .icono:first-child, .ar-grupo[class*="z-"] .ar-gl a .icono, .ar-nav-pc a[class*="z-"] .icono { color: var(--z); }
 /* v278: el filete va a la izquierda (como en los grupos de «Más»): arriba se recortaba con la esquina de ruta y parecía un fallo */
 
-
 /* ---------- Oscuro, Plan 2 de Lorena (7/12/2026): tarjetas teñidas por zona ---------- */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar { --oscuro: 1; } }
 :root[data-theme="dark"] body.ar { --oscuro: 1; }
@@ -176,7 +175,7 @@ body.ar .ar-nav > a.on, body.ar .ar-volver, body.ar .ar-nada a { color: var(--hi
 .ar .panel { border-radius: var(--r-t); border-color: var(--line); box-shadow: var(--sh); }
 .ar .btn { border-radius: var(--r-b); min-height: 48px; font-family: var(--fa); font-weight: 700; }
 .ar .btn.sec { border: 2px solid var(--line); background: transparent; }
-.ar input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(#ar-busca), .ar select:not(#ar-idioma), .ar textarea {
+.ar input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(#ar-busca), .ar select, .ar textarea {
   border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
 .ar input:not(#ar-busca):focus-visible, .ar select:focus-visible, .ar textarea:focus-visible { border-color: var(--pri); outline: 2px solid var(--pri); outline-offset: 0; }
 .ar .intro-vista { color: var(--ink2); }
@@ -210,8 +209,7 @@ body.ar .ar-nav > a.on, body.ar .ar-volver, body.ar .ar-nada a { color: var(--hi
 /* Título y selector de idioma en una sola fila (antes el selector bajaba y comía 40 px) */
 .ar .desc-cab:not(.v):not(.a):not(.r):not(.g) { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
 .ar .desc-cab .titulo-vista { flex: 1 1 auto; min-width: 0; }
-.ar .desc-idioma { flex: none; }
-.ar .desc-idioma select, .ar .apc-guia-idioma select, .ar select { min-height: 44px; }
+.ar select { min-height: 44px; }
 
 /* Botones que son enlaces (<a class="btn">): en oscuro cogían el color de enlace y quedaba azul sobre azul (1,7:1) */
 body.ar a.btn { color: #fff; text-decoration: none; }
@@ -422,13 +420,8 @@ body[data-vista="descansos"] { --zv: var(--pri); } body[data-vista="aparcar"] { 
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .9) 0 16px, transparent 16px 30px) center / 100% 3px no-repeat, rgba(11, 30, 60, .55); }
 .ar .desc-cab .titulo-vista { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; color: #fff; margin: 0; font-size: 1.5rem; }
 .ar #v-descansos > .desc-cab, .ar #v-ganancias > .desc-cab { flex-wrap: nowrap; }
-.ar #v-descansos > .desc-cab .desc-idioma, .ar #v-ganancias > .desc-cab .desc-idioma { flex: 0 0 auto; margin: 0; }
-.ar #v-descansos > .desc-cab .desc-idioma span, .ar #v-ganancias > .desc-cab .desc-idioma span { display: none; }
-.ar #v-descansos > .desc-cab .desc-idioma select, .ar #v-ganancias > .desc-cab .desc-idioma select { width: 104px; min-width: 0; font-size: .9375rem; }
 .ar-hic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-i); background: rgba(255, 255, 255, .18); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
 .ar-hic .icono { width: 28px; height: 28px; }
-.ar #v-descansos > .desc-cab .desc-idioma, .ar #v-ganancias > .desc-cab .desc-idioma { color: #fff; }
-.ar #v-descansos > .desc-cab .desc-idioma .icono, .ar #v-ganancias > .desc-cab .desc-idioma .icono { color: #fff; }
 /* Inicio: el camión del logo también en la tarjeta grande de «Mis descansos» */
 .ar-grande.ar-hero { position: relative; overflow: hidden; isolation: isolate; }
 
@@ -1075,12 +1068,11 @@ body.ar .ar-nav > a > span:last-child { display: block; max-width: 100%; overflo
 .gan-nav, .gan-km-bloque, .gan-km-cuenta, .gan-total-km, .gan-mini-mes { min-width: 0; max-width: 100%; }
 .gan-km-cuenta b, .gan-total-km b { white-space: nowrap; }
 body.ar #v-descansos > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .titulo-vista { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 380px) { body.ar #v-descansos > .desc-cab .desc-idioma select, body.ar #v-ganancias > .desc-cab .desc-idioma select { width: 84px; } body.ar #v-descansos > .desc-cab .desc-idioma .icono, body.ar #v-ganancias > .desc-cab .desc-idioma .icono { display: none; } }
+
 body.ar:has(#ar-viva:not([hidden])) { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
 @media (min-width: 1000px) { body.ar:has(#ar-viva:not([hidden])) { padding-bottom: 130px; } }
 .arriba-btn { width: 44px; height: 44px; }
 body.ar summary, body.ar .gan-mini-mes { min-height: 44px; }
-.apc-guia-idioma { max-width: 100%; min-width: 0; } .apc-guia-idioma select { max-width: 100%; min-width: 0; }
 body.ar .ar-nav > a > span:last-child { text-overflow: clip; }
 @media (max-width: 380px) { :root[data-letra="muy-grande"] body.ar .ar-nav > a { font-size: .5938rem; letter-spacing: -.01em; } }
 body.ar .ar-apc b, body.ar .ar-apc .ar-gtxt b { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; }
@@ -1134,8 +1126,7 @@ body.ar .ar-marca .btn-tab.cab-app { flex: 0 0 auto; flex-direction: row; width:
 body.ar .ar-marca .btn-tab.cab-app .cab-app-txt { max-width: none; overflow-wrap: normal; hyphens: none; color: inherit; }
 body.ar .ar-marca .btn-tab.cab-app .icono { width: 20px; height: 20px; color: #fff; }
 /* Selector de idioma de la cabecera: se ajusta a «Español» (u otro idioma) en vez de un ancho fijo que lo cortaba */
-body.ar #v-descansos > .desc-cab .desc-idioma select, body.ar #v-ganancias > .desc-cab .desc-idioma select {
-  width: auto; min-width: 116px; max-width: 46vw; field-sizing: content; padding-inline: 12px 8px; }
+
 body.ar #v-descansos > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .titulo-vista { flex: 1 1 0; min-width: 0; }
 /* Botones «secundarios» (con borde y sin relleno): en modo oscuro salían con letra casi negra sobre el fondo oscuro.
    Toman el color del texto de donde están. */
@@ -1396,10 +1387,6 @@ body.ar #v-ganancias > .aviso-oficial, body.ar #v-descansos > .aviso-oficial { b
 .tut-menu-cab h2 { flex: 1; margin: 0; font: 800 1.375rem/1.1 var(--fa); }
 .tut-menu-ic .icono { width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--c-inc); color: #fff; }
 .tut-x { width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--k-line, var(--line)); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-.tut-idi-tit { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; font-weight: 700; color: var(--k-ink2, var(--ink2)); }
-.tut-idiomas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.tut-idiomas button { min-height: 44px; padding: 0 14px; border: 2px solid var(--k-line, var(--line)); border-radius: 999px; background: none; color: inherit; font: 700 1rem var(--fa); cursor: pointer; }
-.tut-idiomas button[aria-pressed="true"] { border-color: var(--c-inc); background: var(--c-inc); color: #fff; }
 .tut-que { margin: 0; font: 800 1.25rem/1.2 var(--fa); }
 .tut-sub { margin: 4px 0 12px; color: var(--k-ink2, var(--ink2)); }
 .tut-temas { display: grid; gap: 8px; }
@@ -1434,7 +1421,7 @@ body.ar #v-ganancias > .aviso-oficial, body.ar #v-descansos > .aviso-oficial { b
 .tut-b:disabled { opacity: .4; cursor: default; }
 .tut-sig, .tut-otra { border-color: var(--acc); background: var(--acc); color: var(--acc-tx); }
 .tut-b:active { transform: scale(.96); }
-.tut-b:focus-visible, .tut-tema:focus-visible, .tut-idiomas button:focus-visible, .tut-x:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+.tut-b:focus-visible, .tut-tema:focus-visible, .tut-x:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
 .tut-voz-ic { width: 22px; height: 22px; background: currentColor; -webkit-mask: radial-gradient(circle at 30% 50%, #000 5px, transparent 6px), linear-gradient(#000, #000) 55% 50% / 3px 12px no-repeat, linear-gradient(#000, #000) 75% 50% / 3px 18px no-repeat; mask: radial-gradient(circle at 30% 50%, #000 5px, transparent 6px), linear-gradient(#000, #000) 55% 50% / 3px 12px no-repeat, linear-gradient(#000, #000) 75% 50% / 3px 18px no-repeat; }
 .tut-voz[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
 .tut-luz[hidden], .tut-dedo[hidden], .tut-aviso[hidden] { display: none; }
@@ -1562,18 +1549,6 @@ body.ar .apc-cifra.activa { background: var(--est); color: #fff; box-shadow: non
 
 /* v292: «Ver el vídeo» en cada apartado, justo encima de su guía de texto (lo pidió Lorena). Azul relleno (el vídeo) junto al
    recuadro azul de borde (el texto): las dos versiones de la ayuda, una al lado de la otra. */
-body.ar .tut-ver { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin: 0 0 10px; padding: 8px 14px 8px 10px; border: 0; border-radius: 14px; background: var(--c-inc); color: #fff; font: 800 1.0625rem/1.2 var(--fa); text-align: start; cursor: pointer; }
-body.ar .tut-ver > span:last-child { flex: 1; min-width: 0; }
-body.ar .tut-ver-play { flex: none; position: relative; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
-body.ar .tut-ver-play::after { content: ""; position: absolute; left: 15px; top: 11px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent var(--c-inc); }
-body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { left: 11px; border-width: 9px 14px 9px 0; border-color: transparent var(--c-inc) transparent transparent; }
-body.ar .tut-ver:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-body.ar .tut-ver:active { transform: scale(.98); }
-.ar #v-descansos > .tut-ver, .ar #v-ganancias > .tut-ver { order: 2; }
-body.ar #v-descansos > .tut-ver + .desc-guia, body.ar #v-ganancias > .tut-ver + .desc-guia { margin-top: 0; }
-:root[data-theme="dark"] body.ar .tut-ver { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar .tut-ver-play { background: #0b1e3c; } :root[data-theme="dark"] body.ar .tut-ver-play::after { border-left-color: #8ab4f8; } :root[data-theme="dark"] body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-left-color: transparent; border-right-color: #8ab4f8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .tut-ver { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar .tut-ver-play { background: #0b1e3c; } :root:not([data-theme="light"]) body.ar .tut-ver-play::after { border-left-color: #8ab4f8; } :root:not([data-theme="light"]) body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-left-color: transparent; border-right-color: #8ab4f8; } }
-@media (prefers-reduced-motion: reduce) { body.ar .tut-ver:active { transform: none; } }
 
 /* v293 (Lorena: «hay cosas genéricas», «la versión oscura es muy genérica»). Revisión con ui-review:
    1) En oscuro, fuera de Inicio, las cajas «de papel» (listas de Más, avisos, «¿Usabas la app antigua?», Guía en imágenes)
@@ -1583,18 +1558,10 @@ body.ar #v-descansos > .tut-ver + .desc-guia, body.ar #v-ganancias > .tut-ver + 
 :root[data-theme="dark"] body.ar :is(.ar-grupo .ar-gl, .aviso-oficial, .recupera-caja, #v-mas .ar-guia) { background: var(--card); color: var(--ink); --p-ink: var(--ink); --p-ink2: var(--ink2); }
 :root[data-theme="dark"] body.ar :is(.aviso-oficial, .recupera-caja) { border: 1px solid var(--line); }
 :root[data-theme="dark"] body.ar .ar-grupo .ar-gl { border: 1px solid var(--line) !important; border-top: 0 !important; }
-:root[data-theme="dark"] body.ar .tut-ver { background: #1659a8; color: #fff; }
-:root[data-theme="dark"] body.ar .tut-ver-play { background: #fff; }
-:root[data-theme="dark"] body.ar .tut-ver-play::after { border-color: transparent transparent transparent #1659a8; }
-:root[data-theme="dark"] body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-color: transparent #1659a8 transparent transparent; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.ar :is(.ar-grupo .ar-gl, .aviso-oficial, .recupera-caja, #v-mas .ar-guia) { background: var(--card); color: var(--ink); --p-ink: var(--ink); --p-ink2: var(--ink2); }
   :root:not([data-theme="light"]) body.ar :is(.aviso-oficial, .recupera-caja) { border: 1px solid var(--line); }
   :root:not([data-theme="light"]) body.ar .ar-grupo .ar-gl { border: 1px solid var(--line) !important; border-top: 0 !important; }
-  :root:not([data-theme="light"]) body.ar .tut-ver { background: #1659a8; color: #fff; }
-  :root:not([data-theme="light"]) body.ar .tut-ver-play { background: #fff; }
-  :root:not([data-theme="light"]) body.ar .tut-ver-play::after { border-color: transparent transparent transparent #1659a8; }
-  :root:not([data-theme="light"]) body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-color: transparent #1659a8 transparent transparent; }
 }
 body.ar main :is(h1, h2, h3, h4, .apc-tramo, .apc-parada-cab b) { text-transform: none; letter-spacing: 0; }
 body.ar details.info-pleg.apc-aviso > ul { font-size: 1rem; line-height: 1.5; }
@@ -1890,7 +1857,7 @@ body.ar #v-ganancias > .desc-cab { border-radius: 10px; color: #14300b;
   background: url("billete-euro.svg") right center / auto 100% no-repeat, url("billete-onda.svg") 0 0 / 24px 12px repeat, linear-gradient(90deg, #eef6e4, #d4e9bf);
   border: 2px solid #5f8f3e; box-shadow: inset 0 0 0 4px rgba(238, 246, 228, .9), inset 0 0 0 5px rgba(63, 110, 39, .4); }
 body.ar #v-ganancias > .desc-cab::after { display: none; }
-body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-ganancias > .desc-cab .desc-idioma, body.ar #v-ganancias > .desc-cab .desc-idioma .icono { color: #14300b; }
+body.ar #v-ganancias > .desc-cab .titulo-vista { color: #14300b; }
 body.ar #v-ganancias > .desc-cab .ar-hic { background: #1b6340; color: #fff; }
 /* Aparcamientos: señal azul de aparcamiento con su poste */
 body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista { overflow: visible; margin-bottom: 30px; border-radius: 12px; background: #1d5fb0; box-shadow: inset 0 0 0 5px #1d5fb0, inset 0 0 0 8px #fff; }
@@ -2177,14 +2144,6 @@ body.ar #ar-grupos .ar-grupo.z-micalendario h2 button small, body.ar #ar-grupos 
 .esc-zzz i:nth-child(2) { font-size: 1.3rem; left: 14px; top: 15px; }
 .esc-zzz i:nth-child(3) { font-size: 1.7rem; left: 30px; top: 0; }
 /* v302: idioma del vídeo de cada apartado, justo debajo de «Ver el vídeo» */
-body.ar .tut-ver { margin-bottom: 6px; }
-body.ar .tut-ver-idi { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
-body.ar .tut-ver-idi-t { display: flex; align-items: center; gap: 6px; width: 100%; color: var(--ink2, var(--ink)); font-size: .9375rem; font-weight: 700; }
-body.ar .tut-ver-idi button { min-height: 44px; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 1rem/1 var(--fa); cursor: pointer; }
-body.ar .tut-ver-idi button[aria-pressed="true"] { border-color: var(--c-inc); background: var(--c-inc); color: #fff; }
-:root[data-theme="dark"] body.ar .tut-ver-idi button[aria-pressed="true"] { border-color: #8ab4f8; background: #8ab4f8; color: #0b1e3c; }
-body.ar .tut-ver-idi button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.ar #v-descansos > .tut-ver-idi, .ar #v-ganancias > .tut-ver-idi { order: 2; }
 
 /* v302 (Lorena: «lo azul de nómina se puede confundir con el azul de la app: nómina en morado clarito, como los euros de 500») */
 body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina, body.ar #v-ganancias .gan-reparto .gan-nomina-aparte, .gd-billete-azul { color: #2a0f47; border-color: #6b3fa0;
@@ -2242,7 +2201,6 @@ body.ar #v-ganancias .desc-cifras > div.gan-cifra-nomina span, body.ar #v-gananc
   #v-micalendario.mc-navidad .mc-cab::before { animation: mcLuces 2.4s steps(2, jump-none) infinite; }
 }
 @keyframes mcLuces { 50% { filter: brightness(1.35) saturate(1.2); } }
-
 
 /* v304: fiestas en las que no se trabaja, bien visibles; mis vacaciones y mis días libres fijos */
 #v-micalendario { --mc-vac: #0b6b74; --mc-vac-f: #d5eef0; --mc-libre-f: #e9f5f6; --mc-fiesta-f: #ece3fa; }
@@ -2728,20 +2686,6 @@ body.ar #v-utilidades > h1.titulo-vista .ar-hic { background: #fff; color: #a823
 }
 }
 /* v310: «Ver el vídeo» e idiomas, como mandos del salpicadero */
-:root[data-theme="dark"] body.ar .tut-ver { background: var(--tablero); color: #fff; box-shadow: inset 0 0 0 1.5px var(--luz-azul), 0 0 18px rgba(76, 195, 255, .18); }
-:root[data-theme="dark"] body.ar .tut-ver-play { background: var(--luz-azul); box-shadow: 0 0 12px rgba(76, 195, 255, .5); }
-:root[data-theme="dark"] body.ar .tut-ver-play::after { border-color: transparent transparent transparent var(--bg); }
-:root[data-theme="dark"] body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-color: transparent var(--bg) transparent transparent; }
-:root[data-theme="dark"] .tut-idiomas button { border-width: 1px; border-color: var(--tablero-b); background: var(--tablero); }
-:root[data-theme="dark"] .tut-idiomas button[aria-pressed="true"] { border-color: var(--luz-azul); background: #0f2c4c; color: #fff; box-shadow: 0 0 10px rgba(76, 195, 255, .3); }
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) body.ar .tut-ver { background: var(--tablero); color: #fff; box-shadow: inset 0 0 0 1.5px var(--luz-azul), 0 0 18px rgba(76, 195, 255, .18); }
-:root:not([data-theme="light"]) body.ar .tut-ver-play { background: var(--luz-azul); box-shadow: 0 0 12px rgba(76, 195, 255, .5); }
-:root:not([data-theme="light"]) body.ar .tut-ver-play::after { border-color: transparent transparent transparent var(--bg); }
-:root:not([data-theme="light"]) body.ar .tut-ver[dir="rtl"] .tut-ver-play::after { border-color: transparent var(--bg) transparent transparent; }
-:root:not([data-theme="light"]) .tut-idiomas button { border-width: 1px; border-color: var(--tablero-b); background: var(--tablero); }
-:root:not([data-theme="light"]) .tut-idiomas button[aria-pressed="true"] { border-color: var(--luz-azul); background: #0f2c4c; color: #fff; box-shadow: 0 0 10px rgba(76, 195, 255, .3); }
-}
 
 /* =====================================================================================================
    v310 · «Mi día» (Lorena, 8/12/2026): arriba del Inicio, lo de hoy en una fila de tres «relojes» (conducido, hora de descansar y
@@ -3190,10 +3134,6 @@ body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 #v-rutasegura .rs-global.sin { border-color: #6b7078; } #v-rutasegura .rs-global.sin .rs-semaf { background: #9aa5b1; }
 
 /* v396 (el padre: «mételos en una pestaña, ocupa mucho y se ve horrible»): el idioma de las guías es una lista desplegable de una línea */
-.tut-idi-lista, body.ar .tut-ver-idi { display: flex; align-items: center; gap: 8px; }
-.tut-idi-lista select, body.ar .tut-ver-idi select { min-height: 44px; max-width: 100%; padding: 0 14px; border: 2px solid var(--k-line, var(--line)); border-radius: 999px; background: var(--k-card, var(--card)); color: inherit; font: inherit; font-weight: 700; }
-.tut-idi-lista select:focus-visible, body.ar .tut-ver-idi select:focus-visible { outline: 3px solid var(--hi, var(--ink)); outline-offset: 2px; }
-body.ar .tut-ver-idi-t { width: auto; }
 
 /* v397: la escena del camión de Mis descansos se oculta (no se borra) */
 .ar-desc-escena { display: none !important; }
@@ -3673,9 +3613,9 @@ body.ar #v-descansos .dt-panel { padding: 16px 12px; margin-top: 14px; }
 .ap-tile-p { min-height: 54px; } .ap-tile-p i { width: 34px; height: 34px; background: var(--p-act); } .ap-tile-p i .icono { width: 20px; height: 20px; }
 @media (max-width: 360px) { .dr-res { padding: 10px; } .dr-res b { font-size: 1.25rem; } .dt-ed input:not([type="checkbox"]) { font-size: .95rem; padding-left: 8px; padding-right: 6px; } .dt-b { grid-template-columns: 46px minmax(0, 1fr) auto 18px; gap: 7px; padding: 10px 8px; } }
 .ar #v-descansos > .dr-resumen { order: 2; } .ar #v-descansos > .desc-apunta { order: 3; } .ar #v-descansos > .desc-tabs3 { order: 4; } .ar #v-descansos > .desc-otros { order: 6; }
-.ar #v-descansos > .aviso-oficial { order: 7; } .ar #v-descansos > :is(.tut-ver, .tut-ver-idi, .desc-guia) { order: 8; } .ar #v-descansos > .intro-vista { order: 9; } .ar #v-descansos > #desc-app { order: 10; } .ar #v-descansos > .ar-desc-escena { order: 11; }
-.desc-opciones .desc-idioma { display: flex; margin: 0 0 12px; }
+.ar #v-descansos > .aviso-oficial { order: 7; } .ar #v-descansos > .desc-guia { order: 8; } .ar #v-descansos > .intro-vista { order: 9; } .ar #v-descansos > #desc-app { order: 10; } .ar #v-descansos > .ar-desc-escena { order: 11; }
 .ar #v-descansos > .rg-partes { order: 1; margin-top: 0; }
+.ar #v-descansos > .tut-ayuda, .ar #v-ganancias > .tut-ayuda { order: 1; }
 
 /* v472 (Lorena): «Idioma» arriba a la izquierda y su lista */
 body.ar .ar-bb-idi { flex: none; } body.ar .ar-bb-idi .icono { width: 20px; height: 20px; }
@@ -3746,3 +3686,14 @@ body.ar .ar-inc .ar-barras i .vac-casa { position: absolute; left: 50%; right: a
 .cb-lcd .vac-chapa { color: #8fe3ea; font-weight: 700; }
 .dia .vac-casa { width: 18px; height: 18px; }
 .rg-mapa-tit .vac-chapa { color: inherit; justify-content: center; font-size: 14px; }
+
+/* v479 (Lorena: «pásalos a un enlace pequeño de ayuda («?»)»): el vídeo de cada pantalla, en un enlace pequeño */
+body.ar .tut-ayuda { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 44px; margin: 0 0 6px auto; padding: 0 6px; border: 0; background: none; color: var(--ink2, var(--ink)); font: 700 .9375rem/1 var(--fa); cursor: pointer; }
+body.ar .tut-ayuda i { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid currentColor; border-radius: 50%; font: 800 .875rem/1 var(--fa); }
+body.ar .tut-ayuda span:not(.sr-only) { text-decoration: underline; text-underline-offset: 3px; }
+body.ar .tut-ayuda:focus-visible { outline: 3px solid var(--hi, var(--ink)); outline-offset: 2px; border-radius: 8px; }
+
+/* 26/12/2026 (Lorena: «ninguna, me cambias el diseño»): de vacaciones el Registro se queda como siempre; solo esta línea fina arriba, con el estilo de los avisos */
+.rg-al.rg-vac { align-items: center; margin: 0 0 12px; padding: 8px 12px; background: var(--p-des-s); color: var(--p-des-t); border-left: 5px solid var(--p-des); }
+.rg-al.rg-vac[hidden] { display: none; }
+.rg-al.rg-vac .icono { width: 22px; height: 22px; margin-top: 0; }

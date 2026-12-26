@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "478"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "484"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -612,8 +612,10 @@ window.coincide = (texto, q) => {
     let b = document.getElementById("banda-version");
     if (!b) { b = document.createElement("div"); b.id = "banda-version"; b.className = "banda-version"; b.setAttribute("role", "status"); document.body.appendChild(b); }
     if (b.dataset.lista && !actualizar) return; // si ya pide «Actualizar», no se vuelve a «Bajando…»
-    b.innerHTML = `<span></span>${actualizar ? `<button type="button" class="btn">Actualizar</button>` : ""}`;
-    b.querySelector("span").textContent = texto;
+    const tr = (s) => window.trRO ? window.trRO(s) : s; // la banda está fuera de lo que traduce ro.js
+    b.innerHTML = `<span></span>${actualizar ? `<button type="button" class="btn"></button>` : ""}`;
+    b.querySelector("span").textContent = tr(texto);
+    if (actualizar) b.querySelector("button").textContent = tr("Actualizar");
     if (actualizar) { b.dataset.lista = "1"; b.querySelector("button").addEventListener("click", () => location.reload()); }
   }
   const listo = () => banda("Hay una versión nueva.", true);
