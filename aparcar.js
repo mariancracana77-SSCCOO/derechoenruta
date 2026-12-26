@@ -352,7 +352,7 @@
   }
   const posicion = () => new Promise((ok, mal) => {
     if (!("geolocation" in navigator)) return mal(new Error("Este móvil no deja saber dónde estás."));
-    navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude }),
+    navigator.geolocation.getCurrentPosition(p => { if (window.Accesos) window.Accesos.con(p.coords.latitude, p.coords.longitude); ok({ lat: p.coords.latitude, lon: p.coords.longitude }); },
       e => mal(new Error(e.code === 1 ? "No has dado permiso para saber dónde estás. Escribe el sitio de salida o da permiso de ubicación a la app." : "No se ha podido saber dónde estás. Escribe el sitio de salida.")),
       { enableHighAccuracy: false, timeout: 20000, maximumAge: 120000 });
   });

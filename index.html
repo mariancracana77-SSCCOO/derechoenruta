@@ -1957,6 +1957,16 @@
     <h1 class="titulo-vista">Compañeros cerca</h1>
     <p class="intro-vista">Enciende tu luz en el mapa y mira dónde están los compañeros que tienen su luz encendida, estén donde estén. Solo te ven los que también tienen su luz encendida.</p>
     <div class="zc-aviso"><b>Nunca se ve dónde estás exactamente:</b> solo una zona de unos 5 km. Se ve tu apodo, nunca tu nombre. Tu luz desaparece cuando la apagas, a los 5 minutos sin actualizarse o, si eliges un tiempo, cuando se acaba. No se guarda por dónde has pasado.</div>
+    <!-- v503 (Lorena, 26/12/2026): de dónde se entra en la app, por zonas de unos 25 km y sin saber quién. accesos.js -->
+    <div class="panel zc-caja acc" id="acc">
+      <h2>De dónde se entra en la app</h2>
+      <p class="acc-total" id="acc-total"></p>
+      <div class="cmp-mapa acc-mapa" id="acc-mapa" hidden></div>
+      <p class="zc-pista" id="acc-msg" role="status" hidden></p>
+      <details id="acc-det" hidden><summary>Ver la lista de zonas</summary><ul class="acc-lista" id="acc-lista"></ul></details>
+      <label class="check consentimiento"><input type="checkbox" id="acc-si"><span><b>Contar mis entradas en este mapa</b> (opcional). Solo se guarda el día y una zona de unos 25 km, nunca quién eres ni el sitio exacto.</span></label>
+      <p class="zc-pista" id="acc-si-msg" role="status" hidden></p>
+    </div>
     <div class="panel zc-caja cmp-caja">
       <label for="cmp-apodo">Tu apodo (no pongas tu nombre y apellidos)</label>
       <input id="cmp-apodo" type="text" maxlength="20" autocomplete="off" placeholder="Ej: Lobo">
@@ -2481,6 +2491,7 @@
 <script src="galibos-datos.js?v=502"></script>
 <script src="galibos.js?v=502"></script>
 <script src="companeros.js?v=502"></script>
+<script src="accesos.js?v=502"></script>
 <script src="mercadillo.js?v=502"></script>
 <script src="mudanza.js?v=502"></script>
 <script src="guia.js?v=502"></script>
