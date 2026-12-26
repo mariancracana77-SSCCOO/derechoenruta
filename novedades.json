@@ -2,6 +2,19 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 487,
+   "fecha": "2026-12-26",
+   "titulo": "Se lee mejor con la letra muy grande",
+   "cambios": [
+    {
+     "que": "Con la letra muy grande en móviles estrechos, los textos de Inicio y de la barra de arriba ya no se montan"
+    },
+    {
+     "que": "La tarjeta «Bienvenido a la app nueva» sale debajo del logo, a la vista"
+    }
+   ]
+  },
+  {
    "v": 486,
    "fecha": "2026-12-26",
    "titulo": "Las guías, al día",

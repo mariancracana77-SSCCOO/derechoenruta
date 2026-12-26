@@ -116,3 +116,17 @@
   :root:not([data-theme="light"]).ini-simple #ar-reg .ar-rb, :root:not([data-theme="light"]).ini-simple #rg-botones .ar-rb { background: linear-gradient(180deg, #3b4352 0%, #323946 60%, #2b313c 100%); color: #e3e7ee; box-shadow: 0 4px 0 #1b2029, 0 6px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px rgba(255, 255, 255, .08); }
   :root:not([data-theme="light"]).ini-simple #ar-reg .ar-rb::before, :root:not([data-theme="light"]).ini-simple #rg-botones .ar-rb::before { background: linear-gradient(180deg, #1f242d, #2f3642); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .08); }
 }
+/* v487: letra muy grande en pantallas estrechas: los nombres de «Mi día» bajan de línea en vez de montarse con el de al lado
+   y, si ni así caben, cada dato ocupa su propia fila. Con la letra normal no cambia nada. */
+@media (max-width: 999px) {
+  html.ini-simple .cb-cab .cb-r-pie { min-width: 0; max-width: calc(100% + 8px); margin-inline: -4px; }
+  html.ini-simple .cb-cab .cb-r-t { white-space: normal; }
+  @container (max-width: 17em) {
+    html.ini-simple .cb-relojes { grid-template-columns: minmax(0, 1fr); }
+    html.ini-simple .cb-cab .cb-reloj { grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 64px; padding: 10px 14px; }
+    html.ini-simple .cb-cab .cb-r-txt { grid-column: 2; grid-row: 1; }
+    html.ini-simple .cb-cab .cb-r-pie { grid-column: 1; grid-row: 1; margin-inline: 0; justify-self: start; justify-items: start; text-align: left; }
+    html.ini-simple #ar-reg .ar-rb { padding-left: 4px; padding-right: 4px; }
+    html.ini-simple #ar-reg .ar-rb .ar-rb-n { font-size: min(1.05rem, 4.9cqw); }
+  }
+}

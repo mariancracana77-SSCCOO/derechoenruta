@@ -3700,3 +3700,29 @@ body.ar .tut-ayuda:focus-visible { outline: 3px solid var(--hi, var(--ink)); out
 
 /* v486: «Ir a la nueva» del aviso de dirección nueva (fondo azul noche) salía casi negro: letra del propio aviso */
 body.ar .banda-dominio a.btn.sec { color: inherit; }
+
+/* v487: letra muy grande (la de la app o la del teléfono) en pantallas estrechas. Con la letra normal no cambia nada:
+   los topes son el tamaño normal y las cajas solo se recolocan cuando el Inicio mide menos de 17 letras de ancho. */
+html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
+@media (max-width: 479px) {
+  :root:root body.ar .ar-bb .ar-bb-t { font-size: min(.75rem, 12px); }
+  :root:root body.ar .ar-bb .ar-bb-i { font-size: min(1rem, 16px); }
+  :root:root body.ar .ar-bb-aa .ar-bb-i small, :root:root body.ar .ar-bb-i.ar-bb-aa small { font-size: min(.6875rem, 11px); }
+  html:root body.ar .ar-barra-d .btn-tab.cab-app { font-size: min(.6875rem, 11px); }
+  :root:root:root body.ar .ar-nav > a > span:last-child { font-size: min(.78rem, 12.5px); letter-spacing: -.01em; }
+}
+@media (max-width: 359px) { :root:root:root body.ar .ar-nav > a > span:last-child { font-size: min(.6875rem, 11px); } }
+@media (max-width: 439px) { html.con-cab-app:root body.ar .ar-barra .ar-perdido { font-size: min(.75rem, 12px); } }
+@media (max-width: 379px) { :root:root body.ar .ar-bb .ar-bb-t { font-size: min(.6875rem, 11px); } html:root body.ar .ar-barra .ar-perdido { font-size: min(.75rem, 12px); } }
+@media (max-width: 349px) { html:root body.ar .ar-barra-d .btn-tab.cab-app { font-size: min(.625rem, 10px); } }
+@container (max-width: 17.5em) { html body.ar .ar-inicio .ar-atajos a { padding-left: 9px; padding-right: 6px; gap: 8px; } }
+@container (max-width: 17em) {
+  html body.ar .ar-inicio .ar-atajos { grid-template-columns: minmax(0, 1fr); }
+  html body.ar .ar-inicio .ar-reg-jor, html.ini-simple body.ar #ar-reg .ar-reg-jor:has(.ar-rp) { grid-template-columns: minmax(0, 1fr); }
+  body.ar .ar-inicio .ar-inc .ar-cta { height: auto; padding: 10px 14px; line-height: 1.15; text-align: center; }
+  body.ar .ar-inicio .ar-rsc .ar-rsc-mapa { opacity: .3; }
+}
+@media (min-width: 1000px) {
+  .ar .banda-nueva { margin: 0 0 20px; padding: 16px 64px 16px 20px; border-radius: 14px; }
+  .banda-nueva .bn-txt { padding-right: 0; }
+}

@@ -457,8 +457,11 @@
       <p class="bn-sub bn-nota">${ec(t("nantes", { l: t("llevar") }))}</p>`;
     const bi = b.querySelector("[data-bn='instalar']"); if (bi) bi.onclick = instalarApp;
     b.querySelector(".bd-cerrar").onclick = () => { try { localStorage.setItem("ccoo-aviso-nueva", "cerrado"); } catch (_) {} b.remove(); };
-    const paso = vi.querySelector(".ar-paso"); // Acción rápida (7/12/2026): debajo de «Siguiente paso», lo primero que se ve
-    if (paso) paso.after(b); else vi.insertBefore(b, vi.querySelector(".portada"));
+    // v487 (Lorena: «que se vea sin bajar mucho»): en el móvil, justo debajo del logo; en el ordenador, encima de las columnas
+    const pc = matchMedia("(min-width: 1000px)");
+    const pon = () => { const ini = vi.querySelector(".ar-inicio"), marca = ini?.querySelector(":scope > .ar-marca");
+      if (marca && !pc.matches) marca.after(b); else vi.insertBefore(b, ini?.parentElement === vi ? ini : vi.querySelector(".portada")); };
+    pon(); pc.addEventListener?.("change", () => { if (b.isConnected) pon(); });
   }
   window.addEventListener("appinstalled", quitaInstalar);
 
