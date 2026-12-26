@@ -85,6 +85,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 495
+- **Mapa sin internet: la ruta la pone el conductor** (lo pidió Lorena, 26/12/2026: «no quiero rutas y tramos ya asignados, quiero poner yo la ruta que me interesa con opción de descargar si quiero»). Fuera la lista de tramos: se escribe de dónde se sale (vacío = donde estás) y adónde se va, «Calcular la ruta» dice cuántos MB ocupa su mapa y solo se baja si se toca «Descargar el mapa» (también pregunta). Si se corta, sigue por donde iba. Debajo, «Tus mapas descargados», con «Borrar».
+- El mapa de casi toda Europa (hasta 56° N y 30° E) está partido en cuadros de unos 28 km (`herramientas/mapas-cuadros.py`) en la carpeta `v2/` del sitio de mapas de Cloudflare que ya había; se bajan los cuadros a unos 4 km o más de la ruta. Tope: 400 MB (antes 150). Clave nueva en el móvil: `dr-mapa-rutas`. Quien tuviera tramos de antes los conserva y los puede borrar (`v1/` sigue en su sitio).
+- La ruta la calcula la misma función `ruta` de «Aparcar», con las medidas guardadas del camión; no cambia la última ruta guardada. Guía en imágenes y «Me he perdido» al día en los 10 idiomas. Prueba: `pruebas/mapa-tramos.cjs`.
+- **Las 4 tarjetas de Inicio con su dibujo de fondo** (Mi calendario, Clientes, Mercadillo y Compañeros cerca; lo pidió Lorena y eligió la propuesta A, dibujos): los mismos dibujos de cada apartado y uno nuevo para el Mercadillo (`dib/grupo-mercadillo.svg`).
+
 ## Versión 494
 - **La app de CCOO Calsina Carré desde «Más» > «Mi convenio»** (lo pidió Lorena): primera fila, con su logo original; se abre aparte (https://mariancracana77-ssccoo.github.io/SSCCOO/). También en la guía en imágenes y en el vídeo «Encontrar otra herramienta», en los 10 idiomas.
 

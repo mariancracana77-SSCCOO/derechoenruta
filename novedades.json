@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 495,
+   "fecha": "2026-12-26",
+   "titulo": "Mapa sin internet: pon tu ruta",
+   "cambios": [
+    {
+     "que": "En «Más» > «Ruta segura» > «Mapa sin internet» ya no hay tramos puestos: escribes de dónde sales y adónde vas, te dice cuánto ocupa el mapa y lo descargas solo si quieres. Los mapas que ya tenías siguen ahí",
+     "ver": "rutasegura"
+    },
+    {
+     "que": "En Inicio, las tarjetas Mi calendario, Clientes, Mercadillo y Compañeros cerca llevan ahora un dibujo de fondo",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": 494,
    "fecha": "2026-12-26",
    "titulo": "La app de CCOO Calsina Carré, a mano",

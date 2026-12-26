@@ -3734,8 +3734,20 @@ html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
 .mc-vac-form[hidden] { display: none; }
 
 /* ===== v489: «Mapa sin internet» por tramos: casilla, tramo y tamaño ===== */
-.mo-elige { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
-.mo-elige input { flex: none; width: 24px; height: 24px; margin: 0; }
+/* v495: la ruta la escribe el conductor */
+.mo-form { display: grid; gap: 10px; margin: 0 0 10px; } .mo-form label { display: grid; gap: 4px; font-weight: 700; } .mo-form input { width: 100%; margin: 0; min-width: 0; min-height: 48px; }
+.mo-res { padding: 12px; margin: 0 0 12px; border: 2px solid var(--azul, #0e5fae); border-radius: 12px; } .mo-res .mo-barra { margin: 0 0 8px; } .mo-res .btn { flex: 1 1 auto; }
+.mo-sub { margin: 14px 0 8px; font-size: 1.05rem; } .mo-ayuda:empty { display: none; }
 .mo-baja { width: 100%; }
 .mo-caja .mo-lista { padding: 0; }
 .mo-caja .mo-lista li { margin: 0; }
+
+/* v495 (Lorena eligió la A, dibujos): las 4 tarjetas de Inicio con su dibujo de fondo, los mismos de cada apartado (dib/) y uno nuevo para el Mercadillo. Icono arriba, nombre abajo sobre el color liso */
+html body.ar .ar-inicio .ar-atajos a { --f: #0c3a63; --t: 27%; position: relative; overflow: hidden; flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 112px; padding: 12px; border: 0 !important; box-shadow: 0 5px 14px rgba(10, 20, 40, .3) !important; color: #fff; text-align: left; text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+  background: linear-gradient(0deg, var(--f) 26%, transparent var(--t)), var(--d) right top / auto var(--h, 84px) no-repeat, var(--f) !important; }
+html body.ar .ar-inicio .ar-atajos a .icono { color: #fff !important; filter: none !important; }
+html body.ar .ar-inicio .ar-atajos a[href="#micalendario"] { --f: #0c3a63; --h: 62px; --d: url("dib/grupo-micalendario.svg"); }
+html body.ar .ar-inicio .ar-atajos a[href="#muelles"] { --f: #302522; --t: 62%; --d: url("dib/grupo-carga.svg"); }
+html body.ar .ar-inicio .ar-atajos a[href="#mercadillo"] { --f: #4a2a10; --t: 62%; --d: url("dib/grupo-mercadillo.svg"); }
+html body.ar .ar-inicio .ar-atajos a[href="#companeros"] { --f: #16233a; --t: 62%; --d: url("dib/grupo-companeros.svg"); }
+html body.ar .ar-inicio .ar-atajos a.sin-red { filter: grayscale(.85); }
