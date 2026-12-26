@@ -664,6 +664,8 @@
     for (const [re, r] of D.PAT || []) if (re.test(s)) return s.replace(re, r);
     // v472: textos con huecos («Leer {a} clientes») de las herramientas que escriben el texto directamente (window.IDIOMA_HUECOS[cod])
     for (const [re, r] of huecosDe(cod || idioma())) { const m = re.exec(s); if (m) return (cod || idioma()) !== "ro" ? rellena(r, m) : deRo(rellena(r, m)); }
+    // v490: «Derecho en Ruta › Más › Mis descansos»: cada parte por su lado
+    if (s.includes(" › ")) { const p = s.split(" › "), r = p.map((x) => aMano(x, cod) ?? x); if (r.some((x, i) => x !== p[i])) return r.join(" › "); }
     return null;
   };
   const rellena = (r, m) => r.replace(/\{(\w+)\}/g, (x, k) => (m.groups && m.groups[k] != null ? m.groups[k] : x));
@@ -716,11 +718,15 @@
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
   const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-registro", "#v-rutasegura", "#v-normativa", "#v-foro",
-    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente", "#aviso-privacidad", ".apc-mal-velo"]; // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
+    "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente", "#aviso-privacidad", ".apc-mal-velo",
+    ".saltar", "#miga", "#sin-red", "#banda-novedad", "#tirar", "#toast", "#subpest-caja", "#dw-pie", "#dw-cab", "#barra-acciones", ".barra-deshacer", ".seguridad-caja", ".modal-velo", "#banda-version", "#v-preguntas", "#v-info", "#v-guia", "#v-diccionario", "#v-conversor", "#v-carga", "#v-ejes", "#v-muelles", "#v-misdocs", "#v-mercadillo", "#v-companeros"]; // v490: Dudas, Nosotros, ventanas y avisos, y lo que faltaba de estas herramientas
+  // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
   const ATRIB = ["aria-label", "placeholder", "title"];
   const guardado = new Map(); // nodo de texto o [elemento, atributo] → texto original en español
   const puesto = new WeakMap(); // nodo de texto → lo que le hemos puesto (para no volver a traducir lo ya traducido)
   const norm = (t) => t.replace(/\s+/g, " ").trim();
+  // v490: lo que no se toca nunca: lo que escribe la gente y lo que viene de la base de datos (una duda llamada «Descanso» no es el botón «Descanso»)
+  const AJENO = "[translate='no'], .zc-idioma, #ar-idioma, .pregunta [data-campo], #lista-enlaces, .foro-tema > h2, .foro-tema > p:not(.foro-pie), .foro-resp > p:not(.foro-pie), .foro-item > b";
   function restaura() {
     guardado.forEach((orig, n) => { if (n.nodeType === 3 && n.isConnected) n.nodeValue = orig; });
     guardado.clear();
@@ -735,16 +741,17 @@
         const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) {
           const par = n.parentNode && n.parentNode.nodeName;
-          if (par === "SCRIPT" || par === "STYLE" || (par === "OPTION" && !n.parentNode.hasAttribute("value")) || n.parentNode.closest("[translate='no'], .zc-idioma, #ar-idioma")) continue;
+          if (par === "SCRIPT" || par === "STYLE" || (par === "OPTION" && !n.parentNode.hasAttribute("value")) || n.parentNode.closest(AJENO)) continue;
           if (puesto.get(n) === n.nodeValue && guardado.has(n)) continue;
           const t = norm(n.nodeValue); if (!t) continue;
           let r = aMano(t); if (r == null || r === t) continue;
           // v479: «Carga» es la actividad del registro («Încărcare»), salvo en el grupo de «Más», que es la mercancía
           if (t === "Carga" && idioma() === "ro" && n.parentNode.closest(".ar-grupo h2")) r = "Încărcătura";
           guardado.set(n, n.nodeValue); // si la herramienta ha escrito algo nuevo en el mismo sitio, lo nuevo es lo que se devuelve al volver al español
-          n.nodeValue = n.nodeValue.replace(t, () => r); puesto.set(n, n.nodeValue);
+          n.nodeValue = n.nodeValue.includes(t) ? n.nodeValue.replace(t, () => r) : r; puesto.set(n, n.nodeValue);
         }
-        raiz.querySelectorAll("[aria-label], [placeholder], [title]").forEach(el => {
+        [raiz, ...raiz.querySelectorAll("[aria-label], [placeholder], [title]")].forEach(el => {
+          if (el !== raiz && el.closest(AJENO)) return;
           const o = {}; ATRIB.forEach(a => { const v = el.getAttribute(a); if (v != null) { const r = aMano(norm(v)); if (r != null && r !== norm(v)) { o[a] = v; el.setAttribute(a, r); } } });
           if (Object.keys(o).length && !el.dataset.roOrig) el.dataset.roOrig = JSON.stringify(o);
         });
@@ -755,6 +762,7 @@
   window.RO_APLICA = () => aplica(); // para lo que se abre fuera de las vistas (ventanas de Aparcar)
   function observa() {
     if (!obs || !DICC[idioma()]) return;
+    obs.observe(document.body, { childList: true }); // v490: las ventanas y avisos que se abren después (Letra y colores, Arreglar, Activar avisos)
     RAICES.forEach(sel => document.querySelectorAll(sel).forEach(r => obs.observe(r, { childList: true, subtree: true, characterData: true })));
   }
   function programa() { if (pendiente) return; pendiente = requestAnimationFrame(() => { pendiente = 0; aplica(); }); }

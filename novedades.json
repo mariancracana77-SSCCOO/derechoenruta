@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 490,
+   "fecha": "2026-12-26",
+   "titulo": "Más idiomas y menos textos en español",
+   "cambios": [
+    {
+     "que": "En «Frases y traducciones» hay cuatro idiomas nuevos: polaco, húngaro, esloveno y checo, con las mismas frases y temas",
+     "ver": "ensenar"
+    },
+    {
+     "que": "En rumano, inglés, alemán, francés, italiano, portugués y serbio ya no salen en español los menús de arriba, «Dudas», los pasos para activar los avisos, la sanción ni las respuestas de «Asistente legal»",
+     "ver": "preguntas"
+    }
+   ]
+  },
+  {
    "v": 489,
    "fecha": "2026-12-26",
    "titulo": "Mapa sin internet: elige los tramos",

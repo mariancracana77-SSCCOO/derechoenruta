@@ -382,8 +382,8 @@
   // Varios pueblos con el mismo nombre (lo pidió el padre: con el código postal sale el exacto; si no, se pregunta)
   let ELEGIDO = { desde: null, hasta: null };
   function pintaElegir(e) {
-    const caja = $("apc-elegir"), lados = [["desde", "salida"], ["hasta", "destino"]].filter(([k]) => e[k]?.length);
-    caja.innerHTML = lados.map(([k, txt]) => `<div class="apc-elegir" data-lado="${k}"><h3>Hay varios sitios con ese nombre. ¿Cuál es el de ${txt}?</h3>
+    const caja = $("apc-elegir"), lados = [["desde", "¿Cuál es el de salida?"], ["hasta", "¿Cuál es el de destino?"]].filter(([k]) => e[k]?.length);
+    caja.innerHTML = lados.map(([k, txt]) => `<div class="apc-elegir" data-lado="${k}"><h3>Hay varios sitios con ese nombre.<br>${txt}</h3>
       ${e[k].map((x, i) => `<button type="button" class="btn sec" data-i="${i}"><b>${esc(x.nombre)}</b><small>${esc(x.detalle || "")}</small></button>`).join("")}
       <p class="apc-nota">Si no está, escribe el código postal arriba.</p></div>`).join("");
     caja.querySelectorAll(".apc-elegir").forEach(d => d.querySelectorAll("button").forEach(b => b.onclick = () => {

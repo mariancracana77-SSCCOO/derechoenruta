@@ -141,6 +141,7 @@ También puedes tocar una de las categorías de arriba. Estas respuestas son fij
     const t = String(texto || "").trim();
     if (!t) return;
     const yo = burbuja(t, "yo");
+    if (!tema) yo.setAttribute("translate", "no"); // lo que escribe el conductor no se traduce; las preguntas ya preparadas, sí
     const r = R[tema || temaDe(t)] || R.otro;
     burbuja(r.t, "bot", r.l);
     // Que se vea la pregunta y el principio de la respuesta (no el final cortado)

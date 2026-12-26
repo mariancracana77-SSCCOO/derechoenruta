@@ -85,6 +85,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 490
+- **«Frases y traducciones»** (`ensenar.js`, lo pidió Lorena): polaco, húngaro, esloveno y checo, con las 25 frases y los mismos temas. Son frases fijas, sin traductor. Van al final de `L` porque el móvil guarda la posición del idioma. El buscador entiende la «ł» sin tilde.
+- **Textos que seguían en español** en rumano, inglés, alemán, portugués, serbio, francés e italiano: «Letra y colores», «Arreglar», ventana de «Activar avisos», «Dudas», «Nosotros», sanción, asistente, gálibos, mercadillo y mensajes de error (unos 400 textos fijos por idioma en `idiomas/`). Las rutas «A › B» se traducen por partes y las ventanas que se abren después también (`ro.js`).
+- Siguen en español el aviso legal y la privacidad (hay que revisarlos antes de traducirlos). Catalán, árabe y polaco de toda la app siguen con el traductor automático.
+
 ## Versión 489
 
 - **Mapa sin internet por tramos** (lo pidió Lorena, 26/12/2026: elegir la ruta que se quiere descargar). En «Ruta segura», una lista de 10 tramos con casilla: los de la última ruta calculada salen los primeros y ya marcados; antes de bajar nada dice cuántos MB son y pregunta; los bajados ponen «Descargado» y se quitan con «Borrar» (también pregunta). Tope de 150 MB en el móvil. Quien ya tenía Girona–Barcelona lo conserva.
