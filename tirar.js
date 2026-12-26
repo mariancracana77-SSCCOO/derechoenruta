@@ -12,7 +12,8 @@
     fr: ["Tire pour actualiser", "Relâche pour actualiser", "Actualisation…"],
     de: ["Zum Aktualisieren ziehen", "Zum Aktualisieren loslassen", "Wird aktualisiert…"],
     it: ["Tira per aggiornare", "Rilascia per aggiornare", "Aggiornamento…"],
-    sr: ["Povuci da osvežiš", "Pusti da osvežiš", "Osvežavanje…"]
+    sr: ["Povuci da osvežiš", "Pusti da osvežiš", "Osvežavanje…"],
+    ca: ["Estira per actualitzar", "Deixa anar per actualitzar", "S'està actualitzant…"]
   };
   function idioma() { var c = ""; try { c = String(localStorage.getItem("ccoo-mi-idioma") || "").replace(/"/g, "").slice(0, 2).toLowerCase(); } catch (e) {} if (!c) { try { c = (navigator.language || "es").slice(0, 2).toLowerCase(); } catch (e) { c = "es"; } } return TX[c] ? c : "es"; }
   var y0 = 0, x0 = 0, dy = 0, activo = false, ind = null, txt = null;

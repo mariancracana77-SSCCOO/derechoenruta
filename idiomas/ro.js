@@ -1,6 +1,21 @@
 // Rumano de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("ro", {
+  "ya vale como descanso semanal normal": "contează deja ca odihnă săptămânală normală",
+  "ya vale como descanso semanal reducido (24 h)": "contează deja ca odihnă săptămânală redusă (24 h)",
+  "ya vale como descanso diario normal (11 h)": "contează deja ca odihnă zilnică normală (11 h)",
+  "ya vale como descanso diario reducido (9 h)": "contează deja ca odihnă zilnică redusă (9 h)",
+  "ya vale como pausa (45 min)": "contează deja ca pauză (45 min)",
+  "aún no llega a pausa (45 min)": "încă nu ajunge la pauză (45 min)",
+  "apuntar a mano {a}": "notare manuală: {a}",
+  "el lunes": "luni",
+  "el martes": "marți",
+  "el miércoles": "miercuri",
+  "el jueves": "joi",
+  "el viernes": "vineri",
+  "el sábado": "sâmbătă",
+  "el domingo": "duminică",
+  " o ": " sau ",
   "Mapa sin internet: elige los tramos": "Hartă fără internet: alege porțiunile",
   "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.": "În «Mai mult» > «Traseu sigur», jos de tot, este «Hartă fără internet». Bifează porțiunile pe unde treci (cele de pe ultima ta rută apar deja bifate), vezi câți MB ocupă și apasă «Descarcă ce ai bifat», mai bine cu wifi. La cele pe care le ai deja scrie «Descărcat» și se scot cu «Șterge». Nimic nu se descarcă singur.",
   "Marca los tramos por donde pasas y descarga sus mapas para verlos aunque no tengas internet. Cada uno llega a unos 10 km a cada lado de la carretera.": "Bifează porțiunile pe unde treci și descarcă hărțile lor, ca să le vezi și fără internet. Fiecare acoperă cam 10 km de o parte și de alta a drumului.",
@@ -4122,6 +4137,7 @@ registraHerramientas("ro", {
   "Próximas fechas": "Datele următoare",
   "Derecho en Ruta es una herramienta gratuita hecha por un camionero para sus compañeros: para saber cuándo descansar, llevar tus incentivos, encontrar dónde aparcar y entender tu convenio, sin cuenta y sin anuncios.": "Derecho en Ruta este un instrument gratuit făcut de un camionagiu pentru colegii lui: ca să știi când să te odihnești, să îți ții evidența primelor, să găsești unde să parchezi și să îți înțelegi contractul colectiv, fără cont și fără reclame.",
 }, {
+  "apuntar a mano {a}": "notare manuală: {a}",
   "de {total} con 1 filtro.": "din {total} cu 1 filtru.",
   "de {total} con {n} filtros.": "din {total} cu {n} filtre.",
   "Pasaron {dias} días: en principio, la empresa estaba dentro de plazo para sancionar.": "Au trecut {dias} zile: în principiu, firma era încă în termenul în care putea sancționa.",

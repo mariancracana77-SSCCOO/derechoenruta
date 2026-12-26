@@ -375,7 +375,7 @@
     const h = hoy(), l = lunesDe(h), m = h.slice(0, 7), w = semDe(h), rs = resumen(c, diasDe(l)), k = cuentasMes(c, m), TAB = DATOS.tab || "dia";
     const antes = antesDe("#gan-tira b");
     const celda = (tab, et, v, extra) => `<button type="button" data-tira="${tab}" class="${TAB === tab ? "activa" : ""}" aria-current="${TAB === tab ? "true" : "false"}"><span>${esc(et)}</span><b>${esc(eur(v))}</b>${extra ? `<small>${esc(extra)}</small>` : ""}${tab === "dia" ? CHAPA(h) : ""}</button>`;
-    caja.innerHTML = celda("dia", T("Hoy"), c[h]?.semanal || 0, fDia(h)) + celda("semana", T("Semana {n}", { n: w.n }), rs.semanal, T("incentivos")) + celda("mes", fMes(m).replace(/ de \d{4}$| \d{4}$/, ""), k.semanal, T("incentivos"));
+    caja.innerHTML = celda("dia", T("Hoy"), c[h]?.semanal || 0, fDia(h)) + celda("semana", T("Semana {n}", { n: w.n }), rs.semanal, T("incentivos")) + celda("mes", fMes(m).replace(/ (?:del? )?\d{4}$/, ""), k.semanal, T("incentivos"));
     pulsa("#gan-tira b", antes);
     caja.querySelectorAll("[data-tira]").forEach(b => b.onclick = () => { DATOS.tab = b.dataset.tira; DATOS.dia = h; DATOS.semana = ""; DATOS.mes = ""; guarda(); pinta(); });
   }
@@ -885,7 +885,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     caja.innerHTML = `<div class="gan-nav"><button type="button" class="btn-ic" data-kdia="-1" aria-label="${esc(T("Día anterior"))}">${icono("izq")}</button>
         <label class="gan-fecha"><span>${esc(fDia(f, true))}${f === hoy() ? ` · ${esc(T("hoy"))}` : ""}</span><small class="gan-sem-n">${esc(semTxt(f))}</small>${CHAPA(f)}<input type="date" id="gan-kfecha" value="${f}" aria-label="${esc(T("Elegir día"))}"></label>
         <button type="button" class="btn-ic" data-kdia="1" aria-label="${esc(T("Día siguiente"))}">${icono("der")}</button></div>
-      <section class="gan-km-dest" aria-label="${esc(T("Kilómetros"))}"><h3>${icono("mapa", "p")}${esc(T("Kilómetros"))}</h3><div class="gan-km-dest-c">${celda(T("Este día"), [f])}${celda(T("Semana {n}", { n: semDe(f).n }), ds)}${celda(fMes(m).replace(/ de \d{4}$| \d{4}$/, ""), dm)}</div>
+      <section class="gan-km-dest" aria-label="${esc(T("Kilómetros"))}"><h3>${icono("mapa", "p")}${esc(T("Kilómetros"))}</h3><div class="gan-km-dest-c">${celda(T("Este día"), [f])}${celda(T("Semana {n}", { n: semDe(f).n }), ds)}${celda(fMes(m).replace(/ (?:del? )?\d{4}$/, ""), dm)}</div>
         <p class="ayuda">${esc(T("Los kilómetros se cuentan aparte: no se suman al total de «Mis incentivos», como hace la empresa."))}</p></section>
       <div id="gan-km-reg" class="gan-km-reg" hidden></div>
       <section class="gan-grupo"><h3>${esc(T("Apunta los km de este día"))}</h3><ul>${lista.map(fila).join("")}</ul></section>`;

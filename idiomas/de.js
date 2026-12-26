@@ -1,6 +1,21 @@
 // Alemán de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("de", {
+  "ya vale como descanso semanal normal": "zählt schon als normale wöchentliche Ruhezeit",
+  "ya vale como descanso semanal reducido (24 h)": "zählt schon als verkürzte wöchentliche Ruhezeit (24 h)",
+  "ya vale como descanso diario normal (11 h)": "zählt schon als normale tägliche Ruhezeit (11 h)",
+  "ya vale como descanso diario reducido (9 h)": "zählt schon als verkürzte tägliche Ruhezeit (9 h)",
+  "ya vale como pausa (45 min)": "zählt schon als Pause (45 min)",
+  "aún no llega a pausa (45 min)": "reicht noch nicht für eine Pause (45 min)",
+  "apuntar a mano {a}": "von Hand eintragen: {a}",
+  "el lunes": "am Montag",
+  "el martes": "am Dienstag",
+  "el miércoles": "am Mittwoch",
+  "el jueves": "am Donnerstag",
+  "el viernes": "am Freitag",
+  "el sábado": "am Samstag",
+  "el domingo": "am Sonntag",
+  " o ": " oder ",
   "Mapa sin internet: elige los tramos": "Karte ohne Internet: Strecken wählen",
   "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.": "Unter „Mehr“ > „Sichere Route“, ganz unten, steht „Karte ohne Internet“. Hake die Strecken an, die du fährst (die deiner letzten Route sind schon angehakt), sieh nach, wie viele MB sie brauchen, und tippe auf „Angehakte herunterladen“, am besten mit WLAN. Bei denen, die du schon hast, steht „Heruntergeladen“; mit „Löschen“ entfernst du sie. Nichts wird von allein heruntergeladen.",
   "Marca los tramos por donde pasas y descarga sus mapas para verlos aunque no tengas internet. Cada uno llega a unos 10 km a cada lado de la carretera.": "Hake die Strecken an, die du fährst, und lade ihre Karten herunter, damit du sie auch ohne Internet siehst. Jede reicht etwa 10 km links und rechts der Straße.",
@@ -4057,6 +4072,7 @@ registraHerramientas("de", {
   "Próximas fechas": "Nächste Termine",
   "Derecho en Ruta es una herramienta gratuita hecha por un camionero para sus compañeros: para saber cuándo descansar, llevar tus incentivos, encontrar dónde aparcar y entender tu convenio, sin cuenta y sin anuncios.": "Derecho en Ruta ist ein kostenloses Werkzeug von einem Lkw-Fahrer für seine Kollegen: um zu wissen, wann du Pause machen musst, deine Prämien festzuhalten, einen Parkplatz zu finden und deinen Tarifvertrag zu verstehen, ohne Konto und ohne Werbung.",
 }, {
+  "apuntar a mano {a}": "von Hand eintragen: {a}",
   "de {total} con 1 filtro.": "von {total} mit 1 Filter.",
   "de {total} con {n} filtros.": "von {total} mit {n} Filtern.",
   "Pasaron {dias} días: en principio, la empresa estaba dentro de plazo para sancionar.": "Es sind {dias} Tage vergangen: Grundsätzlich war die Firma noch innerhalb der Frist für eine Abmahnung.",

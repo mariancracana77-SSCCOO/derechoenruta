@@ -341,7 +341,7 @@
     }
     alDeshacer = otro || null;
     const m = /^empezar (.+)$/.exec(que), k = m && Object.keys(K).find(x => K[x].n === m[1]);
-    t.querySelector("span").textContent = otro ? que : k ? T("Has empezado: {a}", { a: T(K[k].n) }) : T("Hecho: {a}", { a: T(que) });
+    t.querySelector("span").textContent = otro ? que : k ? T("Has empezado: {a}", { a: T(K[k].n) }) : T("Hecho: {a}", { a: /^apuntar a mano /.test(que) ? T("apuntar a mano {a}", { a: T(que.slice(15)) }) : T(que) }); // v491: con la actividad en el idioma elegido
     t.querySelector("button").textContent = T("Deshacer");
     t.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => { t.hidden = true; }, 10000);
   }

@@ -7,7 +7,7 @@ let mal = 0; const ok = (c, t) => { console.log((c ? "ok  " : "MAL ") + t); if (
   await c.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
   await c.addInitScript(() => { localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1"); });
   const p = await c.newPage(), es = {};
-  for (const idi of ["", ...(process.env.IDI || "ro,en,de,pt,sr,fr,it").split(",")]) {
+  for (const idi of ["", ...(process.env.IDI || "ro,en,de,pt,sr,fr,it,ca").split(",")]) {
     await p.goto(BASE + "index.html#preguntas"); await p.evaluate(i => { localStorage.setItem("ccoo-mi-idioma", i); }, idi); await p.reload(); await p.waitForTimeout(1500);
     const d = await p.evaluate(() => [...document.querySelectorAll("#lista-preguntas [data-campo], #lista-enlaces a")].map(x => x.textContent.trim()).join("|"));
     if (!idi) es.d = d;

@@ -1,6 +1,21 @@
 // Serbio de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("sr", {
+  "ya vale como descanso semanal normal": "već važi kao normalan nedeljni odmor",
+  "ya vale como descanso semanal reducido (24 h)": "već važi kao skraćeni nedeljni odmor (24 h)",
+  "ya vale como descanso diario normal (11 h)": "već važi kao normalan dnevni odmor (11 h)",
+  "ya vale como descanso diario reducido (9 h)": "već važi kao skraćeni dnevni odmor (9 h)",
+  "ya vale como pausa (45 min)": "već važi kao pauza (45 min)",
+  "aún no llega a pausa (45 min)": "još nije pauza (45 min)",
+  "apuntar a mano {a}": "ručni upis: {a}",
+  "el lunes": "u ponedeljak",
+  "el martes": "u utorak",
+  "el miércoles": "u sredu",
+  "el jueves": "u četvrtak",
+  "el viernes": "u petak",
+  "el sábado": "u subotu",
+  "el domingo": "u nedelju",
+  " o ": " ili ",
   "Mapa sin internet: elige los tramos": "Mapa bez interneta: izaberi deonice",
   "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.": "U «Više» > «Bezbedna ruta», na samom dnu, nalazi se «Mapa bez interneta». Označi deonice kojima prolaziš (one sa tvoje poslednje rute su već označene), pogledaj koliko MB zauzimaju i dodirni «Preuzmi označene», bolje preko wifi mreže. Na onima koje već imaš piše «Preuzeto» i uklanjaju se sa «Obriši». Ništa se ne preuzima samo.",
   "Marca los tramos por donde pasas y descarga sus mapas para verlos aunque no tengas internet. Cada uno llega a unos 10 km a cada lado de la carretera.": "Označi deonice kojima prolaziš i preuzmi njihove mape da ih vidiš i bez interneta. Svaka pokriva oko 10 km sa obe strane puta.",
@@ -4059,6 +4074,7 @@ registraHerramientas("sr", {
   "Próximas fechas": "Sledeći datumi",
   "Derecho en Ruta es una herramienta gratuita hecha por un camionero para sus compañeros: para saber cuándo descansar, llevar tus incentivos, encontrar dónde aparcar y entender tu convenio, sin cuenta y sin anuncios.": "Derecho en Ruta je besplatan alat koji je napravio jedan vozač kamiona za svoje kolege: da znaš kada da se odmaraš, da pratiš svoje podsticaje, da nađeš gde da parkiraš i da razumeš svoj kolektivni ugovor, bez naloga i bez reklama.",
 }, {
+  "apuntar a mano {a}": "ručni upis: {a}",
   "de {total} con 1 filtro.": "od {total} sa 1 filterom.",
   "de {total} con {n} filtros.": "od {total}, broj filtera: {n}.",
   "Pasaron {dias} días: en principio, la empresa estaba dentro de plazo para sancionar.": "Prošlo je {dias} dana: u načelu, firma je kaznu izrekla u roku.",

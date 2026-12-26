@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 491,
+   "fecha": "2026-12-26",
+   "titulo": "Toda la app en catalán",
+   "cambios": [
+    {
+     "que": "Al elegir «Català» arriba a la izquierda, toda la app sale en catalán con textos revisados, sin traductor automático: menús, registro, descansos, incentivos, aparcamientos, ruta segura, mercadillo, asistente y guías",
+     "ver": "inicio"
+    },
+    {
+     "que": "Los vídeos de «Me he perdido» también están en catalán",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": 490,
    "fecha": "2026-12-26",
    "titulo": "Más idiomas y menos textos en español",

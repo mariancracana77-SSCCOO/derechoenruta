@@ -1,6 +1,21 @@
 // Inglés de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("en", {
+  "ya vale como descanso semanal normal": "already counts as a regular weekly rest",
+  "ya vale como descanso semanal reducido (24 h)": "already counts as a reduced weekly rest (24 h)",
+  "ya vale como descanso diario normal (11 h)": "already counts as a regular daily rest (11 h)",
+  "ya vale como descanso diario reducido (9 h)": "already counts as a reduced daily rest (9 h)",
+  "ya vale como pausa (45 min)": "already counts as a break (45 min)",
+  "aún no llega a pausa (45 min)": "not yet a break (45 min)",
+  "apuntar a mano {a}": "log by hand: {a}",
+  "el lunes": "on Monday",
+  "el martes": "on Tuesday",
+  "el miércoles": "on Wednesday",
+  "el jueves": "on Thursday",
+  "el viernes": "on Friday",
+  "el sábado": "on Saturday",
+  "el domingo": "on Sunday",
+  " o ": " or ",
   "Mapa sin internet: elige los tramos": "Map without internet: choose the sections",
   "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.": "In “More” > “Safe route”, right at the bottom, is “Map without internet”. Tick the sections you drive through (those on your last route are already ticked), check how many MB they take up and tap “Download the ticked ones”, better on wifi. The ones you already have say “Downloaded” and you remove them with “Delete”. Nothing downloads by itself.",
   "Marca los tramos por donde pasas y descarga sus mapas para verlos aunque no tengas internet. Cada uno llega a unos 10 km a cada lado de la carretera.": "Tick the sections you drive through and download their maps so you can see them without internet. Each one covers about 10 km either side of the road.",
@@ -4062,6 +4077,7 @@ registraHerramientas("en", {
   "Próximas fechas": "Upcoming dates",
   "Derecho en Ruta es una herramienta gratuita hecha por un camionero para sus compañeros: para saber cuándo descansar, llevar tus incentivos, encontrar dónde aparcar y entender tu convenio, sin cuenta y sin anuncios.": "Derecho en Ruta is a free tool made by a lorry driver for fellow drivers: to know when to rest, keep track of your bonuses, find somewhere to park and understand your collective agreement, with no account and no ads.",
 }, {
+  "apuntar a mano {a}": "log by hand: {a}",
   "de {total} con 1 filtro.": "of {total} with 1 filter.",
   "de {total} con {n} filtros.": "of {total} with {n} filters.",
   "Pasaron {dias} días: en principio, la empresa estaba dentro de plazo para sancionar.": "{dias} days passed: in principle, the company was within the time limit to sanction.",

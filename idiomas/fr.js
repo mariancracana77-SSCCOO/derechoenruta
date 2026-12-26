@@ -1,6 +1,21 @@
 // Francés de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("fr", {
+  "ya vale como descanso semanal normal": "compte déjà comme repos hebdomadaire normal",
+  "ya vale como descanso semanal reducido (24 h)": "compte déjà comme repos hebdomadaire réduit (24 h)",
+  "ya vale como descanso diario normal (11 h)": "compte déjà comme repos journalier normal (11 h)",
+  "ya vale como descanso diario reducido (9 h)": "compte déjà comme repos journalier réduit (9 h)",
+  "ya vale como pausa (45 min)": "compte déjà comme pause (45 min)",
+  "aún no llega a pausa (45 min)": "pas encore une pause (45 min)",
+  "apuntar a mano {a}": "noter à la main : {a}",
+  "el lunes": "lundi",
+  "el martes": "mardi",
+  "el miércoles": "mercredi",
+  "el jueves": "jeudi",
+  "el viernes": "vendredi",
+  "el sábado": "samedi",
+  "el domingo": "dimanche",
+  " o ": " ou ",
   "Mapa sin internet: elige los tramos": "Carte sans internet : choisis les tronçons",
   "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.": "Dans « Plus » > « Trajet sûr », tout en bas, il y a « Carte sans internet ». Coche les tronçons où tu passes (ceux de ton dernier trajet sont déjà cochés), regarde combien de Mo ils prennent et touche « Télécharger les cartes cochées », de préférence en wifi. Les cartes que tu as déjà indiquent « Téléchargé » et s’enlèvent avec « Effacer ». Rien ne se télécharge tout seul.",
   "Marca los tramos por donde pasas y descarga sus mapas para verlos aunque no tengas internet. Cada uno llega a unos 10 km a cada lado de la carretera.": "Coche les tronçons où tu passes et télécharge leurs cartes pour les voir même sans internet. Chacune couvre environ 10 km de chaque côté de la route.",
@@ -6143,6 +6158,7 @@ registraHerramientas("fr", {
   "Próximas fechas": "Prochaines dates",
   "Derecho en Ruta es una herramienta gratuita hecha por un camionero para sus compañeros: para saber cuándo descansar, llevar tus incentivos, encontrar dónde aparcar y entender tu convenio, sin cuenta y sin anuncios.": "Derecho en Ruta est un outil gratuit fait par un routier pour ses collègues : pour savoir quand te reposer, suivre tes primes, trouver où te garer et comprendre ta convention collective, sans compte et sans publicité.",
 }, {
+  "apuntar a mano {a}": "noter à la main : {a}",
   "de {total} con 1 filtro.": "sur {total} avec 1 filtre.",
   "de {total} con {n} filtros.": "sur {total} avec {n} filtres.",
   "Pasaron {dias} días: en principio, la empresa estaba dentro de plazo para sancionar.": "{dias} jours se sont écoulés : en principe, l'entreprise était dans les délais pour sanctionner.",

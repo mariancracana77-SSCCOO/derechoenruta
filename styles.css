@@ -1738,6 +1738,8 @@ b.gan-fecha { cursor: default; }
 .desc-tabs.gan-tabs5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 400px) { .desc-tabs.gan-tabs5 button { padding: 6px 0; } .desc-tabs.gan-tabs5 button span { font-size: .78rem; } }
 @media (max-width: 400px) { :root[data-letra="muy-grande"] .desc-tabs.gan-tabs5 button span { font-size: .64rem; } }
+/* v491: en catalán, alemán y polaco «Ajustes» es una palabra larga y se cortaba en móviles estrechos: cada pestaña coge lo que ocupa su texto */
+@media (max-width: 400px) { :is(:lang(ca), :lang(de), :lang(pl)) .desc-tabs.gan-tabs5 { grid-template-columns: repeat(5, auto); } }
 .gan-km-dest { margin: 10px 0; padding: 10px 12px 12px; border: 2px solid var(--rojo); border-radius: var(--radio); background: var(--tarjeta); }
 .gan-km-dest h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 1rem; color: var(--rojo-ic); text-transform: uppercase; letter-spacing: .04em; }
 .gan-km-dest-c { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

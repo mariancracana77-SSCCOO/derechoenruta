@@ -1,6 +1,21 @@
 // Portugués de todas las herramientas (v472, lo pidió Lorena). Escrito y revisado a mano, sin traductor automático. Se baja solo al elegir este idioma (ro.js).
 // Primero, los textos tal cual; después, los que llevan huecos ({a}) porque la herramienta los escribe con datos dentro.
 registraHerramientas("pt", {
+  "ya vale como descanso semanal normal": "já vale como descanso semanal normal",
+  "ya vale como descanso semanal reducido (24 h)": "já vale como descanso semanal reduzido (24 h)",
+  "ya vale como descanso diario normal (11 h)": "já vale como descanso diário normal (11 h)",
+  "ya vale como descanso diario reducido (9 h)": "já vale como descanso diário reduzido (9 h)",
+  "ya vale como pausa (45 min)": "já vale como pausa (45 min)",
+  "aún no llega a pausa (45 min)": "ainda não chega a pausa (45 min)",
+  "apuntar a mano {a}": "registar à mão: {a}",
+  "el lunes": "na segunda-feira",
+  "el martes": "na terça-feira",
+  "el miércoles": "na quarta-feira",
+  "el jueves": "na quinta-feira",
+  "el viernes": "na sexta-feira",
+  "el sábado": "no sábado",
+  "el domingo": "no domingo",
+  " o ": " ou ",
   "Mapa sin internet: elige los tramos": "Mapa sem internet: escolhe os troços",
   "En «Más» > «Ruta segura», abajo del todo, está «Mapa sin internet». Marca los tramos por donde pasas (los de tu última ruta ya salen marcados), mira cuántos MB ocupan y toca «Descargar los marcados», mejor con wifi. Los que ya tienes ponen «Descargado» y se quitan con «Borrar». No se descarga nada solo.": "Em «Mais» > «Rota segura», mesmo no fundo, está «Mapa sem internet». Marca os troços por onde passas (os da tua última rota já aparecem marcados), vê quantos MB ocupam e toca em «Descarregar os marcados», melhor com wifi. Os que já tens dizem «Descarregado» e tiram-se com «Apagar». Nada se descarrega sozinho.",
   "Marca los tramos por donde pasas y descarga sus mapas para verlos aunque no tengas internet. Cada uno llega a unos 10 km a cada lado de la carretera.": "Marca os troços por onde passas e descarrega os mapas para os veres mesmo sem internet. Cada um chega a cerca de 10 km de cada lado da estrada.",
@@ -4066,6 +4081,7 @@ registraHerramientas("pt", {
   "Próximas fechas": "Próximas datas",
   "Derecho en Ruta es una herramienta gratuita hecha por un camionero para sus compañeros: para saber cuándo descansar, llevar tus incentivos, encontrar dónde aparcar y entender tu convenio, sin cuenta y sin anuncios.": "Derecho en Ruta é uma ferramenta gratuita feita por um camionista para os colegas: para saberes quando descansar, registares os teus incentivos, encontrares onde estacionar e perceberes a tua convenção coletiva, sem conta e sem anúncios.",
 }, {
+  "apuntar a mano {a}": "registar à mão: {a}",
   "de {total} con 1 filtro.": "de {total} com 1 filtro.",
   "de {total} con {n} filtros.": "de {total} com {n} filtros.",
   "Pasaron {dias} días: en principio, la empresa estaba dentro de plazo para sancionar.": "Passaram {dias} dias: em princípio, a empresa estava dentro do prazo para sancionar.",
