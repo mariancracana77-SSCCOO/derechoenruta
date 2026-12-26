@@ -3,7 +3,7 @@
 window.SUPABASE_URL = "https://kdfedwcskymaitvpryvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_RLt0HuAMskXkKl2hxhUF2w_sCexGznp";
 window.sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
-window.VERSION_WEB = "507"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
+window.VERSION_WEB = "508"; // cambiar junto con ?v= en los HTML y VERSION en sw.js
 // v250 (lo pidió Lorena): los enlaces que se comparten (WhatsApp, copiar, encuestas, cartel) van siempre a la dirección
 // nueva, aunque se comparta desde github.io. El aviso «Pasar mis datos» de github.io sigue igual (mudanza.js).
 window.WEB_URL = "https://derechoenruta.app/";
@@ -716,6 +716,8 @@ window.Vacaciones = {
   // 25/12/2026 (Lorena: «en todo sitio donde se vea un día, si es de vacaciones, una casa y Vacaciones»): lo mismo para una fecha «AAAA-MM-DD» y cómo se pinta en
   // todas las pantallas. «casa» = solo el dibujo (celdas pequeñas, con su nombre para lectores de pantalla); «chapa» = la casa y la palabra; «ley» = la leyenda.
   dia(f) { const [a, m, d] = String(f).split("-").map(Number); return this.en(new Date(a, m - 1, d, 12).getTime()); },
+  // v508: lo mismo, pero solo los días que gastan vacaciones (sin sábados, domingos ni festivos, salvo que cuente en naturales): para marcar los calendarios
+  gasta(f) { return !!this.dia(f) && (!window.VacacionGasta || window.VacacionGasta(f)); },
   txt: () => typeof window.trRO === "function" ? window.trRO("Vacaciones") : "Vacaciones",
   casa(muda) { return `<span class="vac-casa"${muda ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(this.txt())}"`}><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg></span>`; },
   chapa() { return `<span class="vac-chapa">${this.casa(true)}<span>${esc(this.txt())}</span></span>`; },

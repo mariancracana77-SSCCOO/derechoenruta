@@ -6,7 +6,7 @@ const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = pr
 let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
 const PAL = { es: "Vacaciones", ro: "Concediu", en: "Holidays", de: "Urlaub", pt: "Férias", sr: "Godišnji odmor", fr: "Vacances", it: "Ferie" };
 const CASOS = [["390-claro", 390, "light", "es", ""], ["390-oscuro", 390, "dark", "es", ""], ["320-letra", 320, "light", "es", "muy-grande"], ["pc-oscuro", 1280, "dark", "es", ""], ...["ro", "en", "de", "pt", "sr", "fr", "it"].map(l => ["320-" + l, 320, "light", l, ""])];
-// Miércoles 16/12/2026 a las 10:00 (Madrid): días de vacaciones del 16 al 19; el 14 y el 15 tienen incentivos y una jornada
+// Miércoles 16/12/2026 a las 10:00 (Madrid): vacaciones del 16 al 19 (v508: el 19 es sábado y no se marca, 3 casas); el 14 y el 15 tienen incentivos y una jornada
 const HOY = new Date("2026-12-16T10:00:00+01:00"), MIO = JSON.stringify({ vac: [{ d: "2026-12-16", h: "2026-12-19" }], libres: [] }), SIN = JSON.stringify({ vac: [], libres: [] });
 const jor = (d) => ({ id: "j" + d, ini: +new Date(`2026-12-${d}T07:00:00+01:00`), fin: +new Date(`2026-12-${d}T17:00:00+01:00`) });
 const GUARDA = { "ccoo-bienvenida": "1", "ccoo-aviso-privacidad": "1", "ccoo-descansos": JSON.stringify({ lista: [], jornadas: [jor("14"), jor("15")] }),
@@ -35,15 +35,15 @@ const GUARDA = { "ccoo-bienvenida": "1", "ccoo-aviso-privacidad": "1", "ccoo-des
     const nombres = async (q, s) => ok(!con || await p.evaluate(([s, w]) => [...document.querySelectorAll(s)].filter(e => e.offsetWidth).every(e => { const a = e.closest("[aria-label]:not(.vac-casa)"); return (e.getAttribute("aria-label") || "").includes(w) || (a && a.getAttribute("aria-label").includes(w)); }), [s, PAL[idi]]), `${t}: ${q}: la casa tiene nombre para el lector de pantalla`);
 
     await ir("inicio"); ok(await p.evaluate(() => window.Vacaciones.lista().length) === (con ? 1 : 0), t + ": un solo dato, el de Mi calendario");
-    await mira("Inicio, semana de incentivos", ".ar-inc", [".ar-inc .ar-barras .vac-casa", 4]); await cap("1-inicio", ".ar-inc");
-    await ir("micalendario"); await mira("Mi calendario", "#v-micalendario :is(#mc-dias, #mc-ley-vac, #mc-detalle, #mc-prox)", ["#mc-dias .vac-casa", 4]); await nombres("Mi calendario", "#mc-dias .vac-casa"); ok(await vis("#mc-ley-vac .vac-ley") === (con ? 1 : 0), t + ": Mi calendario, leyenda"); await cap("2-micalendario", "#mc-dias");
-    await ir("ganancias"); await mira("Mis incentivos, arriba (hoy)", "#gan-tira"); await mira("Mis incentivos, semana", "#gan-semana", [".gan-tira7 .vac-casa", 4]); await nombres("semana", ".gan-tira7 .gan-marcas .vac-casa"); await cap("3-incentivos-semana", "#gan-tira");
-    await p.click("#gan-desp-b"); await mira("Mis incentivos, calendario de semanas", "#gan-desp-p", ["#gan-desp-p button .vac-casa", 4]); await cap("4-incentivos-calendario", "#gan-desp-p");
+    await mira("Inicio, semana de incentivos", ".ar-inc", [".ar-inc .ar-barras .vac-casa", 3]); await cap("1-inicio", ".ar-inc");
+    await ir("micalendario"); await mira("Mi calendario", "#v-micalendario :is(#mc-dias, #mc-ley-vac, #mc-detalle, #mc-prox)", ["#mc-dias .vac-casa", 3]); await nombres("Mi calendario", "#mc-dias .vac-casa"); ok(await vis("#mc-ley-vac .vac-ley") === (con ? 1 : 0), t + ": Mi calendario, leyenda"); await cap("2-micalendario", "#mc-dias");
+    await ir("ganancias"); await mira("Mis incentivos, arriba (hoy)", "#gan-tira"); await mira("Mis incentivos, semana", "#gan-semana", [".gan-tira7 .vac-casa", 3]); await nombres("semana", ".gan-tira7 .gan-marcas .vac-casa"); await cap("3-incentivos-semana", "#gan-tira");
+    await p.click("#gan-desp-b"); await mira("Mis incentivos, calendario de semanas", "#gan-desp-p", ["#gan-desp-p button .vac-casa", 3]); await cap("4-incentivos-calendario", "#gan-desp-p");
     await p.click("#gan-aparte summary"); ok(await vis("#gan-aparte section, #gan-aparte .gan-ap-dia") > 0 && await vis("#gan-aparte .vac-casa") === 0, t + ": Mis incentivos, ver en detalle: son días trabajados, sin casa (v488)");
     await p.click('#gan-tira [data-tira="dia"]'); await mira("Mis incentivos, día", "#gan-dia .gan-fecha"); await cap("5-incentivos-dia", "#gan-dia .gan-fecha");
-    await p.click('#gan-tira [data-tira="mes"]'); if (con) ok(/4/.test(await txt("#gan-mes .gan-fecha .vac-chapa")) && await vis("#gan-mes .gan-semanas .vac-chapa") === 1, t + ": Mis incentivos, mes: los días de vacaciones del mes y de la semana"); else ok(!(await vis("#gan-mes .vac-casa")), t + ": Mis incentivos, mes sin casa"); await cap("6-incentivos-mes", "#gan-mes .gan-fecha");
+    await p.click('#gan-tira [data-tira="mes"]'); if (con) ok(/3/.test(await txt("#gan-mes .gan-fecha .vac-chapa")) && await vis("#gan-mes .gan-semanas .vac-chapa") === 1, t + ": Mis incentivos, mes: los días de vacaciones del mes y de la semana"); else ok(!(await vis("#gan-mes .vac-casa")), t + ": Mis incentivos, mes sin casa"); await cap("6-incentivos-mes", "#gan-mes .gan-fecha");
     await p.click('[data-gtab="km"]'); await mira("Mis incentivos, km", "#gan-km .gan-fecha");
-    await p.click('[data-gtab="ajustes"]'); await mira("Mis incentivos, calendario del PDF", "#gan-descarga", ["#gan-descarga .gan-cal .vac-casa", 4]); await cap("7-incentivos-pdf", "#gan-descarga .gan-cal");
+    await p.click('[data-gtab="ajustes"]'); await mira("Mis incentivos, calendario del PDF", "#gan-descarga", ["#gan-descarga .gan-cal .vac-casa", 3]); await cap("7-incentivos-pdf", "#gan-descarga .gan-cal");
     await ir("registro"); await p.evaluate(() => document.getElementById("rg-dias").open = true); await mira("Registro, día", "#rg-dia"); await cap("8-registro", "#rg-que");
     await ir("descansos"); ok(await vis("#desc-hoy .vac-casa") === (con ? 1 : 0) && await vis("#desc-resumen .vac-casa") === (con ? 2 : 0), t + ": Descansos, hoy");
     ok(await vis(".desc-vac-gr") === (con ? 1 : 0) && (!con || !/\d+ h \d|\d+:\d\d/.test(await p.locator("#desc-resumen").innerText())), t + ": Descansos, sin contadores (v500)");
@@ -52,7 +52,7 @@ const GUARDA = { "ccoo-bienvenida": "1", "ccoo-aviso-privacidad": "1", "ccoo-des
     await p.click('[data-vista-desc="semana"]'); await mira("Descansos, semana en lista", ".dsd-lista", [".dsd-lista .vac-chapa", 4]); await cap("11-descansos-semana", ".dsd-lista");
     await ir("aparcar"); await p.click("#apc-ultima"); await p.locator("#apc-pleg").waitFor({ timeout: 15000 }); // v501: sin «Dónde te toca parar» (lo quitó Lorena), la ruta ya no enseña el día de llegada
     await mira("Tiempo de mi ruta, día de salida", "#rs-formu"); if (con) { await p.fill("#rs-salida", "2026-12-21T08:00"); await pasa(100); ok(!(await vis("#rs-salida-vac .vac-casa")), t + ": Tiempo de mi ruta: otro día, sin casa"); }
-    await ir("calendario"); await mira("Calendario", "#v-calendario", ["#cal-dias .vac-casa", 4]);
+    await ir("calendario"); await mira("Calendario", "#v-calendario", ["#cal-dias .vac-casa", 3]);
 
     if (n === "390-claro") { // poner y quitar en Mi calendario, con otra pantalla ya pintada: cambia sola
       await ir("ganancias"); await p.evaluate(() => location.hash = "#micalendario"); await pasa(400);

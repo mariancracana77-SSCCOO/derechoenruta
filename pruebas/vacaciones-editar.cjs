@@ -21,7 +21,7 @@ const TRAB = { "ccoo-descansos": JSON.stringify({ lista: [], jornadas: [{ id: "a
     const clic = async (s) => { await p.locator(s).first().click(); await p.clock.runFor(900); await p.waitForTimeout(200); }, dia = (d) => clic(`#mc-dias [data-mc-dia="2026-12-${d}"]`);
     const cabe = async (q) => { const r = await p.evaluate(() => { const V = [...document.querySelectorAll("#mc-detalle button, #mc-mio button")].filter(e => e.offsetWidth); return [document.documentElement.scrollWidth - innerWidth, V.filter(e => { const r = e.getBoundingClientRect(), c = e.closest("#mc-detalle, #mc-mio").getBoundingClientRect(); return r.right > c.right + 1 || r.height < 44 || e.scrollWidth > e.clientWidth + 1; }).length]; }); ok(r[0] <= 0 && !r[1], `${n}: ${q}: todo cabe ${r}`); };
     const casas = await p.$$eval("#mc-dias .mc-vac", l => l.map(e => e.dataset.mcDia.slice(8)).join(" "));
-    ok(casas === "12 16 17 18 19 20 21 22", `${n}: el 13 (incentivos), el 14 (jornada) y el 15 (Registro) son de trabajo: ${casas}`);
+    ok(casas === "16 17 18 21 22", `${n}: el 13 (incentivos), el 14 (jornada) y el 15 (Registro) son de trabajo: ${casas}`);
     ok(await p.evaluate(() => window.Vacaciones.lista().length) === 2 && await p.evaluate(() => !window.Vacaciones.dia("2026-12-14") && !!window.Vacaciones.dia("2026-12-16")), n + ": toda la app lo sabe");
     ok(await vac() === "12-22", n + ": lo guardado no cambia solo por mirarlo");
     await dia("14"); ok(await p.locator('#mc-detalle [data-mc-vac-dia="dia"]').count() === 0 && await p.locator("#mc-detalle .mc-mio-vac").count() === 1, n + ": un día con trabajo lo explica"); await cabe("día con trabajo");

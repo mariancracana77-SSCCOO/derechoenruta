@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 508
+
+Vacaciones: sábados, domingos y festivos no se descuentan ni salen marcados en «Mi calendario», el calendario de CCOO y «Mis incentivos». Al elegir las fechas y en cada periodo se ven los días que se descuentan. Los fines de semana de dentro de las vacaciones van en gris, con leyenda debajo del mes; los demás, como siempre. Enlace al convenio de la app de CCOO en «Mis vacaciones».
+
 ## Versión 507
 
 Foto del tique del tacógrafo: botón «Tique» en Inicio, junto a «Ver todo el registro», y en «Día a día» del Registro. Se lee en el móvil, enseña las diferencias con el Registro y, si se acepta, corrige ese día (con «Deshacer»). La foto, reducida, se queda en su día y solo en el móvil.

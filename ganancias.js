@@ -433,7 +433,7 @@
   }
   let BUSCA = "";
   // 25/12/2026 (Lorena): los días de vacaciones de «Mi calendario» llevan la casa y «Vacaciones» en todas las fechas de aquí (solo se leen)
-  const VAC = (f) => !!(window.Vacaciones && window.Vacaciones.dia(f)), CASA = (f) => VAC(f) ? window.Vacaciones.casa() : "", CHAPA = (f) => VAC(f) ? window.Vacaciones.chapa() : "";
+  const VAC = (f) => !!(window.Vacaciones && window.Vacaciones.gasta(f)) /* v508: sin sábados, domingos ni festivos */, CASA = (f) => VAC(f) ? window.Vacaciones.casa() : "", CHAPA = (f) => VAC(f) ? window.Vacaciones.chapa() : "";
   const nVac = (ds) => { const n = ds.filter(VAC).length; return n ? `<span class="vac-chapa">${window.Vacaciones.casa(true)}<span>${esc(n === 1 ? T("Vacaciones: 1 día") : T("Vacaciones: {n} días", { n }))}</span></span>` : ""; };
   // v306 (Lorena: «que todas las herramientas tengan conexión»): lo que dice Mi calendario de este día (festivo, vacaciones
   // o tu día libre fijo). Solo se lee «ccoo-micalendario-mio»; aquí no cambia nada hasta que el conductor pulse el botón,

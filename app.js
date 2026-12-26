@@ -534,6 +534,7 @@ $("buscar-avisos").oninput = () => pintaAvisos();
 // ---------- Calendario ----------
 const isoDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 ["mi-vacaciones", "mi-idioma"].forEach(ev => addEventListener(ev, () => { if ($("cal-dias").firstChild) pintaCalendario(); }));
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { if ($("cal-dias").firstChild) pintaCalendario(); }); // v508: micalendario.js (qué días gastan vacaciones) carga después
 function pintaCalendario() {
   const m = estado.mes, ini = new Date(m.getFullYear(), m.getMonth(), 1), verAno = estado.calVista === "ano";
   $("cal-mes").textContent = verAno ? String(ini.getFullYear()) : may(ini.toLocaleDateString("es-ES", { month: "long" })) + " " + ini.getFullYear();
@@ -558,8 +559,8 @@ function pintaCalendario() {
     // v84: al principio de cada fila, el número de la semana del año (ISO), como en los calendarios de pared
     if (i % 7 === 0) { const s = semanaISO(d); html += `<span class="cal-sem ${semanaISO(fechaDia(hoy)).n === s.n && semanaISO(fechaDia(hoy)).a === s.a ? "actual" : ""}" title="${esc("Semana " + s.n + " del año")}" aria-label="${esc("Semana " + s.n)}">${s.n}</span>`; }
     html += `<button class="dia ${d.getMonth() !== m.getMonth() ? "fuera" : ""} ${iso === hoy ? "hoy" : ""} ${iso === estado.diaSel ? "sel" : ""} ${dow === 0 || dow === 6 ? "finde" : ""} ${evs.length ? "con-ev " + claseTipo(evs[0].tipo, "evento") : ""}"
-      data-d="${iso}" aria-pressed="${iso === estado.diaSel}"${iso === hoy ? ' aria-current="date"' : ""} aria-label="${d.toLocaleDateString("es-ES", { day: "numeric", month: "long" })}${evs.length ? ", " + evs.length + " evento(s)" : ""}${window.Vacaciones.dia(iso) ? ", " + esc(window.Vacaciones.txt()) : ""}">
-      <span class="n">${d.getDate()}</span>${window.Vacaciones.dia(iso) ? window.Vacaciones.casa(true) : ""}
+      data-d="${iso}" aria-pressed="${iso === estado.diaSel}"${iso === hoy ? ' aria-current="date"' : ""} aria-label="${d.toLocaleDateString("es-ES", { day: "numeric", month: "long" })}${evs.length ? ", " + evs.length + " evento(s)" : ""}${window.Vacaciones.gasta(iso) ? ", " + esc(window.Vacaciones.txt()) : ""}">
+      <span class="n">${d.getDate()}</span>${window.Vacaciones.gasta(iso) ? window.Vacaciones.casa(true) : ""}
       ${evs.some(esSindical) ? logoCCOO("lc-dia") : ""}<span class="puntos">${evs.slice(0, 4).map(e => banderaDe(e) ? `<span class="punto bandera b-${banderaDe(e)}"></span>` : `<span class="punto ${claseTipo(e.tipo, "evento")}"></span>`).join("")}</span></button>`;
   }
   $("cal-dias").innerHTML = html;
@@ -578,7 +579,7 @@ function pintaCalendario() {
     tipos.map(t => `<button type="button" class="filtro-cal etq tipo ${claseTipo(t, "evento")} ${estado.tipoCal === t ? "activo" : estado.tipoCal ? "apagado" : ""}" data-tipo-cal="${esc(t)}" aria-pressed="${estado.tipoCal === t}">${esc(t)}</button>`).join("");
   $("cal-leyenda").querySelectorAll("[data-tipo-cal]").forEach(b => b.onclick = () => { estado.tipoCal = estado.tipoCal === b.dataset.tipoCal ? "" : b.dataset.tipoCal; pintaCalendario(); });
   const sel = porDia[estado.diaSel] || [];
-  $("cal-detalle").innerHTML = `<h3>${may(fechaDia(estado.diaSel).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }))} ${window.Vacaciones.dia(estado.diaSel) ? window.Vacaciones.chapa() : ""}</h3>` +
+  $("cal-detalle").innerHTML = `<h3>${may(fechaDia(estado.diaSel).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }))} ${window.Vacaciones.gasta(estado.diaSel) ? window.Vacaciones.chapa() : ""}</h3>` +
     (sel.length ? sel.map(e => eventoHTML(e)).join("") : `<p class="fecha-txt" style="margin:0">No hay nada programado este día.</p>`);
   const prox = EVS.filter(e => e.fecha >= hoy).slice(0, 6);
   // Próximas fechas como un panel de salidas: día y hora en ámbar, qué y dónde en blanco

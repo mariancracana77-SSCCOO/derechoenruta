@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 508,
+   "fecha": "2026-12-26",
+   "titulo": "Las vacaciones no cuentan los fines de semana",
+   "cambios": [
+    {
+     "que": "En «Mi calendario», al poner vacaciones solo se descuentan los días laborables. Los sábados, domingos y festivos ya no salen marcados, y ves cuántos días se descuentan al elegir las fechas",
+     "ver": "micalendario"
+    },
+    {
+     "que": "Los días de vacaciones llevan una casa y los fines de semana de en medio salen en gris. Debajo del mes pone qué es cada uno",
+     "ver": "micalendario"
+    },
+    {
+     "que": "En el recuadro «Mis vacaciones», botón para ver el convenio en la app de CCOO Calsina Carré",
+     "ver": "micalendario"
+    }
+   ]
+  },
+  {
    "v": 507,
    "fecha": "2026-12-26",
    "titulo": "Foto del tique del tacógrafo",

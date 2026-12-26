@@ -2023,7 +2023,7 @@ body.ar #ar-grupos .ar-grupo.z-sindicato:not(.abierto) h2 button { padding-botto
 .mc-ley i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
 .mc-l-fest { background: var(--mc-fest); } .mc-l-rec { background: var(--mc-azul); }
 .mc-ley .logo-ccoo { width: 22px; height: 22px; }
-.mc-detalle { margin-top: 6px; }
+.mc-detalle { margin-top: 6px; padding: 16px; }
 .mc-dtit { font-size: 1.2rem; margin: 0 0 8px; }
 .mc-dtit::first-letter { text-transform: uppercase; }
 .mc-fest { display: flex; gap: 8px; align-items: center; color: var(--mc-fest); margin: 6px 0; }
@@ -3705,6 +3705,13 @@ html.ini-simple #v-inicio .ar-inicio > #banda-nueva { order: -5; }
 /* v488: quitar, cambiar y poner vacaciones al tocar un día de Mi calendario y en la lista (los mismos botones de siempre) */
 .mc-vac-acc { margin: 8px 0 12px; }
 .mc-vac-tr { display: block; margin-top: 2px; font-weight: 400; opacity: .85; }
+.mc-dia.mc-finde:not(.sel) .n { color: var(--tinta); } .mc-dia.mc-finde, .mc-l-finde { background: var(--mc-finde); border-color: var(--mc-finde-b); } .mc-dia.mc-finde.sel { background: var(--mc-azul); border-color: var(--mc-azul); }
+#v-micalendario { --mc-finde: #c5ccd6; --mc-finde-b: #8b96a5; }
+:root[data-theme="dark"] #v-micalendario { --mc-finde: #3a4554; --mc-finde-b: #66748a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-micalendario { --mc-finde: #3a4554; --mc-finde-b: #66748a; } }
+.mc-ley-dias { margin: 12px 0; } .mc-ley-dias i { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--mc-finde-b); }
+.mc-ano-ccoo { margin-top: 14px; } .mc-ano-ccoo img { flex: none; } .mc-ano-ccoo span { min-width: 0; text-align: left; }
+.mc-vac-cu { display: block; margin: 2px 0 0; font-weight: 400; } p.mc-vac-cu { margin: 6px 0 12px; } .mc-vac-cu:empty { display: none; }
 .mc-lista .mc-vac-form { width: 100%; }
 .mc-vac-preg b, .mc-vac-preg small { flex: 1 1 100%; }
 .mc-vac-form[hidden] { display: none; }

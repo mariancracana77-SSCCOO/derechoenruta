@@ -141,6 +141,10 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 ## v506: «Abrir en Google Maps» sin ruta (Lorena, 26/12/2026)
 - `mapsHref` (`aparcar.js`) abre solo el punto (`maps/search/?api=1&query=lat,lon`). La ruta la hace «Llevarme aquí» (`llevarHref`), igual que antes, también en iPhone (`maps/dir`). Prueba: `cerca.cjs`.
 
+## v508: solo laborables en las vacaciones (Lorena, 26/12/2026)
+- `window.VacacionGasta(f)` (`micalendario.js`): si ese día se descuenta (según `u` de `ccoo-vacaciones-ano`; con «lab», ni fines de semana ni festivos). Para marcar días, `window.Vacaciones.gasta(f)` (`config.js`): Mi calendario, `app.js`, `accion.js` y `ganancias.js` (`VAC`). En gris solo los findes de DENTRO de unas vacaciones, no todos (`.mc-finde`, `--mc-finde`), y leyenda `.mc-ley-dias`; enlace `.mc-ano-ccoo` al convenio de la web de CCOO. Los contadores siguen parados los findes de dentro (`Vacaciones.en()` no cambia).
+- `descuenta(d, h)`: «Días laborables que se descuentan: N» en el formulario (al cambiar fechas) y en cada periodo.
+
 ## v505: días de vacaciones en Inicio (Lorena, 26/12/2026)
 - `window.MisVacaciones()` (`micalendario.js`): {n, u, ano, hechos, luego, faltan, demas}. Clave nueva `ccoo-vacaciones-ano` {n, u: "lab"|"nat"}; sin ella, 25 laborables (convenio, igual que `calc_ajustes`). Año natural. Hechos = apuntados hasta hoy; con «lab» no cuentan sábados, domingos ni los festivos de `festivos()`; los días con trabajo no cuentan (`window.Vacaciones`).
 - Va en clave aparte porque `guardaMio(leeMio())` solo conserva `vac` y `libres`.
