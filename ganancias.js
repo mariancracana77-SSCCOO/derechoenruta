@@ -1341,6 +1341,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     };
     addEventListener("mi-idioma", async () => { await cargaIdioma(); pintaFijos(); pinta(); });
     addEventListener("mi-vacaciones", () => pinta()); // al poner o quitar vacaciones en «Mi calendario»
+    if (document.readyState !== "complete") addEventListener("load", () => { if ((location.hash || "").replace("#", "") === "ganancias") pinta(); }, { once: true }); // v486: al abrir directamente aquí, micalendario.js (los festivos) carga después
     // Al entrar, el día de hoy (salvo que se esté mirando otro en esta visita)
     const alEntrar = () => { if (location.hash === "#ganancias") { DATOS.dia = hoy(); DATOS.semana = ""; DATOS.mes = ""; if (["dia", "semana", "mes", "km"].includes(DATOS.inicio)) DATOS.tab = DATOS.inicio; pinta(); } };
     addEventListener("hashchange", alEntrar);

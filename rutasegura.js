@@ -146,6 +146,7 @@
     return r;
   }
 
+  addEventListener("dr-ruta", () => { if (!leeRuta()) { RES = null; MSG = ""; PUSH = ""; AV = undefined; AV_CLAVE = ""; CAM = undefined; CAM_CLAVE = ""; } }); // borrada en Aparcar: nada de la ruta vieja
   // Borrar la ruta guardada (Lorena, 25/12/2026: «no se puede eliminar una ruta ya creada y debe poderse»). Es la única que hay: la última calculada.
   const claveRuta = (u) => String(u && u.t || "");
   async function borraRuta() {

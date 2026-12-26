@@ -1455,7 +1455,7 @@ function pintaBanda() {
 }
 $("cab-instalar").onclick = instalar;
 addEventListener("mi-idioma", () => document.querySelectorAll(".idioma-avisos select").forEach(s => { s.value = miIdioma(); }));
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { r.update(); return comprobarSuscripcion(); }).catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { r.update().catch(() => {}); return comprobarSuscripcion(); }).catch(() => {});
 pintaBanda();
 
 // ---------- Compartir y calendario (botones de las tarjetas) ----------

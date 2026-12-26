@@ -603,13 +603,33 @@
         <small>${viasDe(r).map(esc).join(" → ") || "Carreteras locales"}</small></button>`).join("")}</section>`;
   }
 
-  // v110 (lo pidió el padre): «Borrar ruta» en vez de «Cambiar ruta». Quita la ruta calculada y el destino y deja el
-  // formulario listo para otra. El origen y las medidas del camión se quedan; la ruta sigue en «Abrir la última ruta».
-  function borraRuta() {
+  // «Borrar ruta» (v110, el padre). v485 (Lorena: «borrar es borrar»): quita también la ruta guardada en el móvil, con la pregunta en la propia
+  // página, igual que en «Ruta segura». El origen y las medidas del camión se quedan. Si en pantalla hay una ruta más nueva que la guardada
+  // (no cupo en el móvil), se borran las dos: solo se guarda una.
+  function preguntaBorra(si) {
+    const c = $("apc-borra-caja"); if (!c) return;
+    $("apc-cambiar").setAttribute("aria-expanded", String(si));
+    c.innerHTML = si ? `<div class="borra-paso" role="group" aria-labelledby="apc-borra-tit"><p class="borra-tit" id="apc-borra-tit"><b>${esc(T("¿Borrar esta ruta?"))}</b></p>
+      <p>${esc(T("Se quita de este móvil y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla."))}</p>
+      <div class="botones"><button type="button" class="btn" data-borra="si">${esc(T("Sí, borrar la ruta"))}</button><button type="button" class="btn sec" data-borra="no">${esc(T("No, dejarla"))}</button></div></div>` : "";
+    if (!si) { $("apc-cambiar").focus({ preventScroll: true }); return; }
+    c.querySelector('[data-borra="si"]').onclick = borraRuta;
+    const no = c.querySelector('[data-borra="no"]'); no.onclick = () => preguntaBorra(false); no.focus({ preventScroll: true });
+    c.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  async function borraRuta() {
+    const habia = !!leeUltima();
+    try { localStorage.removeItem(CLAVE_RUTA); } catch (_) { /* se mira abajo */ }
+    if (leeUltima()) { preguntaBorra(false); estado(T("No se ha podido borrar la ruta. Prueba otra vez."), true); return; }
     RUTA = null; RUTAS = []; EN_RUTA = []; CORTES = null; PARADAS = []; ELEGIDO.hasta = null;
     $("apc-hasta").value = ""; $("apc-hasta-cp").value = ""; leeFormulario();
-    pintaRuta(); pintaUltima();
+    pintaRuta(); pintaUltima(); dispatchEvent(new Event("dr-ruta")); estado(T("Ruta borrada."));
     $("apc-form").scrollIntoView({ behavior: "smooth", block: "start" }); $("apc-hasta").focus({ preventScroll: true });
+    // si pidió avisos para esa ruta, el servidor deja de mandarlos (la misma función de «Ruta segura»)
+    let ep = ""; try { ep = localStorage.getItem("ccoo-push") || ""; } catch (_) {}
+    if (!habia || !ep) return;
+    try { const { error } = await sb.rpc("quitar_aviso_ruta", { p_endpoint: ep }); if (error) throw error; }
+    catch (_) { if (!leeUltima()) estado(T("Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.")); }
   }
 
   // v92 (lo pidió Lorena: «que sea todo fácil», hay compañeros mayores): lo importante arriba. Resumen y «Empezar viaje»,
@@ -624,7 +644,8 @@
     const salto = (id, txt, cls = "") => `<button type="button" class="apc-salto${cls}" data-salto="${id}">${txt}</button>`;
     caja.innerHTML = `
       <div class="apc-res"><b>${esc(RUTA.desde.nombre)} → ${esc(RUTA.hasta.nombre)}</b><span>${RUTA.km} km · ${durTxt(RUTA.min)} conduciendo${RUTA.ferry ? " · con ferry" : ""}</span>
-        <button type="button" class="apc-cambiar" id="apc-cambiar">Borrar ruta</button></div>
+        <button type="button" class="apc-cambiar" id="apc-cambiar" aria-expanded="false" aria-controls="apc-borra-caja">Borrar ruta</button></div>
+      <div id="apc-borra-caja"></div>
       <button type="button" class="btn apc-grande" id="apc-empezar">${icono("lugar")}Empezar viaje</button>
       <p class="apc-nota">Con «Empezar viaje» te enseño los aparcamientos que tienes por delante mientras conduces.</p>
       <label class="apc-salida">Salgo a las <input type="time" id="apc-salida" value="${esc(SALIDA)}"> <small>(vacío = ahora)</small></label>
@@ -650,7 +671,7 @@
       <details class="panel apc-tramos"><summary>Carreteras de la ruta (${RUTA.tramos.length})</summary>
         <ol class="apc-linea">${RUTA.tramos.map(t => `<li><b>${t.via ? `<span class="apc-via">${esc(t.via)}</span>` : "Carreteras locales"}</b>${t.hacia ? ` ${esc(T("hacia {x}", { x: t.hacia }))}` : ""}<small>${t.km} km</small></li>`).join("")}</ol></details>`;
     $("apc-empezar").onclick = empiezaViaje;
-    $("apc-cambiar").onclick = borraRuta;
+    $("apc-cambiar").onclick = () => preguntaBorra(!$("apc-borra-caja").firstChild);
     caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
     caja.querySelectorAll("[data-ruta]").forEach(b => b.onclick = () => eligeRuta(+b.dataset.ruta));
     $("apc-salida").onchange = () => { SALIDA = $("apc-salida").value; refrescaParadas(); };
