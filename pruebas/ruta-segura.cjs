@@ -43,6 +43,11 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.evaluate(() => location.hash) === "#aparcar" && /Girona → Lyon/.test(await p.locator("#apc-ruta .apc-res").innerText()) && await p.locator("#apc-ruta #rs-enruta").count() === 1, tema + ": el enlace viejo #rutasegura abre la última ruta en «Aparcamientos en mi ruta», con el tiempo, los avisos y las cámaras dentro");
     ok(await p.locator("[data-rs-tab=avisos] .rs-num").innerText() === "1", tema + ": la pestaña «Avisos» dice cuántos graves hay");
     ok(await p.locator("#rs-mapaoff input").evaluateAll((x) => x.map((y) => y.value).join("|")) === "Girona|Lyon", tema + ": «Mapa sin internet» ya trae puesta la ruta");
+    // v501 (Lorena): los aparcamientos, en una tarjeta que se abre y se cierra; sin «Dónde te toca parar»
+    const pl = () => p.evaluate(() => [document.querySelector("#apc-pleg").open, document.querySelector("#apc-todos").checkVisibility()].join());
+    const p0 = await pl(); await p.click("#apc-pleg > summary"); await p.waitForTimeout(150); const p1 = await pl(); await p.click("#apc-pleg-x"); await p.waitForTimeout(150); const p2 = await pl(); await p.click('[data-salto="apc-sec-aparc"]'); await p.waitForTimeout(150); const p3 = await pl(); await p.click("#apc-pleg > summary"); await p.waitForTimeout(500);
+    ok([p0, p1, p2, p3, await pl()].join("|") === "false,false|true,true|false,false|true,true|false,false", tema + ": la tarjeta de aparcamientos empieza cerrada y se abre y se cierra (" + [p0, p1, p2, p3].join("|") + ")");
+    ok(!/Dónde te toca parar|Ya has conducido/.test(await p.locator("#apc-ruta").innerText()) && !await p.locator('[data-salto="apc-sec-paradas"]').count(), tema + ": ya no sale «Dónde te toca parar»");
     await p.click("#rs-ver"); await p.waitForTimeout(1500);
     ok(llamadas === 1, tema + ": una sola consulta al tiempo (" + llamadas + ")");
     const q = new URL(ultima).searchParams;

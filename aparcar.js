@@ -134,11 +134,11 @@
     let caja = null; try { caja = await caches.open(CAJA); } catch (_) {}
     const clave = location.origin + "/__aparcamientos2/" + p; // «2»: desde la v90 trae «cerca»
     const guardado = caja ? await caja.match(clave).then(r => r && r.json()).catch(() => null) : null;
-    if (guardado && Date.now() - guardado.t < 7 * 864e5 && Array.isArray(guardado.l)) return (MEM[p] = guardado.l);
+    if (guardado && Date.now() - guardado.t < 7 * 864e5 && Array.isArray(guardado.l) && (!guardado.l.length || "salidas" in guardado.l[0])) return (MEM[p] = guardado.l);
     try {
       const l = [];
       for (let i = 0; i < 40000; i += 1000) {
-        const { data, error } = await sb.from("aparcamientos").select("osm,lat,lon,nombre,horario,vigilado,duchas,aseos,plazas,area,camion,cerca").eq("pais", p).order("osm").range(i, i + 999);
+        const { data, error } = await sb.from("aparcamientos").select("osm,lat,lon,nombre,horario,vigilado,duchas,aseos,plazas,area,camion,cerca,salidas").eq("pais", p).order("osm").range(i, i + 999);
         if (error) throw error;
         l.push(...(data || []));
         if (!data || data.length < 1000) break;
@@ -223,7 +223,7 @@
   const R = Math.PI / 180;
   const km = (a1, o1, a2, o2) => { const x = Math.sin((a2 - a1) * R / 2) ** 2 + Math.cos(a1 * R) * Math.cos(a2 * R) * Math.sin((o2 - o1) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
   const rumbo = (a1, o1, a2, o2) => { const y = Math.sin((o2 - o1) * R) * Math.cos(a2 * R), x = Math.cos(a1 * R) * Math.sin(a2 * R) - Math.sin(a1 * R) * Math.cos(a2 * R) * Math.cos((o2 - o1) * R); return (Math.atan2(y, x) / R + 360) % 360; };
-  // Para cada aparcamiento, el punto de la ruta más cercano (los puntos van cada ~1,5 km). Hasta 3 km de la ruta (lo pidió el padre: más distancia)
+  // Para cada aparcamiento, el punto de la ruta más cercano (los puntos van cada ~1,5 km). Hasta 3 km de la ruta (lo pidió el padre: más distancia); por autopista manda noSirve
   const ANCHO_RUTA = 3;
   // Lado de la ruta: el tramo más cercano de «fina» (la ruta a ~8 m) y a qué lado queda el aparcamiento (producto vectorial)
   function ladoDe(x, fina) {
@@ -237,14 +237,21 @@
     }
     return { d: mejor, izq: cruz > 0 };
   }
-  // ¿Está en el otro sentido de la autopista? (lo pidió el padre: «no me sirve uno al que solo llego dando la vuelta»)
-  // Solo en autopista y si está pegado a ella (≤ 350 m): más lejos se llega por una salida desde los dos sentidos.
-  // Si está casi encima (< 25 m, p. ej. un área que da a los dos lados) se deja. En Reino Unido e Irlanda se conduce por la izquierda.
-  function otroSentido(x, ruta, kmR) {
-    if (!ruta.fina || !ruta.autopista?.some(([a, z]) => kmR >= a - 0.5 && kmR <= z + 0.5)) return false;
+  // v501 (Lorena: «solo los que están en mi ruta y sentido de marcha y cerca de la salida de autopista, máximo 4 km; los de sentido contrario no, solo si es carretera nacional»)
+  // Yendo por autopista: pegado a ella (hasta 350 m; las áreas de servicio, que son grandes, hasta 600 m) solo vale el de tu lado
+  // (antes lo pidió el padre: «no me sirve uno al que solo llego dando la vuelta»); casi encima (< 12 m) se deja: no se sabe el lado.
+  // Más lejos se llega por una salida: tiene que haber una de TU ruta a 4 km como mucho por carretera (línea recta × 1,3).
+  // Por carretera nacional valen los dos lados. En Reino Unido e Irlanda se conduce por la izquierda.
+  const SALIDA_KM = 4, RODEO = 1.3;
+  function noSirve(x, ruta, kmR) {
+    if (!ruta.fina || !ruta.autopista?.some(([a, z]) => kmR >= a - 0.5 && kmR <= z + 0.5)) return "";
     const l = ladoDe(x, ruta.fina);
-    if (l.d > 0.35 || l.d < 0.025) return false;
-    return l.izq !== (x.pais === "GB" || x.pais === "IE");
+    if (l.d < 0.012) return "";
+    if (l.d <= (x.area ? 0.6 : 0.35)) return l.izq !== (x.pais === "GB" || x.pais === "IE") ? "contrario" : "";
+    if (x.area) return "lejos"; // un área de servicio más lejos es de otra autopista
+    const s = x.salidas; if (!Array.isArray(s)) return ""; // sin el dato de las salidas (lista guardada de antes, puesto por un compañero): como antes, hasta 3 km
+    for (let i = 0; i + 1 < s.length; i += 2) if (km(x.lat, x.lon, s[i], s[i + 1]) * RODEO <= SALIDA_KM && ladoDe({ lat: s[i], lon: s[i + 1] }, ruta.fina).d <= 0.15) return "";
+    return "lejos";
   }
   function enRuta(lista, puntos, ruta) {
     const res = []; let contrario = 0;
@@ -254,7 +261,7 @@
       let mejor = 1e9, idx = -1;
       for (let i = 0; i < puntos.length; i++) { const d = km(x.lat, x.lon, puntos[i][0], puntos[i][1]); if (d < mejor) { mejor = d; idx = i; } }
       if (mejor > ANCHO_RUTA) continue;
-      if (ruta && otroSentido(x, ruta, puntos[idx][2])) { contrario++; continue; }
+      const no = ruta ? noSirve(x, ruta, puntos[idx][2]) : ""; if (no) { if (no === "contrario") contrario++; continue; }
       res.push({ ...x, desvio: mejor, kmRuta: puntos[idx][2], minRuta: puntos[idx][3] });
     }
     res.contrario = contrario;
@@ -652,11 +659,13 @@
   // v92 (lo pidió Lorena: «que sea todo fácil», hay compañeros mayores): lo importante arriba. Resumen y «Empezar viaje»,
   // botones grandes para saltar a cada parte, y en este orden: aparcamientos, cortes, peajes y otras rutas.
   // Al calcular, el formulario se recoge («Borrar ruta» lo vuelve a abrir vacío) y la página baja sola al resultado.
+  // v501 (Lorena: «que lo pongas en una tarjeta que la abre y cierra yo»): los aparcamientos de la ruta van plegados; se abre al tocarla y con cada ruta nueva empieza cerrada
+  let PLEG = false;
   function pintaRuta() {
     const caja = $("apc-ruta"), rs = $("rs-enruta"), foco = rs.contains(document.activeElement) ? document.activeElement : null;
     $("rs-guardado").appendChild(rs); // el tiempo, los avisos y las cámaras (rutasegura.js) no se repintan: se apartan y se vuelven a poner
     $("apc-preparar").classList.toggle("con-ruta", !!RUTA);
-    if ((window.RUTA_APC && window.RUTA_APC.r) !== (RUTA || null)) { window.RUTA_APC = RUTA ? { t: Date.now(), r: RUTA, salida: horaSalida() } : null; dispatchEvent(new Event("apc-ruta")); }
+    if ((window.RUTA_APC && window.RUTA_APC.r) !== (RUTA || null)) { window.RUTA_APC = RUTA ? { t: Date.now(), r: RUTA, salida: horaSalida() } : null; PLEG = false; dispatchEvent(new Event("apc-ruta")); }
     if (!RUTA) { caja.innerHTML = ""; return; }
     planParadas();
     const graves = (CORTES || []).filter(x => GRAVE.includes(x.tipo)).length, c = RUTA.costes;
@@ -670,7 +679,6 @@
       <label class="apc-salida">Salgo a las <input type="time" id="apc-salida" value="${esc(SALIDA)}"> <small>(vacío = ahora)</small></label>
       <nav class="apc-saltos" aria-label="Ir a una parte">
         ${salto("apc-sec-prohib", prohibicionesRuta().length ? `Prohibiciones <b>${prohibicionesRuta().length}</b>` : "Prohibiciones: ninguna", prohibicionesRuta().length ? " alerta" : "")}
-        ${salto("apc-sec-paradas", PARADAS.length ? `Paradas <b>${PARADAS.length}</b>` : "Paradas: ninguna")}
         ${salto("apc-sec-aparc", `Aparcamientos <b>${EN_RUTA.length}</b>`)}
         ${CORTES == null ? "" : salto("rs-enruta", graves ? `Accidentes y cortes <b>${graves}</b>` : "Accidentes y cortes", graves ? " alerta no-restr" : " no-restr")}
         ${CORTES == null ? "" : salto("apc-sec-cortes", graves ? `Cortes <b>${graves}</b>` : "Cortes", graves ? " alerta si-restr" : " si-restr")}
@@ -679,11 +687,13 @@
       </nav>
       <div id="apc-rs-hueco"></div>
       <div id="apc-prohib-caja">${prohibicionesHTML()}</div>
-      <section class="apc-paradas apc-sec" id="apc-sec-paradas" aria-labelledby="apc-paradas-tit"></section>
       <section class="apc-todos apc-sec" id="apc-sec-aparc" aria-labelledby="apc-todos-tit">
-        <h2 id="apc-todos-tit">Aparcamientos en tu ruta</h2>
-        ${filtrosHTML()}
-        <div id="apc-todos"></div>
+        <details class="apc-pleg" id="apc-pleg"${PLEG ? " open" : ""}>
+          <summary><span class="apc-pleg-p" aria-hidden="true">P</span><span class="apc-pleg-t"><h2 id="apc-todos-tit">${esc(T("Aparcamientos en tu ruta"))}</h2><small>${esc(T("En orden de distancia. Toca para abrir o cerrar."))}</small></span><b class="apc-pleg-n">${EN_RUTA.length}</b>${icono("der")}</summary>
+          <div class="apc-pleg-in">${filtrosHTML()}
+            <div id="apc-todos"></div>
+            <button type="button" class="btn sec apc-pleg-x" id="apc-pleg-x">${esc(T("Cerrar la lista"))}</button></div>
+        </details>
       </section>
       <div class="si-restr">${cortesHTML()}</div>
       ${peajesHTML()}
@@ -694,11 +704,12 @@
     $("apc-rs-hueco").appendChild(rs); if (window.pintaCobRestr) window.pintaCobRestr(); if (foco) foco.focus({ preventScroll: true });
     $("apc-empezar").onclick = empiezaViaje;
     $("apc-cambiar").onclick = () => preguntaBorra(!$("apc-borra-caja").firstChild);
-    caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.id === "rs-enruta") d.querySelector('[data-rs-tab="avisos"]').click(); if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.id === "rs-enruta") d.querySelector('[data-rs-tab="avisos"]').click(); if (d.tagName === "DETAILS") d.open = true; if (d.id === "apc-sec-aparc") $("apc-pleg").open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
     caja.querySelectorAll("[data-ruta]").forEach(b => b.onclick = () => eligeRuta(+b.dataset.ruta));
     $("apc-salida").onchange = () => { SALIDA = $("apc-salida").value; refrescaParadas(); if (window.RUTA_APC) { window.RUTA_APC.salida = horaSalida(); dispatchEvent(new Event("apc-salida")); } };
     enlazaFiltros();
-    pintaParadas();
+    $("apc-pleg").ontoggle = () => { if (PLEG === $("apc-pleg").open) return; PLEG = $("apc-pleg").open; if (PLEG && AJ.vista === "mapa") pintaTodos(); }; // el mapa necesita estar a la vista para saber su tamaño
+    $("apc-pleg-x").onclick = () => { $("apc-pleg").open = false; $("apc-pleg").querySelector("summary").focus({ preventScroll: true }); $("apc-sec-aparc").scrollIntoView({ block: "start" }); };
     pintaTodos();
   }
 
@@ -879,16 +890,16 @@
       <p class="apc-nota">Orientativo: las horas dependen de las pausas y del tráfico, y puede haber festivos locales o restricciones que no están apuntados. Mira también «Restricciones para camiones» en Derecho en Ruta.</p></section>`;
   }
 
-  // ---------- Dónde te toca parar (v108, lo pidió el padre) ----------
+  // ---------- Pausas y descansos de la ruta: solo para la hora a la que llegas a cada sitio (v501, Lorena: «elimina dónde te toca parar») ----------
   // Reglamento (CE) 561/2006: pausa de 45 min después de 4 h 30 de conducción; como mucho 9 h de conducción al día
   // (10 h dos veces por semana) y después el descanso diario (11 h; 9 h si es reducido). Los minutos son los de conducción de la ruta.
-  // Lo que ya lleva conducido hoy lo pone el conductor (AJ.llevoDia, AJ.llevoBloque, en minutos).
+  // Se cuenta la norma general (9 h al día, descanso de 11 h). Lo que se guardó antes en AJ.llevoDia, llevoBloque, diezHoras y reducido ya no se usa ni se borra.
   let PARADAS = [];
   function planParadas() {
     PARADAS = [];
     if (!RUTA) return PARADAS;
-    const max = AJ.diezHoras ? 600 : 540, desc = AJ.reducido ? 540 : 660, total = RUTA.min;
-    let t = 0, dia = Math.max(0, +AJ.llevoDia || 0), bloque = Math.min(Math.max(0, +AJ.llevoBloque || 0), dia), extra = 0;
+    const max = 540, desc = 660, total = RUTA.min;
+    let t = 0, dia = 0, bloque = 0, extra = 0;
     for (let n = 0; n < 60; n++) {
       const paso = Math.max(0, Math.min(270 - bloque, max - dia));
       if (t + paso >= total) break;
@@ -910,41 +921,9 @@
   // Minutos de pausas y descansos que hay antes de llegar a «minRuta»
   const retraso = (minRuta) => PARADAS.filter(q => q.min <= minRuta).reduce((s, q) => s + q.dura, 0);
   const llegaA = (t0, minRuta) => new Date(t0 + (minRuta + retraso(minRuta)) * 60000);
-  const diaHora = (d) => { const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const dd = new Date(d); dd.setHours(0, 0, 0, 0); const dif = Math.round((dd - hoy) / 864e5);
-    const h = hora(d); return dif === 0 ? T("hoy a las {h}", { h }) : dif === 1 ? T("mañana a las {h}", { h }) : T("{d} a las {h}", { d: d.toLocaleDateString(LOC(), { weekday: "long", day: "numeric" }), h }); };
-  const campoHM = (k, txt) => { const v = +AJ[k] || 0; return `<label class="apc-hm-campo"><span>${txt}</span><span class="apc-hm"><input inputmode="numeric" maxlength="2" data-hm="${k}" data-p="h" value="${Math.floor(v / 60) || ""}" placeholder="0" aria-label="${txt}: horas"><small>h</small><input inputmode="numeric" maxlength="2" data-hm="${k}" data-p="m" value="${v % 60 || ""}" placeholder="0" aria-label="${txt}: minutos"><small>min</small></span></label>`; };
-  const CHAPA = (d) => window.Vacaciones && window.Vacaciones.en(+d) ? " " + window.Vacaciones.chapa() : ""; // llegada o parada en un día de vacaciones (Mi calendario)
   addEventListener("mi-vacaciones", () => { if (RUTA && $("apc-salida")) refrescaParadas(); });
-  function pintaParadas() {
-    const caja = $("apc-sec-paradas"); if (!caja || !RUTA) return;
-    planParadas();
-    const t0 = horaSalida(), fin = llegaA(t0, RUTA.min + 0.001), nP = PARADAS.filter(q => q.tipo === "pausa").length, nD = PARADAS.length - nP;
-    const candidatos = (q) => EN_RUTA.filter(x => x.kmRuta <= q.km + 0.5 && x.kmRuta >= q.km - 40).sort((a, b) => b.kmRuta - a.kmRuta).slice(0, 3);
-    caja.innerHTML = `<h2 id="apc-paradas-tit">Dónde te toca parar</h2>
-      <p class="apc-nota">Según las normas de tiempos de conducción: pausa de 45 min cada 4 h 30 de conducción y descanso diario después de ${AJ.diezHoras ? "10" : "9"} h. Es orientativo: manda tu tacógrafo.</p>
-      <details class="apc-llevo"${(+AJ.llevoDia || +AJ.llevoBloque || AJ.diezHoras || AJ.reducido) ? " open" : ""}><summary>¿Ya has conducido hoy?</summary>
-        <div class="apc-llevo-campos">${campoHM("llevoDia", "Hoy llevo conducido")}${campoHM("llevoBloque", "Desde mi última pausa")}</div>
-        <label class="check"><input type="checkbox" id="apc-diez"${AJ.diezHoras ? " checked" : ""}> Hoy puedo conducir 10 h (dos veces por semana)</label>
-        <label class="check"><input type="checkbox" id="apc-reducido"${AJ.reducido ? " checked" : ""}> Mi descanso diario será reducido (9 h)</label>
-      </details>
-      <p class="apc-llegada">${esc(T("Llegas a {x}", { x: RUTA.hasta.nombre }))} <b>${esc(diaHora(fin))}</b>${PARADAS.length ? " " + esc(T("con {x}", { x: [nP ? (nP === 1 ? T("1 pausa") : T("{n} pausas", { n: nP })) : "", nD ? (nD === 1 ? T("1 descanso diario") : T("{n} descansos diarios", { n: nD })) : ""].filter(Boolean).reduce((a, b) => T("{a} y {b}", { a, b })) })) : esc(T(", sin parar"))}.${CHAPA(fin)}</p>
-      ${PARADAS.length ? `<ol class="apc-paradas-lista">${PARADAS.map(q => { const ll = new Date(t0 + (q.min + q.antes) * 60000), c = candidatos(q);
-        return `<li class="apc-parada ${q.tipo}"><div class="apc-parada-cab"><b>${esc(q.tipo === "pausa" ? T("Pausa de 45 min") : T("Descanso diario ({a} h)", { a: q.dura / 60 }))}</b><span>km ${Math.round(q.km)} · ${esc(diaHora(ll))}${CHAPA(ll)}</span></div>
-          ${c.length ? `<p class="apc-nota">${esc(T("Aparcamientos en los 40 km de antes:"))}</p><ul class="apc-lista">${c.map(x => tarjeta(x, x.kmRuta, llegaA(t0, x.minRuta))).join("")}</ul>`
-            : `<p class="apc-nota">${esc(T("No hay aparcamientos apuntados en los 40 km de antes: busca sitio un poco antes."))}</p>`}</li>`; }).join("")}</ol>`
-        : `<p class="apc-nota">Con lo que llevas conducido, haces esta ruta sin tener que parar.</p>`}`;
-    caja.querySelectorAll("[data-hm]").forEach(i => i.onchange = () => {
-      const k = i.dataset.hm, h = caja.querySelector(`[data-hm="${k}"][data-p=h]`).value, m = caja.querySelector(`[data-hm="${k}"][data-p=m]`).value;
-      AJ[k] = Math.min(Math.max(0, (parseInt(h, 10) || 0) * 60 + (parseInt(m, 10) || 0)), 15 * 60); guarda(); refrescaParadas();
-    });
-    $("apc-diez").onchange = () => { AJ.diezHoras = $("apc-diez").checked; guarda(); refrescaParadas(); };
-    $("apc-reducido").onchange = () => { AJ.reducido = $("apc-reducido").checked; guarda(); refrescaParadas(); };
-  }
   function refrescaParadas() {
-    const abierto = $("apc-sec-paradas")?.querySelector(".apc-llevo")?.open;
-    pintaParadas(); pintaTodos();
-    const d = $("apc-sec-paradas")?.querySelector(".apc-llevo"); if (d && abierto) d.open = true;
-    const s = document.querySelector('[data-salto="apc-sec-paradas"]'); if (s) s.innerHTML = PARADAS.length ? `Paradas <b>${PARADAS.length}</b>` : "Paradas: ninguna";
+    planParadas(); pintaTodos();
     if ($("apc-prohib-caja")) $("apc-prohib-caja").innerHTML = prohibicionesHTML();
     const sp = document.querySelector('[data-salto="apc-sec-prohib"]'), np = prohibicionesRuta().length;
     if (sp) { sp.innerHTML = np ? `Prohibiciones <b>${np}</b>` : "Prohibiciones: ninguna"; sp.classList.toggle("alerta", !!np); }
@@ -1015,7 +994,7 @@
         ${cifra("cerrados", "cerr", cerrados.length, cerrados.length === 1 ? "cerrado" : "cerrados")}${cifra("abiertos", "abie", abiertos.length, abiertos.length === 1 ? "abierto" : "abiertos")}${cifra("nose", "nose", sinHorario.length, "sin horario")}</div>
       <button type="button" class="btn sec apc-ver-todos${FILTRO === "todos" ? " activa" : ""}" data-filtro="todos" aria-pressed="${FILTRO === "todos"}">Ver todos (${lista.length}), del primero al último</button>
       ${vistaHTML()}
-      <p class="apc-cuenta">Abierto o cerrado a la hora a la que pasas. Solo salen los de tu lado de la autopista.${sinHorario.length ? " «Sin horario»: no se sabe si estará abierto." : ""}</p>`
+      <p class="apc-cuenta">Abierto o cerrado a la hora a la que pasas. En autopista, solo los de tu sentido y los que están a 4 km o menos de una salida.${sinHorario.length ? " «Sin horario»: no se sabe si estará abierto." : ""}</p>`
       + (AJ.vista === "mapa" ? `${buscaSitioHTML("apc-mapa")}<div id="apc-mapa" class="apc-mapa" role="region" aria-label="Mapa de la ruta con los aparcamientos"></div>`
         : ver.length ? listaPorTramos(ver)
         : nF && !lista.length ? `<p class="desc-vacio">Ningún aparcamiento cumple los filtros. <button type="button" class="btn-txt" data-quitar-f>Quitar filtros</button></p>`
@@ -1026,7 +1005,7 @@
       cuenta.innerHTML = nF ? `Salen <b>${lista.length}</b> de ${total} con ${nF === 1 ? "1 filtro" : nF + " filtros"}. <button type="button" class="btn-txt" id="apc-f-quitar">Quitar filtros</button>` : "";
       $("apc-f-quitar")?.addEventListener("click", quitaFiltros);
     }
-    if (AJ.vista === "mapa") { pintaMapa("apc-mapa", ver); enlazaBuscaSitio(caja); }
+    if (AJ.vista === "mapa" && $("apc-pleg")?.open) { pintaMapa("apc-mapa", ver); enlazaBuscaSitio(caja); }
   }
 
   // ---------- Mapa (lo pidió Lorena: «versión mapa y versión lista») ----------
@@ -1665,19 +1644,18 @@
   }
 
   // v95: guía rápida con un botón «Ir» en cada paso (si aún no hay ruta, lleva al formulario)
-  const visible = (...sels) => () => sels.map(x => document.querySelector(x)).find(e => e && e.offsetParent);
+  const visible = (...sels) => () => sels.map(x => document.querySelector(x)).find(e => e && e.offsetParent && !(e.tagName !== "SUMMARY" && e.parentElement.closest("details:not([open])"))); // lo que está dentro de una tarjeta cerrada no se ve
   const GUIA_APC = () => [
     [T("Calcular la ruta"), T("Escribe adónde vas (y desde dónde, si no es donde estás) y pulsa «Buscar ruta para camión». Pon las medidas de tu camión para que la ruta le sirva."), visible("#apc-hasta", "#apc-cambiar")],
     [T("Pueblos con el mismo nombre"), T("Si hay varios sitios que se llaman igual, pon el código postal o elige el bueno de la lista que te sale."), visible("#apc-hasta-cp", "#apc-cambiar")],
     [T("Prohibiciones de circular"), T("Si el día del viaje hay prohibición para camiones en algún país por donde pasas (fines de semana, festivos…), te aviso con la hora. Cambia «Salgo a las» para ver si te pilla."), visible("#apc-sec-prohib", "#apc-buscar")],
-    [T("Dónde te toca parar"), T("Con la ruta hecha te digo en qué kilómetro y a qué hora te toca la pausa de 45 minutos (cada 4 h 30 de conducción) y el descanso diario, con los aparcamientos que tienes justo antes. Si ya has conducido hoy, ponlo en «¿Ya has conducido hoy?»."), visible("#apc-sec-paradas", "#apc-buscar")],
-    [T("Los aparcamientos de la ruta"), T("Con la ruta hecha ves todos los aparcamientos que tienes por delante, con las plazas para camiones y si estarán abiertos. Con los filtros buscas por pueblo, duchas, vigilado…"), visible("#apc-sec-aparc", "#apc-buscar")],
-    [T("Lista o mapa"), T("Cambia entre la lista y el mapa. En el móvil, el mapa se mueve con dos dedos; con «Pantalla completa» se maneja con uno."), visible("[data-apc-vista]", "#apc-abre-mapa")],
+    [T("Los aparcamientos de la ruta"), T("Con la ruta hecha, toca la tarjeta «Aparcamientos en tu ruta» para abrirla o cerrarla. Salen todos en orden de distancia, con las plazas para camiones y si estarán abiertos. Con los filtros buscas por pueblo, duchas, vigilado…"), visible("#apc-sec-aparc", "#apc-buscar")],
+    [T("Lista o mapa"), T("Cambia entre la lista y el mapa. En el móvil, el mapa se mueve con dos dedos; con «Pantalla completa» se maneja con uno."), visible("[data-apc-vista]", "#apc-sec-aparc", "#apc-abre-mapa")],
     [T("Cortes y peajes"), T("Debajo salen los cortes oficiales de la carretera (los graves, en rojo) y el precio aproximado de los peajes."), visible("#apc-sec-cortes", "#apc-buscar")],
     [T("Durante el viaje"), T("Pulsa «Empezar viaje»: la pantalla no se apaga y te enseño los aparcamientos que tienes delante. Si quieres, te los digo en voz alta."), visible("#apc-empezar", "#apc-voz", "#apc-buscar")],
-    [T("Abierto o cerrado al llegar"), T("Cada aparcamiento lleva arriba cómo estará a la hora a la que llegas: verde abierto, naranja cierra pronto, rojo cerrado y gris sin horario. A la derecha, los kilómetros que faltan."), visible(".apc-est", "#apc-buscar")],
-    [T("Llevarme aquí"), T("En cada aparcamiento, «Llevarme aquí» lo abre en el navegador que uses en el móvil (iGO, Google Maps…)."), visible(".apc-llevar", "#apc-buscar")],
-    [T("Sin cobertura"), T("La última ruta que calculas se guarda en el móvil. Si te quedas sin internet, toca «Abrir la última ruta»: verás la ruta, los aparcamientos y dónde te toca parar."), visible("#apc-ultima", "#apc-buscar", "#apc-cambiar")],
+    [T("Abierto o cerrado al llegar"), T("Cada aparcamiento lleva arriba cómo estará a la hora a la que llegas: verde abierto, naranja cierra pronto, rojo cerrado y gris sin horario. A la derecha, los kilómetros que faltan."), visible(".apc-est", "#apc-sec-aparc", "#apc-buscar")],
+    [T("Llevarme aquí"), T("En cada aparcamiento, «Llevarme aquí» lo abre en el navegador que uses en el móvil (iGO, Google Maps…)."), visible(".apc-llevar", "#apc-sec-aparc", "#apc-buscar")],
+    [T("Sin cobertura"), T("La última ruta que calculas se guarda en el móvil. Si te quedas sin internet, toca «Abrir la última ruta»: verás la ruta y los aparcamientos."), visible("#apc-ultima", "#apc-buscar", "#apc-cambiar")],
     [T("Mapa sin ruta"), T("Para mirar una zona sin calcular ruta, abre el mapa y toca «Dónde estoy» o busca un sitio."), visible("#apc-abre-mapa", "#apc-cambiar")],
     [T("Confirmar y decir qué tiene"), T("En cada aparcamiento, abre «Opinar o avisar de un error»: «Lo confirmo: está bien» avisa a los compañeros de que existe y se puede aparcar con camión. «Decir qué tiene» sirve para poner si tiene aseos, duchas, vigilancia o bar. Sale enseguida para todos; si hay opiniones distintas, manda la mayoría."), visible(".apc-opina", "#apc-abre-mapa", "#apc-cambiar")],
     [T("Añadir un aparcamiento"), T("¿Has encontrado uno que no sale? En el mapa toca «Añadir aparcamiento», toca el sitio (o usa tu posición), ponle nombre y guárdalo. Se queda en tu móvil, en «Mis aparcamientos». Si marcas «Proponerlo también a los compañeros», sale enseguida a todos."), visible(".apc-anade-btn", "#apc-abre-mapa", "#apc-cambiar")],

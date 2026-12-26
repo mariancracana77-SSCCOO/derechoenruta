@@ -2201,24 +2201,6 @@ html[data-theme="dark"] .gan-fila.fila-z-int { --zc: #5B7FD6; }
 .apc-mios > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1.05rem; }
 .apc-mios .msg:empty { display: none; }
 
-/* v108: dónde te toca parar */
-.apc-paradas h2 { font-family: var(--cond); text-transform: uppercase; font-size: 1.3rem; margin: 0 0 6px; }
-.apc-llevo { margin: 8px 0; border: 1px solid var(--linea); border-radius: 10px; padding: 0 12px; background: var(--tarjeta); }
-.apc-llevo > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
-.apc-llevo[open] { padding-bottom: 12px; }
-.apc-llevo-campos { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 8px; }
-.apc-hm-campo { display: grid; gap: 4px; font-weight: 700; }
-.apc-hm { display: flex; align-items: center; gap: 6px; }
-.apc-hm input { width: 4.2em; min-height: 44px; text-align: center; }
-.apc-hm small { font-weight: 400; }
-.apc-llegada { font-size: 1.05rem; margin: 10px 0; }
-.apc-paradas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.apc-parada { border-left: 6px solid #1E4F9C; padding: 4px 0 4px 12px; }
-.apc-parada.diario { border-left-color: var(--rojo); }
-.apc-parada-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
-.apc-parada-cab b { font-family: var(--cond); text-transform: uppercase; font-size: 1.15rem; }
-.apc-parada .apc-lista { margin-top: 6px; }
-
 /* v108: avisar de un aparcamiento que está mal */
 .apc-mal { justify-self: start; margin-top: 6px; min-height: 44px; font-size: .9rem; }
 .apc-aviso-sec { margin: 6px 0; padding: 6px 10px; border-left: 4px solid var(--rojo); background: var(--fondo); overflow-wrap: anywhere; }

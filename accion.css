@@ -3798,3 +3798,19 @@ body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--f
 #rs-controles .rs-fronteras { container-type: inline-size; }
 #rs-controles .rs-frontera { justify-content: start; }
 @container (max-width: 15em) { #rs-controles .rs-frontera { padding-top: 84px; } #rs-controles .rs-fr-t { width: 100%; max-width: none; } .rs-fr-b.b-ch, .rs-fr-b.b-gb, .rs-fr-b { height: 78px; } }
+
+/* v501 (Lorena): los aparcamientos de la ruta, en una tarjeta que se abre y se cierra. Mismo color que la tarjeta «Aparcamientos en mi ruta» de Inicio */
+.apc-pleg > summary { display: flex; align-items: center; gap: 12px; min-height: 76px; box-sizing: border-box; padding: 12px 14px; border-radius: 16px; background: linear-gradient(120deg, #053b46, #0a6a79); color: #fff; cursor: pointer; list-style: none; }
+.apc-pleg > summary::-webkit-details-marker { display: none; }
+.apc-pleg > summary:focus-visible { outline: 3px solid #ff7a1a; outline-offset: 3px; }
+.apc-pleg-p { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: #1553b7; border: 3px solid #fff; box-sizing: border-box; color: #fff; font: 800 1.7rem/1 var(--fa, inherit); }
+.apc-pleg-t { flex: 1; min-width: 0; }
+.apc-todos .apc-pleg-t h2 { margin: 0; color: #fff; font-size: 1.25rem; line-height: 1.15; overflow-wrap: anywhere; }
+.apc-pleg-t small { display: block; margin-top: 3px; color: #e6f6f8; font-size: .9375rem; }
+.apc-pleg-n { flex: none; min-width: 1.6em; padding: 3px 8px; border-radius: 999px; background: #fff; color: #053b46; font-size: 1.15rem; text-align: center; box-sizing: border-box; }
+.apc-pleg > summary .icono { flex: none; transition: transform .15s; }
+.apc-pleg[open] > summary .icono { transform: rotate(90deg); }
+.apc-pleg-in { padding-top: 12px; }
+.apc-pleg-x { width: 100%; margin-top: 14px; }
+@media (max-width: 359px) { .apc-pleg > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 10px; justify-items: center; } .apc-pleg-p, .apc-pleg-t { grid-row: 1 / 3; } .apc-pleg-t { justify-self: stretch; } .apc-pleg-p { width: 38px; height: 38px; font-size: 1.4rem; } .apc-pleg-n { grid-area: 1 / 3; align-self: end; } .apc-pleg > summary .icono { grid-area: 2 / 3; align-self: start; } .apc-todos .apc-pleg-t h2 { font-size: min(1.25rem, 6.6vw); } }
+@media (prefers-reduced-motion: reduce) { .apc-pleg > summary .icono { transition: none; } }

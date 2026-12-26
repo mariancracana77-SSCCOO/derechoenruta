@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 501,
+   "fecha": "2026-12-26",
+   "titulo": "Aparcamientos de tu ruta, en una tarjeta",
+   "cambios": [
+    {
+     "que": "En «Aparcamientos en mi ruta», los aparcamientos van en una tarjeta que se abre y se cierra al tocarla, en orden de distancia",
+     "ver": "aparcar"
+    },
+    {
+     "que": "Por autopista solo salen los aparcamientos de tu sentido y los que están a 4 km o menos de una salida. Por carretera nacional, los de los dos lados",
+     "ver": "aparcar"
+    },
+    {
+     "que": "Se quita «Dónde te toca parar». Cuándo te toca descansar sigue en «Descansos»",
+     "ver": "descansos"
+    }
+   ]
+  },
+  {
    "v": 500,
    "fecha": "2026-12-26",
    "titulo": "Vacaciones: contadores apagados",
