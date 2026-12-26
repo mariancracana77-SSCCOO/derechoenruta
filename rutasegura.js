@@ -131,7 +131,7 @@
 
   const ponSalida = () => { const u = leeRuta(), s = $("rs-salida"); if (u && s) s.value = aLocal(Math.ceil((u.salida || Date.now()) / 900000) * 900000); };
   // Ruta nueva o ruta quitada: nada de la vieja
-  function otraRuta() { RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
+  function otraRuta() { $("rs-mapa")?._cierraGrande?.(); RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
 
   async function cargaAvisos() {
     const u = leeRuta(); if (!u) return;
@@ -263,13 +263,23 @@
     const x = (AV && AV.lista || []).find((y) => y.id === AV_ABIERTO), r = leeRuta()?.r; if (!x || !r) return;
     let L; try { L = await cargaLeaflet(); } catch (_) { caja.innerHTML = `<p class="msg err">${esc(T("No se ha podido cargar el mapa. Comprueba que tienes internet."))}</p>`; return; }
     if (MAPA) { try { MAPA.remove(); } catch (_) { /* */ } MAPA = null; }
-    const tactil = matchMedia("(pointer: coarse)").matches;
+    const tactil = matchMedia("(pointer: coarse)").matches; let acotar;
     MAPA = L.map(caja, { zoomControl: true, dragging: !tactil, tap: false, scrollWheelZoom: false });
     { const raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA); window.avisoMapaSinTeselas(raster, MAPA); }
+    // v500 (Lorena: «al ver mapa pon opción de pantalla completa»): el mismo botón que el mapa de Aparcar; «Cerrar mapa», Esc o cambiar de pantalla vuelven
+    { const m = MAPA, G = L.Control.extend({ options: { position: "topright" }, onAdd() {
+        const btn = L.DomUtil.create("button", "apc-yo-btn apc-grande-btn"); btn.type = "button";
+        const pon = (g) => { caja.classList.toggle("completa", g); document.documentElement.classList.toggle("mapa-completo", g); btn.innerHTML = `<span>${esc(g ? T("Cerrar mapa") : T("Pantalla completa"))}</span>`; btn.setAttribute("aria-pressed", String(g));
+          if (tactil) m.dragging[g ? "enable" : "disable"](); setTimeout(() => { if (MAPA === m) { m.invalidateSize(); m.fitBounds(acotar, { paddingTopLeft: [40, g ? 130 : 105], paddingBottomRight: [40, g ? 70 : 30], maxZoom: 14 }); } }, 80); };
+        btn.innerHTML = `<span>${esc(T("Pantalla completa"))}</span>`; btn.setAttribute("aria-pressed", "false");
+        L.DomEvent.disableClickPropagation(btn);
+        caja._cierraGrande = () => { if (!caja.classList.contains("completa")) return; pon(false); if (REPINTA) { REPINTA = false; pintaAvisos(); } $("rs-mapa")?.scrollIntoView({ block: "center" }); };
+        L.DomEvent.on(btn, "click", () => caja.classList.contains("completa") ? caja._cierraGrande() : pon(true));
+        return btn; } });
+      new G().addTo(MAPA); }
     const fina = (r.fina || r.puntos.map((q) => [q[0], q[1]])).map((q) => [q[0], q[1]]);
     L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(MAPA);
     const a = [x.lat, x.lon], b = x.lat2 != null ? [x.lat2, x.lon2] : null;
-    let acotar;
     if (b) {
       const tramo = tramoEnRuta(fina, a, b);
       L.polyline(tramo, { color: "#c8102e", weight: 9, opacity: .95, className: "rs-tramo" }).addTo(MAPA);
@@ -282,11 +292,15 @@
       L.marker(a, { icon: L.divIcon({ className: "rs-pin-signo", html: SIGNO[x.tipo] || SIGNO.aviso, iconSize: [52, 52], iconAnchor: [26, 46] }) }).addTo(MAPA);
       acotar = L.latLngBounds([a, a]);
     }
-    MAPA.fitBounds(acotar, { padding: [40, 40], maxZoom: 14 });
+    MAPA.fitBounds(acotar, { paddingTopLeft: [40, 105], paddingBottomRight: [40, 30], maxZoom: 14 }); // arriba, sitio para el botón
     setTimeout(() => MAPA && MAPA.invalidateSize(), 80);
   }
+  let REPINTA = false; // llegan avisos nuevos con el mapa en grande: se pintan al cerrarlo, sin quitarte el mapa
+  addEventListener("keydown", (e) => { if (e.key === "Escape") $("rs-mapa")?._cierraGrande?.(); });
+  addEventListener("hashchange", () => $("rs-mapa")?._cierraGrande?.());
   function pintaAvisos() {
     const c = $("rs-avisos-res"); if (!c) return;
+    if (c.querySelector("#rs-mapa.completa")) { REPINTA = true; return; }
     if (!leeRuta()) { c.innerHTML = ""; return; }
     if (AV === undefined) { c.innerHTML = `<p>${esc(T("Mirando los avisos…"))}</p>`; return; }
     if (AV === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar los avisos. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
@@ -296,6 +310,7 @@
       ${otros.length ? `<details class="rs-mas"${mas || otros.some((x) => x.id === AV_ABIERTO) ? " open" : ""}><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
       <p class="rs-pie">${esc(T("Datos oficiales: {fuentes}. Se renuevan cada 15 minutos.", { fuentes: window.FUENTES_AVISOS }))} ${esc(T("De otros países todavía no hay avisos de tráfico."))}
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
+    if (AV_ABIERTO) pintaMapaAviso(); // el mapa se vuelve a poner siempre que se repinta la lista (v500: antes se quedaba en blanco)
   }
 
   // ---------- Controles y fronteras (v499; Lorena: «quita cámaras y pon controles y fronteras») ----------
@@ -367,9 +382,10 @@
   const fechaDe = (t) => { const [a, m, d] = t.split("-"); return d + "/" + m + "/" + a; };
   function controlHTML([tipo, a, z]) {
     const hoy = aLocal(Date.now()).slice(0, 10), sal = ($("rs-salida").value || "").slice(0, 10), chapa = hoy >= a && hoy <= z ? "Ahora" : leeRuta() && sal >= a && sal <= z ? "El día de tu salida" : "";
-    return `<li class="rs-ctl${chapa ? " ya" : ""}"><b>${esc(T(NOM_CONTROL[tipo]))}</b><span>${esc(T("Del {a} al {b}", { a: fechaDe(a), b: fechaDe(z) }))}</span>${chapa ? `<i>${esc(T(chapa))}</i>` : ""}</li>`;
+    return `<li class="rs-ctl rs-sem${chapa ? " ya" : ""}"><b>${esc(T(NOM_CONTROL[tipo]))}</b><span>${esc(T("Del {a} al {b}", { a: fechaDe(a), b: fechaDe(z) }))}</span>${chapa ? `<i>${esc(T(chapa))}</i>` : ""}</li>`;
   }
-  const fronteraHTML = ([, pais, que, url]) => `<a class="btn sec rs-frontera" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(T(pais))}</b><small>${esc(T(que))}</small></a>`;
+  // v500 (Lorena): la bandera del país de fondo; el texto, en una placa para que se lea siempre
+  const fronteraHTML = ([cod, pais, que, url]) => `<a class="btn sec rs-frontera" href="${esc(url)}" target="_blank" rel="noopener"><i class="rs-fr-b b-${esc(cod.toLowerCase())}" aria-hidden="true"></i><span class="rs-fr-t"><b>${esc(T(pais))}</b><small>${esc(T(que))}</small></span></a>`;
   function radaresHTML(r) {
     const enEs = r.puntos.some((q) => paisAviso(q[0], q[1]) === "ES");
     if (!enEs) return `<p>${esc(T("Tu ruta no pasa por España. De otros países no se pueden enseñar radares."))}</p>`;
@@ -387,12 +403,12 @@
     const enRuta = paisesFrontera(u.r), mias = FRONTERAS.filter((f) => enRuta.has(f[0])), resto = FRONTERAS.filter((f) => !enRuta.has(f[0]));
     c.innerHTML = `<h3>${esc(T("Semanas de controles a camiones"))}</h3>
       ${cam.length ? `<ul class="rs-ctls">${cam.map(controlHTML).join("")}</ul>` : `<p>${esc(T("Todavía no hay fechas nuevas publicadas."))}</p>`}
-      ${otras.length ? `<details class="rs-mas" id="rs-ctl-otras"${abre("#rs-ctl-otras")}><summary>${esc(T("Otras semanas de controles ({n})", { n: otras.length }))}</summary><ul class="rs-ctls">${otras.map(controlHTML).join("")}</ul></details>` : ""}
+      ${otras.length ? `<details class="rs-mas rs-ctl-mas" id="rs-ctl-otras"${abre("#rs-ctl-otras")}><summary>${esc(T("Otras semanas de controles ({n})", { n: otras.length }))}</summary><ul class="rs-ctls">${otras.map(controlHTML).join("")}</ul></details>` : ""}
       <p class="rs-pie">${esc(T("Calendario de la policía de tráfico europea (ROADPOL). Miran las horas del tacógrafo, el peso, la carga y el estado del camión. Puede haber controles cualquier otro día."))}</p>
-      <h3>${esc(T("Fronteras y aduanas"))}</h3>
+      <section class="rs-zona-fr"><h3>${esc(T("Fronteras y aduanas"))}</h3>
       ${mias.length ? `<p>${esc(T("En tu ruta:"))}</p><div class="rs-fronteras">${mias.map(fronteraHTML).join("")}</div>` : `<p>${esc(T("En los países de tu ruta no hay una página oficial con la espera en la frontera."))}</p>`}
       <details class="rs-mas" id="rs-ctl-front"${abre("#rs-ctl-front")}><summary>${esc(T("Otras fronteras ({n})", { n: resto.length }))}</summary><div class="rs-fronteras">${resto.map(fronteraHTML).join("")}</div></details>
-      <p class="rs-pie">${esc(T("Los botones abren la página de cada país, fuera de la app y en su idioma."))}</p>
+      <p class="rs-pie">${esc(T("Los botones abren la página de cada país, fuera de la app y en su idioma."))}</p></section>
       <h3>${esc(T("Radares en España"))}</h3>${radaresHTML(u.r)}
       <p class="rs-pie">${esc(T("Los controles de policía en directo no salen: ninguna fuente oficial los publica, y en Francia, Alemania y Suiza está prohibido llevar avisos de radares."))}</p>`;
   }
@@ -479,7 +495,6 @@
       AV_ABIERTO = AV_ABIERTO === id ? "" : id; pinta();
       const nuevo = $("rs-avisos").querySelector(`[data-rs-av="${CSS.escape(id)}"]`);
       if (nuevo) { const d = nuevo.getBoundingClientRect().top - antes; if (d) window.scrollBy(0, d); }
-      pintaMapaAviso();
       // v401 (iPhone/Safari: seguía yendo arriba): se vuelve a dejar el aviso abierto, con su mapa debajo, a la vista, cuando el navegador ya ha colocado todo
       if (AV_ABIERTO) { const ve = () => { const li = $("rs-avisos").querySelector(".rs-aviso-b[aria-expanded='true']")?.closest("li"); if (li) { const r = li.getBoundingClientRect(), alto = innerHeight; if (r.top < 70 || r.top > alto * 0.5 || r.bottom > alto - 70) { window.scrollTo({ top: window.scrollY + r.top - 80, behavior: "auto" }); } } }; requestAnimationFrame(ve); setTimeout(ve, 150); setTimeout(ve, 600); }
     });

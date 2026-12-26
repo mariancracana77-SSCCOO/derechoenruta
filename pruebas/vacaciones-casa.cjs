@@ -45,7 +45,9 @@ const GUARDA = { "ccoo-bienvenida": "1", "ccoo-aviso-privacidad": "1", "ccoo-des
     await p.click('[data-gtab="km"]'); await mira("Mis incentivos, km", "#gan-km .gan-fecha");
     await p.click('[data-gtab="ajustes"]'); await mira("Mis incentivos, calendario del PDF", "#gan-descarga", ["#gan-descarga .gan-cal .vac-casa", 4]); await cap("7-incentivos-pdf", "#gan-descarga .gan-cal");
     await ir("registro"); await p.evaluate(() => document.getElementById("rg-dias").open = true); await mira("Registro, día", "#rg-dia"); await cap("8-registro", "#rg-que");
-    await ir("descansos"); ok(await vis("#desc-hoy .vac-casa") === (con ? 1 : 0) && await vis("#desc-resumen .vac-casa") === (con ? 1 : 0), t + ": Descansos, hoy"); await cap("9-descansos", "#desc-resumen");
+    await ir("descansos"); ok(await vis("#desc-hoy .vac-casa") === (con ? 1 : 0) && await vis("#desc-resumen .vac-casa") === (con ? 2 : 0), t + ": Descansos, hoy");
+    ok(await vis(".desc-vac-gr") === (con ? 1 : 0) && (!con || !/\d+ h \d|\d+:\d\d/.test(await p.locator("#desc-resumen").innerText())), t + ": Descansos, sin contadores (v500)");
+    await ir("registro"); ok(await vis("#rg-ahora.rg-vac-gr") === (con ? 1 : 0) && await vis("#rg-cifras .rg-cf-vac") === (con ? 1 : 0) && await vis("#rg-resumen") === (con ? 0 : 1) && (!con || !/0:00/.test(await p.locator("#rg-ahora").innerText())), t + ": Actividades, sin contadores (v500)"); await ir("descansos"); await cap("9-descansos", "#desc-resumen");
     await p.click('.desc-otros [data-tab="lista"]'); await mira("Descansos, por día", "#desc-dia", ["#desc-dia .dsd-d .vac-casa", 4]); await cap("10-descansos-dias", "#desc-dia");
     await p.click('[data-vista-desc="semana"]'); await mira("Descansos, semana en lista", ".dsd-lista", [".dsd-lista .vac-chapa", 4]); await cap("11-descansos-semana", ".dsd-lista");
     await ir("aparcar"); await p.click("#apc-ultima"); await p.locator(".apc-llegada").waitFor({ timeout: 15000 }); await mira("Aparcar, llegada y paradas", "#apc-ruta"); await cap("12-aparcar", ".apc-llegada");

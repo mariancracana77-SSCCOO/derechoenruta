@@ -437,14 +437,20 @@
   const jorIni = () => { try { const d = JSON.parse(localStorage.getItem("ccoo-descansos") || "null"), h = d && d.hoy; return h && Number.isFinite(h.ini) && Date.now() - h.ini <= 30 * H ? h.ini : null; } catch (_) { return null; } };
   const sinActividad = (u) => { const j = jorIni(); return j !== null && (!u || u.s < j - 60000) ? j : null; };
   // v475 (Lorena: «vincular las vacaciones»): hoy es día de vacaciones en Mi calendario y no estás trabajando (sin jornada ni actividad de trabajo abierta)
-  const vacR = (u) => { const v = window.Vacaciones && window.Vacaciones.en(Date.now()); return v && jorIni() === null && !(u && TRABAJO[u.k] && Date.now() - u.s < 16 * H) ? v : null; };
+  const ultAuto = () => { try { const g = JSON.parse(localStorage.getItem("ccoo-registro-auto") || "null"); return g && g.on === true && Array.isArray(g.log) ? g.log[g.log.length - 1] || null : null; } catch (_) { return null; } }; // v500: igual que Inicio, que también mira el automático: manda lo último apuntado de los dos
+  const vacR = (u) => { const v = window.Vacaciones && window.Vacaciones.en(Date.now()), a = ultAuto(), z = a && (!u || a.s > u.s) ? a : u; return v && jorIni() === null && !(z && TRABAJO[z.k] && Date.now() - z.s < 16 * H) ? v : null; };
+  const hastaVac = (v) => T("Hasta el {dia}", { dia: new Date(v.hasta).toLocaleDateString(typeof miIdioma === "function" && window.LOC_MANO ? window.LOC_MANO(miIdioma()) : "es-ES", { day: "numeric", month: "long" }) });
   function reloj() {
     const now = Date.now(), u = st.log[st.log.length - 1], jSin = sinActividad(u);
-    // 26/12/2026 (Lorena): de vacaciones el Registro no cambia nada; solo se añade esta línea fina arriba
-    const vac = vacR(u), lv = $("rg-vac"); lv.hidden = !vac;
-    if (vac) lv.innerHTML = ico("inicio") + `<span>${esc(T("De vacaciones hasta el {d}", { d: dia(vac.hasta) }))}</span>`;
+    // v500 (Lorena: «desactiva todos los contadores… que aparezca en todo VACACIONES»): ni reloj, ni tiempos, ni resumen; los botones siguen por si trabajas
+    const vac = vacR(u); $("rg-vac").hidden = true;
+    $("rg-resumen").hidden = !!vac; $("rg-avisa").hidden = !!vac;
     $("rg-botones").classList.toggle("ar-elige", jSin !== null); // también aquí (cada segundo): si la jornada se abre o se cierra con el Registro ya abierto, los botones se enteran
-    if (jSin !== null) {
+    if (vac) {
+      $("rg-que").innerHTML = ico("inicio");
+      $("rg-tiempo").textContent = T("Vacaciones");
+      $("rg-desde").textContent = hastaVac(vac);
+    } else if (jSin !== null) {
       $("rg-que").innerHTML = ico("reloj") + `<span>${esc(T("Elige qué haces"))}</span>`;
       $("rg-desde").textContent = T("La jornada ya está en marcha desde las {h}", { h: hora(jSin) });
       $("rg-tiempo").textContent = "0:00:00";
@@ -457,18 +463,18 @@
       $("rg-desde").textContent = T("Pulsa una actividad para empezar");
       $("rg-tiempo").textContent = "0:00:00";
     }
-    $("rg-antes").hidden = !(u && now - u.s < 10 * M); // recién pulsada: se puede poner la hora real (p. ej. a mitad de trayecto)
+    $("rg-antes").hidden = !!vac || !(u && now - u.s < 10 * M); // recién pulsada: se puede poner la hora real (p. ej. a mitad de trayecto)
     const parado = !!(u && u.k === "x");
     $("rg-antes").textContent = T(parado ? "Paré antes: poner la hora" : "¿Empezaste antes? Pon la hora real");
     $("rg-parar-sigue").hidden = !parado;
-    $("rg-parar-caja").hidden = !u || parado; // v275: «Parar» junto a la actividad en marcha
+    $("rg-parar-caja").hidden = !!vac || !u || parado; // v275: «Parar» junto a la actividad en marcha
     $("rg-parar-pide").hidden = !pidePara || !u || parado;
     $("rg-parar-deshacer").hidden = !(parado && st.deshacer && now - u.s < 10 * M); // recién parado: deshacer a la vista
-    $("rg-ahora").className = "rg-ahora" + (u ? " rg-" + K[u.k].t : "");
+    $("rg-ahora").className = "rg-ahora" + (vac ? " rg-vac-gr" : u ? " rg-" + K[u.k].t : "");
     const a = vac ? [] : avisos(st.log, now); // v475: de vacaciones no hay nada que avisar
     if (fallo) a.unshift({ n: "er", x: fallo });
     $("rg-avisos").innerHTML = a.map(x => `<p class="rg-al rg-${x.n}">${ico(x.n === "ok" ? "check" : "alerta")}<span>${esc(T(x.x))}</span></p>`).join("");
-    $("rg-cifras").innerHTML = cifras(calcula(st.log, now), now, st.log, !!$("rg-cifras").querySelector("details[open]"));
+    $("rg-cifras").innerHTML = vac ? `<p class="rg-cf-vac"><b>${esc(T("Vacaciones"))}</b><span>${esc(hastaVac(vac))}</span></p>` : cifras(calcula(st.log, now), now, st.log, !!$("rg-cifras").querySelector("details[open]"));
   }
   // v264 (petición n.º 96: «como suelen ser los tacógrafos»): los tiempos en tres grupos, como la pantalla del aparato.
   // Cada fila: lo que llevas, el máximo y lo que queda (en rojo si te pasas). Lo dudoso sale marcado.

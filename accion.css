@@ -3759,3 +3759,42 @@ body.ar #v-cerca > .intro-vista { margin: 0 0 16px; padding: 14px 16px; border: 
 #rs-controles .rs-fronteras { display: grid; gap: 8px; margin: 0 0 10px; }
 #rs-controles .rs-frontera { width: 100%; display: grid; justify-items: start; gap: 2px; text-align: left; white-space: normal; }
 body.ar #v-cerca .cer-ruta { min-height: 64px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #0a7a8a, #053b46); color: #fff; font-size: 1.15rem; font-weight: 800; text-align: center; box-shadow: 0 6px 18px rgba(5, 59, 70, .35); }
+
+/* v500 (Lorena): de vacaciones, «VACACIONES» en vez de los contadores (Inicio, Actividades y Descansos) */
+.desc-vac-gr, .dr-res:has(.vac-casa) b, .rg-vac-gr .rg-tiempo, .rg-cf-vac b, .ar-pant-vac .ar-reg-tx b, body.ar .ar-md-vac { text-transform: uppercase; overflow-wrap: anywhere; }
+#v-registro .rg-ahora.rg-vac-gr { --tono: var(--p-des-s); --letra: var(--p-des-t); }
+#v-registro .rg-ahora.rg-vac-gr :is(.rg-que, .rg-tiempo, .rg-desde) { color: var(--letra); }
+#v-registro .rg-ahora.rg-vac-gr .rg-tiempo { font-size: clamp(1.7rem, 9.5vw, 3.2rem); }
+#v-registro .rg-cf-vac { display: grid; justify-items: center; gap: 2px; margin: 0; padding: 10px 0; text-align: center; }
+#v-registro .rg-cf-vac b { font: 800 1.6rem/1.15 var(--fa); color: var(--p-des-t); }
+#v-descansos .desc-estado .desc-vaca .desc-vac-gr { font-size: clamp(1.5rem, 9vw, 3rem); }
+body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--fc, var(--fa)); color: #fff; }
+.dr-res:has(.vac-casa) b { font-size: min(1.2rem, 4.9vw); }
+.cb-cab.cb-vac:is([data-modo="casa"], [data-modo="duerme"]) .cb-relojes { filter: none; }
+/* v500 (Lorena): el mapa del tramo, a pantalla completa (como el de Aparcar) */
+#rs-enruta .rs-mapa.completa { position: fixed; inset: 0; z-index: 2000; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+.rs-mapa.completa .leaflet-top { top: env(safe-area-inset-top, 0px); }
+.rs-mapa.completa .apc-grande-btn { background: #0e5fae; color: #fff; border-color: #fff; font-size: 1.1rem; min-height: 52px; padding: 8px 18px; }
+/* v500 (Lorena): las semanas de controles, en tarjetas grises */
+#rs-controles .rs-ctl.rs-sem { background: #dfe3e8; }
+:root[data-theme="dark"] #rs-controles .rs-ctl.rs-sem { background: #38404b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rs-controles .rs-ctl.rs-sem { background: #38404b; } }
+/* v500 (Lorena): «Otras semanas de controles» más visible, «Fronteras y aduanas» como zona aparte y cada país con su bandera de fondo */
+#rs-controles .rs-ctl-mas > summary { padding: 14px 16px; border: 2px solid #1d5fb4; border-radius: 14px; background: #1d5fb4; color: #fff; font-size: 1.12rem; font-weight: 800; }
+#rs-controles .rs-ctl-mas[open] > summary { margin-bottom: 10px; }
+#rs-controles .rs-zona-fr { --fr: #a34400; margin: 26px 0 22px; padding: 16px 12px 10px; border: 2px solid var(--fr); border-top-width: 8px; border-radius: 16px; background: color-mix(in srgb, #ff7a1a 9%, transparent); }
+#rs-controles .rs-zona-fr > h3 { margin: 0 0 8px; color: var(--fr); font-size: 1.35rem; }
+:root[data-theme="dark"] #rs-controles .rs-zona-fr { --fr: #ffb066; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rs-controles .rs-zona-fr { --fr: #ffb066; } }
+#rs-controles .rs-frontera { position: relative; overflow: hidden; min-height: 92px; padding: 12px; align-content: center; border: 2px solid rgba(0, 0, 0, .3); }
+.rs-fr-b { position: absolute; inset: 0; }
+.rs-fr-t { position: relative; justify-self: start; box-sizing: border-box; display: grid; gap: 2px; width: 14.5em; max-width: 58cqw; padding: 8px 12px; border-radius: 10px; background: #fff; color: #10203a; overflow-wrap: anywhere; }
+.rs-fr-t small { color: #33435c; }
+.rs-fr-b.b-rs { background: linear-gradient(#c6363c 0 33.33%, #0c4076 33.33% 66.66%, #fff 66.66%); }
+.rs-fr-b.b-ua { background: linear-gradient(#0057b7 50%, #ffd700 50%); }
+.rs-fr-b.b-hr { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.2 -.2 5.4 5.4'%3E%3Cpath fill='%23fff' stroke='%23e0001b' stroke-width='.2' d='M0 0h5v5H0z'/%3E%3Cpath fill='%23e0001b' d='M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1z'/%3E%3C/svg%3E") right 46px center / auto 52% no-repeat, linear-gradient(#e0001b 0 33.33%, #fff 33.33% 66.66%, #171796 66.66%); }
+.rs-fr-b.b-ch, .rs-fr-b.b-gb { background-size: 132px 100%; background-position: right center; background-color: #da291c; }
+.rs-fr-b.b-gb { background-color: #012169; }
+#rs-controles .rs-fronteras { container-type: inline-size; }
+#rs-controles .rs-frontera { justify-content: start; }
+@container (max-width: 15em) { #rs-controles .rs-frontera { padding-top: 84px; } #rs-controles .rs-fr-t { width: 100%; max-width: none; } .rs-fr-b.b-ch, .rs-fr-b.b-gb, .rs-fr-b { height: 78px; } }

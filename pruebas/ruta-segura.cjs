@@ -97,6 +97,15 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.locator("#rs-mapa .leaflet-tooltip").count() === 0 && await p.locator("#rs-mapa .rs-pin-signo").count() === 1, tema + ": sin «Desde aquí» ni «Hasta aquí»: solo la señal y el tramo en rojo");
     ok(/Cerca de|Zona de|del km 40 al km|Aviso en el km|Tramo afectado/.test(await p.locator("#rs-mapa-pie").innerText()), tema + ": dice de qué km a qué km (" + (await p.locator("#rs-mapa-pie").innerText()) + ")");
     await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
+    // v500 (Lorena): el mapa del tramo, a pantalla completa; «Cerrar mapa» y Esc vuelven a la lista
+    const g = () => p.evaluate(() => { const m = document.querySelector("#rs-mapa"), r = m.getBoundingClientRect(), c = document.elementFromPoint(innerWidth / 2, innerHeight - 8); return { lleno: m.classList.contains("completa") && r.width === innerWidth && r.height === innerHeight && r.top === 0 && m.contains(c), html: document.documentElement.classList.contains("mapa-completo"), b: m.querySelector(".apc-grande-btn").innerText }; });
+    await p.click("#rs-mapa .apc-grande-btn"); await p.waitForTimeout(400); const g1 = await g();
+    ok(g1.lleno && g1.html && /Cerrar mapa/.test(g1.b), tema + ": el mapa del tramo se pone a pantalla completa " + JSON.stringify(g1)); await p.screenshot({ path: OUT + "/rutasegura-completa-" + tema + ".png" });
+    await p.click("#rs-mapa .apc-grande-btn"); await p.waitForTimeout(300); const g2 = await g();
+    await p.click("#rs-mapa .apc-grande-btn"); await p.waitForTimeout(200); await p.keyboard.press("Escape"); await p.waitForTimeout(300); const g3 = await g();
+    ok(!g2.lleno && !g2.html && /Pantalla completa/.test(g2.b) && !g3.lleno && !g3.html, tema + ": «Cerrar mapa» y Esc lo cierran y sigue el aviso abierto");
+    await p.click("#rs-mapa .apc-grande-btn"); await p.waitForTimeout(200); await p.evaluate(() => dispatchEvent(new Event("mi-idioma"))); await p.waitForTimeout(400); const g4 = await g(); await p.keyboard.press("Escape"); await p.waitForTimeout(600);
+    ok(g4.lleno && await p.locator("#rs-mapa.leaflet-container path.rs-tramo").count() === 1 && !(await g()).html, tema + ": si se repinta con el mapa en grande, sigue en grande y al cerrarlo el mapa no queda en blanco");
     // v498 (Lorena): dentro de «Carriles cortados, obras y retenciones», abrir y cerrar un tramo no cierra la lista ni mueve la tarjeta
     await p.click(".rs-mas > summary"); await p.waitForTimeout(200);
     const dentroMas = async () => { const h = await p.evaluate(() => { const b = document.querySelector(".rs-mas [data-rs-av]"); return { a: b.closest("details").open, x: b.getAttribute("aria-expanded"), t: b.getBoundingClientRect().top, v: b.checkVisibility() }; }); return h; };

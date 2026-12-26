@@ -85,6 +85,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 500
+- (Lorena: «cuando el calendario marca vacaciones desactiva todos los contadores… que aparezca en todo VACACIONES») Hoy es día de vacaciones en «Mi calendario» y no hay jornada abierta: en Inicio (tarjeta del Registro, Mi día y su barra), Actividades y Descansos sale «VACACIONES · Hasta el…» en vez de los contadores. Las compensaciones siguen en su pestaña, porque su plazo no se para. Al empezar una jornada vuelven los contadores. No cambia nada guardado.
+- (Lorena) Avisos de la ruta: el mapa del tramo tiene «Pantalla completa» / «Cerrar mapa».
+- (Lorena) «Controles y fronteras»: tarjetas de semanas en gris, «Otras semanas de controles» más visible, «Fronteras y aduanas» en su zona y color, y la bandera de cada país de fondo.
+
 ## Versión 499
 - (Lorena: «quita cámaras y pon controles y fronteras») La pestaña «Cámaras» de «Aparcamientos en mi ruta» pasa a ser **«Controles y fronteras»**: semanas europeas de controles a camiones (calendario de ROADPOL, en `CONTROLES` de `rutasegura.js`), páginas oficiales de esperas en fronteras y radares publicados por la DGT y el Servei Català de Trànsit que caen en la ruta (solo España; función `radares`, tabla `radares`, cada lunes). Los controles en directo no se enseñan: no los publica nadie oficial y en varios países está prohibido.
 - (Lorena) Al ver un tramo de un aviso, el mapa ya no lleva «Desde aquí» ni «Hasta aquí»: la señal y el tramo en rojo.

@@ -56,7 +56,7 @@
     if (!cab || !caja.contains(cab)) monta(caja);
     const cambia = ultimo && ultimo !== d.modo && !d.arranca;
     const pone = () => { cab.dataset.modo = d.modo; };
-    cab.dataset.luz = d.luz;
+    cab.dataset.luz = d.luz; cab.classList.toggle("cb-vac", !!d.vac); // v500: de vacaciones, los relojes se leen
     if (cambia && !calma()) { cab.classList.remove("cb-barre"); void cab.offsetWidth; cab.classList.add("cb-barre"); tm.push(setTimeout(pone, 330)); tm.push(setTimeout(() => cab.classList.remove("cb-barre"), 900)); } else pone();
     ultimo = d.modo;
     const rel = { cond: cab.querySelector(".cb-r-cond"), des: cab.querySelector(".cb-r-des"), gan: cab.querySelector(".cb-r-gan") };

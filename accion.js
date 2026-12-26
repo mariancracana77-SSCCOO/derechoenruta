@@ -452,19 +452,28 @@
         cinta += `<i class="ar-ct-${esc(g.t)}${viva ? " ar-ct-ahora" : ""}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
       });
       const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
-      const x = descanso();
+      const x = descanso(), vac = vacHoyA(x);
       // el tramo desde que empezó la jornada hasta ahora se va rellenando solo (tenue, por detrás de las actividades)
       let prog = ""; if (x && x.ini < ahora) { const pi = Math.max(0, (x.ini - dia0) / DIAMS * 100), pf = Math.min(100, (ahora - dia0) / DIAMS * 100); if (pf > pi) prog = `<em class="ar-md-prog" style="left:${pi.toFixed(2)}%;width:${(pf - pi).toFixed(2)}%"></em>`; }
       // la fase en la que estás ahora (solo se muestra; nada se escribe)
       const ult = visto[visto.length - 1], viva = ult && R.tipo(ult.k) && ahora - ult.s < 16 * H && ult.k !== "x" && !(x && ult.s < x.ini - 60000);
       const fase = viva ? `<span class="ar-md-fase ar-md-f-${esc(R.tipo(ult.k))}"><i></i>${esc(tr(R.nombre(ult.k)))} · ${esc(tr("Desde las {hora}", { hora: hhmm(ult.s) }))}</span>` : `<span class="ar-md-fase">${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span>`;
-      const h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span><b class="ar-md-hora">${esc(hhmm(ahora))}</b></span><span class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${prog}${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></span><span class="ar-md-pie">${fase}<span class="ar-md-ver">${esc(tr("Ver el Registro"))}</span></span>`;
+      let h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span><b class="ar-md-hora">${esc(hhmm(ahora))}</b></span><span class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${prog}${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></span><span class="ar-md-pie">${fase}<span class="ar-md-ver">${esc(tr("Ver el Registro"))}</span></span>`;
+      if (vac) h = `<span class="ar-md-sup"><span>${esc(tr("Tu día"))}</span></span><b class="ar-md-vac">${esc(tr("Vacaciones"))}</b><span class="ar-md-pie"><span class="ar-md-fase">${esc(hastaVac(vac))}</span><span class="ar-md-ver">${esc(tr("Ver el Registro"))}</span></span>`; // v500: de vacaciones, sin reloj ni barra
       if (!el) { el = document.createElement("a"); el.id = "ar-md-barra"; el.className = "ar-md-barra"; el.href = "#registro"; const cab = $("cb-cab"); if (cab && cab.parentElement === m) cab.insertAdjacentElement("afterend", el); else m.prepend(el); }
       { const cab = $("cb-cab"); if (cab && el.previousElementSibling === cab) cab.classList.add("cb-unida"); } // cabina y barra, una sola pieza: sin esquinas redondas entre las dos
       if (el.innerHTML !== h) el.innerHTML = h;
     } catch (_) {}
   }
   setInterval(() => { try { if (document.visibilityState === "visible") pintaBarraMiDia(); } catch (_) {} }, 30000);
+  // v500 (Lorena: «cuando el calendario marca vacaciones, desactiva todos los contadores… que aparezca en todo VACACIONES»): vacaciones de hoy en
+  // Mi calendario, sin jornada abierta ni trabajo en marcha (si empiezas a trabajar, manda la jornada y vuelven los contadores)
+  function vacHoyA(x) {
+    const ahora = Date.now(), v = !x && window.Vacaciones ? window.Vacaciones.en(ahora) : null; if (!v) return null;
+    const l = logVisto(window.RegistroInicio), u = l[l.length - 1];
+    return u && u.k !== "r" && u.k !== "x" && ahora - u.s < 16 * H ? null : v;
+  }
+  const hastaVac = (v) => tr("Hasta el {dia}", { dia: new Date(v.hasta).toLocaleDateString(typeof miIdioma === "function" && window.LOC_MANO ? window.LOC_MANO(miIdioma()) : "es-ES", { day: "numeric", month: "long" }) });
   function pintaMiDia() {
     const c = $("ar-midia-in"); if (!c || !window.Cabina) return;
     const loc = (typeof miIdioma === "function" && window.LOC_MANO) ? window.LOC_MANO(miIdioma()) : "es-ES";
@@ -501,6 +510,7 @@
     if (cal && (cal.festivo || cal.vac || cal.libre)) {
       b2 = a + (b2 ? " · " + b2 : ""); a = cal.festivo ? tr("Hoy es festivo: {fiesta}", { fiesta: tr(cal.festivo) }) : cal.vac ? tr("Hoy estás de vacaciones") : tr("Hoy es tu día libre"); href = "#micalendario";
     }
+    const vac = vacHoyA(x); if (vac && cal && cal.vac) b2 = hastaVac(vac); // v500
     const tot = x ? Math.round((x.lim - x.ini) / H) : 13, topeG = Math.max(100, Math.ceil(ganHoy * 1.25 / 50) * 50);
     let olv = null;
     // v316: si lo último lleva demasiado sin cambiar (mismo criterio que el Registro), la pantallita pregunta y lleva allí
@@ -516,9 +526,9 @@
     const arranca = !cabPintada || document.body.classList.contains("ar-entra");
     cabPintada = true;
     window.Cabina.pinta(c, {
-      modo, luz, tq, tqNom, arranca, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href, h: lleva, casa: cal && cal.vac ? (cal.festivo ? "chapa" : "casa") : "" },
-      cond: { f: cond / (9 * H), v: cond > 0 ? largo(cond) : "0 min", t: tr("Conducido"), s: cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"), tope: "9 h", href: "#registro" },
-      des: { f: x ? (Date.now() - x.ini) / (x.lim - x.ini) : 0, v: x ? hhmm(x.lim) : "--:--", t: tr("Descansa a las"), s: x ? (x.queda < 0 ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr("Sin jornada"), tope: tot + " h", href: "#descansos", est: x && x.queda < 0 ? "mal" : x && x.queda < H ? "pronto" : "" },
+      modo, luz, tq, tqNom, arranca, vac: !!vac, lcd: olv ? { a: olv.a, b: olv.b, barra: null, href: "#registro" } : { a, b: b2, barra, href, h: lleva, casa: cal && cal.vac ? (cal.festivo ? "chapa" : "casa") : "" },
+      cond: vac ? { f: 0, v: "—", t: tr("Conducido"), s: tr("Vacaciones"), tope: "9 h", href: "#registro" } : { f: cond / (9 * H), v: cond > 0 ? largo(cond) : "0 min", t: tr("Conducido"), s: cond > 0 ? tr("en esta jornada") : tr("Sin apuntar"), tope: "9 h", href: "#registro" },
+      des: { f: x ? (Date.now() - x.ini) / (x.lim - x.ini) : 0, v: x ? hhmm(x.lim) : vac ? "—" : "--:--", t: tr("Descansa a las"), s: x ? (x.queda < 0 ? tr("Para ya") : tr("Te quedan {tiempo}", { tiempo: largo(x.queda) })) : tr(vac ? "Vacaciones" : "Sin jornada"), tope: tot + " h", href: "#descansos", est: x && x.queda < 0 ? "mal" : x && x.queda < H ? "pronto" : "" },
       gan: { f: ganHoy / topeG, v: eu(ganHoy), t: tr("Ganado hoy"), s: g && g.total > 0 ? tr("esta semana {total}", { total: g.eur }) : tr("Apunta tu día"), tope: topeG + " €", href: "#ganancias", cuenta: [ganHoy, eu] },
     });
   }
@@ -550,8 +560,7 @@
     const tono = !u || !reciente ? "n" : parado ? "x" : R.tipo(u.k);
     const elige = !!x && (!u || !reciente), nombre = elige ? tr("Elige qué haces") : !u || !reciente ? tr("Sin actividad") : parado ? tr("Parado (sin apuntar)") : u.k === "r" && ahora - u.s >= 24 * H ? tr("Descanso semanal") : tr(R.nombre(u.k)); // v395 (Lorena: pasadas 24 h es «librar», descanso semanal)
     const sub = elige ? tr("La jornada ya está en marcha: toca una actividad") : !u || !reciente ? tr("Pulsa una actividad para empezar") : tr("Desde las {hora}", { hora: hhmm(u.s) + (new Date(u.s).toDateString() === new Date(ahora).toDateString() ? "" : " (" + dos(new Date(u.s).getDate()) + "/" + dos(new Date(u.s).getMonth() + 1) + ")") }), sub2 = u && reciente && x && !parado ? tr("Descansa a las {hora}", { hora: hhmm(x.lim) }) : "";
-    // v475 y 26/12/2026 (Lorena): día de vacaciones sin jornada ni trabajo en marcha: solo una línea fina arriba; la tarjeta no cambia
-    const vac = !x && !(reciente && u.k !== "r" && !parado) && window.Vacaciones ? window.Vacaciones.en(ahora) : null;
+    const vac = vacHoyA(x); // v475 y v500: de vacaciones, la pantallita dice «Vacaciones» y no cuenta nada
     // v333 (Lorena: «como el tacógrafo»): una pantallita con lo que haces ahora y, debajo, la cinta del día en colores (como la hoja del
     // tacógrafo). La cinta solo dibuja lo que ya hay apuntado en el Registro (mismos tramos y colores que el Registro); nada se calcula de nuevo.
     const RC = window.RegistroCuentas, dia0 = new Date(ahora).setHours(0, 0, 0, 0), DIAMS = 24 * H;
@@ -564,7 +573,7 @@
       });
     } catch (_) { cinta = ""; }
     const marcas = [0, 6, 12, 18, 24].map(n => `<b style="left:${n / 24 * 100}%">${n}</b>`).join("");
-    let h = (vac ? `<p class="rg-al rg-vac">${svgReg("inicio")}<span>${esc(tr("De vacaciones hasta el {d}", { d: new Date(vac.hasta).getDate() + "/" + (new Date(vac.hasta).getMonth() + 1) }))}</span></p>` : "") + `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(!u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(nombre)}</b><span${u && reciente ? ' class="ar-reg-desde"' : ""}>${esc(sub)}</span>${sub2 ? `<span class="ar-reg-limite">${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente ? u.s : ""}">${u && reciente ? esc(crono(ahora - u.s)) : ""}</b></div>`
+    let h = vac ? `<div class="ar-reg-pant ar-rt-n ar-pant-vac" id="ar-reg-ahora"><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg("inicio")}</span><span class="ar-reg-tx"><b>${esc(tr("Vacaciones"))}</b><span>${esc(hastaVac(vac))}</span></span></div></div>` : `<div class="ar-reg-pant ar-rt-${tono}" id="ar-reg-ahora"><div class="ar-pant-sup"><span><i class="ar-pant-led${x ? " on" : ""}"></i>${esc(x ? tr("Jornada en marcha") : tr("Sin jornada"))}</span><span class="ar-pant-hora">${esc(hhmm(ahora))}</span></div><div class="ar-pant-fila"><span class="ar-reg-ic">${svgReg(!u || !reciente ? "reloj" : parado ? "parar" : R.icono(u.k))}</span><span class="ar-reg-tx"><b>${esc(nombre)}</b><span${u && reciente ? ' class="ar-reg-desde"' : ""}>${esc(sub)}</span>${sub2 ? `<span class="ar-reg-limite">${esc(sub2)}</span>` : ""}</span><b class="ar-reg-tm" id="ar-reg-tm" data-s="${u && reciente ? u.s : ""}">${u && reciente ? esc(crono(ahora - u.s)) : ""}</b></div>`
       + `<div class="ar-cinta" role="img" aria-label="${esc(tr("Tu día en colores"))}"><span class="ar-cinta-pista">${cinta}<u style="left:${Math.min(100, (ahora - dia0) / DIAMS * 100).toFixed(2)}%"></u></span><span class="ar-cinta-h" aria-hidden="true">${marcas}</span></div></div>`;
     if (pideIn && pideIn.que === "ini") {
       // v343 (el padre: «pulso Inicio de jornada y lo primero es elegir la actividad»): no empieza nada solo; la primera actividad abre la jornada como siempre

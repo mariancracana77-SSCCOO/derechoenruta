@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 500,
+   "fecha": "2026-12-26",
+   "titulo": "Vacaciones: contadores apagados",
+   "cambios": [
+    {
+     "que": "Mientras «Mi calendario» marca vacaciones, los contadores de Inicio, Actividades y Descansos se apagan y sale «VACACIONES» con el último día. Si empiezas una jornada, vuelven solos",
+     "ver": "descansos"
+    },
+    {
+     "que": "En los avisos de tu ruta, el mapa del tramo se puede poner a pantalla completa",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En «Controles y fronteras», las semanas de controles van en tarjetas grises, «Otras semanas de controles» se ve más y cada país lleva su bandera de fondo, en su propio apartado",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": 499,
    "fecha": "2026-12-26",
    "titulo": "Controles y fronteras en tu ruta",
