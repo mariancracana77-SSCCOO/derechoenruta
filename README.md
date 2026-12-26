@@ -85,6 +85,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 499
+- (Lorena: «quita cámaras y pon controles y fronteras») La pestaña «Cámaras» de «Aparcamientos en mi ruta» pasa a ser **«Controles y fronteras»**: semanas europeas de controles a camiones (calendario de ROADPOL, en `CONTROLES` de `rutasegura.js`), páginas oficiales de esperas en fronteras y radares publicados por la DGT y el Servei Català de Trànsit que caen en la ruta (solo España; función `radares`, tabla `radares`, cada lunes). Los controles en directo no se enseñan: no los publica nadie oficial y en varios países está prohibido.
+- (Lorena) Al ver un tramo de un aviso, el mapa ya no lleva «Desde aquí» ni «Hasta aquí»: la señal y el tramo en rojo.
+- (Lorena) «Aparcar»: el botón «Aparcamientos en mi ruta», con el color de su tarjeta de Inicio.
+
 ## Versión 498
 - (Lorena: «posibilidad de ver incidencias y accidentes en autopistas en máximo de países que puedas») **Avisos de más países**: País Vasco, Luxemburgo, Bélgica (Flandes y las autopistas de Bruselas), Países Bajos y la A22 de Italia (Brennero–Módena) y las carreteras estatales de la provincia de Bolzano, con datos oficiales abiertos cada 15 min. Función nueva `cortes-eu` (escribe en `cortes`; copia en `herramientas/funciones/`).
 - La app sabe por qué países pasa la ruta con fronteras de verdad (antes, con cuadrados): dice de cuáles faltan avisos, también Valonia y el resto de Italia. Si no se pueden leer los avisos, la ruta nunca sale en verde.

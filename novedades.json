@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 499,
+   "fecha": "2026-12-26",
+   "titulo": "Controles y fronteras en tu ruta",
+   "cambios": [
+    {
+     "que": "En lugar de «Cámaras» ahora está «Controles y fronteras»: las semanas de controles a camiones de la policía europea, los radares publicados de España que caen en tu ruta y botones a las páginas oficiales con la espera en las fronteras",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En los avisos, al ver un tramo en el mapa ya no sale escrito «Desde aquí» ni «Hasta aquí»: solo la señal y el tramo en rojo",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En «Aparcar», el botón de abajo «Aparcamientos en mi ruta» lleva el mismo color que su tarjeta de Inicio",
+     "ver": "cerca"
+    }
+   ]
+  },
+  {
    "v": 498,
    "fecha": "2026-12-26",
    "titulo": "Accidentes y cortes de más países",

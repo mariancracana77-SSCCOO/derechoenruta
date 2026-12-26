@@ -308,7 +308,7 @@
     const tit = `<b class="ar-rsc-t">${esc(tr("Aparcamientos en mi ruta"))}</b>`;
     if (fuera) { c.innerHTML = `${tit}<span class="ar-gsub">${esc(tr("Sin conexión: se verá cuando vuelvas a tener cobertura."))}${r ? " " + esc(tr("Guardada:")) + " " + ruta : ""}</span>`; return; }
     const vieja = r && Number.isFinite(u.t) && new Date(u.t).toDateString() !== new Date().toDateString() ? " (" + new Date(u.t).getDate() + "/" + (new Date(u.t).getMonth() + 1) + ")" : "";
-    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Aparcamientos, tiempo, avisos y cámaras de tu ruta."))}</span>`;
+    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Aparcamientos, tiempo, avisos y controles de tu ruta."))}</span>`;
   }
   // Mis incentivos es lo más usado: cifra grande de la semana, las barras de cada día y lo que la compone. Sin nada apuntado, un paso a paso.
   // el camión de la pestaña de Zona Conductores (el de Calsina Carré: remolque azul, cabina crema), para la carretera de los km de hoy

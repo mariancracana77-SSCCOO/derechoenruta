@@ -7,10 +7,11 @@ MOCK = MOCK.replace("cortes: [", `cortes: [
       { id: "t:1", pais: "ES", fuente: "dgt", tipo: "accidente", via: "AP-7", lat: 42.34, lon: 2.86, lat2: 42.38, lon2: 2.8644, rumbo: null, texto: "km 40 · Figueres", inicio: null, fin: null, actualizado: new Date(Date.now() - 600000).toISOString() },
       { id: "t:2", pais: "ES", fuente: "dgt", tipo: "obras", via: "AP-7", lat: 43.0, lon: 3.2333, lat2: null, lon2: null, rumbo: null, texto: "carril derecho", inicio: null, fin: null, actualizado: new Date(Date.now() - 600000).toISOString() },
       { id: "t:3", pais: "ES", fuente: "dgt", tipo: "cortada", via: "GI-555", lat: 42.30, lon: 2.95, lat2: null, lon2: null, rumbo: null, texto: "otra carretera: no debe salir", inicio: null, fin: null, actualizado: new Date().toISOString() },`);
-MOCK = MOCK.replace("avisos_aparcamiento:", `camaras: [
-      { id: "dgt:11", via: "AP-7", km: 40.2, lat: 42.34, lon: 2.86, url: "https://etraffic.dgt.es/camarasEtraffic/11.jpg", actualizado: new Date().toISOString() },
-      { id: "dgt:12", via: "N-II", km: 12, lat: 42.34, lon: 2.99, url: "https://etraffic.dgt.es/camarasEtraffic/12.jpg", actualizado: new Date().toISOString() },
-      { id: "dgt:13", via: "AP-7", km: 90, lat: 43.0, lon: 3.2333, url: "https://otro-sitio.example/13.jpg", actualizado: new Date().toISOString() }],
+MOCK = MOCK.replace("avisos_aparcamiento:", `radares: [
+      { id: "dgt:11", tipo: "fijo", via: "AP-7", km: 40.2, km2: null, velocidad: 100, lat: 42.34, lon: 2.86, lat2: null, lon2: null },
+      { id: "dgt:12", tipo: "fijo", via: "N-II", km: 12, km2: null, velocidad: null, lat: 42.34, lon: 2.99, lat2: null, lon2: null },
+      { id: "dgt:13", tipo: "tramo", via: "AP-7", km: 41, km2: 47.5, velocidad: null, lat: 42.38, lon: 2.8644, lat2: 42.42, lon2: 2.869 },
+      { id: "dgt:14", tipo: "tramo", via: "GI-500", km: 1, km2: 9, velocidad: null, lat: 42.34, lon: 2.8604, lat2: 42.34, lon2: 3.05 }],
     avisos_aparcamiento:`);
 let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m); if (!c) mal++; };
 const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [44.5, 4.7, 300, 240], [45.76, 4.83, 420, 330]];
@@ -28,7 +29,6 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
       const n = new URL(ultima).searchParams.get("latitude").split(",").length;
       r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(n === 1 ? { hourly: h(0, v[0]) } : v.slice(0, n).map((x) => ({ hourly: h(0, x) }))) });
     });
-    await ctx.route("https://etraffic.dgt.es/**", r => r.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAgqcOLwAAAABJRU5ErkJggg==", "base64") }));
     await ctx.addInitScript(() => { try { localStorage.setItem("ccoo-push", "https://push.example/ep-prueba"); } catch (_) {} });
     await ctx.addInitScript((r) => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
       localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: "Girona", lat: 41.98, lon: 2.82 }, hasta: { nombre: "Lyon", lat: 45.76, lon: 4.83 }, km: 420, min: 330, tramos: [{ via: "AP-7", km: 420, min: 330 }], peajes: [], puntos: r } })); }, pts);
@@ -94,7 +94,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(mp.t >= 0 && mp.t < mp.h - 150, tema + ": al abrir el aviso el mapa queda a la vista, sin buscarlo (mapa " + mp.t + "–" + mp.b + " de " + mp.h + ")");
     ok(await p.locator(".rs-mapa.leaflet-container").count() === 1, tema + ": al tocar un aviso sale el mapa");
     ok(await p.locator("path.rs-tramo").count() === 1, tema + ": el tramo afectado va marcado en rojo sobre la ruta");
-    ok(/Desde aquí/.test(await p.locator("#rs-mapa").innerText().catch(() => "")) || await p.locator(".leaflet-tooltip").count() >= 2, tema + ": se ven «Desde aquí» y «Hasta aquí»");
+    ok(await p.locator("#rs-mapa .leaflet-tooltip").count() === 0 && await p.locator("#rs-mapa .rs-pin-signo").count() === 1, tema + ": sin «Desde aquí» ni «Hasta aquí»: solo la señal y el tramo en rojo");
     ok(/Cerca de|Zona de|del km 40 al km|Aviso en el km|Tramo afectado/.test(await p.locator("#rs-mapa-pie").innerText()), tema + ": dice de qué km a qué km (" + (await p.locator("#rs-mapa-pie").innerText()) + ")");
     await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
     // v498 (Lorena): dentro de «Carriles cortados, obras y retenciones», abrir y cerrar un tramo no cierra la lista ni mueve la tarjeta
@@ -105,14 +105,22 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     await p.click(".rs-mas [data-rs-av]"); await p.waitForTimeout(900); const m2 = await dentroMas();
     ok(m2.a && m2.v && m2.x === "false" && Math.abs(m2.t - m1.t) < 5, tema + ": al ocultarlo, la lista sigue abierta y la tarjeta no se mueve (" + Math.round(m1.t) + " → " + Math.round(m2.t) + ")");
     await p.click(".rs-mas > summary"); await p.waitForTimeout(100);
-    await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(800);
-    const tc = await p.locator("#rs-camaras").innerText();
-    ok(/1 cámaras en tu ruta|1 cámara/.test(tc) && /AP-7/.test(tc) && !/N-II/.test(tc), tema + ": Cámaras enseña la de la ruta, no la de otra carretera ni la de otro servidor (" + tc.replace(/\n/g, " | ").slice(0, 120) + ")");
-    ok(await p.locator("#rs-camaras img").count() === 0, tema + ": la imagen no se pide hasta tocar");
-    await p.click("[data-rs-cam]"); await p.waitForTimeout(800);
-    ok(await p.locator("#rs-camaras img").count() === 1 && /Imagen pedida a las/.test(await p.locator("#rs-camaras").innerText()), tema + ": al tocar sale la imagen con la hora a la que se pidió");
-    ok(/Creative Commons/.test(await p.locator("#rs-camaras").innerText()), tema + ": cita la fuente de las cámaras");
-    await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-camaras-" + tema + ".png" });
+    // v499 (Lorena): «Controles y fronteras» en lugar de «Cámaras»
+    await p.click("[data-rs-tab=controles]"); await p.waitForTimeout(800);
+    const tc = await p.locator("#rs-controles").innerText();
+    ok(await p.locator("[data-rs-tab=camaras]").count() === 0 && !/cámara/i.test(await p.locator("#rs-enruta").innerText()), tema + ": ya no hay cámaras");
+    ok(/Radar fijo · AP-7/.test(tc) && /Tramo con vigilancia de velocidad · AP-7/.test(tc) && !/N-II|GI-500/.test(tc), tema + ": salen los radares de la carretera de la ruta, no los de otra ni los de una que la cruza (" + tc.replace(/\n/g, " | ").slice(0, 160) + ")");
+    ok(/ROADPOL/.test(tc) && /DGT \(CC BY\)/.test(tc) && /Los controles de policía en directo no salen/.test(tc), tema + ": dice de dónde es cada cosa y que los controles en directo no salen");
+    ok(await p.locator("#rs-controles .rs-frontera").evaluateAll((l) => l.length === 8 && l.every((a) => a.href.startsWith("https://") && a.target === "_blank" && a.rel === "noopener")), tema + ": ocho páginas oficiales de fronteras");
+    ok(await p.locator(".rs-frontera").evaluateAll((l) => l.every((a) => a.closest("#rs-ctl-front"))), tema + ": Girona–Lyon no pasa por ninguna de esas fronteras");
+    { const f = await p.evaluate(() => { const c = window.RutaSeguraCuentas, P = (...l) => [...c.paisesFrontera({ puntos: l })].sort().join(); return [P([45.76, 4.83], [46.95, 7.44]), P([51.95, 1.8], [51.27, 0.52]), P([47.5, 19.04], [45.65, 25.6]), P([45.81, 15.98], [44.8, 20.46]), P([52.23, 21.01], [49.84, 24.03]), P([46.14, 6.13], [48.86, 2.35], [45.46, 9.19], [48.2, 16.37])]; });
+      ok(JSON.stringify(f) === JSON.stringify(["CH", "GB", "HU,RO", "HR,RS", "PL,UA", ""]), tema + ": sabe por qué fronteras pasa la ruta (" + JSON.stringify(f) + ")"); }
+    { const f = await p.evaluate(() => { const c = window.RutaSeguraCuentas, l = [[42, 2.8], [42.1, 2.8], [42.2, 2.8]], v = new Set(["AP7"]), R = (tipo, via, lon, lon2, g) => c.radarEnRuta({ tipo, via, lat: 42.1, lon, lat2: lon2 == null ? null : 42.15, lon2 }, v, l, g);
+        return [R("fijo", "AP-7", 2.8012), R("fijo", "AP-7", 2.803), R("fijo", "C-1", 2.8012), R("tramo", "AP-7", 2.8, 2.9), R("tramo", "C-1", 2.8, 2.9), R("fijo", "AP-7", 2.806, null, true), R("fijo", "C-1", 2.8, null, true)]; });
+      ok(JSON.stringify(f) === JSON.stringify([true, false, false, true, false, true, false]), tema + ": qué radares cuentan como de la ruta (" + JSON.stringify(f) + ")"); }
+    await p.click("#rs-ctl-front > summary"); await p.waitForTimeout(100); await p.evaluate(() => dispatchEvent(new Event("mi-vacaciones"))); await p.waitForTimeout(200);
+    ok(await p.locator("#rs-ctl-front").evaluate((d) => d.open), tema + ": al repintar, lo desplegado sigue abierto");
+    await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-controles-" + tema + ".png" });
     // sin internet
     await ctx.route("https://api.open-meteo.com/**", r => r.abort());
     await p.click("[data-rs-tab=tiempo]"); await p.click("#rs-ver"); await p.waitForTimeout(1200);

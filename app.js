@@ -707,7 +707,7 @@ const TARJETAS_COND = [
   ["restricciones", "alerta", "Restricciones en mi ruta", "Pon de dónde sales y adónde llegas y te digo si en esa ruta hay prohibiciones de circular para camiones o cortes. Gratis."],
   ["muelles", "muelle", "Clientes", "Tu libreta de clientes difíciles: por dónde se entra, cómo se maniobra, dónde dormir y su horario."],
   ["hoy", "lugar", "Mis clientes de hoy", "La lista de clientes del día: escríbelos o léelos de la foto de la hoja, y ábrelos en el mapa."],
-  ["aparcar", "lugar", "Aparcamientos en mi ruta", "Ruta para tu camión con los aparcamientos, el tiempo, los avisos y las cámaras del camino."],
+  ["aparcar", "lugar", "Aparcamientos en mi ruta", "Ruta para tu camión con los aparcamientos, el tiempo, los avisos, los controles y las fronteras del camino."],
   // v251 (peticiones n.º 75 y 76 del padre): compañeros cerca (en Utilidades en ruta) y mercadillo de compañeros
   ["companeros", "grupo", "Compañeros cerca", "Enciende tu luz y mira qué compañeros del grupo están cerca, sin dar tu sitio exacto. Lo apagas cuando quieras."],
   // v307 (Lorena, 7/12/2026): normativa importante para conductores y foro entre compañeros
@@ -1674,7 +1674,7 @@ const PALABRAS_VISTA = { inicio: "inicio portada principal", avisos: "avisos com
   companeros: "companeros compañeros cerca cerca de mi luz mapa grupo amigos conductores donde estan",
   mercadillo: "mercadillo vender comprar regalar cambiar busco anuncios segunda mano whatsapp",
   cerca: "aparcar cerca de mi aparcamientos cercanos los mas cercanos parking parquing camion dormir ubicacion donde estoy",
-  aparcar: "aparcar aparcamiento aparcamientos parking parquing camion camiones area de servicio area de descanso dormir pernoctar plaza plazas cerca de mi donde aparco ruta segura tiempo meteorologia viento lluvia nieve hielo niebla semaforo prevision accidentes obras cortes camaras mapa sin internet",
+  aparcar: "aparcar aparcamiento aparcamientos parking parquing camion camiones area de servicio area de descanso dormir pernoctar plaza plazas cerca de mi donde aparco ruta segura tiempo meteorologia viento lluvia nieve hielo niebla semaforo prevision accidentes obras cortes controles policia radar radares frontera fronteras aduana aduanas mapa sin internet",
   ganancias: "incentivos ganancias dinero cobrar sueldo salario dietas dieta suplementos pluses kilometros km nocturnidad adr carga descarga festivo fin de semana calculadora euros", actas: "actas reuniones comite acuerdos",
   preguntas: "dudas preguntas frecuentes", info: "nosotros contacto buzon sugerencias dudas quienes somos" };
 const BUSQUEDAS_UTILES = ["Vacaciones", "Nómina", "Descansos", "Permisos", "Convenio", "Asamblea", "Dudas"];

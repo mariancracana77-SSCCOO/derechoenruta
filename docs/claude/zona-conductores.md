@@ -114,6 +114,12 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - Cobertura: si no hay ninguna fila `bison-peaje` de hace menos de 2 h, Francia sale con aviso y la ruta no se pinta verde.
 - Botón de arriba `rs-enruta` («Accidentes y cortes N»): abre la pestaña «Avisos». Dice «ninguno» solo si hay datos de toda la ruta. `window.leeCortes` lee la tabla de 1000 en 1000. `#cer-permiso`: solo con el error 1 (permiso denegado).
 
+## v499: controles y fronteras (Lorena, 26/12/2026)
+- Sustituye a «Cámaras» (pestaña `data-rs-tab="controles"`, `#rs-controles-res`, `pintaControles` en `rutasegura.js`). Tres partes: `CONTROLES` (fechas de ROADPOL: **cada diciembre hay que poner las del año siguiente**; las pasadas dejan de salir solas), `FRONTERAS` (enlaces oficiales; primero los de los países de la ruta, por `paisesFrontera`) y radares.
+- Radares: tabla `public.radares` (lectura pública) y función `radares` (`herramientas/funciones/radares.ts`, SQL en `herramientas/sql/radares-v499.sql`), tarea `radares` los lunes 3:23 UTC. Fuentes: DGT (`radares` y `tramos_invive` del Punto de Acceso Nacional, CC BY) y SCT (`radars.txt`, `radars-remolc.txt`). Solo España, a propósito: Francia, Alemania y Suiza prohíben los avisos de radares. `radarEnRuta`: a 120 m si es la misma carretera (40 m si no se sabe); los tramos, con un extremo a 150 m y la misma carretera.
+- La función, la tarea y la tabla `camaras` siguen en Supabase sin usarse (los móviles con una versión vieja aún las leen); se pueden quitar más adelante, y con ellas `etraffic.dgt.es` de la CSP.
+- El mapa de un aviso ya no lleva los rótulos «Desde aquí» / «Hasta aquí».
+
 ## v498: avisos de más países (Lorena, 26/12/2026)
 - Función `cortes-eu` (copia en `herramientas/funciones/cortes-eu.ts`; tarea `cortes-eu`, minutos 4, 19, 34 y 49; pide `x-cron-secret`; `{"prueba":true}` no guarda; `{"solo":"ndw"}`): `euskadi` (Open Data Euskadi), `cita` (Luxemburgo), `vlaanderen` (Flandes y autopistas de Bruselas), `ndw` (Países Bajos) y `a22` (Brennero–Módena) y `bolzano` (carreteras SS y prohibición de camiones de la A22; no cuenta para la cobertura). Cada fuente escribe y borra solo lo suyo en `public.cortes`; si una falla, las demás siguen. Deshacer: `cron.unschedule('cortes-eu')` y borrar las filas de esas seis fuentes.
 - Fila «latido» (`tipo = 'latido'`, en 0, 0) por fuente y lectura: dice que la fuente se leyó aunque no haya avisos. Las de Francia (`bison-peaje`) no la llevan. `AV.mal` en `rutasegura.js` = fuentes sin ninguna fila de hace menos de 2 h.

@@ -1,4 +1,4 @@
-// Tiempo, avisos y cámaras de la ruta. Petición del padre (12/12/2026, vía Lorena) como «Ruta segura»; desde la v496 (Lorena: «quitamos Ruta segura para tener
+// Tiempo, avisos y controles de la ruta. Petición del padre (12/12/2026, vía Lorena) como «Ruta segura»; desde la v496 (Lorena: «quitamos Ruta segura para tener
 // todo en Aparcamiento en mi ruta») ya no es una pantalla: es el bloque #rs-enruta del resultado de «Aparcamientos en mi ruta».
 // - La ruta es la que está en pantalla (window.RUTA_APC, la pone aparcar.js). Aquí solo se LEE; se borra con «Borrar ruta», en aparcar.js.
 // - Tiempo: Open-Meteo (gratis, sin clave, datos CC BY 4.0; la CSP ya lo permite por la cabina del tiempo). Se pide UNA vez por consulta y para 4 puntos de
@@ -6,7 +6,7 @@
 // - Hora de paso = hora de salida + minutos de conducción hasta ese punto (los de la ruta); NO cuenta las pausas ni los descansos: es una hora aproximada.
 // - Semáforo con reglas fijas y sencillas (abajo, UMBRALES): es orientativo y no sustituye a los avisos oficiales.
 // - Avisos de accidentes y obras: los MISMOS datos oficiales que ya usa «Aparcamientos en mi ruta» (tabla «cortes» del servidor: DGT, Servei Català de Trànsit y las autopistas de
-//   Alemania, renovados cada 15 min; Francia, Italia y otros países todavía no). Solo los que están EN la carretera de la ruta. Cámaras: «próximamente». Nunca datos de ejemplo.
+//   Alemania, renovados cada 15 min; Francia, Italia y otros países todavía no). Solo los que están EN la carretera de la ruta. Controles y fronteras (v499, en lugar de las cámaras de la DGT): abajo. Nunca datos de ejemplo.
 // Sin nada en línea (CSP), textos con esc(). Cuentas sin pantalla en «RutaSeguraCuentas» (las prueba pruebas/ruta-segura.cjs).
 (function () {
   "use strict";
@@ -14,7 +14,7 @@
   // Textos que se escriben sin T("...") directo
   /* textos */
   const TEXTOS_EXTRA = ["Verde", "Naranja", "Rojo", "Tormenta", "Nieve", "Lluvia helada", "Rachas de viento muy fuertes", "Lluvia muy fuerte", "Casi sin visibilidad", "Rachas de viento fuertes", "Lluvia fuerte", "Posible hielo", "Niebla o poca visibilidad",
-    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Cámara", "Viento fuerte", "Lluvia fuerte o nieve", "Posible hielo", "Niebla", "Accidentes y carreteras cortadas en mi ruta", "Desde aquí", "Hasta aquí"];
+    "Carretera cortada", "Un sentido cortado", "Accidente", "Restricción para camiones", "Carril cortado", "Obstáculo en la vía", "Retención", "Obras", "Aviso", "Viento fuerte", "Lluvia fuerte o nieve", "Posible hielo", "Niebla", "Accidentes y carreteras cortadas en mi ruta", "Camiones y autobuses", "Cinturón", "Velocidad", "Alcohol y drogas", "Móvil y distracciones", "Suiza", "Inglaterra (Eurotúnel)", "Rumanía", "Hungría", "Croacia", "Serbia", "Polonia", "Ucrania", "Horarios de las aduanas", "Estado del servicio para camiones", "Espera en las fronteras", "Cola de camiones", "Radar fijo", "Radar de tramo", "Tramo con vigilancia de velocidad", "Sitio de radar móvil (remolque)", "Ahora", "El día de tu salida"];
   /* fin textos */
   const UMBRALES = { rachaRoja: 80, rachaNaranja: 60, lluviaNaranja: 2.5, lluviaRoja: 8, hielo: 1, nieblaVis: 1000, ciegoVis: 200 };
   const $ = (id) => document.getElementById(id);
@@ -84,7 +84,7 @@
   const TIPO_AV = { cortada: "Carretera cortada", sentido: "Un sentido cortado", accidente: "Accidente", restriccion: "Restricción para camiones", carril: "Carril cortado", obstaculo: "Obstáculo en la vía", retencion: "Retención", obras: "Obras", aviso: "Aviso" };
   // Nivel de los avisos: cortada o un sentido cortado = rojo; accidente o restricción = naranja; el resto, solo se enseña (0)
   const nivelAvisos = (lista) => (lista || []).some((x) => ROJO_AV.includes(x.tipo)) ? 2 : (lista || []).some((x) => GRAVE.includes(x.tipo)) ? 1 : 0;
-  window.RutaSeguraCuentas = { elegirPuntos, horaMasCercana, nivel, peor, distRuta, nivelAvisos, UMBRALES };
+  window.RutaSeguraCuentas = { radarEnRuta: (...a) => radarEnRuta(...a), paisesFrontera: (r) => paisesFrontera(r), elegirPuntos, horaMasCercana, nivel, peor, distRuta, nivelAvisos, UMBRALES };
 
   // ---------- Avisos al móvil durante el viaje (mismos avisos que «Mis descansos»: el permiso de avisos del móvil) ----------
   const endpointPush = () => { try { return localStorage.getItem("ccoo-push") || ""; } catch (_) { return ""; } };
@@ -124,14 +124,14 @@
   }
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", CAM = undefined, CAM_CLAVE = "", CAM_N = 8, CAM_VER = {}, AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", RAD = undefined, RAD_CLAVE = "", RAD_N = 10, AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { const u = window.RUTA_APC; return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
 
   const ponSalida = () => { const u = leeRuta(), s = $("rs-salida"); if (u && s) s.value = aLocal(Math.ceil((u.salida || Date.now()) / 900000) * 900000); };
   // Ruta nueva o ruta quitada: nada de la vieja
-  function otraRuta() { RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; CAM = undefined; CAM_CLAVE = ""; CAM_VER = {}; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
+  function otraRuta() { RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
 
   async function cargaAvisos() {
     const u = leeRuta(); if (!u) return;
@@ -194,7 +194,8 @@
     LU: ["50.12 6.12 50.05 6.1 49.89 6.22 49.84 6.3 49.8 6.5 49.7 6.49 49.67 6.42 49.64 6.42 49.58 6.36 49.46 6.35 49.5 6.19 49.48 6.11 49.45 6.08 49.44 5.96 49.48 5.93 49.5 5.84 49.54 5.79 49.56 5.84 49.58 5.85 49.58 5.83 49.64 5.88 49.67 5.84 49.71 5.85 49.72 5.81 49.77 5.78 49.79 5.74 49.83 5.72 49.86 5.73 49.86 5.76 49.89 5.72 49.98 5.81 50 5.8 50.02 5.84 50.1 5.87 50.13 5.94 50.16 5.96 50.16 6.09 50.12 6.12"],
     NL: ["53.24 7.19 53.15 7.17 52.97 7.18 52.82 7.06 52.65 7.04 52.63 7.02 52.64 6.74 52.62 6.7 52.58 6.71 52.56 6.74 52.54 6.67 52.46 6.72 52.43 6.9 52.45 6.98 52.37 7.05 52.29 7.01 52.23 7.03 52.11 6.83 52.1 6.75 52.05 6.67 52 6.78 51.96 6.81 51.9 6.72 51.88 6.53 51.85 6.46 51.86 6.38 51.83 6.38 51.82 6.35 51.87 6.27 51.9 6.13 51.89 6.09 51.84 6.16 51.85 6.08 51.82 5.93 51.78 5.96 51.73 5.94 51.72 6.01 51.66 6.03 51.64 6.1 51.6 6.09 51.51 6.19 51.46 6.2 51.35 6.19 51.21 6.06 51.17 6.06 51.18 6.16 51.16 6.13 51.15 6.15 51.07 5.98 51.03 5.94 51.04 5.85 50.97 5.87 50.97 6 50.93 6 50.91 6.06 50.85 6.06 50.84 6.01 50.8 6 50.79 5.97 50.75 6 50.75 5.79 50.77 5.75 50.75 5.71 50.76 5.69 50.8 5.7 50.83 5.63 50.85 5.62 50.96 5.77 50.96 5.72 51.1 5.81 51.1 5.84 51.12 5.82 51.16 5.83 51.21 5.57 51.29 5.49 51.26 5.39 51.26 5.21 51.29 5.21 51.31 5.12 51.37 5.07 51.44 5.08 51.48 5.03 51.39 4.91 51.41 4.76 51.41 4.82 51.48 4.82 51.5 4.78 51.42 4.63 51.42 4.54 51.43 4.52 51.47 4.53 51.48 4.48 51.44 4.38 51.37 4.42 51.35 4.39 51.37 4.26 51.42 4.24 51.41 4.11 51.46 3.96 51.4 3.9 51.39 3.83 51.45 3.69 51.45 3.56 51.53 3.45 51.55 3.46 51.6 3.56 51.61 3.85 51.57 3.9 51.55 3.87 51.53 4.02 51.45 4.11 51.45 4.28 51.47 4.3 51.51 4.27 51.53 4.09 51.59 3.99 51.61 4.07 51.59 4.21 51.65 4.11 51.68 4.13 51.69 4.18 51.72 4.07 51.8 4.01 51.79 3.87 51.82 3.86 51.85 3.96 51.84 4.08 51.89 4.03 51.91 4.04 51.99 4.02 52.01 4.14 52.22 4.41 52.34 4.51 52.51 4.6 52.7 4.64 52.97 4.75 52.97 4.82 52.93 4.81 52.9 4.87 52.95 5.08 53.07 5.29 53.1 5.38 53.22 5.45 53.3 5.59 53.41 5.98 53.4 6.31 53.44 6.49 53.45 6.83 53.43 6.87 53.35 6.9 53.31 7.02 53.31 7.09 53.27 7.08 53.24 7.19","51.38 3.35 51.42 3.54 51.34 3.83 51.37 3.95 51.41 3.98 51.36 4.12 51.38 4.18 51.36 4.22 51.33 4.21 51.27 4.12 51.21 3.95 51.2 3.81 51.26 3.76 51.29 3.61 51.28 3.52 51.24 3.5 51.25 3.39 51.29 3.35 51.38 3.35"]
   };
-  for (const k in CONTORNO) CONTORNO[k] = CONTORNO[k].map((t) => { const n = t.split(" ").map(Number), p = []; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1]]); p.caja = [Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))]; return p; });
+  const poligono = (t) => { const n = t.split(" ").map(Number), p = []; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1]]); p.caja = [Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))]; return p; };
+  for (const k in CONTORNO) CONTORNO[k] = CONTORNO[k].map(poligono);
   const dentro = (la, lo, p) => { if (la < p.caja[0] || la > p.caja[1] || lo < p.caja[2] || lo > p.caja[3]) return false; let d = false;
     for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a1, o1] = p[i], [a2, o2] = p[j]; if ((o1 > lo) !== (o2 > lo) && la < (a2 - a1) * (lo - o1) / (o2 - o1) + a1) d = !d; } return d; };
   const VALONIA = [[2.8, 50.75], [3.2, 50.76], [3.42, 50.745], [3.87, 50.74], [4.04, 50.7], [4.2, 50.71], [4.4, 50.73], [4.6, 50.755], [4.9, 50.76], [5.1, 50.72], [5.5, 50.74], [5.68, 50.76], [6.5, 50.76]]; // la frontera entre Flandes y Valonia: [lon, lat]
@@ -272,8 +273,7 @@
     if (b) {
       const tramo = tramoEnRuta(fina, a, b);
       L.polyline(tramo, { color: "#c8102e", weight: 9, opacity: .95, className: "rs-tramo" }).addTo(MAPA);
-      L.circleMarker(a, { radius: 9, color: "#fff", weight: 3, fillColor: "#c8102e", fillOpacity: 1 }).bindTooltip(T("Desde aquí"), { permanent: true, direction: "top" }).addTo(MAPA);
-      L.circleMarker(b, { radius: 9, color: "#fff", weight: 3, fillColor: "#7a0a1c", fillOpacity: 1 }).bindTooltip(T("Hasta aquí"), { permanent: true, direction: "bottom" }).addTo(MAPA);
+      // v499 (Lorena): sin «Desde aquí» ni «Hasta aquí»: solo la señal y el tramo en rojo
       const mid = tramo[Math.floor(tramo.length / 2)];
       L.marker(mid, { icon: L.divIcon({ className: "rs-pin-signo", html: SIGNO[x.tipo] || SIGNO.aviso, iconSize: [52, 52], iconAnchor: [26, 46] }), zIndexOffset: 800 }).addTo(MAPA);
       acotar = L.latLngBounds(tramo);
@@ -298,43 +298,103 @@
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
   }
 
-  // ---------- Cámaras (DGT) ----------
-  async function cargaCamaras() {
+  // ---------- Controles y fronteras (v499; Lorena: «quita cámaras y pon controles y fronteras») ----------
+  // Los controles de policía en el momento no los publica ninguna fuente oficial (y avisar de ellos está prohibido en varios países): solo lo que es público.
+  // 1) Semanas europeas de controles: calendario oficial de ROADPOL (https://roadpol.eu/?p=3087). Cada diciembre se cambian aquí por las del año siguiente.
+  const CONTROLES = [["camion", "2027-02-15", "2027-02-21"], ["cinturon", "2027-03-08", "2027-03-14"], ["velocidad", "2027-04-12", "2027-04-18"], ["camion", "2027-05-10", "2027-05-16"], ["alcohol", "2027-06-14", "2027-06-20"],
+    ["velocidad", "2027-08-16", "2027-08-22"], ["movil", "2027-10-11", "2027-10-17"], ["camion", "2027-11-22", "2027-11-28"], ["alcohol", "2027-12-13", "2027-12-19"]];
+  const NOM_CONTROL = { camion: "Camiones y autobuses", cinturon: "Cinturón", velocidad: "Velocidad", alcohol: "Alcohol y drogas", movil: "Móvil y distracciones" };
+  // 2) Fronteras con página oficial de esperas o de horarios (solo el enlace: se abre fuera de la app)
+  const FRONTERAS = [["CH", "Suiza", "Horarios de las aduanas", "https://dst.bazg.admin.ch/"], ["GB", "Inglaterra (Eurotúnel)", "Estado del servicio para camiones", "https://www.leshuttlefreight.com/service-status"],
+    ["RO", "Rumanía", "Espera en las fronteras", "https://www.politiadefrontiera.ro/ro/traficonline?vt=2&vw=2"], ["HU", "Hungría", "Espera en las fronteras", "https://www.police.hu/hu/hirek-es-informaciok/hatarinfo"],
+    ["HR", "Croacia", "Espera en las fronteras", "https://m.hak.hr/stanje.asp?id=2"], ["RS", "Serbia", "Espera en las fronteras", "https://www.amss.org.rs/na-putu/stanje-na-putu/strana/mapa"],
+    ["PL", "Polonia", "Espera en las fronteras", "https://granica.gov.pl/"], ["UA", "Ucrania", "Cola de camiones", "https://echerha.gov.ua/en/workload/truck/1"]];
+  // Por dónde van esos países (Natural Earth, dominio público, contorno sencillo): `tramosPais` de aparcar.js no los tiene todos ni sale al abrir la última ruta
+  const PAIS_FRONTERA = {
+    CH: ["46.86 10.45 46.67 10.37 46.62 10.46 46.54 10.45 46.55 10.29 46.63 10.19 46.61 10.1 46.53 10.03 46.45 10.03 46.4 10.14 46.34 10.09 46.26 10.16 46.23 10.12 46.22 10.04 46.37 9.92 46.35 9.72 46.29 9.68 46.3 9.53 46.38 9.44 46.5 9.43 46.47 9.38 46.5 9.33 46.49 9.26 46.44 9.24 46.33 9.28 46.23 9.23 46.04 9 45.99 9.02 45.96 8.98 45.9 9.06 45.82 9 45.83 8.9 45.95 8.87 45.98 8.77 46.07 8.83 46.09 8.81 46.12 8.6 46.24 8.44 46.41 8.45 46.45 8.4 46.43 8.32 46.37 8.28 46.26 8.08 46.2 8.13 46.13 8.11 46.09 8.03 46 7.99 45.98 7.9 45.91 7.83 45.98 7.54 45.91 7.36 45.88 7.09 46.05 6.91 46.05 6.85 46.11 6.87 46.13 6.77 46.27 6.83 46.35 6.75 46.41 6.79 46.46 6.62 46.39 6.3 46.33 6.22 46.27 6.24 46.26 6.28 46.22 6.26 46.14 6.11 46.13 5.96 46.21 5.96 46.25 6.09 46.36 6.14 46.42 6.05 46.55 6.15 46.58 6.12 46.76 6.43 46.94 6.44 47.02 6.67 47.08 6.7 47.25 6.96 47.29 6.96 47.34 7.04 47.37 7 47.35 6.87 47.45 6.99 47.49 6.98 47.49 7.18 47.44 7.17 47.42 7.25 47.44 7.41 47.49 7.41 47.49 7.49 47.54 7.48 47.59 7.64 47.56 7.61 47.54 7.68 47.59 7.82 47.56 8.04 47.62 8.23 47.58 8.35 47.62 8.52 47.59 8.56 47.66 8.61 47.67 8.39 47.76 8.46 47.8 8.56 47.76 8.62 47.79 8.65 47.76 8.71 47.69 8.72 47.72 8.8 47.65 8.9 47.67 9.18 47.53 9.55 47.45 9.65 47.41 9.65 47.21 9.49 47.11 9.51 47.06 9.48 47.02 9.86 46.93 9.88 46.85 10.11 46.87 10.2 47 10.37 46.94 10.46 46.86 10.45"],
+    GB: ["51.62 -2.67 51.56 -2.98 51.4 -3.18 51.4 -3.54 51.62 -3.84 51.56 -4.29 51.68 -4.07 51.68 -4.31 51.79 -4.37 51.6 -4.94 51.68 -5.12 51.71 -4.84 51.8 -4.83 51.69 -5.18 51.73 -5.25 51.86 -5.12 51.86 -5.31 52.03 -5.07 52.22 -4.31 52.55 -3.95 52.6 -4.12 52.73 -3.99 52.8 -4.15 52.93 -4.08 52.79 -4.76 53.22 -4.18 53.35 -3.37 53.23 -3.09 53.39 -3.19 53.44 -3.06 53.29 -2.88 53.35 -2.7 53.35 -2.93 53.56 -3.1 53.74 -2.9 53.77 -3.05 53.91 -3.06 53.97 -2.86 54.04 -2.92 54.25 -2.8 54.15 -2.94 54.22 -3.05 54.06 -3.14 54.11 -3.24 54.26 -3.21 54.19 -3.31 54.51 -3.63 54.88 -3.39 54.98 -3.02 55 -3.57 54.88 -3.58 54.77 -4.01 54.91 -4.4 54.68 -4.38 54.87 -4.86 54.81 -4.96 54.63 -4.86 54.88 -5.16 55.01 -5.17 54.92 -5 55.14 -5.01 55.5 -4.62 55.71 -4.92 55.92 -4.89 55.93 -4.48 56.08 -4.83 55.99 -4.85 56.21 -4.75 56.17 -4.92 55.87 -4.98 56.01 -5.12 55.9 -5.09 55.97 -5.18 55.83 -5.2 55.85 -5.3 56 -5.34 56.28 -4.92 56.03 -5.45 55.78 -5.32 55.64 -5.49 55.36 -5.52 55.31 -5.78 55.67 -5.68 55.85 -5.46 55.8 -5.66 55.93 -5.57 55.92 -5.7 56.04 -5.57 55.94 -5.71 56.09 -5.53 56.34 -5.56 56.56 -5.06 56.46 -5.2 56.48 -5.47 56.56 -5.24 56.54 -5.41 56.66 -5.32 56.72 -5 56.72 -5.24 56.82 -5.12 56.5 -5.68 56.64 -6.01 56.7 -5.54 56.72 -6.24 56.78 -5.76 56.83 -5.85 56.87 -5.66 56.89 -5.92 57.01 -5.82 57 -5.52 57.06 -5.79 57.12 -5.72 57.11 -5.4 57.16 -5.68 57.27 -5.58 57.23 -5.41 57.28 -5.5 57.32 -5.44 57.3 -5.73 57.42 -5.45 57.35 -5.81 57.58 -5.84 57.54 -5.51 57.64 -5.81 57.71 -5.68 57.83 -5.81 57.77 -5.61 57.93 -5.61 57.85 -5.22 57.94 -5.37 57.83 -5.07 58.08 -5.45 58.15 -5.24 58.26 -5.39 58.22 -4.93 58.35 -5.17 58.39 -5.02 58.51 -5.11 58.63 -4.99 58.56 -4.66 58.45 -4.76 58.58 -4.56 58.55 -4.43 58.45 -4.49 58.6 -4.03 58.64 -3.02 58.37 -3.13 57.96 -4.08 57.87 -4.01 57.91 -4.39 57.86 -3.78 57.58 -4.43 57.69 -4.01 57.5 -4.25 57.72 -3.41 57.7 -2 57.61 -1.83 57.47 -1.76 56.59 -2.51 56.37 -3.32 56.46 -2.89 56.28 -2.58 56.03 -3.34 56.11 -3.84 55.95 -3.08 56.06 -2.63 55.91 -2.14 55.59 -1.63 54.62 -1.2 54.48 -0.56 54.11 -0.07 54.02 -0.22 53.58 0.14 53.74 -0.26 53.7 -0.73 53.71 -0.28 53.39 0.25 53.09 0.34 52.89 0.01 52.77 0.38 52.97 0.57 52.93 1.28 52.63 1.75 52.08 1.58 51.94 1.33 52.03 1.16 51.96 1.28 51.95 1.07 51.95 1.28 51.88 1.2 51.84 1.28 51.84 0.98 51.72 0.7 51.74 0.93 51.59 0.92 51.45 0.38 51.38 1.45 51.15 1.38 51.06 1.07 50.92 0.98 50.75 0.27 50.83 -0.27 50.73 -0.79 50.92 -1.47 50.8 -1.32 50.74 -2.04 50.6 -1.96 50.65 -2.4 50.53 -2.45 50.73 -2.86 50.68 -3.47 50.43 -3.56 50.4 -3.49 50.22 -3.66 50.3 -4.06 50.46 -4.2 50.4 -4.29 50.32 -4.19 50.34 -4.69 50.2 -5.05 49.96 -5.19 50.13 -5.47 50.05 -5.7 50.16 -5.69 50.25 -5.32 50.54 -5.02 50.51 -4.84 50.59 -4.92 50.77 -4.58 51.01 -4.53 51.08 -4.21 51.19 -4.23 51.19 -3.02 51.38 -2.98 51.77 -2.39 51.62 -2.67"],
+    RO: ["47.95 22.88 48.1 23.14 47.97 23.46 47.94 24.54 47.71 24.9 47.9 25.26 47.99 26.17 48.21 26.3 48.2 26.94 47.38 27.57 46.97 28.08 46.66 28.23 46.01 28.08 45.63 28.17 45.59 28.06 45.32 28.33 45.23 28.71 45.44 29.32 45.39 29.57 45.16 29.7 44.86 29.62 44.69 29 44.8 29.14 44.87 29.04 44.97 29.11 44.96 28.88 44.76 28.95 44.65 28.78 44.68 28.99 44.63 28.76 44.47 28.75 44.62 28.92 44.33 28.64 43.74 28.58 43.76 28.22 43.85 27.98 43.99 27.91 44.02 27.38 44.18 27.03 44.01 26.15 43.73 25.78 43.65 25.4 43.88 23.48 43.84 22.89 43.99 22.89 44.09 23.03 44.23 22.69 44.46 22.48 44.58 22.76 44.73 22.43 44.5 22.13 44.66 21.99 44.79 21.4 44.86 21.37 44.89 21.54 45 21.35 45.14 21.49 45.48 20.77 45.76 20.78 46.11 20.24 46.28 21.14 47.52 22.01 47.95 22.88"],
+    HU: ["47.95 22.88 47.52 22.01 46.7 21.5 46.6 21.3 46.42 21.28 46.24 21.05 46.27 20.82 46.14 20.66 46.11 20.24 46.16 19.55 45.98 19.26 45.91 18.66 45.74 18.41 45.77 17.86 45.96 17.35 46.38 16.84 46.5 16.52 46.83 16.33 46.86 16.09 47 16.27 47 16.49 47.4 16.43 47.54 16.69 47.66 16.41 47.75 16.57 47.71 17.08 47.86 17 48.02 17.18 47.75 17.83 47.78 18.69 47.83 18.82 47.97 18.74 48.04 18.84 48.09 19.43 48.23 19.62 48.13 19.93 48.28 20.32 48.53 20.48 48.57 20.8 48.49 21.11 48.56 21.44 48.33 21.76 48.42 22.24 48.1 22.61 48.07 22.83 47.95 22.88"],
+    HR: ["46.5 16.52 46.38 16.84 45.98 17.29 45.77 17.86 45.74 18.41 45.93 18.9 45.57 18.9 45.51 19.11 45.39 18.98 45.2 19.41 45.2 19.12 45.13 19.05 44.95 19.13 44.86 18.89 45.09 18.68 45.16 18.24 45.06 17.84 45.16 17.69 45.15 17.19 45.28 16.93 45.18 16.81 45.22 16.53 45 16.32 45.21 16.02 45.19 15.79 44.77 15.73 44.62 16.03 44.08 16.33 43.46 17.27 43.3 17.29 42.95 17.63 43.41 16.88 43.51 16.39 43.55 16.46 43.5 15.96 43.69 15.95 44.2 15.14 44.28 15.14 44.25 15.29 44.33 15.26 44.27 15.53 44.57 15.01 44.72 14.88 45.09 14.85 45.31 14.54 45.34 14.31 45 14.16 44.95 14.07 45.04 14.04 44.77 13.9 45.07 13.62 45.13 13.73 45.14 13.6 45.51 13.51 45.42 13.89 45.51 13.97 45.48 14.37 45.67 14.58 45.47 14.8 45.45 15.32 45.6 15.27 45.64 15.37 45.72 15.26 45.84 15.68 46.21 15.64 46.38 16.28 46.49 16.23 46.55 16.34 46.5 16.52","42.56 18.44 42.42 18.5 42.79 17.89 43.05 17 42.84 17.74 42.89 17.65 42.91 17.81 42.56 18.44","44.66 14.51 44.91 14.29 44.96 14.41 45.17 14.31 44.97 14.47 44.66 14.51"],
+    RS: ["46.11 20.24 45.76 20.78 45.48 20.77 45.14 21.49 45 21.35 44.89 21.54 44.86 21.37 44.79 21.4 44.66 21.99 44.5 22.13 44.73 22.43 44.58 22.76 44.5 22.48 44.23 22.69 44.01 22.41 43.81 22.35 43.47 22.52 43.17 22.98 42.89 22.73 42.81 22.43 42.57 22.43 42.48 22.54 42.33 22.42 42.25 21.56 42.34 21.52 42.67 21.76 42.74 21.38 42.85 21.4 43.26 20.82 43.2 20.6 43.05 20.64 42.83 20.35 43.48 19.18 43.65 19.51 43.99 19.24 44.04 19.62 44.36 19.11 44.87 19.38 44.87 19.02 44.95 19.13 45.14 19.05 45.2 19.41 45.38 18.99 45.51 19.11 45.57 18.9 45.67 18.97 45.86 18.86 46.16 19.55 46.11 20.24"],
+    PL: ["49.51 18.83 49.91 18.56 50.05 18 49.97 17.84 50.11 17.63 50.31 17.71 50.24 17.43 50.43 16.89 50.22 17.02 50.09 16.66 50.41 16.2 50.57 16.43 50.64 16.33 50.6 15.98 50.74 15.79 50.78 15.36 51.01 15.14 50.99 14.96 50.86 14.98 50.86 14.81 51.27 15.02 51.45 14.95 51.53 14.71 51.66 14.73 51.8 14.59 52.08 14.76 52.38 14.55 52.58 14.64 52.85 14.12 53.25 14.44 53.7 14.27 53.6 14.59 53.85 14.63 53.91 14.43 53.82 14.33 53.91 14.18 54.26 16.18 54.56 16.57 54.84 18.15 54.69 18.75 54.6 18.83 54.75 18.41 54.43 18.59 54.35 18.89 54.46 19.61 54.4 22.84 54.15 23.45 53.61 23.59 53.15 23.9 52.74 23.92 52.51 23.39 52.29 23.16 52.07 23.64 51.59 23.54 51.4 23.7 51.3 23.64 50.86 24.14 50.81 23.96 50.54 24.11 50.4 23.98 50.38 23.7 49.57 22.67 49.16 22.68 48.99 22.85 49.2 22.04 49.43 21.6 49.42 21.07 49.29 20.92 49.4 20.69 49.39 20.32 49.17 20.05 49.19 19.76 49.39 19.77 49.4 19.63 49.6 19.45 49.39 19.14 49.51 18.83"],
+    UA: ["52.1 31.76 52.08 32.23 52.33 32.39 52.24 32.91 52.37 33.18 52.29 33.51 52.35 33.8 52.16 34.07 51.95 34.1 51.78 34.41 51.64 34.08 51.33 34.31 51.25 34.19 51.21 35.08 51.06 35.15 51.03 35.35 50.96 35.28 50.67 35.47 50.62 35.38 50.35 35.61 50.42 36.11 50.2 36.6 50.43 37.42 49.9 38 50.06 38.3 49.8 38.94 49.87 39.16 49.54 39.8 49.59 40.12 49.49 40.03 49.24 40.14 48.97 39.67 48.85 40.05 48.81 39.78 48.59 39.63 48.57 39.84 48.38 39.92 48.31 39.81 48.25 39.99 48.02 39.76 47.82 39.74 47.86 38.88 47.68 38.73 47.59 38.32 47.3 38.19 47.26 38.3 47.03 38.11 47.1 38.07 47.08 37.55 46.88 37.33 46.94 37.23 46.8 36.86 46.64 36.77 46.78 36.7 46.61 36.28 46.65 35.9 46.08 34.98 46.34 35.34 46.51 35.19 46.29 35.11 46.18 34.81 45.72 34.98 45.97 34.69 45.96 34.46 46.2 33.8 46.22 33.67 46.05 33.51 46.13 33.22 46.22 33.23 46.08 32.5 46.28 31.8 46.39 32.06 46.5 31.75 46.43 31.69 46.59 31.51 46.47 32.36 46.65 32.65 46.56 32.34 46.63 32.02 47.01 31.98 47.26 31.74 46.92 31.97 46.81 31.87 46.65 31.9 46.63 31.49 46.81 31.62 46.8 31.44 46.72 31.51 46.63 31.42 46.55 30.79 46.08 30.49 45.82 30.14 45.89 30.13 45.74 29.8 45.67 29.86 45.61 29.73 45.83 29.64 45.56 29.59 45.57 29.71 45.48 29.6 45.45 29.76 45.21 29.67 45.35 29.65 45.43 29.43 45.23 28.71 45.31 28.35 45.46 28.2 45.51 28.5 45.66 28.47 45.84 28.74 45.95 28.74 46 28.96 46.46 28.95 46.54 29.18 46.36 29.2 46.49 29.46 46.36 29.62 46.47 29.71 46.34 29.83 46.42 30.13 46.53 29.9 46.81 29.93 46.95 29.56 47.06 29.6 47.11 29.48 47.32 29.56 47.28 29.41 47.45 29.15 47.87 29.24 47.98 29.12 47.93 28.95 48.11 28.8 48.16 28.58 48.06 28.48 48.17 28.41 48.14 28.32 48.24 28.36 48.24 28.09 48.49 27.58 48.36 27.21 48.39 26.83 48.29 26.78 48.21 26.3 47.99 26.17 47.9 25.26 47.71 24.9 47.94 24.54 47.97 23.46 48.1 23.14 47.95 22.88 48.09 22.8 48.1 22.61 48.4 22.27 48.41 22.13 48.57 22.14 49.07 22.54 49.01 22.87 49.16 22.68 49.53 22.64 49.67 22.76 50.38 23.7 50.4 23.98 50.54 24.11 50.81 23.96 50.86 24.14 51.3 23.64 51.63 23.62 51.59 23.98 51.88 24.39 51.93 25.77 51.76 27.15 51.59 27.27 51.59 27.69 51.46 27.71 51.61 27.83 51.56 28.07 51.65 28.21 51.53 28.33 51.55 28.6 51.4 28.73 51.63 29.06 51.37 29.32 51.49 29.64 51.48 30.18 51.24 30.54 51.37 30.65 51.6 30.52 52.06 30.92 52.1 31.76"]
+  };
+  let CAJAS_FR = null;
+  function paisesFrontera(r) {
+    if (!CAJAS_FR) { CAJAS_FR = {}; for (const k in PAIS_FRONTERA) CAJAS_FR[k] = PAIS_FRONTERA[k].map(poligono); }
+    const pts = r.puntos.filter((_, i) => i % Math.max(1, Math.floor(r.puntos.length / 600)) === 0).concat([r.puntos[r.puntos.length - 1]]);
+    return new Set(Object.keys(CAJAS_FR).filter((k) => CAJAS_FR[k].some((p) => pts.some((q) => dentro(q[0], q[1], p)))));
+  }
+  // 3) Radares publicados por la DGT y el Servei Català de Trànsit (tabla «radares», función «radares»). Solo España
+  const TIPO_RADAR = { fijo: "Radar fijo", medio: "Radar de tramo", tramo: "Tramo con vigilancia de velocidad", remolque: "Sitio de radar móvil (remolque)" };
+  const viaLisa = (v) => String(v || "").toUpperCase().replace(/[\s-]/g, "");
+  function radarEnRuta(x, vias, fina, gorda) { // gorda: la ruta guardada no traía la línea detallada (puntos cada 1,5 km): más margen, y solo la misma carretera
+    const d = distRuta(x.lat, x.lon, fina), d2 = x.lat2 != null ? distRuta(x.lat2, x.lon2, fina) : null, misma = vias.has(viaLisa(x.via));
+    if (gorda) return misma && Math.min(d, d2 == null ? 9 : d2) <= 0.7;
+    if (x.tipo === "tramo") return misma ? Math.min(d, d2 == null ? 9 : d2) <= 0.15 : d <= 0.06 && d2 != null && d2 <= 0.06; // una carretera que se cruza no cuenta
+    return d <= (misma ? 0.12 : 0.04);
+  }
+  async function cargaRadares() {
     const u = leeRuta(); if (!u) return;
     const r = u.r, clave = (u.t || "") + "|" + r.puntos.length;
-    if (CAM !== undefined && CAM_CLAVE === clave) return;
-    CAM_CLAVE = clave; CAM = undefined; CAM_N = 8; CAM_VER = {}; pinta();
+    if (RAD_CLAVE === clave && RAD !== null) return; // ya están o se están buscando
+    RAD_CLAVE = clave; RAD = undefined; RAD_N = 10; pinta();
+    let res = null;
     try {
-      const pts = r.puntos, fina = r.fina || pts.map((q) => [q[0], q[1]]);
-      const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
-      const { data, error } = await window.sb.from("camaras").select("id,via,km,lat,lon,url,actualizado")
-        .gte("lat", c[0] - 0.05).lte("lat", c[1] + 0.05).gte("lon", c[2] - 0.07).lte("lon", c[3] + 0.07).limit(5000);
-      if (error) throw error;
-      const lista = [];
-      for (const x of data || []) {
-        if (!/^https:\/\/etraffic\.dgt\.es\//.test(x.url || "")) continue; // solo imágenes de la DGT
-        if (distRuta(x.lat, x.lon, fina) > 0.12) continue; // en la carretera de la ruta
-        let mejor = 1e9, idx = 0;
-        pts.forEach((q, i) => { const d = Math.hypot(q[0] - x.lat, (q[1] - x.lon) * Math.cos(x.lat * Math.PI / 180)); if (d < mejor) { mejor = d; idx = i; } });
-        lista.push({ ...x, kmRuta: Number(pts[idx][2]) || 0, minRuta: Number(pts[idx][3]) || 0 });
+      const pts = r.puntos, fina = r.fina || pts.map((q) => [q[0], q[1]]), vias = new Set((r.tramos || []).flatMap((t) => String(t.via || "").split(/[;,/]/)).map(viaLisa).filter(Boolean));
+      const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]), todo = [];
+      for (let i = 0; i < 10000; i += 1000) { // el servidor no da más de 1000 de una vez
+        const { data, error } = await window.sb.from("radares").select("id,tipo,via,km,km2,velocidad,lat,lon,lat2,lon2")
+          .gte("lat", c[0] - 0.3).lte("lat", c[1] + 0.3).gte("lon", c[2] - 0.4).lte("lon", c[3] + 0.4).order("id").range(i, i + 999);
+        if (error) throw error;
+        todo.push(...(data || [])); if (!data || data.length < 1000) break;
       }
-      lista.sort((a, b) => a.kmRuta - b.kmRuta);
-      CAM = { lista, consultado: Date.now() };
-    } catch (_) { CAM = null; }
-    pinta();
+      res = [];
+      for (const x of todo) {
+        if (!radarEnRuta(x, vias, fina, !r.fina)) continue;
+        let mejor = 1e9, idx = 0;
+        const usa2 = x.lat2 != null && distRuta(x.lat2, x.lon2, fina) < distRuta(x.lat, x.lon, fina), la = usa2 ? x.lat2 : x.lat, lo = usa2 ? x.lon2 : x.lon;
+        pts.forEach((q, i) => { const d = Math.hypot(q[0] - la, (q[1] - lo) * Math.cos(la * Math.PI / 180)); if (d < mejor) { mejor = d; idx = i; } });
+        res.push({ ...x, kmRuta: Number(pts[idx][2]) || 0 });
+      }
+      res.sort((a, b) => a.kmRuta - b.kmRuta);
+    } catch (_) { res = null; }
+    if (RAD_CLAVE !== clave) return; // mientras tanto se ha puesto otra ruta
+    RAD = res; pinta();
   }
-  function pintaCamaras() {
-    const c = $("rs-camaras-res"); if (!c) return;
-    if (!leeRuta()) { c.innerHTML = ""; return; }
-    if (CAM === undefined) { c.innerHTML = `<p>${esc(T("Buscando cámaras en tu ruta…"))}</p>`; return; }
-    if (CAM === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar las cámaras. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
-    const ver = CAM.lista.slice(0, CAM_N);
-    c.innerHTML = `${CAM.lista.length ? `<p>${esc(CAM.lista.length === 1 ? T("Hay 1 cámara en tu ruta. Tócala para ver la imagen.") : T("{n} cámaras en tu ruta, por orden. Toca una para ver la imagen.", { n: CAM.lista.length }))}</p>
-      <ul class="rs-cams">${ver.map((x) => `<li class="rs-cam"><button type="button" class="btn sec" data-rs-cam="${esc(x.id)}" aria-expanded="${CAM_VER[x.id] ? "true" : "false"}"><b>${esc(x.via || T("Cámara"))}${x.km != null ? " · km " + esc(String(x.km).replace(".", ",")) : ""}</b><small>${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small></button>
-        ${CAM_VER[x.id] ? `<figure><img src="${esc(x.url)}?t=${CAM_VER[x.id]}" alt="${esc(T("Imagen de la cámara de {via}", { via: x.via || "" }))}" loading="lazy" referrerpolicy="no-referrer" data-rs-img="1"><figcaption>${esc(T("Imagen pedida a las {h}. Puede tener unos minutos de retraso.", { h: hhmm(CAM_VER[x.id]) }))}</figcaption></figure>` : ""}</li>`).join("")}</ul>
-      ${CAM.lista.length > CAM_N ? `<button type="button" class="btn sec" id="rs-cam-mas">${esc(T("Ver más cámaras"))}</button>` : ""}`
-      : `<p>${esc(T("No hay cámaras de la DGT en tu ruta."))}</p>`}
-      <p class="rs-pie">${esc(T("Cámaras de la DGT (Creative Commons Attribution). Solo hay de España, menos Cataluña y el País Vasco. De otros países todavía no."))}</p>`;
+  const kmBonito = (k) => String(Math.round(Number(k) * 10) / 10).replace(".", ",");
+  const fechaDe = (t) => { const [a, m, d] = t.split("-"); return d + "/" + m + "/" + a; };
+  function controlHTML([tipo, a, z]) {
+    const hoy = aLocal(Date.now()).slice(0, 10), sal = ($("rs-salida").value || "").slice(0, 10), chapa = hoy >= a && hoy <= z ? "Ahora" : leeRuta() && sal >= a && sal <= z ? "El día de tu salida" : "";
+    return `<li class="rs-ctl${chapa ? " ya" : ""}"><b>${esc(T(NOM_CONTROL[tipo]))}</b><span>${esc(T("Del {a} al {b}", { a: fechaDe(a), b: fechaDe(z) }))}</span>${chapa ? `<i>${esc(T(chapa))}</i>` : ""}</li>`;
+  }
+  const fronteraHTML = ([, pais, que, url]) => `<a class="btn sec rs-frontera" href="${esc(url)}" target="_blank" rel="noopener"><b>${esc(T(pais))}</b><small>${esc(T(que))}</small></a>`;
+  function radaresHTML(r) {
+    const enEs = r.puntos.some((q) => paisAviso(q[0], q[1]) === "ES");
+    if (!enEs) return `<p>${esc(T("Tu ruta no pasa por España. De otros países no se pueden enseñar radares."))}</p>`;
+    if (RAD === undefined) return `<p>${esc(T("Buscando radares en tu ruta…"))}</p>`;
+    if (RAD === null) return `<p class="msg err">${esc(T("No se han podido consultar los radares. Comprueba que tienes internet. No te enseño nada inventado."))}</p><button type="button" class="btn sec" id="rs-rad-otra">${esc(T("Probar otra vez"))}</button>`;
+    return `${RAD.length ? `<p>${esc(T("En tu ruta, por orden: {n}", { n: RAD.length }))}</p><ul class="rs-ctls">${RAD.slice(0, RAD_N).map((x) => `<li class="rs-ctl"><b>${esc(T(TIPO_RADAR[x.tipo] || "Radar fijo"))}${x.via ? " · " + esc(x.via) : ""}</b>
+        <span>${x.km != null ? "km " + esc(kmBonito(x.km)) + (x.km2 != null ? " – " + esc(kmBonito(x.km2)) : "") + " · " : ""}${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</span></li>`).join("")}</ul>
+      ${RAD.length > RAD_N ? `<button type="button" class="btn sec" id="rs-rad-mas">${esc(T("Ver más radares"))}</button>` : ""}` : `<p>${esc(T("En las listas oficiales no hay radares en tu ruta."))}</p>`}
+      <p class="rs-pie">${esc(T("Listas públicas de la DGT (CC BY) y del Servei Català de Trànsit. Falta el País Vasco. Puede haber otros que no salgan, y alguno puede ser del sentido contrario."))}</p>`;
+  }
+  function pintaControles() {
+    const c = $("rs-controles-res"), u = leeRuta(); if (!c) return;
+    if (!u) { c.innerHTML = ""; return; }
+    const hoy = aLocal(Date.now()).slice(0, 10), sem = CONTROLES.filter((x) => x[2] >= hoy), cam = sem.filter((x) => x[0] === "camion"), otras = sem.filter((x) => x[0] !== "camion"), abre = (s) => c.querySelector(s)?.open ? " open" : "";
+    const enRuta = paisesFrontera(u.r), mias = FRONTERAS.filter((f) => enRuta.has(f[0])), resto = FRONTERAS.filter((f) => !enRuta.has(f[0]));
+    c.innerHTML = `<h3>${esc(T("Semanas de controles a camiones"))}</h3>
+      ${cam.length ? `<ul class="rs-ctls">${cam.map(controlHTML).join("")}</ul>` : `<p>${esc(T("Todavía no hay fechas nuevas publicadas."))}</p>`}
+      ${otras.length ? `<details class="rs-mas" id="rs-ctl-otras"${abre("#rs-ctl-otras")}><summary>${esc(T("Otras semanas de controles ({n})", { n: otras.length }))}</summary><ul class="rs-ctls">${otras.map(controlHTML).join("")}</ul></details>` : ""}
+      <p class="rs-pie">${esc(T("Calendario de la policía de tráfico europea (ROADPOL). Miran las horas del tacógrafo, el peso, la carga y el estado del camión. Puede haber controles cualquier otro día."))}</p>
+      <h3>${esc(T("Fronteras y aduanas"))}</h3>
+      ${mias.length ? `<p>${esc(T("En tu ruta:"))}</p><div class="rs-fronteras">${mias.map(fronteraHTML).join("")}</div>` : `<p>${esc(T("En los países de tu ruta no hay una página oficial con la espera en la frontera."))}</p>`}
+      <details class="rs-mas" id="rs-ctl-front"${abre("#rs-ctl-front")}><summary>${esc(T("Otras fronteras ({n})", { n: resto.length }))}</summary><div class="rs-fronteras">${resto.map(fronteraHTML).join("")}</div></details>
+      <p class="rs-pie">${esc(T("Los botones abren la página de cada país, fuera de la app y en su idioma."))}</p>
+      <h3>${esc(T("Radares en España"))}</h3>${radaresHTML(u.r)}
+      <p class="rs-pie">${esc(T("Los controles de policía en directo no salen: ninguna fuente oficial los publica, y en Francia, Alemania y Suiza está prohibido llevar avisos de radares."))}</p>`;
   }
 
   async function consulta() {
@@ -392,9 +452,9 @@
     { const s = document.querySelector('#apc-ruta [data-salto="rs-enruta"]'); if (s && r && AV && !graves && !cobertura(r).incompleto) s.textContent = T("Accidentes y cortes: ninguno"); } // «ninguno» solo si se han podido mirar todos los países de la ruta
     pintaCobRestr();
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
-    $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-camaras").hidden = TAB !== "camaras";
+    $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-controles").hidden = TAB !== "controles";
     $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;
-    pintaAvisos(); pintaCamaras(); pintaVacSalida();
+    pintaAvisos(); pintaControles(); pintaVacSalida();
     const out = $("rs-res");
     if (!RES) { out.innerHTML = ""; return; }
     const todos = RES.filas.map((f) => f.v.n).concat(AV && AV.lista ? [nivelAvisos(AV.lista)] : []), g = peor(todos);
@@ -410,7 +470,7 @@
     if (!$("rs-enruta")) return;
     if (window.MapaOffline && $("rs-mapaoff")) { window.MapaOffline.pinta($("rs-mapaoff")); addEventListener("dr-mapa", () => window.MapaOffline.pinta($("rs-mapaoff"))); } // v408: mapa sin internet
     $("rs-ver").addEventListener("click", consulta);
-    $("rs-enruta").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "camaras") cargaCamaras(); } });
+    $("rs-enruta").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "controles") cargaRadares(); } });
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
     $("rs-avisos").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-av]"); if (!b) return;
@@ -423,15 +483,10 @@
       // v401 (iPhone/Safari: seguía yendo arriba): se vuelve a dejar el aviso abierto, con su mapa debajo, a la vista, cuando el navegador ya ha colocado todo
       if (AV_ABIERTO) { const ve = () => { const li = $("rs-avisos").querySelector(".rs-aviso-b[aria-expanded='true']")?.closest("li"); if (li) { const r = li.getBoundingClientRect(), alto = innerHeight; if (r.top < 70 || r.top > alto * 0.5 || r.bottom > alto - 70) { window.scrollTo({ top: window.scrollY + r.top - 80, behavior: "auto" }); } } }; requestAnimationFrame(ve); setTimeout(ve, 150); setTimeout(ve, 600); }
     });
-    $("rs-camaras").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-rs-cam]");
-      if (b) { const id = b.dataset.rsCam; CAM_VER[id] = CAM_VER[id] ? 0 : Date.now(); pinta(); return; }
-      if (e.target.closest("#rs-cam-mas")) { CAM_N += 8; pinta(); }
+    $("rs-controles").addEventListener("click", (e) => {
+      if (e.target.closest("#rs-rad-mas")) { RAD_N += 20; pinta(); }
+      else if (e.target.closest("#rs-rad-otra")) { RAD = undefined; RAD_CLAVE = ""; cargaRadares(); }
     });
-    $("rs-camaras").addEventListener("error", (e) => { // la imagen no carga (sin cobertura o la DGT no la sirve): se dice, sin inventar nada
-      const im = e.target; if (!im || !im.matches || !im.matches("[data-rs-img]")) return;
-      const f = im.closest("figure"); if (f) f.innerHTML = `<figcaption>${esc(T("No se ha podido cargar la imagen de esta cámara."))}</figcaption>`;
-    }, true);
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
     addEventListener("mi-vacaciones", () => pinta());
     addEventListener("mi-idioma", async () => { const i = typeof miIdioma === "function" ? miIdioma() : ""; if (i && window.cargaIdioma) await window.cargaIdioma(i); pinta(); });
