@@ -3,6 +3,8 @@
 process.env.TZ = "Europe/Madrid";
 const { chromium } = require("playwright"), fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = process.env.BASE || "http://localhost:8765/", OUT = process.argv[2] || "";
+// La vista «Ver todo» está escondida desde la v288 (siempre «Modo sencillo»), pero su código sigue: se enciende con su propio botón, sin que se vea
+const VER_TODO = (p) => p.evaluate(() => document.querySelector('#rg-modo [data-modo="todo"]').click());
 let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
 (async () => {
   const b = await chromium.launch();
@@ -24,7 +26,8 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     ok(await p.evaluate(() => document.getElementById("v-registro").classList.contains("rg-sencillo")), tema + ": abre en modo sencillo");
     for (const s of ["#rg-viaje", "#rg-auto-pon", "#rg-mapa-sitio", "h2.rg-parte.rg-sin-sencillo"]) ok(!(await vis(s)), tema + ": no se ve " + s);
     ok(await vis("#rg-mapa-yo"), tema + ": se ve el botón del mapa");
-    await p.click('#rg-botones [data-k="c"]'); await p.waitForTimeout(400);
+    await p.click('#rg-botones [data-k="c"]'); await p.click("#rg-pide-si"); await p.waitForTimeout(400);
+    ok(/Conducción/.test(await p.textContent("#rg-que")), tema + ": Conducción en marcha");
     ok(await p.evaluate(() => window.__geo) === 0, tema + ": sin pulsar el botón no se pide la ubicación (ni al pulsar una actividad)");
     ok(!(await vis("#rg-ruta-pide")) && !(await vis("#rg-ruta-estado")), tema + ": no pregunta por la ruta ni sale su estado");
     if (OUT && tema === "light") await p.screenshot({ path: OUT + "sencillo-antes.png", fullPage: true });
@@ -36,9 +39,11 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     const n0 = await p.evaluate(() => window.__geo);
     await p.click(".rg-mapa-x"); await p.waitForTimeout(400);
     ok(!(await vis("#rg-mapa-sitio")) && !(await p.evaluate(() => document.body.classList.contains("rg-mapa-abierto"))), tema + ": la X cierra el mapa");
-    await p.click('#rg-botones [data-k="o"]'); await p.waitForTimeout(300);
+    await p.click('#rg-botones [data-k="o"]'); await p.click("#rg-pide-si"); await p.waitForTimeout(300);
+    ok(/Otros trabajos/.test(await p.textContent("#rg-que")), tema + ": Otros trabajos en marcha");
     ok(await p.evaluate(() => window.__geo) === n0, tema + ": cerrado el mapa, ya no se usa la ubicación");
-    await p.click('#rg-modo [data-modo="todo"]'); await p.waitForTimeout(400);
+    ok(!(await vis("#rg-modo")), tema + ": el botón de modo no se ve (v288: siempre sencillo)");
+    await VER_TODO(p); await p.waitForTimeout(400);
     ok(await vis("#rg-viaje") && !(await vis("#rg-mapa-yo")), tema + ": en «Ver todo» sigue lo de antes");
     ok(await p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-registro-viaje")).ini.nom === "Girona"), tema + ": lo guardado sigue ahí");
     ok(!errs.length, tema + ": sin errores " + errs.join(" | "));

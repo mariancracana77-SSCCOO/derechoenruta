@@ -90,16 +90,17 @@ const H = 3600000;
       await p.locator('[data-dsd-edita="j1"]').click(); await p.fill("#dsd-fin", "17:30"); await p.click("#dsd-guarda"); await p.waitForTimeout(80);
       j1 = (await lee()).jornadas.find(j => j.id === "j1");
       ok(JSON.stringify(j1) === JSON.stringify(datos.jornadas.find(j => j.id === "j1")), `${nombre}: j1 no ha vuelto a como estaba`);
-      // Día de j3: falta el descanso → apuntar 11 h a mano
+      // Día de j3 (la última, sin nada después). v288 (a propósito): el descanso se calcula solo y ya no se preguntan las horas:
+      // dice lo que llevas descansando (4 días: ya es semanal) y no hay casilla que rellenar
       await ir(4);
-      ok(/Falta apuntar el descanso/.test(await p.locator(".dsd-det").innerText()), `${nombre}: j3 no dice «Falta apuntar el descanso»`);
-      await p.fill("#dsd-rapido-h", "abc"); await p.click("#dsd-rapido");
-      ok(/Escribe las horas/.test(await p.locator("#dsd-msg").innerText()), `${nombre}: no avisa de horas mal escritas`);
-      await p.fill("#dsd-rapido-h", "11,5"); await p.click("#dsd-rapido"); await p.waitForTimeout(100);
+      const t3 = await p.locator(".dsd-det").innerText();
+      ok(/Le sigue el descanso semanal/.test(t3) && /sigue descansando/.test(t3) && !(await p.locator("#dsd-rapido-h").count()), `${nombre}: j3 no calcula solo el descanso (${t3.replace(/\s+/g, " ").slice(0, 200)})`);
+      // Las horas apuntadas a mano con la casilla de antes (desc_h) se quedan guardadas pase lo que pase (se comprueba también al final)
+      await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("ccoo-descansos")); g.jornadas.find(j => j.id === "j3").desc_h = 11.5; localStorage.setItem("ccoo-descansos", JSON.stringify(g)); });
+      await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1500);
+      await p.evaluate(() => document.querySelector('#v-descansos [data-tab="lista"]').click()); await p.waitForTimeout(300);
       g = await lee();
-      ok(g.jornadas.find(j => j.id === "j3").desc_h === 11.5, `${nombre}: no se ha guardado desc_h 11,5 en j3`);
-      ok(JSON.stringify(g.jornadas.filter(j => j.id !== "j3")) === JSON.stringify(datos.jornadas.filter(j => j.id !== "j3")), `${nombre}: al apuntar el descanso han cambiado otras jornadas`);
-      ok(/11 h 30/.test(await p.locator(".dsd-det").innerText()), `${nombre}: no enseña el descanso apuntado a mano`);
+      ok(g.jornadas.find(j => j.id === "j3").desc_h === 11.5 && JSON.stringify(g.jornadas.filter(j => j.id !== "j3")) === JSON.stringify(datos.jornadas.filter(j => j.id !== "j3")), `${nombre}: al abrir ha cambiado desc_h u otras jornadas`);
       // Día vacío (hace 3 días): apuntar 22:00 → 06:00 (acaba al día siguiente)
       await ir(3);
       await p.fill("#dsd-ini", "22:00"); await p.fill("#dsd-fin", "06:00"); await p.click("#dsd-guarda"); await p.waitForTimeout(100);
@@ -122,6 +123,33 @@ const H = 3600000;
       await p.reload({ waitUntil: "load" }); await p.waitForTimeout(800);
       ok((await lee()).jornadas.find(j => j.id === "j3").desc_h === 11.5, `${nombre}: tras recargar se ha perdido desc_h`);
     }
+    ok(!errores.length, `${nombre}: errores: ${errores.join(" | ")}`);
+    await ctx.close();
+  }
+  // Horas de descanso apuntadas a mano (desc_h) en la última jornada, acabada hace 14 h: se ven, se avisa si se escriben mal y se pueden cambiar
+  {
+    const nombre = "descanso a mano", ahora = Date.now(), ini = ahora - 22 * H;
+    const datos = { ...VIEJO, jornadas: [{ id: "m1", ini: d(5, 6), fin: d(5, 18), doble: false, partido: false, ferry: false }, { id: "m2", ini, fin: ahora - 14 * H, doble: false, partido: false, ferry: false, desc_h: 11 }] };
+    const ctx = await nav.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: "block" });
+    await ctx.addInitScript(([c]) => { if (!sessionStorage.getItem("sembrado")) { sessionStorage.setItem("sembrado", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-descansos", c); } }, [JSON.stringify(datos)]);
+    await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
+    const p = await ctx.newPage(), errores = []; p.on("pageerror", e => errores.push(e.message));
+    const lee = () => p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-descansos")));
+    const det = async () => { const t = new Date(ini); t.setHours(0, 0, 0, 0); if (!(await p.locator(`[data-dia-desc="${t.getTime()}"]`).count())) await p.locator('[data-sem-mueve="-7"]').click();
+      await p.locator(`[data-dia-desc="${t.getTime()}"]`).click(); await p.waitForTimeout(100); return p.locator(".dsd-det").innerText(); };
+    await p.goto(BASE + "index.html#descansos", { waitUntil: "load" }); await p.waitForTimeout(1500); await p.locator("#bienvenida").click({ timeout: 1000 }).catch(() => {});
+    await p.locator('#v-descansos [data-tab="lista"]').click(); await p.waitForTimeout(300);
+    let t = await det();
+    ok(/Descanso después: 11 h/.test(t) && /apuntado a mano/.test(t), `${nombre}: no se ve (${t.replace(/\s+/g, " ").slice(0, 200)})`);
+    await p.locator('[data-dsd-edita="m2"]').click(); await p.fill("#dsd-desc", "abc"); await p.click("#dsd-guarda"); await p.waitForTimeout(80);
+    ok(/Escribe las horas/.test(await p.locator("#dsd-msg").innerText()), `${nombre}: no avisa de horas mal escritas`);
+    ok((await lee()).jornadas.find(j => j.id === "m2").desc_h === 11, `${nombre}: con horas mal escritas ha cambiado lo guardado`);
+    await p.fill("#dsd-desc", "11,5"); await p.click("#dsd-guarda"); await p.waitForTimeout(150);
+    const g = await lee();
+    ok(g.jornadas.find(j => j.id === "m2").desc_h === 11.5, `${nombre}: no se ha guardado desc_h 11,5`);
+    ok(JSON.stringify(g.jornadas.filter(j => j.id !== "m2")) === JSON.stringify(datos.jornadas.filter(j => j.id !== "m2")) && JSON.stringify(g.lista) === JSON.stringify(datos.lista), `${nombre}: al cambiarlo ha cambiado otra cosa`);
+    t = await p.locator(".dsd-det").innerText();
+    ok(/11 h 30/.test(t) && /apuntado a mano/.test(t), `${nombre}: no enseña el cambiado (${t.replace(/\s+/g, " ").slice(0, 200)})`);
     ok(!errores.length, `${nombre}: errores: ${errores.join(" | ")}`);
     await ctx.close();
   }

@@ -1,17 +1,18 @@
 // Prueba de «Que no se pierda nada» del Registro de actividades (v264). Con el servidor en el 8765: NODE_PATH=$(npm root -g) node pruebas/registro-copia.cjs
 const { chromium } = require("playwright"); const fs = require("fs");
 const MOCK = fs.readFileSync(require("path").join(__dirname, "mock-supabase.js"), "utf8"); const OUT = process.argv[2] || require("os").tmpdir() + "/";
+const BASE = process.env.BASE || "http://localhost:8765/";
+// Lo que ve el conductor (v288: siempre «Modo sencillo»): la ruta se graba con «Grabar mi ruta» y se pregunta «¿Empiezas…?» antes de apuntar
 let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); } else console.log("bien:", t); };
 (async () => {
   const b = await chromium.launch(); const errs = [];
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block", permissions: ["geolocation"], geolocation: { latitude: 41.98, longitude: 2.82, accuracy: 10 }, acceptDownloads: true });
-  await ctx.addInitScript(() => { try { localStorage.setItem("ccoo-registro-modo", "todo"); } catch (_) { /* nada */ } }); // v269: estas pruebas miran «Ver todo»
   await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
   await ctx.route("https://tile.openstreetmap.org/**", r => r.abort());
   await ctx.addInitScript(() => { addEventListener("DOMContentLoaded", () => document.querySelectorAll("#v-registro details").forEach(d => { d.open = true; })); if (localStorage.getItem("ccoo-bienvenida")) return; localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-registro-ruta", JSON.stringify({ on: true })); });
   const p = await ctx.newPage();
   p.on("pageerror", e => errs.push("pageerror " + e.message)); p.on("console", m => { if (m.type() === "error" && !/ERR_FAILED/.test(m.text())) errs.push(m.text()); });
-  const URL = "http://localhost:8765/index.html#registro";
+  const URL = BASE + "index.html#registro";
   const abre = async () => { if (p.url() === URL) await p.reload({ waitUntil: "load" }); else await p.goto(URL, { waitUntil: "load" }); await p.waitForTimeout(1800); await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" }); };
   const t = async s => (await p.textContent(s)).replace(/\s+/g, " ").trim();
   // Lee las dos bases de IndexedDB y localStorage
@@ -26,12 +27,16 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
   await abre();
   ok(await p.isVisible("#rg-guarda"), "sale el panel «Que no se pierda nada»");
   // 1) Al momento
-  await p.click('[data-k="c"]'); await p.waitForTimeout(150);
+  const toca = async (k, ms) => { await p.click(`#rg-botones [data-k="${k}"]`); await p.click("#rg-pide-si"); await p.waitForTimeout(ms); };
+  const graba = () => p.getAttribute("#rg-mapa-yo", "aria-pressed"); // «true»: se está grabando la ruta
+  await toca("c", 150);
   let m = await mira();
   ok(m.ls && m.ls.log.length === 1 && m.copia && m.copia.log.length === 1 && m.copia.seq === m.ls.seq, "Conducción se guarda al momento en el móvil y en la segunda copia (mismo número de cambios)");
+  // «Grabar mi ruta» abre el mapa a media pantalla; se hace pequeño y la ruta se sigue apuntando
+  await p.click("#rg-mapa-yo"); await p.waitForTimeout(900);
   for (let i = 1; i <= 4; i++) { await ctx.setGeolocation({ latitude: 41.98 + i * 0.003, longitude: 2.82 + i * 0.002, accuracy: 12 }); await p.waitForTimeout(250); }
   m = await mira();
-  ok(m.puntos >= 3 && m.puntos === m.puntosCopia, `cada punto va al momento a las dos (${m.puntos} y ${m.puntosCopia})`);
+  ok(await graba() === "true" && m.puntos >= 3 && m.puntos === m.puntosCopia, `cada punto va al momento a las dos (${m.puntos} y ${m.puntosCopia})`);
   console.log("estado:", await t("#rg-guarda-estado"));
   // 2) Se borra el sitio de siempre (actividades y puntos): al abrir se recupera y se avisa
   const antes = m;
@@ -44,19 +49,22 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
   ok(/Conducción/.test(await t("#rg-que")), "la pantalla enseña la conducción recuperada");
   await p.screenshot({ path: OUT + "copia-recuperado.png" });
   await p.click("[data-alerta-ok]"); ok(!(await p.isVisible("#rg-alerta")), "«Entendido» quita el aviso");
-  // 3) La grabación se paró (web cerrada 20 min): aviso con el hueco y sigue sola
-  await p.evaluate(() => localStorage.setItem("ccoo-registro-graba", JSON.stringify({ on: true, ult: Date.now() - 20 * 60000, manual: false })));
+  // 3) La grabación se paró (el móvil cerró la web 15 min): aviso con el hueco y sigue sola (v402: hasta 20 min)
+  await p.evaluate(() => localStorage.setItem("ccoo-registro-graba", JSON.stringify({ on: true, ult: Date.now() - 15 * 60000, manual: true })));
   await abre();
   const al2 = await t("#rg-alerta");
   ok(/dejó de apuntarse/.test(al2) && /Ya se vuelve a apuntar/.test(al2), "aviso del hueco al volver: " + al2.slice(0, 200));
   await ctx.setGeolocation({ latitude: 42.1, longitude: 2.9, accuracy: 9 }); await p.waitForTimeout(600);
-  ok(/Grabando/.test(await t("#rg-ruta-estado")), "y sigue grabando sola");
+  { const q = await mira(); ok(await graba() === "true" && /Grabando/.test(await t("#rg-ruta-estado")) && q.puntos > m.puntos && q.puntos === q.puntosCopia, `y sigue grabando sola, en las dos copias (${m.puntos} → ${q.puntos} y ${q.puntosCopia})`); }
   await p.screenshot({ path: OUT + "copia-hueco.png" });
-  // Con la jornada empezada a mano (sin conducir), también sigue sola
-  await p.click('[data-k="o"]'); await p.waitForTimeout(200);
+  // Con otra actividad (sin conducir), también sigue sola
+  await toca("o", 200);
   await p.evaluate(() => localStorage.setItem("ccoo-registro-graba", JSON.stringify({ on: true, ult: Date.now() - 10 * 60000, manual: true })));
   await abre();
-  ok(/Grabando|Buscando/.test(await t("#rg-ruta-estado")) && /dejó de apuntarse/.test(await t("#rg-alerta")), "jornada empezada a mano: aviso y sigue grabando");
+  ok(/Grabando|Buscando/.test(await t("#rg-ruta-estado")) && /dejó de apuntarse/.test(await t("#rg-alerta")), "con otra actividad: aviso y sigue grabando");
+  // v274 y v402 (a propósito): si pasó más de 20 min, no se vuelve a usar la ubicación sin pedirlo. Lo ya guardado sigue entero
+  { const q = await mira(); await p.evaluate(() => localStorage.setItem("ccoo-registro-graba", JSON.stringify({ on: true, ult: Date.now() - 40 * 60000, manual: true }))); await abre(); const z = await mira();
+    ok(await graba() === "false" && z.puntos >= q.puntos && z.puntos === z.puntosCopia && z.ls.log.length === q.ls.log.length, `web cerrada 40 min: no graba sola y no se pierde nada (${q.puntos} → ${z.puntos} puntos, ${z.ls.log.length} actividades)`); }
   // 4) Copia en archivo y recuperarla en un móvil vacío
   await p.evaluate(() => document.getElementById("rg-guarda").scrollIntoView());
   const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#rg-archivo")]);

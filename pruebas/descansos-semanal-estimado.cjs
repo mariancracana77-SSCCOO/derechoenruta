@@ -21,11 +21,13 @@ const H = 3600000;
     await p.evaluate(() => { document.querySelectorAll("body > *").forEach(e => { const st = getComputedStyle(e); if (st.position === "fixed" && e.offsetHeight > 500 && /Derecho en Ruta/.test(e.innerText || "") && !e.querySelector("#v-descansos")) e.remove(); }); });
     return { ctx, p, errs };
   };
+  // v476: Descansos va por temas. Se lee lo que sale al abrir (resumen) y también el tema «Semanal» (antes estaba todo junto)
+  const lee = async (p) => { const a = await p.locator("#v-descansos").innerText(); await p.click('#desc-tabs [data-sec="semanal"]'); await p.waitForTimeout(400); return a + "\n" + await p.locator("#v-descansos").innerText(); };
   const now = Date.now();
   const j = (ini, fin) => ({ id: "j" + ini, ini, fin, doble: false, partido: false, ferry: false });
   // 1) Una jornada de ayer y ningún descanso semanal
   let { ctx, p, errs } = await abre({ lista: [], jornadas: [j(now - 20 * H, now - 10 * H)], hoy: null });
-  let txt = await p.locator("#v-descansos").innerText();
+  let txt = await lee(p);
   ok(/Sin datos/.test(txt) && /No sé cuándo acabó tu último descanso semanal/.test(txt), "sin semanal apuntado: «Sin datos» y pide apuntarlo");
   ok(!/Empieza el descanso semanal antes del|Tenía que empezar antes del/.test(txt), "sin semanal apuntado: no da fecha de «Empieza el descanso semanal antes del…»");
   if (OUT) { await p.screenshot({ path: OUT + "/semanal-sin-datos-claro.png", fullPage: false }); }
@@ -35,13 +37,13 @@ const H = 3600000;
   await ctx.close();
   // 2) Con un descanso semanal apuntado a mano: todo igual que antes (fecha límite y «Empieza el descanso semanal antes del…»)
   ({ ctx, p, errs } = await abre({ lista: [{ id: "s1", ini: now - 60 * H, fin: now - 12 * H, casa: false, cabina: false }], jornadas: [j(now - 10 * H, now - 2 * H)], hoy: null }));
-  txt = await p.locator("#v-descansos").innerText();
+  txt = await lee(p);
   ok(/Empieza el descanso semanal antes del/.test(txt) && !/No sé cuándo acabó tu último descanso semanal/.test(txt), "con un semanal apuntado: sigue «Empieza el descanso semanal antes del…» y no sale «Sin datos»");
   ok(errs.length === 0, "con semanal: sin errores de JavaScript");
   await ctx.close();
   // 3) Sin nada: pantalla vacía de siempre
   ({ ctx, p, errs } = await abre({ lista: [], jornadas: [], hoy: null }));
-  txt = await p.locator("#v-descansos").innerText();
+  txt = await lee(p);
   ok(/Todavía no hay ningún descanso semanal/.test(txt), "sin jornadas ni descansos: el texto de siempre «Todavía no hay ningún descanso semanal»");
   await ctx.close();
   // 4) Oscuro (captura)

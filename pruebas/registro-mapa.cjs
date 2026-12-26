@@ -3,6 +3,9 @@
 // Uso: NODE_PATH=$(npm root -g) node pruebas/registro-mapa.cjs [carpeta para las capturas]   (servidor en :8765)
 const { chromium } = require("playwright"); const fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"); const OUT = process.argv[2] || require("os").tmpdir() + "/";
+const BASE = process.env.BASE || "http://localhost:8765/";
+// La vista «Ver todo» está escondida desde la v288 (siempre «Modo sencillo»), pero su código sigue: se enciende con su propio botón, sin que se vea
+const VER_TODO = (p) => p.evaluate(() => document.querySelector('#rg-modo [data-modo="todo"]').click());
 let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); } else console.log("bien:", t); };
 (async () => {
   const b = await chromium.launch(); const errs = [];
@@ -14,8 +17,8 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
     const p = await ctx.newPage();
     p.on("pageerror", e => errs.push(nom + " pageerror " + e.message)); p.on("console", m => { if (m.type() === "error" && !/ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(nom + " " + m.text()); });
     await p.clock.install({ time: new Date("2026-12-03T07:00:00") });
-    await p.goto("http://localhost:8765/index.html#registro", { waitUntil: "load" }); await p.clock.runFor(1500);
-    await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" });
+    await p.goto(BASE + "index.html#registro", { waitUntil: "load" }); await p.clock.runFor(1500);
+    await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" }); await VER_TODO(p); await p.clock.runFor(300);
     const t = (s) => p.textContent(s);
     const viaje = () => p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-registro-viaje") || "{}"));
     // Orden: salida y destino, el mapa, los mandos
@@ -96,7 +99,7 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
       pon("ccoo-ruta", "p", () => pon("ccoo-registro-copia", "p", r));
     }));
     await p.click("#rg-auto-btn"); await p.click("#rg-auto-si-fin"); await p.clock.runFor(500);
-    await p.reload({ waitUntil: "load" }); await p.clock.runFor(1500);
+    await p.reload({ waitUntil: "load" }); await p.clock.runFor(1500); await VER_TODO(p); await p.clock.runFor(300);
     ok((await viaje()).ini && (await p.inputValue("#rg-v-ini")) === "Nave de Girona", nom + ": al volver a abrir, la salida sigue ahí");
     for (let i = 0; i < 12; i++) { await p.clock.runFor(1000); await p.waitForTimeout(60); }
     const quedan = await p.evaluate(() => new Promise(r => { const q = indexedDB.open("ccoo-ruta"); q.onsuccess = () => { const g = q.result.transaction("p").objectStore("p").count(); g.onsuccess = () => r(g.result); }; }));

@@ -23,9 +23,10 @@ const abre = async (b, claves, hash = "") => {
   ok(await p.locator("#ar-reg [data-ar-ini]").count() === 1, "Inicio, sin jornada: hay botón «Inicio de jornada» en la tarjeta del Registro de actividades");
   // v344 (Lorena: «Finalizar jornada, JUNTO A INICIO»): los dos botones a la vista, uno al lado del otro, misma altura y ancho; «Finalizar» apagado sin jornada
   const juntos = async (sel) => p.evaluate((sel) => { const a = document.querySelector(sel + " [data-ar-ini], " + sel + " [data-rj-ini]"), f = document.querySelector(sel + " [data-ar-fin], " + sel + " [data-rj-fin]"); if (!a || !f) return null; const A = a.getBoundingClientRect(), F = f.getBoundingClientRect();
-    return { mismaFila: Math.abs(A.top - F.top) < 2, mismoAlto: Math.abs(A.height - F.height) < 2, mismoAncho: Math.abs(A.width - F.width) < 3, juntos: F.left >= A.right - 1 && F.left - A.right < 24, dentro: A.left >= 0 && F.right <= innerWidth + 1, aOff: a.disabled, fOff: f.disabled, aTxt: a.innerText.trim(), fTxt: f.innerText.trim() }; }, sel);
+    return { mismaFila: Math.abs(A.top - F.top) < 2, mismoAlto: Math.abs(A.height - F.height) < 2, mismoAncho: Math.abs(A.width - F.width) < 3, activoGrande: (a.disabled ? F.width / A.width : A.width / F.width) > 1.3, juntos: F.left >= A.right - 1 && F.left - A.right < 24, dentro: A.left >= 0 && F.right <= innerWidth + 1, aOff: a.disabled, fOff: f.disabled, aTxt: a.innerText.trim(), fTxt: f.innerText.trim() }; }, sel);
   let J = await juntos("#ar-reg");
-  ok(J && J.mismaFila && J.mismoAlto && J.mismoAncho && J.juntos && J.dentro, "Inicio y Finalizar se ven JUNTOS, en la misma fila, mismo alto y ancho, dentro de la pantalla " + JSON.stringify(J));
+  // v394 (a propósito, inicio-simple.css): en el Inicio del móvil el botón que toca es naranja y más ancho (1,5 a 1); el otro, discreto
+  ok(J && J.mismaFila && J.mismoAlto && J.activoGrande && J.juntos && J.dentro, "Inicio y Finalizar se ven JUNTOS, en la misma fila y mismo alto, más ancho el que toca, dentro de la pantalla " + JSON.stringify(J));
   ok(J && J.aTxt === "Inicio de jornada" && J.fTxt === "Finalizar jornada" && !J.aOff && J.fOff, "se llaman «Inicio de jornada» y «Finalizar jornada»; sin jornada, «Finalizar» está apagado");
   ok(/Empieza la jornada primero/.test(await p.locator("#ar-reg").innerText()), "y dice «Empieza la jornada primero»");
   if (OUT) await p.locator("#ar-reg").screenshot({ path: OUT + "/inicio-y-finalizar-juntos-sin-jornada-390.png" });
@@ -39,7 +40,7 @@ const abre = async (b, claves, hash = "") => {
   await p.waitForTimeout(500); await p.locator("#ar-reg [data-ar-si]").click(); await p.waitForTimeout(800);
   ok(await p.locator("#ar-reg [data-ar-fin]").count() === 1 && /Finalizar jornada/.test(await p.locator("#ar-reg [data-ar-fin]").innerText()), "con la jornada en marcha el botón es «Finalizar jornada»");
   J = await juntos("#ar-reg");
-  ok(J && J.aOff && !J.fOff && J.mismaFila, "con la jornada en marcha, «Inicio de jornada» queda apagado y «Finalizar jornada» activo, juntos");
+  ok(J && J.aOff && !J.fOff && J.mismaFila && J.mismoAlto && J.activoGrande && J.juntos && J.dentro, "con la jornada en marcha, «Inicio de jornada» queda apagado y «Finalizar jornada» activo, juntos");
   if (OUT) await p.locator("#ar-reg").screenshot({ path: OUT + "/inicio-y-finalizar-juntos-con-jornada-390.png" });
   ok(errs.length === 0, "sin errores de JavaScript " + errs.join("|"));
   await ctx.close();

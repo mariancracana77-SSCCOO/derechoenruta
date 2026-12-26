@@ -2,6 +2,9 @@
 // Uso: NODE_PATH=$(npm root -g) node pruebas/registro-auto.cjs [carpeta para las capturas]
 const { chromium } = require("playwright"); const fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"); const OUT = process.argv[2] || require("os").tmpdir() + "/";
+const BASE = process.env.BASE || "http://localhost:8765/";
+// La vista «Ver todo» está escondida desde la v288 (siempre «Modo sencillo»), pero su código sigue: se enciende con su propio botón, sin que se vea
+const VER_TODO = (p) => p.evaluate(() => document.querySelector('#rg-modo [data-modo="todo"]').click());
 let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); } else console.log("bien:", t); };
 (async () => {
   const b = await chromium.launch(); const errs = [];
@@ -14,8 +17,8 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
     const p = await ctx.newPage();
     p.on("pageerror", e => errs.push(nom + " pageerror " + e.message)); p.on("console", m => { if (m.type() === "error" && !/ERR_FAILED|Failed to load resource/.test(m.text())) errs.push(nom + " " + m.text()); });
     await p.clock.install({ time: new Date("2026-12-03T07:00:00") });
-    await p.goto("http://localhost:8765/index.html#registro", { waitUntil: "load" }); await p.clock.runFor(1500);
-    await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" });
+    await p.goto(BASE + "index.html#registro", { waitUntil: "load" }); await p.clock.runFor(1500);
+    await p.addStyleTag({ content: "#bienvenida,.aviso-privacidad,.banda-instalar{display:none!important}" }); await VER_TODO(p); await p.clock.runFor(300);
     // Orden: lo escrito arriba, después el modo ruta con el mapa y el botón
     const orden = await p.evaluate(() => { const y = (s) => document.querySelector(s).getBoundingClientRect().top; return y("#rg-botones") < y("#rg-ruta") && y("#rg-mapa-sitio") <= y("#rg-auto-btn") && y("#rg-auto-btn") < y("#rg-ruta-onoff"); });
     ok(orden && await p.isVisible("[data-k='c']") && await p.isVisible("#rg-marcas"), nom + ": arriba lo escrito; abajo el modo ruta con el mapa y el botón");
@@ -76,11 +79,13 @@ let mal = 0; const ok = (c, t) => { if (!c) { mal++; console.log("FALLA:", t); }
     await p.click("#rg-auto-borra"); await p.click("#rg-auto-si-borra"); await p.clock.runFor(300);
     ok(!(await p.isVisible("#rg-auto")) && await p.evaluate(() => JSON.parse(localStorage.getItem("ccoo-registro")).log.length) === 3, nom + ": borrar lo automático no toca lo de arriba");
     ok(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), nom + ": sin scroll lateral");
-    // El botón «Ver la ruta de hoy en el mapa» lleva al mapa
+    // El botón «Ver la ruta de hoy en el mapa» (v274 y v427: solo en «Modo sencillo», el que ve el conductor) lleva al mapa, sin ponerse a grabar
+    await p.evaluate(() => document.querySelector('#rg-modo [data-modo="sencillo"]').click()); await p.clock.runFor(300);
+    ok(!(await p.isVisible("#rg-mapa-sitio")), nom + ": en «Modo sencillo» el mapa no sale hasta pedirlo");
     await p.evaluate(() => scrollTo(0, 0)); await p.click("#rg-ruta-mapa"); await p.clock.runFor(1500); await p.waitForTimeout(1200);
-    ok(await p.evaluate(() => { const r = document.getElementById("rg-mapa-sitio").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), nom + ": «Ver la ruta de hoy en el mapa» lleva al mapa");
+    ok(await p.evaluate(() => { const c = document.querySelector("#rg-mapa-sitio .rg-mapa-capa.rg-mapa-grande, .rg-mapa-capa.rg-mapa-grande"), q = c && c.getBoundingClientRect(); return !!q && q.height > 250 && q.top < innerHeight && q.bottom > 0 && getComputedStyle(c).display !== "none"; }) && await p.getAttribute("#rg-mapa-yo", "aria-pressed") === "false", nom + ": «Ver la ruta de hoy en el mapa» lleva al mapa");
     await ctx.close();
   }
   ok(!errs.length, "sin errores: " + JSON.stringify(errs.slice(0, 4)));
-  await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN");
+  await b.close(); console.log(mal ? mal + " FALLAN" : "TODO BIEN"); process.exit(mal ? 1 : 0);
 })();

@@ -45,8 +45,8 @@ const idbTodo = (p) => p.evaluate(() => new Promise(res => { try { const r = ind
   let totalNormal = "";
   { const gan = JSON.stringify({ dias: { [new Date().toISOString().slice(0, 10)]: { 2: 1, 22: 3 } }, libres: {}, salario: "", precio: {}, oculto: {}, fijo: {}, tab: "dia", dia: "", semana: "", mes: "", inicio: "" });
     // referencia: aparato normal con los mismos datos
-    const c0 = await ctxNuevo(nav); await c0.addInitScript(g => { try { if (!localStorage.getItem("ccoo-ganancias")) localStorage.setItem("ccoo-ganancias", g); localStorage.setItem("ccoo-aviso-privacidad", "1"); } catch (e) {} }, gan); const r0 = await abre(c0, "normal");
-    await r0.p.goto(BASE + "index.html?c=normal#ganancias"); await r0.p.waitForTimeout(2500); totalNormal = await r0.p.evaluate(() => (document.getElementById("gan-dia") || {}).innerText || ""); await c0.close();
+    const c0 = await ctxNuevo(nav); await c0.addInitScript(g => { try { if (!localStorage.getItem("ccoo-ganancias")) localStorage.setItem("ccoo-ganancias", g); localStorage.setItem("ccoo-aviso-privacidad", "1"); } catch (e) {} }, gan); await abre(c0, "normal");
+    const r0 = await abre(c0, "normal", "#ganancias"); await r0.p.waitForTimeout(1500); /* se abre igual que el bloqueado (directo en Mis incentivos): así solo cambia el almacén */ totalNormal = await r0.p.evaluate(() => (document.getElementById("gan-dia") || {}).innerText || ""); await c0.close();
     const ctx = await ctxNuevo(nav); const a = await abre(ctx, "bloq"); const e = await estado(a.p);
     ok(e.al.modo === "memoria" && e.al.seguro === true, "2 bloqueado+IDB: modo memoria y seguro=true (" + JSON.stringify([e.al.modo, e.al.seguro]) + ")");
     ok(!e.rojo && e.nota, "2 sin aviso rojo, con nota discreta");

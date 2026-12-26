@@ -17,7 +17,7 @@ const CAP = process.argv[2];
   const F1 = await hazFoto(900, 1500, "hoja1.jpg"), F2 = await hazFoto(1400, 900, "hoja2.jpg");
   let mal = 0; const ok = (c, t) => { if (c) console.log("OK  " + t); else { mal++; console.log("MAL " + t); } };
   for (const [ancho, oscuro] of [[320, false], [412, true], [1280, false]]) {
-    const ctx = await b.newContext({ viewport: { width: ancho, height: ancho < 500 ? 800 : 900 }, colorScheme: oscuro ? "dark" : "light", hasTouch: ancho < 500, deviceScaleFactor: CAP ? 2 : 1 });
+    const ctx = await b.newContext({ viewport: { width: ancho, height: ancho < 500 ? 800 : 900 }, colorScheme: oscuro ? "dark" : "light", hasTouch: ancho < 500, serviceWorkers: "block", /* con ctx.route, Chromium no deja instalar el service worker y sale un error que en un móvil no pasa (el de verdad lo mira navegador.cjs) */ deviceScaleFactor: CAP ? 2 : 1 });
     await ctx.addInitScript(() => { try { localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-bienvenida", String(Date.now())); localStorage.setItem("ccoo-ganancias", JSON.stringify({ dias: {}, libres: {}, tab: "semana" })); } catch (e) {} });
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
     const p = await ctx.newPage(), errores = [];

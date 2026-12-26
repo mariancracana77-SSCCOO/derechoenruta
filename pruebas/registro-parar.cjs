@@ -42,6 +42,8 @@ const H = 3600000;
     }
     ok(await vis('#rg-v-sencillo, #v-registro') && !(await vis("#rg-parar")), tema + ": sin actividad no sale «Parar»");
     await p.click('#rg-botones [data-k="c"]'); await p.waitForTimeout(300);
+    ok(await vis("#rg-pide-si") && !(await vis("#rg-parar")), tema + ": primero pregunta «¿Empiezas…?» y todavía no hay nada que parar");
+    await p.click("#rg-pide-si"); await p.waitForTimeout(300);
     ok(await vis("#rg-parar") && !(await vis("#rg-parar-pide")), tema + ": con una actividad en marcha sale «Parar»");
     await p.click("#rg-parar"); await p.waitForTimeout(200);
     ok(await vis("#rg-parar-pide"), tema + ": pregunta «¿Paras ahora?»");

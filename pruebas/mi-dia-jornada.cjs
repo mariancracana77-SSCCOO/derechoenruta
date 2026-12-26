@@ -6,12 +6,17 @@ const { chromium } = require("playwright"), fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = process.env.BASE || "http://localhost:8765/";
 let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
 const H = 3600000;
+// Un miércoles laborable a las 15:00, siempre el mismo: si hoy es festivo la pantallita lo dice primero (se comprueba aparte, abajo)
+const T0 = new Date(2026, 10, 18, 15, 0).getTime(), SANT_ESTEVE = new Date(2026, 11, 26, 15, 0).getTime();
+const RELOJ = (t) => { const R = Date, dif = t - R.now(); class F extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + dif); } static now() { return R.now() + dif; } } window.Date = F; };
+// En el móvil el Inicio es siempre la vista sencilla (v394 y v401) y la cabina no se ve; en el ordenador sí. Su código sigue entero: para medirla en estrecho se quita la vista sencilla
+const CABINA = (p) => p.evaluate(() => { document.documentElement.classList.remove("ini-simple"); dispatchEvent(new Event("resize")); });
 (async () => {
   const b = await chromium.launch();
-  const caso = async (log) => {
-    const ctx = await b.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: "block", colorScheme: "light" });
+  const caso = async (log, T = T0, w = 1280) => {
+    const ctx = await b.newContext({ viewport: { width: w, height: 780 }, serviceWorkers: "block", colorScheme: "light" });
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
-    const n = Date.now();
+    const n = T; await ctx.addInitScript(RELOJ, T);
     await ctx.addInitScript(([n, log]) => {
       if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1");
       localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
@@ -20,11 +25,12 @@ const H = 3600000;
     }, [n, log]);
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
     await p.goto(BASE + "index.html#inicio"); await p.waitForTimeout(3500);
-    const t = await p.evaluate(() => document.body.innerText), on = await p.evaluate(() => [...document.querySelectorAll(".cb-tq.cb-on")].map(e => e.dataset.tq).join(""));
+    const t = await p.evaluate(() => document.body.innerText), on = await p.evaluate(() => [...document.querySelectorAll(".cb-tq.cb-on")].map(e => e.dataset.tq).join("")), ve = await p.evaluate(() => { const e = document.querySelector(".cb-lcd"); return !!e && e.getBoundingClientRect().width > 0; });
     await ctx.close();
-    return { t, errs, on };
+    return { t, errs, on, ve };
   };
   let r = await caso([["o", 1]]);
+  ok(r.ve, "en el ordenador se ve la cabina con su pantallita");
   ok(/Estás trabajando/.test(r.t) && !/Cargando/.test(r.t), "«Otros trabajos» sale como «Estás trabajando», no «Cargando»");
   ok(r.on === "o", "v335: encendido el símbolo de Otros trabajos (" + r.on + ")");
   ok(/Descansa a las/.test(r.t), "con «Otros trabajos» también dice «Descansa a las…»");
@@ -37,11 +43,17 @@ const H = 3600000;
   ok(/Estás conduciendo/.test(r.t) && /Descansa a las/.test(r.t) && r.on === "c", "conduciendo: «Estás conduciendo», su símbolo y «Descansa a las…»");
   r = await caso([["c", 20]]); // última actividad de hace 20 h con la jornada abierta: no se da por hecho que conduce
   ok(!/Estás conduciendo/.test(r.t) && /Tu jornada sigue en marcha/.test(r.t) && r.on === "", "jornada abierta sin actividad reciente: no dice «Estás conduciendo», ningún símbolo encendido, dice «Tu jornada sigue en marcha»");
+  // En festivo, la pantallita dice primero la fiesta y luego la hora de descansar
+  r = await caso([["o", 1]], SANT_ESTEVE);
+  ok(/Hoy es festivo: Sant Esteve/.test(r.t) && /Descansa a las/.test(r.t) && r.on === "o", "en festivo: lo dice primero, con «Descansa a las…» y el símbolo encendido");
+  // En el móvil (vista sencilla): sin cabina, con lo mismo en la tarjeta del Registro y en los tres datos
+  r = await caso([["o", 1]], T0, 360);
+  ok(!r.ve && /Otros trabajos/.test(r.t) && !/Cargando/.test(r.t) && /Descansa a las/.test(r.t) && /Conducido/.test(r.t) && /Ganado hoy/.test(r.t), "móvil: vista sencilla, «Otros trabajos», «Descansa a las…» y los tres datos");
   // v335 (revisor severo 10/12): medidas con letra grande, 320 px, rumano; la hora de descansar entera; contraste de noche; la tarjeta y la cabina dicen lo mismo
   const medir = async (w, opc) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: "block", colorScheme: "dark" });
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
-    const n = Date.now();
+    const n = T0; await ctx.addInitScript(RELOJ, T0);
     await ctx.addInitScript(([n, opc]) => {
       if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1");
       localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
@@ -52,7 +64,7 @@ const H = 3600000;
       if (opc.auto) localStorage.setItem("ccoo-registro-auto", JSON.stringify({ on: true, log: opc.auto.map(([k, h]) => ({ k, s: n - h * 3600000 })) }));
     }, [n, opc]);
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
-    await p.goto(BASE + "index.html#inicio"); await p.waitForTimeout(3200);
+    await p.goto(BASE + "index.html#inicio"); await p.waitForTimeout(3200); await CABINA(p); await p.waitForTimeout(500);
     if (opc.html150 || opc.htmlPct) { await p.evaluate((pct) => { document.documentElement.style.fontSize = pct + "%"; }, opc.htmlPct || 150); await p.waitForTimeout(400); }
     const r = await p.evaluate(() => {
       const cab = document.querySelector("#cb-cab").getBoundingClientRect(), ems = [...document.querySelectorAll(".cb-tq em")], cajas = ems.map(e => e.getBoundingClientRect());

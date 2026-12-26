@@ -1,15 +1,23 @@
 // «Que no falte NADA» (orden de Lorena, 6/12/2026) para el cambio de diseño de Derecho en Ruta (Acción rápida).
-// Uso: NODE_PATH=$(npm root -g) node pruebas/nada-se-pierde.cjs <carpeta vieja (v276)> [informe.md] [carpeta capturas]
+// Uso: NODE_PATH=$(npm root -g) node pruebas/nada-se-pierde.cjs [carpeta vieja (v276)] [informe.md] [carpeta capturas]
+// Sin carpeta vieja, saca ella sola la v276 del historial de git a una carpeta temporal (y la borra al acabar).
+// Lo que se quitó A PROPÓSITO después de la v276 está en RETIRADO, con su versión y su sustituto, que se comprueba. Todo lo demás
+// que falte es un fallo: no se apunta nada ahí sin que lo haya pedido Lorena o el padre.
 // Sirve la versión vieja y la de esta carpeta en dos puertos y comprueba:
 //  1) Cada herramienta (TARJETAS_COND) y cada pantalla del sindicato que se veía antes tiene su enlace en la nueva
 //     (Inicio, barra de abajo o «Más»), y las de «En ruta» están a 2 toques como mucho desde el Inicio.
-//  2) Mis incentivos: con los mismos datos guardados, día, semana, mes, km y nómina salen IGUAL (mismo texto, céntimo a céntimo).
+//  2) Mis incentivos: con los mismos datos guardados, día, semana, mes, km y nómina salen IGUAL (cada texto y cada importe de antes
+//     sigue, en el mismo orden, céntimo a céntimo, y no aparece ningún importe nuevo); en Semana, los 7 días y las otras semanas también.
 //  3) Inicio, Más y Mis incentivos en rumano, con letra muy grande, claro y oscuro, y sin conexión: sin errores ni scroll lateral.
 // Las claves ccoo-*, las 6 bases y llevar/traer las prueban actualizar-sin-red.cjs y mudanza.cjs.
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
-const VIEJA = process.argv[2], INFORME = process.argv[3] || "", CAP = process.argv[4] || "";
-if (!VIEJA) { console.error("Uso: node pruebas/nada-se-pierde.cjs <vieja> [informe.md] [capturas]"); process.exit(2); }
+const os = require("os"), { execSync } = require("child_process");
+const V276 = "df44c14"; // «v276» en el historial
+const sacaVieja = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "dr-v276-")); execSync(`git archive ${V276} | tar -x -C "${d}"`, { cwd: path.join(__dirname, ".."), shell: "/bin/bash" });
+  process.on("exit", () => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const VIEJA = process.argv[2] || sacaVieja(), INFORME = process.argv[3] || "", CAP = process.argv[4] || "";
+if (!fs.existsSync(path.join(VIEJA, "index.html"))) { console.error("No está la versión vieja en " + VIEJA); process.exit(2); }
 const MOCK = fs.readFileSync(path.join(__dirname, "mock-supabase.js"), "utf8");
 const NUEVA = path.join(__dirname, "..");
 const TIPOS = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
@@ -17,6 +25,25 @@ const sirve = (dir, puerto) => new Promise(ok => { const s = http.createServer((
   fs.readFile(path.join(dir, f), (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { "Content-Type": TIPOS[path.extname(f)] || "application/octet-stream" }); r.end(d); } }); }); s.listen(puerto, () => ok(s)); });
 const filas = [], fallos = [];
 const fila = (que, antes, despues, ok) => { filas.push([que, antes, despues, ok ? "OK" : "FALTA"]); if (!ok) fallos.push(que); };
+
+// Retirado a propósito después de la v276. en: solo en esas herramientas (sin poner = en todas). ahora: [pantalla, selector que tiene que verse]
+const IDIOMA = { v: "v479: un solo selector de idioma, el de arriba", ahora: ["", "#ar-idi"] };
+const RETIRADO = {
+  pestanas: { avisos: "v306", actas: "v306", "ap-actas-prl": "v306", convenio: "v306", documentos: "v306", info: "v306", calendario: "v306" }, // lo del sindicato (Lorena)
+  enlaces: { "App del Comité": "v299: «Quitado de momento»", "Web del sindicato": "v306" },
+  controles: [
+    { que: /^select:select-one:EspañolCatalà/, ...IDIOMA }, { que: /^button:button:Español$/, ...IDIOMA },
+    { que: /^select#(desc|gan|apc-guia)-idioma$/, en: ["descansos", "ganancias", "aparcar"], ...IDIOMA },
+    { que: /^a:Hablar con un delegado$/, v: "v306: era del sindicato" },
+    { que: /^button\[data-oculta-recupera\]$/, en: ["descansos"], v: "el cuadro de la app antigua pasó a «Ajustes»", ahora: ["descansos", '#desc-recupera-aj [data-pulsa="desc-recupera"]', '[data-tab="ajustes"]', "#desc-recupera-aj summary"] },
+    { que: /^button#desc-empieza$/, en: ["descansos"], v: "v476: la jornada se empieza en «Actividades»", ahora: ["registro", "[data-rj-ini]"] },
+    { que: /^input#desc-hoy-hora$/, en: ["descansos"], v: "v476: con la jornada en marcha, «Cambiar la hora de inicio»", ahora: ["descansos", "#desc-hoy-cambia", "#desc-cambia-d summary"], jornada: true },
+    { que: /^input#desc-hoy-doble$/, en: ["descansos"], v: "v476: con la jornada en marcha, «Hoy voy con otro conductor»", ahora: ["descansos", "#desc-hoy-doble2", "#desc-cambia-d summary"], jornada: true },
+    { que: /^button\[data-apunte,data-dt\]$/, en: ["descansos"], v: "v476: las mismas opciones, en la hoja «Apuntar descanso»", ahora: ["descansos", '#ap-hoja [data-apunte="jornada"]', "#desc-apunta"], tambien: ['#ap-hoja [data-apunte="semanal"]', '#ap-hoja [data-apunte="comp"]'] },
+    { que: /^input#dsd-desc$/, en: ["descansos"], v: "v288: se calcula solo; a mano, en «Apuntar descanso» > «Descanso diario»", ahora: ["descansos", "#desc-d-ini", "#desc-apunta", '#ap-hoja [data-apunte="diario"]'], tambien: ["#desc-d-fin"] },
+    { que: /^summary:Lo apuntado$/, en: ["registro"], v: "ahora «Lo apuntado: borrar o apuntar a mano»", ahora: ["registro", "#rg-lista"], existe: true },
+  ],
+};
 
 // Datos de ejemplo de Mis incentivos: semana y mes de hoy, con dietas, festivo, km, fraccionadas y pluses
 function datosGanancias() {
@@ -65,31 +92,55 @@ const ir = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); a
   for (const [h, n] of antes.fijas) {
     if (h === "inicio") continue;
     const t = alcance(h) || (h.startsWith("ap-") && todo.includes(h) ? 3 : 0);
+    if (!t && RETIRADO.pestanas[h]) { const s = h !== "calendario" || todo.includes("micalendario") || uno.includes("micalendario"); fila(`${n} (#${h})`, "pestaña de arriba", `quitado a propósito (${RETIRADO.pestanas[h]})${h === "calendario" ? "; queda «Mi calendario»" : ""}`, s); continue; }
     fila(`${n} (#${h})`, "pestaña de arriba", t ? `Más › Del sindicato (${t} toque${t > 1 ? "s" : ""})` : "NO ESTÁ", t > 0 || h === "ap-zona-conductores");
   }
   const extra = [["Idioma", "#ar-idi"], ["Mis datos (llevar / traer)", "#v-mas [data-mudanza]"], ["Letra y colores", "#v-mas [data-aa]"], ["App del Comité", "#ar-otras a[href*='Comite']"], ["Web del sindicato", "#ar-otras a[href*='SSCCOO']"], ["Buscar en toda la app", "#v-mas a[href='#buscar']"], ["Aviso legal y privacidad", "#ar-otras a[href='#privacidad']"]];
-  for (const [n, sel] of extra) fila(n, "cabecera o pie", (await pn.$(sel)) ? "en Más" : "NO ESTÁ", !!(await pn.$(sel)));
+  for (const [n, sel] of extra) if (RETIRADO.enlaces[n] && !(await pn.$(sel))) fila(n, "cabecera o pie", `quitado a propósito (${RETIRADO.enlaces[n]})`, true); else fila(n, "cabecera o pie", (await pn.$(sel)) ? "en Más" : "NO ESTÁ", !!(await pn.$(sel)));
   fila("Sin errores de JavaScript (nueva)", "", en.length ? en.join(" | ") : "ninguno", !en.length);
   await cn.close();
 
   // ---- 2) Mis incentivos igual al céntimo ----
-  const lee = async (base) => {
+  // Cada trozo de texto que se ve en una pestaña, en orden (sin los días, la lista de semanas ni «Ver en detalle», que se miran aparte)
+  const textos = (sel) => { const e = document.querySelector(sel), o = []; if (!e) return ["(no hay)"]; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const t = n.data.replace(/\s+/g, " ").trim(); if (t && !n.parentElement.closest("#gan-semana .gan-dias, #gan-semana .gan-desp, #gan-aparte")) o.push(t); } return o; };
+  const lee = async (base, otras) => {
     const { p, ctx } = await abre(nav, base, { gan: true }); await ir(p, "ganancias"); await p.waitForTimeout(1200);
     const r = {};
     r.tira = await p.$eval("#gan-tira", e => e.textContent.replace(/\s+/g, " ").trim());
     for (const t of ["dia", "semana", "mes", "km"]) {
       await p.evaluate(t => { const b = document.querySelector(`#v-ganancias [data-gtab="${t}"]`); if (b) b.click(); }, t); await p.waitForTimeout(500);
-      r[t] = await p.$eval(`#gan-${t}`, e => e.textContent.replace(/\s+/g, " ").trim()).catch(() => "(no hay)");
+      r[t] = await p.evaluate(textos, "#gan-" + t);
+      if (t === "semana") {
+        r.dias = await p.$$eval("#gan-semana .gan-dias [data-ir-dia]", l => l.map(b => b.dataset.irDia + " " + ((b.textContent.match(/\d[\d.]*,\d\d/) || [])[0] || (/Libre/.test(b.textContent) ? "Libre" : /Sin apuntar/.test(b.textContent + (b.getAttribute("aria-label") || "")) ? "Sin apuntar" : "?"))));
+        r.sems = await p.$$eval("#gan-semana .gan-todas [data-ir-sem]", l => l.map(b => b.dataset.irSem + " " + b.querySelector("b").textContent.replace(/\s+/g, " ").trim()));
+      }
+    }
+    // En la nueva, las otras semanas se ven de una en una: se va hacia atrás con la flecha y se mira su total
+    if (otras) { r.sems = [];
+      await p.evaluate(() => document.querySelector('#v-ganancias [data-gtab="semana"]').click()); await p.waitForTimeout(400);
+      for (const f of otras) {
+        for (let i = 0; i < 12 && !(await p.$(`#gan-semana [data-ir-dia="${f}"]`)); i++) { await p.click('#gan-semana .gan-nav [data-sem="-7"]'); await p.waitForTimeout(250); }
+        r.sems.push(f + " " + await p.$eval("#gan-semana .gan-total b", e => e.textContent.replace(/\s+/g, " ").trim()));
+      }
+      await p.evaluate(() => document.querySelector('#v-ganancias [data-gtab="km"]').click()); await p.waitForTimeout(300); // como lo deja la vieja, para comparar lo guardado
     }
     r.datos = await p.evaluate(() => localStorage.getItem("ccoo-ganancias"));
     if (CAP && base === N) await p.screenshot({ path: path.join(CAP, "incentivos-nueva.png"), fullPage: true });
     await ctx.close(); return r;
   };
-  const gv = await lee(V), gn = await lee(N);
-  for (const k of ["tira", "dia", "semana", "mes", "km"]) {
-    const igual = gv[k] === gn[k], cifras = (s) => (s.match(/\d[\d.]*,\d\d/g) || []).join(" ");
-    fila(`Mis incentivos: ${k === "tira" ? "resumen Hoy / Semana / Mes" : "pestaña " + k}`, cifras(gv[k]).slice(0, 80) || "(sin cifras)", igual ? "idéntico (texto y cifras)" : "DISTINTO: " + cifras(gn[k]).slice(0, 80), igual);
+  const gv = await lee(V), gn = await lee(N, gv.sems.map(x => x.slice(0, 10)));
+  const cifras = (l) => l.filter(x => /\d,\d\d/.test(x)).join(" ");
+  fila("Mis incentivos: resumen Hoy / Semana / Mes", gv.tira.slice(0, 80), gv.tira === gn.tira ? "idéntico (texto y cifras)" : "DISTINTO: " + gn.tira.slice(0, 80), gv.tira === gn.tira);
+  for (const k of ["dia", "semana", "mes", "km"]) {
+    // Cambios de texto a propósito: «Plaça» es ahora «Plaza», con su placa dibujada en vez de la «P»
+    const antesK = gv[k].filter(x => x !== "P").map(x => x === "Plaça" ? "Plaza" : x), faltan = [], usados = new Set(); let i = 0;
+    for (const x of antesK) { const q = gn[k].indexOf(x, i); if (q < 0) faltan.push(x); else { usados.add(q); i = q + 1; } }
+    const nuevos = gn[k].filter((x, q) => !usados.has(q) && /\d,\d\d|€/.test(x)); // ningún importe que antes no estuviera
+    fila(`Mis incentivos: pestaña ${k}`, cifras(gv[k]).slice(0, 80) || "(sin cifras)", !faltan.length && !nuevos.length ? `los ${antesK.length} textos e importes siguen, en el mismo orden` : `FALTA: ${faltan.join(" / ")} · IMPORTES NUEVOS: ${nuevos.join(" / ")}`, antesK.length > 5 && !faltan.length && !nuevos.length);
   }
+  for (const [k, n] of [["dias", "los 7 días de la semana"], ["sems", "el total de cada semana"]])
+    fila(`Mis incentivos: ${n}`, gv[k].join("; "), gv[k].join() === gn[k].join() ? "igual" : "DISTINTO: " + gn[k].join("; "), gv[k].length >= (k === "dias" ? 7 : 2) && gv[k].join() === gn[k].join());
   fila("Mis incentivos: lo guardado («ccoo-ganancias»)", "", gv.datos === gn.datos ? "igual" : "cambia", JSON.parse(gv.datos).dias && JSON.stringify(JSON.parse(gv.datos).dias) === JSON.stringify(JSON.parse(gn.datos).dias));
 
   // ---- 3) Rumano, letra muy grande, claro y oscuro, sin conexión ----
@@ -124,13 +175,31 @@ const ir = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); a
     }, hash);
     await ctx.close(); return r;
   };
+  // El sustituto de algo retirado tiene que verse de verdad en la nueva (si hace falta, con una jornada empezada como la empieza el conductor)
+  const vistos = {};
+  const sustituto = async (h, q) => {
+    if (!q.ahora) return true;
+    const [pant, sel, ...toques] = q.ahora, clave = (pant || h) + sel; if (clave in vistos) return vistos[clave];
+    const { p, ctx } = await abre(nav, N, { gan: true }); let ok = false;
+    try {
+      if (q.jornada) { await ir(p, "registro"); await p.click("#v-registro [data-rj-ini]"); await p.waitForTimeout(300); await p.click('#v-registro [data-k="o"]'); await p.waitForTimeout(300); const si = await p.$("#rg-pide-si"); if (si) await si.click(); await p.waitForTimeout(500); }
+      await ir(p, pant || h); await p.waitForTimeout(600);
+      for (const t of toques) { await p.locator(t + ":visible").first().click({ timeout: 4000 }); await p.waitForTimeout(300); }
+      ok = true; for (const s of [sel, ...(q.tambien || [])]) ok = ok && (q.existe ? await p.locator(s).count() : await p.locator(s + ":visible").count()) > 0;
+    } catch (e) { ok = false; console.error("sustituto", clave, String(e.message).split("\n")[0]); }
+    await ctx.close(); return (vistos[clave] = ok);
+  };
   for (const [h, n] of antes.tarj) {
     if (h === "utilidades") continue;
     const a = await inventario(V, h), b = await inventario(N, h);
     if (!a) { fila(`${n}: funciones`, "(no abre)", "(no abre)", true); continue; }
     if (!b) { fila(`${n}: funciones`, a.length + " controles", "NO ABRE", false); continue; }
-    const faltan = a.filter(x => !b.includes(x));
-    fila(`${n}: botones, campos y ajustes`, a.length + " controles", faltan.length ? "FALTAN " + faltan.length + ": " + faltan.slice(0, 6).join("; ") : "los " + a.length + " siguen (la nueva tiene " + b.length + ")", !faltan.length);
+    const quitados = [], faltan = [];
+    for (const x of a.filter(x => !b.includes(x))) {
+      const q = RETIRADO.controles.find(q => q.que.test(x) && (!q.en || q.en.includes(h)));
+      if (q && await sustituto(h, q)) quitados.push(`${x} (${q.v})`); else faltan.push(x + (q ? " (no sale su sustituto)" : ""));
+    }
+    fila(`${n}: botones, campos y ajustes`, a.length + " controles", faltan.length ? "FALTAN " + faltan.length + ": " + faltan.join("; ") : `${a.length - quitados.length} siguen (la nueva tiene ${b.length})${quitados.length ? "; a propósito: " + quitados.join("; ") : ""}`, !faltan.length);
   }
 
   await nav.close(); sv.close(); sn.close();

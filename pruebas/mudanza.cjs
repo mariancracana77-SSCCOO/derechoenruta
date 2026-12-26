@@ -49,7 +49,11 @@ const ls = (p, k) => p.evaluate(k => localStorage.getItem(k), k);
 const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(sel) : null; await (el || p).screenshot({ path: path.join(CAP, n + ".png") }); };
 
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ acceptDownloads: true, deviceScaleFactor: 1, serviceWorkers: "block" });
+  const b = await chromium.launch(); const ctx = await b.newContext({ acceptDownloads: true, deviceScaleFactor: 1, serviceWorkers: "block",
+    userAgent: "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36" });
+  // v308: la app no cuenta robots (navigator.webdriver) y espera un toque de persona; aquí se prueba como un móvil de verdad.
+  // La presentación de la web (v356) no sale en las pruebas automáticas: se deja vista, que es lo mismo que hacía antes
+  await ctx.addInitScript(() => { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false, configurable: true }); try { localStorage.setItem("ccoo-web-intro", "0"); } catch (_) {} });
   await sirve(ctx, VIEJA); await sirve(ctx, NUEVA);
   // 1) Dirección de siempre: aviso y «Llevarme mis datos»
   const v = await abrir(ctx, VIEJA);
@@ -181,9 +185,9 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   for (const w of [320, 360, 412, 768, 1280]) {
     const pg = await abrir(ctx, VIEJA, "light", w);
     const r = await pg.evaluate(() => { const b = document.getElementById("cab-app"), q = b?.getBoundingClientRect();
-      return { ok: !!b && q.width > 30 && q.left >= 0 && q.right <= innerWidth && getComputedStyle(b).display !== "none", junto: b?.nextElementSibling?.hasAttribute("data-aa") || !!b?.closest(".ar-marca"), // Acción rápida: en la fila de arriba del Inicio
+      return { ok: !!b && q.width > 30 && q.left >= 0 && q.right <= innerWidth && getComputedStyle(b).display !== "none", junto: (() => { const l = b?.closest("#ar-barra-d")?.querySelector("[data-ar-letra]"), z = l?.getBoundingClientRect(); return !!z && z.width > 30 && z.left >= 0 && Math.abs(z.top - q.top) < 4 && z.right <= q.left; })(), // barra de arriba: en la misma fila que «Letra»
        lat: document.documentElement.scrollWidth > innerWidth }; });
-    bien(r.ok && r.junto && !r.lat, `github.io ${w} px: botón «App nueva» a la vista junto a «Aa», sin scroll lateral`);
+    bien(r.ok && r.junto && !r.lat, `github.io ${w} px: botón «App nueva» a la vista en la barra de arriba, junto a «Letra», sin scroll lateral`);
     if (w === 320) { await pg.click("#cab-app"); bien(await pg.waitForSelector(".modal.mudanza a.mud-ir[href='https://derechoenruta.app/']").then(() => true, () => false), "«App nueva» abre «Pasar mis datos» con el enlace a la nueva"); }
     await pg.close();
   }
@@ -210,7 +214,7 @@ const cap = async (p, n, sel) => { if (!CAP) return; const el = sel ? await p.$(
   bien(await v.$("#banda-nueva") === null, "en github.io NO sale la bienvenida de la nueva");
   const nb = await abrir(ctx, NUEVA, "light", 390);
   bien(await nb.$("#banda-nueva") !== null, "en derechoenruta.app sale la bienvenida (instalar y traer datos)");
-  bien(await nb.evaluate(() => { const b = document.getElementById("banda-nueva"); return b && (b.nextElementSibling?.classList.contains("portada") || b.parentElement?.classList.contains("ar-inicio")) && b.getBoundingClientRect().top < 700; }), "la bienvenida está arriba del inicio");
+  bien(await nb.evaluate(() => { const b = document.getElementById("banda-nueva"); return b && (b.nextElementSibling?.classList.contains("portada") || b.parentElement?.classList.contains("ar-inicio")) && b.getBoundingClientRect().top < 700; }), "la bienvenida está arriba del inicio (se ve al abrir, sin bajar)");
   await cap(nb, "13-bienvenida-nueva-claro", "#banda-nueva");
   await nb.click("#banda-nueva [data-bn='instalar']"); await nb.waitForSelector("#ins-tit");
   bien(await nb.$$eval(".modal ol li", l => l.length) === 3, "sin instalación del navegador: salen los 3 pasos para instalar");

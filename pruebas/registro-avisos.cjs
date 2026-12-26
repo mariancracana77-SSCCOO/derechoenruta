@@ -34,15 +34,14 @@ const H = 3600000, M = 60000;
     ok(await vis("#rg-botones") && await vis("#rg-avisa") && await vis("#rg-cifras") && await vis("#rg-mapa-yo") && !(await vis("#rg-auto-btn")), nom + ": en sencillo se ven botones, avisos, cuentas y el botón del mapa (v274: nada automático)");
     ok(await vis("#rg-marcas") && await vis("#rg-pais-ini"), nom + ": en sencillo se ve el país de inicio y final (v432, junto a los botones; desde la v288 lo apuntado, día a día, PDF y copias también se ven en sencillo)");
     await p.screenshot({ path: OUT + "avisos-" + nom + "-sencillo.png", fullPage: true });
-    await p.click('#rg-modo [data-modo="todo"]');
-    ok(await vis("#rg-marcas") && await vis("#rg-apuntado") && await vis("#rg-dias") && await vis("#rg-pdfc") && await vis("#rg-guarda"), nom + ": «Ver todo» enseña lo demás");
-    ok(await p.evaluate(() => localStorage.getItem("ccoo-registro-modo")) === "todo", nom + ": recuerda «Ver todo»");
-    await p.reload(); await p.clock.runFor(1500);
-    ok(await vis("#rg-dias"), nom + ": tras recargar sigue en «Ver todo»");
-    await p.click('#rg-modo [data-modo="sencillo"]');
-    ok(!(await vis("#rg-dias")), nom + ": vuelve a sencillo");
+    // v288 (a propósito): ya no hay botón de modo; lo de «Ver todo» que hace falta está siempre a la vista
+    ok(!(await vis("#rg-modo")) && await vis("#rg-marcas") && await vis("#rg-apuntado") && await vis("#rg-dias") && await vis("#rg-pdfc") && await vis("#rg-guarda"), nom + ": sin botón de modo; lo apuntado, día a día, PDF y copias se ven en sencillo");
+    // Quien tenía guardado «Ver todo»: abre en sencillo, sin borrarle ni cambiarle la clave, y no le falta nada
+    await p.evaluate(() => localStorage.setItem("ccoo-registro-modo", "todo")); await p.reload(); await p.clock.runFor(1500);
+    ok(await p.evaluate(() => document.getElementById("v-registro").classList.contains("rg-sencillo") && localStorage.getItem("ccoo-registro-modo") === "todo"), nom + ": con «Ver todo» guardado abre en sencillo y la clave no se toca");
+    ok(await vis("#rg-dias") && await vis("#rg-apuntado") && await vis("#rg-pdfc") && !(await vis("#rg-auto-btn")), nom + ": tras recargar se ve lo mismo y nada automático");
     // 2) Conduciendo: a las 4 h 15 sale el aviso naranja y vibra una sola vez
-    await p.click('#rg-botones [data-k="c"]');
+    await p.click('#rg-botones [data-k="c"]'); await p.click("#rg-pide-si");
     await p.clock.fastForward(4 * H + 16 * M); await p.clock.runFor(25000);
     let v = await p.evaluate(() => ({ vib: window.__vib.length, not: window.__not.slice() }));
     ok(v.vib === 1 && v.not.length === 1 && /15 minutos/.test(v.not[0][1]), nom + ": a las 4 h 16 vibra y sale el aviso de la barra (" + JSON.stringify(v) + ")");
@@ -57,7 +56,7 @@ const H = 3600000, M = 60000;
     // 3) Apagar los avisos: no vibra
     await p.uncheck("#rg-av-on");
     ok(await p.isDisabled("#rg-av-son") && /apagados/.test(await p.textContent("#rg-av-msg")), nom + ": apagados (sonido gris)");
-    await p.click('#rg-botones [data-k="o"]'); await p.clock.fastForward(10 * M); await p.click('#rg-botones [data-k="c"]');
+    await p.click('#rg-botones [data-k="o"]'); await p.click("#rg-pide-si"); await p.clock.fastForward(10 * M); await p.click('#rg-botones [data-k="c"]'); await p.click("#rg-pide-si");
     await p.clock.fastForward(6 * H); await p.clock.runFor(25000);
     ok(await p.evaluate(() => window.__vib.length) === 2, nom + ": con los avisos apagados no vibra");
     await ctx.close();
