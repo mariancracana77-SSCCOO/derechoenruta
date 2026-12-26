@@ -546,20 +546,37 @@
   const TIPO_CORTE = { cortada: "Carretera cortada", sentido: "Cortada en un sentido", accidente: "Accidente", restriccion: "Restricción de peso",
     carril: "Carril cortado", obstaculo: "Obstáculo en la vía", retencion: "Retención", obras: "Obras", aviso: "Aviso" };
   const GRAVE = ["cortada", "sentido", "accidente", "restriccion"];
-  const FUENTE_CORTE = { dgt: "DGT", sct: "Servei Català de Trànsit", autobahn: "Autobahn GmbH (Alemania)" };
+  const FUENTE_CORTE = { dgt: "DGT", sct: "Servei Català de Trànsit", autobahn: "Autobahn GmbH (Alemania)", bison: "Bison Futé (Francia)", "bison-peaje": "Bison Futé (Francia)" };
+  // ¿Está el aviso EN la carretera de la ruta (no en una que la cruza)? Un punto a ≤ 80 m, o un tramo con los dos extremos a ≤ 150 m.
+  // v497: los de las autopistas de peaje de Francia vienen por kilómetro (posición calculada entre dos hitos): hasta 400 m, pero solo si la ruta va por esa misma autopista. Lo usa también rutasegura.js. Va aquí porque este archivo carga antes: al entrar directo por un enlace, la ruta se pinta sin esperar al otro.
+  window.FUENTES_AVISOS = "DGT, Servei Català de Trànsit, Autobahn GmbH, Bison Futé";
+  window.avisoEnRuta = (x, r, fina, dist) => {
+    if (x.fuente === "bison-peaje" && x.lat2 != null && Math.hypot((x.lat2 - x.lat) * 111, (x.lon2 - x.lon) * 78) > 60) x.lat2 = x.lon2 = null; // un tramo así de largo es un cambio de numeración, no un aviso
+    const d1 = dist(x.lat, x.lon, fina), d2 = x.lat2 != null ? dist(x.lat2, x.lon2, fina) : null;
+    if (x.fuente === "bison-peaje") { const v = (r.tramos || []).map((t) => String(t.via || "").replace(/\s/g, "")); return v.length ? v.includes(x.via) && (d1 <= 0.4 || (d2 != null && d2 <= 0.4)) : d1 <= 0.15; }
+    return d1 <= 0.08 || (d2 != null && d1 <= 0.15 && d2 <= 0.15);
+  };
+  // Todos los avisos del recuadro de la ruta [lat mín, lat máx, lon mín, lon máx], de 1000 en 1000 (el servidor no da más de una vez). Lo usa también rutasegura.js.
+  window.leeCortes = async (c) => {
+    const todo = [];
+    for (let i = 0; i < 10000; i += 1000) {
+      const { data, error } = await sb.from("cortes").select("id,pais,fuente,tipo,via,lat,lon,lat2,lon2,rumbo,texto,inicio,fin,actualizado")
+        .gte("lat", c[0] - 0.05).lte("lat", c[1] + 0.05).gte("lon", c[2] - 0.07).lte("lon", c[3] + 0.07).order("id").range(i, i + 999);
+      if (error) throw error;
+      todo.push(...(data || [])); if (!data || data.length < 1000) break;
+    }
+    return todo;
+  };
   async function cargaCortes(ruta) {
     const pts = ruta.puntos, fina = ruta.fina || pts.map(q => [q[0], q[1]]);
     const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
     try {
-      const { data, error } = await sb.from("cortes").select("id,pais,fuente,tipo,via,lat,lon,lat2,lon2,rumbo,texto,inicio,fin")
-        .gte("lat", c[0] - 0.05).lte("lat", c[1] + 0.05).gte("lon", c[2] - 0.07).lte("lon", c[3] + 0.07).limit(5000);
-      if (error) throw error;
+      const data = await window.leeCortes(c);
       const res = [];
       for (const x of data || []) {
         if (x.fin && Date.parse(x.fin) < Date.now()) continue;
         // Que esté EN la carretera de la ruta (no en una que la cruza): un punto a ≤ 80 m, o un tramo con los dos extremos a ≤ 150 m
-        const d1 = ladoDe(x, fina).d, d2 = x.lat2 != null ? ladoDe({ lat: x.lat2, lon: x.lon2 }, fina).d : null;
-        if (!(d1 <= 0.08 || (d2 != null && d1 <= 0.15 && d2 <= 0.15))) continue;
+        if (!window.avisoEnRuta(x, ruta, fina, (la, lo) => ladoDe({ lat: la, lon: lo }, fina).d)) continue;
         let mejor = 1e9, idx = 0;
         for (let i = 0; i < pts.length; i++) { const d = km(x.lat, x.lon, pts[i][0], pts[i][1]); if (d < mejor) { mejor = d; idx = i; } }
         // Si la fuente dice hacia dónde afecta, que sea nuestro sentido
@@ -582,7 +599,7 @@
       <small class="apc-corte-fuente">${cuando ? esc(cuando) + " · " : ""}Fuente: ${esc(FUENTE_CORTE[x.fuente] || x.fuente)}</small></li>`;
   }
   function cortesHTML() {
-    const nota = `<p class="apc-nota">Datos oficiales de la DGT, el Servei Català de Trànsit, las autopistas de Alemania y las carreteras nacionales de Francia sin peaje (Bison Futé), renovados cada 15 minutos. De las autopistas de peaje de Francia, de Italia y de otros países todavía no.</p>`;
+    const nota = `<p class="apc-nota">${esc(T("Datos oficiales: {fuentes}. Se renuevan cada 15 minutos.", { fuentes: window.FUENTES_AVISOS || "" }))} ${esc(T("De otros países todavía no hay avisos de tráfico."))}</p>`;
     if (CORTES == null) return `<section class="apc-cortes-sec apc-sec" id="apc-sec-cortes"><h2>Cortes y avisos en tu ruta</h2><p class="msg err">No se han podido consultar los cortes. Comprueba que tienes internet.</p></section>`;
     const graves = CORTES.filter(x => GRAVE.includes(x.tipo)), otros = CORTES.filter(x => !GRAVE.includes(x.tipo));
     return `<section class="apc-cortes-sec apc-sec" id="apc-sec-cortes" aria-labelledby="apc-cortes-tit"><h2 id="apc-cortes-tit">Cortes y avisos en tu ruta</h2>
@@ -654,6 +671,7 @@
         ${salto("apc-sec-prohib", prohibicionesRuta().length ? `Prohibiciones <b>${prohibicionesRuta().length}</b>` : "Prohibiciones: ninguna", prohibicionesRuta().length ? " alerta" : "")}
         ${salto("apc-sec-paradas", PARADAS.length ? `Paradas <b>${PARADAS.length}</b>` : "Paradas: ninguna")}
         ${salto("apc-sec-aparc", `Aparcamientos <b>${EN_RUTA.length}</b>`)}
+        ${CORTES == null ? "" : salto("rs-enruta", graves ? `Accidentes y cortes <b>${graves}</b>` : "Accidentes y cortes", graves ? " alerta no-restr" : " no-restr")}
         ${CORTES == null ? "" : salto("apc-sec-cortes", graves ? `Cortes <b>${graves}</b>` : "Cortes: ninguno", graves ? " alerta si-restr" : " si-restr")}
         ${c?.conDatos ? salto("apc-sec-peajes", c.total > 0 ? `Peajes <b>≈ ${euros(c.total)}</b>` : "Peajes: 0 €") : ""}
         ${RUTAS.length > 1 ? salto("apc-sec-rutas", `Otras rutas <b>${RUTAS.length - 1}</b>`) : ""}
@@ -675,7 +693,7 @@
     $("apc-rs-hueco").appendChild(rs); if (foco) foco.focus({ preventScroll: true });
     $("apc-empezar").onclick = empiezaViaje;
     $("apc-cambiar").onclick = () => preguntaBorra(!$("apc-borra-caja").firstChild);
-    caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.id === "rs-enruta") d.querySelector('[data-rs-tab="avisos"]').click(); if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
     caja.querySelectorAll("[data-ruta]").forEach(b => b.onclick = () => eligeRuta(+b.dataset.ruta));
     $("apc-salida").onchange = () => { SALIDA = $("apc-salida").value; refrescaParadas(); if (window.RUTA_APC) { window.RUTA_APC.salida = horaSalida(); dispatchEvent(new Event("apc-salida")); } };
     enlazaFiltros();
@@ -1176,12 +1194,13 @@
   async function buscaCerca() {
     if (CERCA_VA) return;
     if (!("geolocation" in navigator)) return msgCerca("Este móvil no deja saber dónde estás.", true);
-    CERCA_VA = true; msgCerca("Buscando dónde estás…");
+    CERCA_VA = true; $("cer-permiso").hidden = true; msgCerca("Buscando dónde estás… Si el móvil te pregunta, toca «Permitir».");
     try {
       YO = await dondeYo(true).catch((e) => { if (e.code === 1) throw e; return dondeYo(false); }); // sin GPS (dentro de una nave…), la posición aproximada
       msgCerca("Buscando los aparcamientos…"); CERCA_VA = false; await pintaCerca();
     } catch (e) {
       CERCA_VA = false;
+      $("cer-permiso").hidden = e.code !== 1; // ya dijo que no: el móvil no vuelve a preguntar, hay que cambiarlo en los ajustes
       msgCerca(e.code === 1 ? "No has dado permiso para saber dónde estás. Dale permiso de ubicación a la app y toca «Probar otra vez»." : "No se ha podido saber dónde estás. Comprueba que la ubicación está encendida.", true, "Probar otra vez");
     }
   }
@@ -1702,6 +1721,7 @@
     $("apc-buscar").onclick = buscaRuta;
     $("apc-abre-mapa").onclick = abreMapaLibre;
     $("cer-busca").onclick = buscaCerca;
+    document.addEventListener("click", (e) => { if (location.hash === "#cerca" && e.target.closest('#ar-nav a[data-ar="cerca"]')) buscaCerca(); }); // tocar «Aparcar» estando ya ahí: busca otra vez
     const abreCerca = () => { if (location.hash === "#cerca") buscaCerca(); };
     addEventListener("hashchange", abreCerca); abreCerca();
     const enLas2 = (f) => ["v-aparcar", "v-cerca"].forEach((v) => $(v).addEventListener("click", f));

@@ -29,16 +29,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="dr-apple-touch-icon.png">
-<link rel="stylesheet" href="fuentes.css?v=496">
-<script src="almacen.js?v=496"></script>
-<script src="lectura.js?v=496"></script>
-<link rel="stylesheet" href="styles.css?v=496">
-<link rel="stylesheet" href="social.css?v=496">
-<link rel="stylesheet" href="accion.css?v=496">
-<link rel="stylesheet" href="web.css?v=496" media="(display-mode: browser)">
-<link rel="stylesheet" href="cabina.css?v=496">
-<link rel="stylesheet" href="inicio-simple.css?v=496">
-<script src="inicio-simple.js?v=496"></script>
+<link rel="stylesheet" href="fuentes.css?v=497">
+<script src="almacen.js?v=497"></script>
+<script src="lectura.js?v=497"></script>
+<link rel="stylesheet" href="styles.css?v=497">
+<link rel="stylesheet" href="social.css?v=497">
+<link rel="stylesheet" href="accion.css?v=497">
+<link rel="stylesheet" href="web.css?v=497" media="(display-mode: browser)">
+<link rel="stylesheet" href="cabina.css?v=497">
+<link rel="stylesheet" href="inicio-simple.css?v=497">
+<script src="inicio-simple.js?v=497"></script>
 </head>
 <body class="publica ar">
 
@@ -744,6 +744,10 @@
     <p class="intro-vista">Los 10 aparcamientos de camiones que tienes más cerca.</p>
     <button type="button" class="btn apc-grande" id="cer-busca"><svg class="icono" aria-hidden="true"><use href="#i-lugar"/></svg><span>Buscar cerca de mí</span></button>
     <p class="msg" id="cer-msg" role="status" aria-live="polite"></p>
+    <div class="cer-permiso" id="cer-permiso" hidden><h2>Cómo dar permiso de ubicación</h2>
+      <p><b>iPhone:</b> Ajustes &gt; Privacidad y seguridad &gt; Localización &gt; Sitios web de Safari &gt; «Al usar la app».</p>
+      <p><b>Android:</b> mantén pulsado el icono de la app &gt; Información de la aplicación &gt; Permisos &gt; Ubicación &gt; «Permitir». Si no sale, haz lo mismo con Chrome.</p>
+      <p>Luego vuelve aquí y toca «Probar otra vez».</p></div>
     <div id="cer-lista"></div>
     <p class="apc-nota">¿Vas de viaje? Pon tu ruta y verás los que tienes por el camino.</p>
     <a class="btn sec cer-ruta" id="cer-ruta" href="#aparcar">Aparcamientos en mi ruta</a>
@@ -805,9 +809,9 @@
       <div id="rs-guardado" hidden><section class="zc-herr no-restr apc-sec" id="rs-enruta" aria-labelledby="rs-tit">
         <h2 id="rs-tit">Tiempo, avisos y cámaras</h2>
         <div class="rs-tabs" role="tablist" aria-labelledby="rs-tit">
-          <button type="button" class="filtro activo" role="tab" data-rs-tab="tiempo" aria-selected="true">Tiempo</button>
-          <button type="button" class="filtro" role="tab" data-rs-tab="avisos" aria-selected="false">Avisos</button>
-          <button type="button" class="filtro" role="tab" data-rs-tab="camaras" aria-selected="false">Cámaras</button>
+          <button type="button" class="filtro activo" role="tab" data-rs-tab="tiempo" aria-selected="true"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2v1M2 8h1M3.8 3.8l.7.7M12.2 3.8l-.7.7"/><path d="M9 20h8.5a3.6 3.6 0 0 0 .4-7.2A5.2 5.2 0 0 0 8 13.6 3.2 3.2 0 0 0 9 20Z"/></svg><span>Tiempo</span></button>
+          <button type="button" class="filtro" role="tab" data-rs-tab="avisos" aria-selected="false"><svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg><span>Avisos</span></button>
+          <button type="button" class="filtro" role="tab" data-rs-tab="camaras" aria-selected="false"><svg class="icono" aria-hidden="true"><use href="#i-camara"/></svg><span>Cámaras</span></button>
         </div>
         <div id="rs-tiempo" class="panel zc-caja rs-caja">
           <div id="rs-formu"><label for="rs-salida">Día y hora de salida</label><input id="rs-salida" type="datetime-local">
@@ -2418,73 +2422,73 @@
 </nav></div>
 <button class="arriba-btn" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg class="arriba-aro" viewBox="0 0 52 52" aria-hidden="true"><circle class="aro-fondo" cx="26" cy="26" r="23"/><circle class="aro-prog" cx="26" cy="26" r="23" pathLength="100"/></svg><span data-i="arriba"></span></button>
 
-<script src="lib/supabase.js?v=496"></script>
-<script src="iconos.js?v=496"></script>
-<script src="config.js?v=496"></script>
-<script src="render.js?v=496"></script>
-<script src="app.js?v=496"></script>
-<script src="tirar.js?v=496"></script>
-<script src="ro-mas.js?v=496"></script>
-<script src="ro.js?v=496"></script>
-<script src="en.js?v=496"></script>
-<script src="en-mas.js?v=496"></script>
-<script src="de.js?v=496"></script>
-<script src="de-mas.js?v=496"></script>
-<script src="pt.js?v=496"></script>
-<script src="pt-mas.js?v=496"></script>
-<script src="sr.js?v=496"></script>
-<script src="sr-mas.js?v=496"></script>
-<script src="descansos.js?v=496"></script>
-<script src="ganancias.js?v=496"></script>
-<script src="ciudades.js?v=496"></script>
-<script src="aparcar.js?v=496"></script>
-<script src="zona-idioma.js?v=496"></script>
-<script src="convenio-girona.js?v=496"></script>
-<script src="finiquito.js?v=496"></script>
-<script src="adr.js?v=496"></script>
-<script src="hora.js?v=496"></script>
-<script src="nomina-lector.js?v=496"></script>
-<script src="jubilacion.js?v=496"></script>
-<script src="baja.js?v=496"></script>
-<script src="nomina.js?v=496"></script>
-<script src="tapar.js?v=496"></script>
-<script src="diccionario.js?v=496"></script>
-<script src="carga.js?v=496"></script>
-<script src="ejes.js?v=496"></script>
-<script src="multas.js?v=496"></script>
-<script src="sobresale.js?v=496"></script>
-<script src="conversor.js?v=496"></script>
-<script src="sancion.js?v=496"></script>
-<script src="seguro.js?v=496"></script>
-<script src="asistente.js?v=496"></script>
-<script src="ensenar.js?v=496"></script>
-<script src="fiestas-iconos.js?v=496"></script>
-<script src="micalendario.js?v=496"></script>
-<script src="normativa.js?v=496"></script>
-<script src="foro.js?v=496"></script>
-<script src="registro.js?v=496"></script>
-<script src="registro-copia.js?v=496"></script>
-<script src="pruebas.js?v=496"></script>
-<script src="ruta.js?v=496"></script>
-<script src="auto.js?v=496"></script>
-<script src="muelles.js?v=496"></script>
-<script src="hoy.js?v=496"></script>
-<script src="misdocs.js?v=496"></script>
-<script src="ferry.js?v=496"></script>
-<script src="rutasegura.js?v=496"></script>
-<script src="mapa-offline.js?v=496"></script>
-<script src="testigos-iconos.js?v=496"></script>
-<script src="testigos.js?v=496"></script>
-<script src="galibos-datos.js?v=496"></script>
-<script src="galibos.js?v=496"></script>
-<script src="companeros.js?v=496"></script>
-<script src="mercadillo.js?v=496"></script>
-<script src="mudanza.js?v=496"></script>
-<script src="guia.js?v=496"></script>
-<script src="perdido.js?v=496"></script>
-<script src="cabina.js?v=496"></script>
-<script src="tiempo-cabina.js?v=496"></script>
-<script src="accion.js?v=496"></script>
-<script src="web-pc.js?v=496"></script>
+<script src="lib/supabase.js?v=497"></script>
+<script src="iconos.js?v=497"></script>
+<script src="config.js?v=497"></script>
+<script src="render.js?v=497"></script>
+<script src="app.js?v=497"></script>
+<script src="tirar.js?v=497"></script>
+<script src="ro-mas.js?v=497"></script>
+<script src="ro.js?v=497"></script>
+<script src="en.js?v=497"></script>
+<script src="en-mas.js?v=497"></script>
+<script src="de.js?v=497"></script>
+<script src="de-mas.js?v=497"></script>
+<script src="pt.js?v=497"></script>
+<script src="pt-mas.js?v=497"></script>
+<script src="sr.js?v=497"></script>
+<script src="sr-mas.js?v=497"></script>
+<script src="descansos.js?v=497"></script>
+<script src="ganancias.js?v=497"></script>
+<script src="ciudades.js?v=497"></script>
+<script src="aparcar.js?v=497"></script>
+<script src="zona-idioma.js?v=497"></script>
+<script src="convenio-girona.js?v=497"></script>
+<script src="finiquito.js?v=497"></script>
+<script src="adr.js?v=497"></script>
+<script src="hora.js?v=497"></script>
+<script src="nomina-lector.js?v=497"></script>
+<script src="jubilacion.js?v=497"></script>
+<script src="baja.js?v=497"></script>
+<script src="nomina.js?v=497"></script>
+<script src="tapar.js?v=497"></script>
+<script src="diccionario.js?v=497"></script>
+<script src="carga.js?v=497"></script>
+<script src="ejes.js?v=497"></script>
+<script src="multas.js?v=497"></script>
+<script src="sobresale.js?v=497"></script>
+<script src="conversor.js?v=497"></script>
+<script src="sancion.js?v=497"></script>
+<script src="seguro.js?v=497"></script>
+<script src="asistente.js?v=497"></script>
+<script src="ensenar.js?v=497"></script>
+<script src="fiestas-iconos.js?v=497"></script>
+<script src="micalendario.js?v=497"></script>
+<script src="normativa.js?v=497"></script>
+<script src="foro.js?v=497"></script>
+<script src="registro.js?v=497"></script>
+<script src="registro-copia.js?v=497"></script>
+<script src="pruebas.js?v=497"></script>
+<script src="ruta.js?v=497"></script>
+<script src="auto.js?v=497"></script>
+<script src="muelles.js?v=497"></script>
+<script src="hoy.js?v=497"></script>
+<script src="misdocs.js?v=497"></script>
+<script src="ferry.js?v=497"></script>
+<script src="rutasegura.js?v=497"></script>
+<script src="mapa-offline.js?v=497"></script>
+<script src="testigos-iconos.js?v=497"></script>
+<script src="testigos.js?v=497"></script>
+<script src="galibos-datos.js?v=497"></script>
+<script src="galibos.js?v=497"></script>
+<script src="companeros.js?v=497"></script>
+<script src="mercadillo.js?v=497"></script>
+<script src="mudanza.js?v=497"></script>
+<script src="guia.js?v=497"></script>
+<script src="perdido.js?v=497"></script>
+<script src="cabina.js?v=497"></script>
+<script src="tiempo-cabina.js?v=497"></script>
+<script src="accion.js?v=497"></script>
+<script src="web-pc.js?v=497"></script>
 </body>
 </html>

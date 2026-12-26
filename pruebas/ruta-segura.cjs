@@ -54,10 +54,17 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     await p.locator("#rs-enruta").scrollIntoViewIfNeeded(); await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-" + tema + ".png" });
     // cobertura: la ruta pasa por Francia → aviso de «faltan datos» en Avisos y en Tiempo, y nunca verde
     await p.click("[data-rs-tab=avisos]"); await p.waitForTimeout(500);
-    ok(/Faltan datos en parte de tu ruta/.test(await p.locator("#rs-avisos").innerText()) && /autopistas de peaje francesas no hay datos/.test(await p.locator("#rs-avisos").innerText()), tema + ": en Avisos, ruta por Francia: dice que faltan datos de las autopistas de peaje");
+    ok(/Faltan datos en parte de tu ruta/.test(await p.locator("#rs-avisos").innerText()) && /ahora no llegan los avisos de las autopistas de peaje/.test(await p.locator("#rs-avisos").innerText()), tema + ": en Avisos, ruta por Francia: si no llegan los de las autopistas de peaje, lo dice");
     await p.click("[data-rs-tab=tiempo]");
     ok(/Faltan datos en parte de tu ruta/.test(await p.locator("#rs-res").innerText()), tema + ": en Tiempo también lo dice");
+    // v497: los avisos de las autopistas de peaje de Francia (por kilómetro) solo valen si la ruta va por esa autopista
+    ok(await p.evaluate(() => { const r = { tramos: [{ via: "AP-7" }, { via: "A9" }] }, f = (x, d) => window.avisoEnRuta({ fuente: "bison-peaje", lat: 43, lon: 3, ...x }, r, [], () => d), d = (x) => window.avisoEnRuta({ fuente: "dgt", lat: 43, lon: 3 }, r, [], () => x);
+      const largo = { fuente: "bison-peaje", via: "A9", lat: 43, lon: 3, lat2: 45, lon2: 3 }; window.avisoEnRuta(largo, r, [], () => 0.1);
+      return f({ via: "A9" }, 0.3) && !f({ via: "A61" }, 0.01) && !f({ via: "A9" }, 0.6) && d(0.07) && !d(0.3) && largo.lat2 === null; }), tema + ": autopistas de peaje de Francia: solo las de la ruta");
+    { const cajas = await p.locator("[data-rs-tab]").evaluateAll((l) => l.map((x) => { const c = x.getBoundingClientRect(); return [c.width, c.height, c.top, !!x.querySelector("svg"), x.scrollWidth <= x.clientWidth + 1]; })); ok(cajas.length === 3 && cajas.every((c) => c[1] >= 70 && c[2] === cajas[0][2] && c[3] && c[4]), tema + ": tres botones grandes en una fila, con dibujo"); }
+    { await p.click('[data-salto="rs-enruta"]'); ok(await p.locator("#rs-avisos").isVisible(), tema + ": «Accidentes y cortes», arriba, abre los avisos"); }
     // avisos al móvil
+    await p.click("[data-rs-tab=tiempo]");
     ok(/Avisarme durante el viaje/.test(await p.locator("#rs-res").innerText()) && /campana/.test(await p.locator("#rs-res").innerText()), tema + ": sin avisos activados en el móvil, dice cómo activarlos");
     await p.evaluate(() => { suscrito = true; }); await p.click("#rs-ver"); await p.waitForTimeout(1500);
     ok(await p.locator("[data-rs-op]").count() === 5, tema + ": salen las 5 casillas (" + await p.locator("[data-rs-op]").count() + ")");
@@ -76,7 +83,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     const tx = await p.locator("#rs-avisos").innerText();
     ok(/Accidente/.test(tx) && /AP-7/.test(tx) && /Figueres/.test(tx), tema + ": Avisos enseña el accidente que está en la ruta");
     ok(!/no debe salir/.test(tx), tema + ": no enseña lo que está en otra carretera");
-    ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales de la DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
+    ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales: DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
     // al tocar el aviso, el tramo en el mapa (de dónde a dónde)
     // v393: al abrir el mapa la pantalla no salta: el aviso tocado se queda donde estaba
     await p.evaluate(() => { document.querySelector("[data-rs-av]").scrollIntoView({ block: "center" }); }); await p.waitForTimeout(300);

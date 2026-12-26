@@ -79,6 +79,7 @@
     }
     return mejor;
   }
+  // Qué avisos tocan la ruta y de quién son los datos: `avisoEnRuta` y `FUENTES_AVISOS`, en aparcar.js (carga antes)
   const GRAVE = ["cortada", "sentido", "accidente", "restriccion"], ROJO_AV = ["cortada", "sentido"];
   const TIPO_AV = { cortada: "Carretera cortada", sentido: "Un sentido cortado", accidente: "Accidente", restriccion: "Restricción para camiones", carril: "Carril cortado", obstaculo: "Obstáculo en la vía", retencion: "Retención", obras: "Obras", aviso: "Aviso" };
   // Nivel de los avisos: cortada o un sentido cortado = rojo; accidente o restricción = naranja; el resto, solo se enseña (0)
@@ -141,14 +142,14 @@
       if (window.Ciudades) await window.Ciudades.carga();
       const pts = r.puntos, fina = r.fina || pts.map((q) => [q[0], q[1]]);
       const c = pts.reduce((b, [la, lo]) => [Math.min(b[0], la), Math.max(b[1], la), Math.min(b[2], lo), Math.max(b[3], lo)], [90, -90, 180, -180]);
-      const { data, error } = await window.sb.from("cortes").select("id,pais,fuente,tipo,via,lat,lon,lat2,lon2,rumbo,texto,inicio,fin,actualizado")
-        .gte("lat", c[0] - 0.05).lte("lat", c[1] + 0.05).gte("lon", c[2] - 0.07).lte("lon", c[3] + 0.07).limit(5000);
-      if (error) throw error;
+      const data = await window.leeCortes(c); // aparcar.js
+      let frMal = false; // ¿llegan los avisos de las autopistas de peaje de Francia?
+      if (pts.some((q) => enFrancia(q[0], q[1]))) { const u = await window.sb.from("cortes").select("fuente,actualizado").eq("fuente", "bison-peaje").order("actualizado", { ascending: false }).limit(1);
+        const x = (u.data || []).find((y) => y.fuente === "bison-peaje"); frMal = !x || Date.now() - Date.parse(x.actualizado) > 2 * 36e5; }
       const lista = []; let ult = 0;
       for (const x of data || []) {
         if (x.fin && Date.parse(x.fin) < Date.now()) continue;
-        const d1 = distRuta(x.lat, x.lon, fina), d2 = x.lat2 != null ? distRuta(x.lat2, x.lon2, fina) : null;
-        if (!(d1 <= 0.08 || (d2 != null && d1 <= 0.15 && d2 <= 0.15))) continue; // en la carretera de la ruta, no en una que la cruza
+        if (!window.avisoEnRuta(x, r, fina, distRuta)) continue; // en la carretera de la ruta, no en una que la cruza
         let mejor = 1e9, idx = 0;
         pts.forEach((q, i) => { const d = Math.hypot(q[0] - x.lat, (q[1] - x.lon) * Math.cos(x.lat * Math.PI / 180)); if (d < mejor) { mejor = d; idx = i; } });
         if (x.rumbo != null && idx < pts.length - 1) { // si la fuente dice hacia dónde afecta, que sea nuestro sentido (como hacía la lista de cortes de «Aparcar»)
@@ -159,7 +160,7 @@
         ult = Math.max(ult, Date.parse(x.actualizado) || 0);
       }
       lista.sort((a, b) => a.kmRuta - b.kmRuta);
-      AV = { lista, ult: ult || null, consultado: Date.now() };
+      AV = { lista, frMal, ult: ult || null, consultado: Date.now() };
     } catch (_) { AV = null; }
     pinta();
   }
@@ -182,7 +183,7 @@
   };
   const COLOR_AV = { obras: "#e8a317", accidente: "#d6001c", obstaculo: "#e8650a", retencion: "#c9a400", carril: "#1e6fb8", cortada: "#d6001c", sentido: "#d6001c", restriccion: "#7a3fb0", aviso: "#5e646c" };
   // ---------- Cobertura de los avisos: por dónde pasa la ruta y de dónde NO hay datos (nunca decir «todo despejado» donde no se mira) ----------
-  // Hay avisos de: España (DGT y Servei Català de Trànsit; el País Vasco no), Alemania y las carreteras nacionales de Francia SIN peaje. Las autopistas de peaje de Francia y los demás países, no.
+  // Hay avisos de: España (DGT y Servei Català de Trànsit; el País Vasco no), Alemania y Francia (las nacionales y, desde la v497, también las autopistas de peaje). Los demás países, no.
   const enFrancia = (la, lo) => lo >= -5.2 && lo <= 9.6 && la <= 51.2 && la >= (lo < -0.8 ? 43.35 : lo < 1.7 ? 42.85 : 42.45);
   function cobertura(r) {
     const pts = (r && (r.fina || r.puntos)) || [], paso = Math.max(1, Math.floor(pts.length / 80)); let fr = 0, otro = 0, n = 0;
@@ -194,19 +195,21 @@
       else otro++;
     }
     const min = Math.max(2, Math.round(n * 0.04));
-    return { fr: fr >= min, otro: otro >= min, incompleto: fr >= min || otro >= min };
+    const sinFr = fr >= min && (AV === null || (!!AV && AV.frMal)); // las autopistas de peaje francesas llevan rato sin renovarse: se dice, y no sale verde
+    return { fr: sinFr, otro: otro >= min, incompleto: sinFr || otro >= min };
   }
   function avisoCobertura(cb) {
     if (!cb.incompleto) return "";
-    return `<div class="rs-sindatos" role="note"><b>${esc(T("Faltan datos en parte de tu ruta"))}</b>${cb.fr ? `<span>${esc(T("Francia: solo hay avisos de las carreteras nacionales sin peaje. De las autopistas de peaje francesas no hay datos."))}</span>` : ""}${cb.otro ? `<span>${esc(T("En otros países de tu ruta todavía no hay avisos de tráfico."))}</span>` : ""}<span>${esc(T("Que no salga ningún aviso NO significa que no haya problemas."))}</span></div>`;
+    return `<div class="rs-sindatos" role="note"><b>${esc(T("Faltan datos en parte de tu ruta"))}</b>${cb.fr ? `<span>${esc(T("Francia: ahora no llegan los avisos de las autopistas de peaje."))}</span>` : ""}${cb.otro ? `<span>${esc(T("En otros países de tu ruta todavía no hay avisos de tráfico."))}</span>` : ""}<span>${esc(T("Que no salga ningún aviso NO significa que no haya problemas."))}</span></div>`;
   }
   // Un aviso se toca y enseña en un mapa el TRAMO afectado, de dónde a dónde (el padre, 13/12/2026: «cuando toque, que me enseñe en el mapa de dónde a dónde está el problema»)
   // v401 (Lorena: «que ponga por zonas, no por km, nadie entiende eso»): «Cerca de Narbona» / «Zona de Lyon» con la lista de ciudades que ya tiene la app (sin servicios nuevos); el km queda como detalle pequeño
   const zona = (lat, lon) => { const c = window.Ciudades && window.Ciudades.cercana && window.Ciudades.cercana(+lat, +lon); return c ? (c.d <= 12 ? T("Cerca de {sitio}", { sitio: c.nombre }) : T("Zona de {sitio}", { sitio: c.nombre })) : ""; };
   const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
+  const trozos = (t) => String(t || "").split(" · ").map((p) => T(p)).join(" · "); // «carril derecho · km 12 · Lyon»: cada trozo en su idioma; los nombres se quedan igual
   const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
     return `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}" style="--tipo:${COLOR_AV[x.tipo] || COLOR_AV.aviso}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
-    <span>${esc(zona(x.lat, x.lon) || T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${(() => { const t = zona(x.lat, x.lon) ? String(x.texto || "").replace(/\bkm\s*[\d.,]+(?:\s*[–-]\s*[\d.,]+)?\s*·?\s*/i, "").trim() : x.texto; return t && !zona(x.lat, x.lon).endsWith(t) ? " · " + esc(t) : !zona(x.lat, x.lon) && t ? " · " + esc(t) : ""; })()}</span>${zona(x.lat, x.lon) ? `<small>${esc(T("km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small>` : ""}
+    <span>${esc(zona(x.lat, x.lon) || T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${(() => { const t = zona(x.lat, x.lon) ? String(x.texto || "").replace(/\bkm\s*[\d.,]+(?:\s*[–-]\s*[\d.,]+)?\s*·?\s*/i, "").trim() : x.texto; return t && !zona(x.lat, x.lon).endsWith(t) ? " · " + esc(trozos(t)) : !zona(x.lat, x.lon) && t ? " · " + esc(trozos(t)) : ""; })()}</span>${zona(x.lat, x.lon) ? `<small>${esc(T("km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small>` : ""}
     ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}
     <small class="rs-ver-mapa">${esc(abierto ? T("Ocultar el mapa") : T("Toca para ver el tramo en el mapa"))}</small></button>
     ${abierto ? `<div class="rs-mapa-caja"><div class="rs-mapa" id="rs-mapa" role="img" aria-label="${esc(T("Mapa del tramo afectado"))}"></div>
@@ -268,7 +271,7 @@
     const cb = cobertura(leeRuta()?.r);
     c.innerHTML = `${avisoCobertura(cb)}${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(cb.incompleto ? T("En los datos que tengo no hay carreteras cortadas ni accidentes en tu ruta.") : T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
       ${otros.length ? `<details class="rs-mas"><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
-      <p class="rs-pie">${esc(T("Datos oficiales de la DGT, el Servei Català de Trànsit, las autopistas de Alemania y las carreteras nacionales de Francia sin peaje (Bison Futé), renovados cada 15 minutos. De las autopistas de peaje de Francia, de Italia y de otros países todavía no."))}
+      <p class="rs-pie">${esc(T("Datos oficiales: {fuentes}. Se renuevan cada 15 minutos.", { fuentes: window.FUENTES_AVISOS }))} ${esc(T("De otros países todavía no hay avisos de tráfico."))}
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
   }
 
@@ -355,6 +358,7 @@
     const v = $("rs-enruta"); if (!v) return;
     const r = leeRuta()?.r, graves = AV && AV.lista ? AV.lista.filter((x) => GRAVE.includes(x.tipo)).length : 0, bAv = v.querySelector('[data-rs-tab="avisos"]');
     { const n = bAv.querySelector(".rs-num"); if (n) n.remove(); if (graves) bAv.insertAdjacentHTML("beforeend", `<b class="rs-num">${graves}</b>`); } // accidentes y cortes, a la vista
+    { const s = document.querySelector('#apc-ruta [data-salto="rs-enruta"]'); if (s && r && AV && !graves && !cobertura(r).incompleto) s.textContent = T("Accidentes y cortes: ninguno"); } // «ninguno» solo si se han podido mirar todos los países de la ruta
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
     $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-camaras").hidden = TAB !== "camaras";
     $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;

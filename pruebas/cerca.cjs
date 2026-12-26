@@ -18,8 +18,11 @@ const CASOS = [["390", 390, "light", "", ""], ["320-osc-letra", 320, "dark", "",
     ok(await p.evaluate(() => location.hash) === "#cerca" && await p.locator('#ar-nav a[data-ar="cerca"].on').count() === 1, n + ": «Aparcar» abre la pantalla nueva y queda marcado");
     if (n === "pc") { // sin permiso
       ok(/No has dado permiso/.test(await p.locator("#cer-msg").innerText()) && /Probar otra vez/.test(await p.locator("#cer-busca").innerText()) && await p.locator("#cer-lista li").count() === 0, n + ": sin permiso lo dice y no inventa nada");
+      ok(await p.locator("#cer-permiso").isVisible() && /iPhone[\s\S]*Android/.test(await p.locator("#cer-permiso").innerText()), n + ": explica cómo dar el permiso");
       await ctx.grantPermissions(["geolocation"]); await p.click("#cer-busca"); await p.waitForTimeout(1000);
     }
+    ok(await p.locator("#cer-permiso").isHidden(), n + ": con permiso, la explicación no sale");
+    if (n === "390") { await p.evaluate(() => { document.getElementById("cer-lista").innerHTML = ""; }); await p.click('#ar-nav a[data-ar="cerca"]'); await p.waitForTimeout(1000); ok(await p.locator("#cer-lista li").count() === 10, n + ": tocar «Aparcar» otra vez vuelve a buscar"); }
     const kms = await p.locator("#cer-lista .apc-dist b").evaluateAll((x) => x.map((y) => parseFloat(y.textContent.replace(",", "."))));
     ok(kms.length === 10 && kms.every((k, i) => !i || k >= kms[i - 1]), n + ": salen 10, del más cercano al más lejano (" + kms.join(" · ") + ")");
     ok(await p.locator("#cer-lista .apc-llevar").count() >= 10, n + ": cada uno con «Llevarme aquí»");
@@ -29,6 +32,9 @@ const CASOS = [["390", 390, "light", "", ""], ["320-osc-letra", 320, "dark", "",
     await p.click("#cer-ruta"); await p.waitForTimeout(500);
     ok(await p.locator("#apc-form").isVisible() && await p.locator('#ar-nav a[data-ar="cerca"].on').count() === 1, n + ": el botón lleva a la ruta");
     if (n === "390") { await p.goto(BASE + "index.html#inicio"); await p.waitForTimeout(500); await p.click("#ar-apc-card"); await p.waitForTimeout(400); ok(await p.locator("#apc-form").isVisible(), n + ": la tarjeta de Inicio abre la ruta"); }
+    if (idi) { // sin permiso, los pasos también en su idioma
+      await ctx.clearPermissions(); await p.goto(BASE + "index.html#inicio"); await p.waitForTimeout(400); await p.click('#ar-nav a[data-ar="cerca"]'); await p.waitForTimeout(900);
+      const t = await p.locator("#cer-permiso").innerText(); ok(await p.locator("#cer-permiso").isVisible() && !/Ajustes >|mantén pulsado|Luego vuelve|Cómo dar/.test(t), n + ": los pasos del permiso, en su idioma"); if (CAP) await p.screenshot({ path: `${CAP}/permiso-${n}.png` }); }
     ok(!errs.length, n + ": sin errores " + errs.join(" | ")); await ctx.close();
   }
   { // sin nada cargado y luego vuelve internet

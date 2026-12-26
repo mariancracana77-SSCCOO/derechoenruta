@@ -3741,3 +3741,17 @@ body.ar .ar-rsc .ar-rsc-t { font-size: min(1.5rem, 7.2vw); }
 #v-cerca .cer-ruta { width: 100%; justify-content: center; margin-bottom: 16px; } #v-cerca #cer-lista { margin: 12px 0 18px; }
 body.ar :is(#v-aparcar, #v-cerca) > h1.titulo-vista { font-size: min(1.75rem, 6.9vw); }
 body.ar .ar-rsc .ar-rsc-p { position: absolute; z-index: 1; left: 22px; bottom: 0; width: 36px; height: 54px; }
+
+/* v497 (Lorena: «los botones de tiempo, avisos y cámaras, que tengan un poco más de visibilidad»): tres botones grandes a lo ancho, con dibujo y en el azul de la zona; el elegido, relleno */
+body.ar #rs-enruta .rs-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+body.ar #rs-enruta .rs-tabs .filtro { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 10px 4px; border: 2px solid #1d5fb4; border-radius: 14px; background: var(--tarjeta); color: #0f4c94; font-size: min(1.05rem, 4.5vw); font-weight: 800; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; text-align: center; box-shadow: 0 3px 8px rgba(10, 20, 40, .16); }
+body.ar #rs-enruta .rs-tabs .filtro .icono { width: 28px; height: 28px; }
+body.ar #rs-enruta .rs-tabs .filtro.activo { background: #0f4c94; border-color: #0f4c94; color: #fff; }
+body.ar #rs-enruta .rs-tabs .rs-num { position: absolute; top: 6px; right: 6px; margin: 0; min-width: 26px; padding: 2px 7px; font-size: 1rem; line-height: 1.35; box-shadow: 0 0 0 2px var(--tarjeta); }
+#cer-permiso { margin: 12px 0; padding: 14px 16px; border: 2px solid #1d5fb4; border-radius: 14px; background: var(--tarjeta); } #cer-permiso h2 { margin: 0 0 8px; font-size: 1.15rem; } #cer-permiso p { margin: 0 0 8px; } #cer-permiso p:last-child { margin: 0; }
+:root[data-theme="dark"] body.ar #rs-enruta .rs-tabs .filtro:not(.activo) { border-color: #6ea8ee; color: #bcd9ff; } :root[data-theme="dark"] #cer-permiso { border-color: #6ea8ee; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #rs-enruta .rs-tabs .filtro:not(.activo) { border-color: #6ea8ee; color: #bcd9ff; } :root:not([data-theme="light"]) #cer-permiso { border-color: #6ea8ee; } }
+/* v497 (Lorena: «el aviso "Los 10 aparcamientos…" que se vea mejor, más visibilidad») */
+body.ar #v-cerca > .intro-vista { margin: 0 0 16px; padding: 14px 16px; border: 2px solid #1d5fb4; border-left-width: 8px; border-radius: 14px; background: var(--tarjeta); color: #0f4c94; font-size: 1.25rem; font-weight: 800; line-height: 1.35; box-shadow: 0 3px 8px rgba(10, 20, 40, .16); }
+:root[data-theme="dark"] body.ar #v-cerca > .intro-vista { border-color: #6ea8ee; color: #bcd9ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-cerca > .intro-vista { border-color: #6ea8ee; color: #bcd9ff; } }

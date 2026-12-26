@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 497,
+   "fecha": "2026-12-26",
+   "titulo": "Accidentes y atascos en las autopistas de peaje de Francia",
+   "cambios": [
+    {
+     "que": "Al calcular una ruta por Francia salen también los accidentes, cortes, atascos, obras y áreas cerradas o sin combustible de las autopistas de peaje, con datos oficiales cada 15 minutos",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En la ruta, los botones «Tiempo», «Avisos» y «Cámaras» son más grandes y con dibujo, y arriba hay un botón que dice cuántos accidentes y cortes tienes por el camino",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En «Aparcar», si el móvil no tiene permiso de ubicación, explica cómo darlo en iPhone y en Android",
+     "ver": "cerca"
+    }
+   ]
+  },
+  {
    "v": 496,
    "fecha": "2026-12-26",
    "titulo": "Todo lo de tu ruta, en un solo sitio",
