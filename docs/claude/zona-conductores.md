@@ -131,6 +131,9 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 ## v504: números en las tarjetas de Inicio (Lorena, 26/12/2026)
 - `pintaCuentas` en `accion.js` (`#ar-n-muelles`, `#ar-n-mercadillo`): clientes de `ccoo-muelles` (solo lectura) y anuncios de la RPC `mercadillo_lista`, como mucho cada 5 minutos. Con 0 o sin saberlo, no sale número. Prueba: `inicio-cuentas.cjs`.
 
+## v506: «Abrir en Google Maps» sin ruta (Lorena, 26/12/2026)
+- `mapsHref` (`aparcar.js`) abre solo el punto (`maps/search/?api=1&query=lat,lon`). La ruta la hace «Llevarme aquí» (`llevarHref`), igual que antes, también en iPhone (`maps/dir`). Prueba: `cerca.cjs`.
+
 ## v505: días de vacaciones en Inicio (Lorena, 26/12/2026)
 - `window.MisVacaciones()` (`micalendario.js`): {n, u, ano, hechos, luego, faltan, demas}. Clave nueva `ccoo-vacaciones-ano` {n, u: "lab"|"nat"}; sin ella, 25 laborables (convenio, igual que `calc_ajustes`). Año natural. Hechos = apuntados hasta hoy; con «lab» no cuentan sábados, domingos ni los festivos de `festivos()`; los días con trabajo no cuentan (`window.Vacaciones`).
 - Va en clave aparte porque `guardaMio(leeMio())` solo conserva `vac` y `libres`.

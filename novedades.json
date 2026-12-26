@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 506,
+   "fecha": "2026-12-26",
+   "titulo": "Google Maps abre solo el sitio",
+   "cambios": [
+    {
+     "que": "En los aparcamientos de tu ruta, «Abrir en Google Maps» enseña el sitio en el mapa y ya no te hace la ruta. Para que te lleve, «Llevarme aquí»",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": 505,
    "fecha": "2026-12-26",
    "titulo": "Tus días de vacaciones, en Inicio",

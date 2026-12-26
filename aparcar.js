@@ -292,14 +292,15 @@
     const la = (+x.lat).toFixed(6), lo = (+x.lon).toFixed(6);
     if (!Number.isFinite(+la) || !Number.isFinite(+lo)) return "";
     // v417 (Lorena, 14/12/2026): en iPhone, Google Maps en vez de Apple Maps (iOS no tiene selector de apps). En Android sigue el selector con todas las apps (iGO, Google Maps…).
-    return ES_IOS ? mapsHref(x) : `geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(nombre(x))})`;
+    return ES_IOS ? `https://www.google.com/maps/dir/?api=1&destination=${la},${lo}&travelmode=driving` : `geo:${la},${lo}?q=${la},${lo}(${encodeURIComponent(nombre(x))})`;
   }
   // v413 (Lorena, 14/12/2026: «que se abra con Google Maps lo de los aparcamientos»): botón aparte, siempre Google Maps (la app si está instalada,
   // si no su web), también en iPhone. «Llevarme aquí» sigue como estaba. Enlace normal con las coordenadas, sin claves ni cambios de servidor.
   function mapsHref(x) {
     const la = (+x.lat).toFixed(6), lo = (+x.lon).toFixed(6);
     if (!Number.isFinite(+la) || !Number.isFinite(+lo)) return "";
-    return `https://www.google.com/maps/dir/?api=1&destination=${la},${lo}&travelmode=driving`;
+    // v506 (Lorena, 26/12/2026: «no quiero que me haga ruta, solo abrir el sitio para ver»): abre el punto, sin ruta. La ruta la hace «Llevarme aquí».
+    return `https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
   }
   // v291 (lo pidió Lorena: «lista con estados»): arriba el estado a la hora de llegar en su color (borde completo, sin raya),
   // los km bien grandes y el nombre; luego plazas y servicios, «Llevarme aquí» y, plegado, opinar o avisar de un error.

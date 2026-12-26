@@ -26,6 +26,7 @@ const CASOS = [["390", 390, "light", "", ""], ["320-osc-letra", 320, "dark", "",
     const kms = await p.locator("#cer-lista .apc-dist b").evaluateAll((x) => x.map((y) => parseFloat(y.textContent.replace(",", "."))));
     ok(kms.length === 10 && kms.every((k, i) => !i || k >= kms[i - 1]), n + ": salen 10, del más cercano al más lejano (" + kms.join(" · ") + ")");
     ok(await p.locator("#cer-lista .apc-llevar").count() >= 10, n + ": cada uno con «Llevarme aquí»");
+    const gm = await p.locator("#cer-lista .apc-maps").evaluateAll(l => l.map(a => a.href)); ok(gm.length >= 10 && gm.every(h => /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=-?[\d.]+,-?[\d.]+$/.test(h)), n + ": «Abrir en Google Maps» enseña el sitio, sin ruta: " + gm[0]);
     ok(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, n + ": no se sale de lado");
     if (idi) ok(!/Aparcamientos cerca|Los 10 aparcamientos|Del más cercano|Actualizar|¿Vas de viaje|Llevarme/.test(await p.locator("#v-cerca").innerText()), n + ": todo en su idioma");
     if (CAP) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${CAP}/cerca-${n}.png` }); }
