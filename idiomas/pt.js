@@ -7,6 +7,7 @@ registraHerramientas("pt", {
   "Borrar esta ruta": "Apagar esta rota",
   "No, dejarla": "Não, manter",
   "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Sai deste telemóvel, também de «Estacionar», e não se pode desfazer. Se precisares dela outra vez, volta a calculá-la.",
+  "Se quita de este móvil y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Sai deste telemóvel e não se pode desfazer. Se precisares dela outra vez, volta a calculá-la.",
   "Ruta borrada.": "Rota apagada.",
   "No se ha podido borrar la ruta. Prueba otra vez.": "Não foi possível apagar a rota. Tenta outra vez.",
   "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Rota apagada. Sem internet não consegui retirar os avisos: se os tinhas pedido, podem chegar até 2 horas depois da hora de chegada.",

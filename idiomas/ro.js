@@ -7,6 +7,7 @@ registraHerramientas("ro", {
   "Borrar esta ruta": "Șterge acest traseu",
   "No, dejarla": "Nu, o păstrez",
   "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Se șterge de pe acest telefon, și din «Parcare», și nu se poate anula. Dacă ai nevoie de el din nou, calculează-l iar.",
+  "Se quita de este móvil y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Se șterge de pe acest telefon și nu se poate anula. Dacă ai nevoie de el din nou, calculează-l iar.",
   "Ruta borrada.": "Traseu șters.",
   "No se ha podido borrar la ruta. Prueba otra vez.": "Traseul nu a putut fi șters. Încearcă din nou.",
   "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Traseu șters. Fără internet nu am putut opri avertizările: dacă le-ai cerut, îți pot veni până la 2 ore după ora sosirii.",

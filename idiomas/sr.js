@@ -7,6 +7,7 @@ registraHerramientas("sr", {
   "Borrar esta ruta": "Obriši ovu rutu",
   "No, dejarla": "Ne, zadrži je",
   "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Briše se sa ovog telefona, i iz «Parking», i ne može se poništiti. Ako ti ponovo zatreba, izračunaj je opet.",
+  "Se quita de este móvil y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Briše se sa ovog telefona i ne može se poništiti. Ako ti ponovo zatreba, izračunaj je opet.",
   "Ruta borrada.": "Ruta je obrisana.",
   "No se ha podido borrar la ruta. Prueba otra vez.": "Ruta nije mogla da se obriše. Pokušaj ponovo.",
   "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Ruta je obrisana. Bez interneta nisam mogao da isključim obaveštenja: ako si ih tražio, mogu da stižu do 2 sata posle vremena dolaska.",

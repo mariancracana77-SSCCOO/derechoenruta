@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 485,
+   "fecha": "2026-12-26",
+   "titulo": "«Borrar ruta» de Aparcar borra de verdad",
+   "cambios": [
+    {
+     "que": "En Aparcamientos en mi ruta, «Borrar ruta» quita también la ruta guardada en el móvil (y sus avisos, si los habías pedido). Antes de borrar te lo pregunta.",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": 484,
    "fecha": "2026-12-26",
    "titulo": "La casa de vacaciones en todos los calendarios, y borrar la ruta guardada",

@@ -7,6 +7,7 @@ registraHerramientas("de", {
   "Borrar esta ruta": "Diese Route löschen",
   "No, dejarla": "Nein, behalten",
   "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Sie wird von diesem Handy entfernt, auch aus «Parken», und das lässt sich nicht rückgängig machen. Wenn du sie wieder brauchst, berechne sie neu.",
+  "Se quita de este móvil y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "Sie wird von diesem Handy entfernt und das lässt sich nicht rückgängig machen. Wenn du sie wieder brauchst, berechne sie neu.",
   "Ruta borrada.": "Route gelöscht.",
   "No se ha podido borrar la ruta. Prueba otra vez.": "Die Route konnte nicht gelöscht werden. Versuch es noch einmal.",
   "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Route gelöscht. Ohne Internet konnte ich die Hinweise nicht abstellen: Falls du sie angefordert hattest, können sie noch bis 2 Stunden nach der Ankunftszeit kommen.",

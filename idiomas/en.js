@@ -7,6 +7,7 @@ registraHerramientas("en", {
   "Borrar esta ruta": "Delete this route",
   "No, dejarla": "No, keep it",
   "Se quita de este móvil, también de «Aparcar», y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "It is removed from this phone, also from «Parking», and this can't be undone. If you need it again, calculate it again.",
+  "Se quita de este móvil y no se puede deshacer. Si la necesitas otra vez, vuelve a calcularla.": "It is removed from this phone and this can't be undone. If you need it again, calculate it again.",
   "Ruta borrada.": "Route deleted.",
   "No se ha podido borrar la ruta. Prueba otra vez.": "The route couldn't be deleted. Try again.",
   "Ruta borrada. Sin internet no he podido quitar los avisos: si los habías pedido, pueden llegarte hasta 2 horas después de la hora de llegada.": "Route deleted. Without internet I couldn't turn off the alerts: if you had asked for them, they may reach you until 2 hours after the arrival time.",
