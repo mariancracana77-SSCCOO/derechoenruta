@@ -26,14 +26,12 @@
     ["companeros", "grupo", "Entre compañeros", ["foro", "companeros", "mercadillo"]],
     // v300 (lo pidió Lorena, 7/12/2026): calendario propio de Derecho en Ruta, en el hueco al lado de «Avisos y publicaciones»
     ["micalendario", "calendario", "Mi calendario", ["micalendario"]],
-    // 12/12/2026 (el padre y Lorena: «lo de Ruta segura es un apartado nuevo»): apartado propio, va directo como «Mi calendario»
-    ["rutasegura", "escudo", "Ruta segura", ["rutasegura"]],
   ];
   // v494 (lo pidió Lorena: «desde Más, Mi convenio tener acceso a la aplicación de CCOO Calsina Carré»): se abre aparte, con su logo de siempre
   const FUERA = { "app-ccoo": ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "App de CCOO Calsina Carré", "logo-ccoo.png"] };
-  const DIRECTOS = ["micalendario", "rutasegura"]; // grupos sin lista: van directo a su pantalla
-  const BARRA = ["inicio", "ensenar", "aparcar", "ganancias", "mas"]; // v479 (Lorena): «Frases» en el sitio de «Registro», que sigue en Inicio y en «Más»
-  const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "normativa", "foro"]);
+  const DIRECTOS = ["micalendario"]; // grupos sin lista: van directo a su pantalla
+  const BARRA = ["inicio", "ensenar", "cerca", "ganancias", "mas"]; // v479 (Lorena): «Frases» en el sitio de «Registro», que sigue en Inicio y en «Más»
+  const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "cerca", "normativa", "foro"]);
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
     // ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
@@ -58,7 +56,7 @@
   const TARJ = {}; (typeof TARJETAS_COND !== "undefined" ? TARJETAS_COND : []).forEach(t => { TARJ[t[0]] = t; });
   const nombre = (h) => (FUERA[h] && FUERA[h][1]) || (TARJ[h] && TARJ[h][2]) || (EXTRA[h] && EXTRA[h][0]) || NOMBRE_FIJO[h] || h;
   // v286: cada herramienta con su propio dibujo (sin repetir iconos dentro de «Más»)
-  const IC_PROPIO = { registro: "volante", descansos: "volante", hora: "reloj2", multas: "martillos", ejes: "balanza", restricciones: "prohibido", conversor: "cambio", sobresale: "medida" };
+  const IC_PROPIO = { cerca: "aparca", registro: "volante", descansos: "volante", hora: "reloj2", multas: "martillos", ejes: "balanza", restricciones: "prohibido", conversor: "cambio", sobresale: "medida" };
   const ic = (h) => IC_PROPIO[h] || (TARJ[h] && TARJ[h][1]) || (EXTRA[h] && EXTRA[h][1]) || IC_SIND[h] || "der";
   const GRUPO_DE = {}; GRUPOS.forEach(g => g[3].forEach(h => { GRUPO_DE[h] = g[0]; }));
   const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (_) { return null; } };
@@ -77,13 +75,11 @@
 
   // v299 (el padre de Lorena, al verlos otra vez: «le gustaron», pero con los bordes limpios como Compañeros): vuelven los
   // dibujos de Figma (carpeta dib/) en los grupos que lo tienen. Solo adorno (alt vacío).
-  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "normativa", "companeros", "micalendario", "rutasegura"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
+  const DIB_GRUPO = Object.fromEntries(["enruta", "trabajo", "carga", "aprender", "convenio", "normativa", "companeros", "micalendario"].map(g => [g, `<img class="ar-gdib" src="dib/grupo-${g}.svg" alt="" width="480" height="192" decoding="async">`]));
   function pintaMas() {
     const q = typeof normal === "function" ? normal($("ar-busca").value.trim()) : $("ar-busca").value.trim().toLowerCase();
     const casa = (h) => !q || (typeof coincide === "function" ? coincide(nombre(h) + " " + (typeof window.trRO === "function" ? window.trRO(nombre(h)) : "") + " " + ((TARJ[h] && TARJ[h][3]) || (FUERA[h] && frase(h)) || ""), q) : nombre(h).toLowerCase().includes(q));
     let hay = 0;
-    // v410: «Mi calendario» y «Ruta segura» van siempre juntas, en una fila propia, para que no quede ningún hueco a su lado
-    const PAR = ["micalendario", "rutasegura"]; let par = [];
     const tarjetas = grupos().map(([id, gi, tit, l]) => {
       const vis = l.filter(casa); hay += vis.length; if (q && !vis.length) return "";
       const open = DIRECTOS.includes(id) ? false : q ? true : abiertos.includes(id);
@@ -91,12 +87,12 @@
         <h2><button type="button" data-grupo="${id}"${DIRECTOS.includes(id) ? "" : ` aria-expanded="${open}" aria-controls="ar-gl-${id}"`}>${icono(gi)}<span>${esc(tit)}</span>${DIB_GRUPO[id] || ""}<small>${l.length}</small>${icono(open ? "arriba" : "abajo", "p ar-plega")}</button></h2>
         <div class="ar-gl" id="ar-gl-${id}"${open ? "" : " hidden"}>${vis.map(h => `<a ${FUERA[h] ? `href="${esc(urlSegura(FUERA[h][0]))}" target="_blank" rel="noopener" data-app-ext="${esc(h)}"><img class="icono ar-logo-fuera" src="${esc(FUERA[h][2])}" alt="" width="96" height="96" decoding="async">` : `href="#${esc(h)}">${icono(ic(h))}`}<span class="ar-fn"><b>${esc(nombre(h))}</b>${frase(h) && (en_es() || (window.RO_T && window.RO_T(frase(h)) != null)) ? `<small>${esc(frase(h))}</small>` : ""}</span>${icono(FUERA[h] ? "enlace" : "der", "p ar-ch")}</a>`).join("")}</div></section>`;
     });
-    const ids = grupos().map(g => g[0]);
-    const html = [];
-    ids.forEach((id, i) => { if (PAR.includes(id)) { par.push(tarjetas[i]); if (id === PAR[PAR.length - 1] || ids.slice(i + 1).every(x => !PAR.includes(x))) { const t = par.join(""); if (t) html.push(`<div class="ar-par">${t}</div>`); par = []; } } else html.push(tarjetas[i]); });
+    const html = tarjetas.slice();
     // v432 (Lorena, captura de Tati: «Hay error aquí»): con un número impar de cuadros sueltos, el último quedaba solo en su fila con un hueco
-    // al lado. Ahora ese último ocupa todo el ancho (la fila de «Mi calendario» y «Ruta segura» ya va entera)
-    const sueltos = html.filter(t => t && !t.startsWith('<div class="ar-par">'));
+    // al lado. Ahora ese último ocupa todo el ancho
+    // «Mi calendario» va siempre en su propia fila entera, y no cuenta para el reparto de los demás
+    const iCal = grupos().findIndex(g => g[0] === "micalendario"); if (html[iCal]) html[iCal] = html[iCal].replace('class="ar-grupo ', 'class="ar-grupo ar-ancho ');
+    const sueltos = html.filter((t, i) => t && i !== iCal);
     if (sueltos.length % 2) { const u = sueltos[sueltos.length - 1], n = html.lastIndexOf(u); html[n] = u.replace('class="ar-grupo ', 'class="ar-grupo ar-ancho '); }
     $("ar-grupos").innerHTML = html.join("");
     $("ar-nada").hidden = !q || hay > 0;
@@ -188,7 +184,7 @@
   let prevVista = "", entraT = 0, pilaVolver = [];
   function marca() {
     const h = location.hash.slice(1), v = document.body.dataset.vista || (VISTAS.includes(h) ? h : "inicio");
-    const clave = BARRA.includes(v) ? v : "mas";
+    const clave = BARRA.includes(v) ? v : v === "aparcar" ? "cerca" : "mas"; // la ruta también es «Aparcar»
     document.querySelectorAll("#ar-nav [data-ar]").forEach(a => { const on = a.dataset.ar === clave; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     const g = GRUPO_DE[v] || (SINDICATO.includes(v) || v === "apartado" ? "sindicato" : "");
     document.querySelectorAll("#ar-nav [data-ar-grupo]").forEach(a => a.classList.toggle("on", !!a.dataset.arGrupo && g === a.dataset.arGrupo));
@@ -301,18 +297,18 @@
   }
   setInterval(() => { if (!document.hidden) pintaViva(); }, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) pintaViva(); });
-  // 12/12/2026 (el padre y Lorena): en el Inicio, esta tarjeta ahora es «Ruta segura» (apartado nuevo); «Aparcamientos en mi ruta» sigue en la barra de abajo («Aparcar»).
+  // 12/12/2026 (el padre y Lorena): en el Inicio, esta tarjeta fue «Ruta segura»; desde la v496 (Lorena) es «Aparcamientos en mi ruta», que ya lleva dentro el tiempo, los avisos y las cámaras.
   // Se conservan los mismos «id» (ar-apc-card, ar-apc, ar-apc-ic) porque otras partes del Inicio los usan.
   function pintaAparcar() {
     const card = $("ar-apc-card"), c = $("ar-apc"), u = leeJSON("ccoo-aparcar-ruta"), r = u && u.r && u.r.puntos && u.r.puntos.length ? u.r : null;
     const fuera = !enLinea();
     card.classList.toggle("sin-red", fuera);
-    $("ar-apc-ic").innerHTML = icono(fuera ? "nube" : "escudo");
+    $("ar-apc-ic").innerHTML = icono(fuera ? "nube" : "lugar");
     const ruta = r ? `${esc((r.desde && r.desde.nombre) || "")} → ${esc((r.hasta && r.hasta.nombre) || "")}` : "";
-    const tit = `<b class="ar-rsc-t">${esc(tr("Ruta segura"))}</b>`;
+    const tit = `<b class="ar-rsc-t">${esc(tr("Aparcamientos en mi ruta"))}</b>`;
     if (fuera) { c.innerHTML = `${tit}<span class="ar-gsub">${esc(tr("Sin conexión: se verá cuando vuelvas a tener cobertura."))}${r ? " " + esc(tr("Guardada:")) + " " + ruta : ""}</span>`; return; }
     const vieja = r && Number.isFinite(u.t) && new Date(u.t).toDateString() !== new Date().toDateString() ? " (" + new Date(u.t).getDate() + "/" + (new Date(u.t).getMonth() + 1) + ")" : "";
-    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Mira el tiempo y los avisos de tu ruta."))}</span>`;
+    c.innerHTML = r ? `${tit}<span class="ar-gsub">${esc(tr("Tu última ruta"))}${esc(vieja)}: ${ruta}</span>` : `${tit}<span class="ar-gsub">${esc(tr("Aparcamientos, tiempo, avisos y cámaras de tu ruta."))}</span>`;
   }
   // Mis incentivos es lo más usado: cifra grande de la semana, las barras de cada día y lo que la compone. Sin nada apuntado, un paso a paso.
   // el camión de la pestaña de Zona Conductores (el de Calsina Carré: remolque azul, cabina crema), para la carretera de los km de hoy

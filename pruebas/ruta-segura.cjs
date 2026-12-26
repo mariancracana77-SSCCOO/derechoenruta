@@ -31,7 +31,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     await ctx.route("https://etraffic.dgt.es/**", r => r.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAgqcOLwAAAABJRU5ErkJggg==", "base64") }));
     await ctx.addInitScript(() => { try { localStorage.setItem("ccoo-push", "https://push.example/ep-prueba"); } catch (_) {} });
     await ctx.addInitScript((r) => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
-      localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: "Girona" }, hasta: { nombre: "Lyon" }, km: 420, min: 330, puntos: r } })); }, pts);
+      localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: "Girona", lat: 41.98, lon: 2.82 }, hasta: { nombre: "Lyon", lat: 45.76, lon: 4.83 }, km: 420, min: 330, tramos: [{ via: "AP-7", km: 420, min: 330 }], peajes: [], puntos: r } })); }, pts);
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
     await p.goto(BASE + "#rutasegura"); await p.waitForTimeout(2500);
     await p.evaluate(() => { window.__RPC = []; const o = window.sb.rpc.bind(window.sb); window.sb.rpc = (n, q) => { if (n === "programar_aviso_ruta" || n === "quitar_aviso_ruta") { window.__RPC.push({ n, p: q }); return Promise.resolve({ data: 1, error: null }); } return o(n, q); }; });
@@ -39,8 +39,10 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(!!C, tema + ": cargan las cuentas");
     const cu = await p.evaluate(() => { const c = window.RutaSeguraCuentas; return [c.nivel({ temp: 12, lluvia: 0, nieve: 0, codigo: 1, racha: 30, vis: 20000 }).n, c.nivel({ temp: 9, lluvia: 3, codigo: 61, racha: 65, vis: 9000 }).n, c.nivel({ temp: -1, lluvia: 0, nieve: 0.3, codigo: 71, racha: 20, vis: 1000 }).n, c.nivel({ temp: 0, lluvia: 0, codigo: 3, racha: 10, vis: 20000 }).n, c.nivel(null).n, c.nivel({ racha: 85, vis: 20000, temp: 10 }).n, c.elegirPuntos([[1, 1, 0, 0], [1, 2, 50, 30], [1, 3, 80, 60]], 60).length, c.peor([0, 1, -1]), c.peor([-1])]; });
     ok(JSON.stringify(cu) === JSON.stringify([0, 1, 2, 1, -1, 2, 2, 1, -1]), tema + ": semáforo y puntos (" + JSON.stringify(cu) + ")");
-    ok(await p.locator("#v-rutasegura").isVisible(), tema + ": la vista se ve");
-    ok(/Girona/.test(await p.locator("#rs-ruta").innerText()) && /Lyon/.test(await p.locator("#rs-ruta").innerText()), tema + ": enseña la última ruta");
+    ok(await p.locator("#rs-enruta").isVisible(), tema + ": la vista se ve");
+    ok(await p.evaluate(() => location.hash) === "#aparcar" && /Girona → Lyon/.test(await p.locator("#apc-ruta .apc-res").innerText()) && await p.locator("#apc-ruta #rs-enruta").count() === 1, tema + ": el enlace viejo #rutasegura abre la última ruta en «Aparcamientos en mi ruta», con el tiempo, los avisos y las cámaras dentro");
+    ok(await p.locator("[data-rs-tab=avisos] .rs-num").innerText() === "1", tema + ": la pestaña «Avisos» dice cuántos graves hay");
+    ok(await p.locator("#rs-mapaoff input").evaluateAll((x) => x.map((y) => y.value).join("|")) === "Girona|Lyon", tema + ": «Mapa sin internet» ya trae puesta la ruta");
     await p.click("#rs-ver"); await p.waitForTimeout(1500);
     ok(llamadas === 1, tema + ": una sola consulta al tiempo (" + llamadas + ")");
     const q = new URL(ultima).searchParams;
@@ -49,7 +51,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.locator(".rs-punto.naranja").count() === 3 || await p.locator(".rs-punto.naranja").count() >= 2, tema + ": naranja donde toca");
     ok(await p.locator(".rs-global.naranja").count() === 1, tema + ": el global es el peor entre puntos y avisos (naranja)");
     ok(/Open-Meteo/.test(await p.locator("#rs-res .rs-pie").innerText()) && /Consultado/.test(await p.locator("#rs-res .rs-pie").innerText()), tema + ": cita la fuente y la hora del dato");
-    await p.locator("#v-rutasegura").scrollIntoViewIfNeeded(); await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-" + tema + ".png" });
+    await p.locator("#rs-enruta").scrollIntoViewIfNeeded(); await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-" + tema + ".png" });
     // cobertura: la ruta pasa por Francia → aviso de «faltan datos» en Avisos y en Tiempo, y nunca verde
     await p.click("[data-rs-tab=avisos]"); await p.waitForTimeout(500);
     ok(/Faltan datos en parte de tu ruta/.test(await p.locator("#rs-avisos").innerText()) && /autopistas de peaje francesas no hay datos/.test(await p.locator("#rs-avisos").innerText()), tema + ": en Avisos, ruta por Francia: dice que faltan datos de las autopistas de peaje");
@@ -59,7 +61,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(/Avisarme durante el viaje/.test(await p.locator("#rs-res").innerText()) && /campana/.test(await p.locator("#rs-res").innerText()), tema + ": sin avisos activados en el móvil, dice cómo activarlos");
     await p.evaluate(() => { suscrito = true; }); await p.click("#rs-ver"); await p.waitForTimeout(1500);
     ok(await p.locator("[data-rs-op]").count() === 5, tema + ": salen las 5 casillas (" + await p.locator("[data-rs-op]").count() + ")");
-    await p.locator("#rs-push-pon").scrollIntoViewIfNeeded(); await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-push-" + tema + ".png" });
+    await p.locator("#rs-push-pon").scrollIntoViewIfNeeded(); await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-push-" + tema + ".png" });
     await p.uncheck("[data-rs-op=niebla]"); await p.click("#rs-push-pon"); await p.waitForTimeout(700);
     const rpc = await p.evaluate(() => window.__RPC);
     ok(rpc.length === 1 && rpc[0].n === "programar_aviso_ruta" && rpc[0].p.p_endpoint === "https://push.example/ep-prueba", tema + ": pide los avisos con el permiso de este móvil");
@@ -87,7 +89,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.locator("path.rs-tramo").count() === 1, tema + ": el tramo afectado va marcado en rojo sobre la ruta");
     ok(/Desde aquí/.test(await p.locator("#rs-mapa").innerText().catch(() => "")) || await p.locator(".leaflet-tooltip").count() >= 2, tema + ": se ven «Desde aquí» y «Hasta aquí»");
     ok(/Cerca de|Zona de|del km 40 al km|Aviso en el km|Tramo afectado/.test(await p.locator("#rs-mapa-pie").innerText()), tema + ": dice de qué km a qué km (" + (await p.locator("#rs-mapa-pie").innerText()) + ")");
-    await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
+    await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-avisos-" + tema + ".png" });
     await p.click("[data-rs-tab=camaras]"); await p.waitForTimeout(800);
     const tc = await p.locator("#rs-camaras").innerText();
     ok(/1 cámaras en tu ruta|1 cámara/.test(tc) && /AP-7/.test(tc) && !/N-II/.test(tc), tema + ": Cámaras enseña la de la ruta, no la de otra carretera ni la de otro servidor (" + tc.replace(/\n/g, " | ").slice(0, 120) + ")");
@@ -95,7 +97,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     await p.click("[data-rs-cam]"); await p.waitForTimeout(800);
     ok(await p.locator("#rs-camaras img").count() === 1 && /Imagen pedida a las/.test(await p.locator("#rs-camaras").innerText()), tema + ": al tocar sale la imagen con la hora a la que se pidió");
     ok(/Creative Commons/.test(await p.locator("#rs-camaras").innerText()), tema + ": cita la fuente de las cámaras");
-    await p.locator("#v-rutasegura").screenshot({ path: OUT + "/rutasegura-camaras-" + tema + ".png" });
+    await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-camaras-" + tema + ".png" });
     // sin internet
     await ctx.route("https://api.open-meteo.com/**", r => r.abort());
     await p.click("[data-rs-tab=tiempo]"); await p.click("#rs-ver"); await p.waitForTimeout(1200);

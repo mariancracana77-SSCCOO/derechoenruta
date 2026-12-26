@@ -6,9 +6,9 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
 global.window = {}; global.document = { getElementById: () => null };
 new Function(fs.readFileSync(path.join(__dirname, "..", "ensenar.js"), "utf8"))();
 const D = window.EnsenarDatos;
-ok(D.F.length === 25 && D.F.every(f => f.length === 11 && f.every(x => typeof x === "string" && x.trim())), "25 frases con los 11 idiomas");
+ok(D.F.length === 26 && D.F.every(f => f.length === 11 && f.every(x => typeof x === "string" && x.trim())), "26 frases con los 11 idiomas");
 const usados = D.GRUPOS.flatMap(g => g[1]);
-ok(usados.length === 25 && new Set(usados).size === 25, "cada frase está en un solo grupo");
+ok(usados.length === 26 && new Set(usados).size === 26, "cada frase está en un solo grupo");
 ok(D.F.every(f => !/ [?!]/.test(f[1])), "en francés, espacio fino antes de ? y !");
 ok(D.F[21][3].includes("112") && D.F[21][5].includes("112"), "accidente: alemán y portugués corregidos");
 

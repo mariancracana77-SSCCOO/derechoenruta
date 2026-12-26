@@ -3,7 +3,7 @@
 //   BASE=http://localhost:8765/ IDI=ro NODE_PATH=$(npm root -g) node pruebas/idioma-cobertura.cjs [salida.json]
 const fs = require("fs"), { chromium } = require("playwright");
 const BASE = process.env.BASE || "http://localhost:8765/", IDI = process.env.IDI || "ro", MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8");
-const V = "inicio mas descansos registro ganancias aparcar misdocs finiquito adr hora jubilacion baja nomina tapar diccionario carga ejes multas sobresale pruebas normativa foro micalendario conversor sancion seguro asistente ensenar hoy companeros mercadillo muelles ferry testigos rutasegura galibos".split(" ");
+const V = "inicio mas descansos registro ganancias aparcar misdocs finiquito adr hora jubilacion baja nomina tapar diccionario carga ejes multas sobresale pruebas normativa foro micalendario conversor sancion seguro asistente ensenar hoy companeros mercadillo muelles ferry testigos cerca galibos".split(" ");
 (async () => {
   const b = await chromium.launch(), sale = {}, lat = [], errs = []; let llama = 0;
   const abre = async (idi) => { const c = await b.newContext({ viewport: { width: 360, height: 760 }, serviceWorkers: "block" });

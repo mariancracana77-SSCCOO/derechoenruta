@@ -2,6 +2,29 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 496,
+   "fecha": "2026-12-26",
+   "titulo": "Todo lo de tu ruta, en un solo sitio",
+   "cambios": [
+    {
+     "que": "Se quita «Ruta segura». Al calcular una ruta en «Aparcamientos en mi ruta» ya salen ahí el tiempo, los avisos y las cámaras de esa ruta, y también «Mapa sin internet»",
+     "ver": "aparcar"
+    },
+    {
+     "que": "En Inicio, la tarjeta de «Ruta segura» ahora es «Aparcamientos en mi ruta»",
+     "ver": "inicio"
+    },
+    {
+     "que": "«Aparcar», en el menú de abajo, pide permiso de ubicación y enseña los 10 aparcamientos de camiones que tienes más cerca, del más cercano al más lejano",
+     "ver": "cerca"
+    },
+    {
+     "que": "En «Frases y traducciones» > «En el muelle» hay una frase nueva: «Esperaré en el camión. Avíseme cuando me toque, por favor»",
+     "ver": "ensenar"
+    }
+   ]
+  },
+  {
    "v": 495,
    "fecha": "2026-12-26",
    "titulo": "Mapa sin internet: pon tu ruta",

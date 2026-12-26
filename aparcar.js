@@ -264,7 +264,7 @@
   // ---------- Estado del viaje ----------
   let FILTRO = "todos", SALIDA = "", PINTADO = 0; // lista de toda la ruta: abiertos / cerrados / todos, y hora de salida (vacía = ahora)
   let RUTA = null, EN_RUTA = [], VIAJE = null, VIGIA = null, CANDADO = null, ULT_VOZ = "", CERCA = [], ANTES = null;
-  const estado = (t, err) => { const m = $("apc-estado"); m.textContent = t || ""; m.classList.toggle("err", !!err); };
+  const estado = (t, err) => { const m = $("apc-estado"); m.textContent = t || ""; m.classList.toggle("err", !!err); if (t && location.hash === "#cerca") msgCerca(t, err); }; // en «Cerca de mí», también allí
   const hora = (d) => d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
   const kmTxt = (n) => n < 10 ? n.toFixed(1).replace(".", ",") : String(Math.round(n));
   const durTxt = (m) => { const h = Math.floor(m / 60), mm = Math.round(m % 60); return h ? `${h} h${mm ? " " + mm + " min" : ""}` : `${mm} min`; };
@@ -449,7 +449,6 @@
     b.hidden = !u; if (!u) return;
     b.innerHTML = `${esc(T("Abrir la última ruta:"))} <b>${esc(u.r.desde?.nombre || "")} → ${esc(u.r.hasta?.nombre || "")}</b><small>${esc(T("Calculada el {f}. Sirve aunque no tengas cobertura.", { f: new Date(u.t).toLocaleString(LOC(), { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) }))}</small>`;
   }
-  addEventListener("dr-ruta", pintaUltima); // la ruta se ha borrado en «Ruta segura»
   async function abreUltima() {
     const u = leeUltima(); if (!u) return;
     const b = $("apc-ultima"); b.disabled = true;
@@ -604,7 +603,7 @@
   }
 
   // «Borrar ruta» (v110, el padre). v485 (Lorena: «borrar es borrar»): quita también la ruta guardada en el móvil, con la pregunta en la propia
-  // página, igual que en «Ruta segura». El origen y las medidas del camión se quedan. Si en pantalla hay una ruta más nueva que la guardada
+  // página. El origen y las medidas del camión se quedan. Si en pantalla hay una ruta más nueva que la guardada
   // (no cupo en el móvil), se borran las dos: solo se guarda una.
   function preguntaBorra(si) {
     const c = $("apc-borra-caja"); if (!c) return;
@@ -625,7 +624,7 @@
     $("apc-hasta").value = ""; $("apc-hasta-cp").value = ""; leeFormulario();
     pintaRuta(); pintaUltima(); dispatchEvent(new Event("dr-ruta")); estado(T("Ruta borrada."));
     $("apc-form").scrollIntoView({ behavior: "smooth", block: "start" }); $("apc-hasta").focus({ preventScroll: true });
-    // si pidió avisos para esa ruta, el servidor deja de mandarlos (la misma función de «Ruta segura»)
+    // si pidió avisos para esa ruta, el servidor deja de mandarlos (la misma función de «Quitar los avisos de esta ruta»)
     let ep = ""; try { ep = localStorage.getItem("ccoo-push") || ""; } catch (_) {}
     if (!habia || !ep) return;
     try { const { error } = await sb.rpc("quitar_aviso_ruta", { p_endpoint: ep }); if (error) throw error; }
@@ -636,8 +635,10 @@
   // botones grandes para saltar a cada parte, y en este orden: aparcamientos, cortes, peajes y otras rutas.
   // Al calcular, el formulario se recoge («Borrar ruta» lo vuelve a abrir vacío) y la página baja sola al resultado.
   function pintaRuta() {
-    const caja = $("apc-ruta");
+    const caja = $("apc-ruta"), rs = $("rs-enruta"), foco = rs.contains(document.activeElement) ? document.activeElement : null;
+    $("rs-guardado").appendChild(rs); // el tiempo, los avisos y las cámaras (rutasegura.js) no se repintan: se apartan y se vuelven a poner
     $("apc-preparar").classList.toggle("con-ruta", !!RUTA);
+    if ((window.RUTA_APC && window.RUTA_APC.r) !== (RUTA || null)) { window.RUTA_APC = RUTA ? { t: Date.now(), r: RUTA, salida: horaSalida() } : null; dispatchEvent(new Event("apc-ruta")); }
     if (!RUTA) { caja.innerHTML = ""; return; }
     planParadas();
     const graves = (CORTES || []).filter(x => GRAVE.includes(x.tipo)).length, c = RUTA.costes;
@@ -653,10 +654,11 @@
         ${salto("apc-sec-prohib", prohibicionesRuta().length ? `Prohibiciones <b>${prohibicionesRuta().length}</b>` : "Prohibiciones: ninguna", prohibicionesRuta().length ? " alerta" : "")}
         ${salto("apc-sec-paradas", PARADAS.length ? `Paradas <b>${PARADAS.length}</b>` : "Paradas: ninguna")}
         ${salto("apc-sec-aparc", `Aparcamientos <b>${EN_RUTA.length}</b>`)}
-        ${CORTES == null ? "" : salto("apc-sec-cortes", graves ? `Cortes <b>${graves}</b>` : "Cortes: ninguno", graves ? " alerta" : "")}
+        ${CORTES == null ? "" : salto("apc-sec-cortes", graves ? `Cortes <b>${graves}</b>` : "Cortes: ninguno", graves ? " alerta si-restr" : " si-restr")}
         ${c?.conDatos ? salto("apc-sec-peajes", c.total > 0 ? `Peajes <b>≈ ${euros(c.total)}</b>` : "Peajes: 0 €") : ""}
         ${RUTAS.length > 1 ? salto("apc-sec-rutas", `Otras rutas <b>${RUTAS.length - 1}</b>`) : ""}
       </nav>
+      <div id="apc-rs-hueco"></div>
       <div id="apc-prohib-caja">${prohibicionesHTML()}</div>
       <section class="apc-paradas apc-sec" id="apc-sec-paradas" aria-labelledby="apc-paradas-tit"></section>
       <section class="apc-todos apc-sec" id="apc-sec-aparc" aria-labelledby="apc-todos-tit">
@@ -664,17 +666,18 @@
         ${filtrosHTML()}
         <div id="apc-todos"></div>
       </section>
-      ${cortesHTML()}
+      <div class="si-restr">${cortesHTML()}</div>
       ${peajesHTML()}
       ${rutasHTML()}
       <p class="apc-camion">Ruta calculada para tu camión: ${esc(AJ.camion.alto)} m de alto, ${esc(AJ.camion.peso)} t${AJ.camion.adr ? ", con ADR" : ""}.</p>
       <details class="panel apc-tramos"><summary>Carreteras de la ruta (${RUTA.tramos.length})</summary>
         <ol class="apc-linea">${RUTA.tramos.map(t => `<li><b>${t.via ? `<span class="apc-via">${esc(t.via)}</span>` : "Carreteras locales"}</b>${t.hacia ? ` ${esc(T("hacia {x}", { x: t.hacia }))}` : ""}<small>${t.km} km</small></li>`).join("")}</ol></details>`;
+    $("apc-rs-hueco").appendChild(rs); if (foco) foco.focus({ preventScroll: true });
     $("apc-empezar").onclick = empiezaViaje;
     $("apc-cambiar").onclick = () => preguntaBorra(!$("apc-borra-caja").firstChild);
     caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.tagName === "DETAILS") d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
     caja.querySelectorAll("[data-ruta]").forEach(b => b.onclick = () => eligeRuta(+b.dataset.ruta));
-    $("apc-salida").onchange = () => { SALIDA = $("apc-salida").value; refrescaParadas(); };
+    $("apc-salida").onchange = () => { SALIDA = $("apc-salida").value; refrescaParadas(); if (window.RUTA_APC) { window.RUTA_APC.salida = horaSalida(); dispatchEvent(new Event("apc-salida")); } };
     enlazaFiltros();
     pintaParadas();
     pintaTodos();
@@ -1152,6 +1155,36 @@
     const c = document.querySelector(`.apc-busca-res[data-mapa="${id}"]`);
     if (c) c.innerHTML = `<p class="apc-nota">${cerca.length ? `${cerca.length === 1 ? "1 aparcamiento" : cerca.length + " aparcamientos"} a menos de 30 km de ${esc(etiqueta === "Estás aquí" ? "donde estás" : etiqueta)}. Tócalos en el mapa para ver sus datos.` : `No hay aparcamientos de camiones apuntados a menos de 30 km de ${esc(etiqueta === "Estás aquí" ? "donde estás" : etiqueta)}.`}</p>`;
   }
+  // ---------- Cerca de mí (v496, Lorena): los 10 aparcamientos de camiones más cercanos, vista #cerca ----------
+  // Pide el permiso de ubicación al abrir la pantalla. Las distancias se calculan en el móvil: al servidor solo se le piden los países (y, para los oficiales, una zona de grados enteros).
+  let YO = null, CERCA_VA = false;
+  const dondeYo = (fino) => new Promise((ok, mal) => navigator.geolocation.getCurrentPosition((p) => ok([p.coords.latitude, p.coords.longitude]), mal, { enableHighAccuracy: fino, timeout: fino ? 12000 : 20000, maximumAge: 60000 }));
+  function msgCerca(t, err, boton) {
+    const m = $("cer-msg"); m.textContent = t; m.classList.toggle("err", !!err);
+    $("cer-busca").disabled = CERCA_VA; if (boton) $("cer-busca").querySelector("span").textContent = boton;
+  }
+  async function pintaCerca() {
+    if (!YO) return;
+    const [la, lo] = YO, ps = paisesDe([YO]), ofi = { puntos: [[Math.floor(la) - 1, Math.floor(lo) - 1], [Math.floor(la) + 2, Math.floor(lo) + 2]] };
+    const [lista, oficiales] = await Promise.all([cargaPaises(ps), ps.includes("DE") ? cargaOficiales(ofi) : [], cargaAvisos()]);
+    const l = juntaOficiales(lista, oficiales).map((x) => ({ x, d: km(la, lo, x.lat, x.lon) })).sort((a, b) => a.d - b.d).slice(0, 10);
+    $("cer-lista").innerHTML = l.length ? `<ul class="apc-lista">${l.map(({ x, d }) => tarjeta(x, d, null)).join("")}</ul>` : "";
+    const faltan = ps.filter((p) => !MEM[p]?.length); faltan.forEach((p) => delete MEM[p]); // no ha llegado la lista de ese país: «Probar otra vez» la vuelve a pedir
+    if (faltan.length || !l.length) return msgCerca(ps.length ? "No se han podido cargar los aparcamientos. Comprueba que tienes internet." : "No tengo aparcamientos de camiones apuntados en esta zona.", true, "Probar otra vez");
+    msgCerca("Del más cercano al más lejano, en línea recta. Tu ubicación exacta no sale del móvil.", false, "Actualizar");
+  }
+  async function buscaCerca() {
+    if (CERCA_VA) return;
+    if (!("geolocation" in navigator)) return msgCerca("Este móvil no deja saber dónde estás.", true);
+    CERCA_VA = true; msgCerca("Buscando dónde estás…");
+    try {
+      YO = await dondeYo(true).catch((e) => { if (e.code === 1) throw e; return dondeYo(false); }); // sin GPS (dentro de una nave…), la posición aproximada
+      msgCerca("Buscando los aparcamientos…"); CERCA_VA = false; await pintaCerca();
+    } catch (e) {
+      CERCA_VA = false;
+      msgCerca(e.code === 1 ? "No has dado permiso para saber dónde estás. Dale permiso de ubicación a la app y toca «Probar otra vez»." : "No se ha podido saber dónde estás. Comprueba que la ubicación está encendida.", true, "Probar otra vez");
+    }
+  }
   // Buscador de sitios encima del mapa (lo pidió Lorena): pueblo, ciudad o código postal. Pasa por la función «ruta» sin guardarse.
   const buscaSitioHTML = (id) => `<form class="apc-busca-sitio" data-mapa="${id}" role="search">
     <input type="search" placeholder="Buscar un sitio: pueblo, ciudad o código postal" autocomplete="off" aria-label="Buscar un sitio en el mapa" enterkeyhint="search">
@@ -1384,7 +1417,7 @@
   }
   // Vuelve a pintar todo lo que enseña aparcamientos
   async function refrescaMios() {
-    pintaMios(); CERCA = [];
+    pintaMios(); CERCA = []; await pintaCerca();
     for (const id in MAPAS) { const z = MAPAS[id].ultZona; if (z && !MAPAS[id].div.hidden) muestraZona(id, ...z); }
     if (RUTA) {
       const [lista, oficiales] = await Promise.all([cargaPaises(paisesDe(RUTA.puntos)), cargaOficiales(RUTA)]);
@@ -1454,6 +1487,7 @@
     const b = e.target.closest("[data-mio-borra],[data-mio-propone],[data-mio-ver]"); if (!b) return;
     const idm = b.dataset.mioBorra || b.dataset.mioPropone || b.dataset.mioVer, m = MIOS.find(z => z.id === idm); if (!m) return;
     if (b.dataset.mioVer) {
+      if (location.hash === "#cerca") { location.hash = "#aparcar"; await new Promise((r) => setTimeout(r, 80)); } // el mapa está en la otra pantalla
       if ($("apc-libre").hidden) abreMapaLibre();
       await pintaMapa("apc-mapa-libre", [], { ruta: false });
       MAPAS["apc-mapa-libre"]?.mapa.setView([m.lat, m.lon], 15);
@@ -1667,11 +1701,15 @@
     // Durante el viaje, los avisos de los compañeros se refrescan cada 2 minutos
     $("apc-buscar").onclick = buscaRuta;
     $("apc-abre-mapa").onclick = abreMapaLibre;
-    $("v-aparcar").addEventListener("click", accionMio);
+    $("cer-busca").onclick = buscaCerca;
+    const abreCerca = () => { if (location.hash === "#cerca") buscaCerca(); };
+    addEventListener("hashchange", abreCerca); abreCerca();
+    const enLas2 = (f) => ["v-aparcar", "v-cerca"].forEach((v) => $(v).addEventListener("click", f));
+    enLas2(accionMio);
     $("apc-mios-copia").onclick = copiaMios;
     $("apc-mios-recupera").onchange = () => { const f = $("apc-mios-recupera").files[0]; $("apc-mios-recupera").value = ""; if (f) recuperaMios(f); };
-    $("v-aparcar").addEventListener("click", (e) => { const b = e.target.closest("[data-mal]"); if (b) abreMal(b.dataset.mal); });
-    $("v-aparcar").addEventListener("click", (e) => { const c = e.target.closest("[data-confirma]"); if (c) return confirmaApc(c); const s = e.target.closest("[data-servicios]"); if (s) abreServicios(s.dataset.servicios); });
+    enLas2((e) => { const b = e.target.closest("[data-mal]"); if (b) abreMal(b.dataset.mal); });
+    enLas2((e) => { const c = e.target.closest("[data-confirma]"); if (c) return confirmaApc(c); const s = e.target.closest("[data-servicios]"); if (s) abreServicios(s.dataset.servicios); });
     pintaMios();
     $("v-aparcar").addEventListener("click", (e) => { const b = e.target.closest("[data-apc-vista]"); if (b) ponVista(b.dataset.apcVista); });
     // Si cambia el sitio o el código postal, lo elegido antes ya no vale
@@ -1680,6 +1718,8 @@
     $("apc-sin-destino").onclick = () => empiezaViaje(true);
     $("apc-ultima").onclick = abreUltima;
     pintaUltima();
+    const deAntes = () => { if (!window.ABRE_ULTIMA_RUTA) return; window.ABRE_ULTIMA_RUTA = false; if (!RUTA && !VIAJE) abreUltima(); }; // v496: enlaces de «Ruta segura»
+    addEventListener("apc-abre-ultima", deAntes); deAntes();
     $("apc-terminar").onclick = terminaViaje;
     $("apc-voz").onchange = () => { AJ.voz = $("apc-voz").checked; guarda(); if (AJ.voz) habla(T("Te avisaré en voz alta del próximo aparcamiento abierto.")); };
     $("apc-cerrados").onchange = () => { AJ.cerrados = $("apc-cerrados").checked; guarda(); if (VIAJE) { VIAJE.firma = ""; repinta(); } };

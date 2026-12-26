@@ -25,7 +25,7 @@ const CASOS = [["390", 390, "light", "", ""], ["320-osc-ro", 320, "dark", "ro", 
     await c.route("**/functions/v1/ruta", async r => { const h = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" }; if (r.request().method() === "OPTIONS") return r.fulfill({ headers: h }); const x = r.request().postDataJSON(); pide.push(x); r.fulfill({ headers: h, json: resp(x) }); });
     const finge = () => p.evaluate(() => { window.sb.functions.invoke = async (f, o) => ({ data: await window.__ruta(o.body), error: null }); });
     let si = true; p.on("dialog", d => { preg.push(d.message()); si ? d.accept() : d.dismiss(); });
-    await p.goto(BASE + "index.html#rutasegura"); await p.waitForTimeout(2500); if (n !== "390") await finge(); const Z = "#rs-mapaoff ";
+    await p.goto(BASE + "index.html#aparcar"); await p.waitForTimeout(2500); if (n !== "390") await finge(); const Z = "#rs-mapaoff ";
     const cap = async (q) => { if (CAP) { await p.evaluate(() => { document.activeElement.blur(); const e = document.querySelector("#rs-mapaoff"); scrollTo(0, e.getBoundingClientRect().top + scrollY - 140); }); await p.waitForTimeout(300); await p.screenshot({ path: path.join(CAP, `${n}-${q}.png`) }); } };
     const msg = () => p.locator(Z + "[data-mo-msg]").innerText(), res = () => p.locator(Z + ".mo-res").innerText().catch(() => "");
     const calcula = async (de, a) => { await p.fill(Z + "[data-mo-de]", de); await p.fill(Z + "[data-mo-a]", a); await p.click(Z + "[data-mo-calcula]"); await p.waitForFunction(() => !document.querySelector("#rs-mapaoff [data-mo-calcula]").disabled, null, { timeout: 20000 }); await p.waitForTimeout(150); };

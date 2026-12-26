@@ -21,7 +21,7 @@ const RUTAS = {
       r.fulfill({ contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(Array.from({ length: n }, () => ({ hourly: h() }))) });
     });
     await ctx.addInitScript(([R]) => { if (sessionStorage.getItem("s")) return; sessionStorage.setItem("s", "1"); localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1");
-      const [d, h] = R.nombre.split(" → "); localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: d }, hasta: { nombre: h }, km: 400, min: 300, puntos: R.pts } })); }, [R]);
+      const [d, h] = R.nombre.split(" → "); localStorage.setItem("ccoo-aparcar-ruta", JSON.stringify({ t: Date.now(), r: { desde: { nombre: d }, hasta: { nombre: h }, km: 400, min: 300, peajes: [], tramos: [{ via: "A9", km: 400, min: 300 }], puntos: R.pts } })); }, [R]);
     const p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message));
     await p.goto(BASE + "#rutasegura"); await p.waitForTimeout(2500);
     await p.click("#rs-ver"); await p.waitForTimeout(1500);

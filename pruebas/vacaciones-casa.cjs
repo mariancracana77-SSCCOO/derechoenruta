@@ -48,8 +48,8 @@ const GUARDA = { "ccoo-bienvenida": "1", "ccoo-aviso-privacidad": "1", "ccoo-des
     await ir("descansos"); ok(await vis("#desc-hoy .vac-casa") === (con ? 1 : 0) && await vis("#desc-resumen .vac-casa") === (con ? 1 : 0), t + ": Descansos, hoy"); await cap("9-descansos", "#desc-resumen");
     await p.click('.desc-otros [data-tab="lista"]'); await mira("Descansos, por día", "#desc-dia", ["#desc-dia .dsd-d .vac-casa", 4]); await cap("10-descansos-dias", "#desc-dia");
     await p.click('[data-vista-desc="semana"]'); await mira("Descansos, semana en lista", ".dsd-lista", [".dsd-lista .vac-chapa", 4]); await cap("11-descansos-semana", ".dsd-lista");
-    await ir("rutasegura"); await mira("Ruta segura, día de salida", "#rs-formu"); if (con) { await p.fill("#rs-salida", "2026-12-21T08:00"); await pasa(100); ok(!(await vis("#rs-salida-vac .vac-casa")), t + ": Ruta segura: otro día, sin casa"); }
     await ir("aparcar"); await p.click("#apc-ultima"); await p.locator(".apc-llegada").waitFor({ timeout: 15000 }); await mira("Aparcar, llegada y paradas", "#apc-ruta"); await cap("12-aparcar", ".apc-llegada");
+    await mira("Tiempo de mi ruta, día de salida", "#rs-formu"); if (con) { await p.fill("#rs-salida", "2026-12-21T08:00"); await pasa(100); ok(!(await vis("#rs-salida-vac .vac-casa")), t + ": Tiempo de mi ruta: otro día, sin casa"); }
     await ir("calendario"); await mira("Calendario", "#v-calendario", ["#cal-dias .vac-casa", 4]);
 
     if (n === "390-claro") { // poner y quitar en Mi calendario, con otra pantalla ya pintada: cambia sola

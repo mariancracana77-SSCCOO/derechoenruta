@@ -95,12 +95,23 @@
 
   // ---------- Calcular la ruta (la misma función «ruta» de «Aparcamientos en mi ruta», con las medidas de su camión; no cambia la última ruta guardada allí) ----------
   const F = { de: "", a: "" }, ELE = { desde: null, hasta: null };
+  // v496: con una ruta calculada arriba, en «Aparcamientos en mi ruta», ya sale puesta y se usa esa misma, sin volver a pedirla
+  let ARRIBA = null;
+  function deArriba() {
+    const r = window.RUTA_APC && window.RUTA_APC.r; if (BAJANDO) return;
+    if (!r) { if (ARRIBA && ELE.desde === ARRIBA && ELE.hasta === ARRIBA) { F.de = F.a = ""; ELE.desde = ELE.hasta = null; R = null; } ARRIBA = null; }
+    else { ARRIBA = r; F.de = r.desde?.nombre || ""; F.a = r.hasta?.nombre || ""; ELE.desde = ELE.hasta = r; R = null; }
+    pinta(document.getElementById("rs-mapaoff"));
+  }
+  addEventListener("apc-ruta", deArriba); if (window.RUTA_APC) setTimeout(deArriba, 0); // si la ruta ya estaba puesta antes de cargar este archivo
+  addEventListener("mi-idioma", async () => { const i = typeof miIdioma === "function" ? miIdioma() : ""; if (i && window.cargaIdioma) await window.cargaIdioma(i); pinta(document.getElementById("rs-mapaoff")); }); // al cambiar de idioma, el cuadro también
   const donde = () => new Promise((ok, mal) => { if (!navigator.geolocation) return mal(new Error(T("No se ha podido saber dónde estás. Escribe el sitio de salida.")));
     navigator.geolocation.getCurrentPosition((p) => ok({ lat: p.coords.latitude, lon: p.coords.longitude, nombre: T("Tu ubicación") }), () => mal(new Error(T("No se ha podido saber dónde estás. Escribe el sitio de salida."))), { enableHighAccuracy: false, timeout: 20000, maximumAge: 120000 }); });
   async function calcula() {
     const camion = (() => { try { return (JSON.parse(localStorage.getItem("ccoo-aparcar") || "{}") || {}).camion || {}; } catch (_) { return {}; } })();
-    const desde = ELE.desde || F.de || await donde(), hasta = ELE.hasta || F.a, pide = (d, h) => window.sb.functions.invoke("ruta", { body: { desde: d, hasta: h, camion, elegir: true } });
-    let { data, error } = await pide(desde, hasta);
+    const lado = (k) => ELE[k] === ARRIBA && ARRIBA ? (ELE.desde === ELE.hasta ? ARRIBA : F[k === "desde" ? "de" : "a"]) : ELE[k];
+    const desde = lado("desde") || F.de || await donde(), hasta = lado("hasta") || F.a, pide = (d, h) => window.sb.functions.invoke("ruta", { body: { desde: d, hasta: h, camion, elegir: true } });
+    let { data, error } = ARRIBA && ELE.desde === ARRIBA && ELE.hasta === ARRIBA ? { data: ARRIBA } : await pide(desde, hasta);
     if ((error || !data || data.error) && !(data && data.elegir) && window.Ciudades) { // si los buscadores no contestan, la lista propia de ciudades
       const sitio = async (x) => { if (typeof x !== "string") return x; const y = (await window.Ciudades.busca(x, 1))[0]; return y ? { lat: y.lat, lon: y.lon, nombre: y.nombre } : x; };
       const [d2, h2] = await Promise.all([sitio(desde), sitio(hasta)]); if (d2 !== desde || h2 !== hasta) ({ data, error } = await pide(d2, h2));
@@ -162,7 +173,7 @@
   async function baja(caja) {
     if (!R) { pinta(caja); return; } // se descargó o se quitó desde la otra caja
     const q = (x) => caja.querySelector(x), msg = q("[data-mo-msg]"), bot = q("[data-mo-baja]"), barra = q(".mo-barra"), b = falta(), r = R;
-    if (BAJANDO) { msg.textContent = T("Ya se está descargando un mapa. Espera a que termine."); return; } // en la otra caja (Inicio o «Ruta segura»)
+    if (BAJANDO) { msg.textContent = T("Ya se está descargando un mapa. Espera a que termine."); return; } // en la otra caja (Inicio o «Aparcamientos en mi ruta»)
     if (usado() + b > TOPE) { msg.textContent = T("No cabe: en el móvil caben {t} MB de mapas. Borra alguno o elige una ruta más corta.", { t: mb(TOPE) }); return; }
     if (!confirm((sinWifi() ? T("Ahora estás con datos del móvil.") + " " : "") + T("El mapa de esta ruta ocupa {mb} MB.", { mb: mb(b) }) + " " + T("¿Lo descargo ahora?"))) return;
     BAJANDO = true; bot.setAttribute("data-mo-bajando", ""); caja.querySelectorAll("button, input").forEach((e) => { e.disabled = true; }); barra.hidden = false;

@@ -30,7 +30,7 @@ const RUTA = JSON.stringify({ t: Date.now(), r: { desde: { nombre: "Girona", lat
     if (n === "390-oscuro") ok(/no he podido quitar los avisos/.test(await p.locator("#apc-estado").innerText()), n + ": si falla quitar los avisos, lo dice");
     if (CAP) await p.screenshot({ path: `${CAP}/aparcar-borrada-${n}.png` });
     await p.reload(); await p.waitForTimeout(1500); ok(await p.evaluate(() => document.getElementById("apc-ultima").hidden), n + ": al volver a abrir no reaparece");
-    await p.evaluate(() => { location.hash = "rutasegura"; }); await p.waitForTimeout(700); ok(!(await p.locator("#rs-borra").count()), n + ": tampoco está en Ruta segura");
+    ok(!(await p.locator("#rs-enruta").isVisible()) && await p.evaluate(() => !window.RUTA_APC), n + ": sin ruta, tampoco sale el tiempo, los avisos ni las cámaras");
     ok(!dialogos && !errs.length, n + ": sin ventanas del navegador ni errores " + JSON.stringify(errs)); await ctx.close();
   }
   await b.close(); console.log(mal ? "HAY FALLOS: " + mal : "TODO BIEN"); process.exit(mal ? 1 : 0);

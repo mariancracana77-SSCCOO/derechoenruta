@@ -1525,10 +1525,10 @@ body.ar .apc-mas-acc .apc-opina { margin: 4px 0 6px; }
   :root:not([data-theme="light"]) body.ar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar .apc .apc-llevar .icono { color: #0b1e3c; }
 }
 @media (prefers-reduced-motion: reduce) { body.ar .apc-mas-acc > summary .icono:last-child { transition: none; } }
-body.ar #v-aparcar .apc .apc-llevar, body.ar .apc-popup .apc .apc-llevar { background: var(--c-inc); color: #fff; border: 0; box-shadow: none; }
-body.ar #v-aparcar .apc .apc-llevar .icono { color: #fff; }
-:root[data-theme="dark"] body.ar #v-aparcar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar #v-aparcar .apc .apc-llevar .icono { color: #0b1e3c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-aparcar .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar #v-aparcar .apc .apc-llevar .icono { color: #0b1e3c; } }
+body.ar :is(#v-aparcar, #v-cerca) .apc .apc-llevar, body.ar .apc-popup .apc .apc-llevar { background: var(--c-inc); color: #fff; border: 0; box-shadow: none; }
+body.ar :is(#v-aparcar, #v-cerca) .apc .apc-llevar .icono { color: #fff; }
+:root[data-theme="dark"] body.ar :is(#v-aparcar, #v-cerca) .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root[data-theme="dark"] body.ar :is(#v-aparcar, #v-cerca) .apc .apc-llevar .icono { color: #0b1e3c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar :is(#v-aparcar, #v-cerca) .apc .apc-llevar { background: #8ab4f8; color: #0b1e3c; } :root:not([data-theme="light"]) body.ar :is(#v-aparcar, #v-cerca) .apc .apc-llevar .icono { color: #0b1e3c; } }
 body.ar .apc-extra > .apc-plazas { background: var(--ink); color: var(--card); border: 0; }
 body.ar .apc-extra > .apc-plazas.nose { background: transparent; color: var(--ink); border: 1px dashed var(--line); }
 body.ar .apc-hor small { color: var(--ink); opacity: .82; }
@@ -1842,7 +1842,7 @@ body.ar #ar-grupos .ar-grupo.z-sindicato h2::before { content: ""; left: 50%; to
    objeto, como la carpeta de Mis documentos. Registro = el ticket que imprime el tacógrafo (papel térmico rasgado) ·
    Mis incentivos = un billete · los descansos van dentro del Registro (v471) y llevan su mismo ticket · Aparcamientos = la señal azul de
    aparcamiento con su poste · Restricciones = una señal redonda de prohibido. Solo aspecto. */
-body.ar #v-registro > h1.titulo-vista, body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab, body.ar #v-aparcar > h1.titulo-vista { margin-inline: 0; }
+body.ar #v-registro > h1.titulo-vista, body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab, body.ar :is(#v-aparcar, #v-cerca) > h1.titulo-vista { margin-inline: 0; }
 /* Registro: ticket del tacógrafo */
 body.ar #v-registro > h1.titulo-vista, body.ar #v-descansos > .desc-cab { color: #1a1914; border-radius: 0; box-shadow: none; padding: 24px 18px 26px; min-height: 108px;
   background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(0, 0, 0, .035) 9px 10px), #fbf8ef;
@@ -1860,8 +1860,8 @@ body.ar #v-ganancias > .desc-cab::after { display: none; }
 body.ar #v-ganancias > .desc-cab .titulo-vista { color: #14300b; }
 body.ar #v-ganancias > .desc-cab .ar-hic { background: #1b6340; color: #fff; }
 /* Aparcamientos: señal azul de aparcamiento con su poste */
-body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista { overflow: visible; margin-bottom: 30px; border-radius: 12px; background: #1d5fb0; box-shadow: inset 0 0 0 5px #1d5fb0, inset 0 0 0 8px #fff; }
-body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista::after { left: auto; right: 22%; top: 100%; bottom: auto; width: 12px; height: 18px; z-index: -1;
+body.ar:not(.solo-restr) :is(#v-aparcar, #v-cerca) > h1.titulo-vista { overflow: visible; margin-bottom: 30px; border-radius: 12px; background: #1d5fb0; box-shadow: inset 0 0 0 5px #1d5fb0, inset 0 0 0 8px #fff; }
+body.ar:not(.solo-restr) :is(#v-aparcar, #v-cerca) > h1.titulo-vista::after { left: auto; right: 22%; top: 100%; bottom: auto; width: 12px; height: 18px; z-index: -1;
   background: linear-gradient(90deg, #7d8996, #d4dbe2 45%, #7d8996); }
 /* Restricciones: señal redonda de prohibido (blanca con el borde rojo) */
 body.ar.solo-restr #v-aparcar > h1.titulo-vista { border-radius: 999px; color: #1a1914; padding-inline: 26px; background: #fff; box-shadow: inset 0 0 0 8px #c8102e, 0 2px 6px rgba(0, 0, 0, .2); }
@@ -3036,47 +3036,35 @@ body.ar .ar-inc .ar-barras i.hoy:not(.ar-sin),
 #rg-mano .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }
 
 /* 12/12/2026 (Ruta segura, borrador): semáforo del tiempo en los puntos de la ruta */
-#v-rutasegura .rs-caja { margin-bottom: 12px; }
-#v-rutasegura .rs-trayecto { display: grid; gap: 2px; margin: 0 0 10px; }
-#v-rutasegura .rs-trayecto span { color: var(--suave); }
-#rs-ruta .botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-#rs-ruta .botones .btn { flex: 1 1 150px; min-width: 0; max-width: 100%; min-height: 48px; justify-content: center; text-align: center; white-space: normal; overflow-wrap: anywhere; }
-#rs-ruta .rs-borra, #rs-ruta .rs-borra .icono { color: var(--peligro-ic); }
-#rs-ruta .rs-borra-si, body.ar #apc-borra-caja .btn[data-borra="si"] { background: var(--peligro); border-color: var(--peligro); color: #fff; }
-#rs-ruta #rs-borra-no, body.ar #apc-borra-caja .btn[data-borra="no"] { background: var(--tarjeta); }
-#rs-ruta-msg:empty { display: none; }
-#v-rutasegura .rs-tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
-#v-rutasegura .rs-puntos { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
-#v-rutasegura .rs-punto, #v-rutasegura .rs-global { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
-#v-rutasegura .rs-global { align-items: center; margin-top: 12px; font-size: 1.1rem; }
-#v-rutasegura .rs-punto > div, #v-rutasegura .rs-global > div { display: grid; gap: 2px; }
-#v-rutasegura .rs-semaf { width: 30px; height: 30px; border-radius: 50%; background: #9aa5b1; border: 3px solid rgba(0, 0, 0, .25); }
-#v-rutasegura .verde { border-color: #2f8f55; } #v-rutasegura .verde .rs-semaf { background: #2f9e5b; }
-#v-rutasegura .naranja { border-color: #d98200; } #v-rutasegura .naranja .rs-semaf { background: #f09a1a; }
-#v-rutasegura .rojo { border-color: #c8102e; } #v-rutasegura .rojo .rs-semaf { background: #d9263f; }
-#v-rutasegura .rs-nivel { font-weight: 800; }
-#v-rutasegura .rs-pie { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }
-#v-rutasegura .rs-avisos { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
-#v-rutasegura .rs-aviso { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
-#v-rutasegura .rs-aviso.grave { border-color: #c8102e; }
-#v-rutasegura .rs-mas { margin: 8px 0; }
-#v-rutasegura .rs-mas > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
-#v-rutasegura .rs-cams { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
-#v-rutasegura .rs-cam > button { width: 100%; display: grid; gap: 2px; text-align: left; }
-#v-rutasegura .rs-cam figure { margin: 8px 0 0; }
-#v-rutasegura .rs-cam img { width: 100%; height: auto; border-radius: 10px; background: #1b2128; min-height: 120px; }
-#v-rutasegura .rs-cam figcaption { font-size: .85rem; color: var(--suave); margin-top: 4px; }
-#v-rutasegura .rs-push { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--linea); }
-#v-rutasegura .rs-push h3 { margin: 0 0 8px; }
-#v-rutasegura .rs-push .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
-#v-rutasegura .rs-push .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }
+#rs-enruta .rs-caja { margin-bottom: 12px; }
+body.ar #apc-borra-caja .btn[data-borra="si"] { background: var(--peligro); border-color: var(--peligro); color: #fff; }
+body.ar #apc-borra-caja .btn[data-borra="no"] { background: var(--tarjeta); }
+#rs-enruta .rs-tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
+#rs-enruta .rs-puntos { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+#rs-enruta .rs-punto, #rs-enruta .rs-global { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
+#rs-enruta .rs-global { align-items: center; margin-top: 12px; font-size: 1.1rem; }
+#rs-enruta .rs-punto > div, #rs-enruta .rs-global > div { display: grid; gap: 2px; }
+#rs-enruta .rs-semaf { width: 30px; height: 30px; border-radius: 50%; background: #9aa5b1; border: 3px solid rgba(0, 0, 0, .25); }
+#rs-enruta .verde { border-color: #2f8f55; } #rs-enruta .verde .rs-semaf { background: #2f9e5b; }
+#rs-enruta .naranja { border-color: #d98200; } #rs-enruta .naranja .rs-semaf { background: #f09a1a; }
+#rs-enruta .rojo { border-color: #c8102e; } #rs-enruta .rojo .rs-semaf { background: #d9263f; }
+#rs-enruta .rs-nivel { font-weight: 800; }
+#rs-enruta .rs-pie { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }
+#rs-enruta .rs-avisos { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+#rs-enruta .rs-aviso { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
+#rs-enruta .rs-aviso.grave { border-color: #c8102e; }
+#rs-enruta .rs-mas { margin: 8px 0; }
+#rs-enruta .rs-mas > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+#rs-enruta .rs-cams { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+#rs-enruta .rs-cam > button { width: 100%; display: grid; gap: 2px; text-align: left; }
+#rs-enruta .rs-cam figure { margin: 8px 0 0; }
+#rs-enruta .rs-cam img { width: 100%; height: auto; border-radius: 10px; background: #1b2128; min-height: 120px; }
+#rs-enruta .rs-cam figcaption { font-size: .85rem; color: var(--suave); margin-top: 4px; }
+#rs-enruta .rs-push { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--linea); }
+#rs-enruta .rs-push h3 { margin: 0 0 8px; }
+#rs-enruta .rs-push .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+#rs-enruta .rs-push .check input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; flex: none; padding: 0; margin: 0; }
 
-/* 12/12/2026: «Ruta segura» como apartado propio: tarjeta en el Inicio y entrada directa en «Más» */
-.ar-guia.ar-rutasegura { border-left: 8px solid #0a7a8a; }
-:root[data-theme="dark"] .ar-guia.ar-rutasegura { border-left-color: #1fb6cc; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ar-guia.ar-rutasegura { border-left-color: #1fb6cc; } }
-body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button small, body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button .ar-plega { display: none; }
-body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button > .icono:first-child { color: #0a7a8a; }
 
 /* 12/12/2026 (el padre y Lorena: «quitar del inicio lo de aparcamientos y poner lo de Ruta segura… una tarjeta bonita»): tarjeta de Ruta segura en el Inicio.
    Un mapa con la ruta, cuatro puntos con semáforo y los iconos del tiempo; encima el título y tres etiquetas. Solo aspecto. */
@@ -3107,31 +3095,31 @@ body.ar .ar-rsc .ar-rsc-cuerpo { position: static; }
 body.ar .ar-rsc .ar-gic, body.ar .ar-rsc .ar-gdato { position: relative; z-index: 1; }
 body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 /* Ruta segura: al tocar un aviso se ve el tramo en el mapa (el padre, 13/12/2026) */
-#v-rutasegura .rs-aviso { padding: 0; overflow: hidden; }
-#v-rutasegura .rs-aviso-b { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; padding: 10px 12px; cursor: pointer; }
-#v-rutasegura .rs-aviso-b:focus-visible { outline: 3px solid #1e4f9c; outline-offset: -3px; }
-#v-rutasegura .rs-ver-mapa { color: #0a5f73; font-weight: 700; }
-:root[data-theme="dark"] #v-rutasegura .rs-ver-mapa { color: #5fd3e6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-rutasegura .rs-ver-mapa { color: #5fd3e6; } }
-#v-rutasegura .rs-mapa-caja { padding: 0 12px 12px; }
-#v-rutasegura .rs-mapa { height: 280px; border-radius: 12px; border: 2px solid #c7ced6; background: #dfe6ec; z-index: 0; }
-#v-rutasegura .rs-mapa-pie { margin: 6px 0 0; font-weight: 700; }
-#v-rutasegura .rs-pin-aviso span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #c8102e; color: #fff; font: 800 1.25rem/1 var(--fa); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+#rs-enruta .rs-aviso { padding: 0; overflow: hidden; }
+#rs-enruta .rs-aviso-b { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; padding: 10px 12px; cursor: pointer; }
+#rs-enruta .rs-aviso-b:focus-visible { outline: 3px solid #1e4f9c; outline-offset: -3px; }
+#rs-enruta .rs-ver-mapa { color: #0a5f73; font-weight: 700; }
+:root[data-theme="dark"] #rs-enruta .rs-ver-mapa { color: #5fd3e6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rs-enruta .rs-ver-mapa { color: #5fd3e6; } }
+#rs-enruta .rs-mapa-caja { padding: 0 12px 12px; }
+#rs-enruta .rs-mapa { height: 280px; border-radius: 12px; border: 2px solid #c7ced6; background: #dfe6ec; z-index: 0; }
+#rs-enruta .rs-mapa-pie { margin: 6px 0 0; font-weight: 700; }
+#rs-enruta .rs-pin-aviso span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #c8102e; color: #fff; font: 800 1.25rem/1 var(--fa); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
 
 /* Ruta segura: señal de tráfico por tipo de problema, a la derecha de cada aviso y en el mapa */
-#v-rutasegura .rs-aviso { border-left: 8px solid var(--tipo, #c7ced6); }
-#v-rutasegura .rs-aviso.grave { border-color: var(--tipo, #c8102e); }
-#v-rutasegura .rs-aviso-b { grid-template-columns: 1fr 64px; column-gap: 10px; align-items: center; }
-#v-rutasegura .rs-aviso-b > :not(.rs-signo) { grid-column: 1; }
-#v-rutasegura .rs-aviso-b .rs-signo { grid-column: 2; grid-row: 1 / span 4; width: 64px; height: 64px; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); transition: transform .18s; }
-#v-rutasegura .rs-aviso-b .rs-signo svg { width: 100%; height: 100%; display: block; }
-@media (prefers-reduced-motion: no-preference) { #v-rutasegura .rs-aviso-b:active .rs-signo { transform: scale(1.12) rotate(-4deg); } }
+#rs-enruta .rs-aviso { border-left: 8px solid var(--tipo, #c7ced6); }
+#rs-enruta .rs-aviso.grave { border-color: var(--tipo, #c8102e); }
+#rs-enruta .rs-aviso-b { grid-template-columns: 1fr 64px; column-gap: 10px; align-items: center; }
+#rs-enruta .rs-aviso-b > :not(.rs-signo) { grid-column: 1; }
+#rs-enruta .rs-aviso-b .rs-signo { grid-column: 2; grid-row: 1 / span 4; width: 64px; height: 64px; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); transition: transform .18s; }
+#rs-enruta .rs-aviso-b .rs-signo svg { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) { #rs-enruta .rs-aviso-b:active .rs-signo { transform: scale(1.12) rotate(-4deg); } }
 .rs-pin-signo svg { width: 52px; height: 52px; display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
-#v-rutasegura .rs-sindatos { display: grid; gap: 4px; margin: 0 0 12px; padding: 12px; border-radius: 12px; border: 2px solid #8a6d00; background: #fff4c2; color: #3a2e00; }
-:root[data-theme="dark"] #v-rutasegura .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-rutasegura .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; } }
-#v-rutasegura .rs-sindatos b { font-size: 1.05rem; }
-#v-rutasegura .rs-global.sin { border-color: #6b7078; } #v-rutasegura .rs-global.sin .rs-semaf { background: #9aa5b1; }
+#rs-enruta .rs-sindatos { display: grid; gap: 4px; margin: 0 0 12px; padding: 12px; border-radius: 12px; border: 2px solid #8a6d00; background: #fff4c2; color: #3a2e00; }
+:root[data-theme="dark"] #rs-enruta .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rs-enruta .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; } }
+#rs-enruta .rs-sindatos b { font-size: 1.05rem; }
+#rs-enruta .rs-global.sin { border-color: #6b7078; } #rs-enruta .rs-global.sin .rs-semaf { background: #9aa5b1; }
 
 /* v396 (el padre: «mételos en una pestaña, ocupa mucho y se ve horrible»): el idioma de las guías es una lista desplegable de una línea */
 
@@ -3173,15 +3161,8 @@ body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 .mo-oferta p { margin: 0 0 8px; }
 .mo-oferta-b { display: flex; gap: 8px; flex-wrap: wrap; } .mo-oferta-b[hidden] { display: none; }
 
-/* v410 (Lorena: «igual que hiciste con los otros, haz lo mismo con Ruta segura»): su dibujo (dib/grupo-rutasegura.svg) como Entre compañeros
-   y Mi calendario, y la tarjeta va en fila con Mi calendario (div .ar-par) y tan alta como ella. Solo aspecto. */
-body.ar #ar-grupos .ar-par { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-body.ar #ar-grupos .ar-par > .ar-grupo { margin: 0; }
-body.ar #ar-grupos .ar-par > .ar-grupo:only-child { grid-column: 1 / -1; }
+/* v410: «Mi calendario» en «Más», con su dibujo. Solo aspecto. */
 body.ar #ar-grupos .ar-grupo.z-micalendario h2, body.ar #ar-grupos .ar-grupo.z-micalendario h2 button { height: 100%; }
-body.ar #ar-grupos .ar-grupo.z-rutasegura { align-self: stretch; }
-body.ar #ar-grupos .ar-grupo.z-rutasegura h2 { height: 100%; }
-body.ar #ar-grupos .ar-grupo.z-rutasegura h2 button { height: 100%; background: linear-gradient(180deg, #0a6a85 0%, #0a5f7e 55%, #08495f 100%) !important; }
 
 /* v413: «Abrir en Google Maps» debajo de «Llevarme aquí» */
 body.ar .apc .apc-maps, .apc .apc-maps { margin-top: 8px; }
@@ -3751,3 +3732,12 @@ html body.ar .ar-inicio .ar-atajos a[href="#muelles"] { --f: #302522; --t: 62%; 
 html body.ar .ar-inicio .ar-atajos a[href="#mercadillo"] { --f: #4a2a10; --t: 62%; --d: url("dib/grupo-mercadillo.svg"); }
 html body.ar .ar-inicio .ar-atajos a[href="#companeros"] { --f: #16233a; --t: 62%; --d: url("dib/grupo-companeros.svg"); }
 html body.ar .ar-inicio .ar-atajos a.sin-red { filter: grayscale(.85); }
+
+/* v496: el tiempo, los avisos y las cámaras, dentro del resultado de «Aparcamientos en mi ruta» */
+#rs-enruta { margin: 22px 0 16px; } #rs-enruta > h2 { margin: 0 0 12px; } .zc-herr#rs-enruta > *, #rs-mapaoff-sitio > * { max-width: none; }
+body.ar .ar-rsc .ar-rsc-t { font-size: min(1.5rem, 7.2vw); }
+#rs-enruta h3 { margin: 0 0 10px; } #rs-enruta .rs-tabs .rs-num { margin-left: 6px; padding: 0 7px; border-radius: 999px; background: #c8102e; color: #fff; } #rs-enruta .aviso-oficial { margin: 0 0 12px; }
+#rs-mapaoff-sitio { margin: 16px 0; }
+#v-cerca .cer-ruta { width: 100%; justify-content: center; margin-bottom: 16px; } #v-cerca #cer-lista { margin: 12px 0 18px; }
+body.ar :is(#v-aparcar, #v-cerca) > h1.titulo-vista { font-size: min(1.75rem, 6.9vw); }
+body.ar .ar-rsc .ar-rsc-p { position: absolute; z-index: 1; left: 22px; bottom: 0; width: 36px; height: 54px; }
