@@ -2,6 +2,25 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 502,
+   "fecha": "2026-12-26",
+   "titulo": "Temporizador, despertador y tus rutas en el mapa",
+   "cambios": [
+    {
+     "que": "En Inicio, al lado de «Ver todo el registro», un temporizador con sonido para acordarte de cambiar de actividad",
+     "ver": "inicio"
+    },
+    {
+     "que": "Y un despertador: te dice cuánto puedes dormir y cómo poner la alarma en el reloj del móvil",
+     "ver": "inicio"
+    },
+    {
+     "que": "En «Aparcamientos en mi ruta», al cambiar entre las rutas el mapa te enseña entera la que eliges",
+     "ver": "aparcar"
+    }
+   ]
+  },
+  {
    "v": 501,
    "fecha": "2026-12-26",
    "titulo": "Aparcamientos de tu ruta, en una tarjeta",

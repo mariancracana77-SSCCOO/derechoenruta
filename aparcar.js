@@ -402,19 +402,21 @@
     caja.querySelector("button")?.focus();
   }
 
-  let RUTAS = [];
-  async function eligeRuta(i) {
-    RUTA = RUTAS[i] || RUTAS[0];
+  let RUTAS = [], PIDE = 0;
+  // «antes» se llama justo antes de repintar. Si mientras carga se elige otra o se borra la ruta, esta se deja (PIDE)
+  async function eligeRuta(i, antes) {
+    const n = ++PIDE; RUTA = RUTAS[i] || RUTAS[0];
     estado("Buscando aparcamientos en la ruta…");
     const [lista, oficiales] = await Promise.all([cargaPaises(paisesDe(RUTA.puntos)), cargaOficiales(RUTA)]);
+    if (n !== PIDE || !RUTA) return;
     EN_RUTA = enRuta(juntaOficiales(lista, oficiales), RUTA.puntos, RUTA);
-    CORTES = await cargaCortes(RUTA);
+    const cortes = await cargaCortes(RUTA); if (n !== PIDE || !RUTA) return; CORTES = cortes;
     // Peajes aproximados de todas las rutas (para compararlas), con el país de cada tramo
-    const tabla = await cargaPeajes(), indice = indicePaises(lista);
+    const tabla = await cargaPeajes(), indice = indicePaises(lista); if (n !== PIDE || !RUTA) return;
     for (const r of RUTAS) r.costes = calculaPeajes(r, indice, tabla);
     RUTA.tramosPais = tramosPais(RUTA, indice);
-    PROHIB = await cargaProhibiciones();
-    estado("");
+    PROHIB = await cargaProhibiciones(); if (n !== PIDE || !RUTA) return;
+    estado(""); if (antes) antes();
     pintaRuta();
     guardaUltima();
   }
@@ -617,10 +619,29 @@
   }
   // Las carreteras principales de una ruta (las de más km, en el orden en que se pasan)
   const viasDe = (r) => { const v = [...r.tramos].filter(t => t.via).sort((a, b) => b.km - a.km).slice(0, 4).map(t => t.via); return r.tramos.map(t => t.via).filter((x, i, a) => v.includes(x) && a.indexOf(x) === i); };
+  // v502 (Lorena: «cuando cambio entre ellas, ver el panorama en el mapa»): mapa con las rutas, la elegida entera en azul y las otras en gris.
+  // El mismo <div> se aparta y se vuelve a poner al repintar (así el mapa no parpadea) y no carga nada hasta que se llega a él.
+  let MAPA_RUTAS = null, OJO = null;
+  const pintaMapaRutas = () => { if (MAPA_RUTAS && MAPA_RUTAS.isConnected && RUTAS.length > 1) pintaMapa("apc-mapa-rutas", [], { limpio: true }); };
+  function ponMapaRutas() {
+    const h = $("apc-mr-hueco"); if (!h) return;
+    if (!MAPA_RUTAS) { MAPA_RUTAS = document.createElement("div"); MAPA_RUTAS.id = "apc-mapa-rutas"; MAPA_RUTAS.className = "apc-mapa apc-mapa-rutas"; MAPA_RUTAS.setAttribute("role", "region"); }
+    MAPA_RUTAS.setAttribute("aria-label", T("Mapa de las rutas")); h.appendChild(MAPA_RUTAS);
+    if (OJO) OJO.disconnect(); if (MAPAS["apc-mapa-rutas"] && MAPA_RUTAS.offsetParent) return void pintaMapaRutas(); // sin estar a la vista no se sabe su tamaño
+    OJO = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { OJO.disconnect(); pintaMapaRutas(); } }, { rootMargin: "200px" }); OJO.observe(MAPA_RUTAS);
+  }
+  // Al tocar una: se marca y se ve en el mapa al momento; lo demás de la ruta llega después, sin que la página salte
+  async function cambiaRuta(i) {
+    let antes = null;
+    document.querySelectorAll("[data-ruta]").forEach(b => { const s = +b.dataset.ruta === i; b.classList.toggle("activa", s); b.setAttribute("aria-pressed", String(s)); });
+    const p = eligeRuta(i, () => { antes = $("apc-sec-rutas")?.getBoundingClientRect().top ?? null; }); if (MAPAS["apc-mapa-rutas"]) pintaMapaRutas(); await p;
+    const s = $("apc-sec-rutas"); if (s && antes != null && !document.querySelector(".apc-mapa.completa")) scrollBy({ top: s.getBoundingClientRect().top - antes, behavior: "instant" });
+    if (document.activeElement === document.body) document.querySelector(`[data-ruta="${i}"]`)?.focus({ preventScroll: true });
+  }
   function rutasHTML() {
     if (RUTAS.length < 2) return "";
     const mejor = Math.min(...RUTAS.map(r => r.min));
-    return `<section class="apc-rutas apc-sec" id="apc-sec-rutas" aria-labelledby="apc-rutas-tit"><h2 id="apc-rutas-tit">Otras rutas</h2><p class="apc-nota">Toca una para verla. La marcada es la que estás viendo.</p>${RUTAS.map((r, i) => `
+    return `<section class="apc-rutas apc-sec" id="apc-sec-rutas" aria-labelledby="apc-rutas-tit"><h2 id="apc-rutas-tit">Otras rutas</h2><p class="apc-nota">Toca una y el mapa te la enseña entera. La marcada es la que estás viendo; las otras salen en gris.</p><div id="apc-mr-hueco"></div>${RUTAS.map((r, i) => `
       <button type="button" class="apc-ruta-op${r === RUTA ? " activa" : ""}" data-ruta="${i}" aria-pressed="${r === RUTA}">
         <b>Ruta ${i + 1}${r.min === mejor ? " · la más rápida" : ` · ${durTxt(r.min - mejor)} más`}</b>
         <span>${r.km} km · ${durTxt(r.min)}${r.costes?.conDatos ? (r.costes.total > 0 ? ` · peajes ≈ ${euros(r.costes.total)}` : " · sin peajes") : r.peaje ? " · con peajes" : " · sin peajes"}${r.ferry ? " · con ferry" : ""}</span>
@@ -705,7 +726,7 @@
     $("apc-empezar").onclick = empiezaViaje;
     $("apc-cambiar").onclick = () => preguntaBorra(!$("apc-borra-caja").firstChild);
     caja.querySelectorAll("[data-salto]").forEach(b => b.onclick = () => { const d = $(b.dataset.salto); if (!d) return; if (d.id === "rs-enruta") d.querySelector('[data-rs-tab="avisos"]').click(); if (d.tagName === "DETAILS") d.open = true; if (d.id === "apc-sec-aparc") $("apc-pleg").open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); });
-    caja.querySelectorAll("[data-ruta]").forEach(b => b.onclick = () => eligeRuta(+b.dataset.ruta));
+    caja.querySelectorAll("[data-ruta]").forEach(b => b.onclick = () => cambiaRuta(+b.dataset.ruta)); ponMapaRutas();
     $("apc-salida").onchange = () => { SALIDA = $("apc-salida").value; refrescaParadas(); if (window.RUTA_APC) { window.RUTA_APC.salida = horaSalida(); dispatchEvent(new Event("apc-salida")); } };
     enlazaFiltros();
     $("apc-pleg").ontoggle = () => { if (PLEG === $("apc-pleg").open) return; PLEG = $("apc-pleg").open; if (PLEG && AJ.vista === "mapa") pintaTodos(); }; // el mapa necesita estar a la vista para saber su tamaño
@@ -1034,7 +1055,7 @@
       try { m?.mapa.remove(); } catch (_) {}
       // En el móvil (v92): con un dedo se baja por la página y el mapa se mueve con dos dedos (o en pantalla completa con uno)
       const tactil = L.Browser.mobile || "ontouchstart" in window;
-      const mapa = L.map(caja, { zoomControl: true, dragging: !tactil });
+      const mapa = L.map(caja, { zoomControl: true, dragging: !tactil, zoomSnap: opc.limpio ? 0.25 : 1 });
       mapa.attributionControl.setPrefix(false);
       // v113: con una ventanita abierta se esconden los botones de la derecha (la tapaban) y vuelven al cerrarla
       mapa.on("popupopen", () => caja.classList.add("apc-popup-abierto")); mapa.on("popupclose", () => caja.classList.remove("apc-popup-abierto"));
@@ -1047,7 +1068,7 @@
         L.DomEvent.disableClickPropagation(b); L.DomEvent.on(b, "click", () => dondeEstoy(id, b));
         return b;
       } });
-      new Yo().addTo(mapa);
+      if (!opc.limpio) new Yo().addTo(mapa);
       // «Pantalla completa»: el mapa ocupa toda la pantalla y se maneja con un dedo; «Cerrar mapa» vuelve
       const Grande = L.Control.extend({ options: { position: "topright" }, onAdd() {
         const b = L.DomUtil.create("button", "apc-yo-btn apc-grande-btn"); b.type = "button";
@@ -1072,7 +1093,7 @@
         L.DomEvent.disableClickPropagation(b); L.DomEvent.on(b, "click", () => empiezaAnadir(id));
         return b;
       } });
-      new Anade().addTo(mapa);
+      if (!opc.limpio) new Anade().addTo(mapa);
       mapa.on("click", (e) => { if (MAPAS[id]?.anadiendo) ponSitio(id, e.latlng.lat, e.latlng.lng); });
       if (tactil) {
         const aviso = L.DomUtil.create("div", "apc-dos-dedos", caja); aviso.textContent = "Usa dos dedos para mover el mapa, o toca «Pantalla completa»";
@@ -1089,17 +1110,17 @@
     if (!m.encuadrado) {
       m.encuadrado = true;
       if (opc.yo) m.mapa.setView(opc.yo, 10);
-      else if (conRuta) m.mapa.fitBounds(L.latLngBounds(linea(RUTA)), { padding: [24, 24] });
+      else if (conRuta) m.mapa.fitBounds(L.latLngBounds(linea(RUTA)), opc.limpio ? { paddingTopLeft: [24, 64], paddingBottomRight: [24, 28] } : { padding: [24, 24] }); // sin que «Pantalla completa» tape el destino
       else if (items.length) m.mapa.fitBounds(items.map(y => [y.x.lat, y.x.lon]), { padding: [24, 24], maxZoom: 12 });
       else m.mapa.setView([46, 4], 5);
     }
     if (!conRuta && m.ruta) { m.ruta.remove(); m.ruta = null; m.rutaDe = null; }
-    if (!conRuta && m.otras) { m.otras.remove(); m.otras = null; }
-    // Las otras rutas, en gris y antes que la elegida para que esta quede encima (el mapa se rehace al cambiar de ruta)
+    if (m.otras && (!conRuta || m.rutaDe !== RUTA)) { m.otras.remove(); m.otras = null; }
+    // Las otras rutas, en gris y antes que la elegida para que esta quede encima (se rehacen al cambiar de ruta)
     if (!m.otras && conRuta && RUTAS.length > 1 && !VIAJE) {
       m.otras = L.layerGroup().addTo(m.mapa);
       RUTAS.forEach((r, i) => { if (r !== RUTA) L.polyline(linea(r), { color: "#6b7078", weight: 5, opacity: .7, dashArray: "8 8" })
-        .bindTooltip(`Ruta ${i + 1}: ${r.km} km · ${durTxt(r.min)}. Tócala para elegirla.`).on("click", () => eligeRuta(i)).addTo(m.otras); });
+        .bindTooltip(`Ruta ${i + 1}: ${r.km} km · ${durTxt(r.min)}. Tócala para elegirla.`).on("click", () => cambiaRuta(i)).addTo(m.otras); });
     }
     if (conRuta && m.rutaDe !== RUTA) {
       m.ruta?.remove();
@@ -1113,7 +1134,7 @@
       L.marker([y.x.lat, y.x.lon], { icon, title: nombre(y.x) + (y.x.plazas ? `, ${y.x.plazas} plazas` : "") })
         .bindPopup(`<ul class="apc-lista apc-popup">${tarjeta(y.x, y.falta ?? y.x.kmRuta, y.llega)}</ul>`, POPUP_OP()).addTo(m.capa);
     }
-    for (const x of (conRuta && CORTES) || []) {
+    for (const x of (conRuta && !opc.limpio && CORTES) || []) {
       if (opc.desdeKm != null && x.kmRuta < opc.desdeKm) continue;
       const icon = L.divIcon({ className: "apc-pin-corte" + (GRAVE.includes(x.tipo) ? " grave" : ""), html: "<span>!</span>", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
       L.marker([x.lat, x.lon], { icon, title: TIPO_CORTE[x.tipo] || "Aviso", zIndexOffset: GRAVE.includes(x.tipo) ? 500 : 0 })

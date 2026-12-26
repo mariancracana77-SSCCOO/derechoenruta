@@ -128,6 +128,13 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - `cobertura(r)` va por kilómetros: con 15 km sin datos ya se avisa; `EH` = País Vasco. `avisos-ruta` (los avisos al móvil) no usa estas fuentes: su ruta va redondeada a 1 km.
 - Sin datos libres sin registro (mirado el 26/12/2026): Portugal, Polonia, Rumanía, Bulgaria, Hungría, Croacia, Serbia, Chequia, Eslovaquia, Irlanda, Andorra, Valonia y el resto de Italia (el CCISS del Ministerio tiene RSS y DATEX II, pero sin licencia: hay que pedir permiso a div4.dgssa@mit.gov.it). Con registro gratuito de Lorena: Suecia, Austria, Inglaterra, Suiza, Noruega, Dinamarca y Eslovenia.
 
+## v502: temporizador, despertador y mapa de las rutas (Lorena, 26/12/2026)
+- `temporizador.js` (botones `#ar-despierta` y `#ar-tempo` de la cabecera de `#ar-reg`, tira `#ar-tp-tira`, ventana `.modal.tp`). Claves nuevas: `ccoo-tempo` {fin, min} y `ccoo-despierta` «HH:MM».
+- Temporizador: suena con la app abierta (Web Audio + vibración, minuto y medio como mucho). Con el móvil bloqueado, aviso por `programar_descanso`: va el primero en la lista de `programaAvisos` (descansos.js), porque el servidor guarda UNA lista por móvil y la cambia entera; `window.DescAvisos()` la vuelve a mandar. La tarea `avisos-descanso` pasa cada 2 minutos. Al tocar el aviso se abre «Descansos». Sin cambios en Supabase.
+- Despertador: NO suena a propósito (una web no puede despertar con el móvil bloqueado o en modo noche). Dice cuánto se puede dormir, el descanso desde la última jornada y si no llega a 9 h, y cómo poner la alarma del móvil.
+- `aparcar.js`: `ponMapaRutas`/`cambiaRuta`, mapa `#apc-mapa-rutas` en «Otras rutas» (`pintaMapa` con `limpio`: sin aparcamientos, cortes ni botones de posición). El mismo `<div>` se reutiliza al repintar y no carga nada hasta que se llega a él.
+- Pruebas: `temporizador.cjs` (CASO=390 para uno) y `rutas-mapa.cjs`.
+
 ## v501: aparcamientos de la ruta en una tarjeta plegable (Lorena, 26/12/2026)
 - `aparcar.js` (`pintaRuta`): `#apc-pleg` (details) dentro de `#apc-sec-aparc`, cerrada con cada ruta nueva (`PLEG`, solo en memoria), con el número, y botón `#apc-pleg-x` al final. El botón de arriba «Aparcamientos» la abre. El mapa se pinta solo con la tarjeta abierta.
 - Qué aparcamientos salen: `noSirve` en `aparcar.js` (prueba `pruebas/sentido-ruta.cjs`). Por autopista, pegado (350 m; áreas 600 m) solo el lado de tu sentido; más lejos, solo si no es área y hay una salida de tu ruta a 4 km o menos por carretera (línea recta × 1,3). Por nacional, los dos lados.

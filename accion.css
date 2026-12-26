@@ -2809,6 +2809,30 @@ body.ar .ar-reg { --band: var(--c-des); background: var(--c-des); color: #fff; g
 body.ar .ar-reg .ar-reg-ver { color: #0b3a73; font: 700 .9375rem/1.15 var(--fa); text-decoration: none; padding: 8px 12px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; background: #fff; }
 body.ar .ar-reg .ar-reg-ver .icono { width: 20px; height: 20px; flex: none; }
 body.ar .ar-reg .ar-reg-ver:active { background: #dfeaf8; }
+/* v502 (Lorena): despertador y temporizador al lado de «Ver todo el registro», con su mismo botón claro */
+.ar-reg-hs { display: inline-flex; gap: 8px; }
+.ar-reg-h { width: 52px; min-height: 44px; display: inline-grid; place-items: center; border: 0; border-radius: 12px; background: #fff; color: #0b3a73; cursor: pointer; }
+.ar-reg-h .icono { width: 26px; height: 26px; } .ar-reg-h img { width: 28px; height: 28px; display: block; }
+.ar-reg-h:active { background: #dfeaf8; } .ar-reg-h.on { background: #ffc266; color: #14181f; }
+.ar-reg-h:focus-visible, .ar-tp-tira button:focus-visible { outline: 3px solid #ffc266; outline-offset: 2px; }
+.ar-tp-tira { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 8px 8px 14px; border-radius: 12px; background: #fff; color: #14181f; font: 700 1rem/1.2 var(--fa); }
+.ar-tp-tira[hidden] { display: none; }
+.ar-tp-tira > span { flex: 1 1 auto; } .ar-tp-tira b, .tp-reloj { font-variant-numeric: tabular-nums; }
+.ar-tp-tira button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: #0b3a73; color: #fff; font: inherit; cursor: pointer; }
+.modal.tp { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); overflow-y: auto; overscroll-behavior: contain; }
+.tp-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.tp-chips button { min-height: 52px; padding: 8px 4px; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: 700 1.05rem/1.15 var(--fa); cursor: pointer; }
+.tp-chips button[aria-pressed="true"] { border-color: #0b63c4; background: #0b63c4; color: #fff; }
+.tp-campo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; margin: 14px 0; }
+.tp-campo input { width: 11rem; max-width: 100%; min-height: 52px; padding: 8px 12px; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: 700 1.35rem/1 var(--fa); }
+.modal.tp .msg:empty { display: none; }
+.tp-reloj { display: block; text-align: center; font: 800 3.4rem/1.1 var(--fa); margin: 10px 0 4px; }
+.modal .tp-sub { text-align: center; color: var(--suave); }
+.tp-nota { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--fondo); font-size: .95rem; line-height: 1.45; } .tp-nota .btn { margin-top: 10px; }
+.tp-horas { margin: 12px 0; padding: 14px; border-radius: 12px; background: var(--fondo); text-align: center; } .tp-horas b { display: block; font: 800 2rem/1.15 var(--fa); }
+.tp-horas p { margin: 6px 0 0; } .tp-horas .tp-mal { color: var(--rojo); font-weight: 700; }
+.modal.tp h3 { font-size: 1.1rem; margin: 16px 0 6px; }
+.modal.tp .botones { flex-wrap: wrap; }
 .ar-reg-in { display: grid; gap: 12px; padding: 12px; border-radius: 20px; background: linear-gradient(180deg, #151922, #0f1219); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 2px 8px rgba(0, 0, 0, .5); }
 /* la pantallita del aparato: fondo casi negro, la actividad en su color y la cinta del día debajo */
 .ar-reg-pant { container-type: inline-size; --tono: #5b6478; display: grid; gap: 12px; padding: 12px 12px 10px; border-radius: 12px; background: #06080c; color: #f2f5fa; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 24px rgba(80, 140, 255, .06); }

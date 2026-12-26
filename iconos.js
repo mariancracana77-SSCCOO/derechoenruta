@@ -88,6 +88,8 @@
     diana: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
     menos: '<path d="M5 12h14"/>',
     parar: '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>',
+    // v502: temporizador relleno, de Phosphor (licencia MIT); el despertador en color es dib/despertador.svg (lo eligió Lorena)
+    temporizador: '<path transform="scale(.09375)" stroke="none" fill="currentColor" d="M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m45.66 61.66l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 11.32M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8"/>',
     luna: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
     // Acción rápida (Derecho en Ruta, 7/12/2026): iconos de línea como los del diseño (Material Symbols Rounded), en SVG propio
     aparca: '<rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M10 16.5v-9h3a3 3 0 0 1 0 6h-3"/>',

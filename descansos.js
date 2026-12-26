@@ -330,7 +330,9 @@
     clearTimeout(tAvisos);
     tAvisos = setTimeout(async () => {
       const ep = endpoint(); if (!ep || typeof suscrito === "undefined" || !suscrito) return;
+      if (window.Temporizador && window.Temporizador.espera()) return; // v502: el temporizador acaba de vencer y su aviso está saliendo
       const lista = [], ahora = Date.now(), A = DATOS.aviso, V = DATOS.ver;
+      const tp = window.Temporizador && window.Temporizador.aviso(); if (tp) lista.push(tp); // v502: el temporizador de Inicio va en la misma lista (el servidor guarda una por móvil)
       const pon = (cuando, titulo, cuerpo) => { if (cuando > ahora + MIN && (DATOS.hoy || !(window.Vacaciones && window.Vacaciones.en(cuando)))) lista.push({ cuando: new Date(Math.round(cuando / MIN) * MIN).toISOString(), titulo: titulo.slice(0, 80), cuerpo: cuerpo.slice(0, 180) }); };
       if (DATOS.avisos && V.semanal && c.prox && !c.prox.estimado && !vacEntre(ahora, c.prox.limite)) { // v475: si antes del límite empiezan tus vacaciones, ese descanso ya está // v329: sin avisos de un semanal estimado (no se sabe cuándo acabó el último)
         const fecha = fmt(c.prox.limite), cuerpo = c.prox.normal ? T("Tu descanso semanal tiene que empezar antes del {fecha} y tiene que ser normal (45 h).", { fecha }) : T("Tu descanso semanal tiene que empezar antes del {fecha}.", { fecha });
@@ -343,10 +345,13 @@
         pon(lim - A.diario * H, T("Descanso diario"), h.doble ? T("Tu descanso diario de 9 h tiene que empezar antes de las {hora}.", { hora }) : T("Tu descanso diario de 11 h tiene que empezar antes de las {hora}.", { hora }));
       }
       const firma = ep + JSON.stringify(lista);
-      if (firma === ultimoEnvio) return; // no repetir lo mismo cada minuto
-      try { const { error } = await sb.rpc("programar_descanso", { p_endpoint: ep, p_avisos: lista }); if (!error) ultimoEnvio = firma; } catch (_) {}
+      const listo = (ok) => { if (window.Temporizador) window.Temporizador.programado(!!tp && ok, tp && tp.cuando); };
+      if (firma === ultimoEnvio) return listo(true); // no repetir lo mismo cada minuto
+      try { const { error } = await sb.rpc("programar_descanso", { p_endpoint: ep, p_avisos: lista }); if (!error) ultimoEnvio = firma; listo(!error); } catch (_) { listo(false); }
     }, 800);
   }
+
+  window.DescAvisos = () => { try { programaAvisos(calcula()); } catch (_) { /* nada */ } }; // v502: lo llama el temporizador de Inicio al empezar o parar
 
   // ---------- Jornada de hoy ----------
   const hora = (t) => new Date(t).toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" });
@@ -1373,7 +1378,7 @@
       if (!confirm(T("¿Borrar todos tus descansos de este móvil? Si no tienes copia, no se podrán recuperar. Lo apuntado en «Actividades» no se borra."))) return;
       MOVIL.al();
       DATOS = completa({ lista: [], jornadas: [], hoy: null, noReg: Object.fromEntries([...JOR().filter(j => j.reg), ...descansosReg()].map(x => [x.ini + "-" + x.fin, true])), internacional: DATOS.internacional, doble: DATOS.doble, avisos: DATOS.avisos, ver: DATOS.ver, aviso: DATOS.aviso }); guarda();
-      const ep = endpoint(); if (ep) sb.rpc("programar_descanso", { p_endpoint: ep, p_avisos: [] }).then(() => {}, () => {});
+      const ep = endpoint(); ultimoEnvio = ""; if (ep) sb.rpc("programar_descanso", { p_endpoint: ep, p_avisos: [] }).then(() => pinta(), () => {});
       pinta();
     };
     $("ap-x").onclick = cierraHoja; $("ap-scrim").onclick = cierraHoja;
