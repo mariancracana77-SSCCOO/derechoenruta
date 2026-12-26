@@ -41,7 +41,7 @@ const CASOS = [
   ["cliente antiguo: solo el nombre", "Maderas de Prueba", { nombre: "Maderas de Prueba", ciudad: "" }],
 ];
 for (const [n, t, c] of CASOS) { const r = H.separa(t), m = Object.keys(c).filter(k => r[k] !== c[k]); ok(!m.length, "campos, " + n + (m.length ? ": " + m.map(k => `${k}=«${r[k]}» y no «${c[k]}»`).join(", ") : "")); }
-ok(H.paraMapa(H.separa(CASOS[1][1])) === "12 bis rue des Forgerons, 83460 LES ARCS, Francia" && H.paraMapa(H.separa("Frutas, Banyoles")) === "Frutas, Banyoles", "el mapa busca la dirección limpia (y el nombre si no hay calle)");
+ok(H.paraMapa(H.separa(CASOS.find(c => c[0].startsWith("francés FR"))[1])) === "12 bis rue des Forgerons, 83460 LES ARCS, Francia" && H.paraMapa(H.separa("Frutas, Banyoles")) === "Frutas, Banyoles", "el mapa busca la dirección limpia (y el nombre si no hay calle)");
 ok(H.marca("+44 (0)20 7946 0000") === "+442079460000" && H.marca("04.94.00.11.22") === "0494001122", "el teléfono que se marca");
 const tr = H.rutas(Array.from({ length: 23 }, (_, i) => "Calle " + (i + 1) + ", Girona"), 10), u0 = new URL(tr[0].url);
 ok(tr.map(x => x.de + "-" + x.a).join() === "1-10,11-20,21-23" && u0.searchParams.get("waypoints").split("|").length === 9 && u0.searchParams.get("destination") === "Calle 10, Girona" && u0.searchParams.get("api") === "1", "«Ver todos en el mapa» por tramos y en orden");
