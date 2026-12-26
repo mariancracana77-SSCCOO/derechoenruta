@@ -92,7 +92,7 @@
       if (a.error) throw a.error;
       anuncios = Array.isArray(a.data) ? a.data : [];
       mios = new Map((Array.isArray(b.data) ? b.data : []).map(x => [x.id, x.estado]));
-      await misNumeros();
+      await Promise.race([misNumeros(), new Promise(ok => setTimeout(ok, 2000))]); // con poca cobertura la lista sale igual, sin números
     } catch (e) { fallo = true; }
     cargando = false; pinta(); cupo();
     if (pendiente && !fallo) abrePendiente();

@@ -3649,3 +3649,8 @@ body.ar .tut-ayuda { display: flex; align-items: center; gap: 7px; width: fit-co
 body.ar .tut-ayuda i { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid currentColor; border-radius: 50%; font: 800 .875rem/1 var(--fa); }
 body.ar .tut-ayuda span:not(.sr-only) { text-decoration: underline; text-underline-offset: 3px; }
 body.ar .tut-ayuda:focus-visible { outline: 3px solid var(--hi, var(--ink)); outline-offset: 2px; border-radius: 8px; }
+
+/* 26/12/2026 (Lorena: «ninguna, me cambias el diseño»): de vacaciones el Registro se queda como siempre; solo esta línea fina arriba, con el estilo de los avisos */
+.rg-al.rg-vac { align-items: center; margin: 0 0 12px; padding: 8px 12px; background: var(--p-des-s); color: var(--p-des-t); border-left: 5px solid var(--p-des); }
+.rg-al.rg-vac[hidden] { display: none; }
+.rg-al.rg-vac .icono { width: 22px; height: 22px; margin-top: 0; }

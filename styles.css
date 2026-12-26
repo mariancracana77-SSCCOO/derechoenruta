@@ -4509,19 +4509,42 @@ body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande { inse
 .hoy-zona.encima { border-color: var(--cond-azul-ic); color: var(--cond-azul-ic); }
 #hoy-leer.leyendo .hoy-botones { opacity: .6; pointer-events: none; }
 .hoy-ancho { width: 100%; min-height: 52px; margin-top: 10px; }
-.hoy-cuad { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea); }
 .hoy-n:not(:empty) { display: inline-block; min-width: 1.8em; padding: 0 .5em; border-radius: 999px; background: var(--cond-azul); color: #fff; font-size: .9rem; text-align: center; vertical-align: middle; }
 .hoy-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
 .hoy-c { padding: 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); }
-.hoy-c-t { display: flex; gap: 10px; align-items: flex-start; }
-.hoy-c-t b { display: block; overflow-wrap: anywhere; }
-.hoy-c-t small { display: block; color: var(--suave); }
-.hoy-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--cond-azul); color: #fff; font-weight: 800; display: grid; place-items: center; }
-.hoy-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.hoy-a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; }
-.hoy-a .icono { width: 1.2em; height: 1.2em; }
-.hoy-quita { margin-left: auto; width: 44px; min-height: 44px; border: 1px solid var(--linea); border-radius: 10px; background: var(--tarjeta); color: var(--suave); cursor: pointer; }
-.hoy-quita .icono { width: 1.2em; height: 1.2em; }
+.hoy-caja .hoy-c { padding: 0; margin: 0; overflow: hidden; }
+.hoy-c.abierta { border-color: var(--cond-azul-ic); }
+.hoy-c-t { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 10px 12px; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.hoy-c-t:focus-visible, .hoy-pliega > summary:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
+.hoy-c-t > .icono, .hoy-pliega > summary .icono { width: 1.5em; height: 1.5em; flex: none; }
+.hoy-c-t[aria-expanded="true"] > .icono, .hoy-pliega[open] > summary .icono { transform: rotate(180deg); }
+.hoy-c-n { flex: 1; min-width: 0; }
+.hoy-c-n b { display: block; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+.hoy-c-n small { display: block; margin-top: 2px; font-size: .95rem; color: var(--suave); overflow-wrap: anywhere; }
+.hoy-num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--cond-azul); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.hoy-det { padding: 0 12px 8px; }
+.hoy-dl { margin: 0 0 12px; display: grid; gap: 8px; }
+.hoy-dl > div { min-width: 0; } .hoy-dl dt { font-size: .88rem; color: var(--suave); } .hoy-dl dd { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.hoy-acc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); gap: 8px; }
+.hoy-caja .hoy-acc .hoy-a { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 56px; margin: 0; padding: 8px 10px; text-align: center; text-decoration: none; line-height: 1.2; }
+.hoy-a span { min-width: 0; overflow-wrap: anywhere; }
+.hoy-a .icono { width: 1.3em; height: 1.3em; flex: none; }
+.hoy-acc .hoy-gr { grid-column: 1 / -1; }
+.hoy-campos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 10px; }
+.hoy-campos > div { grid-column: 1 / -1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; } .hoy-campos > .hoy-f-l { grid-column: span 4; } .hoy-campos > .hoy-f-c { grid-column: span 2; } .hoy-campos > .hoy-f-m { grid-column: span 3; }
+.hoy-campos label, .hoy-caja .hoy-campos label { margin: 0 0 4px; font-weight: 700; font-size: .95rem; }
+.hoy-campos input, .hoy-campos textarea { width: 100%; box-sizing: border-box; min-height: 50px; margin: 0; padding-inline: 12px; font: inherit; font-size: 1.05rem; }
+.hoy-campos textarea { line-height: 1.35; resize: vertical; }
+.hoy-ed .hoy-acc { margin: 12px 0 6px; }
+.hoy-orig { margin: 6px 0 0; } .hoy-orig summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--suave); text-decoration: underline; } .hoy-orig p { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; color: var(--suave); }
+.hoy-pliega > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; cursor: pointer; list-style: none; }
+.hoy-pliega > summary::-webkit-details-marker { display: none; }
+.zc-herr .hoy-pliega > summary h2 { margin: 0; }
+.hoy-pliega[open] > summary { margin-bottom: 8px; }
+#hoy-leer .hoy-botones .hoy-sube { margin: 0; height: auto; }
+#hoy-todos:empty { display: none; }
+.hoy-st { margin: 0; font-weight: 700; } .hoy-st:not(:empty) { margin: 10px 0; }
+@media (max-width: 799px) { .hoy-zona { display: none; } } /* en el móvil no se arrastran archivos */
 /* v467 (Lorena: «no solo mitad y pequeño, también pantalla grande»): botón de pantalla completa, solo con el mapa a media pantalla (modo sencillo) */
 .rg-mb-completa { display: none; }
 body.rg-mapa-abierto #v-registro.rg-sencillo .rg-mapa-capa.rg-mapa-grande .rg-mb-completa, .rg-mapa-capa.rg-mapa-flota.rg-mapa-medio.rg-mapa-grande .rg-mb-completa { display: inline-grid !important; }
@@ -4544,6 +4567,9 @@ body.rg-mapa-abierto .rg-mapa-capa.rg-mapa-grande.rg-mapa-completa { inset: 0 !i
 .hoy-mc b { position: absolute; left: 0; top: 0; transform: scale(calc(1 / var(--z))) translate(-50%, -50%); transform-origin: 0 0; min-width: 28px; height: 28px; border-radius: 14px; background: #ff7a1a; color: #15191e; display: grid; place-items: center; font-size: 15px; pointer-events: none; }
 .hoy-mc button { position: absolute; left: 100%; top: 0; transform: scale(calc(1 / var(--z))) translate(-75%, -50%); transform-origin: 0 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; }
 .hoy-mc button .icono { width: 26px; height: 26px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: #15191e; }
+/* v480: lo que ya se ha añadido de esta hoja */
+.hoy-hecho { position: absolute; box-sizing: border-box; border: calc(2px / var(--z)) solid #1d8a4a; background: rgba(29, 138, 74, .2); pointer-events: none; }
+.hoy-hecho .icono { position: absolute; right: 0; top: 0; width: 24px; height: 24px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: #1d7a43; color: #fff; transform: scale(calc(1 / var(--z))) translate(40%, -40%); transform-origin: 100% 0; }
 /* v477: un recuadro grande para toda la lista, con sus esquinas para cambiarlo, y un número donde empieza cada cliente */
 .hoy-caja .hoy-ancho[hidden] { display: none !important; }
 .hoy-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 16px 0; }
@@ -4557,25 +4583,23 @@ body.rg-mapa-abierto .rg-mapa-capa.rg-mapa-grande.rg-mapa-completa { inset: 0 !i
 .hoy-pt::after { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #ff7a1a; box-shadow: 0 0 0 2px #fff; }
 .hoy-pt.sel { z-index: 2; } .hoy-pt.sel b { background: #ff7a1a; color: #15191e; } .hoy-pt.fuera { opacity: .4; }
 .hoy-pt button { position: absolute; left: 12px; top: -24px; width: 48px; height: 48px; border: 2px solid #fff; border-radius: 14px; background: #b3261e; color: #fff; display: grid; place-items: center; cursor: pointer; pointer-events: auto; }
-.hoy-cuad h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .zc-caja ul.hoy-cuad-lista { padding: 0; list-style: none; margin: 10px 0; padding: 0; max-height: 330px; overflow: auto; border: 1px solid var(--linea); border-radius: 12px; }
-.hoy-cuad .hoy-cuad-lista li { margin: 0; padding: 0; } .hoy-cuad-lista li + li { border-top: 1px solid var(--linea); } .hoy-cuad-lista .zc-pista { padding: 12px; }
-.hoy-cuad .hoy-cas { display: flex; width: 100%; box-sizing: border-box; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px; margin: 0; cursor: pointer; }
+#hoy-cuad .hoy-cuad-lista li { margin: 0; padding: 0; } .hoy-cuad-lista li + li { border-top: 1px solid var(--linea); } .hoy-cuad-lista .zc-pista { padding: 12px; }
+#hoy-cuad .hoy-cas { display: flex; width: 100%; box-sizing: border-box; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px; margin: 0; cursor: pointer; }
 .hoy-caja .hoy-cas input[type=checkbox] { width: 26px; min-width: 26px; height: 26px; min-height: 0; padding: 0; flex: none; margin: 0; accent-color: var(--cond-azul); } .hoy-cas b, .hoy-cas small { display: block; overflow-wrap: anywhere; } .hoy-cas small { color: var(--suave, inherit); }
-.hoy-cuad .hoy-cas:has(input:checked) { background: color-mix(in srgb, var(--cond-azul) 12%, transparent); }
+#hoy-cuad .hoy-cas:has(input:checked) { background: color-mix(in srgb, var(--cond-azul) 12%, transparent); }
 .hoy-zoom { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 8px; }
 .hoy-zoom button { width: 48px; height: 48px; border: 1px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); display: grid; place-items: center; cursor: pointer; }
 .hoy-zoom button[aria-pressed="true"] { background: var(--cond-azul); color: #fff; }
 .hoy-pags { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px; }
-.hoy-p2 { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; }
+.hoy-p2 { flex: 1; min-height: 0; padding: 12px 16px 0; display: flex; flex-direction: column; }
 .hoy-r-cab { margin: 0 0 10px; display: grid; gap: 6px; font-size: 1.15rem; }
 .hoy-r-pista { height: 6px; border-radius: 3px; background: var(--linea); overflow: hidden; }
 .hoy-r-pista i { display: block; height: 100%; background: #ff7a1a; }
-.hoy-trozo-caja { flex: 1 1 200px; min-height: 130px; max-height: 340px; border-radius: 12px; overflow: hidden; background: #3a3f47; }
+.hoy-trozo-caja { flex: none; height: clamp(96px, 24vh, 260px); border-radius: 12px; overflow: hidden; background: #3a3f47; }
 .hoy-trozo-caja canvas { display: block; width: 100%; height: 100%; }
-.hoy-p2 label { margin: 12px 0 4px; font-weight: 700; }
-.hoy-p2 textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.15rem; line-height: 1.35; flex: none; min-height: 0; }
-.hoy-r-vacio { margin: 6px 0 0; font-weight: 700; }
+.hoy-r-caja { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 -16px; padding: 12px 16px 4px; }
+.hoy-r-vacio { margin: 0 0 10px; font-weight: 700; }
 .hoy-r-quita { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 4px; padding: 0 4px; border: 0; background: none; color: var(--tinta); font: inherit; text-decoration: underline; text-align: left; cursor: pointer; flex: none; }
 .hoy-m-st { margin: 0; padding: 0 16px; font-weight: 700; }
 .hoy-m-st:not(:empty) { padding: 8px 16px; }

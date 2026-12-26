@@ -440,15 +440,14 @@
   const vacR = (u) => { const v = window.Vacaciones && window.Vacaciones.en(Date.now()); return v && jorIni() === null && !(u && TRABAJO[u.k] && Date.now() - u.s < 16 * H) ? v : null; };
   function reloj() {
     const now = Date.now(), u = st.log[st.log.length - 1], jSin = sinActividad(u);
+    // 26/12/2026 (Lorena): de vacaciones el Registro no cambia nada; solo se añade esta línea fina arriba
+    const vac = vacR(u), lv = $("rg-vac"); lv.hidden = !vac;
+    if (vac) lv.innerHTML = ico("inicio") + `<span>${esc(T("De vacaciones hasta el {d}", { d: dia(vac.hasta) }))}</span>`;
     $("rg-botones").classList.toggle("ar-elige", jSin !== null); // también aquí (cada segundo): si la jornada se abre o se cierra con el Registro ya abierto, los botones se enteran
     if (jSin !== null) {
       $("rg-que").innerHTML = ico("reloj") + `<span>${esc(T("Elige qué haces"))}</span>`;
       $("rg-desde").textContent = T("La jornada ya está en marcha desde las {h}", { h: hora(jSin) });
       $("rg-tiempo").textContent = "0:00:00";
-    } else if (vacR(u)) {
-      $("rg-que").innerHTML = ico("calendario") + `<span>${esc(T("De vacaciones"))}</span>`;
-      $("rg-desde").textContent = T("Hasta el {d}. No tienes que apuntar nada.", { d: dia(vacR(u).hasta) });
-      $("rg-tiempo").textContent = "";
     } else if (u) {
       $("rg-que").innerHTML = ico(icx(u)) + `<span>${esc(T(u.k === "r" && now - u.s >= 24 * H ? "Descanso semanal" : nom(u)))}</span>`; // v395: pasadas 24 h, «librar»
       $("rg-desde").textContent = T("desde las {h} ({d})", { h: hora(u.s), d: dia(u.s) });
@@ -466,7 +465,7 @@
     $("rg-parar-pide").hidden = !pidePara || !u || parado;
     $("rg-parar-deshacer").hidden = !(parado && st.deshacer && now - u.s < 10 * M); // recién parado: deshacer a la vista
     $("rg-ahora").className = "rg-ahora" + (u ? " rg-" + K[u.k].t : "");
-    const a = vacR(u) ? [] : avisos(st.log, now); // v475: de vacaciones no hay nada que avisar
+    const a = vac ? [] : avisos(st.log, now); // v475: de vacaciones no hay nada que avisar
     if (fallo) a.unshift({ n: "er", x: fallo });
     $("rg-avisos").innerHTML = a.map(x => `<p class="rg-al rg-${x.n}">${ico(x.n === "ok" ? "check" : "alerta")}<span>${esc(T(x.x))}</span></p>`).join("");
     $("rg-cifras").innerHTML = cifras(calcula(st.log, now), now, st.log, !!$("rg-cifras").querySelector("details[open]"));
