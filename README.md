@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 503
+
+En «Compañeros cerca», mapa con puntos rojos de dónde se entra en la app: zonas de unos 25 km, últimos 7 días, sin saber quién. Solo cuenta quien marca la casilla.
+
 ## Versión 502
 
 En Inicio, al lado de «Ver todo el registro», temporizador con sonido y despertador (dice cuánto se puede dormir; la alarma se pone en el reloj del móvil). En «Aparcamientos en mi ruta», un mapa enseña entera la ruta elegida y las otras en gris.

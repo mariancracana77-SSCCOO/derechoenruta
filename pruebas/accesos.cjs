@@ -27,7 +27,7 @@ window.__Z = [];
     if (CAP) { await p.evaluate(() => scrollTo(0, document.getElementById("acc").getBoundingClientRect().top + scrollY - 90)); await p.waitForTimeout(600); await p.screenshot({ path: `${CAP}/acc-${n}-1.png` }); }
     await p.locator("#acc-det summary").click(); ok(await p.locator("#acc-lista li").count() === ZONAS.length && /Girona|Gerona/.test(await p.locator("#acc-lista li").first().innerText()), n + ": la lista, por ciudades y de más a menos");
     if (CAP) { await p.evaluate(() => scrollTo(0, document.getElementById("acc-det").getBoundingClientRect().top + scrollY - 120)); await p.waitForTimeout(300); await p.screenshot({ path: `${CAP}/acc-${n}-2.png` }); }
-    if (idi) { const t = await p.locator("#acc").innerText(); ok(!/De dónde se|entradas en|Ver la lista|Contar mis|Solo se guarda|Zona de/.test(t), n + ": todo en su idioma"); }
+    if (idi) { const t = await p.locator("#acc").innerText(); ok(!/De dónde se|entradas en|Ver la lista|Contar mis|Solo se guarda/.test(t) && (/pt|ca/.test(idi) || !/Zona de/.test(t)), n + ": todo en su idioma"); }
     await p.locator("#acc-si").check(); await p.waitForTimeout(900);
     const z = await p.evaluate(() => window.__Z);
     ok(z.length === 1 && z[0].p_lat === 41.875 && z[0].p_lon === 2.875 && Object.keys(z[0]).length === 2, n + ": al activarlo manda solo la casilla redondeada " + JSON.stringify(z));
@@ -36,6 +36,8 @@ window.__Z = [];
       await p.reload(); await p.waitForTimeout(6000); ok(await p.evaluate(() => window.__Z.length) === 0, n + ": en la misma visita no cuenta dos veces");
       await p.evaluate(() => { sessionStorage.clear(); }); await p.reload(); await p.waitForTimeout(6200); ok(await p.evaluate(() => window.__Z.length) === 1, n + ": en otra visita, sí");
       await p.locator("#acc-si").uncheck(); await p.evaluate(() => { sessionStorage.clear(); }); await p.reload(); await p.waitForTimeout(6000); ok(await p.evaluate(() => window.__Z.length) === 0, n + ": al quitarlo, deja de contar");
+      await p.evaluate(() => { sessionStorage.clear(); const o = window.__SOCIAL; window.__SOCIAL = (f, q) => f === "contar_zona" ? { data: null, error: { message: "red" } } : o(f, q); }); await p.locator("#acc-si").check(); await p.waitForTimeout(700);
+      ok(/no hay internet/.test(await p.locator("#acc-si-msg").innerText()), n + ": sin internet, no dice que se haya contado");
       await p.evaluate(() => { window.__ZONAS = []; location.hash = "#inicio"; }); await p.waitForTimeout(200); await p.evaluate(() => { location.hash = "#companeros"; }); await p.waitForTimeout(900);
       ok(await p.locator("#acc-det").isHidden() && !await p.locator("#acc-msg").isHidden() && await p.locator(".acc-pin").count() === 0, n + ": sin entradas, lo dice");
     }

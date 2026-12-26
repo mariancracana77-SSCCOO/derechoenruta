@@ -24,3 +24,6 @@ language sql stable security definer set search_path to '' as $f$
   select z.lat::double precision, z.lon::double precision, sum(z.n)::integer from public.accesos_zona z
   where z.dia > (now() at time zone 'Europe/Madrid')::date - 7 group by 1, 2 order by 3 desc limit 500;
 $f$;
+
+select cron.schedule('limpiar-accesos-zona', '41 4 * * *', 'delete from public.accesos_zona where dia < current_date - 30');
+-- La política de privacidad de Derecho en Ruta va en app.js (la de «paginas» es la de la web de CCOO: no se toca).

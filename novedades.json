@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 503,
+   "fecha": "2026-12-26",
+   "titulo": "De dónde se entra en la app, en el mapa",
+   "cambios": [
+    {
+     "que": "En «Compañeros cerca», un mapa con puntos rojos: de qué zonas se ha entrado en la app en los últimos 7 días, sin saber quién",
+     "ver": "companeros"
+    },
+    {
+     "que": "Para salir en el mapa, marca «Contar mis entradas en este mapa». Al principio estará casi vacío: se llena según la gente lo marque",
+     "ver": "companeros"
+    }
+   ]
+  },
+  {
    "v": 502,
    "fecha": "2026-12-26",
    "titulo": "Temporizador, despertador y tus rutas en el mapa",

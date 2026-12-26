@@ -14,13 +14,15 @@
 
   // Lo llaman también las herramientas que ya han pedido la ubicación (en iPhone el permiso se da cada vez)
   async function con(lat, lon) {
-    if (contada || !activo() || nadie() || !Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+    if (contada) return "ya";
+    if (!activo() || nadie() || !Number.isFinite(lat) || !Number.isFinite(lon)) return "no";
     contada = true;
     try { const { error } = await sb.rpc("contar_zona", { p_lat: casilla(lat), p_lon: casilla(lon) }); if (error) throw error; }
-    catch (_) { contada = false; return false; }
+    catch (_) { contada = false; return "error"; }
     try { sessionStorage.setItem(YA, "1"); } catch (_) { /* en memoria */ }
-    return true;
+    return "nueva";
   }
+  // Da «nueva» (apuntada ahora), «ya» (en esta visita ya estaba), «error» (sin internet) o «no»
   const donde = () => new Promise((ok, mal) => navigator.geolocation ? navigator.geolocation.getCurrentPosition((p) => ok(p.coords), mal, { enableHighAccuracy: false, maximumAge: 3600000, timeout: 20000 }) : mal({}));
   setTimeout(async () => {
     if (contada || !activo() || nadie()) return;
@@ -30,12 +32,14 @@
   if (!$("acc")) return;
 
   // ---------- El mapa ----------
+  const activa = () => $("v-companeros").classList.contains("activa");
   let MAPA = null, DATOS = null, turno = 0;
   const veces = (n) => T(n === 1 ? "1 vez" : "{n} veces", { n });
   const sitio = (z) => { const c = window.Ciudades && window.Ciudades.cercana(z.lat, z.lon, 80); return c ? T("Zona de {sitio}", { sitio: c.nombre }) : T("Zona sin ciudad cerca"); };
   const dice = (t, mal) => { const m = $("acc-msg"); m.textContent = t || ""; m.hidden = !t; m.className = mal ? "zc-error" : "zc-pista"; };
   function pinta() {
-    if (!DATOS) return;
+    if (!DATOS || !activa()) return;
+    if (MAPA) MAPA.m.invalidateSize();
     const total = DATOS.reduce((a, z) => a + z.n, 0);
     $("acc-total").innerHTML = total ? `<b>${total}</b> ${esc(T(total === 1 ? "entrada en los últimos 7 días" : "entradas en los últimos 7 días"))}` : "";
     dice(total ? "" : T("Todavía no hay ninguna entrada en el mapa. Activa la casilla de abajo y serás el primer punto."));
@@ -60,7 +64,7 @@
     } catch (_) { if (yo === turno && !DATOS) dice(T("No se ha podido cargar. Prueba cuando tengas internet."), true); return; }
     pinta();
     if (!MAPA) try {
-      const L = await window.CompanerosMapa(); if (MAPA) return;
+      const L = await window.CompanerosMapa(); if (MAPA || !activa()) return; // si ya ha salido, se crea al volver
       $("acc-mapa").hidden = false;
       const m = L.map($("acc-mapa"), { dragging: !(L.Browser.mobile || "ontouchstart" in window), scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 9, minZoom: 3 });
       m.attributionControl.setPrefix(false);
@@ -75,9 +79,11 @@
     const m = $("acc-si-msg"); m.hidden = false;
     if (!si) { m.textContent = T("Hecho: tus entradas ya no se cuentan en el mapa."); return; }
     m.textContent = T("Buscando tu zona…");
-    try { const c = await donde(); if (!caja.checked) return; const nueva = await con(c.latitude, c.longitude); m.textContent = T("Gracias: tus entradas salen en el mapa, sin tu nombre."); if (nueva) abre(); }
+    try { const c = await donde(); if (!caja.checked) return; const r = await con(c.latitude, c.longitude); if (!caja.checked) return;
+      m.textContent = r === "error" ? T("Está activado. Ahora no hay internet: se contará la próxima vez que entres.") : T("Gracias: tus entradas salen en el mapa, sin tu nombre."); if (r === "nueva") abre(); }
     catch (_) { if (caja.checked) m.textContent = T("Está activado, pero el móvil no deja saber tu zona. Dale permiso de ubicación a la app."); }
   });
+  addEventListener("mi-idioma", () => setTimeout(pinta, 60));
   const mira = () => { if (location.hash === "#companeros") setTimeout(abre, 60); };
   addEventListener("hashchange", mira); mira();
 })();

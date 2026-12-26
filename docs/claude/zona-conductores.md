@@ -128,6 +128,13 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - `cobertura(r)` va por kilómetros: con 15 km sin datos ya se avisa; `EH` = País Vasco. `avisos-ruta` (los avisos al móvil) no usa estas fuentes: su ruta va redondeada a 1 km.
 - Sin datos libres sin registro (mirado el 26/12/2026): Portugal, Polonia, Rumanía, Bulgaria, Hungría, Croacia, Serbia, Chequia, Eslovaquia, Irlanda, Andorra, Valonia y el resto de Italia (el CCISS del Ministerio tiene RSS y DATEX II, pero sin licencia: hay que pedir permiso a div4.dgssa@mit.gov.it). Con registro gratuito de Lorena: Suecia, Austria, Inglaterra, Suiza, Noruega, Dinamarca y Eslovenia.
 
+## v503: puntos rojos en «Compañeros cerca» (Lorena, 26/12/2026)
+- `accesos.js` + `#acc` (estilos al final de `social.css`). Clave nueva `ccoo-accesos` «1»/«0» (y `ccoo-accesos-ya` en sessionStorage: una vez por visita). Apagado por defecto: solo cuenta quien marca la casilla.
+- La posición se redondea en el móvil a 0,25° (unos 25 km) y otra vez en el servidor. Al abrir la app nunca pide el permiso: si no está dado, no cuenta. En iPhone se da cada vez, por eso también llaman a `Accesos.con(lat, lon)` la ruta de Aparcamientos y la luz.
+- Supabase (`herramientas/sql/accesos-v503.sql`): tabla `accesos_zona` (dia, lat, lon, n; RLS sin políticas), RPC públicas `contar_zona` (tope 3000 al día) y `zonas_semana`, tarea `limpiar-accesos-zona` (30 días).
+- No se usa la IP: con datos móviles saldría Madrid o el país de la tarjeta, no dónde está el camión.
+- Prueba: `accesos.cjs`.
+
 ## v502: temporizador, despertador y mapa de las rutas (Lorena, 26/12/2026)
 - `temporizador.js` (botones `#ar-despierta` y `#ar-tempo` de la cabecera de `#ar-reg`, tira `#ar-tp-tira`, ventana `.modal.tp`). Claves nuevas: `ccoo-tempo` {fin, min} y `ccoo-despierta` «HH:MM».
 - Temporizador: suena con la app abierta (Web Audio + vibración, minuto y medio como mucho). Con el móvil bloqueado, aviso por `programar_descanso`: va el primero en la lista de `programaAvisos` (descansos.js), porque el servidor guarda UNA lista por móvil y la cambia entera; `window.DescAvisos()` la vuelve a mandar. La tarea `avisos-descanso` pasa cada 2 minutos. Al tocar el aviso se abre «Descansos». Sin cambios en Supabase.
