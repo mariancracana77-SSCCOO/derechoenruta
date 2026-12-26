@@ -2,6 +2,37 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 481,
+   "fecha": "2026-12-26",
+   "titulo": "«Mis clientes de hoy», más ordenado",
+   "cambios": [
+    {
+     "que": "Cada cliente tiene sus casillas (nombre, calle, número, código postal, ciudad, país, teléfono, horario y notas) y se pueden corregir.",
+     "ver": "hoy"
+    },
+    {
+     "que": "Al leer la foto se quitan solos los correos y los rótulos como «Destinatario», y se reconocen el teléfono y la dirección."
+    },
+    {
+     "que": "La foto ya no se cierra después de cada cliente. Y con «Ver todos en el mapa» se abren las paradas en Google Maps."
+    }
+   ]
+  },
+  {
+   "v": 480,
+   "fecha": "2026-12-26",
+   "titulo": "Cuántas visitas tiene cada anuncio del mercadillo",
+   "cambios": [
+    {
+     "que": "Quien pone un anuncio en el Mercadillo ve cuántas veces se ha abierto y cuántas veces han pulsado «Contactar»: hoy, esta semana y en total.",
+     "ver": "mercadillo"
+    },
+    {
+     "que": "En el panel, la lista del Mercadillo enseña las mismas cifras en cada anuncio. Empiezan a contar desde hoy y no se guarda quién lo mira."
+    }
+   ]
+  },
+  {
    "v": 479,
    "fecha": "2026-12-26",
    "titulo": "«Frases» en la barra y menos botones repetidos",
