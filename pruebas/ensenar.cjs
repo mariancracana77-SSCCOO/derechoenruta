@@ -6,15 +6,15 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
 global.window = {}; global.document = { getElementById: () => null };
 new Function(fs.readFileSync(path.join(__dirname, "..", "ensenar.js"), "utf8"))();
 const D = window.EnsenarDatos;
-ok(D.F.length === 26 && D.F.every(f => f.length === 11 && f.every(x => typeof x === "string" && x.trim())), "26 frases con los 11 idiomas");
+ok(D.F.length === 35 && D.F.every(f => f.length === 11 && f.every(x => typeof x === "string" && x.trim())), "35 frases con los 11 idiomas");
 const usados = D.GRUPOS.flatMap(g => g[1]);
-ok(usados.length === 26 && new Set(usados).size === 26, "cada frase está en un solo grupo");
+ok(usados.length === 35 && new Set(usados).size === 35, "cada frase está en un solo grupo");
 ok(D.F.every(f => !/ [?!]/.test(f[1])), "en francés, espacio fino antes de ? y !");
 ok(D.F[21][3].includes("112") && D.F[21][5].includes("112"), "accidente: alemán y portugués corregidos");
 
 const col = (l) => D.L.findIndex(x => x[0] === l);
 ok(D.busca("MÉDICO", 1).join() === "7" && D.busca("medico", 1).join() === "7" && D.busca("rampa", col("ro-RO")).join() === "2" && D.busca("muelle", 1).join() === "2" && D.busca("emergencias", 1).join() === "21" && D.busca("averia y", 1).length === 7 && D.busca("Kühlschrank", 3).length === 0 && D.busca("  ", 1).length === 0, "busca sin acentos ni mayúsculas, en español y en el idioma elegido");
-ok(D.busca("zaladunek", col("pl-PL")).join() === "0", "«zaladunek» sin ł encuentra «załadunek»");
+ok(D.busca("zaladunek", col("pl-PL")).join() === "0,27", "«zaladunek» sin ł encuentra «załadunek»");
 ok(!D.F.some(f => /[şţŞŢ]/.test(f[6])), "rumano con ș y ț de coma");
 
 (async () => {

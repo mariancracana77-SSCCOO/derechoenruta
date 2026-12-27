@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 511,
+   "fecha": "2026-12-27",
+   "titulo": "Nueve frases nuevas para enseñar",
+   "cambios": [
+    {
+     "que": "En «Frases y traducciones» hay nueve frases más: entrar, si ya está cargado, si ha terminado de descargar, pedir ayuda, la báscula, el peso, atar la carga, una copia y la ducha",
+     "ver": "ensenar"
+    }
+   ]
+  },
+  {
    "v": 510,
    "fecha": "2026-12-27",
    "titulo": "Los 10 aparcamientos más cercanos, también en el mapa",
