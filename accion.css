@@ -3703,6 +3703,10 @@ body.ar #rs-enruta .rs-tabs .rs-num { position: absolute; top: 6px; right: 6px; 
 body.ar #v-cerca > .intro-vista { margin: 0 0 16px; padding: 14px 16px; border: 2px solid #1d5fb4; border-left-width: 8px; border-radius: 14px; background: var(--tarjeta); color: #0f4c94; font-size: 1.25rem; font-weight: 800; line-height: 1.35; box-shadow: 0 3px 8px rgba(10, 20, 40, .16); }
 :root[data-theme="dark"] body.ar #v-cerca > .intro-vista { border-color: #6ea8ee; color: #bcd9ff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-cerca > .intro-vista { border-color: #6ea8ee; color: #bcd9ff; } }
+/* v510 (Lorena): los 10 de «Aparcar», también en el mapa */
+#cer-ver-mapa { width: 100%; min-height: 56px; justify-content: center; margin: 12px 0 0; white-space: normal; } #cer-ver-mapa[hidden] { display: none; }
+/* con letra grande, la ficha del mapa no parte palabras: los km bajan de línea */ body.ar .apc-popup .apc-cab { flex-wrap: wrap; } body.ar .apc-popup .apc-plazas b { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+#cer-mapa-caja { margin: 12px 0 0; } #cer-mapa-caja .apc-nota { margin: 8px 0 0; }
 /* v499 (Lorena): «Controles y fronteras» en lugar de «Cámaras», y el enlace de abajo de «Aparcar» con el color de su tarjeta de Inicio */
 #rs-controles h3:not(:first-child) { margin-top: 22px; }
 #rs-controles .rs-ctls { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }

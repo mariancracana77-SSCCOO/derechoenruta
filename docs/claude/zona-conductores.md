@@ -107,6 +107,7 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - `aparcar.js` pone la ruta en pantalla en `window.RUTA_APC` {t, r, salida} y avisa con el evento `apc-ruta` (y `apc-salida` si cambia «Salgo a las»). `rutasegura.js` (bloque `#rs-enruta`) y `mapa-offline.js` (`#rs-mapaoff`) leen de ahí. En cada `pintaRuta` el bloque se aparta a `#rs-guardado` y vuelve a `#apc-rs-hueco`: no se repinta.
 - `#rutasegura` ya no es una vista: `app.js` lo cambia por `#aparcar` y abre la última ruta (los avisos push del servidor siguen usando ese enlace).
 - Vista `#cerca` (menú de abajo, `data-ar="cerca"`): `buscaCerca`/`pintaCerca` en `aparcar.js`. En las visitas cuenta como `aparcar`.
+- v510: `#cer-ver-mapa` abre `#cer-mapa` (`verMapaCerca`/`mapaCerca`, sobre `pintaMapa` con `{ruta: false, limpio: true, cerca: true, yo}`) con los mismos `LOS10` de la lista; se repinta al volver a buscar.
 
 ## v497: autopistas de peaje de Francia, botones grandes y permiso de ubicación (Lorena, 26/12/2026)
 - Función `cortes-peaje` (copia en `herramientas/funciones/cortes-peaje.ts`; tarea `cortes-peaje`, minutos 2, 17, 32 y 47; pide `x-cron-secret`; `{"prueba":true}` no guarda): lee los resúmenes públicos del CNIR (Bison Futé), pasa cada kilómetro a coordenadas con `public.bornes_fr` (139 autopistas, RLS sin políticas) y escribe en `public.cortes` solo `fuente = 'bison-peaje'`. Fuera a propósito: coches parados en el arcén, límites de velocidad y lo previsto o terminado. Deshacer: `cron.unschedule('cortes-peaje')` y borrar esas filas.

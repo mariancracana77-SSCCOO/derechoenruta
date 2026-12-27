@@ -1110,7 +1110,8 @@
     // Primero se coloca el mapa (Leaflet no deja dibujar líneas en un mapa sin vista)
     if (!m.encuadrado) {
       m.encuadrado = true;
-      if (opc.yo) m.mapa.setView(opc.yo, 10);
+      if (opc.cerca) m.mapa.fitBounds([opc.yo, ...items.map(y => [y.x.lat, y.x.lon])], { paddingTopLeft: [28, 64], paddingBottomRight: [28, 28], maxZoom: 14 });
+      else if (opc.yo) m.mapa.setView(opc.yo, 10);
       else if (conRuta) m.mapa.fitBounds(L.latLngBounds(linea(RUTA)), opc.limpio ? { paddingTopLeft: [24, 64], paddingBottomRight: [24, 28] } : { padding: [24, 24] }); // sin que «Pantalla completa» tape el destino
       else if (items.length) m.mapa.fitBounds(items.map(y => [y.x.lat, y.x.lon]), { padding: [24, 24], maxZoom: 12 });
       else m.mapa.setView([46, 4], 5);
@@ -1130,7 +1131,7 @@
     }
     m.capa.clearLayers();
     for (const y of items) {
-      const e = estadoA(y.x, y.llega), cls = (e === "no" ? "no" : e === "nose" ? "nose" : "si") + (y.x.mio ? " mio" : "");
+      const e = estadoA(y.x, opc.cerca ? new Date() : y.llega), cls = (e === "no" ? "no" : e === "nose" ? "nose" : "si") + (y.x.mio ? " mio" : "");
       const icon = L.divIcon({ className: "apc-pin " + cls, html: `<span>${y.x.plazas ? esc(String(y.x.plazas)) : "P"}</span>`, iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -16] });
       L.marker([y.x.lat, y.x.lon], { icon, title: nombre(y.x) + (y.x.plazas ? `, ${y.x.plazas} plazas` : "") })
         .bindPopup(`<ul class="apc-lista apc-popup">${tarjeta(y.x, y.falta ?? y.x.kmRuta, y.llega)}</ul>`, POPUP_OP()).addTo(m.capa);
@@ -1141,7 +1142,7 @@
       L.marker([x.lat, x.lon], { icon, title: TIPO_CORTE[x.tipo] || "Aviso", zIndexOffset: GRAVE.includes(x.tipo) ? 500 : 0 })
         .bindPopup(`<ul class="apc-lista apc-popup">${corteHTML(x, opc.desdeKm != null ? x.kmRuta - opc.desdeKm : x.kmRuta)}</ul>`, POPUP_OP()).addTo(m.capa);
     }
-    if (opc.yo) { if (m.yo) m.yo.setLatLng(opc.yo); else m.yo = L.circleMarker(opc.yo, { radius: 9, color: "#fff", weight: 3, fillColor: "#1E4F9C", fillOpacity: 1 }).addTo(m.mapa); }
+    if (opc.yo) { if (m.yo) m.yo.setLatLng(opc.yo); else m.yo = L.circleMarker(opc.yo, { radius: 9, color: "#fff", weight: 3, fillColor: "#1E4F9C", fillOpacity: 1 }).bindTooltip("Estás aquí").addTo(m.mapa); }
     setTimeout(() => m.mapa.invalidateSize(), 60);
   }
   // Tu posición en el mapa «id» (no sale del móvil)
@@ -1177,7 +1178,7 @@
   }
   // ---------- Cerca de mí (v496, Lorena): los 10 aparcamientos de camiones más cercanos, vista #cerca ----------
   // Pide el permiso de ubicación al abrir la pantalla. Las distancias se calculan en el móvil: al servidor solo se le piden los países (y, para los oficiales, una zona de grados enteros).
-  let YO = null, CERCA_VA = false;
+  let YO = null, CERCA_VA = false, LOS10 = [];
   const dondeYo = (fino) => new Promise((ok, mal) => navigator.geolocation.getCurrentPosition((p) => ok([p.coords.latitude, p.coords.longitude]), mal, { enableHighAccuracy: fino, timeout: fino ? 12000 : 20000, maximumAge: 60000 }));
   function msgCerca(t, err, boton) {
     const m = $("cer-msg"); m.textContent = t; m.classList.toggle("err", !!err);
@@ -1189,9 +1190,20 @@
     const [lista, oficiales] = await Promise.all([cargaPaises(ps), ps.includes("DE") ? cargaOficiales(ofi) : [], cargaAvisos()]);
     const l = juntaOficiales(lista, oficiales).map((x) => ({ x, d: km(la, lo, x.lat, x.lon) })).sort((a, b) => a.d - b.d).slice(0, 10);
     $("cer-lista").innerHTML = l.length ? `<ul class="apc-lista">${l.map(({ x, d }) => tarjeta(x, d, null)).join("")}</ul>` : "";
+    LOS10 = l; $("cer-ver-mapa").hidden = !l.length; if (!l.length) verMapaCerca(false); else if (!$("cer-mapa-caja").hidden) mapaCerca();
     const faltan = ps.filter((p) => !MEM[p]?.length); faltan.forEach((p) => delete MEM[p]); // no ha llegado la lista de ese país: «Probar otra vez» la vuelve a pedir
     if (faltan.length || !l.length) return msgCerca(ps.length ? "No se han podido cargar los aparcamientos. Comprueba que tienes internet." : "No tengo aparcamientos de camiones apuntados en esta zona.", true, "Probar otra vez");
     msgCerca("Del más cercano al más lejano, en línea recta. Tu ubicación exacta no sale del móvil.", false, "Actualizar");
+  }
+  // v510 (Lorena): los mismos 10 en el mapa, con un botón; la lista sigue igual debajo
+  function mapaCerca() {
+    const m = MAPAS["cer-mapa"]; if (!m) $("cer-mapa").textContent = ""; /* quita el «No se ha podido cargar» de antes */ else { m.encuadrado = false; m.mapa.closePopup(); m.mapa.invalidateSize(); }
+    pintaMapa("cer-mapa", LOS10.map(({ x, d }) => ({ x, falta: d })), { ruta: false, limpio: true, cerca: true, yo: YO });
+  }
+  function verMapaCerca(ver) {
+    const b = $("cer-ver-mapa"); if (!ver) $("cer-mapa")._cierraGrande?.();
+    $("cer-mapa-caja").hidden = !ver; b.setAttribute("aria-expanded", String(ver)); b.querySelector("span").textContent = ver ? "Ocultar el mapa" : "Ver los aparcamientos en el mapa";
+    if (ver) mapaCerca();
   }
   async function buscaCerca() {
     if (CERCA_VA) return;
@@ -1721,7 +1733,7 @@
     // Durante el viaje, los avisos de los compañeros se refrescan cada 2 minutos
     $("apc-buscar").onclick = buscaRuta;
     $("apc-abre-mapa").onclick = abreMapaLibre;
-    $("cer-busca").onclick = buscaCerca;
+    $("cer-busca").onclick = buscaCerca; $("cer-ver-mapa").onclick = () => verMapaCerca($("cer-mapa-caja").hidden);
     document.addEventListener("click", (e) => { if (location.hash === "#cerca" && e.target.closest('#ar-nav a[data-ar="cerca"]')) buscaCerca(); }); // tocar «Aparcar» estando ya ahí: busca otra vez
     const abreCerca = () => { if (location.hash === "#cerca") buscaCerca(); };
     addEventListener("hashchange", abreCerca); abreCerca();
