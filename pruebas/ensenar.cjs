@@ -6,7 +6,7 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
 global.window = {}; global.document = { getElementById: () => null };
 new Function(fs.readFileSync(path.join(__dirname, "..", "ensenar.js"), "utf8"))();
 const D = window.EnsenarDatos;
-ok(D.F.length === 35 && D.F.every(f => f.length === 11 && f.every(x => typeof x === "string" && x.trim())), "35 frases con los 11 idiomas");
+ok(D.F.length === 35 && D.F.every(f => f.length === 12 && f.every(x => typeof x === "string" && x.trim())), "35 frases con los 12 idiomas");
 const usados = D.GRUPOS.flatMap(g => g[1]);
 ok(usados.length === 35 && new Set(usados).size === 35, "cada frase está en un solo grupo");
 ok(D.F.every(f => !/ [?!]/.test(f[1])), "en francés, espacio fino antes de ? y !");
@@ -38,7 +38,7 @@ ok(!D.F.some(f => /[şţŞŢ]/.test(f[6])), "rumano con ș y ț de coma");
     // v475: dos desplegables; los temas salen al elegir el idioma del otro
     ok(await p.isHidden("#en-todo") && (await p.$$(".en-sel")).length === 2 && /Español/.test(await p.textContent('[data-en-abre="yo"]')), n + ": empieza pidiendo «Él habla…», con «Yo hablo» en español"); await cap("0-elige");
     const elige = async (q, l) => { await p.click(`[data-en-abre="${q}"]`); await p.click(`#en-ops-${q} [data-en-l="${col(l)}"]`); };
-    await p.click('[data-en-abre="el"]'); await cap("0-lista"); ok(await p.$$eval("#en-ops-el button", l => l.length === 11 && l.every(x => x.getBoundingClientRect().height >= 44)), n + ": 11 idiomas con botones de 44 px o más"); await p.click('[data-en-abre="el"]');
+    await p.click('[data-en-abre="el"]'); await cap("0-lista"); ok(await p.$$eval("#en-ops-el button", l => l.length === 12 && l.every(x => x.getBoundingClientRect().height >= 44)), n + ": 12 idiomas con botones de 44 px o más"); await p.click('[data-en-abre="el"]');
     await elige("el", "fr-FR"); ok(await p.isVisible("#en-todo") && !(await p.$(".en-ops:not([hidden])")), n + ": al elegir se cierra y salen los temas");
     ok(await p.isHidden("#en-caja") && await abiertos() === "" && !(await p.$$("#en-lista .en-f")).length, n + ": empieza con los temas cerrados"); await cap("1-temas");
     await p.click('[data-en-g="0"]'); await p.click('[data-en-g="2"]'); await p.waitForTimeout(500);
@@ -50,7 +50,7 @@ ok(!D.F.some(f => /[şţŞŢ]/.test(f[6])), "rumano con ș y ț de coma");
     await p.click('[data-en-g="0"]'); await p.click('#en-lista [data-en-n="2"]'); await p.waitForTimeout(200);
     ok(/quai/.test(await p.textContent("#en-big")) && /muelle/.test(await p.textContent("#en-big-es")), n + ": la frase sale en grande en francés con el español debajo");
     await elige("el", "ro-RO"); ok(/rampă/.test(await p.textContent("#en-big")), n + ": en rumano, la misma frase"); await cap("4-rumano");
-    for (const [l, r] of [["pl-PL", /ramp/], ["hu-HU", /rámp/], ["sl-SI", /ramp/], ["cs-CZ", /ramp/]]) { await elige("el", l); ok(r.test(await p.textContent("#en-big")), n + ": en " + l + ", la misma frase"); await cap("4-" + l.slice(0, 2)); }
+    for (const [l, r] of [["pl-PL", /ramp/], ["hu-HU", /rámp/], ["sl-SI", /ramp/], ["cs-CZ", /ramp/], ["ca-ES", /moll/]]) { await elige("el", l); ok(r.test(await p.textContent("#en-big")), n + ": en " + l + ", la misma frase"); await cap("4-" + l.slice(0, 2)); }
     await elige("el", "ro-RO");
     await p.click("#en-oir"); await p.click('[data-en-modo="reves"]');
     ok(/muelle/.test(await p.textContent("#en-big")) && /rampă/.test(await p.textContent("#en-big-es")) && /rampă/.test(await p.textContent('#en-lista [data-en-n="2"] b')), n + ": «Al revés»: la lista en su idioma y la frase en español"); await cap("5-alreves");

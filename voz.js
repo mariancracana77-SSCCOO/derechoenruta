@@ -3,7 +3,7 @@
 // Antes se cogía la primera de la lista: en iPhone suele ser una de las robóticas («Eddy», «Flo»…), que suenan con mal acento.
 // Orden: 1) que no sea robótica ni de broma; 2) el acento del país (España, Portugal, Reino Unido…); 3) la de más calidad.
 (function () {
-  const ACENTO = { es: ["es", "us", "mx"], pt: ["pt", "br"], en: ["gb", "ie", "au", "us"], fr: ["fr", "be", "ch", "ca"], de: ["de", "at", "ch"], it: ["it", "ch"], ro: ["ro", "md"] };
+  const ACENTO = { es: ["es", "us", "mx"], pt: ["pt", "br"], en: ["gb", "ie", "au", "us"], fr: ["fr", "be", "ch", "ca"], de: ["de", "at", "ch"], it: ["it", "ch"], ro: ["ro", "md"], ca: ["es", "ad"] };
   const HERMANO = { sr: ["hr", "bs"] }; // sin voz serbia (iPhone), la croata lee bien el serbio en letra latina
   const ROBOT = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|good news|bahh|bells|boing|bubbles|cellos|fred|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b|\([^()]*\([^()]*\)\s*\)|espeak/i;
   const cod = (v) => String(v.lang || "").toLowerCase().replace(/_/g, "-").split("-");

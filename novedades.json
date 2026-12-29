@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 514,
+   "fecha": "2026-12-29",
+   "titulo": "Catalán en las frases",
+   "cambios": [
+    {
+     "que": "En «Frases y traducciones» ya puedes elegir catalán, tanto en «Yo hablo…» como en «Él habla…». Están las 35 frases, y el móvil las lee en catalán si tiene esa voz",
+     "ver": "ensenar"
+    }
+   ]
+  },
+  {
    "v": 513,
    "fecha": "2026-12-29",
    "titulo": "Reservado y vendido en el Mercadillo",
