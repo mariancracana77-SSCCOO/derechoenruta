@@ -1872,7 +1872,7 @@ body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-descansos > .desc-cab
 /* v297b (Lorena: «diseña encabezados para otras partes de la web, sin imagen, del mismo tipo»): forma y color del objeto
    de cada herramienta, sin dibujo dentro. Multas = la boleta amarilla con sus agujeros · Ferry y tren = la tarjeta de
    embarque con las muescas · Gálibos = la boca del túnel con la franja de peligro · Clientes = la libreta con su goma ·
-   Mercadillo = la etiqueta de precio · Finiquito = el sobre de la paga · Convenio = el libro con su lomo · Avisos = el
+   Mercadillo = la imagen de compartir (v522) · Finiquito = el sobre de la paga · Convenio = el libro con su lomo · Avisos = el
    corcho · Calendario = la hoja del taco · ADR = la placa naranja · Cargas que sobresalen = la placa de rayas rojas ·
    Compañeros cerca = el bocadillo de hablar. Solo aspecto. */
 body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista {
@@ -1899,11 +1899,14 @@ body.ar #v-muelles > h1.titulo-vista { color: #fff; border-radius: 8px 16px 16px
   background: linear-gradient(#b23a2a, #b23a2a) calc(100% - 30px) 0 / 9px 100% no-repeat, #22262d;
   box-shadow: 4px 4px 0 -1px #f3ecd9, 4px 4px 0 1px #c9bfa5, 0 2px 6px rgba(0, 0, 0, .2); margin-right: 6px; }
 body.ar #v-muelles > h1.titulo-vista .ar-hic { background: #f3ecd9; color: #22262d; }
-/* Mercadillo: etiqueta de precio (punta a la izquierda, con su agujero) */
-body.ar #v-mercadillo > h1.titulo-vista { color: #3a2410; border-radius: 0 12px 12px 0; padding-left: 50px; background: #e2b97a;
-  clip-path: polygon(30px 0, 100% 0, 100% 100%, 30px 100%, 0 50%);
-  -webkit-mask: radial-gradient(circle at 24px 50%, #0000 7px, #000 7.5px); mask: radial-gradient(circle at 24px 50%, #0000 7px, #000 7.5px); box-shadow: none; }
-body.ar #v-mercadillo > h1.titulo-vista .ar-hic { background: #3a2410; color: #e2b97a; }
+/* v522 (Lorena eligió la C): Mercadillo = la imagen que sale al compartirlo por WhatsApp (og-mercadillo.png), sin el logo: noche azul, raya naranja y
+   un palé a cada lado. Si no cabe (pantalla estrecha o letra grande; menos de 20 letras de ancho), los palés pasan debajo del título. */
+body.ar #v-mercadillo > h1.titulo-vista { display: block; position: relative; color: #fff; text-align: center; text-wrap: balance; font-size: 1.5rem; line-height: 1.12; border: 0; border-bottom: 4px solid #f39b2b; border-radius: 18px;
+  padding: 34px clamp(16px, (100% - 20rem) * 9999, 82px) clamp(18px, (20rem - 100%) * 9999, 88px); margin-bottom: 16px;
+  background: url(dib/inc-palet-cajas.webp) left 4px bottom 3px / 76px auto no-repeat, url(dib/inc-palet-cajas.webp) right 4px bottom 3px / 76px auto no-repeat, radial-gradient(120% 90% at 50% 25%, #1f3f78 0, #152b57 55%, #0c1c3e 100%); }
+body.ar #v-mercadillo > h1.titulo-vista::before { content: ""; display: block !important; opacity: 1; position: absolute; top: 18px; left: 50%; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #f39b2b; }
+body.ar #v-mercadillo > h1.titulo-vista .ar-hic { display: none; }
+@media (min-width: 700px) { body.ar #v-mercadillo > h1.titulo-vista { font-size: 2.25rem; padding: 48px 160px 34px; background-size: 112px auto, 112px auto, auto; background-position: left 24px bottom 4px, right 24px bottom 4px, 0 0; } body.ar #v-mercadillo > h1.titulo-vista::before { top: 28px; } }
 /* Mi finiquito: el sobre de la paga (la solapa en V) */
 body.ar #v-finiquito > h1.titulo-vista { color: #2d2414; border-radius: 6px; padding-top: 42px;
   background: linear-gradient(to top right, transparent calc(50% - 1px), #c4ad7f calc(50% - 1px) calc(50% + 1px), transparent 0) 0 0 / 50% 36px no-repeat,
