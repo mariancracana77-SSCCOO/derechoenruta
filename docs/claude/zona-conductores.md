@@ -175,3 +175,4 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 ## v517: tarjetas de Incentivos > Día (Lorena, 29/12/2026)
 - Por debajo de 600 px: rejilla «texto a todo el ancho» y una franja `ctrl arte imp`; con letra grande y 400 px o menos, en las de − y + el importe baja a su línea (`accion.css`, bloque v517). `--awc` es el ancho del dibujo por familia.
 - Todas las filas de `#gan-dia` llevan marco, marcadas o no. La etiqueta de zona no se repite en las filas del grupo GB-CG-MA (`zh` en `ganancias.js`); en Nacional e Internacional sí sale (la pidió el padre).
+- v518: «Km Catalunya» (`kmCat`) no lleva dibujo (`ANIM_FAM` vacío) ni el azul de lo marcado: franja de la senyera y `--cat-fondo`, igual con km o sin ellos.

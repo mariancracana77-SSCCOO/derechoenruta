@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 518,
+   "fecha": "2026-12-29",
+   "titulo": "Km Catalunya, distinto de los km que se cobran",
+   "cambios": [
+    {
+     "que": "En «Incentivos», pestaña «Km», la tarjeta de «Km Catalunya» lleva una franja con la senyera y un fondo suave, sin foto. Así no se confunde con los kilómetros que se cobran",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": 517,
    "fecha": "2026-12-29",
    "titulo": "Incentivos, más fácil de leer en el móvil",

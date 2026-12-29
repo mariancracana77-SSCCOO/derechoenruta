@@ -306,7 +306,8 @@
     + `<rect x="38" y="96" width="17" height="7" rx="2" fill="#e68158"/><rect x="125" y="96" width="17" height="7" rx="2" fill="#e68158"/><path d="M112 87h30v18h-30z" fill="#f3a043" stroke="#152232" stroke-width="2.7"/><path class="gan-esc-reflejo" d="M115 90h23m-23 2h13" fill="none" stroke="#ffe3a2" stroke-width="1.45" stroke-linecap="round"/></svg></span>`;
   // V19 de Dot: el dibujo va en su propio hueco de la columna derecha (control arriba, dibujo en medio, importe abajo). El hueco está siempre, marcado o no,
   // para que la fila no cambie de alto al marcarla; solo se ve el dibujo al marcar. Familias de Dot: a (casilla, alto), b (con − y +), c (escena baja), d (horas y minutos).
-  const ANIM_FAM = (t) => { const k = ANIM_TIPO(t); return !k ? "" : ["dieta-completa", "placa"].includes(k) ? "a" : ["noche", "finde", "festivo", "km"].includes(k) ? "c" : ["adr", "noct"].includes(k) ? "d" : "b"; };
+  // v518 (Lorena): «Km Catalunya» no se cobra: sin dibujo ni azul, para que no se confunda con los km pagados (franja de la senyera en accion.css).
+  const ANIM_FAM = (t) => { const k = ANIM_TIPO(t); return !k || kmCat(t) ? "" : ["dieta-completa", "placa"].includes(k) ? "a" : ["noche", "finde", "festivo", "km"].includes(k) ? "c" : ["adr", "noct"].includes(k) ? "d" : "b"; };
   const ANIM_HUECO = (t, escena) => { const f = ANIM_FAM(t); return f ? `<span class="gan-arte" aria-hidden="true">${escena}</span>` : ""; };
   const ANIM_CLASE = (t, escena) => { const f = ANIM_FAM(t); return f ? ` gan-con-arte gan-fam-${f} gan-r-${["dorm", "desayuno", "comer", "cenar", "dieta-completa"].includes(ANIM_TIPO(t)) ? ANIM_ZONA(t) : "x"}${escena ? " gan-con-esc" : ""}` : ""; };
   const ANIM_HTML = (t, nueva) => { const k = ANIM_TIPO(t); if (!k) return ""; const id = "gan-esc-" + (++ANIM_N), z = ANIM_ZONA(t), [cielo, tinta, mesa] = ANIM_COLOR[z];

@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 518
+- **Km Catalunya distinto** (lo pidió Lorena, 29/12/2026: «con la senyera pero discreto, no igual con los km que se cobran»): en Incentivos > Km, su tarjeta lleva la franja de la senyera y un fondo suave, sin foto ni azul.
+
 ## Versión 517
 - **Tarjetas de «Incentivos»** (lo pidió Lorena: «esto se ve mal, arréglalo», 29/12/2026): en el móvil, el texto a todo el ancho y debajo una franja con los botones, el dibujo y el importe; todas con el mismo marco; las tres banderas de GB-CG-MA solo en el título del grupo; la barra de abajo ya no deja ver el texto en oscuro, y el total verde no se parte letra a letra con letra grande. Prueba `pruebas/incentivos-tarjetas.cjs`.
 

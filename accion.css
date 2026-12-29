@@ -3325,6 +3325,11 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 @media (max-width: 599px) { #gan-dia .gan-fila:not(.gan-con-arte) { grid-template-areas: "txt txt" "ctrl imp"; row-gap: 8px; } #gan-dia .gan-fila.con-zona:not(.gan-con-arte) { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; } #gan-dia .gan-fila:not(.gan-con-arte) > .gan-ctrl { justify-self: start; } }
 :root[data-theme="dark"] #gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa):not(.con) { background: #18222f; box-shadow: inset 0 0 0 2px #46586c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa):not(.con) { background: #18222f; box-shadow: inset 0 0 0 2px #46586c; } }
+/* v518 (Lorena: «con la senyera pero discreto, no igual con los km que se cobran»): Km Catalunya, igual con km apuntados o sin ellos */
+body.ar #v-ganancias #gan-km .gan-fila.gan-km-cat, body.ar #v-ganancias #gan-km .gan-fila.gan-km-cat.con { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "txt txt" "ctrl imp"; row-gap: 8px; margin-top: 8px; padding: 10px 10px 10px 18px; border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--linea);
+  background: repeating-linear-gradient(#FCDD09 0 11.11%, #DA121A 11.11% 22.22%) left / 6px 100% no-repeat, var(--cat-fondo); }
+#gan-km .gan-km-cat > .gan-ctrl { justify-self: start; } #gan-km .gan-km-cat > .gan-imp:empty { display: none; }
+#gan-km .gan-fila.gan-km-cat > label b { color: var(--tinta); }
 /* el total verde: si el texto y el importe no caben en la misma línea, el importe baja (antes el texto se partía letra a letra) */
 #v-ganancias .gan-total { flex-wrap: wrap; } #v-ganancias .gan-total span { flex: 1 1 auto; min-width: min-content; width: min-content; overflow-wrap: normal; word-break: normal; } #v-ganancias .gan-total b { margin-left: auto; }
 /* todas las tarjetas con el mismo marco, marcadas o no: lo marcado solo cambia de color */
