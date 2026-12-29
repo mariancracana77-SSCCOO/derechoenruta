@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 521,
+   "fecha": "2026-12-29",
+   "titulo": "Incentivos: la pantalla ya no se mueve",
+   "cambios": [
+    {
+     "que": "En «Incentivos», al tocar más o menos, marcar una dieta o escribir un número, la tarjeta se queda en el mismo sitio de la pantalla",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": 520,
    "fecha": "2026-12-29",
    "titulo": "El botón «Inicio» se ve mejor",

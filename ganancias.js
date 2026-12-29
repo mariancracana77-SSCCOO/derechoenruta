@@ -380,6 +380,19 @@
     pulsa("#gan-tira b", antes);
     caja.querySelectorAll("[data-tira]").forEach(b => b.onclick = () => { DATOS.tab = b.dataset.tira; DATOS.dia = h; DATOS.semana = ""; DATOS.mes = ""; guarda(); pinta(); });
   }
+  // v521 (Lorena: «que la pantalla no se mueva cada vez que añado dietas»): al apuntar algo se repinta la vista entera y lo de arriba (totales,
+  // nómina, avisos) crece o encoge. Se mide dónde está la tarjeta tocada, se repinta y se deja en el mismo sitio. Vale también donde el
+  // navegador no lo compensa solo (iPhone). «foco»: qué botón de la tarjeta lo recupera, sin mover la pantalla.
+  let QUIETA = null; // la última tarjeta colocada: la ruta del Registro (pestaña «Km») aparece encima un instante después
+  function pintaQuieta(el, foco) {
+    const caja = el.closest("#gan-dia, #gan-km"), li = el.closest(".gan-fila");
+    if (!caja || !li) { pinta(); return; }
+    const k = [...caja.querySelectorAll(".gan-fila")].indexOf(li), y = li.getBoundingClientRect().top, otra = () => caja.querySelectorAll(".gan-fila")[k];
+    const coloca = () => { const n = otra(), d = n ? n.getBoundingClientRect().top - y : 0; if (Math.abs(d) >= 1) scrollTo(scrollX, scrollY + d); };
+    pinta(); coloca();
+    if (foco) otra()?.querySelector(foco)?.focus({ preventScroll: true });
+    coloca(); QUIETA = { coloca, t: Date.now(), y: scrollY };
+  }
   function pinta() {
     const v = $("v-ganancias"); if (!v) return;
     const TAB = DATOS.tab || "dia";
@@ -516,11 +529,11 @@
     v.querySelector("[data-gan-cal-libre]")?.addEventListener("click", () => { DATOS.libres[f] = true; guarda(); pinta(); });
     $("gan-libre").onclick = () => { if (DATOS.libres[f]) delete DATOS.libres[f]; else DATOS.libres[f] = true; guarda(); pinta(); }; // v102: día libre (lo pidió el padre)
     $("gan-fecha").onchange = () => { if (/^\d{4}-\d\d-\d\d$/.test($("gan-fecha").value)) { DATOS.dia = $("gan-fecha").value; guarda(); pinta(); } };
-    v.querySelectorAll("input[type=checkbox][data-c]").forEach(i => i.onchange = () => { pon(i.dataset.c, i.checked ? 1 : 0); pinta(); });
-    v.querySelectorAll("[data-mas],[data-menos]").forEach(b => b.onclick = () => { const id = b.dataset.mas || b.dataset.menos; pon(id, Math.max(0, num(dia[id]) + (b.dataset.mas ? 1 : -1))); pinta(); $(`gan-c${id}`)?.parentElement.querySelector(b.dataset.mas ? "[data-mas]" : "[data-menos]")?.focus(); });
+    v.querySelectorAll("input[type=checkbox][data-c]").forEach(i => i.onchange = () => { pon(i.dataset.c, i.checked ? 1 : 0); pintaQuieta(i, i.matches(":focus-visible") ? "input[type=checkbox][data-c]" : ""); });
+    v.querySelectorAll("[data-mas],[data-menos]").forEach(b => b.onclick = () => { const id = b.dataset.mas || b.dataset.menos; pon(id, Math.max(0, num(dia[id]) + (b.dataset.mas ? 1 : -1))); pintaQuieta(b, b.dataset.mas ? "[data-mas]" : "[data-menos]"); });
     v.querySelectorAll(".gan-hm-i").forEach(i => i.onchange = () => { const q = (p) => v.querySelector(`[data-hm="${i.dataset.hm}"][data-parte="${p}"]`).value; const min = Math.min(Math.floor(num(q("h"))) * 60 + num(q("m")), 100000); // v105: las horas (nocturnidad…) también con minutos; se guardan en horas
-      pon(i.dataset.hm, i.dataset.en === "hora" ? min / 60 : min, i.dataset.en === "hora" ? 1e6 : 100); pinta(); });
-    v.querySelectorAll(".gan-num").forEach(i => i.onchange = () => { pon(i.dataset.c, Math.min(num(i.value), 100000)); pinta(); });
+      pon(i.dataset.hm, i.dataset.en === "hora" ? min / 60 : min, i.dataset.en === "hora" ? 1e6 : 100); pintaQuieta(i); });
+    v.querySelectorAll(".gan-num").forEach(i => i.onchange = () => { pon(i.dataset.c, Math.min(num(i.value), 100000)); pintaQuieta(i); });
     // v232: «Copiar» y «Vaciar» del Día no tocan los km (van aparte, en «Km»)
     const idsKm = new Set(TARIFAS.filter(esKm).map(t => String(t.id))), soloKm = (o, si) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => idsKm.has(k) === si));
     const ponDia = (d) => { if (Object.keys(d).length) DATOS.dias[f] = d; else delete DATOS.dias[f]; guarda(); pinta(); };
@@ -870,6 +883,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
       const t = lista.find(x => !kmCat(x)) || lista[0], vacio = t && !num((DATOS.dias[f] || {})[t.id]);
       caja.innerHTML = `${icono("mapa", "p")}<span>${esc(T("Según la ruta del Registro, este día hiciste unos {km}.", { km: kmTxt(km) }))}</span>${vacio ? `<button type="button" class="btn sec" data-km-reg="${km}">${esc(T("Ponerlos en «{c}»", { c: TD(t.concepto) }))}</button>` : ""}`;
       caja.hidden = false;
+      if (QUIETA && Date.now() - QUIETA.t < 2000 && Math.abs(scrollY - QUIETA.y) < 2) QUIETA.coloca();
       caja.querySelector("[data-km-reg]")?.addEventListener("click", () => {
         const d = { ...(DATOS.dias[f] || {}) }; if (num(d[t.id])) return;
         d[t.id] = km; DATOS.dias[f] = d; guarda(); pinta();
@@ -900,7 +914,7 @@ if (!cat) return `<div class="gan-km-mes gan-km-pag"><b>${esc(kmTxt(tot))}</b><s
     $("gan-kfecha").onchange = () => { if (/^\d{4}-\d\d-\d\d$/.test($("gan-kfecha").value)) { DATOS.dia = $("gan-kfecha").value; guarda(); pinta(); } };
     caja.querySelectorAll("[data-k]").forEach(i => i.onchange = () => { const v = Math.min(num(i.value), 100000), d = { ...(DATOS.dias[f] || {}) };
       if (v > 0) d[i.dataset.k] = Math.round(v * 100) / 100; else delete d[i.dataset.k];
-      if (Object.keys(d).length) DATOS.dias[f] = d; else delete DATOS.dias[f]; guarda(); pinta(); });
+      if (Object.keys(d).length) DATOS.dias[f] = d; else delete DATOS.dias[f]; guarda(); pintaQuieta(i); });
   }
   function pintaMes(c) {
     const m = DATOS.mes || (DATOS.dia || hoy()).slice(0, 7), [a, mm] = m.split("-").map(Number), k = cuentasMes(c, m), r = k.r;
