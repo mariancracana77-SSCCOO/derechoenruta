@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 517,
+   "fecha": "2026-12-29",
+   "titulo": "Incentivos, más fácil de leer en el móvil",
+   "cambios": [
+    {
+     "que": "En «Incentivos», cada tarjeta tiene el texto a todo el ancho. Los botones − y +, el dibujo y el importe van debajo, sin taparse. Todas las tarjetas llevan el mismo marco",
+     "ver": "ganancias"
+    },
+    {
+     "que": "En «Dieta GB-CG-MA», las tres banderas salen solo en el título. Y en oscuro ya no se ve el texto por debajo de la barra de abajo",
+     "ver": "ganancias"
+    }
+   ]
+  },
+  {
    "v": 516,
    "fecha": "2026-12-29",
    "titulo": "La voz grabada, también a la primera en iPhone",

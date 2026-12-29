@@ -2551,7 +2551,7 @@ body.ar #v-utilidades > h1.titulo-vista .ar-hic { background: #fff; color: #a823
 :root[data-theme="dark"] body.ar .ar-btn[aria-pressed="true"] { background: #0f2c4c; color: #fff; border-color: var(--luz-azul); box-shadow: 0 0 12px rgba(76, 195, 255, .35); }
 :root[data-theme="dark"] body.ar .ar-logo { background: #0f2c4c; color: var(--luz-azul); box-shadow: inset 0 0 0 1px var(--luz-azul); }
 @media (max-width: 999px) {
-  :root[data-theme="dark"] body.ar .ar-nav { background: rgba(11, 14, 18, .94); border-top: 1px solid var(--k-line); }
+  :root[data-theme="dark"] body.ar .ar-nav { background: #0b0e12; border-top: 1px solid var(--k-line); }
   :root[data-theme="dark"] body.ar .ar-nav > a.on { color: var(--luz-azul); }
   :root[data-theme="dark"] body.ar .ar-nav > a.on .icono { background: rgba(76, 195, 255, .14); box-shadow: inset 0 0 0 1px rgba(76, 195, 255, .45); }
   :root[data-theme="dark"] body.ar .ar-nav-inc .icono, :root[data-theme="dark"] body.ar .ar-nav > a.ar-nav-inc.on .icono { border-color: var(--bg); box-shadow: 0 0 0 1.5px var(--luz-azul), 0 0 20px rgba(76, 195, 255, .5); }
@@ -2595,7 +2595,7 @@ body.ar #v-utilidades > h1.titulo-vista .ar-hic { background: #fff; color: #a823
 :root:not([data-theme="light"]) body.ar .ar-btn[aria-pressed="true"] { background: #0f2c4c; color: #fff; border-color: var(--luz-azul); box-shadow: 0 0 12px rgba(76, 195, 255, .35); }
 :root:not([data-theme="light"]) body.ar .ar-logo { background: #0f2c4c; color: var(--luz-azul); box-shadow: inset 0 0 0 1px var(--luz-azul); }
 @media (max-width: 999px) {
-  :root:not([data-theme="light"]) body.ar .ar-nav { background: rgba(11, 14, 18, .94); border-top: 1px solid var(--k-line); }
+  :root:not([data-theme="light"]) body.ar .ar-nav { background: #0b0e12; border-top: 1px solid var(--k-line); }
   :root:not([data-theme="light"]) body.ar .ar-nav > a.on { color: var(--luz-azul); }
   :root:not([data-theme="light"]) body.ar .ar-nav > a.on .icono { background: rgba(76, 195, 255, .14); box-shadow: inset 0 0 0 1px rgba(76, 195, 255, .45); }
   :root:not([data-theme="light"]) body.ar .ar-nav-inc .icono, :root:not([data-theme="light"]) body.ar .ar-nav > a.ar-nav-inc.on .icono { border-color: var(--bg); box-shadow: 0 0 0 1.5px var(--luz-azul), 0 0 20px rgba(76, 195, 255, .5); }
@@ -3302,35 +3302,38 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.
 /* V19 (2.ª revisión de Dot, buzón 64): en móvil estrecho (o con letra grande) el texto va arriba a todo el ancho y los controles en una franja abajo,
    igual marcado o no. Casilla: casilla, dibujo e importe en la misma franja. Con − y +: el contador y el dibujo juntos y el importe en su línea.
    Horas y minutos: sin dibujo. Así «cada una · cobro semanal» no se parte en trozos y el dibujo no estrecha el texto. */
-.gan-fam-a { --awc: clamp(64px, 36cqi, 104px); } .gan-fam-b { --awc: clamp(60px, 34cqi, 96px); } .gan-fam-c { --awc: clamp(64px, 36cqi, 110px); }
-@media (max-width: 359px) {
-   #v-ganancias .gan-fila.gan-con-arte { grid-template-columns: minmax(0, 1fr) auto; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-a,  #v-ganancias .gan-fila.gan-con-arte.gan-fam-c { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "txt txt txt" "ctrl arte imp"; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-a.con-zona,  #v-ganancias .gan-fila.gan-con-arte.gan-fam-c.con-zona { grid-template-areas: "zona zona zona" "txt txt txt" "ctrl arte imp"; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-b { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "txt txt" "ctrl arte" "imp imp"; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-b.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl arte" "imp imp"; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-d { grid-template-areas: "txt txt" "ctrl imp"; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-d.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; }
-   #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
-   #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; }
-   #v-ganancias .gan-fila.gan-con-arte > .gan-arte { width: min(var(--awc), 100%); height: auto; justify-self: center; }
-  #v-ganancias .gan-fila.gan-con-arte.gan-fam-a > .gan-arte { aspect-ratio: 10 / 9; } #v-ganancias .gan-fila.gan-con-arte.gan-fam-b > .gan-arte { aspect-ratio: 10 / 7; } #v-ganancias .gan-fila.gan-con-arte.gan-fam-c > .gan-arte { aspect-ratio: 25 / 13; }
-   #v-ganancias .gan-fila.gan-con-arte.gan-fam-d > .gan-arte { display: none; }
+.gan-fam-a { --awc: clamp(64px, 36cqi, 104px); } .gan-fam-b { --awc: clamp(60px, 34cqi, 96px); } .gan-fam-c { --awc: clamp(64px, 36cqi, 110px); } .gan-fam-d { --awc: clamp(64px, 34cqi, 96px); }
+/* v517 (Lorena: «esto se ve mal»): en cualquier móvil, el texto arriba a todo el ancho y abajo una sola franja: control, dibujo e importe, cada uno en su sitio. */
+@media (max-width: 599px) {
+  #v-ganancias .gan-fila.gan-con-arte { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "txt txt txt" "ctrl arte imp"; column-gap: 10px; row-gap: 8px; }
+  #v-ganancias .gan-fila.gan-con-arte.con-zona { grid-template-areas: "zona zona zona" "txt txt txt" "ctrl arte imp"; }
+  #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
+  #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; }
+  #v-ganancias .gan-fila.gan-con-arte > .gan-arte { width: min(var(--awc), 100%); height: 48px; justify-self: center; }
+  #v-ganancias .gan-fila .gan-paso { gap: 2px; } #v-ganancias .gan-fila .gan-paso b { min-width: 1.4em; }
 }
 @media (max-width: 400px) {
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte { grid-template-columns: minmax(0, 1fr) auto; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-a, html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-c { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "txt txt txt" "ctrl arte imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-a.con-zona, html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-c.con-zona { grid-template-areas: "zona zona zona" "txt txt txt" "ctrl arte imp"; }
+  /* con letra grande no caben los tres: el importe baja a su línea en las de − y + y en las de horas y minutos */
   html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "txt txt" "ctrl arte" "imp imp"; }
   html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl arte" "imp imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d { grid-template-areas: "txt txt" "ctrl imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte > .gan-arte { width: min(var(--awc), 100%); height: auto; justify-self: center; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-a > .gan-arte { aspect-ratio: 10 / 9; } html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b > .gan-arte { aspect-ratio: 10 / 7; } html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-c > .gan-arte { aspect-ratio: 25 / 13; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "ctrl" "imp"; }
   html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d > .gan-arte { display: none; }
 }
+/* las que no llevan dibujo (Horas sindicales), igual que las demás */
+#gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa) { margin-top: 8px; padding: 10px; border-top: 0; border-radius: 10px; }
+#gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa):not(.con) { box-shadow: inset 0 0 0 2px var(--linea); }
+@media (max-width: 599px) { #gan-dia .gan-fila:not(.gan-con-arte) { grid-template-areas: "txt txt" "ctrl imp"; row-gap: 8px; } #gan-dia .gan-fila.con-zona:not(.gan-con-arte) { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; } #gan-dia .gan-fila:not(.gan-con-arte) > .gan-ctrl { justify-self: start; } }
+:root[data-theme="dark"] #gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa):not(.con) { background: #18222f; box-shadow: inset 0 0 0 2px #46586c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa):not(.con) { background: #18222f; box-shadow: inset 0 0 0 2px #46586c; } }
+/* el total verde: si el texto y el importe no caben en la misma línea, el importe baja (antes el texto se partía letra a letra) */
+#v-ganancias .gan-total { flex-wrap: wrap; } #v-ganancias .gan-total span { flex: 1 1 auto; min-width: min-content; width: min-content; overflow-wrap: normal; word-break: normal; } #v-ganancias .gan-total b { margin-left: auto; }
+/* todas las tarjetas con el mismo marco, marcadas o no: lo marcado solo cambia de color */
+#v-ganancias .gan-fila.gan-con-arte:not(.gan-placa) { margin-top: 8px; border-top: 0; }
+#v-ganancias .gan-fila.gan-con-arte:not(.con):not(.gan-placa) { box-shadow: inset 0 0 0 2px var(--linea); }
+:root[data-theme="dark"] #v-ganancias .gan-fila.gan-con-arte:not(.con):not(.gan-placa):not(.gan-km-cat):not(.gan-festiva) { background: #18222f; }
+:root[data-theme="dark"] #v-ganancias .gan-fila.gan-con-arte:not(.con):not(.gan-placa):not(.gan-km-cat) { box-shadow: inset 0 0 0 2px #46586c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-ganancias .gan-fila.gan-con-arte:not(.con):not(.gan-placa):not(.gan-km-cat):not(.gan-festiva) { background: #18222f; }
+  :root:not([data-theme="light"]) #v-ganancias .gan-fila.gan-con-arte:not(.con):not(.gan-placa):not(.gan-km-cat) { box-shadow: inset 0 0 0 2px #46586c; } }
 /* la escena llena su hueco; cada dibujo entero y centrado */
 .gan-esc { position: absolute; inset: 0; display: block; animation: gan-esc-entra .34s cubic-bezier(.22,.6,.35,1) both; }
 .gan-esc-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

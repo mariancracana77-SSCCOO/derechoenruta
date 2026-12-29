@@ -171,3 +171,7 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - Vacaciones de hoy sin jornada ni trabajo en marcha: `vacHoyA` (`accion.js`: `pintaRegistro`, `pintaMiDia`, `pintaBarraMiDia`), `vacR` (`registro.js`: `reloj`; esconde `#rg-resumen` y `#rg-avisa`) y `vacHoy` (`descansos.js`: resumen, Diario, Semanal y la fila en curso). Las tres miran `window.Vacaciones.en()`. Las compensaciones no se paran por vacaciones: solo se quitan del resumen de arriba, su pestaña sigue igual. Cabina: clase `cb-vac`.
 - Mapa del tramo (`pintaMapaAviso` en `rutasegura.js`): botón `.apc-grande-btn`, clase `completa` y `html.mapa-completo`, como en Aparcar. Si llegan avisos con el mapa en grande, se pintan al cerrarlo (`REPINTA`).
 - Fronteras: `.rs-fr-b.b-xx` (bandera de fondo) y `.rs-fr-t` (placa del texto). Las de `styles.css` valen; en `accion.css` solo hay las propias de estas tarjetas (`.rs-fr-b.b-hr`, `.b-rs`, `.b-ua`), con el dibujo a la derecha para que el texto no lo tape. Un país nuevo en `FRONTERAS` necesita la suya.
+
+## v517: tarjetas de Incentivos > Día (Lorena, 29/12/2026)
+- Por debajo de 600 px: rejilla «texto a todo el ancho» y una franja `ctrl arte imp`; con letra grande y 400 px o menos, en las de − y + el importe baja a su línea (`accion.css`, bloque v517). `--awc` es el ancho del dibujo por familia.
+- Todas las filas de `#gan-dia` llevan marco, marcadas o no. La etiqueta de zona no se repite en las filas del grupo GB-CG-MA (`zh` en `ganancias.js`); en Nacional e Internacional sí sale (la pidió el padre).
