@@ -10,6 +10,7 @@ const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8").replace(/t
 const BASE = process.env.BASE || "http://localhost:8765/"; let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
 const CASOS = []; for (const w of [320, 360, 412]) for (const esq of ["light", "dark"]) for (const [letra, idi] of [["", "es"], ["muy-grande", "de"], ["muy-grande", "ro"]]) CASOS.push([w, esq, letra, idi]);
 CASOS.push([1280, "dark", "", "es"]);
+if (process.argv[2]) CASOS.splice(0, CASOS.length, ...CASOS.filter(c => String(c[0]) === process.argv[2])); // solo un ancho
 (async () => { const b = await chromium.launch();
   const uno = async ([w, esq, letra, idi]) => { const n = [w, esq, letra || "normal", idi].join("-");
     const c = await b.newContext({ serviceWorkers: "block", viewport: { width: w, height: 780 }, colorScheme: esq });
@@ -20,9 +21,11 @@ CASOS.push([1280, "dark", "", "es"]);
     await p.goto(BASE + "index.html#ganancias"); await p.waitForSelector("#gan-dia .gan-fila.con", { timeout: 20000 }); await p.waitForTimeout(1800);
     const r = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), pisa = (a, b) => a.width && b.width && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1, malas = [], estrechas = [], sinMarco = [];
       const filas = [...document.querySelectorAll("#gan-dia .gan-fila")];
-      for (const f of filas) { const t = f.querySelector("b").textContent.trim(), z = [":scope > label", ":scope > .gan-ctrl", ":scope > .gan-arte", ":scope > .gan-imp"].map(s => f.querySelector(s)).filter(Boolean);
+      for (const f of filas) { const t = f.querySelector("b").textContent.trim(), z = [":scope > label", ":scope > .gan-ctrl", ":scope > .gan-imp"].map(s => f.querySelector(s)).filter(Boolean);
         const cs = z.map(e => R(e)); for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) if (pisa(cs[i], cs[j])) malas.push(t);
         if (cs.some(x => x.right > R(f).right + 1)) malas.push("se sale: " + t);
+        // v526: el dibujo va integrado: de fondo, de arriba abajo, pegado a la derecha, fundido y por detrás de todo
+        const ar = f.querySelector(":scope > .gan-arte"); if (ar) { const a = getComputedStyle(ar), q = R(ar), F = R(f); if (a.position !== "absolute" || a.zIndex !== "0" || F.bottom - q.bottom > 5 || q.top - F.top > 5 || F.right - q.right > 5 || q.left < F.left || !/gradient/.test(a.maskImage || a.webkitMaskImage) || getComputedStyle(f).overflow !== "hidden") malas.push("dibujo suelto: " + t); }
         const imp = f.querySelector(":scope > .gan-imp"); if (imp.scrollWidth > imp.clientWidth + 1 && imp.clientWidth) malas.push("importe cortado: " + t);
         if (innerWidth < 600 && R(z[0]).width < R(f).width * .85) estrechas.push(t);
         const s = getComputedStyle(f); if (s.boxShadow === "none" && s.borderTopWidth === "0px") sinMarco.push(t); }

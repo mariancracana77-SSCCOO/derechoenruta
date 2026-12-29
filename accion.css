@@ -3248,24 +3248,26 @@ html, body { overscroll-behavior-y: none; }
 .gan-ic-conc.gan-ic-dot svg { width: 26px; height: 26px; display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gan-ic-conc.gan-ic-dot { background: transparent !important; box-shadow: none !important; } }
 
-/* v448: filas animadas de Mis incentivos (maquetas V17, V18 y V19 de Dot). V19: una columna izquierda con etiqueta, icono, nombre y notas, y UNA columna
-   derecha con el control arriba, el dibujo en su hueco en medio y el importe abajo. El hueco está siempre (marcado o no), así la fila no cambia de alto al
-   marcar: solo aparece el dibujo. El dibujo entero (object-fit: contain), sin tapar título, control ni importe. Textos, banderas, cálculos e importes igual. */
-#v-ganancias .gan-fila.gan-con-arte { container-type: inline-size; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "txt ctrl" "txt arte" "txt imp";
-  row-gap: 6px; padding: 10px !important; border-radius: 10px; }
-#v-ganancias .gan-fila.gan-con-arte.con-zona { grid-template-areas: "zona zona" "txt ctrl" "txt arte" "txt imp"; }
-#v-ganancias .gan-fila.gan-con-arte > .gan-ctrl, #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; }
-.gan-arte { grid-area: arte; justify-self: center; align-self: center; position: relative; display: block; width: var(--aw); height: var(--ah); border-radius: 8px; overflow: hidden; pointer-events: none; }
-/* Medidas de Dot como topes (ancho del dibujo según el ancho de la fila; alto en proporción): a casilla alta, b con − y +, c escena baja, d horas y minutos */
-.gan-fam-a { --aw: clamp(76px, 36cqi, 150px); --ah: calc(var(--aw) * .9); }
-.gan-fam-b { --aw: clamp(72px, 31cqi, 130px); --ah: calc(var(--aw) * .7); }
-.gan-fam-c { --aw: clamp(72px, 34cqi, 150px); --ah: calc(var(--aw) * .52); }
-.gan-fam-d { --aw: clamp(70px, 30cqi, 120px); --ah: calc(var(--aw) * .62); }
-@container (max-width: 250px) { .gan-fam-d > .gan-arte { display: none; } }
+/* v526 (Lorena: «que estén integradas en el cuadrado, no una foto pegada»; eligió la A): el dibujo va por detrás, llena la tarjeta por la derecha de arriba
+   abajo y se funde con el azul hacia el texto; el control y el importe quedan encima. Es fondo (absolute): la fila mide lo mismo marcada o no.
+   Animaciones y escenas: las de Dot (v448, V17–V19). El texto arriba a todo el ancho y debajo control e importe (v517), igual en móvil y en ordenador. */
+#v-ganancias .gan-fila.gan-con-arte { position: relative; overflow: hidden; isolation: isolate; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "txt txt" "ctrl imp"; column-gap: 10px; row-gap: 8px; padding: 10px !important; border-radius: 10px; }
+#v-ganancias .gan-fila.gan-con-arte.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl imp"; }
+#v-ganancias .gan-fila.gan-con-arte > :not(.gan-arte) { position: relative; z-index: 1; }
+#v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
+#v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; white-space: nowrap; }
+#v-ganancias .gan-fila.gan-con-arte.gan-fam-d > .gan-imp { align-self: end; }
+#v-ganancias .gan-fila.gan-con-arte > .gan-arte { position: absolute; z-index: 0; inset: 2px 2px 2px auto; width: min(60%, 340px); margin: 0; border-radius: 0 8px 8px 0; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 75%); mask: linear-gradient(90deg, transparent 0, #000 75%); }
+/* sombra azul bajo el texto y el importe, para que se lean siempre */
+#v-ganancias .gan-fila.gan-con-esc > .gan-arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #10203aeb 0, #10203a99 26%, transparent 50%), linear-gradient(90deg, #10203ad9 20%, #10203a80 52%, transparent 80%); }
+#v-ganancias .gan-fila.gan-con-esc > label, #v-ganancias .gan-fila.gan-con-esc > .gan-imp, #v-ganancias .gan-fila.gan-con-esc .gan-ctrl small { text-shadow: 0 1px 3px #0b1a2e, 0 0 8px #0b1a2e; }
+#v-ganancias .gan-fila.gan-con-esc > .gan-imp { font-size: 1.12em; }
 /* el sitio del importe también se guarda sin marcar: así la fila no crece al marcarla */
 #v-ganancias .gan-fila.gan-con-arte > .gan-imp { line-height: 22px; min-height: 22px; }
 #v-ganancias .gan-fila.gan-con-arte > .gan-imp:empty { display: block; visibility: hidden; }
 #v-ganancias .gan-fila.gan-placa.gan-con-arte.con { border-width: 2px; }
+#v-ganancias .gan-fila.gan-placa.gan-con-arte { padding-bottom: 18px !important; } /* las rayas de la plaza, por debajo de la casilla */
 /* marcada: fondo continuo oscuro, más oscuro bajo el texto y con el color de la zona hacia la derecha; letras claras */
 body.ar #v-ganancias .gan-fila.con.gan-con-esc, body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-nac, body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-int,
 body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-gb, body.ar #v-ganancias .gan-fila.gan-festiva.con.gan-con-esc, #v-ganancias .gan-fila.con.gan-con-esc {
@@ -3275,25 +3277,14 @@ body.ar #v-ganancias .gan-fila.con.gan-con-esc.fila-z-gb, body.ar #v-ganancias .
 #v-ganancias .gan-fila.gan-con-esc > label small, #v-ganancias .gan-fila.gan-con-esc .gan-ctrl small { color: #e2dacf; }
 #v-ganancias .gan-fila.gan-con-esc .gan-paso > b { color: #fff; }
 body.ar #v-ganancias .gan-fila.con.gan-con-esc .gan-imp, #v-ganancias .gan-fila.con.gan-con-esc .gan-imp { color: #b6f0c6; }
-/* V19 (2.ª revisión de Dot, buzón 64): en móvil estrecho (o con letra grande) el texto va arriba a todo el ancho y los controles en una franja abajo,
-   igual marcado o no. Casilla: casilla, dibujo e importe en la misma franja. Con − y +: el contador y el dibujo juntos y el importe en su línea.
-   Horas y minutos: sin dibujo. Así «cada una · cobro semanal» no se parte en trozos y el dibujo no estrecha el texto. */
-.gan-fam-a { --awc: clamp(64px, 36cqi, 104px); } .gan-fam-b { --awc: clamp(60px, 34cqi, 96px); } .gan-fam-c { --awc: clamp(64px, 36cqi, 110px); } .gan-fam-d { --awc: clamp(64px, 34cqi, 96px); }
-/* v517 (Lorena: «esto se ve mal»): en cualquier móvil, el texto arriba a todo el ancho y abajo una sola franja: control, dibujo e importe, cada uno en su sitio. */
-@media (max-width: 599px) {
-  #v-ganancias .gan-fila.gan-con-arte { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "txt txt txt" "ctrl arte imp"; column-gap: 10px; row-gap: 8px; }
-  #v-ganancias .gan-fila.gan-con-arte.con-zona { grid-template-areas: "zona zona zona" "txt txt txt" "ctrl arte imp"; }
-  #v-ganancias .gan-fila.gan-con-arte > .gan-ctrl { justify-self: start; align-self: center; }
-  #v-ganancias .gan-fila.gan-con-arte > .gan-imp { justify-self: end; align-self: center; }
-  #v-ganancias .gan-fila.gan-con-arte > .gan-arte { width: min(var(--awc), 100%); height: 48px; justify-self: center; }
-  #v-ganancias .gan-fila .gan-paso { gap: 2px; } #v-ganancias .gan-fila .gan-paso b { min-width: 1.4em; }
+@media (max-width: 599px) { #v-ganancias .gan-fila .gan-paso { gap: 2px; } #v-ganancias .gan-fila .gan-paso b { min-width: 1.4em; } }
+@media (max-width: 350px) {
+  #v-ganancias .gan-fila.gan-con-arte { column-gap: 6px; } #v-ganancias .gan-fila.gan-con-esc > .gan-imp { font-size: 1em; }
 }
 @media (max-width: 400px) {
-  /* con letra grande no caben los tres: el importe baja a su línea en las de − y + y en las de horas y minutos */
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "txt txt" "ctrl arte" "imp imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-b.con-zona { grid-template-areas: "zona zona" "txt txt" "ctrl arte" "imp imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "ctrl" "imp"; }
-  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte.gan-fam-d > .gan-arte { display: none; }
+  /* con letra grande no caben los dos: el importe baja a su línea */
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte:is(.gan-fam-b, .gan-fam-d) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "ctrl" "imp"; }
+  html:is([data-letra="grande"], [data-letra="muy-grande"]) #v-ganancias .gan-fila.gan-con-arte:is(.gan-fam-b, .gan-fam-d).con-zona { grid-template-areas: "zona" "txt" "ctrl" "imp"; }
 }
 /* las que no llevan dibujo (Horas sindicales), igual que las demás */
 #gan-dia .gan-fila:not(.gan-con-arte):not(.gan-placa) { margin-top: 8px; padding: 10px; border-top: 0; border-radius: 10px; }
@@ -3372,19 +3363,17 @@ body.ar #v-ganancias #gan-km .gan-fila.gan-km-cat, body.ar #v-ganancias #gan-km 
 .gan-ic-conc.gan-ic-v18, .gan-ic-conc.gan-ic-v18 img, :root .gan-fila .gan-ic-conc.gan-ic-v18, :root .gan-fila.con .gan-ic-conc.gan-ic-v18 {
   background: none !important; border: 0 !important; box-shadow: none !important; filter: none !important; opacity: 1 !important; outline: 0; border-radius: 0 !important; }
 .gan-ic-conc.gan-ic-v18 img { width: 26px; height: 26px; display: block; }
-/* V19, 2.ª revisión de Dot: las escenas no son postales. Sin recuadro: el borde izquierdo (y un poco arriba y abajo) se funde con el fondo, y cada una se encuadra en lo importante. */
-.gan-arte { border-radius: 0; }
-.gan-esc:is(.gan-esc-dorm, .gan-esc-noche, .gan-esc-finde, .gan-esc-festivo, .gan-esc-carga, .gan-esc-km, .gan-esc-noct, .gan-esc-adr) {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* cada escena, encuadrada en lo importante */
 .gan-esc-noche .gan-esc-fondo { object-position: 16% 62%; }
 .gan-esc-finde .gan-esc-fondo { object-position: 74% 58%; }
 .gan-esc-festivo .gan-esc-fondo { object-position: 14% 68%; }
 .gan-esc-carga .gan-esc-fondo { object-position: 88% 60%; opacity: .7; }
-.gan-esc-adr .gan-esc-hueco { inset: 4% 4% 0; }
-/* los platos con 5 px de aire arriba y abajo; el tajín de GB-CG-MA viene cortado abajo en el dibujo: se funde para que no se vea el corte recto (sin deformarlo) */
-.gan-esc-plato { inset: 5px 2px; }
+.gan-esc-adr .gan-esc-hueco { inset: 4% 4% 0; } .gan-esc-adr .gan-esc-fondo { opacity: .6; animation: none; }
+/* los platos, grandes y asomando por la derecha; el tajín de GB-CG-MA viene cortado abajo en el dibujo: se funde para que no se vea el corte recto */
+.gan-arte .gan-esc-plato { inset: 0; } .gan-arte .gan-esc-plato img { position: absolute; right: -16%; top: -6%; left: auto; width: auto; max-width: none; height: 104%; object-fit: contain; }
+@media (min-width: 600px) { .gan-arte .gan-esc-plato img { inset: 0; width: 100%; height: 100%; object-fit: cover; } }
+.gan-arte .gan-esc-placa .gan-esc-aparca { object-position: 100% 40%; } .gan-arte .gan-esc-placa .gan-esc-hueco { inset: 0 -12% 0 12%; }
+.gan-arte .gan-esc-noct svg { width: 135%; left: -35%; }
 .gan-esc-plato img[src$="comer-gb.webp"] { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, #000 82%, transparent 99%); }
 /* el palé entero con aire, sobre el muelle suave */
 .gan-esc-muelle { inset: 6px 10%; }

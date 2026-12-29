@@ -304,8 +304,8 @@
     + `<path d="M23 114h136l16 9H8z" fill="#111f32" opacity=".66"/><rect x="41" y="96" width="21" height="24" rx="6" fill="#142237"/><rect x="118" y="96" width="21" height="24" rx="6" fill="#142237"/><path d="M34 12h112l7 10v87H27V22z" fill="#253b56" stroke="#192941" stroke-width="4"/>`
     + `<path d="M41 20h98l5 8v62H36V28z" fill="#6c8c9f" stroke="#b7c8cf" stroke-width="2.5"/><path d="M41 20h98l5 8v62H36V28z" fill="url(#${id})"/><path d="M90 21v69m-30-10h13m33 0h13" stroke="#30495f" stroke-width="3" stroke-linecap="round"/><path d="M33 95h114v12H33z" fill="#405d74"/>`
     + `<rect x="38" y="96" width="17" height="7" rx="2" fill="#e68158"/><rect x="125" y="96" width="17" height="7" rx="2" fill="#e68158"/><path d="M112 87h30v18h-30z" fill="#f3a043" stroke="#152232" stroke-width="2.7"/><path class="gan-esc-reflejo" d="M115 90h23m-23 2h13" fill="none" stroke="#ffe3a2" stroke-width="1.45" stroke-linecap="round"/></svg></span>`;
-  // V19 de Dot: el dibujo va en su propio hueco de la columna derecha (control arriba, dibujo en medio, importe abajo). El hueco está siempre, marcado o no,
-  // para que la fila no cambie de alto al marcarla; solo se ve el dibujo al marcar. Familias de Dot: a (casilla, alto), b (con − y +), c (escena baja), d (horas y minutos).
+  // v526 (Lorena): el dibujo va integrado, de fondo de la tarjeta (accion.css, `.gan-arte`). El hueco está siempre, marcado o no; solo se ve al marcar.
+  // Familias: a (casilla), b (con − y +), c (casilla o km), d (horas y minutos).
   // v518 (Lorena): «Km Catalunya» no se cobra: sin dibujo ni azul, para que no se confunda con los km pagados (franja de la senyera en accion.css).
   const ANIM_FAM = (t) => { const k = ANIM_TIPO(t); return !k || kmCat(t) ? "" : ["dieta-completa", "placa"].includes(k) ? "a" : ["noche", "finde", "festivo", "km"].includes(k) ? "c" : ["adr", "noct"].includes(k) ? "d" : "b"; };
   const ANIM_HUECO = (t, escena) => { const f = ANIM_FAM(t); return f ? `<span class="gan-arte" aria-hidden="true">${escena}</span>` : ""; };
