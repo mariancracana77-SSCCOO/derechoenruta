@@ -9,6 +9,9 @@
   "background_color": "#0B1E3C",
   "theme_color": "#0B1E3C",
   "lang": "es",
+  "related_applications": [
+    { "platform": "webapp", "url": "https://derechoenruta.app/manifest.json" }
+  ],
   "icons": [
     {
       "src": "dr-icon-192.png",

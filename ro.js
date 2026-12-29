@@ -450,6 +450,8 @@
     "Guía en imágenes · Derecho en Ruta": "Ghid în imagini · Derecho en Ruta",
     "Paso a paso, con dibujos. Sin saber de móviles.": "Pas cu pas, cu desene. Nu trebuie să știi de telefoane.",
     "Instala la app en tu móvil": "Instalează aplicația pe telefon",
+    "Si te pasan un enlace": "Dacă primești un link",
+    "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "Linkurile trimise de un coleg (un anunț din Piața colegilor, de exemplu) se deschid în aplicație pe Android, dacă ai instalat-o cu Chrome. Pe iPhone se deschid mereu în browser, pentru că Apple nu permite altceva: vezi la fel, iar sus îți spune cum să deschizi aplicația sau să o descarci.",
     "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Așa o ai mereu la îndemână, ca orice altă aplicație, și funcționează și fără semnal.",
     "Android": "Android", "iPhone": "iPhone",
     "Toca los tres puntos de arriba y elige «Instalar aplicación».": "Atinge cele trei puncte de sus și alege «Instalează aplicația».",

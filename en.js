@@ -548,6 +548,8 @@
   "Guía en imágenes · Derecho en Ruta": "Picture guide · Derecho en Ruta",
   "Paso a paso, con dibujos. Sin saber de móviles.": "Step by step, with pictures. No phone skills needed.",
   "Instala la app en tu móvil": "Install the app on your phone",
+  "Si te pasan un enlace": "If someone sends you a link",
+  "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "Links shared by a colleague (an ad from the marketplace, for example) open in the app on Android, if you installed it with Chrome. On iPhone they always open in the browser, because Apple doesn't allow anything else: you can still see it, and at the top it tells you how to open the app or download it.",
   "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "This way you always have it at hand, like any other app, and it works even without signal.",
   "Android": "Android",
   "iPhone": "iPhone",

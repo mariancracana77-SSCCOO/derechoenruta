@@ -1050,6 +1050,8 @@ registraHerramientas("it", {
   "Guía en imágenes · Derecho en Ruta": "Guida illustrata · Derecho en Ruta",
   "Paso a paso, con dibujos. Sin saber de móviles.": "Passo dopo passo, con i disegni. Senza saperne di telefoni.",
   "Instala la app en tu móvil": "Installa l'app sul telefono",
+  "Si te pasan un enlace": "Se ti mandano un link",
+  "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "I link condivisi da un collega (un annuncio del Mercatino, per esempio) si aprono nell'app su Android, se l'hai installata con Chrome. Su iPhone si aprono sempre nel browser, perché Apple non permette altro: lo vedi lo stesso, e in alto ti dice come aprire l'app o scaricarla.",
   "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Così l'hai sempre a portata di mano, come qualsiasi altra app, e funziona anche senza copertura.",
   "Android": "Android",
   "iPhone": "iPhone",

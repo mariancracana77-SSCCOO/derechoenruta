@@ -1050,6 +1050,8 @@ registraHerramientas("pl", {
   "Guía en imágenes · Derecho en Ruta": "Przewodnik w obrazkach · Derecho en Ruta",
   "Paso a paso, con dibujos. Sin saber de móviles.": "Krok po kroku, z rysunkami. Nie trzeba znać się na telefonach.",
   "Instala la app en tu móvil": "Zainstaluj aplikację w telefonie",
+  "Si te pasan un enlace": "Gdy ktoś wyśle Ci link",
+  "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "Linki od kolegi (na przykład ogłoszenie z Targu kolegów) na Androidzie otwierają się w aplikacji, jeśli masz ją zainstalowaną przez Chrome. Na iPhonie zawsze otwierają się w przeglądarce, bo Apple nie pozwala inaczej: widzisz to samo, a u góry jest informacja, jak otworzyć aplikację albo ją pobrać.",
   "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Masz ją wtedy zawsze pod ręką, jak każdą inną aplikację, i działa nawet bez zasięgu.",
   "Android": "Android",
   "iPhone": "iPhone",

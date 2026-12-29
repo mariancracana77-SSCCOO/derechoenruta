@@ -1871,10 +1871,9 @@ body.ar #v-ganancias > .desc-cab, body.ar #v-descansos > .desc-cab { flex-wrap: 
 body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-descansos > .desc-cab .titulo-vista { flex: 1 1 12ch; overflow-wrap: normal; word-break: normal; hyphens: none; }
 /* v297b (Lorena: «diseña encabezados para otras partes de la web, sin imagen, del mismo tipo»): forma y color del objeto
    de cada herramienta, sin dibujo dentro. Multas = la boleta amarilla con sus agujeros · Ferry y tren = la tarjeta de
-   embarque con las muescas · Gálibos = la boca del túnel con la franja de peligro · Clientes = la libreta con su goma ·
-   Mercadillo = la imagen de compartir (v522) · Finiquito = el sobre de la paga · Convenio = el libro con su lomo · Avisos = el
-   corcho · Calendario = la hoja del taco · ADR = la placa naranja · Cargas que sobresalen = la placa de rayas rojas ·
-   Compañeros cerca = el bocadillo de hablar. Solo aspecto. */
+   embarque con las muescas · Gálibos = la boca del túnel con la franja de peligro · Mercadillo = la imagen de compartir (v522) ·
+   Clientes y Compañeros cerca = igual que el Mercadillo (v523) · Finiquito = el sobre de la paga · Convenio = el libro con su lomo · Avisos = el
+   corcho · Calendario = la hoja del taco · ADR = la placa naranja · Cargas que sobresalen = la placa de rayas rojas. Solo aspecto. */
 body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista {
   margin-inline: 0; padding: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
 body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista::after { display: none; }
@@ -1894,11 +1893,6 @@ body.ar #v-galibos > h1.titulo-vista { color: #fff; border-radius: 120px 120px 8
   background: repeating-linear-gradient(-45deg, #f2c21b 0 12px, #1b1b1b 12px 24px) bottom / 100% 12px no-repeat, #2f343b;
   box-shadow: inset 0 0 0 6px #6b7079, 0 2px 6px rgba(0, 0, 0, .25); }
 body.ar #v-galibos > h1.titulo-vista .ar-hic { background: #f2c21b; color: #1b1b1b; }
-/* Clientes: libreta negra con la goma a la derecha y el canto de las hojas */
-body.ar #v-muelles > h1.titulo-vista { color: #fff; border-radius: 8px 16px 16px 8px; padding-right: 58px;
-  background: linear-gradient(#b23a2a, #b23a2a) calc(100% - 30px) 0 / 9px 100% no-repeat, #22262d;
-  box-shadow: 4px 4px 0 -1px #f3ecd9, 4px 4px 0 1px #c9bfa5, 0 2px 6px rgba(0, 0, 0, .2); margin-right: 6px; }
-body.ar #v-muelles > h1.titulo-vista .ar-hic { background: #f3ecd9; color: #22262d; }
 /* v522 (Lorena eligió la C): Mercadillo = la imagen que sale al compartirlo por WhatsApp (og-mercadillo.png), sin el logo: noche azul, raya naranja y
    un palé a cada lado. Si no cabe (pantalla estrecha o letra grande; menos de 20 letras de ancho), los palés pasan debajo del título. */
 body.ar #v-mercadillo > h1.titulo-vista { display: block; position: relative; color: #fff; text-align: center; text-wrap: balance; font-size: 1.5rem; line-height: 1.12; border: 0; border-bottom: 4px solid #f39b2b; border-radius: 18px;
@@ -1907,6 +1901,21 @@ body.ar #v-mercadillo > h1.titulo-vista { display: block; position: relative; co
 body.ar #v-mercadillo > h1.titulo-vista::before { content: ""; display: block !important; opacity: 1; position: absolute; top: 18px; left: 50%; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #f39b2b; }
 body.ar #v-mercadillo > h1.titulo-vista .ar-hic { display: none; }
 @media (min-width: 700px) { body.ar #v-mercadillo > h1.titulo-vista { font-size: 2.25rem; padding: 48px 160px 34px; background-size: 112px auto, 112px auto, auto; background-position: left 24px bottom 4px, right 24px bottom 4px, 0 0; } body.ar #v-mercadillo > h1.titulo-vista::before { top: 28px; } }
+/* v523 (Lorena: «que se parezcan al Mercadillo»; eligió Clientes A y Compañeros cerca C): la misma noche azul con su raya naranja.
+   Clientes = el camión que llega al muelle · Compañeros cerca = dos camiones, cada uno con su punto del mapa (Phosphor map-pin).
+   Los dibujos salen de dib/inc-camion.webp e inc-muelle.webp. Si no cabe (menos de 20 letras de ancho), pasan debajo del título. */
+body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista { --noche: radial-gradient(120% 90% at 50% 25%, #1f3f78 0, #152b57 55%, #0c1c3e 100%);
+  display: flex; align-items: center; justify-content: center; position: relative; color: #fff; text-align: center; text-wrap: balance; font-size: 1.5rem; line-height: 1.12; border: 0; border-bottom: 4px solid #f39b2b; border-radius: 18px; margin-bottom: 16px; }
+body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista::before { content: ""; display: block !important; opacity: 1; position: absolute; top: 18px; left: 50%; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #f39b2b; }
+body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista .ar-hic { display: none; }
+body.ar #v-muelles > h1.titulo-vista { min-height: 108px; padding: 34px clamp(16px, (100% - 20rem) * 9999, 86px) clamp(18px, (20rem - 100%) * 9999, 104px);
+  background: url(dib/cab-camion.webp) left -14px bottom 2px / 98px auto no-repeat, url(dib/cab-muelle.webp) right 0 bottom / clamp(92px, (100% - 20rem) * 9999, 122px) auto no-repeat, var(--noche); }
+body.ar #v-companeros > h1.titulo-vista { min-height: 122px; padding: 34px clamp(16px, (100% - 20rem) * 9999, 76px) clamp(18px, (20rem - 100%) * 9999, 122px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='110' r='108' fill='%23ffc72c' opacity='.22'/%3E%3Cpath fill='%23f39b2b' d='M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32'/%3E%3C/svg%3E") left 34px bottom 84px / 26px auto no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='110' r='108' fill='%23ffc72c' opacity='.22'/%3E%3Cpath fill='%23f39b2b' d='M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32'/%3E%3C/svg%3E") right 34px bottom 84px / 26px auto no-repeat,
+    url(dib/cab-camion.webp) left -12px bottom 2px / 82px auto no-repeat, url(dib/cab-camion-i.webp) right -12px bottom 2px / 82px auto no-repeat, var(--noche); }
+@media (min-width: 700px) { body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista { font-size: 2.25rem; min-height: 158px; padding: 48px 190px 34px; } body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista::before { top: 28px; }
+  body.ar #v-muelles > h1.titulo-vista { background-size: 140px auto, 176px auto, auto; background-position: left -18px bottom 2px, right 0 bottom, 0 0; }
+  body.ar #v-companeros > h1.titulo-vista { background-size: 34px auto, 34px auto, 112px auto, 112px auto, auto; background-position: left 46px bottom 113px, right 46px bottom 113px, left -16px bottom 2px, right -16px bottom 2px, 0 0; } }
 /* Mi finiquito: el sobre de la paga (la solapa en V) */
 body.ar #v-finiquito > h1.titulo-vista { color: #2d2414; border-radius: 6px; padding-top: 42px;
   background: linear-gradient(to top right, transparent calc(50% - 1px), #c4ad7f calc(50% - 1px) calc(50% + 1px), transparent 0) 0 0 / 50% 36px no-repeat,
@@ -1937,11 +1946,6 @@ body.ar #v-adr > h1.titulo-vista .ar-hic { background: #1b1b1b; color: #f07c13; 
 body.ar #v-sobresale > h1.titulo-vista { color: #1b1b1b; border-radius: 6px; padding: 26px; border: 12px solid transparent;
   background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(45deg, #d1121e 0 14px, #fff 14px 28px) border-box; }
 body.ar #v-sobresale > h1.titulo-vista .ar-hic { background: #d1121e; color: #fff; }
-/* Compañeros cerca: bocadillo de hablar con su colita */
-body.ar #v-companeros > h1.titulo-vista { color: #fff; border-radius: 24px; background: #1d5fb0; overflow: visible; margin-bottom: 30px; box-shadow: none; }
-body.ar #v-companeros > h1.titulo-vista::before { display: block; content: ""; position: absolute; z-index: -1; left: 34px; right: auto; top: calc(100% - 2px); width: 34px; height: 22px; opacity: 1;
-  background: #1d5fb0; clip-path: polygon(0 0, 100% 0, 10% 100%); }
-body.ar #v-companeros > h1.titulo-vista .ar-hic { background: #fff; color: #1d5fb0; }
 /* v298 (Lorena: «los km pagados en verde, que se vea que es un plus que te pagan; los km totales de la semana con otro
    encuadre; todo lo que va en nómina con su color, un billete de otro color»). En Mis incentivos:
    verde billete = lo que te pagan por semanas (y los km pagados) · azul billete = lo que va en la nómina de fin de mes ·
@@ -3833,3 +3837,14 @@ body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--f
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):root:root body.ar .ar-nav > a.ar-nav-ini.on .icono { box-shadow: inset 0 0 0 2px #14202e, 0 0 0 2px #4cc3ff; } }
 @media (min-width: 1000px) { :root:root:root body.ar .ar-nav > a.ar-nav-ini .icono { width: 30px; height: 30px; padding: 5px; margin-top: 0; } }
 .gd-barra .gd-ini .icono { padding: 2px; border-radius: 5px; box-shadow: inset 0 0 0 1px #14202e; }
+
+/* v523: aviso «Ábrelo en la app» al abrir un enlace compartido en el navegador del móvil (mudanza.js) */
+body.ar .banda-enlace { position: relative; margin: 0 0 14px; padding: 14px 54px 16px 16px; border-radius: 14px; }
+.banda-enlace .be-txt { flex: 1 1 220px; min-width: 0; }
+.banda-dominio.banda-enlace .be-tit { display: flex; align-items: center; gap: 8px; }
+.banda-enlace .be-tit .icono { flex: none; width: 24px; height: 24px; }
+.banda-dominio.banda-enlace .be-sub { margin-top: 4px; font-weight: 400; font-size: 1rem; }
+.banda-dominio.banda-enlace .bd-cerrar { position: absolute; top: 4px; right: 4px; }
+.mer-abierto .banda-enlace { margin: 12px 14px 0; }
+:root:root body.ar .banda-enlace { scroll-margin-top: 96px; }
+body.mer-abierto-on .modal-velo { z-index: 2200; } /* los pasos para instalar, por encima del anuncio abierto */

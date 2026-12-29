@@ -547,6 +547,8 @@
   "Guía en imágenes · Derecho en Ruta": "Guia em imagens · Derecho en Ruta",
   "Paso a paso, con dibujos. Sin saber de móviles.": "Passo a passo, com desenhos. Sem saberes de telemóveis.",
   "Instala la app en tu móvil": "Instala a app no teu telemóvel",
+  "Si te pasan un enlace": "Se te enviarem um link",
+  "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "Os links partilhados por um colega (um anúncio do Mercado de colegas, por exemplo) abrem-se na app no Android, se a instalaste com o Chrome. No iPhone abrem-se sempre no navegador, porque a Apple não permite outra coisa: vês na mesma, e em cima diz-te como abrir a app ou descarregá-la.",
   "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Assim tens sempre à mão, como qualquer outra app, e funciona mesmo sem cobertura de rede.",
   "Android": "Android",
   "iPhone": "iPhone",

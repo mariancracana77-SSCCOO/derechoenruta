@@ -1050,6 +1050,8 @@ registraHerramientas("ca", {
   "Guía en imágenes · Derecho en Ruta": "Guia en imatges · Derecho en Ruta",
   "Paso a paso, con dibujos. Sin saber de móviles.": "Pas a pas, amb dibuixos. Sense saber de mòbils.",
   "Instala la app en tu móvil": "Instal·la l'app al teu mòbil",
+  "Si te pasan un enlace": "Si et passen un enllaç",
+  "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "Els enllaços que comparteix un company (un anunci del Mercadet, per exemple) s'obren a l'app a Android, si la vas instal·lar amb Chrome. A l'iPhone s'obren sempre al navegador, perquè Apple no ho permet d'altra manera: ho veus igual, i a dalt et diu com obrir l'app o descarregar-la.",
   "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Així la tens sempre a mà, com qualsevol altra app, i funciona encara que no hi hagi cobertura.",
   "Android": "Android",
   "iPhone": "iPhone",

@@ -547,6 +547,8 @@
   "Guía en imágenes · Derecho en Ruta": "Vodič u slikama · Derecho en Ruta",
   "Paso a paso, con dibujos. Sin saber de móviles.": "Korak po korak, sa crtežima. Bez znanja o telefonima.",
   "Instala la app en tu móvil": "Instaliraj aplikaciju na telefon",
+  "Si te pasan un enlace": "Ako ti neko pošalje link",
+  "Los enlaces que comparte un compañero (un anuncio del Mercadillo, por ejemplo) se abren en la app en Android, si la instalaste con Chrome. En iPhone se abren siempre en el navegador, porque Apple no deja otra cosa: lo ves igual, y arriba te dice cómo abrir la app o descargarla.": "Linkovi koje podeli kolega (na primer, oglas sa Pijace među kolegama) na Androidu se otvaraju u aplikaciji, ako si je instalirao preko Chrome-a. Na iPhone-u se uvek otvaraju u pregledaču, jer Apple ne dozvoljava drugačije: sve vidiš isto, a gore piše kako da otvoriš ili preuzmeš aplikaciju.",
   "Así la tienes siempre a mano, como cualquier otra app, y funciona aunque no haya cobertura.": "Tako je uvek imaš pri ruci, kao svaku drugu aplikaciju, i radi čak i bez signala.",
   "Android": "Android",
   "iPhone": "iPhone",

@@ -1,0 +1,43 @@
+// v523 (Lorena): al abrir en el navegador del móvil un enlace compartido, sale «Ábrelo en la app Derecho en Ruta» (y «Descargar la app»).
+// En derechoenruta.app simulada con los archivos locales. No sale: en la app instalada, en el PC, al entrar por Inicio, al recargar ni en localhost.
+//   NODE_PATH=$(npm root -g) node pruebas/enlace-app.cjs [carpeta capturas]
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
+const RAIZ = path.join(__dirname, ".."), OUT = process.argv[2] || "", WEB = "https://derechoenruta.app/";
+const TIPO = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const IP = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1";
+const AN = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36", PC = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "FALLA: ") + t); };
+const TIT = { "": "Ábrelo en la app Derecho en Ruta", ro: "Deschide în aplicația Derecho en Ruta", de: "In der App Derecho en Ruta öffnen", en: "Open it in the Derecho en Ruta app", pt: "Abre-o na app Derecho en Ruta", sr: "Отвори у апликацији Derecho en Ruta", fr: "Ouvre-le dans l'appli Derecho en Ruta", it: "Aprilo nell'app Derecho en Ruta", ca: "Obre-ho a l'app Derecho en Ruta", pl: "Otwórz to w aplikacji Derecho en Ruta" };
+(async () => {
+  const b = await chromium.launch();
+  const abre = async (n, { ua, url, w = 390, tema = "light", letra = "", idi = "", tiene = null, inst = false, nuevo = false }) => {
+    const c = await b.newContext({ serviceWorkers: "block", userAgent: ua, viewport: { width: w, height: w > 900 ? 860 : 780 }, colorScheme: tema, deviceScaleFactor: 2, isMobile: w < 900, hasTouch: w < 900 });
+    await c.route(WEB + "**", r => { let f = decodeURIComponent(new URL(r.request().url()).pathname); if (f.endsWith("/")) f += "index.html"; const a = path.join(RAIZ, f === "/lib/supabase.js" ? "pruebas/mock-supabase.js" : f);
+      return a.startsWith(RAIZ) && fs.existsSync(a) ? r.fulfill({ body: fs.readFileSync(a), contentType: TIPO[path.extname(a)] || "application/octet-stream" }) : r.fulfill({ status: 404, body: "" }); });
+    await c.addInitScript(([l, i, ti, ins, nue]) => {
+      Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false, configurable: true });
+      if (!nue) { for (const k of ["ccoo-bienvenida", "ccoo-aviso-privacidad"]) localStorage.setItem(k, "1"); localStorage.setItem("ccoo-web-intro", "0"); }
+      if (l) localStorage.setItem("ccoo-lectura", JSON.stringify({ letra: l })); if (i) localStorage.setItem("ccoo-mi-idioma", i);
+      if (ti !== null) navigator.getInstalledRelatedApps = async () => ti ? [{ platform: "webapp" }] : [];
+      if (ins) { const m = window.matchMedia; window.matchMedia = q => /standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : m.call(window, q); }
+    }, [letra, idi, tiene, inst, nuevo]);
+    const p = await c.newPage(); p.setDefaultTimeout(8000); p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource|Refused to connect|net::/.test(m.text())) p.errs.push(m.text()); });
+    await p.goto(WEB + url); if (url.startsWith("mercadillo/")) await p.waitForFunction(() => location.pathname === "/", null, { timeout: 15000 }); await p.waitForTimeout(2600); if (OUT) await p.screenshot({ path: `${OUT}/${n}.png` }); return p;
+  };
+  const cierra = (p) => p.context().close();
+  const si = async (n, o, sub, boton) => { const p = await abre(n, o), q = await p.evaluate(() => { const e = document.getElementById("banda-enlace"); if (!e) return null; const r = e.querySelector(".be-tit").getBoundingClientRect(), h = document.elementFromPoint(r.left + 60, r.top + r.height / 2); return { ve: e.contains(h), t: e.querySelector(".be-tit").textContent.trim(), s: e.querySelector(".be-sub").textContent, b: !!e.querySelector("[data-be]"), y: e.getBoundingClientRect().top, ancho: document.documentElement.scrollWidth - innerWidth, sale: [...e.querySelectorAll("*")].filter(x => x.getBoundingClientRect().right > innerWidth + 1).length, x: e.querySelector(".bd-cerrar").getBoundingClientRect().width }; });
+    ok(q && q.ve && q.t === TIT[o.idi || ""] && (!sub || sub.test(q.s)) && q.b === boton && q.ancho <= 0 && !q.sale && q.x >= 44, `${n}: sale el aviso ${JSON.stringify(q)}`); ok(!p.errs.length, n + ": sin errores " + p.errs.join(" | ")); return p; };
+  const no = async (n, o) => { const p = await abre(n, o); ok(await p.$("#banda-enlace") === null, n + ": no sale"); await cierra(p); };
+  await Promise.all([
+    (async () => { const p = await si("iphone-mercadillo", { ua: IP, url: "mercadillo/?t=3#anuncio-1" }, /iPhone y iPad/, true); ok(/#anuncio-1$|#mercadillo$/.test(p.url()), "iphone: el anuncio se abre igual " + p.url());
+      await p.click("#banda-enlace [data-be]"); ok(/Safari/.test(await p.textContent(".modal-velo .modal")), "iphone: «Descargar la app» enseña los pasos"); if (OUT) await p.screenshot({ path: OUT + "/iphone-pasos.png" });
+      await p.keyboard.press("Escape"); ok(await p.evaluate(() => !document.querySelector(".modal-velo") && !!document.querySelector(".mer-abierto") && document.activeElement.hasAttribute("data-be")), "iphone: Escape cierra solo los pasos y vuelve al botón"); await p.click(".mer-abierto [data-cierra]"); await p.waitForTimeout(400); ok(await p.evaluate(() => document.getElementById("ar-barra").nextElementSibling?.id === "banda-enlace"), "iphone: al cerrar el anuncio, el aviso queda arriba del mercadillo"); if (OUT) await p.screenshot({ path: OUT + "/iphone-lista.png" }); await p.click("#banda-enlace .bd-cerrar"); ok(await p.$("#banda-enlace") === null, "iphone: se cierra"); await p.goto(WEB + "index.html?z=1#calendario"); await p.waitForTimeout(1500); ok(await p.$("#banda-enlace") === null, "iphone: cerrado, no vuelve en esa pestaña"); await cierra(p); })(),
+    (async () => { const p = await si("android-sin-app", { ua: AN, url: "mercadillo/?t=3", tiene: false, tema: "dark" }, /descárgala gratis/, true); await p.evaluate(() => { location.hash = "#inicio"; }); await p.waitForTimeout(600); ok(await p.$("#banda-enlace") === null, "android: al ir a Inicio se quita"); await cierra(p); })(),
+    si("android-con-app", { ua: AN, url: "#aviso-1", tiene: true }, /tres puntos/, false).then(async p => { await p.evaluate(() => window.ponMiIdioma("ro")); await p.waitForTimeout(500); ok((await p.textContent("#banda-enlace .be-tit")).trim() === TIT.ro, "al cambiar de idioma, cambia"); await p.evaluate(() => { const l = document.getElementById("lista-avisos"); l.innerHTML = l.innerHTML.replace(/<div id="banda-enlace"[\s\S]*?<\/button><\/div>/, ""); }); await p.waitForTimeout(300); ok(await p.evaluate(() => document.querySelectorAll("#banda-enlace").length === 1 && document.getElementById("banda-enlace").nextElementSibling?.id === "aviso-1"), "si la lista se pinta otra vez, el aviso vuelve"); await p.evaluate(() => { location.hash = "#mercadillo"; }); await p.waitForTimeout(500); ok(await p.evaluate(() => document.getElementById("ar-barra").nextElementSibling?.id === "banda-enlace"), "al ir a otra pantalla, pasa arriba"); await p.reload(); await p.waitForTimeout(1800); ok(await p.$("#banda-enlace") === null, "al recargar no sale"); await cierra(p); }),
+    si("android-otro-navegador", { ua: AN, url: "#calendario" }, null, true).then(cierra),
+    si("nuevo-iphone", { ua: IP, url: "mercadillo/?t=3#anuncio-1", nuevo: true }, null, true).then(cierra),
+    si("letra-320-de", { ua: IP, url: "#aparcar", w: 320, tema: "dark", letra: "muy-grande", idi: "de" }, null, true).then(cierra)]);
+  await Promise.all([...["ro", "en", "pt", "sr", "fr", "it", "ca", "pl"].map(i => si("idioma-" + i, { ua: IP, url: "#mercadillo", w: 320, idi: i }, null, true).then(cierra)),
+    no("instalada", { ua: AN, url: "#mercadillo", inst: true, tiene: true }), no("pc", { ua: PC, url: "#mercadillo", w: 1280 }), no("inicio", { ua: IP, url: "#inicio" }), no("sin-almohadilla", { ua: IP, url: "" })]);
+  await b.close(); console.log(mal ? `\n${mal} FALLAN` : "\nTodo bien"); process.exit(mal ? 1 : 0);
+})();
