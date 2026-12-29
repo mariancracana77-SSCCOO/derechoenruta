@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 515
+- **Frases grabadas** (lo pidió Lorena: «Haz lo necesario para que se escuche bien», 29/12/2026): las 35 frases de «Frases y traducciones» en los 12 idiomas van grabadas en la app (`voces/<idioma>/<n>.mp3`, unos 450 KB por idioma), con voces libres (Kokoro: español, inglés, francés, italiano; Piper: las demás). Suenan igual en iPhone y en Android. Al elegir un idioma se guardan en el móvil (caché `dr-voces`) y suenan sin internet; si una no puede sonar, lee la voz del móvil y se dice. Sin direcciones nuevas ni cambios en la seguridad. Cómo se graban: `herramientas/voces/`. Si se cambia una frase, `pruebas/voces.cjs` avisa de que hay que grabarla otra vez.
+
 ## Versión 514
 - **Catalán en «Frases y traducciones»** (lo pidió el padre, 29/12/2026): las 35 frases, en «Yo hablo…» y en «Él habla…» (el segundo de la lista). Quien tiene la app en catalán ya lo ve elegido. Lo que cada uno tenía elegido sigue igual: el idioma nuevo va al final de los datos y solo cambia el orden en que se enseña (`ORDEN`). Guía y diccionarios al día. Prueba `pruebas/frases-moviles.cjs`: medidas y voces de iPhone y Android.
 

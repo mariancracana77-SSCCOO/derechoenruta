@@ -1,3 +1,4 @@
+// (v515: aquí, sin las frases grabadas: solo la voz del móvil; las grabadas, en voces.cjs)
 // v512: las frases de «Frases y traducciones» no se traducen otra vez con el idioma de la app. Barrido: idioma de la app × «Yo hablo» × «Él habla» ×
 // «Al revés» × frase (una de cada 7; TODO=1, las 77.000). También lo que lee la voz y que la voz elegida sea la buena.
 //   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/frases-idiomas.cjs
@@ -20,7 +21,7 @@ Object.defineProperty(globalThis, "navigator", { value: { onLine: false }, confi
     const c = await b.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: "block" });
     await c.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: M }));
     await c.addInitScript((id) => { for (const k of ["ccoo-bienvenida", "ccoo-aviso-privacidad"]) localStorage.setItem(k, "1"); if (id !== "es") localStorage.setItem("ccoo-mi-idioma", id);
-      window.__dicho = []; window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      window.__dicho = []; Object.defineProperty(window, "VozFrases", { value: null }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
       Object.defineProperty(window, "speechSynthesis", { value: { speak: (u) => window.__dicho.push(u), cancel() {}, getVoices: () => [] } });
       window.requestAnimationFrame = (f) => { const h = new MessageChannel(); h.port1.onmessage = () => f(performance.now()); h.port2.postMessage(0); return 1; }; }, id);
     const p = await c.newPage(); await p.goto((process.env.BASE || "http://localhost:8765/") + "index.html#ensenar"); await p.waitForTimeout(3500);

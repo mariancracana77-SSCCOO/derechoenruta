@@ -1,3 +1,4 @@
+// (v515: aquí, sin las frases grabadas: solo la voz del móvil; las grabadas, en voces.cjs)
 // v514 (lo pidió el padre): el catalán en «Frases y traducciones», con las medidas, el navegador y las voces que da cada móvil (iPhone y Android).
 // Emula: tamaño, toques, identificación del navegador y lista de voces de cada uno. No sustituye a oírlo en un móvil de verdad.
 //   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/frases-moviles.cjs [carpeta-capturas]
@@ -17,7 +18,7 @@ let mal = 0; const ok = (c, t) => { if (!c) mal++; console.log((c ? "bien: " : "
     await c.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: M }));
     await c.addInitScript(({ voces, app, tarde }) => { for (const k of ["ccoo-bienvenida", "ccoo-aviso-privacidad"]) localStorage.setItem(k, "1"); if (app !== "es") localStorage.setItem("ccoo-mi-idioma", app);
       window.__dicho = []; window.__voces = tarde ? [] : voces; if (tarde) setTimeout(() => { window.__voces = voces; }, 800); // en Android las voces llegan un poco después
-      window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      Object.defineProperty(window, "VozFrases", { value: null }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
       Object.defineProperty(window, "speechSynthesis", { value: { speak: (u) => window.__dicho.push({ t: u.text, l: u.lang, v: u.voice && u.voice.name, r: u.rate }), cancel() {}, getVoices: () => window.__voces } }); }, { voces: tipo === "ios" ? IOS : AND, app, tarde: tipo === "and" });
     const p = await c.newPage(), err = []; p.on("pageerror", e => err.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) err.push(m.text()); });
     await p.goto((process.env.BASE || "http://localhost:8765/") + "index.html#ensenar"); await p.waitForTimeout(3000);

@@ -98,6 +98,13 @@
   }
   function escucha() {
     if (n === null) return;
+    const i = reves ? yo : el, k = n, G = window.VozFrases; $("en-voz").textContent = ""; if (VOZ) speechSynthesis.cancel();
+    if (G) G.para(); if (!G || !G.puede(cod(i))) { vozMovil(); return; }
+    G.suena(cod(i), k).then(ok => { if (!ok && n === k && i === (reves ? yo : el)) vozMovil(); }); // v515: la grabada; si no puede sonar, la del móvil
+  }
+  const calla = () => { if (VOZ) speechSynthesis.cancel(); if (window.VozFrases) VozFrases.para(); };
+  const baja = () => { if (!window.VozFrases || el === null || location.hash !== "#ensenar") return; VozFrases.baja(cod(el), F.length).then(() => VozFrases.baja(cod(yo), F.length)); }; // las dos, para tenerlas sin internet
+  function vozMovil() {
     const nota = $("en-voz"), l = L[reves ? yo : el][0];
     if (!VOZ) { nota.textContent = "Este móvil no puede hablar en voz alta. Enséñale la pantalla."; return; }
     speechSynthesis.cancel(); nota.textContent = "";
@@ -106,6 +113,7 @@
     if (voces.length && !v) { nota.textContent = !/Android/i.test(navigator.userAgent) ? "Este móvil no tiene voz en este idioma. Enséñale la pantalla." : "Este móvil no tiene voz en este idioma. Enséñale la pantalla. Puedes bajarla gratis en los ajustes del móvil: busca «texto a voz» y toca «Instalar datos de voz»."; return; }
     const u = new SpeechSynthesisUtterance(F[n][reves ? yo : el]); u.lang = v ? v.lang.replace("_", "-") : l; u.rate = 0.9; // la frase, tal cual: nunca lo que haya en pantalla
     if (v) u.voice = v;
+    if (window.VozFrases) nota.textContent = "Ahora suena la voz de tu móvil. La grabada se guarda sola cuando hay internet.";
     speechSynthesis.speak(u);
   }
   $("v-ensenar").addEventListener("click", (e) => {
@@ -115,12 +123,12 @@
     else if ((b = de("l"))) {
       const k = +b.dataset.enL, q = abre, antes = [yo, el];
       if (q === "yo") { yo = k; elegido = true; if (el === k) el = antes[0] !== k ? antes[0] : null; } else { el = k; if (yo === k) { yo = antes[1] !== null && antes[1] !== k ? antes[1] : k ? 0 : 1; elegido = true; } } // los dos nunca son el mismo: se cambian
-      abre = el === null ? "el" : ""; guarda(); chips(); lista(); pintaFrase();
+      abre = el === null ? "el" : ""; guarda(); calla(); baja(); chips(); lista(); pintaFrase();
       $("en-langs").querySelector(`[data-en-abre="${abre || q}"]`).focus({ preventScroll: true });
       if (antes[1] === null && el !== null) $("en-todo").scrollIntoView({ block: "start", behavior: "smooth" }); // la primera vez, al elegir se ven los temas
     }
-    else if ((b = de("modo"))) { reves = b.dataset.enModo === "reves"; chips(); lista(); pintaFrase(); }
-    else if ((b = de("n"))) { n = +b.dataset.enN; pintaFrase(); $("en-caja").scrollIntoView({ block: "start", behavior: "smooth" }); $("en-oir").focus({ preventScroll: true }); }
+    else if ((b = de("modo"))) { reves = b.dataset.enModo === "reves"; calla(); chips(); lista(); pintaFrase(); }
+    else if ((b = de("n"))) { n = +b.dataset.enN; calla(); pintaFrase(); $("en-caja").scrollIntoView({ block: "start", behavior: "smooth" }); $("en-oir").focus({ preventScroll: true }); }
     else if ((b = de("g"))) {
       const k = +b.dataset.enG; abierto = abierto === k ? -1 : k; lista();
       const t = $("en-lista").querySelector(`[data-en-g="${k}"]`); t.focus({ preventScroll: true });
@@ -128,11 +136,12 @@
     }
   });
   $("en-oir").addEventListener("click", escucha);
-  $("en-otra").addEventListener("click", () => { const k = n; n = null; if (VOZ) speechSynthesis.cancel(); pintaFrase(); const b = $("en-lista").querySelector(`[data-en-n="${k}"]`) || $("en-lista").querySelector("button"); if (!b) return; b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); });
+  $("en-otra").addEventListener("click", () => { const k = n; n = null; calla(); pintaFrase(); const b = $("en-lista").querySelector(`[data-en-n="${k}"]`) || $("en-lista").querySelector("button"); if (!b) return; b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); });
   $("en-q").addEventListener("input", lista);
   $("en-q-x").addEventListener("click", () => { $("en-q").value = ""; lista(); $("en-q").focus(); });
   $("en-buscador").addEventListener("submit", (e) => { e.preventDefault(); $("en-q").blur(); });
-  window.addEventListener("hashchange", () => { if (location.hash !== "#ensenar" && VOZ) speechSynthesis.cancel(); });
+  window.addEventListener("hashchange", () => { if (location.hash !== "#ensenar") calla(); else baja(); });
+  window.addEventListener("online", baja); // si se cortó a medias, sigue al volver internet
   addEventListener("mi-idioma", () => { if (elegido) return; const i = deApp(); if (i === yo) return; if (i === el) el = null; yo = i; n = null; chips(); lista(); pintaFrase(); }); // «Yo hablo» sigue al idioma de la app mientras no lo elijas tú
-  chips(); lista();
+  chips(); lista(); baja();
 })();

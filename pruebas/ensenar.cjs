@@ -1,3 +1,4 @@
+// (v515: aquí, sin las frases grabadas: solo la voz del móvil; las grabadas, en voces.cjs)
 // v463 (petición n.º 93): «Frases y traducciones», antes «Enseñar y señalar» (ensenar.js). Datos sin navegador y, con BASE, la pantalla con el mock:
 // buscador, temas de uno en uno, frase en grande, «Escuchar», «Al revés» y que lo guardado en «ccoo-frases» no se toca (v470).
 //   BASE=http://localhost:8765/ NODE_PATH=$(npm root -g) node pruebas/ensenar.cjs [carpeta-capturas]
@@ -27,7 +28,7 @@ ok(!D.F.some(f => /[şţŞŢ]/.test(f[6])), "rumano con ș y ț de coma");
     await ctx.route("**/lib/supabase.js*", r => r.fulfill({ contentType: "application/javascript", body: MOCK }));
     await ctx.addInitScript(() => {
       localStorage.setItem("ccoo-bienvenida", "1"); localStorage.setItem("ccoo-aviso-privacidad", "1"); localStorage.setItem("ccoo-frases", '[{"es":"Mía","t":"Meine","l":"de-DE"}]');
-      window.__dicho = []; window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      window.__dicho = []; Object.defineProperty(window, "VozFrases", { value: null }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
       Object.defineProperty(window, "speechSynthesis", { value: { speak: (u) => window.__dicho.push({ t: u.text, l: u.lang }), cancel() {}, getVoices: () => [] } });
     });
     const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
