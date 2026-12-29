@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 525
+- Los calendarios, con el estilo de las pantallas de ahora: «Mi calendario» y «Calendario» llevan la cabecera azul con su dibujo y la raya naranja, el mes va en su tarjeta con una franja azul (‹ mes ›) y los días del «Calendario» van en casillas. En «Mis incentivos», el día, la semana o el mes que miras lleva la misma franja. Funciona todo igual y los colores de cada día no cambian.
+
 ## Versión 524
 - En el ordenador, las herramientas salen centradas (antes, pegadas a la izquierda con un hueco a la derecha). La cabecera de «Clientes» lleva el muelle más grande, fundido por detrás del título.
 

@@ -1874,9 +1874,9 @@ body.ar #v-ganancias > .desc-cab .titulo-vista, body.ar #v-descansos > .desc-cab
    embarque con las muescas · Gálibos = la boca del túnel con la franja de peligro · Mercadillo = la imagen de compartir (v522) ·
    Clientes y Compañeros cerca = igual que el Mercadillo (v523) · Finiquito = el sobre de la paga · Convenio = el libro con su lomo · Avisos = el
    corcho · Calendario = la hoja del taco · ADR = la placa naranja · Cargas que sobresalen = la placa de rayas rojas. Solo aspecto. */
-body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista {
+body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista {
   margin-inline: 0; padding: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
-body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-calendario, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista::after { display: none; }
+body.ar :is(#v-multas, #v-ferry, #v-galibos, #v-muelles, #v-mercadillo, #v-finiquito, #v-convenio, #v-avisos, #v-adr, #v-sobresale, #v-companeros) > h1.titulo-vista::after { display: none; }
 /* Multas: boleta amarilla de papel de calco, con la fila de agujeros arriba */
 body.ar #v-multas > h1.titulo-vista { color: #2a2205; border-radius: 6px; padding-top: 30px;
   background: radial-gradient(circle, #e9e3d2 4px, transparent 4.5px) 8px 8px / 22px 16px repeat-x, linear-gradient(#e0c84a, #e0c84a) 0 22px / 100% 2px no-repeat, #fbe58a; }
@@ -1934,14 +1934,6 @@ body.ar #v-avisos > h1.titulo-vista { color: #2b1a0b; border-radius: 10px;
   background: radial-gradient(#a8743f 18%, transparent 20%) 0 0 / 7px 7px, radial-gradient(#e3b77f 15%, transparent 17%) 3px 3px / 9px 9px, #cf9a5c;
   box-shadow: inset 0 0 0 7px #7b4a22, inset 0 0 0 9px #5c3518, 0 2px 6px rgba(0, 0, 0, .22); }
 body.ar #v-avisos > h1.titulo-vista .ar-hic { background: #fffaf0; color: #a3271d; }
-/* Calendario: hoja del taco (franja roja arriba con las dos anillas) */
-body.ar #v-calendario > h1.titulo-vista { color: #1d1d1d; border-radius: 12px; padding-top: 44px; overflow: visible; margin-top: 10px;
-  background: linear-gradient(#c8102e, #c8102e) 0 0 / 100% 26px no-repeat, #fff;
-  box-shadow: 0 2px 0 #e6e2d8, 0 4px 0 #d3cdbf, 0 4px 8px rgba(0, 0, 0, .2); }
-body.ar #v-calendario > h1.titulo-vista::before { display: block; content: ""; position: absolute; z-index: 1; inset: -10px 0 auto; height: 22px; width: auto; opacity: 1;
-  background: radial-gradient(circle at 50% 50%, #8a9099 0 5px, transparent 5.5px) 26% 0 / 22px 22px no-repeat, radial-gradient(circle at 50% 50%, #8a9099 0 5px, transparent 5.5px) 74% 0 / 22px 22px no-repeat;
-  right: 0; top: -6px; }
-body.ar #v-calendario > h1.titulo-vista .ar-hic { background: #c8102e; color: #fff; }
 /* Test de ADR: la placa naranja con su borde negro */
 body.ar #v-adr > h1.titulo-vista { color: #1b1b1b; border-radius: 6px; background: #f07c13; box-shadow: inset 0 0 0 7px #1b1b1b, 0 2px 6px rgba(0, 0, 0, .2); padding: 22px; }
 body.ar #v-adr > h1.titulo-vista .ar-hic { background: #1b1b1b; color: #f07c13; }
@@ -2405,9 +2397,9 @@ body.ar .bv-logo { -webkit-mask: radial-gradient(circle at 50% 50%, #000 calc(va
    Simulador de carga = palé con la cincha naranja · Peso por ejes = báscula con pantalla roja · Carpeta de pruebas = foto
    instantánea · Normativa = documento oficial con el sello · Foro = emisora con rejilla · Mi calendario = agenda de
    espiral · Conversor = tique partido en dos · Testigos = cuadro de mandos de noche · Utilidades = caja de herramientas. */
-body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-micalendario, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar, #v-hoy) > h1.titulo-vista {
+body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar, #v-hoy) > h1.titulo-vista {
   margin-inline: 0; padding: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); overflow: visible; }
-body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-micalendario, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar, #v-hoy) > h1.titulo-vista::after { display: none; }
+body.ar :is(#v-calcula, #v-hora, #v-jubilacion, #v-baja, #v-nomina, #v-tapar, #v-diccionario, #v-carga, #v-ejes, #v-pruebas, #v-normativa, #v-foro, #v-conversor, #v-testigos, #v-utilidades, #v-sancion, #v-seguro, #v-asistente, #v-ensenar, #v-hoy) > h1.titulo-vista::after { display: none; }
 /* Calcula: calculadora gris con la pantalla verde arriba */
 body.ar #v-calcula > h1.titulo-vista { color: #1d2a12; border-radius: 14px; padding-top: 22px;
   background: linear-gradient(#b9d49a, #a3c381) 12px 10px / calc(100% - 24px) calc(100% - 20px) no-repeat, #3b4048;
@@ -2494,12 +2486,6 @@ body.ar #v-foro > h1.titulo-vista { color: #fff; border-radius: 10px; padding-ri
   background: radial-gradient(circle, #5b636d 1.6px, transparent 2px) calc(100% - 12px) 50% / 8px 8px, linear-gradient(#24282e, #24282e) calc(100% - 10px) 50% / 66px calc(100% - 20px) no-repeat,
     linear-gradient(#2e333a, #1c2025); box-shadow: inset 0 0 0 2px #454c55, 0 2px 6px rgba(0, 0, 0, .25); }
 body.ar #v-foro > h1.titulo-vista .ar-hic { background: #39d353; color: #0d1f10; }
-/* Mi calendario: agenda con la espiral arriba */
-body.ar #v-micalendario > h1.titulo-vista { color: #1b1b1b; border-radius: 10px; padding-top: 30px; margin-top: 10px;
-  background: linear-gradient(#6a3fb5, #6a3fb5) 0 0 / 100% 14px no-repeat, #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
-body.ar #v-micalendario > h1.titulo-vista::before { display: block; content: ""; position: absolute; left: 12px; right: 12px; top: -8px; height: 20px; width: auto; opacity: 1; z-index: 1;
-  background: radial-gradient(ellipse 4px 9px at 50% 50%, transparent 2.5px, #8a9099 3px 4px, transparent 4.5px) 0 0 / 20px 20px repeat-x; }
-body.ar #v-micalendario > h1.titulo-vista .ar-hic { background: #6a3fb5; color: #fff; }
 /* Conversor rápido: tique partido en dos con muesca (dos colores, lo de antes y lo de después) */
 body.ar #v-conversor > h1.titulo-vista { color: #fff; border-radius: 12px; padding-right: 84px;
   background: linear-gradient(90deg, #1d5fb0 0 calc(100% - 70px), #f07c13 calc(100% - 70px));
@@ -2696,26 +2682,6 @@ body.ar #v-ganancias > .desc-tabs button.activa,
 :root[data-theme="dark"] body.ar #v-ganancias > .desc-tabs button.activa { color: #fff; opacity: 1; border-bottom: 4px solid #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-ganancias > .desc-tabs button.activa { color: #fff; opacity: 1; border-bottom: 4px solid #fff; } }
 body.ar #v-ganancias > .desc-tabs button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-
-/* Lo pidió Lorena (08/12/2026): que destaque el día, la semana o el mes que se mira en Mis incentivos.
-   Caja azul claro (más clara que la franja de pestañas) con borde suave y flechas redondas. Solo estilo. */
-body.ar #v-ganancias .gan-fecha { background: linear-gradient(180deg, #e6f1fd, #cfe3f9); color: #0b2f57; border: 1px solid #b4d2f2; border-radius: 14px; }
-body.ar #v-ganancias .gan-fecha small, body.ar #v-ganancias .gan-fecha .gan-sem-n { color: #24507f; }
-body.ar #v-ganancias .gan-nav .btn-ic { border: 1px solid #b4d2f2; border-radius: 50%; background: var(--card); color: #2a6fb8; }
-:root[data-theme="dark"] body.ar #v-ganancias .gan-nav .btn-ic { border-color: #3d5f86; color: #9cc8f5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar #v-ganancias .gan-nav .btn-ic { border-color: #3d5f86; color: #9cc8f5; } }
-body.ar #v-ganancias .gan-fecha:focus-within { outline: 3px solid #6aa5e6; outline-offset: 3px; }
-
-/* v327 (Lorena: «que la caja del día se vea bien en oscuro»): el mismo diseño de la v322 (azul con borde suave) con sus colores en modo oscuro:
-   fondo azul noche, texto claro y borde azul apagado. Solo estilo. */
-:root[data-theme="dark"] body.ar #v-ganancias .gan-fecha { background: linear-gradient(180deg, #1d3552, #162a43); color: #e6f1fd; border: 1px solid #3d5f86; }
-:root[data-theme="dark"] body.ar #v-ganancias .gan-fecha small, :root[data-theme="dark"] body.ar #v-ganancias .gan-fecha .gan-sem-n { color: #a9c8ea; }
-:root[data-theme="dark"] body.ar #v-ganancias .gan-fecha:focus-within { outline-color: #9cc8f5; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha { background: linear-gradient(180deg, #1d3552, #162a43); color: #e6f1fd; border: 1px solid #3d5f86; }
-  :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha small, :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha .gan-sem-n { color: #a9c8ea; }
-  :root:not([data-theme="light"]) body.ar #v-ganancias .gan-fecha:focus-within { outline-color: #9cc8f5; }
-}
 
 /* ===== v331 (lo pidió Lorena): la web en el NAVEGADOR tiene su propia presentación arriba del Inicio =====
    Solo con display-mode: browser. En la app instalada (standalone/fullscreen/minimal-ui, o navigator.standalone en iPhone:
@@ -3851,3 +3817,46 @@ body.ar .banda-enlace { position: relative; margin: 0 0 14px; padding: 14px 54px
 .mer-abierto .banda-enlace { margin: 12px 14px 0; }
 :root:root body.ar .banda-enlace { scroll-margin-top: 96px; }
 body.mer-abierto-on .modal-velo { z-index: 2200; } /* los pasos para instalar, por encima del anuncio abierto */
+
+/* v525 (Lorena, 29/12/2026: «el calendario que sea del mismo estilo de los diseños de ahora»): los calendarios (Mi calendario, Calendario y las fechas de
+   Mis incentivos) como el Mercadillo y Clientes: cabecera de noche azul con su raya naranja y el dibujo fundido, y el mes en una franja azul igual en todos.
+   Solo aspecto: los colores con significado de cada día no cambian. */
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { display: flex; align-items: center; justify-content: center; position: relative; isolation: isolate; color: #fff; text-align: center; text-wrap: balance; font-size: 1.5rem; line-height: 1.12;
+  min-height: 108px; margin: 4px 0 16px; padding: 34px clamp(16px, (100% - 20rem) * 9999, 86px) 18px; border: 0; border-bottom: 4px solid #f39b2b; border-radius: 18px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  background: radial-gradient(120% 90% at 50% 25%, #1f3f78 0, #152b57 55%, #0c1c3e 100%); }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::before { content: ""; display: block !important; opacity: 1; position: absolute; top: 18px; left: 50%; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #f39b2b; }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista .ar-hic { display: none; }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::after { content: ""; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; opacity: 1; border-radius: 18px 18px 14px 14px; pointer-events: none;
+  background: url(dib/inc-plaza-festiva.webp) 50% 34% / cover no-repeat; -webkit-mask: radial-gradient(ellipse 62% 120% at 50% 50%, rgba(0, 0, 0, .1) 40%, #000 100%); mask: radial-gradient(ellipse 62% 120% at 50% 50%, rgba(0, 0, 0, .1) 40%, #000 100%); }
+@media (min-width: 700px) { body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { font-size: 2.25rem; min-height: 158px; padding: 48px 190px 34px; } body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::before { top: 28px; } }
+/* La franja del mes: ‹ mes › */
+body.ar :is(#v-calendario .cal-cab, #v-micalendario .mc-cab, #v-ganancias .gan-nav) { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; padding: 8px 10px; color: #fff; border-bottom: 3px solid #f39b2b; border-radius: 14px;
+  background: linear-gradient(180deg, #1f3f78, #132750); }
+body.ar :is(#v-calendario .cal-cab, #v-micalendario .mc-cab, #v-ganancias .gan-nav) > .btn-ic { width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; }
+body.ar :is(#v-calendario .cal-cab, #v-micalendario .mc-cab, #v-ganancias .gan-nav) > .btn-ic:hover { background: rgba(255, 255, 255, .24); border-color: #fff; }
+body.ar :is(#v-calendario .cal-cab, #v-micalendario .mc-cab, #v-ganancias .gan-nav) :focus-visible { outline: 3px solid #ffc266; outline-offset: 2px; }
+/* El mes, en su tarjeta */
+body.ar :is(#v-calendario .cal, #v-micalendario .mc-hoja) { padding: 0 14px 14px; overflow: hidden; }
+body.ar :is(#v-calendario .cal-cab, #v-micalendario .mc-cab) { margin: 0 -14px 12px; padding: 10px 14px; border-radius: 0; }
+body.ar #v-micalendario .mc-hoja { margin: 0 0 14px; }
+body.ar #v-calendario .cal-cab .cal-mes-btn { width: 100%; min-width: 0; min-height: 44px; justify-content: center; }
+body.ar #v-calendario .cal-cab h2, body.ar #v-micalendario .mc-cab b { margin: 0; color: #fff; font-family: var(--fa); font-size: min(1.3rem, 6.6vw); font-weight: 800; line-height: 1.15; text-align: center; white-space: normal; }
+body.ar #v-calendario .cal-cab .cal-mes-btn .icono { flex: none; color: #ffc266; }
+body.ar #v-calendario .cal-barra { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+body.ar #v-calendario .cal-barra .cal-vista { flex: 2 1 160px; margin: 0; } body.ar #v-calendario .cal-barra .btn-hoy { flex: 1 1 70px; font-size: 1rem; }
+body.ar #v-micalendario.mc-navidad .mc-cab { padding-top: 28px; }
+#v-micalendario.mc-navidad .mc-cab::before { top: 2px; --tinta: #dfe9fb; }
+/* Los días, con su casilla como en Mi calendario */
+body.ar #v-calendario .dia { border: 1px solid var(--line); }
+body.ar #v-calendario .dia:not(.con-ev, .sel, :hover) { background: var(--card); }
+/* El año: cada mes con su título en azul */
+body.ar #v-calendario .mini-mes { padding: 0 6px 8px; overflow: hidden; }
+body.ar #v-calendario .mini-tit { width: auto; margin: 0 -6px 6px; padding: 4px 10px; box-sizing: border-box; border-radius: 0; background: #1b3769; color: #fff; font-size: min(1rem, 4.6vw); letter-spacing: 0; }
+body.ar #v-calendario .mini-tit:is(:hover, :focus-visible) { background: #28508f; color: #fff; }
+body.ar #v-calendario .mini-mes .mini-tit { min-width: calc(100% + 12px); }
+body.ar #v-calendario .cal-suscribir h2 { font-family: var(--fa); font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+/* Mis incentivos: el día, la semana o el mes que miras */
+body.ar #v-ganancias .gan-nav .gan-fecha:focus-within { outline: 3px solid #ffc266; outline-offset: 2px; }
+body.ar #v-ganancias .gan-nav .gan-fecha { border: 0; border-radius: 10px; background: none; color: #fff; }
+body.ar #v-ganancias .gan-nav .gan-fecha :is(small, .gan-sem-n) { color: #d3e2fb; }
+body.ar #v-ganancias .gan-nav .gan-fecha .vac-chapa { color: #8fe3ea; }
