@@ -2864,6 +2864,8 @@ input.zc-placa-in { font-size: 1.4rem; letter-spacing: .1em; text-align: center;
 .zc-dos[hidden] { display: none; }
 .zc-herr .zc-caja { padding: 16px; }
 @media (min-width: 1000px) { .zc-herr > * { max-width: 760px; } }
+/* v524 (Lorena: en el ordenador quedaba un hueco enorme a la derecha): la columna de las herramientas, centrada */
+@media (min-width: 1000px) { .vista.zc-herr { max-width: 760px; margin-inline: auto; } main:has(> .vista.zc-herr.activa) > .ar-volver { margin-left: calc((100% - 760px) / 2); } }
 /* v174: Mi hora ordinaria, Diccionario del conductor y la explicación de los pluses fijos (Zona Conductores, peticiones n.º 40–43) */
 .zc-grande { background: var(--cond-azul); color: #fff; border-radius: 14px; padding: 18px; text-align: center; margin: 0 0 14px; }
 .zc-grande small { display: block; opacity: .9; }

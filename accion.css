@@ -1903,18 +1903,21 @@ body.ar #v-mercadillo > h1.titulo-vista .ar-hic { display: none; }
 @media (min-width: 700px) { body.ar #v-mercadillo > h1.titulo-vista { font-size: 2.25rem; padding: 48px 160px 34px; background-size: 112px auto, 112px auto, auto; background-position: left 24px bottom 4px, right 24px bottom 4px, 0 0; } body.ar #v-mercadillo > h1.titulo-vista::before { top: 28px; } }
 /* v523 (Lorena: «que se parezcan al Mercadillo»; eligió Clientes A y Compañeros cerca C): la misma noche azul con su raya naranja.
    Clientes = el camión que llega al muelle · Compañeros cerca = dos camiones, cada uno con su punto del mapa (Phosphor map-pin).
-   Los dibujos salen de dib/inc-camion.webp e inc-muelle.webp. Si no cabe (menos de 20 letras de ancho), pasan debajo del título. */
+   Los dibujos salen de dib/inc-camion.webp. Si no cabe (menos de 20 letras de ancho), pasan debajo del título. */
 body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista { --noche: radial-gradient(120% 90% at 50% 25%, #1f3f78 0, #152b57 55%, #0c1c3e 100%);
   display: flex; align-items: center; justify-content: center; position: relative; color: #fff; text-align: center; text-wrap: balance; font-size: 1.5rem; line-height: 1.12; border: 0; border-bottom: 4px solid #f39b2b; border-radius: 18px; margin-bottom: 16px; }
 body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista::before { content: ""; display: block !important; opacity: 1; position: absolute; top: 18px; left: 50%; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #f39b2b; }
 body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista .ar-hic { display: none; }
 body.ar #v-muelles > h1.titulo-vista { min-height: 108px; padding: 34px clamp(16px, (100% - 20rem) * 9999, 86px) clamp(18px, (20rem - 100%) * 9999, 104px);
-  background: url(dib/cab-camion.webp) left -14px bottom 2px / 98px auto no-repeat, url(dib/cab-muelle.webp) right 0 bottom / clamp(92px, (100% - 20rem) * 9999, 122px) auto no-repeat, var(--noche); }
+  background: url(dib/cab-camion.webp) left -14px bottom 2px / 98px auto no-repeat, var(--noche); isolation: isolate; }
+/* v524 (Lorena: «eso queda feo»): el muelle (inc-muelle) de arriba abajo de la cabecera, con un fundido largo hacia el azul; siempre por detrás del título */
+body.ar #v-muelles > h1.titulo-vista::after { content: ""; display: block; position: absolute; z-index: -1; inset: 0 0 0 auto; width: 58%; height: auto; opacity: 1; border-radius: 0 16px 14px 0; pointer-events: none;
+  background: url(dib/inc-muelle.webp) 100% 62% / cover no-repeat; -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .16) 36%, #000 86%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .16) 36%, #000 86%); }
 body.ar #v-companeros > h1.titulo-vista { min-height: 122px; padding: 34px clamp(16px, (100% - 20rem) * 9999, 76px) clamp(18px, (20rem - 100%) * 9999, 122px);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='110' r='108' fill='%23ffc72c' opacity='.22'/%3E%3Cpath fill='%23f39b2b' d='M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32'/%3E%3C/svg%3E") left 34px bottom 84px / 26px auto no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='110' r='108' fill='%23ffc72c' opacity='.22'/%3E%3Cpath fill='%23f39b2b' d='M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32 32 32 0 0 1 32-32'/%3E%3C/svg%3E") right 34px bottom 84px / 26px auto no-repeat,
     url(dib/cab-camion.webp) left -12px bottom 2px / 82px auto no-repeat, url(dib/cab-camion-i.webp) right -12px bottom 2px / 82px auto no-repeat, var(--noche); }
 @media (min-width: 700px) { body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista { font-size: 2.25rem; min-height: 158px; padding: 48px 190px 34px; } body.ar :is(#v-muelles, #v-companeros) > h1.titulo-vista::before { top: 28px; }
-  body.ar #v-muelles > h1.titulo-vista { background-size: 140px auto, 176px auto, auto; background-position: left -18px bottom 2px, right 0 bottom, 0 0; }
+  body.ar #v-muelles > h1.titulo-vista { background-size: 140px auto, auto; background-position: left -18px bottom 2px, 0 0; }
   body.ar #v-companeros > h1.titulo-vista { background-size: 34px auto, 34px auto, 112px auto, 112px auto, auto; background-position: left 46px bottom 113px, right 46px bottom 113px, left -16px bottom 2px, right -16px bottom 2px, 0 0; } }
 /* Mi finiquito: el sobre de la paga (la solapa en V) */
 body.ar #v-finiquito > h1.titulo-vista { color: #2d2414; border-radius: 6px; padding-top: 42px;
