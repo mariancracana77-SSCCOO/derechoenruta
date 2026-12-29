@@ -1,6 +1,6 @@
 /* «Compañeros cerca» y «Mercadillo de compañeros» (v251, peticiones 75 y 76). Módulo separable: solo estilos de
    #v-companeros y #v-mercadillo, con los colores de Zona Conductores (styles.css: --cond-azul, --tarjeta, --linea…). */
-:root { --soc-luz: #ffc531; --soc-luz-yo: #5fd3ff; --soc-mapa: #0b1220; --soc-regalo: #1f8a4c; --soc-cambio: #b45309; --soc-busco: #6b3fa0; --soc-vendo: #2a3f9e; }
+:root { --soc-luz: #ffc531; --soc-luz-yo: #5fd3ff; --soc-mapa: #0b1220; --soc-regalo: #1f8a4c; --soc-cambio: #b45309; --soc-busco: #6b3fa0; --soc-vendo: #2a3f9e; --soc-reservado: #ffc531; --soc-vendido: #b3261e; }
 
 .soc-herr [hidden] { display: none !important; }
 
@@ -131,7 +131,7 @@ body.mer-abierto-on { overflow: hidden; }
 .mer-nums-tit { margin: 0 0 4px; font-weight: 700; }
 .mer-nums table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .mer-nums th, .mer-nums td { padding: 4px 2px; text-align: center; vertical-align: bottom; overflow-wrap: break-word; }
-.mer-nums thead th { font-size: .85rem; color: var(--suave); border-bottom: 1px solid var(--linea); }
+.mer-nums thead th { overflow-wrap: anywhere; hyphens: auto; font-size: .85rem; color: var(--suave); border-bottom: 1px solid var(--linea); }
 .mer-nums tbody th { text-align: left; font-weight: 400; vertical-align: middle; }
 .mer-nums tbody td { font-size: 1.15rem; font-weight: 800; }
 .mer-nums-nota { margin: 4px 0 0; font-size: .85rem; color: var(--suave); }
@@ -162,3 +162,19 @@ body.mer-abierto-on { overflow: hidden; }
 .mer-sel-bot .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
 :root[data-theme="dark"] .mer-sel-barra { background: #1b222c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mer-sel-barra { background: #1b222c; } }
+
+/* v513: «Reservado» y «Vendido» */
+.mer-arriba { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mer-marca { font-size: .95rem; font-weight: 800; border-radius: 999px; padding: 2px 12px; background: var(--soc-reservado); color: #231a00; }
+.mer-marca.vendido { background: var(--soc-vendido); color: #fff; }
+.ya-vendido .mer-foto img { filter: grayscale(.7); opacity: .6; }
+.ya-vendido .mer-precio { text-decoration: line-through; color: var(--suave); }
+.mer-ya { margin: 0; font-weight: 700; color: var(--suave); }
+.mer-como { min-width: 0; }
+.mer-como-b { display: flex; flex-wrap: wrap; gap: 6px; }
+.mer-como-b button { flex: 1 1 auto; min-height: 48px; padding: 6px 12px; font: inherit; font-weight: 700; color: var(--tinta); background: var(--tarjeta); border: 2px solid var(--linea); border-radius: 10px; cursor: pointer; }
+.mer-como-b button[aria-pressed="true"] { background: #1f7a44; border-color: #1f7a44; color: #fff; }
+.mer-como-b button.reservado[aria-pressed="true"] { background: var(--soc-reservado); border-color: var(--soc-reservado); color: #231a00; }
+.mer-como-b button.vendido[aria-pressed="true"] { background: var(--soc-vendido); border-color: var(--soc-vendido); color: #fff; }
+.mer-como-b button:disabled { opacity: .6; }
+.mer-como-b button:focus-visible { outline: 3px solid var(--cond-azul-ic); outline-offset: 2px; }

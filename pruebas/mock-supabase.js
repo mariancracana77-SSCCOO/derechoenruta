@@ -185,7 +185,8 @@
       if (n === "mercadillo_mis_numeros") return ok(SOC.anuncios.filter(a => a.huella === p.p_token).map(num));
       return ok((window.__MER_PANEL || [{ id: 1 }, { id: 3 }]).map(num));
     }
-    if (n === "mercadillo_lista") return ok(SOC.anuncios.filter(a => !a.estado || a.estado === "activo").map(({ tel, huella, estado, ...a }) => a));
+    if (n === "mercadillo_lista") return ok(SOC.anuncios.filter(a => !a.estado || a.estado === "activo").map(({ tel, huella, estado, ...a }) => ({ ...a, whatsapp: a.whatsapp && a.marca !== "vendido" })));
+    if (n === "mercadillo_marcar") { const a = SOC.anuncios.find(x => x.id === p.p_id && x.huella === p.p_token); window.__MARCA = p; if (!a) return ok({ error: "no_es_tuyo" }); a.marca = p.p_marca; return ok({ ok: true }); }
     // v257: cupo de anuncios por móvil (los topes los elige el padre en el panel; null = sin límite)
     if (n === "mercadillo_cupo") { const hoy = SOC.anuncios.filter(a => a.huella === p.p_token && a.estado !== "borrado").length; return ok({ admin: false, tope_dia: SOC.ajustes.mer_tope_dia === undefined ? 3 : SOC.ajustes.mer_tope_dia, hoy, tope_activos: SOC.ajustes.mer_tope_activos === undefined ? 10 : SOC.ajustes.mer_tope_activos, activos: hoy }); }
     if (n === "mercadillo_mios") return ok(SOC.anuncios.filter(a => a.huella === p.p_token && (!a.estado || a.estado === "activo")).map(a => ({ id: a.id, estado: "activo" })));

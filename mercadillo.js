@@ -11,6 +11,8 @@
   const $ = (i) => document.getElementById(i);
   /* textos */
   const TIPOS = [["vendo", "Vendo"], ["regalo", "Regalo"], ["cambio", "Cambio"], ["busco", "Busco"]];
+  // v513 (Lorena): cómo está el anuncio. En la base de datos solo hay «reservado» y «vendido»; la palabra cambia con el tipo
+  const MARCAS = { reservado: "Reservado", vendido: "Vendido", regalo: "Regalado", cambio: "Cambiado" };
   const MOTIVOS = [["engaño", "Parece un engaño"], ["prohibido", "Es algo prohibido o peligroso"], ["ofensivo", "Es ofensivo"], ["datos", "Tiene datos de otra persona"], ["otro", "Otra cosa"]];
   const ERRORES = {
     titulo: "El título tiene que tener entre 3 y 80 letras.",
@@ -40,6 +42,8 @@
   };
   const hex = (n) => { const b = new Uint8Array(n); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2, "0")).join(""); };
   const urlFoto = (r) => sb.storage.from("mercadillo").getPublicUrl(r).data.publicUrl;
+  const marcaTxt = (x) => x.marca === "reservado" ? T(MARCAS.reservado) : x.marca === "vendido" ? T(MARCAS[x.tipo] || MARCAS.vendido) : "";
+  const chapa = (x) => marcaTxt(x) ? `<span class="mer-marca ${x.marca === "vendido" ? "vendido" : "reservado"}">${esc(marcaTxt(x))}</span>` : "";
   const precioTxt = (p) => Number(p) === 0 ? T("Gratis") : Number(p).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " €";
   const hace = (f) => { const d = Math.floor((Date.now() - new Date(f)) / 864e5); return d < 1 ? T("hoy") : d === 1 ? T("ayer") : T("hace {n} días", { n: d }); };
 
@@ -91,6 +95,7 @@
       const [a, b] = await Promise.all([sb.rpc("mercadillo_lista"), g.token ? sb.rpc("mercadillo_mios", { p_token: g.token }) : Promise.resolve({ data: [] })]);
       if (a.error) throw a.error;
       anuncios = Array.isArray(a.data) ? a.data : [];
+      anuncios = [...anuncios.filter(x => x.marca !== "vendido"), ...anuncios.filter(x => x.marca === "vendido")]; // los vendidos, al final
       mios = new Map((Array.isArray(b.data) ? b.data : []).map(x => [x.id, x.estado]));
       await Promise.race([misNumeros(), new Promise(ok => setTimeout(ok, 2000))]); // con poca cobertura la lista sale igual, sin números
     } catch (e) { fallo = true; }
@@ -102,15 +107,17 @@
   // (fotos enteras, que se pasan con el dedo, y todo el texto) al tocarlo.
   function botones(x) {
     const mio = mios.has(x.id);
-    return `${mio ? cifras(x.id) : ""}<div class="mer-botones">
-          ${x.whatsapp ? `<button type="button" class="btn zc-btn mer-wa" data-wa="${+x.id}"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T("Contactar por WhatsApp"))}</button>` : ""}
-          ${mio ? `${mios.get(x.id) === "activo" ? `<button type="button" class="btn sec" data-editar="${+x.id}">${esc(T("Editar mi anuncio"))}</button>` : ""}<button type="button" class="btn sec" data-cerrar="${+x.id}">${esc(T(x.tipo === "vendo" ? "Ya está vendido" : "Ya no lo necesito"))}</button><button type="button" class="btn sec" data-borrar="${+x.id}">${esc(T("Borrar mi anuncio"))}</button>` : `<button type="button" class="mer-denuncia" data-denuncia="${+x.id}">${esc(T("Denunciar anuncio"))}</button>`}
+    const marcas = mio && mios.get(x.id) === "activo" && x.tipo !== "busco" ? `<div class="mer-como" role="group" aria-label="${esc(T("¿Cómo está tu anuncio?"))}"><p class="mer-nums-tit">${esc(T("¿Cómo está tu anuncio?"))}</p>
+          <div class="mer-como-b">${[["", "Disponible"], ["reservado", MARCAS.reservado], ["vendido", MARCAS[x.tipo] || MARCAS.vendido]].map(([k, n]) => `<button type="button" class="${k || "libre"}" data-marca="${k}" data-de="${+x.id}" aria-pressed="${(x.marca || "") === k}">${esc(T(n))}</button>`).join("")}</div></div>` : "";
+    return `${marcas}${mio ? cifras(x.id) : ""}<div class="mer-botones">
+          ${x.marca === "vendido" ? (mio ? "" : `<p class="mer-ya">${esc(T("Ya no está disponible."))}</p>`) : x.whatsapp ? `<button type="button" class="btn zc-btn mer-wa" data-wa="${+x.id}"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T("Contactar por WhatsApp"))}</button>` : ""}
+          ${mio ? `${mios.get(x.id) === "activo" ? `<button type="button" class="btn sec" data-editar="${+x.id}">${esc(T("Editar mi anuncio"))}</button>` : ""}${x.tipo === "vendo" ? "" : `<button type="button" class="btn sec" data-cerrar="${+x.id}">${esc(T("Ya no lo necesito"))}</button>`}<button type="button" class="btn sec" data-borrar="${+x.id}">${esc(T("Borrar mi anuncio"))}</button>` : `<button type="button" class="mer-denuncia" data-denuncia="${+x.id}">${esc(T("Denunciar anuncio"))}</button>`}
         </div>
         <div class="mer-pregunta" data-preg="${+x.id}" hidden></div>`;
   }
   function datos(x, largo) {
     const tipo = (TIPOS.find(t => t[0] === x.tipo) || [, ""])[1];
-    return `<span class="mer-tipo ${esc(x.tipo)}">${esc(T(tipo))}</span>
+    return `<div class="mer-arriba"><span class="mer-tipo ${esc(x.tipo)}">${esc(T(tipo))}</span>${chapa(x)}</div>
         ${largo ? `<h2 id="mer-ab-tit" translate="no">${esc(x.titulo)}</h2>` : `<h3 translate="no"><button type="button" class="mer-abre" data-abre="${+x.id}">${esc(x.titulo)}</button></h3>`}
         ${x.tipo === "vendo" && x.precio != null ? `<p class="mer-precio">${esc(precioTxt(x.precio))}</p>` : ""}
         ${x.texto ? `<p class="mer-texto${largo ? "" : " corto"}" translate="no">${esc(x.texto)}</p>` : ""}
@@ -118,7 +125,7 @@
   }
   function tarjeta(x) {
     const fs = x.fotos || [];
-    return `<article class="panel mer-item${eligiendo && elegidos.has(x.id) ? " elegido" : ""}" data-id="${+x.id}">
+    return `<article class="panel mer-item${x.marca === "vendido" ? " ya-vendido" : ""}${eligiendo && elegidos.has(x.id) ? " elegido" : ""}" data-id="${+x.id}">
       ${fs.length ? `<button type="button" class="mer-foto" data-abre="${+x.id}" aria-label="${esc(T("Ver el anuncio entero"))}"><img src="${esc(urlFoto(fs[0]))}" alt="" loading="lazy">${fs.length > 1 ? `<span class="mer-nfotos">${esc(T("{n} fotos", { n: fs.length }))}</span>` : ""}</button>` : ""}
       <div class="mer-cuerpo">
         ${datos(x, false)}
@@ -136,7 +143,7 @@
   function textoAnuncio(x) {
     const tipo = (TIPOS.find(t => t[0] === x.tipo) || [, ""])[1];
     // v450: mensaje más cuidado (cabecera con la app, datos ordenados, firma con el enlace) y el enlace a «mercadillo/», que enseña la tarjeta con el logo
-    const lin = [`*${String(x.titulo || "").trim()}*`, `${T(tipo)}${x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : ""}`];
+    const lin = [`*${String(x.titulo || "").trim()}*`, `${T(tipo)}${x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : ""}${marcaTxt(x) ? " · " + marcaTxt(x) : ""}`];
     if (x.lugar) lin.push(T("En {sitio}", { sitio: x.lugar }));
     lin.push("", T("Míralo aquí:"), ENLACE_MER + "#anuncio-" + (+x.id));
     return lin.join("\n");
@@ -149,7 +156,7 @@
   const ENLACE_MER = WEB_URL + "mercadillo/?t=3"; // v453: ?t=3 (la página ya no salta a la app sin que la vea una persona)
   function textoVarios(xs, cabecera) {
     const l = xs.slice(0, MAX_COMPARTIR), lin = [`*${cabecera}*`, ""];
-    l.forEach((x, i) => lin.push(`${i + 1}. *${String(x.titulo || "").trim()}*` + (x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : "") + (x.lugar ? " · " + x.lugar : "")));
+    l.forEach((x, i) => lin.push(`${i + 1}. *${String(x.titulo || "").trim()}*` + (x.tipo === "vendo" && x.precio != null ? " · " + precioTxt(x.precio) : "") + (x.lugar ? " · " + x.lugar : "") + (marcaTxt(x) ? " · " + marcaTxt(x) : "")));
     lin.push("", T("Míralos aquí:"), ENLACE_MER + "#anuncios-" + l.map(x => +x.id).join("-"));
     return lin.join("\n");
   }
@@ -157,7 +164,7 @@
   const wa = (texto, clase, html) => `<a class="btn ${clase}" href="${esc(enlaceWhatsApp(texto))}" target="_blank" rel="noopener"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${html}</a>`;
   function pintaComparte() {
     const c = $("mer-comparte"); if (!c) return;
-    const misAct = anuncios.filter(x => mios.get(x.id) === "activo");
+    const misAct = anuncios.filter(x => mios.get(x.id) === "activo" && x.marca !== "vendido");
     c.innerHTML = cargando || fallo ? "" : `<p class="mer-comparte-tit">${esc(T("Compartir por WhatsApp"))}</p>
       <div class="mer-comparte-bot">
         ${wa(textoMercadillo(), "sec", esc(T("El mercadillo")))}
@@ -182,6 +189,8 @@
     pintaBarra();
   }
 
+  const cuerpoAbierto = (x) => `${datos(x, true)}${botones(x)}
+          <a class="btn sec mer-compartir" href="${esc(enlaceWhatsApp(textoAnuncio(x)))}" target="_blank" rel="noopener"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T("Compartir por WhatsApp"))}</a>`;
   function abre(id) {
     const x = anuncios.find(a => a.id === id); if (!x) return;
     cierra(true);
@@ -194,8 +203,7 @@
         <div class="mer-ab-msg zc-ok" role="status" hidden></div>
         ${fs.length ? `<div class="mer-ab-fotos" tabindex="0" aria-label="${esc(T("Fotos del anuncio"))}">${fs.map((r, i) => `<figure><img src="${esc(urlFoto(r))}" alt="${esc(T("Foto {n} de {t}", { n: i + 1, t: fs.length }))}">${fs.length > 1 ? `<figcaption>${esc(T("Foto {n} de {t}", { n: i + 1, t: fs.length }))}</figcaption>` : ""}</figure>`).join("")}</div>
         ${fs.length > 1 ? `<div class="mer-ab-pasa"><button type="button" class="btn sec" data-foto="-1" aria-label="${esc(T("Foto anterior"))}"><svg class="icono p" aria-hidden="true"><use href="#i-izq"/></svg></button><p class="mer-ab-pista">${esc(T("Pasa el dedo de lado o usa las flechas para ver las otras fotos."))}</p><button type="button" class="btn sec" data-foto="1" aria-label="${esc(T("Foto siguiente"))}"><svg class="icono p" aria-hidden="true"><use href="#i-der"/></svg></button></div>` : ""}` : ""}
-        <div class="mer-cuerpo">${datos(x, true)}${botones(x)}
-          <a class="btn sec mer-compartir" href="${esc(enlaceWhatsApp(textoAnuncio(x)))}" target="_blank" rel="noopener"><svg class="icono p" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T("Compartir por WhatsApp"))}</a></div>
+        <div class="mer-cuerpo">${cuerpoAbierto(x)}</div>
       </div>`;
     c.addEventListener("click", acciones);
     document.body.appendChild(c); document.body.classList.add("mer-abierto-on");
@@ -356,6 +364,19 @@
     if (t.dataset.editar) {
       const x = anuncios.find(a => a.id === +t.dataset.editar); if (!x) return;
       cierra(); modoEditar(x); abreForm(true); $("mer-form").scrollIntoView({ block: "start" });
+      return;
+    }
+    // v513: Disponible / Reservado / Vendido. Un toque lo pone y otro lo cambia; el servidor solo deja al móvil que puso el anuncio
+    if (t.dataset.marca !== undefined) {
+      const id = +t.dataset.de, x = anuncios.find(a => a.id === id), m = t.dataset.marca || null; if (!x || (x.marca || null) === m) return;
+      const caja = t.parentNode; caja.querySelectorAll("button").forEach(b => { b.disabled = true; });
+      let mal = "";
+      try { const { data, error } = await sb.rpc("mercadillo_marcar", { p_id: id, p_token: token(), p_marca: m }); if (error) throw error; if (data?.error) mal = ERRORES[data.error] || ERRORES.red; }
+      catch (er) { mal = ERRORES.red; }
+      if (mal) { caja.querySelectorAll("button").forEach(b => { b.disabled = false; }); msg(T(mal), true); return; }
+      x.marca = m; if (m !== "vendido") x.whatsapp = true; // tu anuncio siempre tiene WhatsApp; vendido, no se da
+      pinta(); if (abierto) abierto.querySelector(".mer-cuerpo").innerHTML = cuerpoAbierto(x);
+      const b = (abierto || $("mer-lista")).querySelector(`[data-de="${id}"][data-marca="${m || ""}"]`); if (b) b.focus({ preventScroll: true });
       return;
     }
     if (t.dataset.denuncia) {

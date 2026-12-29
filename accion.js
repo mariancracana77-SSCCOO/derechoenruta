@@ -675,7 +675,7 @@
     if (bv && q) { bv.hidden = false; bv.innerHTML = [[q.hechos, "hechos"], [q.faltan, "faltan"]].map(([k, t]) => `<span><b>${k}</b><small>${esc(tr(t))}</small></span>`).join(""); }
     if (Date.now() - anunciosT < 300000 || document.hidden || !$("v-inicio").classList.contains("activa") || typeof sb === "undefined" || !sb) return;
     anunciosT = Date.now();
-    sb.rpc("mercadillo_lista").then(({ data, error }) => { if (error || !Array.isArray(data)) { anunciosT = 0; return; } ANUNCIOS = data.length; ponCuenta("mercadillo", ANUNCIOS); }, () => { anunciosT = 0; });
+    sb.rpc("mercadillo_lista").then(({ data, error }) => { if (error || !Array.isArray(data)) { anunciosT = 0; return; } ANUNCIOS = data.filter(x => x.marca !== "vendido").length; /* v513: los vendidos no cuentan */ ponCuenta("mercadillo", ANUNCIOS); }, () => { anunciosT = 0; });
   }
   function pintaInicio() {
     pintaDescEscena(); pintaCuentas();

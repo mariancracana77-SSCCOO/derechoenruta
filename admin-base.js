@@ -318,7 +318,7 @@ SECCIONES.compas = {
 const ESTADO_MER = [["activo", "Se ve en la web"], ["oculto", "Oculto por la sección (no se ve)"], ["cerrado", "Quitado por quien lo puso"], ["caducado", "Pasaron 30 días"], ["borrado", "Borrado"]];
 const TIPO_MER = [["vendo", "Vendo"], ["regalo", "Regalo"], ["cambio", "Cambio"], ["busco", "Busco"]];
 SECCIONES.mercadillo = {
-  nombre: "Mercadillo de compañeros", icono: "carro", tabla: "mercadillo_anuncios", columnas: "id, tipo, titulo, texto, precio, lugar, fotos, estado, denuncias, motivos, creado, caduca, actualizado", orden: ["id", false], uno: "anuncio", nuevo: "Añadir anuncio", lista: "aviso", campoColor: "_", oculta: true, volver: "social",
+  nombre: "Mercadillo de compañeros", icono: "carro", tabla: "mercadillo_anuncios", columnas: "id, tipo, titulo, texto, precio, lugar, fotos, estado, marca, denuncias, motivos, creado, caduca, actualizado", orden: ["id", false], uno: "anuncio", nuevo: "Añadir anuncio", lista: "aviso", campoColor: "_", oculta: true, volver: "social",
   intro: "", tituloDe: (x) => x.titulo,
   campos: [
     { k: "estado", l: "¿Se ve en la web?", t: "select", ops: ESTADO_MER, def: "activo", ayuda: "Si un anuncio no está bien (engaño, cosas prohibidas, insultos o datos de otras personas), ponlo en «Oculto por la sección». Con 3 denuncias se oculta solo hasta que lo mires." },
@@ -329,7 +329,7 @@ SECCIONES.mercadillo = {
     { k: "fotos", l: "Fotos", t: "fotos-mer", ayuda: "Marca las que quieras quitar y pulsa Guardar. Las fotos nuevas solo las puede poner quien hizo el anuncio, desde su móvil." },
   ],
   previa: (x) => `<div class="panel calc"><div class="resultado-calc"><span class="rc-tit">${esc(x.titulo || "Anuncio")}</span><span class="rc-num">${x.precio != null && x.precio !== "" ? esc(String(x.precio)) + " <small>euros</small>" : "<small>" + esc((TIPO_MER.find(t => t[0] === x.tipo) || [, ""])[1]) + "</small>"}</span>${x.texto ? `<span class="rc-sub">${esc(x.texto)}</span>` : ""}${Number(x.denuncias) > 0 ? `<span class="rc-sub">Denuncias: ${esc(String(x.denuncias))}${x.motivos ? " (" + esc(String(x.motivos)) + ")" : ""}</span>` : ""}</div></div>`,
-  extracto: (x) => x.texto, chips: (x) => [(ESTADO_MER.find(e => e[0] === x.estado) || [, ""])[1].split(" (")[0], (TIPO_MER.find(t => t[0] === x.tipo) || [, ""])[1], Number(x.denuncias) > 0 ? x.denuncias + (x.denuncias == 1 ? " denuncia" : " denuncias") : null, (x.fotos || []).length ? (x.fotos || []).length + " fotos" : null,
+  extracto: (x) => x.texto, chips: (x) => [(ESTADO_MER.find(e => e[0] === x.estado) || [, ""])[1].split(" (")[0], (TIPO_MER.find(t => t[0] === x.tipo) || [, ""])[1], x.marca === "reservado" ? "Reservado" : x.marca === "vendido" ? ({ regalo: "Regalado", cambio: "Cambiado" }[x.tipo] || "Vendido") : null, Number(x.denuncias) > 0 ? x.denuncias + (x.denuncias == 1 ? " denuncia" : " denuncias") : null, (x.fotos || []).length ? (x.fotos || []).length + " fotos" : null,
     ...(x.num ? [["Visitas", "visitas"], ["Han pulsado «Contactar»", "contactos"]].map(([n, c]) => `${n}: ${+x.num[c + "_hoy"] || 0} hoy · ${+x.num[c + "_semana"] || 0} esta semana · ${+x.num[c + "_total"] || 0} en total`) : [])], fechas: (x) => [x.creado, x.actualizado],
 };
 

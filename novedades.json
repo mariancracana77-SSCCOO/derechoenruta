@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 513,
+   "fecha": "2026-12-29",
+   "titulo": "Reservado y vendido en el Mercadillo",
+   "cambios": [
+    {
+     "que": "En tus anuncios del Mercadillo hay tres botones: «Disponible», «Reservado» y «Vendido». Lo que marques lo ven todos en el anuncio, y lo cambias cuando quieras",
+     "ver": "mercadillo"
+    },
+    {
+     "que": "Un anuncio vendido se queda al final de la lista y ya no deja escribir por WhatsApp. Para quitarlo del todo, «Borrar mi anuncio»",
+     "ver": "mercadillo"
+    }
+   ]
+  },
+  {
    "v": 512,
    "fecha": "2026-12-29",
    "titulo": "Las frases ya no se traducen dos veces, y mejores voces",
