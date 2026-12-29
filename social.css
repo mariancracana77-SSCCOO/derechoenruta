@@ -143,6 +143,15 @@ body.mer-abierto-on { overflow: hidden; }
 /* v449 (lo pidió el padre, por Lorena): compartir por WhatsApp el mercadillo, mis anuncios, cada anuncio o los que elijas */
 .mer-comparte { margin: 0 0 14px; }
 .mer-comparte:empty { display: none; }
+/* v519: recuperar los anuncios propios con un código del panel */
+.mer-recupera { margin: 0 0 14px; border: 1px solid var(--linea); border-radius: 10px; padding: 0 12px; }
+.mer-recupera summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.mer-recupera p { margin: 0 0 10px; }
+.mer-recupera form { padding: 0 0 12px; }
+.mer-rec-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.mer-rec-fila input { flex: 1 1 9em; min-width: 0; width: auto; margin: 0; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+.mer-rec-fila .btn { flex: 1 1 auto; min-height: 44px; }
+#mer-rec-msg { margin: 10px 0 0; }
 .mer-comparte-tit { margin: 0 0 6px; font-weight: 700; }
 .mer-comparte-bot { display: flex; flex-wrap: wrap; gap: 8px; }
 .mer-comparte-bot .btn, .mer-comp-uno { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }

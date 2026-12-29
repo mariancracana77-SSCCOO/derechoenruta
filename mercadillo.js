@@ -28,6 +28,8 @@
     no_hay: "Este anuncio ya no está.",
     no_es_tuyo: "Este anuncio no es de este móvil.",
     red: "No hay conexión. Prueba otra vez.",
+    codigo: "Ese código no vale o ya se ha usado. Pide otro.",
+    veces: "Has probado demasiadas veces. Prueba mañana.",
   };
   /* fin textos */
   if (!$("v-mercadillo")) { window.MercadilloCuentas = { TIPOS, MOTIVOS, ERRORES }; return; }
@@ -253,6 +255,25 @@
       c.textContent = partes.join(" "); c.hidden = false;
     } catch (e) { c.hidden = true; }
   }
+  // v519 (Lorena): al reinstalar la app se pierde la clave que dice qué anuncios son de este móvil. El panel da un código de un solo uso
+  // (mercadillo_codigo) y aquí esos anuncios pasan a este móvil. La clave del móvil no cambia: se usa la que haya (o se crea, como al publicar).
+  $("mer-rec-cod").addEventListener("input", () => { $("mer-rec-msg").hidden = true; });
+  $("mer-rec-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const m = $("mer-rec-msg"), b = $("mer-rec-ok"), c = $("mer-rec-cod"), cod = c.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const di = (t, mal) => { m.textContent = t; m.hidden = !t; m.className = mal ? "zc-error" : "zc-ok"; };
+    if (cod.length !== 8) { di(T("El código tiene 8 letras y números."), true); c.focus(); return; }
+    b.disabled = true; di("");
+    try {
+      const { data, error } = await sb.rpc("mercadillo_recuperar", { p_token: token(), p_codigo: cod });
+      if (error) throw error;
+      if (!data?.ok || !data.n) { di(T(ERRORES[data?.ok ? "codigo" : data?.error] || ERRORES.red), true); b.disabled = false; return; }
+      c.value = "";
+      await carga();
+      di(data.n === 1 ? T("Hecho. Has recuperado 1 anuncio en este móvil.") : T("Hecho. Has recuperado {n} anuncios en este móvil.", { n: +data.n || 0 }));
+    } catch (er) { di(T(ERRORES.red), true); }
+    b.disabled = false;
+  });
   // v260 (lo pidió el padre, por Lorena: «Si es tuyo»): editar un anuncio propio con el mismo formulario
   function modoEditar(x) {
     editando = x ? x.id : null;

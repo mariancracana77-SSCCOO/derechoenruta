@@ -233,7 +233,7 @@ function leerFormulario() {
     if (c.t === "check") fila[c.k] = el.checked;
     else if (c.t === "datetime-local") fila[c.k] = el.value ? new Date(el.value).toISOString() : null;
     else if (c.num) fila[c.k] = parseInt(el.value, 10) || 1;
-    else if (c.t === "number") fila[c.k] = c.dec ? (parseFloat(String(el.value).replace(",", ".")) || 0) : parseInt(el.value || "0", 10);
+    else if (c.t === "number") fila[c.k] = c.nulo && el.value.trim() === "" ? null : c.dec ? (parseFloat(String(el.value).replace(",", ".")) || 0) : parseInt(el.value || "0", 10);
     // v111: un texto opcional vacío se guarda como "" (muchas columnas de texto no admiten null y no dejaba guardar si no se escribía algo);
     // fechas, horas y desplegables opcionales vacíos siguen siendo null
     else { const v = el.value.trim(); fila[c.k] = v || (c.opc && !TEXTO_LIBRE.includes(c.t || "text") ? null : ""); }
@@ -356,7 +356,7 @@ $("ed-guardar").onclick = async () => {
     && !confirm("Esta encuesta ya tiene votos y has quitado o cambiado de sitio alguna opción. Los votos van por posición: pasarían a la opción que ahora ocupa ese lugar.\n\nSi solo has corregido una falta, puedes guardar. ¿Guardar igualmente?")) return marcaFalta("f-opciones", "Deja las opciones con votos en su sitio; las nuevas, al final.");
   if (s.valida) { const m = s.valida(fila); if (m) return marcaFalta("f-" + m[0], m[1]); }
   // Un importe o una coordenada vacíos se guardarían como 0 sin avisar: se pregunta antes
-  const decVacio = camposPlanos(s).find(c => c.t === "number" && c.dec && !c.opc && $("f-" + c.k) && !String($("f-" + c.k).value).trim());
+  const decVacio = camposPlanos(s).find(c => c.t === "number" && c.dec && !c.opc && !c.nulo && $("f-" + c.k) && !String($("f-" + c.k).value).trim());
   if (decVacio && !confirm(`«${decVacio.l}» está vacío y se guardará como 0. ¿Guardar igualmente?`)) return marcaFalta("f-" + decVacio.k, "Rellena: " + decVacio.l.toLowerCase() + ".");
   if (!(await revisarOrtografia(s, fila))) return;
   if (["enlaces", "restricciones", "prohibiciones", "normas"].includes(ED.k) && fila.url && !/^https?:\/\//.test(fila.url)) fila.url = "https://" + fila.url;

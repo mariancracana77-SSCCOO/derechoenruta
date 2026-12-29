@@ -424,6 +424,7 @@ async function pintaSocial() {
       <div class="botones"><button class="btn" id="mer-topes-guardar" type="submit">${icono("check", "p")}Guardar</button></div>
       <p class="msg" id="m-mer-topes"></p>
     </form>
+    <div id="mer-codigo"></div>
     <div id="lista-mercadillo"><p class="fecha-txt">Cargando…</p></div>`;
   const f = $("f-social");
   try {
@@ -477,7 +478,43 @@ async function pintaSocial() {
   z.innerHTML = l.length ? grupo(["oculto"], "Ocultos: míralos") + grupo(["activo"], "Se ven en la web") + grupo(["cerrado", "caducado", "borrado"], "Ya no se ven")
     : `<div class="panel vacio">${icono("carro")}Todavía nadie ha puesto ningún anuncio.</div>`;
   enlazarItems(z);
+  pintaCodigoMercadillo();
   limpiaFotosMercadillo();
+}
+// v519 (Lorena): quien reinstala la app pierde la clave que dice qué anuncios son suyos. Aquí se eligen y se crea un código de un solo uso
+// (RPC mercadillo_codigo, solo admins, 24 horas); al ponerlo en su app, esos anuncios pasan a ese móvil.
+function pintaCodigoMercadillo() {
+  const z = $("mer-codigo"); if (!z) return;
+  const l = datos.mercadillo.filter(x => ["activo", "cerrado", "oculto"].includes(x.estado) && new Date(x.caduca) > new Date());
+  if (!l.length) { z.innerHTML = ""; return; }
+  z.innerHTML = `<details class="panel mer-cod" id="mer-cod"><summary>Devolver sus anuncios a quien ha reinstalado la app</summary>
+      <p>Al reinstalar la app, el móvil ya no sabe qué anuncios son suyos. Marca los de esa persona, crea el código y dáselo. En su app lo pone en «Mercadillo de compañeros», en «¿Has reinstalado la app y tus anuncios ya no salen como tuyos?».</p>
+      <p>Quien ponga el código podrá editar y borrar esos anuncios. Marca solo los suyos y no pongas el código en un grupo.</p>
+      <button type="button" class="btn sec peq" id="mer-cod-todos">Marcar todos</button>
+      <div class="mer-cod-lista">${l.map(x => `<label class="check"><input type="checkbox" value="${+x.id}"><span>${esc(x.titulo)}<small>${esc([x.precio != null ? x.precio + " €" : "", x.lugar || "", "puesto el " + new Date(x.creado).toLocaleDateString("es-ES", { day: "numeric", month: "long" })].filter(Boolean).join(" · "))}</small></span></label>`).join("")}</div>
+      <div class="botones"><button type="button" class="btn" id="mer-cod-crea">Crear el código</button></div>
+      <div id="mer-cod-sale" role="status"></div>
+      <p class="msg" id="m-mer-cod"></p></details>`;
+  const cajas = () => [...z.querySelectorAll(".mer-cod-lista input")];
+  const todos = $("mer-cod-todos"), rotulo = () => { todos.textContent = cajas().every(c => c.checked) ? "Quitar todas las marcas" : "Marcar todos"; };
+  todos.onclick = () => { const v = !cajas().every(c => c.checked); cajas().forEach(c => { c.checked = v; }); rotulo(); };
+  z.querySelector(".mer-cod-lista").onchange = rotulo;
+  $("mer-cod-crea").onclick = async () => {
+    const ids = cajas().filter(c => c.checked).map(c => +c.value), b = $("mer-cod-crea"), s = $("mer-cod-sale");
+    msg("m-mer-cod", ""); s.innerHTML = "";
+    if (!ids.length) return msg("m-mer-cod", "Marca al menos un anuncio.");
+    b.disabled = true;
+    try {
+      const { data, error } = await sb.rpc("mercadillo_codigo", { p_ids: ids });
+      if (error) throw error;
+      if (!data?.ok) throw new Error(data?.error === "permiso" ? "Vuelve a entrar al panel." : "Esos anuncios ya no están. Vuelve a abrir esta página.");
+      const c = data.codigo.slice(0, 4) + " " + data.codigo.slice(4);
+      s.innerHTML = `<p class="mer-cod-num" translate="no">${esc(c)}</p><p>Vale una sola vez y durante 24 horas, para ${data.n === 1 ? "1 anuncio" : +data.n + " anuncios"}.</p><button type="button" class="btn sec" id="mer-cod-copia">${icono("copia", "p")}Copiar el código</button>`;
+      $("mer-cod-copia").onclick = async () => { try { await navigator.clipboard.writeText(c); aviso("Código copiado"); } catch (_) { aviso("Mantén pulsado el código para copiarlo"); } };
+      s.scrollIntoView({ block: "nearest" });
+    } catch (er) { msg("m-mer-cod", errTxt(er)); }
+    b.disabled = false;
+  };
 }
 // v307 (Lorena, 7/12/2026: «el foro lo puedes poner entre los compañeros»): moderar el foro. Nada se borra: «Ocultar» lo quita de
 // la app y «Volver a enseñar» lo devuelve. Con 3 denuncias de móviles conocidos se oculta solo. El nombre de quien escribe no se sabe.

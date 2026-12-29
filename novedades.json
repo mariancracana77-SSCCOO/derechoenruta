@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 519,
+   "fecha": "2026-12-29",
+   "titulo": "Recuperar tus anuncios del Mercadillo",
+   "cambios": [
+    {
+     "que": "Si reinstalas la app, tus anuncios ya no salen como tuyos. Ahora los recuperas con un código: en el panel, «Compañeros y mercadillo», abre «Devolver sus anuncios a quien ha reinstalado la app», marca los anuncios y toca «Crear el código». Después ponlo en la app, en el Mercadillo. Vale una sola vez y durante 24 horas",
+     "ver": "mercadillo"
+    },
+    {
+     "que": "Desde el panel también puedes marcar cualquier anuncio como «Reservado» o «Vendido»: tócalo y cámbialo en «¿Cómo está?»",
+     "ver": "mercadillo"
+    }
+   ]
+  },
+  {
    "v": 518,
    "fecha": "2026-12-29",
    "titulo": "Km Catalunya, distinto de los km que se cobran",

@@ -912,3 +912,13 @@ details.pet-item > summary:focus-visible { outline: 3px solid var(--rojo-ic, var
 
 /* mercadillo: la línea de visitas y «Contactar» es larga y tiene que poder partirse en el móvil */
 #lista-mercadillo .item-adm .etq { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+
+/* v519: código para devolver los anuncios del Mercadillo a quien ha reinstalado la app */
+.mer-cod { margin: 14px 0; padding: 4px 16px 14px; }
+.mer-cod:not([open]) { padding-bottom: 4px; }
+.mer-cod summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.mer-cod-lista { margin: 10px 0; }
+.mer-cod-lista .check { align-items: flex-start; margin: 0; padding: 10px 0; border-top: 1px solid var(--linea); min-height: 44px; }
+.mer-cod-lista .check input { flex: none; margin-top: 2px; }
+.mer-cod-lista small { display: block; font-weight: 400; color: var(--suave); }
+.mer-cod-num { font-size: 2rem; font-weight: 800; letter-spacing: .12em; margin: 12px 0 4px; user-select: all; }
