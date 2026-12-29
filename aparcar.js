@@ -1579,7 +1579,7 @@
   const vozIdioma = () => { const i = miIdioma(); return i && T("Te avisaré en voz alta del próximo aparcamiento abierto.") !== "Te avisaré en voz alta del próximo aparcamiento abierto." ? (window.LOC_MANO?.(i) || i) : "es-ES"; };
   function habla(t) {
     if (!AJ.voz || !("speechSynthesis" in window)) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = vozIdioma(); u.rate = 0.95; speechSynthesis.speak(u); } catch (_) {}
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = vozIdioma(); const v = window.VozMejor && VozMejor.para(u.lang); if (v) { u.voice = v; u.lang = v.lang.replace("_", "-"); } u.rate = 0.95; speechSynthesis.speak(u); } catch (_) {}
   }
   function empiezaViaje(sinDestino = false) {
     if (!("geolocation" in navigator)) { estado("Este móvil no deja saber dónde estás.", true); return; }

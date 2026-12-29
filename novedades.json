@@ -2,6 +2,21 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 512,
+   "fecha": "2026-12-29",
+   "titulo": "Las frases ya no se traducen dos veces, y mejores voces",
+   "cambios": [
+    {
+     "que": "En «Frases y traducciones», la frase en español se queda en español aunque tengas la app en rumano o en otro idioma. Cada frase sale siempre en los dos idiomas que eliges",
+     "ver": "ensenar"
+    },
+    {
+     "que": "Al tocar «Escuchar», la app elige la mejor voz de tu móvil, con el acento de cada país. Si el móvil no tiene voz en ese idioma, te lo dice",
+     "ver": "ensenar"
+    }
+   ]
+  },
+  {
    "v": 511,
    "fecha": "2026-12-27",
    "titulo": "Nueve frases nuevas para enseñar",

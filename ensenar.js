@@ -78,7 +78,7 @@
     document.querySelectorAll("[data-en-modo]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.enModo === "reves") === reves)));
     $("en-modo-t").textContent = reves ? "Dale el móvil: busca y toca la frase en su idioma, y tú la lees en el tuyo." : "Tocas la frase en tu idioma y le sale en el suyo.";
   }
-  const frase = (k) => { const mia = `<span lang="${cod(yo)}">${esc(F[k][yo])}</span>`, suya = `<span lang="${cod(el)}">${esc(F[k][el])}</span>`; return `<button type="button" class="en-f" data-en-n="${k}" translate="no"><b>${reves ? suya : mia}</b><small>${reves ? mia : suya}</small></button>`; };
+  const frase = (k) => { const mia = `<span lang="${cod(yo)}">${esc(F[k][yo])}</span>`, suya = `<span lang="${cod(el)}">${esc(F[k][el])}</span>`; return `<button type="button" class="en-f notranslate" data-en-n="${k}" translate="no"><b>${reves ? suya : mia}</b><small>${reves ? mia : suya}</small></button>`; };
   function lista() {
     if (el === null) return;
     const q = $("en-q").value, hay = !!llano(q), r = hay ? busca(q, el, yo) : [];
@@ -87,6 +87,7 @@
     $("en-lista").innerHTML = hay ? r.map(frase).join("")
       : GRUPOS.map(([g, idx, ic], k) => `<div class="en-tema${k === abierto ? " abierto" : ""}"><h2><button type="button" class="en-tema-b" data-en-g="${k}" aria-expanded="${k === abierto}" aria-controls="en-g${k}"><span class="en-tema-ic">${icono(ic)}</span><span>${esc(g)}</span>${icono("abajo")}</button></h2><div class="en-tema-l" id="en-g${k}"${k === abierto ? "" : " hidden"}>${k === abierto ? idx.map(frase).join("") : ""}</div></div>`).join("");
   }
+  // Las frases llevan translate="no" (y «notranslate» en index.html): ni la app ni el navegador las traducen otra vez (v512)
   function pintaFrase() {
     $("en-caja").hidden = n === null; if (n === null) return;
     const g = $("en-big"), p = $("en-big-es"), [de, a] = reves ? [el, yo] : [yo, el]; // en grande, lo que tiene que leer quien mira
@@ -98,11 +99,12 @@
     if (n === null) return;
     const nota = $("en-voz"), l = L[reves ? yo : el][0];
     if (!VOZ) { nota.textContent = "Este móvil no puede hablar en voz alta. Enséñale la pantalla."; return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance($("en-big").textContent); u.lang = l; u.rate = 0.9;
-    const voces = speechSynthesis.getVoices();
-    const v = voces.find(x => (x.lang || "").replace("_", "-").toLowerCase() === l.toLowerCase()) || voces.find(x => (x.lang || "").toLowerCase().startsWith(l.slice(0, 2)));
-    if (v) u.voice = v; else if (voces.length) nota.textContent = "Puede que este móvil no tenga voz en este idioma. Si no se oye bien, enséñale la pantalla.";
+    speechSynthesis.cancel(); nota.textContent = "";
+    const voces = window.VozMejor ? VozMejor.voces() : [], v = voces.length ? VozMejor.mejor(l, voces) : null;
+    // v512: sin voz de ese idioma no se lee con la de otro (no se entiende): se enseña la pantalla
+    if (voces.length && !v) { nota.textContent = !/Android/i.test(navigator.userAgent) ? "Este móvil no tiene voz en este idioma. Enséñale la pantalla." : "Este móvil no tiene voz en este idioma. Enséñale la pantalla. Puedes bajarla gratis en los ajustes del móvil: busca «texto a voz» y toca «Instalar datos de voz»."; return; }
+    const u = new SpeechSynthesisUtterance(F[n][reves ? yo : el]); u.lang = v ? v.lang.replace("_", "-") : l; u.rate = 0.9; // la frase, tal cual: nunca lo que haya en pantalla
+    if (v) u.voice = v;
     speechSynthesis.speak(u);
   }
   $("v-ensenar").addEventListener("click", (e) => {

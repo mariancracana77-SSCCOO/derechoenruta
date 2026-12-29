@@ -198,13 +198,13 @@
   // ---------- Voz (la del propio móvil: gratis y sin internet) ----------
   const hayVoz = () => "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
   addEventListener("mi-idioma", () => { lang = idiApp(); ponAyudas(); });
-  const vozDe = () => { if (!hayVoz()) return null; const bcp = IDIOMAS.find(x => x[0] === lang)[2]; const vs = speechSynthesis.getVoices() || []; return vs.find(v => v.lang === bcp) || vs.find(v => (v.lang || "").toLowerCase().startsWith(lang)) || null; };
+  const vozDe = () => { if (!hayVoz()) return null; const bcp = IDIOMAS.find(x => x[0] === lang)[2]; return window.VozMejor ? VozMejor.para(bcp) : null; };
   const calla = () => { try { if (hayVoz()) speechSynthesis.cancel(); } catch (_) { /* nada */ } };
   function habla(t, alAcabar) {
     calla();
     const v = voz && vozDe();
     if (!v) return false;
-    try { const ut = new SpeechSynthesisUtterance(t); ut.voice = v; ut.lang = v.lang; ut.rate = 0.92; ut.onend = alAcabar; speechSynthesis.speak(ut); return true; } catch (_) { return false; }
+    try { const ut = new SpeechSynthesisUtterance(t); ut.voice = v; ut.lang = v.lang.replace("_", "-"); ut.rate = 0.92; ut.onend = alAcabar; speechSynthesis.speak(ut); return true; } catch (_) { return false; }
   }
 
   // ---------- Menú «¿Qué quieres hacer?» ----------
