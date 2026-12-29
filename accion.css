@@ -3820,3 +3820,13 @@ body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--f
 .tq-ver { padding: 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; } .tq-ver img { display: block; height: 150px; width: 110px; object-fit: cover; object-position: top; }
 .tq-tot td { white-space: nowrap; } #rg-dia-tique > .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 @media (max-width: 359px) { .tq-tot th, .tq-tot td { padding-inline: 4px; } .modal.tq .tq-tot tbody th { font-size: .95rem; } .tq-tot tbody th > span { gap: 5px; overflow-wrap: normal; } .tq-tot thead th { font-size: .85rem; } }
+
+/* v520 (Lorena, 29/12/2026: «más destacado, para que se vea que aquí vuelves a la pantalla de inicio… con un color que se vea distinto»):
+   el botón «Inicio» de la barra, casa negra en un cuadro amarillo, igual en claro, en oscuro, elegido o no */
+:root:root:root body.ar .ar-nav > a.ar-nav-ini .icono, .gd-barra .gd-ini .icono { box-sizing: border-box; background: #ffc72c; color: #14202e; border-radius: 9px; box-shadow: inset 0 0 0 2px #14202e; }
+:root:root:root body.ar .ar-nav > a.ar-nav-ini .icono { width: 36px; height: 36px; padding: 6px; margin-top: -4px; flex: none; }
+:root:root:root body.ar .ar-nav > a.ar-nav-ini.on .icono { box-shadow: inset 0 0 0 2px #14202e, 0 0 0 2px #0e5fae; }
+:root[data-theme="dark"]:root:root body.ar .ar-nav > a.ar-nav-ini.on .icono { box-shadow: inset 0 0 0 2px #14202e, 0 0 0 2px #4cc3ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):root:root body.ar .ar-nav > a.ar-nav-ini.on .icono { box-shadow: inset 0 0 0 2px #14202e, 0 0 0 2px #4cc3ff; } }
+@media (min-width: 1000px) { :root:root:root body.ar .ar-nav > a.ar-nav-ini .icono { width: 30px; height: 30px; padding: 5px; margin-top: 0; } }
+.gd-barra .gd-ini .icono { padding: 2px; border-radius: 5px; box-shadow: inset 0 0 0 1px #14202e; }

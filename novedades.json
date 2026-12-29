@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 520,
+   "fecha": "2026-12-29",
+   "titulo": "El botón «Inicio» se ve mejor",
+   "cambios": [
+    {
+     "que": "La casa de abajo a la izquierda es ahora negra en un cuadro amarillo, distinta de los demás botones. Con ella vuelves siempre a la pantalla de inicio",
+     "ver": "inicio"
+    }
+   ]
+  },
+  {
    "v": 519,
    "fecha": "2026-12-29",
    "titulo": "Recuperar tus anuncios del Mercadillo",

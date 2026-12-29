@@ -8,11 +8,11 @@
   const L = (s, vars) => (typeof window.trRO === "function" ? window.trRO(s, vars) : s);
   const E = (s) => esc(L(s));
   // el mismo orden que la barra de la app: Inicio, Frases, Incentivos (el redondo del centro), Aparcar y Más
-  const BARRA = ["inicio", "frases", "euro", "aparca", "apps"];
+  const BARRA = ["casa", "frases", "euro", "aparca", "apps"];
 
   // Un móvil dibujado: arriba lo que se ve en la pantalla y abajo la barra de 5 botones con el que hay que pulsar marcado
   const tel = (pantalla, on) => `<div class="gd-tel" aria-hidden="true"><div class="gd-pant">${pantalla}</div>
-    <div class="gd-barra">${BARRA.map(i => `<span class="${i === on ? "on" : ""}">${icono(i)}</span>`).join("")}</div></div>`;
+    <div class="gd-barra">${BARRA.map(i => `<span class="${i === "casa" ? "gd-ini" : ""}${i === on || (i === "casa" && on === "inicio") ? " on" : ""}">${icono(i)}</span>`).join("")}</div></div>`;
   // El navegador: Android (tres puntos arriba) o iPhone (botón Compartir abajo)
   const nav = (modo) => modo === "android"
     ? `<div class="gd-tel gd-nav" aria-hidden="true"><div class="gd-url"><i></i><span class="on">${icono("puntos")}</span></div>
