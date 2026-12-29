@@ -3815,9 +3815,21 @@ body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { display: flex; a
   background: radial-gradient(120% 90% at 50% 25%, #1f3f78 0, #152b57 55%, #0c1c3e 100%); }
 body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::before { content: ""; display: block !important; opacity: 1; position: absolute; top: 18px; left: 50%; width: 56px; height: 4px; margin-left: -28px; border-radius: 2px; background: #f39b2b; }
 body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista .ar-hic { display: none; }
-body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::after { content: ""; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; opacity: 1; border-radius: 18px 18px 14px 14px; pointer-events: none;
-  background: url(dib/inc-plaza-festiva.webp) 50% 34% / cover no-repeat; -webkit-mask: radial-gradient(ellipse 62% 120% at 50% 50%, rgba(0, 0, 0, .1) 40%, #000 100%); mask: radial-gradient(ellipse 62% 120% at 50% 50%, rgba(0, 0, 0, .1) 40%, #000 100%); }
-@media (min-width: 700px) { body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { font-size: 2.25rem; min-height: 158px; padding: 48px 190px 34px; } body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::before { top: 28px; } }
+/* v527 (Lorena, 29/12/2026, eligió la C: «la hoja de hoy y las que vuelan»): la carretera de noche al fondo, hojas sueltas a la izquierda y, a la derecha, el taco con
+   el día y el mes de hoy (.cal-hoy lo pone micalendario.js en data-mes y data-dia, sin texto dentro del título). --cu es la medida del dibujo: 226 unidades = el alto. */
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { --cu: .478px; --pi: 96px; --pd: 96px; overflow: hidden; padding: 34px var(--pd) 18px var(--pi); }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::before { left: calc((100% + var(--pi) - var(--pd)) / 2); }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::after { content: ""; display: block; position: absolute; z-index: -2; inset: 0; width: auto; height: auto; opacity: 1; border-radius: 0; pointer-events: none;
+  background: radial-gradient(ellipse 36% 95% at 50% 55%, #152b57 40%, rgba(21, 43, 87, 0) 100%), var(--hojas, url(dib/cal-hojas.svg)) var(--hx, 0px) 50% / auto calc(226 * var(--cu)) no-repeat, linear-gradient(rgba(21, 43, 87, .7), rgba(16, 33, 70, .76)), url(dib/inc-carretera.webp) 50% 74% / cover no-repeat; }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista > .cal-hoy { position: absolute; z-index: -1; right: 0; bottom: 0; width: calc(196 * var(--cu)); height: calc(226 * var(--cu)); background: url(dib/cal-taco.svg) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista > .cal-hoy::before, body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista > .cal-hoy::after { position: absolute; left: calc(18 * var(--cu)); top: calc(22 * var(--cu)); width: calc(186 * var(--cu)); transform: rotate(6deg); transform-origin: 0 0; box-sizing: border-box; text-align: center; white-space: nowrap; font-family: var(--fa); font-weight: 800; letter-spacing: 0; }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista > .cal-hoy::before { content: attr(data-mes); height: calc(54 * var(--cu)); padding-top: calc(12 * var(--cu)); font-size: calc(33 * var(--cu)); line-height: calc(36 * var(--cu)); letter-spacing: .06em; color: #fff8ea; }
+body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista > .cal-hoy::after { content: attr(data-dia); height: calc(200 * var(--cu)); padding-top: calc(54 * var(--cu)); font-size: calc(108 * var(--cu)); line-height: calc(140 * var(--cu)); color: #14284f; }
+/* En los móviles estrechos y con la letra grande, el título se queda con el sitio de las hojas; el taco no se tapa nunca */
+@media (max-width: 389px) { body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { --pi: 50px; --hx: -48px; } }
+@media (max-width: 699px) { :root:is([data-letra="grande"], [data-letra="muy-grande"]) body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { --pi: 14px; --hojas: none; } }
+@media (max-width: 389px) { :root[data-letra="muy-grande"] body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { --cu: .38px; --pd: 78px; } }
+@media (min-width: 700px) { body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista { --cu: .69px; --pi: 170px; --pd: 170px; font-size: 2.25rem; min-height: 158px; padding: 48px var(--pd) 34px var(--pi); } body.ar :is(#v-calendario, #v-micalendario) > h1.titulo-vista::before { top: 28px; } }
 /* La franja del mes: ‹ mes › */
 body.ar :is(#v-calendario .cal-cab, #v-micalendario .mc-cab, #v-ganancias .gan-nav) { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; padding: 8px 10px; color: #fff; border-bottom: 3px solid #f39b2b; border-radius: 14px;
   background: linear-gradient(180deg, #1f3f78, #132750); }

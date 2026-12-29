@@ -9,6 +9,20 @@
 (function () {
   "use strict";
   const $ = (i) => document.getElementById(i);
+  // v527 (Lorena eligió la C): el taco de la cabecera de «Mi calendario» y «Calendario» enseña el día y el mes de hoy, en el idioma elegido. Va en atributos (lo pinta
+  // accion.css) para no meter texto en el título. Cambia solo a medianoche y al volver a la app.
+  let hojaT;
+  function hojaHoy() {
+    const d = new Date(), i = typeof miIdioma === "function" ? miIdioma() : "";
+    let mes = ""; try { mes = d.toLocaleDateString((i && window.LOC_MANO && window.LOC_MANO(i)) || "es-ES", { month: "short" }).replace(/[.\s]/g, "").slice(0, 4).toUpperCase(); } catch (_) { /* sin el nombre del mes: solo el día */ }
+    for (const v of ["v-calendario", "v-micalendario"]) {
+      const h = document.querySelector("#" + v + " > h1"); if (!h) continue;
+      let s = h.querySelector(".cal-hoy"); if (!s) { s = document.createElement("span"); s.className = "cal-hoy"; s.setAttribute("aria-hidden", "true"); h.append(s); }
+      s.dataset.mes = mes; s.dataset.dia = d.getDate();
+    }
+    clearTimeout(hojaT); hojaT = setTimeout(hojaHoy, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 1) - d);
+  }
+  hojaHoy(); addEventListener("mi-idioma", hojaHoy); addEventListener("hashchange", hojaHoy); document.addEventListener("visibilitychange", () => { if (!document.hidden) hojaHoy(); });
   const V = $("v-micalendario"); if (!V) return;
   const KEY = "ccoo-micalendario", WEB_CCOO = "https://mariancracana77-ssccoo.github.io/SSCCOO/#calendario";
   const ES = (t) => (typeof esc === "function" ? esc(t) : String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]));
