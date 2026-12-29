@@ -2,6 +2,17 @@
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
   {
+   "v": 516,
+   "fecha": "2026-12-29",
+   "titulo": "La voz grabada, también a la primera en iPhone",
+   "cambios": [
+    {
+     "que": "En iPhone, la voz grabada de las frases suena desde la primera vez que tocas «Escuchar»",
+     "ver": "ensenar"
+    }
+   ]
+  },
+  {
    "v": 515,
    "fecha": "2026-12-29",
    "titulo": "Las frases, con voz grabada",
