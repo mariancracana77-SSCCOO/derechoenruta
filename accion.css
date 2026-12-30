@@ -3866,3 +3866,29 @@ body.ar #v-ganancias .gan-nav .gan-fecha:focus-within { outline: 3px solid #ffc2
 body.ar #v-ganancias .gan-nav .gan-fecha { border: 0; border-radius: 10px; background: none; color: #fff; }
 body.ar #v-ganancias .gan-nav .gan-fecha :is(small, .gan-sem-n) { color: #d3e2fb; }
 body.ar #v-ganancias .gan-nav .gan-fecha .vac-chapa { color: #8fe3ea; }
+
+/* v533 (el padre): «Mis aplicaciones» en Inicio: botones que abren las aplicaciones que elige cada uno */
+body.ar .ar-apps { margin: 12px 0 0; padding: 14px; border: 2px solid var(--c-des); border-radius: 14px; background: var(--papel); color: var(--p-ink); min-width: 0; }
+.map-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+body.ar .map-cab h2 { margin: 0; font: 700 1.25rem/1.1 var(--fc); letter-spacing: .01em; color: inherit; }
+.map-elige { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 2px solid currentColor; border-radius: 22px; background: none; color: inherit; font: 700 1rem/1 var(--fa); cursor: pointer; }
+.map-red { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6em), 1fr)); gap: 10px; margin-top: 12px; }
+body.ar .map-red a { display: flex; align-items: center; gap: 10px; min-height: 60px; min-width: 0; padding: 8px 10px; border-radius: 12px; background: var(--c-des); color: #fff; text-decoration: none; }
+.map-red b { font: 700 1rem/1.15 var(--fa); min-width: 0; overflow-wrap: anywhere; }
+.map-ic { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; background: var(--c); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); } .map-ic .icono { width: 24px; height: 24px; color: #fff; }
+.map-red a:focus-visible, .map-elige:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.map-vacio { margin: 8px 0 12px; font-size: 1.05rem; } .map-pon { width: 100%; justify-content: center; min-height: 52px; }
+.map-radar, .modal .map-nota { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; font-size: .97rem; line-height: 1.35; } .map-radar .icono, .map-nota .icono { flex: none; margin-top: 2px; }
+.modal.map-m { max-width: 560px; max-height: calc(100vh - 12px); max-height: calc(100dvh - max(12px, env(safe-area-inset-top))); overflow-y: auto; overscroll-behavior: contain; } .map-m h2:focus { outline: none; }
+.modal .map-lista { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; } .modal .map-lista li { margin: 0; }
+.modal .map-op { display: flex; margin: 0; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px; border-radius: 14px; background: var(--fondo); color: var(--tinta); cursor: pointer; } .modal div.map-op { cursor: default; }
+.map-tx { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; overflow-wrap: anywhere; } .map-tx small { font-size: .95rem; color: var(--suave); }
+.modal .map-op input[type="checkbox"] { flex: none; width: 28px; height: 28px; min-height: 0; margin: 0; outline-offset: 2px; accent-color: #0e5fae; }
+.map-otra { border: 2px solid var(--linea); border-radius: 14px; padding: 0 14px; } .map-otra summary { display: flex; align-items: center; gap: 8px; min-height: 52px; font-weight: 700; cursor: pointer; list-style: none; } .map-otra summary::-webkit-details-marker { display: none; }
+.map-otra ol { margin: 0 0 12px; padding-left: 22px; } .map-otra form { display: grid; gap: 10px; padding-bottom: 14px; } .map-otra label { display: grid; gap: 4px; font-weight: 700; } .map-otra input { width: 100%; min-width: 0; min-height: 48px; margin: 0; } .map-otra .msg:empty, #map-msg:empty { display: none; }
+.map-m .botones .btn { min-height: 52px; flex: 1 1 auto; justify-content: center; }
+:root[data-theme="dark"] body.ar .ar-apps { background: var(--tablero); border: 1px solid var(--tablero-b); color: var(--ink); } :root[data-theme="dark"] body.ar .map-red a { background: #0f2c4c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.ar .ar-apps { background: var(--tablero); border: 1px solid var(--tablero-b); color: var(--ink); } :root:not([data-theme="light"]) body.ar .map-red a { background: #0f2c4c; } }
+/* en el ordenador no hay aplicaciones del móvil que abrir; y el Foro y la Guía, cada uno en su fila (salían uno encima del otro) */
+@media (min-width: 1000px) { .ar-inicio > .ar-apps { grid-column: 1; grid-row: 6; } .ar-inicio > .ar-foro { grid-row: 7; } .ar-inicio > .ar-guia:not(.ar-foro) { grid-row: 8; } body.ar .ar-inicio .ar-inc, body.ar .ar-inicio .ar-des, body.ar .ar-inicio .ar-reg { grid-row: 1 / 9; } }
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) { body.ar .ar-apps { display: none; } }
