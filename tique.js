@@ -412,7 +412,7 @@
   function prepara(r) {
     const hoyU = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
     S.sinDia = r.dia == null || r.dia > hoyU || hoyU - r.dia > 400 * 24 * H;
-    S.base = S.sinDia ? hoyU : r.dia; S.tot = r.tot; S.leido = r;
+    const ult = r.lin[r.lin.length - 1]; S.base = S.sinDia ? hoyU - (hoyU + (ult.ini + ult.dur) * M > Date.now() ? 24 * H : 0) : r.dia; /* sin día: el último en que cabe el tique entero */ S.tot = r.tot; S.leido = r; if (S.sinDia) S.diaMano = false;
     ponDia();
   }
   // Con el día puesto: cada línea a su hora de verdad (el tique va en UTC) y qué es, mirando lo apuntado ese día
@@ -420,10 +420,11 @@
     const now = Date.now(), log = window.RegistroPantalla.log();
     S.lin = S.leido.lin; if (S.lin[0].previo && !tipos(S.lin, S.tot, null).cuadra) S.lin = S.lin.slice(1); // falta más que el rato de antes de la primera línea: la foto no lleva todo
     const L = S.lin, u = L[L.length - 1];
-    S.dia = clave(S.base); S.a = S.base + L[0].ini * M; S.b = Math.min(S.base + (u.ini + u.dur) * M, now); S.futuro = S.a >= now;
-    const lin = L.filter(x => S.base + x.ini * M < S.b);
-    if (!lin.length) { S.filas = []; return; }
-    const r = tipos(lin, lin.length === L.length ? S.tot : null, (i) => minutos(log, S.base + lin[i].ini * M, S.base + (lin[i].ini + lin[i].dur) * M, now));
+    S.dia = clave(S.base); S.a = S.base + L[0].ini * M; const fin = S.base + (u.ini + u.dur) * M;
+    // v531: un tique no puede acabar después de ahora. Si con ese día acaba más tarde, el día está mal: se dice, y no se tira ninguna línea (antes se cortaba a la hora de ahora)
+    S.futuro = fin > now + 10 * M; S.b = fin;
+    const lin = L;
+    const r = tipos(lin, S.tot, S.sinDia ? null : (i) => minutos(log, S.base + lin[i].ini * M, S.base + (lin[i].ini + lin[i].dur) * M, now));
     const sin = (x) => !x.sim && !x.previo && !x.falta, ciegas = lin.filter(sin).length, gemela = (x, i) => lin.some((y, j) => sin(y) && y.dur === x.dur && r.l[j] !== r.l[i]); // sin el dibujo, qué es cada una sale solo de los totales: con más de 3 puede haber varias formas
     S.cuadra = r.cuadra; S.filas = lin.map((x, i) => ({ t: x.mano || r.l[i], mano: !!x.mano, s: S.base + x.ini * M, duda: !!(x.duda || (x.falta && (!r.cuadra || lin.some(y => y.sim)))), hueco: !!x.falta, ciega: x.sim ? !x.mano && x.sim.q !== r.l[i] : x.previo ? !"rx".includes(r.l[i]) : !x.mano && sin(x) && (!r.cuadra || ciegas > 3 || gemela(x, i)) }))
       .filter((f, i, l) => i === 0 || f.t !== l[i - 1].t || f.duda || f.ciega || f.mano || l[i - 1].mano); // el hueco que era lo mismo que la línea de antes
@@ -433,7 +434,7 @@
   const TT = ["c", "o", "d", "r"];
   // Lo leído contra los totales que imprime el propio tique al final. Se vuelve a mirar cada vez que se cambia una línea.
   function totales(suyo) {
-    if (S.futuro || !S.filas.length) return "";
+    if (!S.filas.length) return "";
     if (!S.tot) return `<p class="tq-aviso">${esc(T("En la foto no se ven los totales del final del tique. Haz otra foto de lo que falta y los compruebo."))}</p>`;
     const todo = Math.abs(sumaTot(S.tot) - TT.reduce((n, t) => n + suyo[t], suyo.x)) < 1, mal = [...TT, "x"].filter(t => (todo || (t !== "r" && t !== "x")) && S.tot[t === "x" ? "u" : t] !== suyo[t]); S.suma = todo && !mal.length && !S.filas.some(f => f.ciega || f.duda);
     if (S.suma) return `<p class="tq-ok">${icono("check", "p")}<span>${esc(T("La suma coincide con los totales del final del tique."))}</span></p>`;
@@ -444,7 +445,7 @@
     const now = Date.now(), log = window.RegistroPantalla.log(), mio = minutos(log, S.a, S.b, now), suyo = deTique();
     const filas = S.filas.map((f, i) => {
       const e = i + 1 < S.filas.length ? S.filas[i + 1].s : S.b, d = Math.round((e - f.s) / M), h = minutos(log, f.s, e, now), otros = TT.filter(t => t !== f.t && h[t] > 1);
-      const nada = d - TT.reduce((n, t) => n + h[t], 0), dif = f.t !== "x" && (otros.length > 0 || nada > 1); f.dif = dif;
+      const nada = d - TT.reduce((n, t) => n + h[t], 0), dif = !S.sinDia && !S.futuro && f.t !== "x" && (otros.length > 0 || nada > 1); f.dif = dif;
       const txt = otros.map(t => T(NOM[t]) + " " + largo(h[t])).concat(nada > 1 ? [T("sin apuntar") + " " + largo(nada)] : []).join(" · ");
       if (S.edita === i) return `<li class="tq-f tq-${f.t} tq-ed"><label><span>${esc(T("Qué es"))}</span><select data-tq-t="${i}">${[...TT, "x"].map(t => `<option value="${t}"${t === f.t ? " selected" : ""}>${esc(T(NOM[t]))}</option>`).join("")}</select></label>
         ${i ? `<label><span>${esc(T("Empieza a las"))}</span><input type="time" data-tq-h="${i}" value="${hora(f.s)}"></label>` : ""}<p class="msg err" role="alert" data-tq-msg></p>
@@ -452,16 +453,17 @@
       return `<li class="tq-f tq-${f.t}${dif ? " tq-dif" : ""}"><span class="tq-ic">${icono(ICO[f.t])}</span><span class="tq-tx"><b>${esc(T(NOM[f.t]))}</b><span class="tq-h">${hora(f.s)} → ${hora(e)} · ${largo(d)}</span>${dif && !S.vacio ? `<small>${esc(T("En tu registro: {a}", { a: txt }))}</small>` : ""}${f.duda ? `<small class="tq-duda">${esc(T(f.hueco ? "Aquí falta por leer una línea o más: míralo" : "Esta hora no se lee bien: mírala"))}</small>` : f.ciega ? `<small class="tq-duda">${esc(T("El dibujo no se ve bien: mira qué es"))}</small>` : ""}</span><button type="button" class="tq-cam" data-tq="edita" data-i="${i}" aria-label="${esc(T("Cambiar {a}", { a: T(NOM[f.t]) + " " + hora(f.s) }))}">${icono("editar", "p")}</button></li>`;
     }).join("");
     const nd = S.filas.filter(f => f.dif).length; S.nd = nd;
-    const tit = S.futuro ? T("Ese día todavía no ha llegado") : !nd ? T("Tu registro coincide con el tique") : S.vacio ? T("Ese día no tenías nada apuntado") : nd === 1 ? T("1 diferencia con tu registro") : T("{n} diferencias con tu registro", { n: nd });
+    const tit = S.sinDia ? T("Tique leído. Falta poner el día") : S.futuro ? T("Mira si el día está bien") : !nd ? T("Tu registro coincide con el tique") : S.vacio ? T("Ese día no tenías nada apuntado") : nd === 1 ? T("1 diferencia con tu registro") : T("{n} diferencias con tu registro", { n: nd });
     ventana(`<h2 id="tq-t">${esc(tit)}</h2>
       <label class="tq-campo"><span>${esc(T("Día del tique"))}</span><input type="date" data-tq-dia value="${S.sinDia ? "" : S.dia}" max="${claveLocal(now)}"></label>
       ${S.sinDia ? `<p class="tq-aviso">${esc(T("No he podido leer el día: ponlo tú."))}</p>` : ""}
-      ${S.filas.length ? `<table class="tq-tot"><thead><tr><th scope="col"><span class="sr-only">${esc(T("Actividad"))}</span></th><th scope="col">${esc(T("Tu registro"))}</th><th scope="col">${esc(T("Tique"))}</th></tr></thead><tbody>${TT.map(t => `<tr class="${Math.abs(mio[t] - suyo[t]) > 1 ? "tq-no" : ""}"><th scope="row" class="tq-${t}"><span>${icono(ICO[t], "p")}${esc(T(NOM[t]))}</span></th><td>${largo(mio[t])}</td><td>${largo(suyo[t])}</td></tr>`).join("")}</tbody></table>
-      ${totales(suyo)}${S.nadaMas ? `<p class="tq-aviso" role="alert">${esc(T(S.nadaMas === "otro" ? "Esa foto es de otro día: no la he juntado." : "En esa foto no he podido leer nada nuevo."))}</p>` : ""}${S.futuro || (S.suma && !S.sinDia) || S.fotos.length >= MAX ? "" : botonesFoto(false, true)}
+      ${S.futuro ? `<p class="tq-aviso">${esc(T("Con ese día, el tique acaba más tarde que ahora. Pon el día que es."))}</p>` : ""}
+      ${S.filas.length ? `<table class="tq-tot"><thead><tr><th scope="col"><span class="sr-only">${esc(T("Actividad"))}</span></th>${S.sinDia ? "" : `<th scope="col">${esc(T("Tu registro"))}</th>`}<th scope="col">${esc(T("Tique"))}</th></tr></thead><tbody>${TT.map(t => `<tr class="${!S.sinDia && Math.abs(mio[t] - suyo[t]) > 1 ? "tq-no" : ""}"><th scope="row" class="tq-${t}"><span>${icono(ICO[t], "p")}${esc(T(NOM[t]))}</span></th>${S.sinDia ? "" : `<td>${largo(mio[t])}</td>`}<td>${largo(suyo[t])}</td></tr>`).join("")}</tbody></table>
+      ${totales(suyo)}${S.nadaMas ? `<p class="tq-aviso" role="alert">${esc(T(S.nadaMas === "otro" ? "Esa foto es de otro día: no la he juntado." : "En esa foto no he podido leer nada nuevo."))}</p>` : ""}${(S.suma && !S.sinDia) || S.fotos.length >= MAX ? "" : botonesFoto(false, true)}
       <h3>${esc(T("Lo que dice el tique"))}</h3><p class="tq-sub">${esc(T("El tique va en hora UTC. Aquí ya está en la hora de tu móvil."))}</p><ul class="tq-lista">${filas}</ul>` : ""}
       <p class="msg err" role="alert" id="tq-msg"></p>
-      <div class="tq-fin">${nd && !S.futuro ? `<button type="button" class="btn" data-tq="corrige">${icono("check", "p")}<span>${esc(T("Sí, corregir mi registro"))}</span></button>` : ""}
-        ${S.futuro ? "" : `<button type="button" class="btn${nd ? " sec" : ""}" data-tq="foto">${esc(T(nd ? "Guardar solo la foto" : "Guardar la foto"))}</button>`}<button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
+      <div class="tq-fin">${(nd || S.sinDia) && !S.futuro ? `<button type="button" class="btn" data-tq="corrige">${icono("check", "p")}<span>${esc(T("Sí, corregir mi registro"))}</span></button>` : ""}
+        ${S.futuro ? "" : `<button type="button" class="btn${nd || S.sinDia ? " sec" : ""}" data-tq="foto">${esc(T(nd || S.sinDia ? "Guardar solo la foto" : "Guardar la foto"))}</button>`}<button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
     S.mismo = false;
   }
   const otraVez = () => { S.mismo = true; S.nadaMas = ""; repaso(); };
@@ -482,8 +484,8 @@
     else if (q === "foto") { b.disabled = true; if (await guardaFoto()) { cierra(); pintaDia(); } else { b.disabled = false; fallaFoto(); } }
     else if (q === "corrige") {
       if (S.malaHora) return; b.disabled = true;
-      const foto = await guardaFoto(), s = S, now = Date.now(), nuevo = une(window.RegistroPantalla.log(), s.filas.map(f => ({ t: f.t, s: f.s })), s.a, s.b, now);
-      cierra(); window.DRPonRegistro("corregir con el tique", nuevo, s.a, s.b); pintaDia();
+      const foto = await guardaFoto(), s = S, now = Date.now(), nuevo = une(window.RegistroPantalla.log(), s.filas.filter(f => f.s < now).map(f => ({ t: f.t, s: f.s })), s.a, Math.min(s.b, now), now); // el reloj del tacógrafo puede ir unos minutos por delante
+      cierra(); if (!window.DRPonRegistro("corregir con el tique", nuevo, s.a, Math.min(s.b, now))) alert(T("No se ha podido corregir tu registro. No ha cambiado nada.")); pintaDia();
       if (!foto) alert(T("No se ha podido guardar la foto en este móvil (¿memoria llena?)."));
     }
   }
