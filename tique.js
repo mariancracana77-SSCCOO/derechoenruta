@@ -11,7 +11,7 @@
   const C = "[0-9OoQDdUlI|iSB]", HH = "[hnNbHk]"; // cómo se confunden las cifras y la «h» en el papel térmico
   const reLin = new RegExp(`(?:^|\\s)(${C}{2})\\s?[:.;]\\s?(${C}{2})(?:\\s+(${C}{2,3})\\s?${HH}\\s?(${C}{2})(?!${C})|\\s+\\S{4,6}\\s*$)`);
   const reDur = new RegExp(`(?:^|[^0-9:])(${C}{2,3})\\s?${HH}\\s?(${C}{2})(?!${C})`, "g");
-  const reDia = /(\d{2})[\/.](\d{2})[\/.](\d{4})/;
+  const reDia = /(\d{2})[\/.](\d{2})[\/.](\d{4})/, valeDia = (d) => +d[2] >= 1 && +d[2] <= 12 && +d[1] >= 1 && +d[1] <= 31 && +d[3] >= 2006 && +d[3] < 2100;
   // Texto leído → {dia: ms UTC de las 00:00 | null, impreso: ms | null, lin: [{ini, dur}] en minutos, tot: {c,o,d,r,u} | null}
   function lee(texto) {
     let dia = null, impreso = null, tot = null; const lin = [], filas = String(texto || "").split(/\n/), tras = [];
@@ -24,7 +24,7 @@
       const d = reDia.exec(f);
       if (d && !lin.length) {
         const t = Date.UTC(+d[3], +d[2] - 1, +d[1]), h = /(\d{2})[:.](\d{2})/.exec(f.slice(d.index + 10));
-        if (+d[2] >= 1 && +d[2] <= 12 && +d[1] >= 1 && +d[1] <= 31) { if (h && impreso == null) impreso = t + (+h[1] * 60 + +h[2]) * M; dia = t; }
+        if (valeDia(d)) { if (h && impreso == null) impreso = t + (+h[1] * 60 + +h[2]) * M; dia = t; }
       } else if (lin.length && !tot) {
         const l = [...f.matchAll(reDur)].map(x => cifra(x[1]) * 60 + cifra(x[2]));
         if (l.length) tras.push({ l, km: /km/i.test(f) });
@@ -137,53 +137,28 @@
      La primera lectura solo sirve para saber dónde está la columna de las horas. Con eso se busca cada renglón del papel, se recorta, se
      endereza y se lee solo (nada más que cifras), y se mira el dibujo que lleva delante: volante, martillos, cama o disponibilidad. */
   const med = (l) => { const a = [...l].sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; };
-  // Los dibujos del Reglamento, por su forma (u, v de 0 a 1 dentro de su recuadro)
-  const N = 20, seg = (u, v, a, b, c, d, g) => { const dx = c - a, dy = d - b, t = Math.max(0, Math.min(1, ((u - a) * dx + (v - b) * dy) / (dx * dx + dy * dy))); return Math.hypot(u - a - t * dx, v - b - t * dy) < g; };
-  const FORMA = {
-    c: (u, v) => { const r = Math.hypot(u - .5, v - .5); return Math.abs(r - .44) < .075 || r < .14; },
-    o: (u, v) => seg(u, v, .06, .94, .7, .3, .08) || seg(u, v, .94, .94, .3, .3, .08) || seg(u, v, .1, .3, .3, .1, .13) || seg(u, v, .9, .3, .7, .1, .13),
-    r: (u, v) => u < .14 || (v > .4 && v < .56) || (u > .86 && v > .4),
-    d: (u, v) => u < .12 || u > .88 || v < .12 || v > .88 || seg(u, v, .06, .94, .94, .06, .08),
-  };
-  const suave = (m) => { const o = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const a = x + i, b = y + j; if (a >= 0 && b >= 0 && a < N && b < N) s += m[b * N + a]; } o[y * N + x] = s / 9; }
-    const q = o.reduce((a, b) => a + b, 0) / o.length; let e = 0; for (let i = 0; i < o.length; i++) { o[i] -= q; e += o[i] * o[i]; } e = Math.sqrt(e) || 1; return o.map(x => x / e); };
-  let PLANT = null;
-  // tinta(x, y) → 0..1 dentro del recuadro {x0, y0, x1, y1}. Devuelve cuánto se parece a cada dibujo y el mejor (q, m)
-  function dibujo(tinta, b) {
-    if (!PLANT) { PLANT = {}; for (const k in FORMA) { const m = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) m[y * N + x] = FORMA[k]((x + .5) / N, (y + .5) / N) ? 1 : 0; PLANT[k] = suave(m); } }
-    const m = new Float32Array(N * N), w = (b.x1 - b.x0) / N, h = (b.y1 - b.y0) / N;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) s += tinta(b.x0 + (x + (i + .5) / 3) * w, b.y0 + (y + (j + .5) / 3) * h); m[y * N + x] = s / 9; }
-    const f = suave(m), r = {}; let q = "", mx = -1, seg2 = -1;
-    for (const k in PLANT) { let s = 0; for (let i = 0; i < f.length; i++) s += f[i] * PLANT[k][i]; r[k] = Math.max(0, s); if (s > mx) { seg2 = mx; mx = s; q = k; } else if (s > seg2) seg2 = s; }
-    return mx < .45 || mx - seg2 < .08 ? null : { ...r, q, m: mx };
-  }
-  // De cada renglón hay una o varias lecturas {ini, dur, w}: se queda la combinación en la que cada línea acaba donde empieza la siguiente
-  function elige(filas) {
-    let ops = [{ k: 0, u: null, l: [] }];
-    for (const f of filas) {
-      const sig = [];
-      for (const c of [...f.c, null]) {
-        let m = null;
-        for (const p of ops) { const u = p.u, k = p.k + (c ? c.w + (u ? (u.ini + u.dur === c.ini ? 2 : c.ini <= u.ini ? -4 : 0) : 0) : -.5); if (!m || k > m.k) m = { k, p }; }
-        sig.push({ k: m.k, u: c || m.p.u, l: c ? [...m.p.l, { ini: c.ini, dur: c.dur, sim: f.sim || undefined }] : m.p.l });
-      }
-      ops = sig;
-    }
-    return ops.sort((a, b) => b.k - a.k)[0].l;
-  }
   const valeHora = (a, b, c, d) => a < 24 && b < 60 && d < 60 && c * 60 + d <= DIA && a * 60 + b + c * 60 + d <= DIA + 1;
   // Los renglones con hora y duración de una lectura, con su sitio en la foto
+  // Los 10 signos de «hh:mm hhhmm» van en 11 casillas iguales: con sus centros sale dónde empieza, cuánto mide cada una y la inclinación
+  const CASILLA = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10];
+  function ajusta(B, casilla) {
+    const X = B.map(b => (b.x0 + b.x1) / 2), Y = B.map(b => (b.y0 + b.y1) / 2), r = (u, v) => { const n = u.length, mu = u.reduce((a, b) => a + b, 0) / n, mv = v.reduce((a, b) => a + b, 0) / n; let a = 0, b = 0; u.forEach((x, i) => { a += (x - mu) * (v[i] - mv); b += (x - mu) ** 2; }); return [a / (b || 1), mv, mu]; };
+    const [ca, mx, mi] = r(casilla, X), [sl] = r(X, Y); return ca > 2 ? { ca, x0: mx - ca * (mi + .5), sl } : null;
+  }
   const reAncla = new RegExp(`(${C}{2})\\s?[:.;]\\s?(${C}{2})\\s+(${C}{2})\\s?${HH}\\s?(${C}{2})(?!${C})`);
-  function anclas(datos) {
+  // Si la foto está borrosa y no salen: dos cifras, dos cifras y cinco signos cualesquiera. Solo dice dónde está la columna, no qué pone.
+  const reVaga = /(?:^|\s)(\d\d)\s?([:.;]?)\s?(\d\d)\s+(\S{5})(?=\s|$)/;
+  function anclas(datos, vaga) {
     const out = [];
     for (const b of datos.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) {
       let t = ""; const q = [];
       l.words.forEach((w, i) => { if (i) { t += " "; q.push(null); } for (const s of w.symbols) for (const ch of s.text) { t += ch; q.push(s.bbox); } });
-      const m = reAncla.exec(t); if (!m) continue;
-      const n = m.slice(1).map(cifra); if (!valeHora(...n)) continue;
+      const m = (vaga ? reVaga : reAncla).exec(t); if (!m) continue;
+      const n = vaga ? [+m[1], +m[3], 0, 0] : m.slice(1).map(cifra); if (!valeHora(...n)) continue;
       const B = q.slice(m.index, m.index + m[0].length).filter(Boolean), A = B.slice(0, 2), Z = B.slice(-2), cy = (z) => z.reduce((s, x) => s + (x.y0 + x.y1) / 2, 0) / z.length;
       const x0 = B[0].x0, x1 = B[B.length - 1].x1, ya = cy(A), yz = cy(Z);
-      out.push({ x0, x1, y: ya, h: med(B.map(x => x.y1 - x.y0)), sl: (yz - ya) / Math.max(1, (x1 - x0) * 9 / 11), ini: n[0] * 60 + n[1], dur: n[2] * 60 + n[3] });
+      const a10 = B.length === 10 ? ajusta(B, CASILLA) : vaga && B.length === 9 ? ajusta(B, CASILLA.filter(k => k !== 2)) : null; if (vaga && !a10) continue;
+      out.push({ x0: a10 ? a10.x0 : x0, x1: a10 ? a10.x0 + a10.ca * 11 : x1, ca: a10 ? a10.ca : (x1 - x0) / 11, fina: !!a10, y: ya, h: med(B.map(x => x.y1 - x.y0)), sl: a10 ? a10.sl : (yz - ya) / Math.max(1, (x1 - x0) * 9 / 11), ini: vaga ? null : n[0] * 60 + n[1], dur: vaga ? null : n[2] * 60 + n[3] });
     }
     // solo las de la misma columna (otro papel que asome por detrás no cuenta)
     const w = med(out.map(a => a.x1 - a.x0)), buenas = out.filter(a => Math.abs(a.x1 - a.x0 - w) < w * .25).sort((a, b) => a.y - b.y);
@@ -196,73 +171,196 @@
       return (y) => { if (y <= anc[0].y) return anc[0][k] + (y - anc[0].y) * p; for (let i = 1; i < n; i++) if (y <= anc[i].y) { const a = anc[i - 1], b = anc[i]; return a[k] + (b[k] - a[k]) * (y - a.y) / Math.max(1, b.y - a.y); } return anc[n - 1][k] + (y - anc[n - 1].y) * p; }; };
     return { x0: linea("x0"), x1: linea("x1") };
   }
-  async function renglones(w, c, anc) {
-    const W = c.width, Hh = c.height, px = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, Hh).data;
-    const tinta = (x, y) => { x = Math.round(x); y = Math.round(y); return x < 0 || y < 0 || x >= W || y >= Hh ? 0 : (255 - px[(y * W + x) * 4]) / 255; };
-    const h = med(anc.map(a => a.h)), sl = med(anc.map(a => a.sl)), col = columna(anc), an = med(anc.map(a => a.x1 - a.x0)), car = an / 11;
-    // bandas con tinta en la columna de las horas
-    const y0 = Math.max(0, Math.round(anc[0].y - 30 * h)), y1 = Math.min(Hh - 1, Math.round(anc[anc.length - 1].y + 30 * h)), band = []; let ini = -1;
-    for (let y = y0; y <= y1 + 1; y++) {
-      let s = 0; if (y <= y1) { const a = col.x0(y), b = col.x1(y); for (let x = a; x < b; x += 1) s += tinta(x, y + (x - a) * sl) > .5 ? 1 : 0; }
-      if (s > an * .02) { if (ini < 0) ini = y; } else if (ini >= 0) { band.push([ini, y]); ini = -1; }
-    }
-    const filas = [];
-    for (const [a, b] of band) { const k = Math.max(1, Math.round((b - a) / (h * 1.35))); if (b - a < h * .55 || k > 3) continue; for (let i = 0; i < k; i++) filas.push({ y0: a + (b - a) * i / k, y1: a + (b - a) * (i + 1) / k }); }
-    await w.setParameters({ tessedit_pageseg_mode: "7", tessedit_char_whitelist: "0123456789:h" });
-    const lee1 = async (f, alto, aire) => {
-      const m = (f.y0 + f.y1) / 2, xa = col.x0(m) - car * .6, an2 = col.x1(m) - xa + car * .6, al = (f.y1 - f.y0) + h * aire * 2, z = alto / h, t = lienzo(an2 * z + 40, al * z + 24), g = t.getContext("2d");
-      g.fillStyle = "#fff"; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = "high"; g.translate(20, 12); g.scale(z, z); g.transform(1, -sl, 0, 1, 0, 0);
-      g.drawImage(c, xa, m - al / 2 - Math.abs(sl) * an2, an2, al + 2 * Math.abs(sl) * an2, 0, -Math.abs(sl) * an2, an2, al + 2 * Math.abs(sl) * an2);
-      const d = (await w.recognize(t)).data, q = /^(\d\d)[:.]?(\d\d)(\d\d)h?(\d\d)$/.exec(d.text.replace(/\s/g, "")); if (!q) return null;
-      const n = q.slice(1).map(Number); return valeHora(...n) ? { ini: n[0] * 60 + n[1], dur: n[2] * 60 + n[3], w: .6 + d.confidence / 100 } : null;
-    };
-    const junta = (f, x) => { if (!x) return; const y = f.c.find(z => z.ini === x.ini && z.dur === x.dur); if (y) y.w += x.w; else f.c.push(x); };
-    let nada = 0, visto = false; const ult = anc[anc.length - 1].y;
-    for (const f of filas) {
-      const m = (f.y0 + f.y1) / 2; f.m = m; f.c = [];
-      anc.filter(a => Math.abs(a.y - m) < h * .6).forEach(a => junta(f, { ini: a.ini, dur: a.dur, w: .7 }));
-      if (m > ult + h && nada > 1) continue; // ya se han acabado las líneas de actividad
-      junta(f, await lee1(f, 34, .2)); if (f.c.length) { nada = 0; visto = true; } else if (visto) nada++;
-    }
-    const p0 = filas.findIndex(f => f.c.length), pf = filas.length - 1 - [...filas].reverse().findIndex(f => f.c.length), si = p0 < 0 ? [] : filas.slice(p0, pf + 1);
-    // lo que no enlaza con la de al lado se vuelve a leer a otro tamaño
-    const casa = (x, b) => b && b.c.some(y => x.ini + x.dur === y.ini), seguras = () => si.map((f, i) => f.c.find(x => casa(x, si[i + 1]) || (si[i - 1] && si[i - 1].c.some(y => y.ini + y.dur === x.ini))));
-    let seg1 = seguras();
-    for (let i = 0; i < si.length; i++) if (!seg1[i]) for (const [a, b] of [[46, .3], [26, .12]]) junta(si[i], await lee1(si[i], a, b));
-    // y las que aún fallan se comparan, cifra a cifra, con las ya seguras: es la letra de este mismo tique
-    const celda = (f, i, dx) => { const m = (f.y0 + f.y1) / 2, X = col.x0(m), an2 = (col.x1(m) - X) / 11, x0 = X + (i + dx) * an2, al = h * 1.2, v = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const xx = x0 + (x + .5) / N * an2; v[y * N + x] = tinta(xx, m - al / 2 + (y + .5) / N * al + (xx - X) * sl); } return suave(v); };
-    const SITIO = [0, 1, 3, 4, 6, 7, 9, 10], cif = (x) => (dos(Math.floor(x.ini / 60)) + dos(x.ini % 60) + dos(Math.floor(x.dur / 60)) + dos(x.dur % 60)).split("").map(Number);
-    seg1 = seguras(); const mol = {};
-    si.forEach((f, i) => { if (seg1[i]) cif(seg1[i]).forEach((n, k) => { (mol[n] = mol[n] || []).push(celda(f, SITIO[k], 0)); }); });
-    for (const n in mol) { const m = new Float32Array(N * N); mol[n].forEach(v => v.forEach((x, i) => { m[i] += x; })); const e = Math.sqrt(m.reduce((s, x) => s + x * x, 0)) || 1; mol[n] = m.map(x => x / e); }
-    if (Object.keys(mol).length > 5) si.forEach((f, i) => {
-      if (seg1[i]) return; let mejor = null;
-      for (const dx of [-.2, -.1, 0, .1, .2]) { let suma = 0, peor = 1; const n = SITIO.map(k => { const c1 = celda(f, k, dx); let q = 0, mx = -1; for (const d in mol) { let s = 0; for (let j = 0; j < c1.length; j++) s += c1[j] * mol[d][j]; if (s > mx) { mx = s; q = +d; } } suma += mx; peor = Math.min(peor, mx); return q; }); if (!mejor || suma > mejor.suma) mejor = { suma, peor, n }; }
-      const n = mejor.n, v = [n[0] * 10 + n[1], n[2] * 10 + n[3], n[4] * 10 + n[5], n[6] * 10 + n[7]];
-      if (mejor.peor > .5 && mejor.suma > 8 * .7 && valeHora(...v)) junta(f, { ini: v[0] * 60 + v[1], dur: v[2] * 60 + v[3], w: mejor.suma / 8 });
-    });
-    // dibujo de delante: el grupo de tinta que cae en la misma vertical en casi todas las líneas
-    si.forEach(f => {
-      const X = col.x0(f.m), izq = Math.max(0, Math.round(X - car * 11)), der = Math.round(X - car * .35), ya = f.y0 - h * .35, yb = f.y1 + h * .35, cols = []; let i0 = -1, hueco = 0; f.g = [];
-      for (let x = izq; x <= der + 1; x++) { let s = 0; if (x <= der) for (let y = ya; y < yb; y++) s += tinta(x, y + (x - X) * sl) > .5 ? 1 : 0; cols.push(s);
-        if (s && x <= der) { if (i0 < 0) i0 = x; hueco = 0; } else if (i0 >= 0 && (++hueco > car * .3 || x > der)) { f.g.push([i0, x - hueco + 1]); i0 = -1; hueco = 0; } }
-      f.g = f.g.filter(([a, b]) => b - a > car * .45 && b - a < car * 2.2).map(([a, b]) => ({ a, b, d: X - (a + b) / 2 }));
-    });
-    // de las verticales que salen en la mayoría de líneas, la más cercana a la hora (el borde del papel también hace raya, pero cae más lejos)
-    const todos = si.flatMap(f => f.g.map(g => g.d)), votos = todos.map(d => [d, todos.filter(e => Math.abs(e - d) < car * .7).length]), max = Math.max(0, ...votos.map(v => v[1])), modo = votos.filter(v => v[1] >= max * .6).sort((a, b) => a[0] - b[0])[0];
-    if (modo) si.forEach(f => {
-      const g = f.g.filter(x => Math.abs(x.d - modo[0]) < car * 1.2).sort((a, b) => Math.abs(a.d - modo[0]) - Math.abs(b.d - modo[0]))[0]; if (!g) return;
-      const X = col.x0(f.m), dy = ((g.a + g.b) / 2 - X) * sl, hay = (y) => { for (let x = g.a; x < g.b; x++) if (tinta(x, y) > .5) return true; return false; };
-      // de alto, el trozo seguido más grande cerca del renglón (lo de arriba y lo de abajo es del renglón vecino)
-      const cen = (f.y0 + f.y1) / 2 + dy, tr = []; let i0 = -1, vac = 0; for (let y = Math.round(cen - h * 1.1); y <= cen + h * 1.1; y++) { if (hay(y)) { if (i0 < 0) i0 = y; vac = 0; } else if (i0 >= 0 && ++vac > h * .04) { tr.push([i0, y - vac + 1]); i0 = -1; vac = 0; } } if (i0 >= 0) tr.push([i0, Math.round(cen + h * 1.1)]);
-      const [a, b] = tr.filter(t => t[1] - t[0] > h * .4 && t[1] - t[0] < h * 1.5).sort((p, q) => Math.abs(p[0] + p[1] - 2 * cen) - Math.abs(q[0] + q[1] - 2 * cen))[0] || [0, 0];
-      f.sim = b > a ? dibujo(tinta, { x0: g.a, x1: g.b, y0: a, y1: b }) : null;
-    });
-    await w.setParameters({ tessedit_char_whitelist: "" });
-    const m = anc[0].y, X0 = Math.min(col.x0(m), col.x0(ult)), X1 = Math.max(col.x1(m), col.x1(ult));
-    return { lin: elige(si), h, sl, x0: X0 - car * 10, x1: X1 + car * 6, y0: si.length ? si[0].y0 - h * .3 : 0, y1: si.length ? si[si.length - 1].y1 + h * .3 : Hh };
+  /* ---------- v532 (el padre: «a veces falla, a veces lo hace bien»; medido con 4 tiques de verdad y decenas de fotos estropeadas a propósito) ----------
+     1) Una lectura normal solo para saber dónde está la columna de las horas (anclas). 2) Con eso se endereza el papel entero: giro, perspectiva
+     y curva (endereza). 3) Cada cifra y cada dibujo se compara con la letra del tacógrafo (LETRA) y con la de este mismo tique. 4) Todas las
+     líneas se resuelven a la vez: cada hora más su duración da la hora siguiente (resuelve). */
+  const CA = 16, AL = 20, TC = CA * AL; // recuadro de cada cifra, en puntos del papel ya enderezado
+  const norma = (v) => { let q = 0, e = 0; for (let i = 0; i < v.length; i++) q += v[i]; q /= v.length; for (let i = 0; i < v.length; i++) { v[i] -= q; e += v[i] * v[i]; } e = Math.sqrt(e) || 1; for (let i = 0; i < v.length; i++) v[i] /= e; v.e = e; return v; };
+  // La foto en gris, a un tamaño que aguante cualquier móvil
+  function fuente(bm, lado) {
+    const z = Math.min(1, (lado || 3000) / Math.max(bm.width, bm.height)), c = lienzo(bm.width * z, bm.height * z), g = c.getContext("2d", { willReadFrequently: true });
+    g.imageSmoothingQuality = "high"; g.drawImage(bm, 0, 0, c.width, c.height);
+    const W = c.width, H2 = c.height, p = g.getImageData(0, 0, W, H2).data, v = new Uint8Array(W * H2); for (let i = 0; i < v.length; i++) v[i] = (p[i * 4] * 3 + p[i * 4 + 1] * 6 + p[i * 4 + 2]) / 10;
+    c.width = c.height = 1; return { W, H: H2, v };
   }
-  window.TiqueCuentas = { lee, encaja, tipos, une, minutos, limpia, elige, completa, une2, dibujo };
+  // Recta por mínimos cuadrados con más peso cerca de y: sigue la curva del papel sin temblar con cada renglón
+  function guia(anc, k, an) {
+    return (y) => { let s = 0, sy = 0, sk = 0, yy = 0, yk = 0; for (const a of anc) { const w = Math.exp(-(((a.y - y) / an) ** 2)) + .002, q = a.y - y; s += w; sy += w * q; sk += w * a[k]; yy += w * q * q; yk += w * q * a[k]; }
+      const d = s * yy - sy * sy; return d > 1e-6 * s * s ? (sk * yy - sy * yk) / d : sk / s; };
+  }
+  // El papel estirado: la hora empieza siempre en X0 y cada letra mide ca. Devuelve los grises (v) y de dónde sale cada fila (ys)
+  function endereza(G, anc, ca, raz = () => 1) { // raz(y): cuánto de aplastados están ahí los renglones (papel que se aleja)
+    const izq = 13, der = 9, w = Math.round((izq + 11 + der) * ca), X0 = izq * ca, an = 7 * med(anc.map(a => a.h)) * 1.5;
+    const fx = guia(anc, "x0", an), fc = guia(anc, "ca", an * 2), fs = guia(anc, "sl", an * 2), cm = med(anc.map(a => a.ca)), sm = med(anc.map(a => a.sl));
+    const car = (y) => Math.max(cm * .7, Math.min(cm * 1.4, fc(y))), inc = (y) => Math.max(sm - .06, Math.min(sm + .06, fs(y)));
+    const ys = [], y0 = anc[0].y; for (let y = y0; y > -10 && ys.length < 4000; y -= car(y) / ca * raz(y)) ys.unshift(y); for (let y = y0 + car(y0) / ca * raz(y0); y < G.H + 10 && ys.length < 8000; y += car(y) / ca * raz(y)) ys.push(y);
+    const h = ys.length, v = new Uint8Array(w * h), z = cm / ca, n = Math.max(1, Math.round(z)), { W, H: H2 } = G, g = G.v;
+    const en = (x, y) => { if (x < 0 || y < 0 || x >= W - 1 || y >= H2 - 1) return -1; const i = x | 0, j = y | 0, a = x - i, b = y - j, o = j * W + i; return (g[o] * (1 - a) + g[o + 1] * a) * (1 - b) + (g[o + W] * (1 - a) + g[o + W + 1] * a) * b; };
+    for (let j = 0; j < h; j++) { const y = ys[j], c = car(y) / ca, s = inc(y), x0 = fx(y), r = raz(y); let ult = 200;
+      for (let i = 0; i < w; i++) { const x = x0 + (i - X0 + .5) * c, yy = y + (x - x0) * s; let q = 0, k = 0; for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { const t = en(x + ((a + .5) / n - .5) * c, yy + ((b + .5) / n - .5) * c * r); if (t >= 0) { q += t; k++; } } if (k) ult = q / k; v[j * w + i] = ult; } }
+    return { w, h, v, ys, X0, ca, fx, car, inc };
+  }
+  // La letra de las impresoras de tacógrafo (media de tiques de verdad; solo la forma): cifras, «:», «h» (16×20) y los cuatro dibujos (20×20)
+  const LETRA = {
+    "0": "888adeeeeeec998888agoppppppkd98889gqtrqqqqrsld988cpuphfeffjrtja88ettga9999blvna88furc888889hupb88guqb888888gupb88guqb889988gupb88guqb889988gupb88guqb899988gupb88guqb899988gupb88guqb889988gupb88guqb899988gupb88guqb889988gupb88guqc888888hupb88ftsfa9999akvpb88dqungeeeeirvma88airtqpppprtpf9888bioppppppmfa88889adeeeeeec9988",
+    "5": "9aegggggggggd9999cnrrqqqqrqpjb999drtpnnnnoonha998esshdddddddb9998fsqd999999999998fsqd999999999999fsqgffgffda99999fssoqrrrqnfa9999fsvutrpprtofa998frurmgeeiqtof999dmmhca99bhqula99adca99999bkuob999aa9999999htpc99afea999999htpc99dnohb9999cmuob99cnspgbaacjsulb99afotpjhhlrtne9999afosrrrssmea99999aeklmmmid999999999bccccb99999",
+    "4": "aaaaaaaeffdaaaaaaaaaaadloojbaaaaaaaaabirrsncaaaaaaaaadpspupcaaaaaaaabisomupcaaaaaaaadpsijupcaaaaaaabjsneitqcaaaaaaaeprhchtqdaaaaaabjsmdbhtpdaaaaaaeqrgbagtpdaaaaabksmdaagtpdaaaaafqsicabhtqeaaaabktslihhnuskgdaaepuutrrrtvvtqjbadlpqqpopsvvrnhbabdfffeeflusiecaaaabbbbbbitqebbaaaaabaaaagrodaaaaaaaaaaaadjicaaaaaaaaaaaaaccbaaaa",
+    "7": "cdhjjjjjjiiigdcccenqrrrrrrsrmdcccelooooooquuldcccdfgggggglusgcccccddddddenvoecccccccccccgsuicccccccccccdmvpecccccccccccgsujcccccccccccdlupecccccccccccfrujcccccccccccchusfcccccccccccdmvodcccccccccccfrujccccccccccccitsfcccccccccccdmvodcccccccccccfrujccccccccccccgtsgccccccccccccgsqeccccccccccccfmkdccccccccccccdfeccccccccc",
+    ":": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffffffffffffffffefkmjfffffffffffehquqhffffffffffeisvrhffffffffffegmpmgffffffffffefgggffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffgkmkgffffffffffehquqhffffffffffehquqhffffffffffegknkgfffffffffffffgffffffff",
+    "h": "bbcedbbbbbbbbbbbbbelicbbbbbbbbbbbbgrmcbbbbbbbbbbbbhtncbbbbbbbbbbbbhtodbcddcbbbbbbbiupegmnmidbbbbbbiurlpsstrkdbbbbbiuurpkkntsjbbbbbiuvqhccfouncbbbbiutjcbbbkuodbbbbiurebbbbjuodbbbbiuqdbbbbiupdbbbbiupdbbbbiupdbbbbiupdbbbbiupdbbbbiupdbbbbitpdbbbbiupdbbbbitpdbbbbitpdbbbbitpdbbbbhtodbbbbitodbbbbgplcbbbbgplcbbbbcgfbbbbbdgfbbb",
+    "6": "8888cgiiiie98888888bjpqqqqmf988888bjrrnlmprme9888ajsskecdhlpnd888dqtmd988adkqi988fsrf988899elg988gtqcbeggfdbcb988gtqfjoqqqmf98888gtsoppoprsof8788gtvslfdeiptoe888gtvnd988agptk988gtsf88888aktna78gtqc888888htna78ftpc888888huoa78ftrg98888aluna78dptoe988ahsuk978ahqsohffjquod8788bgosqqqstne977888aglnnookd87788888abcccca87888",
+    "3": "a9acgiijjifba9aaaacjqsrsssogb9aaabjrsonmnqtpfaaaadptmfdcdhptlbaaaeqqgaaaabjuoc9aadlkc9999ahupc9aaaddaa999ahupc9aaaaaaaaaaclupc9aaaaaaabfhksvnb9aaaaaaaenrtvvmb9aaaaaaadkpqtvrgaaaaaaaaacegkrumb9aaaaaaaaaaclvpc9abfea9aaaaaiuqc99dnlcaaaa9aiuqc99eqqhcaaaaclupc99dnsojhgghkrulb99bgorqqpqqrsnea9aabglmnnnnnkebaaaaabdddddedcaaaa",
+    "1": "ccccbbcdfdcccccbcccbbbejkebccccbcccbbdkqpfbbcccbccbbdkruqfbbcccbbbbdkruvrfbbcccbbcdjqttvrfbbcccbbchpspptrgbbccccbdjpnijsrgbbccccbcfjgdhsrgbbcccbbccdccgrrgbbcccbcbccbbgrrgbbcccbccccbbgrrgbbccccccccbbgrrgbbcccbccccbbgrrgbbcccbcbccbbgrrgbbbbbbcccdddisrhdddccbccgjjkottnkjigdbcekopqrtsrppokdccdikkllmmlllkhdbbcdeeeeeeeeeedcb",
+    "2": "aaa9begggfdaaaaaa9abiprrrqmeaaaaa9biqtrpqrsnea9a9airtohffjqsnea9aepupfaaacjrskb9afrrgaaa9aclunb9afnlcaaaa9aitoc9abedaaaa99cmuoc9aaaaaaaa9bisulb9aaaaaaaabirupeaaaaaaaaabirupfa9aaaaaaabirupfa9aaaaaaabirupga99aaaaaabiruogb9aaaaaaabjruofa999aaaaabiruqgbaaaaaaaabirvuoigggffdaaadouvusrrrrqpjbaadlooooooooomhaaaacdddddddddcbaa",
+    "8": "88779eiiihfa87778779hprrqqoga877878gqsnklnqof97787antndbbemsma7777cqsg988ahsqb7777crse8888esrc7777crre8778esrc7777cqtjb88akuqc7777bouqkhhlsvnb7778covussstuunc8779jtvrommnqusi977bpuofbbbcgotoa77cqth98888ahtqb77crse888888esrc77crsf877778ftrc77cptkca999bluqb77akrqljjjjmstk9778dkpqqpqqrqkb87889chiiiiiigb8778788aaaaaaa98877",
+    "9": "88889bdeedb888888888dloppokc8888888eotrqqrrlc88889eotqiffjprmc888bmuqga99biqsj988drtj98888cktoa88erre888889gspb88erqd888888frpb88errf888889htpb88dptmd9889epvpb88ajrsmecbfouvpb888cjrspooqrqupb7889cjpssspiitpb889bbcehhheafspb88bkkb999989htpb88cmphb9889epuna889hoplfcdgourg8888bhprqoortqh988888agnqqqqof98888888adeefec88888",
+    "sr": "dddddddddddddddddddddddddeedddddddddddddddddeiieddddddddddddddddfmmfddddddddddddddddgppgddddddddddddddddgqqgddddddddddddddddgqrhddddddddddddddddgrriedeeddddddddddddgruplkllkkkkjjgdddddgrvtssssrrrrssnfddddgruokkkkkkklotqgddddgrtiddddddddisrhddddgrshddddddddgrrhddddfrshddddddddgqrhddddfqqgddddddddgqqhddddennfddddddddenogdddddhhedddddddddhieddddddddddddddddddeddddddddddddddddddddddddddddddddddddddddd",
+    "so": "aaabbbbbbbbbbababbbabbabbbabbbbbbaaaaaaaabbbbabbaaaaaaaaabbaabbaabedbababedbaaaaaaaacholebbchnlebaaababchqutkcbfottmdaaaaabgquvumcbfqvvtlcaababluvvukbadpvvvsfaaaacnuuvvpfcisvvvthaaaaclpoptupmqusqqrhaababeecdjsvuuqheegdaababbbaafrvvulcbabbaabbbbbacktvvvqgbabbbabbbbbcksurqtupfbbbbbbbbbdkstogejruofbaaaaabdkrsmfbaciqtofbaaaabiqrlebaaachpsndaababjpkdaabaaabhopfbaaabefdaabbbbaabfhdaabaabbaaabbbbbaabbbaa",
+    "sc": "bbbbbbcbbbbbbbbbbbbbbbbccccbbbbbbbbbbbbbbbbbbbbbcccccbbbbbbbbbbbbbcfijjihecbbbbbbbbbcgkorrsrqmiebbbbbbbchprommmmnrrldbbbbbbdmsogddddeksrhbbbbbchrqhccccbbdlsndbbbbcmtlcbchiebbfqshbbbbcoujbbhqsmdbdpuibbbbcoujbcluvsgbdoujbbbbcoujbbisupfbdoujbbbbcnukbbdknhcbdptibbbbbitpfbbcdcbcisrfbbbbbdptnfccccdhqtlcbbbbbchqsolllkmqtpgbbbbbbbcglpstttsplgcbbbbbbbbccgklmlkgcbbbbbbbcbbbbccccccbbbbbbbbbbccbbbbbbbbbbbcbbb",
+    "sd": "aa9aaa9999a9999a9a99aa9aaaa9aaaa99999a99999bcccccccccbbba999a9ahmnmmllmllllkga99a9bmsqooopppqsttnb99a9corkfeeefgmsuvpc99a9cpqfa99aadntuvpc9999cppda99ackstsuqc99a9dqpd99acjrrlkrqd99a9dqpd99ckqrkcfqpd99a9dqpdacjrrkdadpqd9999dppecjrrkda9dqqd9999cprijqrkca99dqqd9999cptpqqkdaa99dqqd99a9coutrlfcbbbaeqqd99a9cntuspljjiiilrpd99a9bkrsrrrrqqqqrsnc99aaaeijiiiiiiijkkgb9aaaaaabbbaaaaabbba999aaaaaaaaaaa999999999",
+  };
+  let MOLDE = null;
+  const emborrona = (v, w) => { const h = v.length / w, o = new Float32Array(v.length); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let s = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) s += v[Math.max(0, Math.min(h - 1, y + j)) * w + Math.max(0, Math.min(w - 1, x + i))]; o[y * w + x] = s / 9; } return o; };
+  // nivel 0: nítida; 1 y 2: la misma letra cada vez más borrosa, para las fotos movidas o desenfocadas
+  const moldes = (nivel) => { if (!MOLDE) { MOLDE = [{}, {}, {}]; for (const k in LETRA) { let v = Float32Array.from(LETRA[k], c => parseInt(c, 32) - 15.5); MOLDE.forEach((m, i) => { if (i) for (let j = 0; j < 2 * i; j++) v = emborrona(v, k.length > 1 ? 20 : CA); m[k] = norma(v.slice()); }); } } return MOLDE[nivel]; };
+  // Un recuadro del papel enderezado (w×h puntos desde x, y; alto: 1 = normal), con la tinta en positivo
+  function trozo(R, x, y, w, h, alto, ancho) {
+    const o = new Float32Array(w * h), m = y + h / 2, cx = x + w / 2; x = Math.round(x);
+    for (let j = 0; j < h; j++) { const yy = Math.max(0, Math.min(R.h - 1, Math.round(m + (j + .5 - h / 2) * alto - .5))) * R.w; for (let i = 0; i < w; i++) { const xx = ancho ? Math.round(cx + (i + .5 - w / 2) * ancho - .5) : x + i; o[j * w + i] = xx < 0 || xx >= R.w ? 0 : -R.v[yy + xx]; } }
+    return norma(o);
+  }
+  const punto = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+  const SITIO = [0, 1, 3, 4, 6, 7, 9, 10], CIF = "0123456789";
+  const cifras = (ini, dur) => (dos(Math.floor(ini / 60)) + dos(ini % 60) + dos(Math.floor(dur / 60)) + dos(dur % 60)).split("").map(Number);
+  // Cuánto se parece lo que hay en (x, y) a «hh:mm hhhmm» (o solo a la mitad de la hora o de la duración)
+  function parecido(R, mol, x, y, alto, sitios, signo) {
+    let s = 0; for (const k of sitios) { const v = trozo(R, x + k * CA, y - AL / 2, CA, AL, alto); let m = -1; for (const c of CIF) for (const t of mol[c]) { const q = punto(v, t); if (q > m) m = q; } s += m; }
+    const [k, c] = signo, v = trozo(R, x + k * CA, y - AL / 2, CA, AL, alto); s += Math.max(...mol[c].map(t => punto(v, t)));
+    return s / (sitios.length + 1);
+  }
+  const HORA = [[0, 1, 3, 4], [2, ":"]], DURA = [[6, 7, 9, 10], [8, "h"]];
+  // Los renglones con hora y duración del papel enderezado
+  function busca(R, mol) {
+    // para buscar, la letra borrosa (aguanta unos puntos de desvío); para afinar el sitio, la nítida
+    const vaga = {}, M2 = moldes(2); for (const c in mol) vaga[c] = [M2[c], ...mol[c].slice(1).map(v => emborrona(emborrona(v, CA), CA)).map(norma)];
+    // la hora y la duración se buscan por separado: donde el papel se dobla, la distancia entre las dos cambia un poco
+    const p = (x, x2, y, a) => (parecido(R, vaga, x, y, a, ...HORA) + parecido(R, vaga, x2, y, a, ...DURA)) / 2, S = [], X = R.X0;
+    const signo = ([k, c], y, dx, a) => { const v = trozo(R, X + dx + k * CA, y - AL / 2, CA, AL, a); return Math.max(...vaga[c].map(t => punto(v, t))); };
+    for (let y = 8; y < R.h - 8; y += 2) { if (trozo(R, X, y - 9, 11 * CA, 18, 1).e < 60) continue; let g = null;
+      for (const a of [1, .75]) { // a tamaño normal y aplastado (el papel que se dobla hacia atrás)
+      const mejor = ([, sg], cerca) => { let q = -1, x = 0; for (const dx of [0, -3, 3, -6, 6, -9, 9, -12, 12]) { if (cerca != null && Math.abs(dx - cerca) > 9) continue; const v = signo(sg, y, dx, a); if (v > q) { q = v; x = dx; } } return [q, x]; };
+      const [q1, h1] = mejor(HORA), [q2, d1] = mejor(DURA, h1); if (q1 + q2 <= .6) continue;
+      const mitades = (l, xs) => { let b = [-1, 0]; for (const x of new Set(xs)) { const q = parecido(R, vaga, X + x, y, a, ...l); if (q > b[0]) b = [q, x]; } return b; }; // la «h» sola engaña a veces: se prueba también donde cae la hora
+      const h2 = mitades(HORA, [h1, 0]), d2 = mitades(DURA, [d1, h2[1], h2[1] - 6, h2[1] + 6]); q = (h2[0] + d2[0]) / 2; if (!g || q > g[0]) g = [q, y, h2[1], d2[1], a]; }
+      if (g) S.push(g); } // primero, solo «:» y «h»: casi todo el papel se descarta aquí
+    const todas = [], filas = [];
+    for (const [m, y, x0, x2, a0] of S) {
+      if (m < .42 || S.some(z => Math.abs(z[1] - y) < 6 && (z[0] > m || (z[0] === m && z[1] < y)))) continue; // solo las cimas
+      let b = { m: -1 }; for (const a of [a0, a0 * .88, a0 * 1.13]) for (const dy of [-3, -1, 1, 3]) { const q = p(X + x0, X + x2, y + dy, a); if (q > b.m) b = { m: q, y: y + dy, a }; }
+      // la hora y la duración, cada una a su altura: dice la inclinación que queda
+      const fin = (lado, x1) => { let c; const va = (m, dx, y) => { const q = parecido(R, m, X + dx, y, b.a, ...lado); if (q > c.m) c = { m: q, dx, y }; };
+        c = { m: -1, dx: x1, y: b.y }; for (let dy = -3; dy < 4; dy++) va(vaga, x1, b.y + dy); let y = c.y; for (const dx of [-4, -3, -2, -1, 1, 2, 3, 4]) va(vaga, x1 + dx, y); const x = c.dx;
+        c.m = -1; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) va(mol, x + dx, y + dy); return c; };
+      const h = fin(HORA, x0), d = fin(DURA, x2); if (h.m + d.m < .96) continue;
+      // en su casilla, «:» y «h» se tienen que parecer más a «:» y «h» que a una cifra (si no, es otro número: el del aparato, el de homologación…)
+      const es = (q, [k, c]) => { const v = trozo(R, X + q.dx + k * CA, q.y - AL / 2, CA, AL, b.a), t = (z) => Math.max(...mol[z].map(m => punto(v, m))); return t(c) > Math.max(...[...CIF].map(t)) - .08; };
+      if (!es(h, HORA[1]) || !es(d, DURA[1])) continue;
+      todas.push({ y: (h.y + d.y) / 2, h, d, a: b.a, m: (h.m + d.m) / 2 });
+    }
+    todas.sort((a, b) => b.m - a.m).forEach(f => { if (!filas.some(g => Math.abs(g.y - f.y) < 12)) filas.push(f); });
+    const tp = med(filas.map(f => f.m)); return filas.filter(f => f.m > tp * .6).sort((a, b) => a.y - b.y);
+  }
+  // Con los renglones encontrados, las anclas otra vez, ahora en todos y más finas
+  const anclasDe = (R, filas) => filas.map(f => { const y = R.ys[Math.max(0, Math.min(R.h - 1, Math.round((f.h.y))))], c = R.car(y) / CA; return { y: y + 0, x0: R.fx(y) + f.h.dx * c, ca: R.car(y) * (1 + (f.d.dx - f.h.dx) / (6 * CA)), sl: R.inc(y) + (f.d.y - f.h.y) / (6 * CA), h: 18 * c, ini: f.ini, dur: f.dur }; });
+  // Todas las líneas a la vez (de todas las formas de leerlas, la que mejor se parece y encaja). filas: [{s: 8 × 10 parecidos, y}] → por fila {ini, dur, seguro} o null
+  const MIN = 1441, BASE0 = 8 * .45;
+  function resuelve(filas) {
+    const n = filas.length; if (!n) return []; const NO = -1e6;
+    // lo que se espera de una línea de verdad en este tique: lo que se parece bastante menos (un total, un número cualquiera) se salta
+    const BASE = Math.max(BASE0, .68 * med(filas.map(f => f.s.reduce((a, c) => a + Math.max(...c), 0))));
+    const paso = filas.length > 2 ? med(filas.slice(1).map((f, i) => f.y - filas[i].y)) : 24;
+    const HO = filas.map(f => { const o = new Float32Array(MIN).fill(NO); for (let m = 0; m < 1440; m++) { const a = m / 60 | 0, b = m % 60; o[m] = f.s[0][a / 10 | 0] + f.s[1][a % 10] + f.s[2][b / 10 | 0] + f.s[3][b % 10] - BASE; } return o; });
+    const DU = filas.map(f => { const o = new Float32Array(MIN).fill(NO); for (let m = 0; m <= 1440; m++) { const a = m / 60 | 0, b = m % 60; o[m] = f.s[4][a / 10 | 0] + f.s[5][a % 10] + f.s[6][b / 10 | 0] + f.s[7][b % 10]; } return o; });
+    const mm = med(filas.map(f => f.m || 1)), salta = filas.map(f => 3 * Math.max(0, (f.m || 1) / mm - .7)); // dejarse una que se ve bien también cuesta
+    const corte = filas.map((f, i) => i && f.y - filas[i - 1].y > paso * 1.5 ? .25 : 1.1); // saltarse una línea: más creíble si en el papel hay un hueco
+    // adelante: E[i][t] = lo mejor hasta la fila i-1 si lo último leído acaba en t; atrás: B[i][t] = lo mejor desde la fila i si lo anterior acaba en t
+    const E = [null], F = []; let e = new Float32Array(MIN); let libre = true, van = 0;
+    for (let i = 0; i < n; i++) {
+      const f = new Float32Array(MIN).fill(NO), s = new Float32Array(MIN); let mx = NO;
+      for (let m = 0; m < 1440; m++) { if (!libre && e[m] > mx) mx = e[m]; f[m] = libre ? 0 : Math.max(-van, e[m], mx - corte[i]); f[m] += HO[i][m]; }
+      let tf = NO; for (const x of f) if (x > tf) tf = x; tf -= 4; s.fill(NO); if (!libre) for (let t = 0; t < MIN; t++) s[t] = e[t] - salta[i]; van += salta[i]; const D = DU[i];
+      for (let m = 0; m < 1440; m++) { const q = f[m]; if (q < tf) continue; for (let d = 0, t = m; t < MIN; d++, t++) { const v = q + D[d]; if (v > s[t]) s[t] = v; } }
+      F.push(f); e = s; libre = false;
+    }
+    const B = []; let b = new Float32Array(MIN); B[n - 1] = b;
+    for (let i = n - 1; i > 0; i--) {
+      const g = new Float32Array(MIN).fill(NO), D = DU[i], s = new Float32Array(MIN); // g[m]: esta fila empieza en m y de ahí en adelante
+      let th = NO; for (const x of HO[i]) if (x > th) th = x; th -= 2.5;
+      for (let m = 0; m < 1440; m++) { if (HO[i][m] < th) continue; let q = NO; for (let d = 0, t = m; t < MIN; d++, t++) { const v = D[d] + b[t]; if (v > q) q = v; } g[m] = q + HO[i][m]; }
+      let mx = NO; for (let t = MIN - 1; t >= 0; t--) { if (t < 1440 && g[t] - corte[i] > mx) mx = g[t] - corte[i]; s[t] = Math.max(b[t] - salta[i], mx, g[t]); } b = s; B[i - 1] = b;
+    }
+    let total = NO; for (const x of e) if (x > total) total = x;
+    // de la última a la primera, por el mejor camino; la ventaja sobre la mejor alternativa dice si es segura
+    const out = new Array(n).fill(null);
+    for (let i = 0; i < n; i++) {
+      const D = DU[i], pm = new Float32Array(1440).fill(NO), dm = new Int16Array(1440); let q = 0, tf = NO; for (const x of F[i]) if (x > tf) tf = x; tf -= 4;
+      for (let m = 0; m < 1440; m++) { const f = F[i][m]; if (f < tf) continue; for (let d = 0, t = m; t < MIN; d++, t++) { const v = f + D[d] + B[i][t]; if (v > pm[m]) { pm[m] = v; dm[m] = d; } } if (pm[m] > pm[q]) q = m; }
+      if (pm[q] < total - 1e-3) continue; // en el mejor camino esta fila no es una línea
+      let otra = NO; for (let m = 0; m < 1440; m++) if (m !== q && pm[m] > otra) otra = pm[m]; for (let d = 0, t = q; t < MIN; d++, t++) if (d !== dm[q]) { const v = F[i][q] + D[d] + B[i][t]; if (v > otra) otra = v; }
+      out[i] = { ini: q, dur: dm[q], seguro: total - otra };
+    }
+    return out;
+  }
+  // El papel enderezado como imagen para el lector general: letra negra sobre blanco, con el contraste de este tique
+  function hoja(R, a, b, u, v, z) {
+    a = Math.max(0, Math.round(a)); b = Math.min(R.h, Math.round(b)); u = Math.max(0, Math.round(u)); v = Math.min(R.w, Math.round(v)); if (b - a < 12) return null;
+    const w = v - u, h = b - a, s = new Uint8Array(w * h); for (let y = 0; y < h; y++) s.set(R.v.subarray((a + y) * R.w + u, (a + y) * R.w + v), y * w);
+    const c = limpia({ W: w, H: h, v: s }, 1.1), t = lienzo(w * z + 40, h * z + 40), g = t.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = "high"; g.drawImage(c, 20, 20, w * z, h * z); return t;
+  }
+  // Los cuatro dibujos: primero en qué vertical van (la misma en todo el tique) y luego cuál es el de cada línea
+  function dibujos(R, filas, nivel) {
+    const M = moldes(nivel), V = moldes(2), T = ["c", "o", "d", "r"], ve = (m, f, x, dy, z) => { const v = trozo(R, x - 10, f.h.y + dy - 10, 20, 20, f.a * z, z), r = {}; T.forEach(k => { r[k] = Math.max(0, punto(v, m["s" + k])); }); return r; }, tope = (r) => Math.max(...T.map(k => r[k]));
+    // el mejor sitio para el dibujo de una línea; lejos de su renglón ya es el del vecino
+    const mira = (f, x, z, l) => { let b = null; for (let dx = -l; dx <= l; dx++) for (let dy = -Math.min(7, l); dy <= Math.min(7, l); dy++) { const r = ve(M, f, x + f.h.dx + dx, dy, z), m = tope(r), v = m - .025 * Math.max(0, Math.abs(dy) - 3); if (!b || v > b.v) b = { ...r, m, v }; } return b; };
+    // cada aparato los imprime de un tamaño: para cada uno, la vertical con la letra borrosa; y el tamaño, con la nítida en unas cuantas líneas
+    const unas = filas.filter((_, i) => i % Math.max(1, Math.ceil(filas.length / 8)) === 0); let mejor = { s: 0 };
+    for (const z of [1, .85, 1.15, 1.3, 1.5]) {
+      let c = { s: 0 }; for (let x = R.X0 - 12 * CA; x < R.X0 - CA; x += 3) { let s = 0; for (const f of filas) { let m = 0; for (const dy of [-3, 0, 3]) m = Math.max(m, tope(ve(V, f, x + f.h.dx, dy, z))); s += m; } if (s > c.s) c = { s, x }; }
+      if (!c.s) continue; const s = unas.reduce((n, f) => n + mira(f, c.x, z, 4).v, 0) / unas.length + (z === 1 ? .04 : 0); if (s > mejor.s) mejor = { s, x: c.x, z };
+    }
+    if (mejor.s < .45) return;
+    filas.forEach(f => { let b = mira(f, mejor.x, mejor.z, 5); if (b.m < .75) { const o = mira(f, mejor.x, mejor.z, 10); if (o.v > b.v) b = o; }
+      b.q = T.find(k => b[k] === b.m); const seg2 = Math.max(...T.filter(k => k !== b.q).map(k => b[k])); f.sim = b.m < .5 || b.m - seg2 < .07 ? null : b; });
+  }
+  async function renglones(w, G, anc) {
+    const mol = {}; let M = moldes(0), nivel = 0; for (const c of CIF + ":h") mol[c] = [M[c]];
+    let R = endereza(G, anc, CA), filas = [];
+    // la letra de este mismo tique, sacada de lo que ya se leyó y enlaza con la línea de al lado
+    const propia = (L) => { const P = {}; L.forEach(f => { cifras(f.ini, f.dur).forEach((n, k) => (P[n] = P[n] || []).push(trozo(R, R.X0 + (k < 4 ? f.h : f.d).dx + SITIO[k] * CA, (k < 4 ? f.h : f.d).y - AL / 2, CA, AL, f.a))); [[":", f.h, 2], ["h", f.d, 8]].forEach(([c, q, k]) => (P[c] = P[c] || []).push(trozo(R, R.X0 + q.dx + k * CA, q.y - AL / 2, CA, AL, f.a))); });
+      for (const c in P) if (P[c].length > 1) { const m = new Float32Array(TC); P[c].forEach(v => v.forEach((x, i) => { m[i] += x; })); mol[c] = [M[c], norma(m)]; } };
+    const enR = (a) => { let j = 0; while (j < R.h - 1 && R.ys[j] < a.y) j++; return { ...a, h: { dx: 0, y: j }, d: { dx: 0, y: j }, a: 1 }; };
+    propia(anc.filter((a, i) => a.ini != null && ((anc[i + 1] && a.ini + a.dur === anc[i + 1].ini) || (anc[i - 1] && anc[i - 1].ini + anc[i - 1].dur === a.ini))).map(enR));
+    for (let v = 0, antes = 0; v < 3; v++) { // la segunda vez, con todas las líneas de guía
+      filas = busca(R, mol); if (filas.length < 2) break;
+      const cual = (n) => { const q = moldes(n); let s = 0; filas.slice(0, 24).forEach(f => SITIO.forEach((k, i) => { const o = i < 4 ? f.h : f.d, t = trozo(R, R.X0 + o.dx + k * CA, o.y - AL / 2, CA, AL, f.a); s += Math.max(...[...CIF].map(c => punto(t, q[c]))); })); return s; }, S = [0, 1, 2].map(cual); nivel = S.indexOf(Math.max(...S)); M = moldes(nivel); for (const c in mol) mol[c][0] = M[c];
+      if (v < 1 || (v < 2 && filas.length > antes + 1)) { antes = filas.length; // y con todos los renglones a la misma distancia, aunque el papel suba o baje
+        const dd = filas.slice(1).map((f, i) => ({ y: R.ys[Math.round((f.y + filas[i].y) / 2)], d: f.y - filas[i].y })).filter(x => x.d > 15 && x.d < 30), z = dd.map(x => ({ y: x.y, k: x.d / 23.6 })), g = z.length > 3 ? guia(z, "k", 2.5 * med(anc.map(a => a.h)) * 1.5) : null, ca0 = z[0], ca1 = z[z.length - 1];
+        R = endereza(G, anclasDe(R, filas), CA, g ? (y) => Math.max(.6, Math.min(1.25, g(Math.max(ca0.y, Math.min(ca1.y, y))))) : undefined); } else break;
+    }
+    const tp = med(filas.map(f => f.m)); filas = filas.filter(f => f.m > tp * .78); if (!filas.length) return null; // lo que se parece bastante menos que las demás no es una línea
+    const lineas = () => {
+      filas.forEach(f => { f.s = SITIO.map((k, i) => { const q = i < 4 ? f.h : f.d, v = trozo(R, R.X0 + q.dx + k * CA, q.y - AL / 2, CA, AL, f.a); return [...CIF].map(c => Math.max(...mol[c].map(t => punto(v, t)))); }); });
+      const an = anc.filter(a => a.ini != null).map(enR); filas.forEach(f => { const a = an.find(x => Math.abs(x.h.y - f.y) < 9); if (a) cifras(a.ini, a.dur).forEach((n, k) => { f.s[k][n] += .06; }); });
+      return resuelve(filas);
+    };
+    let sol = lineas(); const seg1 = sol.map((s, i) => s && s.seguro > .3 ? { ...filas[i], ...s } : null).filter(Boolean);
+    if (seg1.length > 3) { propia(seg1); sol = lineas(); }
+    const si = []; sol.forEach((s, i) => { if (s) si.push(Object.assign(filas[i], s)); }); if (si.length < 2) return null;
+    dibujos(R, si, nivel);
+    return { R, mol, filas: si, lin: si.filter(f => f.dur > 0).map(f => ({ ini: f.ini, dur: f.dur, sim: f.sim || undefined, floja: f.seguro < .12 })) };
+  }
+  window.TiqueCuentas = { lee, encaja, tipos, une, minutos, completa, une2, resuelve, dibujos };
 
   /* ---------- Pantalla ---------- */
   if (typeof document === "undefined" || !document.getElementById("v-registro")) return;
@@ -293,64 +391,133 @@
       if (blob.size <= 150 * 1024 || lado === 1100) return { w: c.width, h: c.height, blob, cuando: Date.now() };
     }
   }
-  // Para leer: blanco y negro según la luz de alrededor (quita sombras y arrugas)
-  function limpia(bm) { 
-    const z = Math.min(1.6, 3600 / Math.max(bm.width, bm.height)), c = lienzo(bm.width * z, bm.height * z), g = c.getContext("2d", { willReadFrequently: true });
-    g.drawImage(bm, 0, 0, c.width, c.height);
-    const w = c.width, h = c.height, im = g.getImageData(0, 0, w, h), p = im.data, n = w * h, gris = new Uint8ClampedArray(n), suma = new Float64Array((w + 1) * (h + 1));
-    for (let i = 0; i < n; i++) gris[i] = (p[i * 4] * 3 + p[i * 4 + 1] * 6 + p[i * 4 + 2]) / 10;
-    for (let y = 0; y < h; y++) { let f = 0; for (let x = 0; x < w; x++) { f += gris[y * w + x]; suma[(y + 1) * (w + 1) + x + 1] = suma[y * (w + 1) + x + 1] + f; } }
-    const R = Math.max(12, Math.round(w / 40));
-    for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - R), y1 = Math.min(h, y + R + 1);
-      for (let x = 0; x < w; x++) { const x0 = Math.max(0, x - R), x1 = Math.min(w, x + R + 1), A = (y1 - y0) * (x1 - x0);
-        const med = (suma[y1 * (w + 1) + x1] - suma[y0 * (w + 1) + x1] - suma[y1 * (w + 1) + x0] + suma[y0 * (w + 1) + x0]) / A, v = gris[y * w + x], i = (y * w + x) * 4;
-        const o = Math.max(0, Math.min(255, 255 - (med * .9 - v) * 5)); p[i] = p[i + 1] = p[i + 2] = o; } }
+  // Para la primera lectura: letra negra sobre blanco según la luz de alrededor (quita sombras y arrugas) y el contraste que tenga el papel
+  function limpia(G, fuerza) {
+    const { W: w, H: h, v } = G, c = lienzo(w, h), g = c.getContext("2d", { willReadFrequently: true }), im = g.createImageData(w, h), p = im.data, R = Math.max(12, Math.round(w / 40)), med1 = alrededor(v, w, h, R);
+    // contraste: cuánto más oscura que el papel es la letra más negra
+    const cu = new Uint32Array(256); let n = 0; for (let i = 0; i < v.length; i += 3) if (med1[i] > 25) { cu[Math.max(0, Math.min(255, Math.round((med1[i] - v[i]) / med1[i] * 255)))]++; n++; }
+    let a = 0, k = 255; while (k > 0 && (a += cu[k]) < n * .01) k--; const t = Math.max(.05, Math.min(.5, k / 255)) * fuerza;
+    for (let i = 0; i < v.length; i++) { const d = (med1[i] - v[i]) / Math.max(20, med1[i]); p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = 255 - Math.max(0, Math.min(255, (d - t * .35) / (t * .5) * 255)); p[i * 4 + 3] = 255; }
     g.putImageData(im, 0, 0); return c;
   }
-  const bien = (r) => r.lin.length > 2 && !r.lin.some(x => x.duda || x.falta);
+  // Media de los grises de alrededor (R puntos a cada lado), por filas y columnas: sin gastar memoria del móvil
+  function alrededor(v, w, h, R) {
+    const o = new Uint8Array(w * h), col = new Uint32Array(w); let filas = 0;
+    for (let y = 0; y <= Math.min(h - 1, R); y++) { for (let x = 0; x < w; x++) col[x] += v[y * w + x]; filas++; }
+    for (let y = 0; y < h; y++) {
+      if (y) { if (y + R < h) { for (let x = 0; x < w; x++) col[x] += v[(y + R) * w + x]; filas++; } if (y - R - 1 >= 0) { for (let x = 0; x < w; x++) col[x] -= v[(y - R - 1) * w + x]; filas--; } }
+      let s = 0, n = 0; for (let x = 0; x <= Math.min(w - 1, R); x++) { s += col[x]; n++; }
+      for (let x = 0; x < w; x++) { if (x) { if (x + R < w) { s += col[x + R]; n++; } if (x - R - 1 >= 0) { s -= col[x - R - 1]; n--; } } o[y * w + x] = s / (n * filas); }
+    }
+    return o;
+  }
   let turno = Promise.resolve();
-  // El lector es el mismo que el de las hojas de clientes (hoy.js): de uno en uno, se deja si ya no hace falta y se devuelve siempre como estaba
+  const bien = (r) => { const m = r.lin.filter(x => !x.previo && (x.duda || x.falta)).length; return r.lin.length > 2 && m <= (r.lin.length > 7 ? 1 : 0); };
+  // El lector es el mismo que el de las hojas de clientes (hoy.js): de uno en uno, se deja si ya no hace falta y se devuelve siempre como estaba.
+  // Si se para o no contesta (el iPhone lo puede cerrar mientras se usa la cámara), se arranca otro y se lee otra vez.
+  const ESPERA = 60000;
   function texto(bm, sigue) {
     const yo = turno.catch(() => {}).then(async () => {
       if (!window.DRLector) throw new Error("lector");
-      if (!sigue()) throw new Error("cancelado");
-      const w = await window.DRLector(), corta = { setParameters: (x) => w.setParameters(x), recognize: (...a) => { if (!sigue()) throw new Error("cancelado"); return w.recognize(...a); } };
-      try { return await leeFoto(corta, bm); } finally { await w.setParameters({ preserve_interword_spaces: "0", tessedit_char_whitelist: "" }).catch(() => {}); }
+      for (let v = 0; ; v++) {
+        if (!sigue()) throw new Error("cancelado");
+        let w = null;
+        // los fallos del lector van marcados: solo esos piden arrancar otro
+        const pide = (f, ms) => { if (!sigue()) throw new Error("cancelado"); let t; return Promise.race([f(), new Promise((_, no) => { t = setTimeout(() => no(new Error("parado")), ms || ESPERA); })]).catch(e => { const x = e instanceof Error ? e : new Error(String(e)); x.lector = true; throw x; }).finally(() => clearTimeout(t)); };
+        const deja = () => w && Promise.race([w.setParameters({ preserve_interword_spaces: "0", tessedit_char_whitelist: "" }), new Promise(ok => setTimeout(ok, 5000))]).catch(() => {});
+        try {
+          w = await pide(() => window.DRLector(), 3 * ESPERA); // la primera vez se baja
+          const r = await leeFoto({ setParameters: (x) => pide(() => w.setParameters(x)), recognize: (...a) => pide(() => w.recognize(...a)) }, bm);
+          await deja(); return r;
+        } catch (e) {
+          if (!e.lector) { await deja(); throw e; }
+          if (window.DRLector.suelta) window.DRLector.suelta(); if (v || !w || !sigue()) throw e;
+        }
+      }
     });
     turno = yo; return yo;
   }
+  const lee6 = async (w, c, psm) => { await w.setParameters({ tessedit_pageseg_mode: psm || "6", preserve_interword_spaces: "1", tessedit_char_whitelist: "" }); return (await w.recognize(c, {}, { text: true, blocks: true })).data; };
+  // La foto en gris girada g grados (90, 180, 270 o unos pocos)
+  function gira(G, g) {
+    const r = g * Math.PI / 180, co = Math.cos(r), se = Math.sin(r), W = Math.round(Math.abs(G.W * co) + Math.abs(G.H * se)), Hh = Math.round(Math.abs(G.W * se) + Math.abs(G.H * co)), v = new Uint8Array(W * Hh);
+    for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) { const a = x - W / 2, b = y - Hh / 2, i = Math.max(0, Math.min(G.W - 1, Math.round(a * co + b * se + G.W / 2))), j = Math.max(0, Math.min(G.H - 1, Math.round(-a * se + b * co + G.H / 2))); v[y * W + x] = G.v[j * G.W + i]; }
+    return { W, H: Hh, v };
+  }
+  // La mitad de grande, juntando de cuatro en cuatro puntos: quita el grano de las fotos con poca luz
+  const mitad = (G) => { const W = G.W >> 1, Hh = G.H >> 1, v = new Uint8Array(W * Hh); for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) { const i = 2 * y * G.W + 2 * x; v[y * W + x] = (G.v[i] + G.v[i + 1] + G.v[i + G.W] + G.v[i + G.W + 1]) / 4; } return { W, H: Hh, v }; };
+  // Cuántos grados está torcido el papel: con los renglones rectos, la suma de tinta por filas hace más picos
+  function torcida(G) {
+    let g = G; while (Math.max(g.W, g.H) > 1100) g = mitad(g); const m = alrededor(g.v, g.W, g.H, 12), P = [];
+    for (let y = 0; y < g.H; y++) for (let x = (g.W * .15) | 0; x < g.W * .85; x++) { const i = y * g.W + x, d = m[i] - g.v[i]; if (d > m[i] * .12) P.push([x - g.W / 2, y, Math.min(60, d)]); }
+    let b = [0, 0]; for (let a = -16; a <= 16; a += 2) { const t = Math.tan(a * Math.PI / 180), s = new Float64Array(g.H * 2); for (const [x, y, d] of P) s[Math.max(0, Math.min(s.length - 1, Math.round(y - x * t + g.H / 2)))] += d; let q = 0; for (let i = 1; i < s.length; i++) q += (s[i] - s[i - 1]) ** 2; if (q > b[0]) b = [q, a]; }
+    return b[1];
+  }
   async function leeFoto(w, bm) {
-    let mejor = null;
-    const una = async (c) => {
-      for (const psm of ["6", "4"]) { // si con la primera forma salen pocas líneas, se prueba otra
-        await w.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: "1", tessedit_char_whitelist: "" });
-        const datos = (await w.recognize(c, {}, { text: true, blocks: true })).data, r = { ...lee(datos.text), texto: datos.text }, anc = anclas(datos);
-        if (anc.length > 1) { // cada renglón por separado
-          const f = await renglones(w, c, anc), l = f.lin;
-          if (l.length > 1) { const v = encaja(l); if (propias(v).filter(x => !x.duda).length >= propias(r.lin).filter(x => !x.duda).length) { r.lin = v; await extremos(w, c, f, r); } }
-        }
-        const v = r.lin.filter(x => !x.falta && !x.duda).length + r.lin.filter(x => x.sim).length + (r.tot ? 3 : 0) + (r.dia ? 1 : 0);
-        if (!mejor || v > mejor.v) mejor = { ...r, v };
-        if (bien(r) && (r.lin.some(x => x.sim) || (r.tot && r.dia))) return true;
+    const t0 = Date.now();
+    const G0 = fuente(bm); let mejor = { lin: [], tot: null, dia: null, impreso: null, texto: "", v: -1e9 };
+    const una = async (G, fuerza, psm) => {
+      const hoja1 = limpia(G, fuerza), d = await lee6(w, hoja1, psm); hoja1.width = hoja1.height = 1; const si = anclas(d), va = si.length < 2 ? anclas(d, true) : [], anc = va.length > 2 ? va : si, r = { ...lee(d.text), texto: d.text };
+      if (anc.length) {
+        let f = null; try { f = await renglones(w, G, anc); } catch (e) { if (e.lector) throw e; /* cuentas imposibles con esta pasada: queda la lectura normal */ }
+        if (f && f.lin.length > 1) { const v = encaja(f.lin); v.forEach(x => { if (x.floja && !x.duda) x.duda = x.solo = true; }); if (propias(v).length >= propias(r.lin).length * .7) { r.lin = v; await extremos(w, f, r); } }
       }
-      return false;
+      const v = r.lin.filter(x => !x.falta && !x.duda).length + r.lin.filter(x => x.sim).length * .5 + (r.tot ? 3 : 0) + (r.dia ? 1 : 0) - 2 * r.lin.filter(x => x.falta || x.duda).length;
+      if (v > mejor.v) mejor = { ...r, v };
+      return bien(r) && r.lin.filter(x => x.sim).length > r.lin.length * .7;
     };
-    const c = limpia(bm); await una(c);
-    if (mejor.lin.filter(x => !x.falta).length < 2 && !lee("00:00 00h01\n" + mejor.texto).tot) for (const g of [1, 3]) { // la foto de lado
-      const t = lienzo(c.height, c.width), k = t.getContext("2d"); k.translate(t.width / 2, t.height / 2); k.rotate(g * Math.PI / 2); k.drawImage(c, -c.width / 2, -c.height / 2);
-      if (await una(t)) break;
-    }
+    const G = Math.max(G0.W, G0.H) > 1900 ? mitad(G0) : G0; // primero en pequeño: más rápido, menos memoria y menos grano
+    if (await una(G, 1)) return mejor;
+    const pocas = () => propias(mejor.lin).filter(x => !x.duda && x.sim).length < 3, tarde = () => Date.now() - t0 > (pocas() ? 50000 : 30000); if (pocas() && lee("00:00 00h01\n" + mejor.texto).tot) return mejor; // foto solo del final del tique
+    if (pocas()) for (const g of [90, 270]) { if (tarde() || await una(gira(G, g), 1)) return mejor; if (!pocas()) break; } // el papel de lado
+    if (G !== G0 && !tarde() && await una(G0, 1)) return mejor;
+    const a = torcida(G); if (Math.abs(a) > 1 && !tarde() && await una(gira(G, -a), 1)) return mejor;
+    if (!tarde() && await una(G, .6)) return mejor;
+    if (pocas() && !tarde() && Math.max(G.W, G.H) > 1300 && await una(mitad(G), 1)) return mejor;
+    if (pocas() && !tarde()) await una(gira(G, 180), 1);
     return mejor;
   }
-  // El día (arriba) y los totales (abajo), recortando solo el papel para que no moleste lo que haya detrás
-  async function extremos(w, c, f, r) {
-    const trozo = async (y0, y1) => { y0 = Math.max(0, y0); y1 = Math.min(c.height, y1); const an = Math.min(c.width, f.x1) - Math.max(0, f.x0); if (y1 - y0 < 40 || an < 40) return "";
-      const z = Math.min(1.5, Math.max(.5, 34 / f.h)), t = lienzo(an * z + 40, (y1 - y0) * z + 40), g = t.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = "high"; g.translate(20, 20); g.scale(z, z); g.transform(1, -f.sl, 0, 1, 0, 0); g.drawImage(c, Math.max(0, f.x0), y0, an, y1 - y0, 0, 0, an, y1 - y0);
-      await w.setParameters({ tessedit_pageseg_mode: "6" }); const x = (await w.recognize(t)).data.text; return x; };
-    const L = r.lin, fin = L[L.length - 1].ini + L[L.length - 1].dur, sirve = (t) => t && (sumaTot(t) === fin || sumaTot(t) === fin - L[0].ini);
-    if (!sirve(r.tot)) { const t = lee("00:00 00h01\n" + await trozo(f.y1, f.y1 + 26 * f.h * 1.7)).tot; if (t && (!r.tot || sirve(t))) r.tot = t; }
-    if (r.dia == null) { const t = lee(await trozo(0, f.y0)); if (t.dia != null) { r.dia = t.dia; r.impreso = t.impreso; } }
+  // Los totales, con la misma letra: tres renglones seguidos (conducción / trabajo y disponibilidad / descanso y sin datos)
+  function totalesDe(f, fin) {
+    const { R, mol, filas } = f, y1 = filas[filas.length - 1].y; let mejor = null;
+    const par = (x, y) => parecido(R, mol, x - 6 * CA, y, 1, ...DURA), cerca = (x, y) => { let m = 0; for (const dy of [-3, 0, 3]) for (const dx of [-2, 0, 2]) m = Math.max(m, par(x + dx, y + dy)); return m; };
+    for (let y = y1 + 40; y < Math.min(R.h - 58, y1 + 420); y += 3) for (let x = R.X0 - 8 * CA; x < R.X0 - 2 * CA; x += 3) { if (par(x, y) < .4) continue; const a = cerca(x, y), b = a < .5 ? 0 : cerca(x, y + 24), c = b < .5 ? 0 : cerca(x, y + 48); if (c < .5) continue;
+      // la segunda columna (disponibilidad y sin datos), a la distancia que la ponga este aparato
+      let k = { m: 0 }; for (let u = 6.4 * CA; u < 11 * CA; u += 5) { const m = Math.min(cerca(x + u, y + 24), cerca(x + u, y + 48)); if (m > k.m) k = { m, u }; }
+      if (k.m > .5 && a + b + c + k.m > (mejor ? mejor.q : 0)) mejor = { q: a + b + c + k.m, x, y, u: k.u }; }
+    if (!mejor) return null;
+    const num = (x, y) => { let b = { m: -1 }; for (let dx = -6; dx < 7; dx++) for (let dy = -5; dy < 6; dy++) { const m = par(x + dx, y + dy); if (m > b.m) b = { m, x: x + dx, y: y + dy }; }
+      const s = [0, 1, 3, 4].map(k => { const v = trozo(R, b.x + k * CA, b.y - AL / 2, CA, AL, 1); return [...CIF].map(c => Math.max(...mol[c].map(t => punto(v, t)))); }), l = [];
+      for (let m = 0; m <= 1440; m++) { const h = m / 60 | 0, n = m % 60; l.push([s[0][h / 10 | 0] + s[1][h % 10] + s[2][n / 10 | 0] + s[3][n % 10], m]); } l.sort((p, q) => q[0] - p[0]); l.y = b.y; return l.slice(0, 7).concat([]); };
+    const { x, y, u } = mejor, L = [num(x, y), num(x, y + 24), num(x + u, y + 24), num(x, y + 48), num(x + u, y + 48)]; let b = null;
+    const vale = (s) => fin.includes(s); // las sumas posibles: todo el día o hasta la última línea
+    for (const p of L[0]) for (const q of L[1]) for (const r of L[2]) for (const s of L[3]) for (const t of L[4]) { const k = p[0] + q[0] + r[0] + s[0] + t[0] + (vale(p[1] + q[1] + r[1] + s[1] + t[1]) ? .8 : 0); if (!b || k > b.k) b = { k, t: { c: p[1], o: q[1], d: r[1], r: s[1], u: t[1] } }; }
+    // firme: cada total es la lectura más clara, con ventaja, sin contar la ayuda de la suma
+    b.t.firme = ["c", "o", "d", "r", "u"].every((k, i) => L[i][0][1] === b.t[k] && L[i][0][0] - L[i][1][0] > .06); return b.t;
+  }
+  // El día, con la misma letra: la fecha «dd/mm/aaaa» que va justo encima de las líneas (más arriba hay otras: calibración, control, caducidad). null si no se ve clara
+  function fechaDe(f) {
+    const { R, mol, filas } = f, y0 = filas[0].y - 16, K = [0, 1, 3, 4, 6, 7, 8, 9]; let mejor = null;
+    const cel = (x, y) => { const v = trozo(R, x, y - AL / 2, CA, AL, 1); return [...CIF].map(c => Math.max(...mol[c].map(t => punto(v, t)))); };
+    const nota = (x, y) => { let s = 0; for (let i = 0; i < 8; i++) { s += Math.max(...cel(x + K[i] * CA, y)); if (s < (i + 1) * .6 - .25) return 0; } return s / 8; };
+    for (let y = Math.max(6, y0 - f.arriba); y < y0; y += 2) for (let x = R.X0 - 13 * CA; x < R.X0 + 6 * CA; x += 3) { const q = nota(x, y); if (q > .68 && (!mejor || y > mejor.y + 10 || (y > mejor.y - 10 && q > mejor.q))) mejor = { q, x, y }; }
+    if (!mejor) return null; let b = { q: 0 }; for (let dx = -2; dx < 3; dx++) for (let dy = -2; dy < 3; dy++) { const q = nota(mejor.x + dx, mejor.y + dy); if (q > b.q) b = { q, x: mejor.x + dx, y: mejor.y + dy }; }
+    let claro = b.q > .78; const n = K.map(k => { const s = cel(b.x + k * CA, b.y), o = [...s].sort((p, q) => q - p); if (o[0] - o[1] < .06) claro = false; return s.indexOf(o[0]); }), m = reDia.exec(`${n[0]}${n[1]}/${n[2]}${n[3]}/${n.slice(4).join("")}`);
+    return claro && m && valeDia(m) ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : null;
+  }
+  // El día (arriba) y los totales (abajo)
+  async function extremos(w, f, r) {
+    const L = r.lin, fin = L[L.length - 1].ini + L[L.length - 1].dur, sirve = (t) => t && (sumaTot(t) === fin || sumaTot(t) === fin - L[0].ini), R = f.R, F = f.filas, y0 = F[0].y - 14, y1 = F[F.length - 1].y + 12;
+    const t = totalesDe(f, [fin, fin - L[0].ini]); if (sirve(t) || (t && !r.tot)) r.tot = t;
+    if (!sirve(r.tot)) { const c = hoja(R, y1, y1 + 420, R.X0 - 10 * CA, R.X0 + 18 * CA, 2), u = c && lee("00:00 00h01\n" + (await lee6(w, c)).text).tot; if (sirve(u) || (u && !r.tot)) r.tot = u; }
+    f.arriba = 5.4 * (F.length > 2 ? med(F.slice(1).map((x, i) => x.y - F[i].y)) : 24); const antes = r.dia; r.dia = fechaDe(f);
+    if (r.dia == null && y0 > 20) { const c = hoja(R, y0 - f.arriba, y0 + 6, R.X0 - 12 * CA, R.X0 + 18 * CA, 2), u = c && lee((await lee6(w, c)).text); if (u && u.dia != null) r.dia = u.dia; }
+    if (r.dia !== antes) r.impreso = null;
+    if (r.dia > Date.now() + 2 * DIA * M) { r.dia = null; r.impreso = null; } // un tique no puede ser de mañana: la fecha se ha leído mal
     completa(r);
+    // los totales, leídos aparte y claros, dan justo lo que suman los dibujos de cada tipo: lo que solo era flojo queda confirmado
+    const firme = r.tot && r.tot.firme; if (r.tot) delete r.tot.firme;
+    if (firme && r.lin.some(x => x.solo)) { const k = tipos(r.lin, r.tot, null); if (k.cuadra && r.lin.every((x, i) => x.previo || (x.sim && x.sim.q === k.l[i]))) r.lin.forEach(x => { if (x.solo) x.duda = false; }); }
   }
 
   // Escape, el tabulador y volver el foco a su botón los lleva config.js en todas las ventanas (.modal-velo; Escape = [data-cerrar])
@@ -376,13 +543,19 @@
       <p class="tq-nota">${icono("escudo", "p")}<span>${esc(T("La foto no sale de tu móvil."))}</span></p>
       <div class="botones"><button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
   }
+  // Algunos móviles no entienden la opción de girar o no abren así su propio formato: se prueba de tres maneras
+  async function abreFoto(file) {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch (_) { /* siguiente */ }
+    try { return await createImageBitmap(file); } catch (_) { /* siguiente */ }
+    const u = URL.createObjectURL(file); try { const i = new Image(); i.src = u; await i.decode(); const z = Math.min(1, 3000 / Math.max(i.naturalWidth, i.naturalHeight)), c = lienzo(i.naturalWidth * z, i.naturalHeight * z); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); return c; } finally { URL.revokeObjectURL(u); }
+  }
   async function conFoto(file, antes) { // antes: lo ya leído, si esta foto es otro trozo del mismo tique
     if (!file) return;
     S = { mismo: false, fotos: antes ? antes.fotos : [], antes }; const yo = S;
     ventana(`<h2 id="tq-t">${esc(T("Leyendo el tique…"))}</h2><div class="tq-carga" role="progressbar" aria-label="${esc(T("Leyendo el tique…"))}"></div><p>${esc(T("Puede tardar hasta un minuto. La primera vez baja el lector (unos 5 MB)."))}</p><div class="botones"><button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
     let r = null;
     try {
-      const bm = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const bm = await abreFoto(file);
       yo.fotos = [...yo.fotos, await pequena(bm)];
       try { r = await texto(bm, () => S === yo); } catch (_) { yo.sinLector = true; }
       if (bm.close) bm.close();

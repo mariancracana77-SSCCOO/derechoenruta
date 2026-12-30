@@ -85,6 +85,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 532
+- **El tique del tacógrafo, sin «a veces»** (lo pidió el padre: «a veces falla, a veces lo hace bien, repasa otra vez a ver si lo perfeccionas»; mandó otra foto): lector nuevo en `tique.js`. Una primera lectura solo busca la columna de las horas; con eso se endereza el papel entero (giro, perspectiva y curva), cada cifra y cada dibujo se compara con la letra del tacógrafo (`LETRA`, solo la forma de los signos) y con la de ese mismo tique, y todas las líneas se resuelven a la vez, porque cada hora más su duración da la siguiente (`resuelve`). Totales y día se leen igual. Una fecha futura no se da por buena.
+- Medido con cuatro tiques de verdad y fotos estropeadas a propósito (torcidas, borrosas, oscuras, pálidas, de lejos, de lado): antes salían perfectas 16 de 48; ahora, casi todas, y lo que no se ve claro sale marcado. Las fotos de verdad no están en el repositorio.
+- Si el móvil para el lector mientras se usa la cámara, se arranca otro solo (`DRLector.suelta` en `hoy.js`), y las fotos se abren de tres maneras por si el móvil no entiende una. Prueba: `CASO=mala` en `pruebas/tique.cjs`, con `tique-malo-inventado.jpg`.
+
 ## Versión 531
 - Tique del tacógrafo (el padre: «sigo con problemas»): si en la foto no salía el día, se daba por hecho que era hoy y se quitaban las líneas de más tarde que la hora actual. Ahora salen siempre todas, primero se pide el día y luego se compara con el registro. Si con el día puesto el tique acaba después de ahora, lo dice.
 

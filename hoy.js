@@ -313,6 +313,8 @@
     });
     return worker;
   }
+  // v532: si el móvil ha parado el lector por detrás (pasa en iPhone al abrir la cámara), se suelta y la próxima vez se arranca otro
+  lector.suelta = () => { if (ocupado) return; const w = worker; worker = null; if (w) try { Promise.resolve(w.terminate()).catch(() => {}); } catch (_) { /* ya estaba parado */ } };
   window.DRLector = lector; // v507: la foto del tique del tacógrafo (tique.js) usa el mismo lector
   // v469 (Lorena: «poder recortar y marcar las zonas donde está escrito cada cliente» y «uno cada vez, por turnos»): la hoja se abre a pantalla
   // completa; se arrastra (en «Uno a uno») un recuadro por cliente, solo se lee lo de dentro y después se repasa cliente a cliente viendo su trozo de foto.
