@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 535
+- «Clientes» > «Ir allí»: botón «Otro navegador» (solo Android). Enlace «geo:» con la posición del cliente (sin su nombre): el móvil enseña los navegadores instalados y se elige uno.
+
 ## Versión 534
 - «Mis aplicaciones»: botón «Abrir mis navegadores» (solo Android). Es un enlace «geo:»: el móvil enseña los navegadores y mapas instalados y se elige uno, sin pasar por Google Play.
 - Sygic, TomTom, HERE, Eurowag y Radarbot se piden primero como navegador («geo:» con su paquete); si no lo admiten, Chrome enseña su ficha de Google Play, como antes.

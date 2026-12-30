@@ -284,10 +284,14 @@
   const mapa = (f) => f.lat != null && f.lon != null ? `https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}` : "";
   // v190 (Lorena: «añade la 1 y la 2»): «Ir allí» con la app que elija el conductor. Solo enlaces https (urlSegura no deja
   // geo:): en el móvil, Google Maps y Waze abren su app si está instalada.
+  // v535 (el padre: «pon también "Otro" y que me permita abrir con una aplicación que ya está instalada en mi móvil»): en Android, enlace geo: montado
+  // solo con los números ya comprobados (sin el nombre del cliente); el móvil enseña los navegadores instalados. En iPhone y ordenador no sale.
+  const ANDROID = typeof navigator !== "undefined" && /Android/.test(navigator.userAgent || "") && !/; wv\)/.test(navigator.userAgent);
   const rutas = (f) => f.lat == null || f.lon == null ? null : {
     google: `https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lon}&travelmode=driving`,
     waze: `https://waze.com/ul?ll=${f.lat},${f.lon}&navigate=yes`,
     osm: `https://www.openstreetmap.org/directions?to=${f.lat}%2C${f.lon}`,
+    otro: `geo:${+f.lat},${+f.lon}?q=${+f.lat},${+f.lon}`,
   };
   // v205: un archivo muy grande (muchas fichas con fotos) se descarga en varias partes, cada una es una libreta entera
   // que se lee sola; al otro lado se eligen todas a la vez. Sin fotos nunca hace falta (300 fichas son unos 100 KB).
@@ -416,7 +420,7 @@
       ${f.dibujo ? `<details class="mue-ver"><summary>${esc(T("Ver el dibujo de la maniobra"))}</summary>${dibujo(f.dibujo)}<p class="zc-pista">${esc(T("Dibujo de ejemplo: no es el plano de este cliente."))}</p></details>` : ""}
       ${r ? `<details class="mue-ir"><summary>${icono("lugar", "p")}${esc(T("Ir allí"))}</summary>
         <p class="zc-pista">${esc(T("Elige con qué app quieres ir. Sigue siempre las señales y el GPS de camión: estas apps pueden llevarte por donde no cabe un camión."))}</p>
-        <div class="mue-bots">${[["google", "Google Maps"], ["waze", "Waze"], ["osm", "OpenStreetMap"]].map(([k, n]) => `<a class="btn sec" href="${esc(urlSegura(r[k]))}" target="_blank" rel="noopener noreferrer" translate="no">${esc(n)}</a>`).join("")}</div></details>` : ""}
+        <div class="mue-bots">${[["google", "Google Maps"], ["waze", "Waze"], ["osm", "OpenStreetMap"]].map(([k, n]) => `<a class="btn sec" href="${esc(urlSegura(r[k]))}" target="_blank" rel="noopener noreferrer" translate="no">${esc(n)}</a>`).join("")}${ANDROID ? `<a class="btn sec" data-otro-nav href="${esc(r.otro)}">${icono("volante", "p")}${esc(T("Otro navegador"))}</a>` : ""}</div>${ANDROID ? `<p class="zc-pista"><b>${esc(T("Otro navegador"))}.</b> ${esc(T("Tu móvil te enseña los que tienes instalados y eliges uno."))}</p>` : ""}</details>` : ""}
       <div class="mue-bots">
         ${r ? `<button type="button" class="btn sec" data-vermapa="${esc(f.id)}">${icono("lugar", "p")}${esc(T("Ver en el mapa"))}</button>` : ""}
         <button type="button" class="btn sec" data-ahoy="${esc(f.id)}">${icono("mas", "p")}${esc(T("Añadir a hoy"))}</button>
