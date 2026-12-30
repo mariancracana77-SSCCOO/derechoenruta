@@ -3155,6 +3155,7 @@ label.cg-huecos { margin: 0 0 12px; }
 .mue-bots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .mue-bots .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin: 0; text-decoration: none; }
 .mue-ir .mue-bots + .zc-pista { margin-top: 10px; }
+.mue-otro { margin-top: 8px; } .mue-ir .mue-otro > summary { display: inline-flex; width: auto; font-weight: 700; align-items: center; gap: 6px; min-height: 48px; margin: 0; list-style: none; cursor: pointer; } .mue-ir .mue-otro > summary::-webkit-details-marker { display: none; } .mue-otro[open] > summary { margin-bottom: 10px; }
 .mue-bots .btn.zc-btn { width: auto; flex: 1 1 160px; justify-content: center; }
 .mue-ficha { border-left: 6px solid var(--verde); padding: 14px 16px; margin: 0 0 14px; }
 .panel.mue-vacio { padding: 14px 16px; }

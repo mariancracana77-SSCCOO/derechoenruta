@@ -19,8 +19,8 @@
     here: { n: "HERE WeGo", i: "mapa", c: "#0f5f66", p: "com.here.app.maps", a: "955837609" },
     tpe: { n: "Truck Parking Europe", i: "aparca", c: "#1d5fb0", p: "co.infinum.ptvtruck", a: "", t: "Aparcamientos" }
   };
-  const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), INTENT = /Android/.test(UA) && /Chrome\/|SamsungBrowser/.test(UA) && !/; wv\)/.test(UA); // el navegador de dentro de otras aplicaciones no entiende «intent:»
-  const GEO = /Android/.test(UA) && !/; wv\)/.test(UA), NAVE = ["sygic", "tomtom", "eurowag", "here", "radarbot"];
+  const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), ANDROID = /Android/.test(UA) || (/Linux/.test(UA) && navigator.maxTouchPoints > 0), INTENT = ANDROID && /Chrome\/|SamsungBrowser/.test(UA) && !/; wv\)/.test(UA); // el navegador de dentro de otras aplicaciones no entiende «intent:»
+  const GEO = ANDROID && !/; wv\)/.test(UA), NAVE = ["sygic", "tomtom", "eurowag", "here", "radarbot"];
   const PAQ = /^[a-zA-Z]\w*(\.[a-zA-Z]\w*)+$/, NUM = /^\d{5,14}$/;
   const buena = (x) => x && (x.k ? Object.prototype.hasOwnProperty.call(LISTA, x.k) : typeof x.n === "string" && x.n.trim() && (PAQ.test(x.p || "") || NUM.test(x.a || "")));
   const lee = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && Array.isArray(d.lista) ? d.lista.filter(buena) : []; } catch (_) { return []; } };
