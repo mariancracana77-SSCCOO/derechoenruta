@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 530
+- Tique del tacógrafo: lo que se corrige a mano ya no se pierde al poner el día después ni al añadir otra foto, y si la foto no trae el día hay que ponerlo antes de corregir el registro (antes salía puesto el de hoy).
+
 ## Versión 529
 - **Tique del tacógrafo, lectura mejor** (lo pidió el padre: «no me lo lee entero… que sea más preciso» y «que coincida con la suma de más abajo»; mandó dos fotos de un tique de verdad): cada renglón se busca, se endereza y se lee por separado, y se reconoce el dibujo (volante, martillos, cama, disponibilidad), que antes se adivinaba. La suma se comprueba con los totales del papel y se dice si coincide o qué no cuadra. Un tique largo se puede leer en dos fotos. Las fotos siguen sin salir del móvil. Prueba: `pruebas/tique.cjs` (`CASO=largo`), con otro tique inventado. Las fotos del padre no están en el repositorio.
 

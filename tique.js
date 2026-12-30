@@ -398,7 +398,9 @@
   // Lo leído hasta ahora, con lo que el conductor haya cambiado a mano (al añadir otra foto no se pierde)
   function leidoYa(a) {
     const dia = a.diaMano ? a.base : a.leido.dia; if (!a.tocado) return { ...a.leido, dia };
-    return { ...a.leido, dia, tocado: true, quita: a.quita, lin: a.filas.map((f, i) => ({ ini: Math.round((f.s - a.base) / M), dur: Math.round(((i + 1 < a.filas.length ? a.filas[i + 1].s : a.b) - f.s) / M), duda: f.duda, falta: f.hueco && f.duda, mano: f.mano ? f.t : undefined, sim: f.t === "x" || f.ciega ? undefined : { c: 0, o: 0, d: 0, r: 0, [f.t]: 1, q: f.t, m: 1 } })).filter(x => x.sim || x.duda || x.falta || x.dur) };
+    const u = a.lin[a.lin.length - 1], fin = a.base + (u.ini + u.dur) * M, luego = a.lin.filter(x => a.base + x.ini * M >= a.b); // lo de después de ahora no sale en pantalla, pero se leyó
+    const fila = (f, i) => ({ ini: Math.round((f.s - a.base) / M), dur: Math.round(((i + 1 < a.filas.length ? a.filas[i + 1].s : luego.length ? a.base + luego[0].ini * M : fin) - f.s) / M), duda: f.duda, falta: f.hueco && f.duda, mano: f.mano ? f.t : undefined, sim: f.t === "x" || f.ciega ? undefined : { c: 0, o: 0, d: 0, r: 0, [f.t]: 1, q: f.t, m: 1 } });
+    return { ...a.leido, dia, tocado: true, quita: a.quita, lin: a.filas.map(fila).concat(luego) };
   }
   function sinLeer() {
     S.dia = S.dia || claveLocal(Date.now());
@@ -424,7 +426,7 @@
     const r = tipos(lin, lin.length === L.length ? S.tot : null, (i) => minutos(log, S.base + lin[i].ini * M, S.base + (lin[i].ini + lin[i].dur) * M, now));
     const sin = (x) => !x.sim && !x.previo && !x.falta, ciegas = lin.filter(sin).length, gemela = (x, i) => lin.some((y, j) => sin(y) && y.dur === x.dur && r.l[j] !== r.l[i]); // sin el dibujo, qué es cada una sale solo de los totales: con más de 3 puede haber varias formas
     S.cuadra = r.cuadra; S.filas = lin.map((x, i) => ({ t: x.mano || r.l[i], mano: !!x.mano, s: S.base + x.ini * M, duda: !!(x.duda || (x.falta && (!r.cuadra || lin.some(y => y.sim)))), hueco: !!x.falta, ciega: x.sim ? !x.mano && x.sim.q !== r.l[i] : x.previo ? !"rx".includes(r.l[i]) : !x.mano && sin(x) && (!r.cuadra || ciegas > 3 || gemela(x, i)) }))
-      .filter((f, i, l) => i === 0 || f.t !== l[i - 1].t || f.duda || f.ciega); // el hueco que era lo mismo que la línea de antes
+      .filter((f, i, l) => i === 0 || f.t !== l[i - 1].t || f.duda || f.ciega || f.mano || l[i - 1].mano); // el hueco que era lo mismo que la línea de antes
     const antes = minutos(log, S.a, S.b, now); S.vacio = !(antes.c + antes.o + antes.d + antes.r); S.edita = -1;
   }
   const deTique = () => { const n = { c: 0, o: 0, d: 0, r: 0, x: 0 }; S.filas.forEach((f, i) => { n[f.t] += Math.round(((i + 1 < S.filas.length ? S.filas[i + 1].s : S.b) - f.s) / M); }); return n; };
@@ -452,7 +454,7 @@
     const nd = S.filas.filter(f => f.dif).length; S.nd = nd;
     const tit = S.futuro ? T("Ese día todavía no ha llegado") : !nd ? T("Tu registro coincide con el tique") : S.vacio ? T("Ese día no tenías nada apuntado") : nd === 1 ? T("1 diferencia con tu registro") : T("{n} diferencias con tu registro", { n: nd });
     ventana(`<h2 id="tq-t">${esc(tit)}</h2>
-      <label class="tq-campo"><span>${esc(T("Día del tique"))}</span><input type="date" data-tq-dia value="${S.dia}" max="${claveLocal(now)}"></label>
+      <label class="tq-campo"><span>${esc(T("Día del tique"))}</span><input type="date" data-tq-dia value="${S.sinDia ? "" : S.dia}" max="${claveLocal(now)}"></label>
       ${S.sinDia ? `<p class="tq-aviso">${esc(T("No he podido leer el día: ponlo tú."))}</p>` : ""}
       ${S.filas.length ? `<table class="tq-tot"><thead><tr><th scope="col"><span class="sr-only">${esc(T("Actividad"))}</span></th><th scope="col">${esc(T("Tu registro"))}</th><th scope="col">${esc(T("Tique"))}</th></tr></thead><tbody>${TT.map(t => `<tr class="${Math.abs(mio[t] - suyo[t]) > 1 ? "tq-no" : ""}"><th scope="row" class="tq-${t}"><span>${icono(ICO[t], "p")}${esc(T(NOM[t]))}</span></th><td>${largo(mio[t])}</td><td>${largo(suyo[t])}</td></tr>`).join("")}</tbody></table>
       ${totales(suyo)}${S.nadaMas ? `<p class="tq-aviso" role="alert">${esc(T(S.nadaMas === "otro" ? "Esa foto es de otro día: no la he juntado." : "En esa foto no he podido leer nada nuevo."))}</p>` : ""}${S.futuro || (S.suma && !S.sinDia) || S.fotos.length >= MAX ? "" : botonesFoto(false, true)}
@@ -476,6 +478,7 @@
     else if (q === "edita") { S.edita = i; otraVez(); const s = v.querySelector("[data-tq-t]"); if (s) s.focus({ preventScroll: true }); }
     else if (q === "listo") { if (S.malaHora) return; const n = S.edita; S.edita = -1; otraVez(); const c = v.querySelector(`[data-tq="edita"][data-i="${n}"]`); if (c) c.focus({ preventScroll: true }); }
     else if (q === "quita") { S.quita = [...(S.quita || []), Math.round((S.filas[i].s - S.base) / M)]; S.filas.splice(i, 1); S.tocado = true; S.filas[i - 1].mano = true; S.edita = -1; S.malaHora = false; otraVez(); }
+    else if ((q === "foto" || q === "corrige") && S.sinDia) { v.querySelector("#tq-msg").textContent = T("No he podido leer el día: ponlo tú."); const d = v.querySelector("[data-tq-dia]"); d.scrollIntoView({ block: "center" }); d.focus({ preventScroll: true }); }
     else if (q === "foto") { b.disabled = true; if (await guardaFoto()) { cierra(); pintaDia(); } else { b.disabled = false; fallaFoto(); } }
     else if (q === "corrige") {
       if (S.malaHora) return; b.disabled = true;
@@ -488,7 +491,7 @@
     const x = e.target;
     if (x.matches("[data-tq-foto]")) { const f = x.files[0]; x.value = ""; return void conFoto(f, x.hasAttribute("data-tq-mas") ? S : null); }
     if (x.matches("[data-tq-dia]")) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.value)) return; S.dia = x.value; if (!S.leido) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.value)) return; S.dia = x.value; if (!S.leido) return; if (S.tocado && S.filas.length) S.leido = leidoYa(S); // lo cambiado a mano sigue aunque se ponga el día después
       S.base = Date.parse(x.value + "T00:00:00Z"); S.sinDia = false; S.diaMano = true; ponDia(); return otraVez();
     }
     if (x.matches("[data-tq-t]")) { S.nadaMas = ""; S.filas[+x.dataset.tqT].t = x.value; S.filas[+x.dataset.tqT].ciega = false; S.filas[+x.dataset.tqT].mano = S.tocado = true; S.filas[+x.dataset.tqT].duda = S.filas[+x.dataset.tqT].hueco = false; S.mismo = true; const h = S.malaHora; if (!h) { repaso(); const s = v.querySelector("[data-tq-t]"); if (s) s.focus({ preventScroll: true }); } return; }
@@ -498,7 +501,7 @@
       for (const c of [t, t + 24 * H, t - 24 * H]) if (c > min && c < max) { t = c; break; }
       S.malaHora = !(p.length === 2 && t > min && t < max);
       if (S.malaHora) { m.textContent = T("Pon una hora entre {a} y {b}.", { a: hora(min), b: hora(max) }); return; }
-      f.s = t; f.duda = f.hueco = false; f.mano = S.tocado = true; otraVez(); const h = v.querySelector("[data-tq-h]"); if (h) h.focus({ preventScroll: true });
+      S.quita = [...(S.quita || []), Math.round((f.s - S.base) / M)]; f.s = t; f.duda = f.hueco = false; f.mano = S.tocado = true; otraVez(); const h = v.querySelector("[data-tq-h]"); if (h) h.focus({ preventScroll: true });
     }
   }
   // «Día a día» del Registro: las fotos de ese día
