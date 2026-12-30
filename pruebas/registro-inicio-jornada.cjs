@@ -97,7 +97,9 @@ const abre = async (b, claves, hash = "") => {
     const r = await p.evaluate(() => [...document.querySelectorAll("#rg-jornada .btn")].map(x => { const sp = x.querySelector("span"), rg = document.createRange(); rg.selectNodeContents(sp);
       return { lineas: new Set([...rg.getClientRects()].map(q => Math.round(q.top))).size, sobra: x.scrollWidth > x.clientWidth + 1, claro: /255, 255, 255/.test(getComputedStyle(x).backgroundImage), ancho: Math.round(x.getBoundingClientRect().width) }; }));
     ok(r.length === 2 && r.every(x => x.lineas <= 2 && !x.sobra && x.ancho >= 100), "320 px + letra muy grande (" + (j ? "con" : "sin") + " jornada): los dos botones caben y no se parten a media palabra " + JSON.stringify(r));
-    ok(r.every(x => x.claro), "y son claros como los de Inicio (también el activo)");
+    const col = () => p.evaluate(() => [...document.querySelectorAll("#rg-jornada .btn")].map(x => { const c = getComputedStyle(x); return +c.backgroundImage.match(/rgb\((\d+)/)[1] > 200 && c.color === "rgb(20, 24, 31)" ? "claro" : +c.backgroundImage.match(/rgb\((\d+)/)[1] < 130 && c.color === "rgb(255, 255, 255)" ? "oscuro" : "?"; }).join());
+    await p.emulateMedia({ colorScheme: "light" }); const dia = await col(); await p.emulateMedia({ colorScheme: "dark" }); const noche = await col(); await p.emulateMedia({ colorScheme: "light" });
+    ok(dia === "oscuro,oscuro" && noche === "claro,claro", "de día van oscuros y de noche claros (v528, lo pidió el padre): " + dia + " / " + noche);
     if (OUT) await p.locator("#rg-jornada").screenshot({ path: OUT + "/registro-320-muy-grande-" + (j ? "con" : "sin") + "-jornada.png" });
     await ctx.close();
   }

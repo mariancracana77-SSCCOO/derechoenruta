@@ -2793,6 +2793,10 @@ body.ar .ar-reg .ar-reg-ver:active { background: #dfeaf8; }
 #v-registro .rg-jornada .ar-reg-jor .off, #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .6; filter: grayscale(1); box-shadow: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #v-registro .rg-jornada .ar-reg-jor .off, :root:not([data-theme="light"]) #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .65; } }
 :root[data-theme="dark"] #v-registro .rg-jornada .ar-reg-jor .off, :root[data-theme="dark"] #v-registro .rg-jornada .ar-reg-jor [disabled] { opacity: .65; }
+/* v528 (el padre, 30/12/2026: «que tenga contraluz: en oscuro se ve blanco, que se vea oscuro cuando está en modo día»): de día, los dos botones de la jornada van oscuros; de noche siguen claros */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #v-registro .rg-jornada .ar-reg-jor .btn { background: linear-gradient(180deg, #343d4e, #171c26) !important; color: #fff !important; box-shadow: 0 3px 0 #05070b, inset 0 1px 0 rgba(255, 255, 255, .22); } :root:not([data-theme="dark"]) #v-registro .rg-jornada .ar-reg-jor :is(.off, [disabled]) { background: linear-gradient(180deg, #747c8a, #636b79) !important; color: #fff !important; opacity: 1; box-shadow: none; } }
+:root[data-theme="light"] #v-registro .rg-jornada .ar-reg-jor .btn { background: linear-gradient(180deg, #343d4e, #171c26) !important; color: #fff !important; box-shadow: 0 3px 0 #05070b, inset 0 1px 0 rgba(255, 255, 255, .22); }
+:root[data-theme="light"] #v-registro .rg-jornada .ar-reg-jor :is(.off, [disabled]) { background: linear-gradient(180deg, #747c8a, #636b79) !important; color: #fff !important; opacity: 1; box-shadow: none; }
 /* v344 · editor de horas (Registro y lo apuntado solo): ocupa el ancho de la fila sin salirse a 320 px y sin el aspecto rojo de «borrar» */
 .rg-edita, .rg-a-edita { box-sizing: border-box; max-width: 100%; min-width: 0; border-color: var(--linea); background: var(--tarjeta); color: inherit; }
 .rg-edita *, .rg-a-edita * { box-sizing: border-box; max-width: 100%; }

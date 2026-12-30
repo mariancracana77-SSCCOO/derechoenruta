@@ -614,8 +614,9 @@
   function pintaJornadaReg() {
     const c = $("rg-jornada"); if (!c) return;
     let x = null; try { x = descanso(); } catch (_) { x = null; }
-    if (c.dataset.x === (x ? "1" : "0") && c.firstChild) return;
-    c.dataset.x = x ? "1" : "0";
+    const k = (x ? "1" : "0") + tr("Inicio de jornada") + tr("Finalizar jornada") + tr("Empieza la jornada primero."); // v528: también si cambia el idioma (se quedaban en el de antes)
+    if (c.dataset.x === k && c.firstChild) return;
+    c.dataset.x = k;
     c.innerHTML = `<div class="ar-reg-jor"><button type="button" class="btn zc-btn rg-jor-ini${x ? " off" : ""}" data-rj-ini${x ? ' disabled aria-disabled="true"' : ""}>${icono("reloj", "p")}<span>${esc(tr("Inicio de jornada"))}</span></button><button type="button" class="btn zc-btn rg-jor-fin${x ? "" : " off"}" data-rj-fin${x ? "" : ' disabled aria-disabled="true"'}>${icono("reloj", "p")}<span>${esc(tr("Finalizar jornada"))}</span></button></div><p class="rg-jor-msg" id="rg-jor-msg" role="status" aria-live="polite">${esc(x ? tr("La jornada está en marcha.") : tr("Empieza la jornada primero."))}</p>`;
   }
   { const c = $("rg-jornada");
@@ -705,6 +706,6 @@
   setTimeout(pintaInicio, 1500);
   addEventListener("dr-ruta", () => pintaInicio()); // ruta borrada en «Ruta segura»
   addEventListener("mi-vacaciones", () => { pintaInicio(); pintaViva(); });
-  addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); pintaViva(); });
+  addEventListener("mi-idioma", () => { pintaInicio(); pintaMas(); pintaViva(); pintaJornadaReg(); });
   marca();
 })();
