@@ -1,8 +1,9 @@
 // «Mis aplicaciones» (v533, lo pidió el padre: «un botón que me abra otra aplicación, por ejemplo una de navegación», «deja opciones para la que quiero yo utilizar»).
 // Una web no puede ver qué aplicaciones hay en el móvil: cada uno elige las suyas de una lista o añade otra con su enlace de Google Play o App Store.
 // Solo se guarda en este móvil, en una clave nueva: «ccoo-mis-apps» = { v: 1, lista: [{ k } de la lista | { n: nombre, p: paquete de Android, a: número de App Store }] }.
+// «Abrir mis navegadores» (v534): enlace «geo:» sin sitio; Android enseña los navegadores y mapas instalados y se elige uno, sin Google Play. Solo en Android.
 // Abrir: Google Maps y Waze tienen su propio enlace y se abren directas. Las demás, en Android, con un enlace «intent:» (solo con el nombre del paquete, ya
-// comprobado); si la aplicación no se deja abrir así o no está, Chrome enseña su ficha de Google Play, con «Abrir» o «Instalar». En iPhone, su ficha de App Store.
+// comprobado): primero se pide como navegador («geo:», así se abre directa si lo admite); si la aplicación no se deja abrir así o no está, Chrome enseña su ficha de Google Play, con «Abrir» o «Instalar». En iPhone, su ficha de App Store.
 (() => {
   const caja = document.getElementById("ar-apps"); if (!caja) return;
   const KEY = "ccoo-mis-apps", MAX = 12;
@@ -19,6 +20,7 @@
     tpe: { n: "Truck Parking Europe", i: "aparca", c: "#1d5fb0", p: "co.infinum.ptvtruck", a: "", t: "Aparcamientos" }
   };
   const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), INTENT = /Android/.test(UA) && /Chrome\/|SamsungBrowser/.test(UA) && !/; wv\)/.test(UA); // el navegador de dentro de otras aplicaciones no entiende «intent:»
+  const GEO = /Android/.test(UA) && !/; wv\)/.test(UA), NAVE = ["sygic", "tomtom", "eurowag", "here", "radarbot"];
   const PAQ = /^[a-zA-Z]\w*(\.[a-zA-Z]\w*)+$/, NUM = /^\d{5,14}$/;
   const buena = (x) => x && (x.k ? Object.prototype.hasOwnProperty.call(LISTA, x.k) : typeof x.n === "string" && x.n.trim() && (PAQ.test(x.p || "") || NUM.test(x.a || "")));
   const lee = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && Array.isArray(d.lista) ? d.lista.filter(buena) : []; } catch (_) { return []; } };
@@ -29,6 +31,7 @@
     const web = x.k === "maps" ? "www.google.com/maps" : x.k === "waze" ? "waze.com/ul" : "";
     if (web) return INTENT ? "intent://" + web + "#Intent;scheme=https;package=" + d.p + ";end" : "https://" + web;
     if (IOS) return apple || play;
+    if (INTENT && play && NAVE.includes(x.k)) return "intent:0,0?q=#Intent;scheme=geo;package=" + d.p + ";end"; // si no admite «geo:», Chrome enseña su ficha de Google Play, como antes
     if (INTENT && play) return "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" + d.p + ";end";
     return play || apple;
   }
@@ -38,7 +41,8 @@
     const l = lee();
     caja.innerHTML = `<div class="map-cab"><h2 id="ar-apps-t">${esc(T("Mis aplicaciones"))}</h2>${l.length ? `<button type="button" class="map-elige" data-map="abre" aria-haspopup="dialog">${icono("ajustes", "p")}<span>${esc(T("Elegir"))}</span></button>` : ""}</div>` +
       (l.length ? `<div class="map-red">${l.map(x => { const d = datos(x), h = href(x); return `<a href="${esc(h)}"${/^https/.test(h) ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(T("Abrir {x}", { x: d.n }))}">${dibujo(d)}<b translate="no">${esc(d.n)}</b></a>`; }).join("")}</div>${l.some(x => datos(x).r) ? `<p class="map-radar">${icono("alerta", "p")}<span>${esc(T(RADAR))}</span></p>` : ""}`
-        : `<p class="map-vacio">${esc(T("Abre desde aquí tu navegador u otra aplicación de tu móvil."))}</p><button type="button" class="btn map-pon" data-map="abre" aria-haspopup="dialog">${icono("mas", "p")}<span>${esc(T("Elegir mis aplicaciones"))}</span></button>`);
+        : `<p class="map-vacio">${esc(T("Abre desde aquí tu navegador u otra aplicación de tu móvil."))}</p><button type="button" class="btn map-pon" data-map="abre" aria-haspopup="dialog">${icono("mas", "p")}<span>${esc(T("Elegir mis aplicaciones"))}</span></button>`) +
+      (GEO ? `<a class="map-nav" href="geo:0,0?q=">${icono("volante")}<span><b>${esc(T("Abrir mis navegadores"))}</b><small>${esc(T("Tu móvil te enseña los que tienes instalados y eliges uno."))}</small></span></a>` : "");
   }
   let v = null;
   function cierra() { if (v) { v.remove(); v = null; pinta(); const b = caja.querySelector('[data-map="abre"]'); if (b) b.focus({ preventScroll: true }); } }

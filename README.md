@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 534
+- «Mis aplicaciones»: botón «Abrir mis navegadores» (solo Android). Es un enlace «geo:»: el móvil enseña los navegadores y mapas instalados y se elige uno, sin pasar por Google Play.
+- Sygic, TomTom, HERE, Eurowag y Radarbot se piden primero como navegador («geo:» con su paquete); si no lo admiten, Chrome enseña su ficha de Google Play, como antes.
+
 ## Versión 533
 - **«Mis aplicaciones» en Inicio** (lo pidió el padre: «un botón que me abra otra aplicación, por ejemplo una de navegación», «deja opciones para la que quiero yo utilizar»): `misapps.js`. Cada uno marca las suyas de una lista (Google Maps, Waze, Radarbot, Sygic Truck, TomTom GO Expert, Eurowag, HERE WeGo, Truck Parking Europe) o añade otra con su enlace de Google Play o App Store. Clave nueva en el móvil: `ccoo-mis-apps`. No abre nada con destino puesto; para eso sigue «Llevarme aquí».
 - Una web no puede ver qué aplicaciones hay ni obligarlas a abrirse: Maps y Waze van con su enlace propio; las demás, con `intent:` solo con el nombre del paquete (comprobado con una expresión), y si no se dejan, sale su ficha de la tienda con «Abrir». En iPhone, la ficha de App Store. En el ordenador no sale la tarjeta.
