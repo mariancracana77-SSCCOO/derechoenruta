@@ -33,7 +33,27 @@
         if (i >= 0) { const b = tras[i + 1].l, c = tras[i + 2].l; tot = { c: tras[i].l[0], o: b[0], d: b[1], r: c[0], u: c[1] || 0 }; }
       }
     }
-    return { dia, impreso, lin: encaja(lin), tot };
+    return completa({ dia, impreso, lin: encaja(lin), tot });
+  }
+  // Dos fotos del mismo tique (uno largo): las líneas de las dos, el día y los totales de la que los tenga
+  const mal = (l) => l.filter(x => !x.previo && (x.falta || x.duda || !x.sim)).length, propias = (l) => l.filter(x => !x.falta && !x.previo);
+  function une2(a, b) {
+    const solo = propias(b.lin).length < 2, tb = solo && b.texto ? lee("00:00 00h01\n" + b.texto).tot : b.tot, dia = solo && tb ? null : b.dia; // foto solo del final: las fechas de ahí abajo son de otra cosa
+    if (a.dia != null && dia != null && a.dia !== dia) return { ...a, algo: false, otroDia: true };
+    const m = new Map(), v = (x) => (x.mano ? 9 : 0) + (x.sim ? 2 : 0) + (x.duda ? 0 : 1);
+    // lo que el conductor ya ha repasado a mano manda: de la otra foto solo se coge lo que va después, antes o en un hueco sin leer
+    const pa = propias(a.lin), hueco = (t) => a.lin.some(x => x.falta && t >= x.ini && t < x.ini + x.dur), vale = (x) => !a.tocado || (!(a.quita || []).includes(x.ini) && (!pa.length || x.ini < pa[0].ini || x.ini > pa[pa.length - 1].ini || hueco(x.ini)));
+    [...pa, ...propias(b.lin).filter(vale)].forEach(x => { const y = m.get(x.ini); if (!y || v(x) > v(y)) m.set(x.ini, x); });
+    const lin = encaja([...m.values()].sort((x, y) => x.ini - y.ini).map(x => ({ ini: x.ini, dur: x.suelta ? null : x.dur, sim: x.sim, mano: x.mano, duda: x.duda }))), u = lin[lin.length - 1], fin = u ? u.ini + u.dur : 0;
+    const tot = [tb, a.tot].find(t => t && sumaTot(t) === fin) || tb || a.tot;
+    return { ...completa({ dia: a.dia != null ? a.dia : dia, impreso: a.impreso, lin, tot }), algo: propias(lin).length > propias(a.lin).length || mal(lin) < mal(a.lin) || (!a.tot && !!tot) || (a.dia == null && dia != null) };
+  }
+  const sumaTot = (t) => t.c + t.o + t.d + t.r + t.u;
+  // v529: los totales del tique cuentan desde las 00:00 (UTC). Si la primera línea leída empieza más tarde y falta justo ese rato, se pone.
+  function completa(r) {
+    const L = r.lin; if (!L.length || !r.tot || !L[0].ini) return r;
+    if (sumaTot(r.tot) === L.reduce((n, x) => n + x.dur, 0) + L[0].ini) L.unshift({ ini: 0, dur: L[0].ini, previo: true });
+    return r;
   }
   // El inicio más la duración da el inicio de la siguiente: con eso se arregla una cifra mal leída. Lo que no encaja queda marcado (duda).
   function encaja(lin) {
@@ -61,18 +81,20 @@
     const TT = ["c", "o", "d", "r"], hay = lin.map((x, i) => apunt ? apunt(i) : {});
     const coste = (i, t) => {
       const x = lin[i], h = hay[i], suma = TT.reduce((n, k) => n + (h[k] || 0), 0);
+      if (x.sim) return Math.round(6000 * (x.sim.m - x.sim[t])); // v529: el dibujo del tique manda; los totales lo corrigen si no cuadra
+      if (x.previo && t !== "r") return 3000;
       let c = suma ? 10 * (x.dur - (h[t] || 0)) : 0;
       if (t === "r" ? x.dur < 5 : t === "c" ? x.dur > 270 : t === "d" ? x.dur > 120 : x.dur > 240) c += 60;    // raro, sin ser imposible
       if (t !== "r" && x.dur >= 420) c += 4000;
       if (t !== "r" && !suma && (i === 0 || i === lin.length - 1) && x.dur >= 60) c += 200;
       return c + (t === "d" ? 3 : 0);
     };
-    const cuadra = tot && tot.c + tot.o + tot.d + tot.r + tot.u === lin.reduce((n, x) => n + x.dur, 0) ? tot : null;
+    const cuadra = tot && sumaTot(tot) === lin.reduce((n, x) => n + x.dur, 0) ? tot : null;
     let ops = [{ n: { c: 0, o: 0, d: 0, r: 0, x: 0 }, u: "", k: 0, l: [] }];
     lin.forEach((x, i) => {
       const sig = new Map();
-      ops.forEach(p => [...TT, ...(x.falta || (cuadra && cuadra.u) ? ["x"] : [])].forEach(t => {
-        if (t === p.u && !x.falta && !lin[i - 1].falta && !lin[i - 1].duda) return; // dos seguidas iguales el tacógrafo las junta
+      ops.forEach(p => [...TT, ...(x.falta || (cuadra && cuadra.u && !x.sim) ? ["x"] : [])].forEach(t => {
+        if (t === p.u && !x.falta && !lin[i - 1].falta && !lin[i - 1].duda && !lin[i - 1].previo && !(x.sim && lin[i - 1].sim)) return; // dos seguidas iguales el tacógrafo las junta
         const n = { ...p.n }; n[t] += x.dur;
         if (cuadra && n[t] > (t === "x" ? cuadra.u : cuadra[t])) return;
         const k = p.k + (t === "x" ? 50 : coste(i, t)), cl = cuadra ? `${n.c},${n.o},${n.d},${n.r},${t}` : t + (sig.size % 50);
@@ -111,7 +133,136 @@
     log.forEach((x, i) => { const e = i + 1 < log.length ? log[i + 1].s : now, t = TIPO[x.k], v = Math.min(e, b) - Math.max(x.s, a); if (v > 0 && t in n) n[t] += v; });
     for (const k in n) n[k] = Math.round(n[k] / M); return n;
   }
-  window.TiqueCuentas = { lee, encaja, tipos, une, minutos, limpia };
+  /* ---------- v529 (el padre: «no me lo lee entero… que sea más preciso»; probado con dos fotos de un tique de verdad) ----------
+     La primera lectura solo sirve para saber dónde está la columna de las horas. Con eso se busca cada renglón del papel, se recorta, se
+     endereza y se lee solo (nada más que cifras), y se mira el dibujo que lleva delante: volante, martillos, cama o disponibilidad. */
+  const med = (l) => { const a = [...l].sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; };
+  // Los dibujos del Reglamento, por su forma (u, v de 0 a 1 dentro de su recuadro)
+  const N = 20, seg = (u, v, a, b, c, d, g) => { const dx = c - a, dy = d - b, t = Math.max(0, Math.min(1, ((u - a) * dx + (v - b) * dy) / (dx * dx + dy * dy))); return Math.hypot(u - a - t * dx, v - b - t * dy) < g; };
+  const FORMA = {
+    c: (u, v) => { const r = Math.hypot(u - .5, v - .5); return Math.abs(r - .44) < .075 || r < .14; },
+    o: (u, v) => seg(u, v, .06, .94, .7, .3, .08) || seg(u, v, .94, .94, .3, .3, .08) || seg(u, v, .1, .3, .3, .1, .13) || seg(u, v, .9, .3, .7, .1, .13),
+    r: (u, v) => u < .14 || (v > .4 && v < .56) || (u > .86 && v > .4),
+    d: (u, v) => u < .12 || u > .88 || v < .12 || v > .88 || seg(u, v, .06, .94, .94, .06, .08),
+  };
+  const suave = (m) => { const o = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const a = x + i, b = y + j; if (a >= 0 && b >= 0 && a < N && b < N) s += m[b * N + a]; } o[y * N + x] = s / 9; }
+    const q = o.reduce((a, b) => a + b, 0) / o.length; let e = 0; for (let i = 0; i < o.length; i++) { o[i] -= q; e += o[i] * o[i]; } e = Math.sqrt(e) || 1; return o.map(x => x / e); };
+  let PLANT = null;
+  // tinta(x, y) → 0..1 dentro del recuadro {x0, y0, x1, y1}. Devuelve cuánto se parece a cada dibujo y el mejor (q, m)
+  function dibujo(tinta, b) {
+    if (!PLANT) { PLANT = {}; for (const k in FORMA) { const m = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) m[y * N + x] = FORMA[k]((x + .5) / N, (y + .5) / N) ? 1 : 0; PLANT[k] = suave(m); } }
+    const m = new Float32Array(N * N), w = (b.x1 - b.x0) / N, h = (b.y1 - b.y0) / N;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) s += tinta(b.x0 + (x + (i + .5) / 3) * w, b.y0 + (y + (j + .5) / 3) * h); m[y * N + x] = s / 9; }
+    const f = suave(m), r = {}; let q = "", mx = -1, seg2 = -1;
+    for (const k in PLANT) { let s = 0; for (let i = 0; i < f.length; i++) s += f[i] * PLANT[k][i]; r[k] = Math.max(0, s); if (s > mx) { seg2 = mx; mx = s; q = k; } else if (s > seg2) seg2 = s; }
+    return mx < .45 || mx - seg2 < .08 ? null : { ...r, q, m: mx };
+  }
+  // De cada renglón hay una o varias lecturas {ini, dur, w}: se queda la combinación en la que cada línea acaba donde empieza la siguiente
+  function elige(filas) {
+    let ops = [{ k: 0, u: null, l: [] }];
+    for (const f of filas) {
+      const sig = [];
+      for (const c of [...f.c, null]) {
+        let m = null;
+        for (const p of ops) { const u = p.u, k = p.k + (c ? c.w + (u ? (u.ini + u.dur === c.ini ? 2 : c.ini <= u.ini ? -4 : 0) : 0) : -.5); if (!m || k > m.k) m = { k, p }; }
+        sig.push({ k: m.k, u: c || m.p.u, l: c ? [...m.p.l, { ini: c.ini, dur: c.dur, sim: f.sim || undefined }] : m.p.l });
+      }
+      ops = sig;
+    }
+    return ops.sort((a, b) => b.k - a.k)[0].l;
+  }
+  const valeHora = (a, b, c, d) => a < 24 && b < 60 && d < 60 && c * 60 + d <= DIA && a * 60 + b + c * 60 + d <= DIA + 1;
+  // Los renglones con hora y duración de una lectura, con su sitio en la foto
+  const reAncla = new RegExp(`(${C}{2})\\s?[:.;]\\s?(${C}{2})\\s+(${C}{2})\\s?${HH}\\s?(${C}{2})(?!${C})`);
+  function anclas(datos) {
+    const out = [];
+    for (const b of datos.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) {
+      let t = ""; const q = [];
+      l.words.forEach((w, i) => { if (i) { t += " "; q.push(null); } for (const s of w.symbols) for (const ch of s.text) { t += ch; q.push(s.bbox); } });
+      const m = reAncla.exec(t); if (!m) continue;
+      const n = m.slice(1).map(cifra); if (!valeHora(...n)) continue;
+      const B = q.slice(m.index, m.index + m[0].length).filter(Boolean), A = B.slice(0, 2), Z = B.slice(-2), cy = (z) => z.reduce((s, x) => s + (x.y0 + x.y1) / 2, 0) / z.length;
+      const x0 = B[0].x0, x1 = B[B.length - 1].x1, ya = cy(A), yz = cy(Z);
+      out.push({ x0, x1, y: ya, h: med(B.map(x => x.y1 - x.y0)), sl: (yz - ya) / Math.max(1, (x1 - x0) * 9 / 11), ini: n[0] * 60 + n[1], dur: n[2] * 60 + n[3] });
+    }
+    // solo las de la misma columna (otro papel que asome por detrás no cuenta)
+    const w = med(out.map(a => a.x1 - a.x0)), buenas = out.filter(a => Math.abs(a.x1 - a.x0 - w) < w * .25).sort((a, b) => a.y - b.y);
+    return buenas.filter(a => { const v = buenas.filter(b => b !== a).sort((b, c) => Math.abs(b.y - a.y) - Math.abs(c.y - a.y)).slice(0, 4); return !v.length || Math.abs(a.x0 - med(v.map(b => b.x0))) < w * .3; });
+  }
+  // Por dónde va la columna a la altura y: entre los renglones ya encontrados, en línea recta; por fuera, sigue la inclinación general
+  function columna(anc) {
+    const n = anc.length, my = anc.reduce((s, a) => s + a.y, 0) / n, va = anc.reduce((s, a) => s + (a.y - my) ** 2, 0) || 1;
+    const linea = (k) => { const m = anc.reduce((s, a) => s + a[k], 0) / n, p = anc.reduce((s, a) => s + (a.y - my) * (a[k] - m), 0) / va;
+      return (y) => { if (y <= anc[0].y) return anc[0][k] + (y - anc[0].y) * p; for (let i = 1; i < n; i++) if (y <= anc[i].y) { const a = anc[i - 1], b = anc[i]; return a[k] + (b[k] - a[k]) * (y - a.y) / Math.max(1, b.y - a.y); } return anc[n - 1][k] + (y - anc[n - 1].y) * p; }; };
+    return { x0: linea("x0"), x1: linea("x1") };
+  }
+  async function renglones(w, c, anc) {
+    const W = c.width, Hh = c.height, px = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, Hh).data;
+    const tinta = (x, y) => { x = Math.round(x); y = Math.round(y); return x < 0 || y < 0 || x >= W || y >= Hh ? 0 : (255 - px[(y * W + x) * 4]) / 255; };
+    const h = med(anc.map(a => a.h)), sl = med(anc.map(a => a.sl)), col = columna(anc), an = med(anc.map(a => a.x1 - a.x0)), car = an / 11;
+    // bandas con tinta en la columna de las horas
+    const y0 = Math.max(0, Math.round(anc[0].y - 30 * h)), y1 = Math.min(Hh - 1, Math.round(anc[anc.length - 1].y + 30 * h)), band = []; let ini = -1;
+    for (let y = y0; y <= y1 + 1; y++) {
+      let s = 0; if (y <= y1) { const a = col.x0(y), b = col.x1(y); for (let x = a; x < b; x += 1) s += tinta(x, y + (x - a) * sl) > .5 ? 1 : 0; }
+      if (s > an * .02) { if (ini < 0) ini = y; } else if (ini >= 0) { band.push([ini, y]); ini = -1; }
+    }
+    const filas = [];
+    for (const [a, b] of band) { const k = Math.max(1, Math.round((b - a) / (h * 1.35))); if (b - a < h * .55 || k > 3) continue; for (let i = 0; i < k; i++) filas.push({ y0: a + (b - a) * i / k, y1: a + (b - a) * (i + 1) / k }); }
+    await w.setParameters({ tessedit_pageseg_mode: "7", tessedit_char_whitelist: "0123456789:h" });
+    const lee1 = async (f, alto, aire) => {
+      const m = (f.y0 + f.y1) / 2, xa = col.x0(m) - car * .6, an2 = col.x1(m) - xa + car * .6, al = (f.y1 - f.y0) + h * aire * 2, z = alto / h, t = lienzo(an2 * z + 40, al * z + 24), g = t.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = "high"; g.translate(20, 12); g.scale(z, z); g.transform(1, -sl, 0, 1, 0, 0);
+      g.drawImage(c, xa, m - al / 2 - Math.abs(sl) * an2, an2, al + 2 * Math.abs(sl) * an2, 0, -Math.abs(sl) * an2, an2, al + 2 * Math.abs(sl) * an2);
+      const d = (await w.recognize(t)).data, q = /^(\d\d)[:.]?(\d\d)(\d\d)h?(\d\d)$/.exec(d.text.replace(/\s/g, "")); if (!q) return null;
+      const n = q.slice(1).map(Number); return valeHora(...n) ? { ini: n[0] * 60 + n[1], dur: n[2] * 60 + n[3], w: .6 + d.confidence / 100 } : null;
+    };
+    const junta = (f, x) => { if (!x) return; const y = f.c.find(z => z.ini === x.ini && z.dur === x.dur); if (y) y.w += x.w; else f.c.push(x); };
+    let nada = 0, visto = false; const ult = anc[anc.length - 1].y;
+    for (const f of filas) {
+      const m = (f.y0 + f.y1) / 2; f.m = m; f.c = [];
+      anc.filter(a => Math.abs(a.y - m) < h * .6).forEach(a => junta(f, { ini: a.ini, dur: a.dur, w: .7 }));
+      if (m > ult + h && nada > 1) continue; // ya se han acabado las líneas de actividad
+      junta(f, await lee1(f, 34, .2)); if (f.c.length) { nada = 0; visto = true; } else if (visto) nada++;
+    }
+    const p0 = filas.findIndex(f => f.c.length), pf = filas.length - 1 - [...filas].reverse().findIndex(f => f.c.length), si = p0 < 0 ? [] : filas.slice(p0, pf + 1);
+    // lo que no enlaza con la de al lado se vuelve a leer a otro tamaño
+    const casa = (x, b) => b && b.c.some(y => x.ini + x.dur === y.ini), seguras = () => si.map((f, i) => f.c.find(x => casa(x, si[i + 1]) || (si[i - 1] && si[i - 1].c.some(y => y.ini + y.dur === x.ini))));
+    let seg1 = seguras();
+    for (let i = 0; i < si.length; i++) if (!seg1[i]) for (const [a, b] of [[46, .3], [26, .12]]) junta(si[i], await lee1(si[i], a, b));
+    // y las que aún fallan se comparan, cifra a cifra, con las ya seguras: es la letra de este mismo tique
+    const celda = (f, i, dx) => { const m = (f.y0 + f.y1) / 2, X = col.x0(m), an2 = (col.x1(m) - X) / 11, x0 = X + (i + dx) * an2, al = h * 1.2, v = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const xx = x0 + (x + .5) / N * an2; v[y * N + x] = tinta(xx, m - al / 2 + (y + .5) / N * al + (xx - X) * sl); } return suave(v); };
+    const SITIO = [0, 1, 3, 4, 6, 7, 9, 10], cif = (x) => (dos(Math.floor(x.ini / 60)) + dos(x.ini % 60) + dos(Math.floor(x.dur / 60)) + dos(x.dur % 60)).split("").map(Number);
+    seg1 = seguras(); const mol = {};
+    si.forEach((f, i) => { if (seg1[i]) cif(seg1[i]).forEach((n, k) => { (mol[n] = mol[n] || []).push(celda(f, SITIO[k], 0)); }); });
+    for (const n in mol) { const m = new Float32Array(N * N); mol[n].forEach(v => v.forEach((x, i) => { m[i] += x; })); const e = Math.sqrt(m.reduce((s, x) => s + x * x, 0)) || 1; mol[n] = m.map(x => x / e); }
+    if (Object.keys(mol).length > 5) si.forEach((f, i) => {
+      if (seg1[i]) return; let mejor = null;
+      for (const dx of [-.2, -.1, 0, .1, .2]) { let suma = 0, peor = 1; const n = SITIO.map(k => { const c1 = celda(f, k, dx); let q = 0, mx = -1; for (const d in mol) { let s = 0; for (let j = 0; j < c1.length; j++) s += c1[j] * mol[d][j]; if (s > mx) { mx = s; q = +d; } } suma += mx; peor = Math.min(peor, mx); return q; }); if (!mejor || suma > mejor.suma) mejor = { suma, peor, n }; }
+      const n = mejor.n, v = [n[0] * 10 + n[1], n[2] * 10 + n[3], n[4] * 10 + n[5], n[6] * 10 + n[7]];
+      if (mejor.peor > .5 && mejor.suma > 8 * .7 && valeHora(...v)) junta(f, { ini: v[0] * 60 + v[1], dur: v[2] * 60 + v[3], w: mejor.suma / 8 });
+    });
+    // dibujo de delante: el grupo de tinta que cae en la misma vertical en casi todas las líneas
+    si.forEach(f => {
+      const X = col.x0(f.m), izq = Math.max(0, Math.round(X - car * 11)), der = Math.round(X - car * .35), ya = f.y0 - h * .35, yb = f.y1 + h * .35, cols = []; let i0 = -1, hueco = 0; f.g = [];
+      for (let x = izq; x <= der + 1; x++) { let s = 0; if (x <= der) for (let y = ya; y < yb; y++) s += tinta(x, y + (x - X) * sl) > .5 ? 1 : 0; cols.push(s);
+        if (s && x <= der) { if (i0 < 0) i0 = x; hueco = 0; } else if (i0 >= 0 && (++hueco > car * .3 || x > der)) { f.g.push([i0, x - hueco + 1]); i0 = -1; hueco = 0; } }
+      f.g = f.g.filter(([a, b]) => b - a > car * .45 && b - a < car * 2.2).map(([a, b]) => ({ a, b, d: X - (a + b) / 2 }));
+    });
+    // de las verticales que salen en la mayoría de líneas, la más cercana a la hora (el borde del papel también hace raya, pero cae más lejos)
+    const todos = si.flatMap(f => f.g.map(g => g.d)), votos = todos.map(d => [d, todos.filter(e => Math.abs(e - d) < car * .7).length]), max = Math.max(0, ...votos.map(v => v[1])), modo = votos.filter(v => v[1] >= max * .6).sort((a, b) => a[0] - b[0])[0];
+    if (modo) si.forEach(f => {
+      const g = f.g.filter(x => Math.abs(x.d - modo[0]) < car * 1.2).sort((a, b) => Math.abs(a.d - modo[0]) - Math.abs(b.d - modo[0]))[0]; if (!g) return;
+      const X = col.x0(f.m), dy = ((g.a + g.b) / 2 - X) * sl, hay = (y) => { for (let x = g.a; x < g.b; x++) if (tinta(x, y) > .5) return true; return false; };
+      // de alto, el trozo seguido más grande cerca del renglón (lo de arriba y lo de abajo es del renglón vecino)
+      const cen = (f.y0 + f.y1) / 2 + dy, tr = []; let i0 = -1, vac = 0; for (let y = Math.round(cen - h * 1.1); y <= cen + h * 1.1; y++) { if (hay(y)) { if (i0 < 0) i0 = y; vac = 0; } else if (i0 >= 0 && ++vac > h * .04) { tr.push([i0, y - vac + 1]); i0 = -1; vac = 0; } } if (i0 >= 0) tr.push([i0, Math.round(cen + h * 1.1)]);
+      const [a, b] = tr.filter(t => t[1] - t[0] > h * .4 && t[1] - t[0] < h * 1.5).sort((p, q) => Math.abs(p[0] + p[1] - 2 * cen) - Math.abs(q[0] + q[1] - 2 * cen))[0] || [0, 0];
+      f.sim = b > a ? dibujo(tinta, { x0: g.a, x1: g.b, y0: a, y1: b }) : null;
+    });
+    await w.setParameters({ tessedit_char_whitelist: "" });
+    const m = anc[0].y, X0 = Math.min(col.x0(m), col.x0(ult)), X1 = Math.max(col.x1(m), col.x1(ult));
+    return { lin: elige(si), h, sl, x0: X0 - car * 10, x1: X1 + car * 6, y0: si.length ? si[0].y0 - h * .3 : 0, y1: si.length ? si[si.length - 1].y1 + h * .3 : Hh };
+  }
+  window.TiqueCuentas = { lee, encaja, tipos, une, minutos, limpia, elige, completa, une2, dibujo };
 
   /* ---------- Pantalla ---------- */
   if (typeof document === "undefined" || !document.getElementById("v-registro")) return;
@@ -156,17 +307,50 @@
         const o = Math.max(0, Math.min(255, 255 - (med * .9 - v) * 5)); p[i] = p[i + 1] = p[i + 2] = o; } }
     g.putImageData(im, 0, 0); return c;
   }
-  async function texto(bm) {
-    if (!window.DRLector) throw new Error("lector");
-    const w = await window.DRLector(), c = limpia(bm); let mejor = null;
-    for (const psm of ["6", "4"]) { // si con la primera forma salen pocas líneas, se prueba otra
-      await w.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: "1" });
-      const r = lee((await w.recognize(c)).data.text), v = r.lin.filter(x => !x.falta && !x.duda).length + (r.tot ? 3 : 0) + (r.dia ? 1 : 0);
-      if (!mejor || v > mejor.v) mejor = { ...r, v };
-      if (r.tot && r.dia && r.lin.length > 2 && !r.lin.some(x => x.duda || x.falta)) break;
+  const bien = (r) => r.lin.length > 2 && !r.lin.some(x => x.duda || x.falta);
+  let turno = Promise.resolve();
+  // El lector es el mismo que el de las hojas de clientes (hoy.js): de uno en uno, se deja si ya no hace falta y se devuelve siempre como estaba
+  function texto(bm, sigue) {
+    const yo = turno.catch(() => {}).then(async () => {
+      if (!window.DRLector) throw new Error("lector");
+      if (!sigue()) throw new Error("cancelado");
+      const w = await window.DRLector(), corta = { setParameters: (x) => w.setParameters(x), recognize: (...a) => { if (!sigue()) throw new Error("cancelado"); return w.recognize(...a); } };
+      try { return await leeFoto(corta, bm); } finally { await w.setParameters({ preserve_interword_spaces: "0", tessedit_char_whitelist: "" }).catch(() => {}); }
+    });
+    turno = yo; return yo;
+  }
+  async function leeFoto(w, bm) {
+    let mejor = null;
+    const una = async (c) => {
+      for (const psm of ["6", "4"]) { // si con la primera forma salen pocas líneas, se prueba otra
+        await w.setParameters({ tessedit_pageseg_mode: psm, preserve_interword_spaces: "1", tessedit_char_whitelist: "" });
+        const datos = (await w.recognize(c, {}, { text: true, blocks: true })).data, r = { ...lee(datos.text), texto: datos.text }, anc = anclas(datos);
+        if (anc.length > 1) { // cada renglón por separado
+          const f = await renglones(w, c, anc), l = f.lin;
+          if (l.length > 1) { const v = encaja(l); if (propias(v).filter(x => !x.duda).length >= propias(r.lin).filter(x => !x.duda).length) { r.lin = v; await extremos(w, c, f, r); } }
+        }
+        const v = r.lin.filter(x => !x.falta && !x.duda).length + r.lin.filter(x => x.sim).length + (r.tot ? 3 : 0) + (r.dia ? 1 : 0);
+        if (!mejor || v > mejor.v) mejor = { ...r, v };
+        if (bien(r) && (r.lin.some(x => x.sim) || (r.tot && r.dia))) return true;
+      }
+      return false;
+    };
+    const c = limpia(bm); await una(c);
+    if (mejor.lin.filter(x => !x.falta).length < 2 && !lee("00:00 00h01\n" + mejor.texto).tot) for (const g of [1, 3]) { // la foto de lado
+      const t = lienzo(c.height, c.width), k = t.getContext("2d"); k.translate(t.width / 2, t.height / 2); k.rotate(g * Math.PI / 2); k.drawImage(c, -c.width / 2, -c.height / 2);
+      if (await una(t)) break;
     }
-    await w.setParameters({ preserve_interword_spaces: "0" });
     return mejor;
+  }
+  // El día (arriba) y los totales (abajo), recortando solo el papel para que no moleste lo que haya detrás
+  async function extremos(w, c, f, r) {
+    const trozo = async (y0, y1) => { y0 = Math.max(0, y0); y1 = Math.min(c.height, y1); const an = Math.min(c.width, f.x1) - Math.max(0, f.x0); if (y1 - y0 < 40 || an < 40) return "";
+      const z = Math.min(1.5, Math.max(.5, 34 / f.h)), t = lienzo(an * z + 40, (y1 - y0) * z + 40), g = t.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, t.width, t.height); g.imageSmoothingQuality = "high"; g.translate(20, 20); g.scale(z, z); g.transform(1, -f.sl, 0, 1, 0, 0); g.drawImage(c, Math.max(0, f.x0), y0, an, y1 - y0, 0, 0, an, y1 - y0);
+      await w.setParameters({ tessedit_pageseg_mode: "6" }); const x = (await w.recognize(t)).data.text; return x; };
+    const L = r.lin, fin = L[L.length - 1].ini + L[L.length - 1].dur, sirve = (t) => t && (sumaTot(t) === fin || sumaTot(t) === fin - L[0].ini);
+    if (!sirve(r.tot)) { const t = lee("00:00 00h01\n" + await trozo(f.y1, f.y1 + 26 * f.h * 1.7)).tot; if (t && (!r.tot || sirve(t))) r.tot = t; }
+    if (r.dia == null) { const t = lee(await trozo(0, f.y0)); if (t.dia != null) { r.dia = t.dia; r.impreso = t.impreso; } }
+    completa(r);
   }
 
   // Escape, el tabulador y volver el foco a su botón los lleva config.js en todas las ventanas (.modal-velo; Escape = [data-cerrar])
@@ -181,32 +365,40 @@
     const m = v.firstChild, arriba = m.scrollTop; m.innerHTML = html; m.scrollTop = S && S.mismo ? arriba : 0;
     if (!(S && S.mismo)) { const t = m.querySelector("#tq-t"); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
   }
-  const botonesFoto = (otra) => `<div class="tq-fotos"><label class="btn" tabindex="0">${icono("camara", "p")}<span>${esc(T(otra ? "Hacer otra foto" : "Hacer la foto"))}</span><input type="file" accept="image/*" capture="environment" data-tq-foto hidden></label>
-    <label class="btn sec" tabindex="0">${icono("subir", "p")}<span>${esc(T("Elegir de la galería"))}</span><input type="file" accept="image/*" data-tq-foto hidden></label></div>`;
+  const botonesFoto = (otra, mas) => `<div class="tq-fotos"><label class="btn" tabindex="0">${icono("camara", "p")}<span>${esc(T(mas ? "Foto de lo que falta" : otra ? "Hacer otra foto" : "Hacer la foto"))}</span><input type="file" accept="image/*" capture="environment" data-tq-foto${mas ? " data-tq-mas" : ""} hidden></label>
+    <label class="btn sec" tabindex="0">${icono("subir", "p")}<span>${esc(T("Elegir de la galería"))}</span><input type="file" accept="image/*" data-tq-foto${mas ? " data-tq-mas" : ""} hidden></label></div>`;
   function abre() {
     S = null;
     ventana(`<h2 id="tq-t">${esc(T("Foto del tique"))}</h2>
       <p>${esc(T("Imprime en el tacógrafo el tique de 24 horas de tu tarjeta y hazle una foto. La app lee las horas y te enseña lo que no coincide con tu registro."))}</p>
-      <ul class="tq-pasos"><li>${esc(T("El papel estirado, que se vea entero."))}</li><li>${esc(T("Con buena luz y sin sombras."))}</li></ul>
+      <ul class="tq-pasos"><li>${esc(T("El papel estirado, que se vea entero."))}</li><li>${esc(T("Con buena luz y sin sombras."))}</li><li>${esc(T("Si es muy largo, haz dos fotos: una de arriba y otra de abajo."))}</li></ul>
       ${botonesFoto()}
       <p class="tq-nota">${icono("escudo", "p")}<span>${esc(T("La foto no sale de tu móvil."))}</span></p>
       <div class="botones"><button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
   }
-  async function conFoto(file) {
+  async function conFoto(file, antes) { // antes: lo ya leído, si esta foto es otro trozo del mismo tique
     if (!file) return;
-    S = { mismo: false }; const yo = S;
+    S = { mismo: false, fotos: antes ? antes.fotos : [], antes }; const yo = S;
     ventana(`<h2 id="tq-t">${esc(T("Leyendo el tique…"))}</h2><div class="tq-carga" role="progressbar" aria-label="${esc(T("Leyendo el tique…"))}"></div><p>${esc(T("Puede tardar hasta un minuto. La primera vez baja el lector (unos 5 MB)."))}</p><div class="botones"><button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
     let r = null;
     try {
       const bm = await createImageBitmap(file, { imageOrientation: "from-image" });
-      yo.foto = await pequena(bm);
-      try { r = await texto(bm); } catch (_) { yo.sinLector = true; }
+      yo.fotos = [...yo.fotos, await pequena(bm)];
+      try { r = await texto(bm, () => S === yo); } catch (_) { yo.sinLector = true; }
       if (bm.close) bm.close();
     } catch (_) { yo.rota = true; }
     if (S !== yo) return; // se ha cancelado mientras leía
+    if (antes && (yo.rota || !r)) { S = antes; S.mismo = false; S.nadaMas = "nada"; return repaso(); }
     if (yo.rota) return ventana(`<h2 id="tq-t">${esc(T("No se ha podido abrir la foto"))}</h2>${botonesFoto(true)}<div class="botones"><button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
+    if (antes) { const u = une2(leidoYa(antes), r); if (!u.algo) { S = antes; S.mismo = false; S.nadaMas = u.otroDia ? "otro" : "nada"; return repaso(); } r = u; S.diaMano = antes.diaMano; S.tocado = antes.tocado; S.quita = antes.quita; }
+    S.antes = null;
     if (!r || r.lin.filter(x => !x.falta).length < 2) return sinLeer();
     prepara(r); repaso();
+  }
+  // Lo leído hasta ahora, con lo que el conductor haya cambiado a mano (al añadir otra foto no se pierde)
+  function leidoYa(a) {
+    const dia = a.diaMano ? a.base : a.leido.dia; if (!a.tocado) return { ...a.leido, dia };
+    return { ...a.leido, dia, tocado: true, quita: a.quita, lin: a.filas.map((f, i) => ({ ini: Math.round((f.s - a.base) / M), dur: Math.round(((i + 1 < a.filas.length ? a.filas[i + 1].s : a.b) - f.s) / M), duda: f.duda, falta: f.hueco && f.duda, mano: f.mano ? f.t : undefined, sim: f.t === "x" || f.ciega ? undefined : { c: 0, o: 0, d: 0, r: 0, [f.t]: 1, q: f.t, m: 1 } })).filter(x => x.sim || x.duda || x.falta || x.dur) };
   }
   function sinLeer() {
     S.dia = S.dia || claveLocal(Date.now());
@@ -218,22 +410,34 @@
   function prepara(r) {
     const hoyU = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
     S.sinDia = r.dia == null || r.dia > hoyU || hoyU - r.dia > 400 * 24 * H;
-    S.base = S.sinDia ? hoyU : r.dia; S.lin = r.lin; S.tot = r.tot;
+    S.base = S.sinDia ? hoyU : r.dia; S.tot = r.tot; S.leido = r;
     ponDia();
   }
   // Con el día puesto: cada línea a su hora de verdad (el tique va en UTC) y qué es, mirando lo apuntado ese día
   function ponDia() {
-    const now = Date.now(), log = window.RegistroPantalla.log(), L = S.lin, u = L[L.length - 1];
+    const now = Date.now(), log = window.RegistroPantalla.log();
+    S.lin = S.leido.lin; if (S.lin[0].previo && !tipos(S.lin, S.tot, null).cuadra) S.lin = S.lin.slice(1); // falta más que el rato de antes de la primera línea: la foto no lleva todo
+    const L = S.lin, u = L[L.length - 1];
     S.dia = clave(S.base); S.a = S.base + L[0].ini * M; S.b = Math.min(S.base + (u.ini + u.dur) * M, now); S.futuro = S.a >= now;
     const lin = L.filter(x => S.base + x.ini * M < S.b);
     if (!lin.length) { S.filas = []; return; }
     const r = tipos(lin, lin.length === L.length ? S.tot : null, (i) => minutos(log, S.base + lin[i].ini * M, S.base + (lin[i].ini + lin[i].dur) * M, now));
-    S.cuadra = r.cuadra; S.filas = lin.map((x, i) => ({ t: r.l[i], s: S.base + x.ini * M, duda: !!(x.duda || (x.falta && !r.cuadra)) }))
-      .filter((f, i, l) => i === 0 || f.t !== l[i - 1].t || f.duda); // el hueco que era lo mismo que la línea de antes
+    const sin = (x) => !x.sim && !x.previo && !x.falta, ciegas = lin.filter(sin).length, gemela = (x, i) => lin.some((y, j) => sin(y) && y.dur === x.dur && r.l[j] !== r.l[i]); // sin el dibujo, qué es cada una sale solo de los totales: con más de 3 puede haber varias formas
+    S.cuadra = r.cuadra; S.filas = lin.map((x, i) => ({ t: x.mano || r.l[i], mano: !!x.mano, s: S.base + x.ini * M, duda: !!(x.duda || (x.falta && (!r.cuadra || lin.some(y => y.sim)))), hueco: !!x.falta, ciega: x.sim ? !x.mano && x.sim.q !== r.l[i] : x.previo ? !"rx".includes(r.l[i]) : !x.mano && sin(x) && (!r.cuadra || ciegas > 3 || gemela(x, i)) }))
+      .filter((f, i, l) => i === 0 || f.t !== l[i - 1].t || f.duda || f.ciega); // el hueco que era lo mismo que la línea de antes
     const antes = minutos(log, S.a, S.b, now); S.vacio = !(antes.c + antes.o + antes.d + antes.r); S.edita = -1;
   }
   const deTique = () => { const n = { c: 0, o: 0, d: 0, r: 0, x: 0 }; S.filas.forEach((f, i) => { n[f.t] += Math.round(((i + 1 < S.filas.length ? S.filas[i + 1].s : S.b) - f.s) / M); }); return n; };
   const TT = ["c", "o", "d", "r"];
+  // Lo leído contra los totales que imprime el propio tique al final. Se vuelve a mirar cada vez que se cambia una línea.
+  function totales(suyo) {
+    if (S.futuro || !S.filas.length) return "";
+    if (!S.tot) return `<p class="tq-aviso">${esc(T("En la foto no se ven los totales del final del tique. Haz otra foto de lo que falta y los compruebo."))}</p>`;
+    const todo = Math.abs(sumaTot(S.tot) - TT.reduce((n, t) => n + suyo[t], suyo.x)) < 1, mal = [...TT, "x"].filter(t => (todo || (t !== "r" && t !== "x")) && S.tot[t === "x" ? "u" : t] !== suyo[t]); S.suma = todo && !mal.length && !S.filas.some(f => f.ciega || f.duda);
+    if (S.suma) return `<p class="tq-ok">${icono("check", "p")}<span>${esc(T("La suma coincide con los totales del final del tique."))}</span></p>`;
+    if (todo && !mal.length) return `<p class="tq-aviso">${esc(T("La suma coincide, pero hay líneas que no se leen bien. Repásalas o haz otra foto más cerca."))}</p>`;
+    return `<p class="tq-aviso">${esc(T("La suma no coincide con los totales del tique: falta un trozo o hay una línea mal leída. Haz otra foto de lo que falta o repasa las líneas."))}${mal.map(t => `<br>${esc(T("{q}: el tique pone {a} y aquí sale {b}", { q: T(NOM[t]), a: largo(S.tot[t === "x" ? "u" : t]), b: largo(suyo[t]) }))}`).join("")}</p>`;
+  }
   function repaso() {
     const now = Date.now(), log = window.RegistroPantalla.log(), mio = minutos(log, S.a, S.b, now), suyo = deTique();
     const filas = S.filas.map((f, i) => {
@@ -243,7 +447,7 @@
       if (S.edita === i) return `<li class="tq-f tq-${f.t} tq-ed"><label><span>${esc(T("Qué es"))}</span><select data-tq-t="${i}">${[...TT, "x"].map(t => `<option value="${t}"${t === f.t ? " selected" : ""}>${esc(T(NOM[t]))}</option>`).join("")}</select></label>
         ${i ? `<label><span>${esc(T("Empieza a las"))}</span><input type="time" data-tq-h="${i}" value="${hora(f.s)}"></label>` : ""}<p class="msg err" role="alert" data-tq-msg></p>
         <div class="tq-edb"><button type="button" class="btn" data-tq="listo">${esc(T("Listo"))}</button>${i ? `<button type="button" class="btn sec" data-tq="quita" data-i="${i}">${esc(T("Quitar esta línea"))}</button>` : ""}</div></li>`;
-      return `<li class="tq-f tq-${f.t}${dif ? " tq-dif" : ""}"><span class="tq-ic">${icono(ICO[f.t])}</span><span class="tq-tx"><b>${esc(T(NOM[f.t]))}</b><span class="tq-h">${hora(f.s)} → ${hora(e)} · ${largo(d)}</span>${dif && !S.vacio ? `<small>${esc(T("En tu registro: {a}", { a: txt }))}</small>` : ""}${f.duda ? `<small class="tq-duda">${esc(T("Esta hora no se lee bien: mírala"))}</small>` : ""}</span><button type="button" class="tq-cam" data-tq="edita" data-i="${i}" aria-label="${esc(T("Cambiar {a}", { a: T(NOM[f.t]) + " " + hora(f.s) }))}">${icono("editar", "p")}</button></li>`;
+      return `<li class="tq-f tq-${f.t}${dif ? " tq-dif" : ""}"><span class="tq-ic">${icono(ICO[f.t])}</span><span class="tq-tx"><b>${esc(T(NOM[f.t]))}</b><span class="tq-h">${hora(f.s)} → ${hora(e)} · ${largo(d)}</span>${dif && !S.vacio ? `<small>${esc(T("En tu registro: {a}", { a: txt }))}</small>` : ""}${f.duda ? `<small class="tq-duda">${esc(T(f.hueco ? "Aquí falta por leer una línea o más: míralo" : "Esta hora no se lee bien: mírala"))}</small>` : f.ciega ? `<small class="tq-duda">${esc(T("El dibujo no se ve bien: mira qué es"))}</small>` : ""}</span><button type="button" class="tq-cam" data-tq="edita" data-i="${i}" aria-label="${esc(T("Cambiar {a}", { a: T(NOM[f.t]) + " " + hora(f.s) }))}">${icono("editar", "p")}</button></li>`;
     }).join("");
     const nd = S.filas.filter(f => f.dif).length; S.nd = nd;
     const tit = S.futuro ? T("Ese día todavía no ha llegado") : !nd ? T("Tu registro coincide con el tique") : S.vacio ? T("Ese día no tenías nada apuntado") : nd === 1 ? T("1 diferencia con tu registro") : T("{n} diferencias con tu registro", { n: nd });
@@ -251,27 +455,27 @@
       <label class="tq-campo"><span>${esc(T("Día del tique"))}</span><input type="date" data-tq-dia value="${S.dia}" max="${claveLocal(now)}"></label>
       ${S.sinDia ? `<p class="tq-aviso">${esc(T("No he podido leer el día: ponlo tú."))}</p>` : ""}
       ${S.filas.length ? `<table class="tq-tot"><thead><tr><th scope="col"><span class="sr-only">${esc(T("Actividad"))}</span></th><th scope="col">${esc(T("Tu registro"))}</th><th scope="col">${esc(T("Tique"))}</th></tr></thead><tbody>${TT.map(t => `<tr class="${Math.abs(mio[t] - suyo[t]) > 1 ? "tq-no" : ""}"><th scope="row" class="tq-${t}"><span>${icono(ICO[t], "p")}${esc(T(NOM[t]))}</span></th><td>${largo(mio[t])}</td><td>${largo(suyo[t])}</td></tr>`).join("")}</tbody></table>
-      ${S.cuadra ? "" : `<p class="tq-aviso">${esc(T("No he podido comprobar los totales del tique. Repasa qué es cada línea antes de corregir."))}</p>`}
+      ${totales(suyo)}${S.nadaMas ? `<p class="tq-aviso" role="alert">${esc(T(S.nadaMas === "otro" ? "Esa foto es de otro día: no la he juntado." : "En esa foto no he podido leer nada nuevo."))}</p>` : ""}${S.futuro || (S.suma && !S.sinDia) || S.fotos.length >= MAX ? "" : botonesFoto(false, true)}
       <h3>${esc(T("Lo que dice el tique"))}</h3><p class="tq-sub">${esc(T("El tique va en hora UTC. Aquí ya está en la hora de tu móvil."))}</p><ul class="tq-lista">${filas}</ul>` : ""}
       <p class="msg err" role="alert" id="tq-msg"></p>
       <div class="tq-fin">${nd && !S.futuro ? `<button type="button" class="btn" data-tq="corrige">${icono("check", "p")}<span>${esc(T("Sí, corregir mi registro"))}</span></button>` : ""}
         ${S.futuro ? "" : `<button type="button" class="btn${nd ? " sec" : ""}" data-tq="foto">${esc(T(nd ? "Guardar solo la foto" : "Guardar la foto"))}</button>`}<button type="button" class="btn sec" data-tq="cierra" data-cerrar>${esc(T("Cancelar"))}</button></div>`);
     S.mismo = false;
   }
-  const otraVez = () => { S.mismo = true; repaso(); };
+  const otraVez = () => { S.mismo = true; S.nadaMas = ""; repaso(); };
   async function guardaFoto() {
-    const k = S.dia, f = S.foto; if (!f) return true;
-    try { const l = await fotos(k); await guardaFotos(k, [...l, f].slice(-MAX)); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return true; } catch (_) { return false; }
+    const k = S.dia, f = S.fotos || []; if (!f.length) return true;
+    try { const l = await fotos(k); await guardaFotos(k, [...l, ...f].slice(-MAX)); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return true; } catch (_) { return false; }
   }
   const fallaFoto = () => { const m = v && v.querySelector("#tq-msg"); if (m) m.textContent = T("No se ha podido guardar la foto en este móvil (¿memoria llena?)."); };
   async function toca(e) {
-    if (e.target === v) return S && (S.filas || S.foto) ? null : cierra(); // con el tique leído, un toque fuera no lo pierde
+    if (e.target === v) return S && (S.filas || S.antes || (S.fotos && S.fotos.length)) ? null : cierra(); // con el tique leído, un toque fuera no lo pierde
     const b = e.target.closest("[data-tq]"); if (!b) return;
     const q = b.dataset.tq, i = +b.dataset.i;
-    if (q === "cierra") cierra();
+    if (q === "cierra") { if (S && S.antes) { S = S.antes; S.mismo = false; return repaso(); } cierra(); }
     else if (q === "edita") { S.edita = i; otraVez(); const s = v.querySelector("[data-tq-t]"); if (s) s.focus({ preventScroll: true }); }
     else if (q === "listo") { if (S.malaHora) return; const n = S.edita; S.edita = -1; otraVez(); const c = v.querySelector(`[data-tq="edita"][data-i="${n}"]`); if (c) c.focus({ preventScroll: true }); }
-    else if (q === "quita") { S.filas.splice(i, 1); S.edita = -1; S.malaHora = false; otraVez(); }
+    else if (q === "quita") { S.quita = [...(S.quita || []), Math.round((S.filas[i].s - S.base) / M)]; S.filas.splice(i, 1); S.tocado = true; S.filas[i - 1].mano = true; S.edita = -1; S.malaHora = false; otraVez(); }
     else if (q === "foto") { b.disabled = true; if (await guardaFoto()) { cierra(); pintaDia(); } else { b.disabled = false; fallaFoto(); } }
     else if (q === "corrige") {
       if (S.malaHora) return; b.disabled = true;
@@ -282,19 +486,19 @@
   }
   function cambio(e) {
     const x = e.target;
-    if (x.matches("[data-tq-foto]")) { const f = x.files[0]; x.value = ""; return void conFoto(f); }
+    if (x.matches("[data-tq-foto]")) { const f = x.files[0]; x.value = ""; return void conFoto(f, x.hasAttribute("data-tq-mas") ? S : null); }
     if (x.matches("[data-tq-dia]")) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.value)) return; S.dia = x.value; if (!S.lin) return;
-      S.base = Date.parse(x.value + "T00:00:00Z"); S.sinDia = false; ponDia(); return otraVez();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.value)) return; S.dia = x.value; if (!S.leido) return;
+      S.base = Date.parse(x.value + "T00:00:00Z"); S.sinDia = false; S.diaMano = true; ponDia(); return otraVez();
     }
-    if (x.matches("[data-tq-t]")) { S.filas[+x.dataset.tqT].t = x.value; S.mismo = true; const h = S.malaHora; if (!h) { repaso(); const s = v.querySelector("[data-tq-t]"); if (s) s.focus({ preventScroll: true }); } return; }
+    if (x.matches("[data-tq-t]")) { S.nadaMas = ""; S.filas[+x.dataset.tqT].t = x.value; S.filas[+x.dataset.tqT].ciega = false; S.filas[+x.dataset.tqT].mano = S.tocado = true; S.filas[+x.dataset.tqT].duda = S.filas[+x.dataset.tqT].hueco = false; S.mismo = true; const h = S.malaHora; if (!h) { repaso(); const s = v.querySelector("[data-tq-t]"); if (s) s.focus({ preventScroll: true }); } return; }
     if (x.matches("[data-tq-h]")) {
       const i = +x.dataset.tqH, f = S.filas[i], m = x.closest("li").querySelector("[data-tq-msg]"), p = x.value.split(":"), d = new Date(f.s); d.setHours(+p[0], +p[1], 0, 0);
       const min = S.filas[i - 1].s, max = i + 1 < S.filas.length ? S.filas[i + 1].s : S.b; let t = d.getTime();
       for (const c of [t, t + 24 * H, t - 24 * H]) if (c > min && c < max) { t = c; break; }
       S.malaHora = !(p.length === 2 && t > min && t < max);
       if (S.malaHora) { m.textContent = T("Pon una hora entre {a} y {b}.", { a: hora(min), b: hora(max) }); return; }
-      f.s = t; f.duda = false; otraVez(); const h = v.querySelector("[data-tq-h]"); if (h) h.focus({ preventScroll: true });
+      f.s = t; f.duda = f.hueco = false; f.mano = S.tocado = true; otraVez(); const h = v.querySelector("[data-tq-h]"); if (h) h.focus({ preventScroll: true });
     }
   }
   // «Día a día» del Registro: las fotos de ese día

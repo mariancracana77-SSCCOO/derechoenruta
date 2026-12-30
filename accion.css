@@ -3763,6 +3763,7 @@ body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--f
 .modal.tq .tq-sub { color: var(--suave); font-size: .95rem; }
 .tq-campo { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; font-weight: 700; margin: 12px 0; }
 .tq-campo input, .tq-ed select, .tq-ed input { min-height: 48px; padding: 8px 12px; border: 2px solid var(--linea); border-radius: 12px; background: var(--tarjeta); color: var(--tinta); font: 700 1.05rem/1.2 var(--fa); max-width: 100%; }
+.modal.tq .tq-ok { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #dff3e3; color: #0f4a22; font-weight: 700; margin: 12px 0; } .modal.tq .tq-ok .icono { flex: none; }
 .modal.tq .tq-aviso { padding: 12px 14px; border-radius: 12px; background: #fff1d6; color: #4a2f00; font-weight: 700; margin: 12px 0; }
 .tq-tot { width: 100%; border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
 .tq-tot th, .tq-tot td { padding: 9px 6px; border-bottom: 1px solid var(--linea); text-align: right; font-size: 1.05rem; }
@@ -3788,7 +3789,7 @@ body.ar .ar-md-vac { display: block; margin: 4px 0; font: 700 2.1rem/1.1 var(--f
 .tq-dia { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; } .tq-dia li { display: grid; gap: 4px; justify-items: center; max-width: 160px; }
 .tq-ver { padding: 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; } .tq-ver img { display: block; height: 150px; width: 110px; object-fit: cover; object-position: top; }
 .tq-tot td { white-space: nowrap; } #rg-dia-tique > .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-@media (max-width: 359px) { .tq-tot th, .tq-tot td { padding-inline: 4px; } .modal.tq .tq-tot tbody th { font-size: .95rem; } .tq-tot tbody th > span { gap: 5px; overflow-wrap: normal; } .tq-tot thead th { font-size: .85rem; } }
+@media (max-width: 359px) { .tq-tot th, .tq-tot td { padding-inline: 3px; } .modal.tq .tq-tot tbody th { font-size: min(.95rem, 17px); } .tq-tot td { font-size: min(1.05rem, 19px); } .tq-tot tbody th > span { gap: 5px; overflow-wrap: normal; } .tq-tot thead th { font-size: .85rem; } }
 
 /* v520 (Lorena, 29/12/2026: «más destacado, para que se vea que aquí vuelves a la pantalla de inicio… con un color que se vea distinto»):
    el botón «Inicio» de la barra, casa negra en un cuadro amarillo, igual en claro, en oscuro, elegido o no */
