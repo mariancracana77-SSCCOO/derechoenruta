@@ -85,8 +85,11 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 543
+- Se quita el buscador de sitios y empresas de la 542 (lo pidió el padre: no cumplía). Todo queda como en la 541.
+
 ## Versión 542
-- «Buscar sitios y empresas» (tarjeta en Inicio, debajo de los atajos; también en Más > En ruta): busca por nombre y pueblo en unos 22 millones de sitios de Europa, o los más cercanos por tipo (almacenes y fábricas, gasolineras, restaurantes, hoteles, supermercados, talleres). En cada sitio: «Ir allí», «Poner en mi ruta», «Guardar en Clientes» y Google Maps. Se busca en el móvil (`sitios-motor.js`, `sitios.js`) con datos abiertos de Overture Maps, alojados junto a los mapas (`/s1/`); cómo se hacen: `herramientas/sitios/`. Guía, «Me he perdido» y 9 idiomas al día.
+- Buscador de sitios y empresas en Inicio. Quitado en la 543; el código está en el commit `24d57a9e`.
 
 ## Versión 541
 - «Mis aplicaciones»: botón «Radar activo», que abre el avisador de radares elegido. Nuevos en la lista: Blitzer.de (Android y iPhone) y CamSam (solo Android; no está en App Store). Radarbot pasa también a ese botón. Guía, «Me he perdido» y 9 idiomas al día.

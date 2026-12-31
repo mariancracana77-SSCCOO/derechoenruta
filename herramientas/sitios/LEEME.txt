@@ -1,5 +1,0 @@
-Datos del buscador de sitios (v542). Se hacen en un ordenador con Python (duckdb, pyarrow, numpy), en una carpeta vacía con «eu» y «sal/s1» creadas:
-a.py lista los archivos de Overture Maps (cambiar P a la última entrega) · b.py baja solo Europa · c1.py limpia, agrupa y ordena por cercanía ·
-c2.py hace los trozos (m, a g c d s t) · c4.py deja las parejas de palabras que hacen falta · c3.py w y c3.py b hacen los índices · c5.py el resumen (meta).
-sal/s1 se sube al mismo sitio que los mapas (derechoenruta-mapas, /s1/), siempre junto con /v1 y /v2: cada subida sustituye a todo lo anterior. Tope: 20.000 archivos en total.
-Licencia de Overture Places: CDLA Permissive 2.0 y otras abiertas; la pantalla enlaza a overturemaps.org. Prueba: DATOS=…/sal/s1/ node pruebas/sitios-motor.cjs y pruebas/sitios.cjs
