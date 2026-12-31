@@ -2952,6 +2952,14 @@ body.ar #apc-borra-caja .btn[data-borra="no"] { background: var(--tarjeta); }
 #rs-enruta .rs-aviso.grave { border-color: #c8102e; }
 #rs-enruta .rs-mas { margin: 8px 0; }
 #rs-enruta .rs-mas > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+/* v538 (el padre): «Carriles cortados, obras y retenciones», en naranja como el botón «Ver el tiempo en mi ruta» */
+#rs-enruta #rs-avisos .rs-mas > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 10px 18px; border-radius: 14px; background: var(--acc); color: #1a0f00; font-weight: 800; line-height: 1.25; list-style: none; overflow-wrap: anywhere; }
+#rs-enruta #rs-avisos .rs-mas > summary::-webkit-details-marker { display: none; }
+#rs-enruta #rs-avisos .rs-mas > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 2px 5px 0; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg); }
+#rs-enruta #rs-avisos .rs-mas[open] > summary::after { margin: 5px 2px 0 0; transform: rotate(225deg); }
+#rs-enruta #rs-avisos .rs-mas[open] > summary { margin-bottom: 10px; }
+#rs-enruta #rs-avisos .rs-mas > summary:active { transform: scale(.98); }
+#rs-enruta #rs-avisos .rs-mas > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 #rs-enruta .rs-push { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--linea); }
 #rs-enruta .rs-push h3 { margin: 0 0 8px; }
 #rs-enruta .rs-push .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
