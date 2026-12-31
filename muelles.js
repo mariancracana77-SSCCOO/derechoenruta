@@ -407,6 +407,11 @@
       + (nr ? `<button type="button" class="zc-chip${filtro === "rec" ? " activa" : ""}" data-nivel="rec" aria-pressed="${filtro === "rec"}">${esc(T("Recibidas"))} (${nr})</button>` : "");
     pintaPasa();
   }
+  // v542: también lo usa el buscador de sitios
+  function irHTML(r) { return !r ? "" : `<details class="mue-ir"><summary>${icono("lugar", "p")}${esc(T("Ir allí"))}</summary>
+        <p class="zc-pista">${esc(T("Elige con qué app quieres ir. Sigue siempre las señales y el GPS de camión: estas apps pueden llevarte por donde no cabe un camión."))}</p>
+        <div class="mue-bots">${[["google", "Google Maps"], ["waze", "Waze"], ["osm", "OpenStreetMap"]].map(([k, n]) => `<a class="btn sec" href="${esc(urlSegura(r[k]))}" target="_blank" rel="noopener noreferrer" translate="no">${esc(n)}</a>`).join("")}${ANDROID ? `<a class="btn sec" data-otro-nav href="${esc(r.otro)}">${icono("volante", "p")}${esc(T("Otro navegador"))}</a>` : ""}</div>${ANDROID ? `<p class="zc-pista"><b>${esc(T("Otro navegador"))}.</b> ${esc(T("Tu móvil te enseña los que tienes instalados y eliges uno."))}</p>` : IPHONE ? `<details class="mue-otro"><summary class="btn sec">${icono("volante", "p")}${esc(T("Otro navegador"))}</summary><p class="zc-pista">${esc(T("Toca uno que tengas instalado y se abre con el destino puesto."))}</p>
+          <div class="mue-bots">${r.ios.map(([n, u]) => `<a class="btn sec" href="${esc(u)}"${/^https/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : ""}${n ? ' translate="no"' : ""}>${esc(n || T("Mapas de Apple"))}</a>`).join("")}</div></details>` : ""}</details>`; }
   function ficha(f) {
     const datos = ["maniobra", "dormir", "banos"].filter(k => f[k]).map(k => [k, T(NOMBRE_OPC[k][f[k]])])
       .concat(f.hor ? [["hor", horTexto(f.hor)]] : [])
@@ -423,10 +428,7 @@
       <div class="mue-cuerpo">${FOTOS.has(f.id) ? `<figure class="mue-foto"><img alt="${esc(T("Foto de {n}", { n: f.nombre }))}" data-foto-de="${esc(f.id)}"${URLS.has(f.id) ? ` src="${esc(URLS.get(f.id))}"` : ""}></figure>` : ""}<div class="mue-truco"><b>${esc(T("Cómo entrar y maniobrar"))}</b><p translate="no">${esc(f.truco).replace(/\n/g, "<br>")}</p></div>
       ${f.hor ? `<p class="zc-pista mue-hor-pista">${esc(T("Horario apuntado por ti con la hora de este móvil: puede cambiar en festivos."))}</p>` : ""}${datos.length ? `<dl class="mue-datos">${datos.map(([k, v]) => `<div><dt>${esc(T(NOMBRE_DATO[k]))}</dt><dd${["espera", "epis", "hor"].includes(k) ? ' translate="no"' : ""}>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
       ${f.dibujo ? `<details class="mue-ver"><summary>${esc(T("Ver el dibujo de la maniobra"))}</summary>${dibujo(f.dibujo)}<p class="zc-pista">${esc(T("Dibujo de ejemplo: no es el plano de este cliente."))}</p></details>` : ""}
-      ${r ? `<details class="mue-ir"><summary>${icono("lugar", "p")}${esc(T("Ir allí"))}</summary>
-        <p class="zc-pista">${esc(T("Elige con qué app quieres ir. Sigue siempre las señales y el GPS de camión: estas apps pueden llevarte por donde no cabe un camión."))}</p>
-        <div class="mue-bots">${[["google", "Google Maps"], ["waze", "Waze"], ["osm", "OpenStreetMap"]].map(([k, n]) => `<a class="btn sec" href="${esc(urlSegura(r[k]))}" target="_blank" rel="noopener noreferrer" translate="no">${esc(n)}</a>`).join("")}${ANDROID ? `<a class="btn sec" data-otro-nav href="${esc(r.otro)}">${icono("volante", "p")}${esc(T("Otro navegador"))}</a>` : ""}</div>${ANDROID ? `<p class="zc-pista"><b>${esc(T("Otro navegador"))}.</b> ${esc(T("Tu móvil te enseña los que tienes instalados y eliges uno."))}</p>` : IPHONE ? `<details class="mue-otro"><summary class="btn sec">${icono("volante", "p")}${esc(T("Otro navegador"))}</summary><p class="zc-pista">${esc(T("Toca uno que tengas instalado y se abre con el destino puesto."))}</p>
-          <div class="mue-bots">${r.ios.map(([n, u]) => `<a class="btn sec" href="${esc(u)}"${/^https/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : ""}${n ? ' translate="no"' : ""}>${esc(n || T("Mapas de Apple"))}</a>`).join("")}</div></details>` : ""}</details>` : ""}
+      ${irHTML(r)}
       <div class="mue-bots">
         ${r ? `<button type="button" class="btn sec" data-vermapa="${esc(f.id)}">${icono("lugar", "p")}${esc(T("Ver en el mapa"))}</button>` : ""}
         <button type="button" class="btn sec" data-ahoy="${esc(f.id)}">${icono("mas", "p")}${esc(T("Añadir a hoy"))}</button>
@@ -750,7 +752,7 @@
   }
   // v466: «Guardar en Clientes» desde «Mis clientes de hoy»: abre el formulario de siempre con el nombre y el lugar
   // ya puestos; el conductor completa y guarda con el botón de siempre (mismo formato, nada nuevo en el móvil).
-  window.Muelles = { nueva(d) { abre(null); $("mue-nombre").value = String(d && d.nombre || "").slice(0, 80); $("mue-lugar").value = String(d && d.lugar || "").slice(0, 80); $("mue-truco").focus(); } };
+  window.Muelles = { nueva(d) { abre(null); $("mue-nombre").value = String(d && d.nombre || "").slice(0, 80); $("mue-lugar").value = String(d && d.lugar || "").slice(0, 80); if (d && Number.isFinite(d.lat) && Number.isFinite(d.lon)) { $("mue-lat").value = d.lat.toFixed(5); $("mue-lon").value = d.lon.toFixed(5); pintaElegir(); } $("mue-truco").focus(); }, ir: (f) => irHTML(rutas(f)) };
   function cierra() { cierraElige(); $("mue-form").hidden = true; $("mue-nuevo").hidden = false; editando = null; }
   function guardaForm(e) {
     e.preventDefault();

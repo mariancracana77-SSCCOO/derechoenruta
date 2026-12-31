@@ -16,7 +16,7 @@
 
   // ---------- Grupos de «Más» (orden del mapa de la app del diseño) ----------
   const GRUPOS = [
-    ["enruta", "ruta", "En ruta", ["restricciones", "muelles", "hoy", "galibos", "ferry", "testigos", "multas"]],
+    ["enruta", "ruta", "En ruta", ["restricciones", "sitios", "muelles", "hoy", "galibos", "ferry", "testigos", "multas"]],
     ["trabajo", "trabajo", "Trabajo diario", ["registro", "misdocs", "pruebas"]],
     ["carga", "caja", "Carga", ["carga", "ejes", "sobresale", "conversor"]],
     ["aprender", "gorro", "Aprender y papeles", ["adr", "diccionario", "tapar", "sancion", "seguro", "asistente", "ensenar"]],
@@ -31,7 +31,7 @@
   const FUERA = { "app-ccoo": ["https://mariancracana77-ssccoo.github.io/SSCCOO/", "App de CCOO Calsina Carré", "logo-ccoo.png"] };
   const DIRECTOS = ["micalendario"]; // grupos sin lista: van directo a su pantalla
   const BARRA = ["inicio", "ensenar", "cerca", "ganancias", "mas"]; // v479 (Lorena): «Frases» en el sitio de «Registro», que sigue en Inicio y en «Más»
-  const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "cerca", "normativa", "foro"]);
+  const RED = new Set(["restricciones", "companeros", "mercadillo", "aparcar", "cerca", "sitios", "normativa", "foro"]);
   const ENLACES = [
     // v299 (Lorena: «el link al comité quítalo de momento»): fuera el enlace a la app del Comité; volverá cuando ella lo diga
     // ["https://mariancracana77-ssccoo.github.io/Comite-calsina-carre/", "App del Comité de empresa"],
