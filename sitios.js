@@ -9,9 +9,9 @@
   const GRUPO = ["Sitio", "Fábrica o industria", "Almacén o transporte", "Gasolinera", "Bar o restaurante", "Hotel u hostal", "Supermercado", "Taller o coches", "Salud", "Aparcamiento", "Tienda", "Empresa o servicio", "Camiones: taller o venta"], CAPA = ["", "a", "a", "g", "c", "d", "s", "t", "", "", "", "", "t"];
   // Sin ubicación: más o menos el centro del país de la hora del móvil, solo para ordenar
   const ZONA = { Madrid: [40.4, -3.7], Paris: [46.6, 2.5], Berlin: [51, 10], Rome: [42.8, 12.5], Bucharest: [45.8, 25], Lisbon: [39.7, -8.2], Warsaw: [52, 19.4], Belgrade: [44, 20.8], London: [52.5, -1.5], Amsterdam: [52.2, 5.3], Brussels: [50.7, 4.5], Vienna: [47.6, 14], Zurich: [46.8, 8.2], Prague: [49.8, 15.5], Budapest: [47.2, 19.3], Sofia: [42.7, 25.3], Athens: [39, 22.5] };
-  let YO = null, VEZ = 0, RES = [], ULTIMA = null;
+  let YO = null, CUANDO = 0, VEZ = 0, RES = [], ULTIMA = null;
   const centro = () => { let z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone.split("/").pop(); } catch (_) {} const c = ZONA[z] || ZONA.Madrid; return { lat: c[0], lon: c[1] }; };
-  const pide = (fino) => new Promise((ok, mal) => navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude }), mal, { enableHighAccuracy: fino, timeout: fino ? 12000 : 20000, maximumAge: 120000 }));
+  const pide = (fino) => new Promise((ok, mal) => navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude }), mal, { enableHighAccuracy: fino, timeout: fino ? 12000 : 20000, maximumAge: fino ? 0 : 60000 }));
   const conPermiso = async () => { try { return (await navigator.permissions.query({ name: "geolocation" })).state === "granted"; } catch (_) { return false; } };
   const dice = (t, err) => { const m = $("sit-msg"); m.textContent = t; m.classList.toggle("err", !!err); };
   const kms = (n) => (n < 10 ? Math.max(.1, Math.round(n * 10) / 10) : Math.round(n)).toLocaleString(document.documentElement.lang || "es");
@@ -33,11 +33,12 @@
   function marca() { document.querySelectorAll("#sit-tipos button").forEach(b => b.setAttribute("aria-pressed", String(!!ULTIMA && ULTIMA.tipo === b.dataset.tipo))); }
   async function hace(que) { // { q } o { tipo }
     const v = ++VEZ; ULTIMA = que; RES = []; ver = VER; marca(); $("sit-lista").innerHTML = "";
-    if (que.tipo && !YO) {
+    const vieja = Date.now() - CUANDO > 60000; // conduciendo, la posición de hace un rato ya no vale
+    if (que.tipo && (!YO || vieja)) {
       dice(T("Buscando dónde estás… Si el móvil te pregunta, toca «Permitir»."));
-      try { if (!navigator.geolocation) throw { code: 0 }; YO = await pide(true).catch(e => { if (e.code === 1) throw e; return pide(false); }); }
-      catch (e) { if (v === VEZ) dice(T(e.code === 1 ? "No has dado permiso para saber dónde estás. Escribe también el pueblo: «gasolinera Lyon»." : "No se ha podido saber dónde estás. Comprueba que la ubicación está encendida."), true); return; }
-    } else if (!YO && await conPermiso()) YO = await pide(false).catch(() => null);
+      try { if (!navigator.geolocation) throw { code: 0 }; YO = await pide(true).catch(e => { if (e.code === 1) throw e; return pide(false); }); CUANDO = Date.now(); }
+      catch (e) { YO = null; if (v === VEZ) pinta(); if (v === VEZ) dice(T(e.code === 1 ? "No has dado permiso para saber dónde estás. Escribe también el pueblo: «gasolinera Lyon»." : "No se ha podido saber dónde estás. Comprueba que la ubicación está encendida."), true); return; }
+    } else if ((!YO || vieja) && await conPermiso()) { YO = await pide(false).catch(() => null); CUANDO = Date.now(); }
     if (v !== VEZ) return; dice(T("Buscando…"));
     try {
       const r = que.tipo ? await M.cerca(que.tipo, YO, 40) : await M.busca(que.q, YO || centro(), 40); if (v !== VEZ) return; RES = r; pinta(); baja();
@@ -46,12 +47,13 @@
     } catch (e) { if (v === VEZ) dice(T(typeof DecompressionStream === "undefined" ? "Este móvil es demasiado antiguo para este buscador. Actualiza el sistema del móvil." : "No se ha podido buscar. Comprueba que tienes internet."), true); }
   }
   function tipos() { $("sit-tipos").innerHTML = Object.entries(TIPOS).map(([k, t]) => `<button type="button" data-tipo="${k}" aria-pressed="false" style="--c:${t[2]}">${t[1]()}<span>${esc(T(t[0]))}</span></button>`).join(""); marca(); }
-  f.addEventListener("submit", (e) => { e.preventDefault(); const q = $("sit-q").value.trim(); if (q.length < 2) return $("sit-q").focus(); $("sit-q").blur(); hace({ q }); });
+  f.addEventListener("submit", (e) => { e.preventDefault(); const q = $("sit-q").value.trim(); if (q.length < 2) return $("sit-q").focus(); $("sit-q").blur(); const t = M.soloTipo(q); hace(t ? { tipo: t, q } : { q }); });
   $("sit-tipos").addEventListener("click", (e) => { const b = e.target.closest("[data-tipo]"); if (b) { $("sit-q").value = ""; hace({ tipo: b.dataset.tipo }); } });
   $("sit-lista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-sit]"); if (!b) return; const x = RES[+b.dataset.i];
     if (b.dataset.sit === "mas") { const n = ver; ver += 12; pinta(); const t = document.querySelectorAll(".sit-lista > li h3")[n]; if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } return; }
     if (!x) return; const lugar = [x.l, x.p ? PAIS(x.p) : ""].filter(Boolean).join(", ");
+    if (b.dataset.sit === "ruta" && window.Aparcar?.ocupada()) { dice(T("Tienes un viaje en marcha. Ve a «Aparcamientos en mi ruta», termínalo y vuelve a poner este destino."), true); $("sit-msg").scrollIntoView({ block: "center" }); return; }
     if (b.dataset.sit === "ruta") { location.hash = "#aparcar"; setTimeout(() => { window.Aparcar?.destino({ nombre: [x.n, x.l].filter(Boolean).join(", "), lat: x.lat, lon: x.lon }); document.getElementById("apc-form")?.scrollIntoView({ block: "center" }); }, 350); }
     if (b.dataset.sit === "cliente") { location.hash = "#muelles"; setTimeout(() => window.Muelles?.nueva({ nombre: x.n, lugar: [x.a, lugar].filter(Boolean).join(", "), lat: x.lat, lon: x.lon }), 350); }
   });

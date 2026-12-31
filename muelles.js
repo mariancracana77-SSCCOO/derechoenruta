@@ -752,7 +752,7 @@
   }
   // v466: «Guardar en Clientes» desde «Mis clientes de hoy»: abre el formulario de siempre con el nombre y el lugar
   // ya puestos; el conductor completa y guarda con el botón de siempre (mismo formato, nada nuevo en el móvil).
-  window.Muelles = { nueva(d) { abre(null); $("mue-nombre").value = String(d && d.nombre || "").slice(0, 80); $("mue-lugar").value = String(d && d.lugar || "").slice(0, 80); if (d && Number.isFinite(d.lat) && Number.isFinite(d.lon)) { $("mue-lat").value = d.lat.toFixed(5); $("mue-lon").value = d.lon.toFixed(5); } $("mue-truco").focus(); }, ir: (f) => irHTML(rutas(f)) };
+  window.Muelles = { nueva(d) { abre(null); $("mue-nombre").value = String(d && d.nombre || "").slice(0, 80); $("mue-lugar").value = String(d && d.lugar || "").slice(0, 80); if (d && Number.isFinite(d.lat) && Number.isFinite(d.lon)) { $("mue-lat").value = d.lat.toFixed(5); $("mue-lon").value = d.lon.toFixed(5); pintaElegir(); } $("mue-truco").focus(); }, ir: (f) => irHTML(rutas(f)) };
   function cierra() { cierraElige(); $("mue-form").hidden = true; $("mue-nuevo").hidden = false; editando = null; }
   function guardaForm(e) {
     e.preventDefault();

@@ -6,12 +6,12 @@
   const norm = (s) => (String(s || "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[ßæœøđðþłıħ]/g, c => RARAS[c]).match(W) || []);
   const VACIAS = new Set("de del la las el los lo en a al y e i o da do das dos di du des le les et und der die das den im am in of the and sa sl sas srl gmbh".split(" "));
   // Lo que se escribe para buscar un tipo de sitio, en los 10 idiomas
-  const TIPOS = { g: "gasolinera gasolineras gasolina gasoil diesel combustible benzinarie motorina petrol fuel tankstelle tanken gasoleo combustivel pumpa benzinska station-service carburant distributore carburante benzinaio benzinera gasoil stacja paliwo paliw",
+  const TIPOS = { g: "gasolinera gasolineras gasolina gasoil diesel combustible benzinarie motorina petrol fuel tankstelle tanken gasoleo combustivel pumpa benzinska station carburant distributore carburante benzinaio benzinera gasoil stacja paliwo paliw",
     c: "restaurante restaurantes comer comida bar cafeteria restaurant restaurants mancare food eat essen gaststatte comida refeicao restoran hrana manger ristorante mangiare menjar restauracja jedzenie", d: "hotel hoteles hostal dormir pension hoteluri cazare hotels sleep schlafen ubernachten dormida pensao hoteli spavanje hebergement albergo dormire hostals nocleg hotele",
-    s: "supermercado supermercados super supermarket supermarkt supermarche supermercato supermercat prodavnica", t: "taller talleres mecanico neumaticos service atelier garage workshop werkstatt reifen oficina mecanica pneus vulkanizer servis officina gomme pneumatici warsztat opony",
+    s: "supermercado supermercados super supermarket supermarkt supermarche supermercato supermercat prodavnica", t: "taller talleres mecanico neumaticos atelier garage workshop werkstatt reifen oficina mecanica pneus vulkanizer servis officina gomme pneumatici warsztat opony",
     a: "almacen almacenes fabrica fabricas logistica depozit depozite warehouse warehouses factory lager lagerhaus fabrik armazem armazens skladiste entrepot entrepots usine magazzino magazzini magatzem magatzems magazyn magazyny" };
-  const IGUAL = { saint: "st", st: "saint", sainte: "ste", ste: "sainte", sankt: "st" };
-  const TIPO = {}; for (const k in TIPOS) for (const p of TIPOS[k].split(" ")) TIPO[p] = k;
+  const IGUAL = { __proto__: null, saint: "st", st: "saint", sainte: "ste", ste: "sainte", sankt: "st" };
+  const TIPO = Object.create(null); for (const k in TIPOS) for (const p of TIPOS[k].split(" ")) TIPO[p] = k;
   const GRUPOS = { a: "12", g: "3", c: "4", d: "5", s: "6", t: "7c" }, MENOS = /locker|packstation|paketshop|paqueteria punto|punto pack|relay|atm\b|bkk|sindicat|sportgemeinschaft/i;
   const viejos = new Map(); let META = null;
   let coge = async (f) => { const r = await fetch(BASE + f); if (!r.ok) throw new Error("sin datos"); return r.arrayBuffer(); };
@@ -62,7 +62,7 @@
   async function busca(texto, q, n = 30) { // q: { lat, lon } desde dónde, o nada
     let ps = norm(texto).filter(w => w.length > 1).slice(0, 8); const b = ps.filter(w => !VACIAS.has(w)); if (b.length) ps = b; if (!ps.length) return [];
     let tipo = ""; const sin = ps.filter(w => { if (TIPO[w]) { tipo = tipo || TIPO[w]; return false; } return true; });
-    if (tipo && !sin.length) return q ? cerca(tipo, q, n) : (ps.length = 0, []); if (tipo) { const r = await mira(sin, tipo, q, n); if (r.length > 2) return r; }
+    if (tipo === "g") { const k = sin.indexOf("service"); if (k >= 0 && ps.includes("station")) sin.splice(k, 1); } if (tipo && !sin.length) return q ? cerca(tipo, q, n) : (ps.length = 0, []); if (tipo) { const r = await mira(sin, tipo, q, n); if (r.length > 2) return r; }
     return mira(ps, "", q, n);
   }
   async function mira(ps, tipo, q, n) {
@@ -83,6 +83,7 @@
     let pueblo = null; if (!tipo && !min) { const s = r.filter(x => x.soloPueblo); if (s.length > 4) { const l = {}; for (const x of s) { const h = x.f.l + "|" + x.f.p; (l[h] = l[h] || []).push(x.f); } const [h, v] = Object.entries(l).sort((a, b) => b[1].length - a[1].length)[0], med = (k) => v.map(f => f[k]).sort((a, b) => a - b)[v.length >> 1]; pueblo = { n: h.split("|")[0], p: h.split("|")[1], g: -1, a: "", l: "", lat: med("lat"), lon: med("lon") }; if (q) pueblo.km = km(q.lat, q.lon, pueblo.lat, pueblo.lon); r = r.filter(x => x.enNombre); } }
     r = unicos(r.slice(0, n * 3).map(x => Object.assign(x.f, { faltan: x.faltan }))).slice(0, n); return pueblo ? [pueblo, ...r] : r;
   }
-  const M = { busca, cerca, meta, norm, km, _coge: (f) => { coge = f; META = null; viejos.clear(); } };
+  const soloTipo = (t) => { const p = norm(t).filter(w => !VACIAS.has(w) && w.length > 1); return p.length && p.every(w => TIPO[w] || (w === "service" && p.includes("station"))) ? TIPO[p[0]] || "g" : ""; }; // «gasolinera», sin pueblo
+  const M = { busca, soloTipo, cerca, meta, norm, km, _coge: (f) => { coge = f; META = null; viejos.clear(); } };
   if (typeof window !== "undefined") window.SitiosMotor = M; else globalThis.SitiosMotor = M;
 })();
