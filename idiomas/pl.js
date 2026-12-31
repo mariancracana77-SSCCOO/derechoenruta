@@ -6540,6 +6540,11 @@ registraHerramientas("pl", {
   "Mapas de Apple": "Mapy Apple",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Dotknij tej, którą masz zainstalowaną, a otworzy się z ustawionym celem.",
   "Otro navegador": "Inna nawigacja",
+  "Radar activo": "Ostrzeganie o radarach",
+  "Avisador de radares": "Ostrzega o fotoradarach",
+  "Elige tu avisador de radares.": "Wybierz aplikację ostrzegającą o fotoradarach.",
+  "Un botón para tu avisador de radares": "Przycisk do aplikacji ostrzegającej o fotoradarach",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "Na ekranie Start, w „Moje aplikacje”, dotknij „Ostrzeganie o radarach” i zaznacz swoją aplikację: Radarbot, Blitzer.de lub CamSam (CamSam tylko na Androidzie). Od tej chwili „Ostrzeganie o radarach” ją otwiera. Zwykle najpierw pojawia się jej strona w sklepie: dotknij tam „Otwórz”. Ostrzeżenia o fotoradarach są zakazane w Niemczech, Francji i Szwajcarii: wyłącz je tam.",
   "Abrir mis navegadores": "Otwórz moje nawigacje",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "Telefon pokazuje te, które masz zainstalowane, a Ty wybierasz jedną.",
 }, [[/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Następny krok: sprawdź, gdzie stanąć przed $1"], [/^Siguiente paso: pausa de 45 min dentro de (.+)$/, "Następny krok: przerwa 45 min za $1"], [/^Siguiente paso: tienes (\d+) documentos que caducan pronto$/, "Następny krok: dokumenty, które wkrótce tracą ważność: $1"], [/^Te quedan (.+)$/, "Zostało: $1"], [/^Guardada: (.+)$/, "Zapisano: $1"], [/^Versión (.+)$/, "Wersja $1"]]);

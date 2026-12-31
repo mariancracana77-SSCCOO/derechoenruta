@@ -4461,6 +4461,11 @@ registraHerramientas("en", {
   "Mapas de Apple": "Apple Maps",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Tap one you have installed and it opens with the destination set.",
   "Otro navegador": "Another sat nav",
+  "Radar activo": "Speed camera alerts",
+  "Avisador de radares": "Speed camera alert app",
+  "Elige tu avisador de radares.": "Choose your speed camera app.",
+  "Un botón para tu avisador de radares": "A button for your speed camera app",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "On Home, in “My apps”, tap “Speed camera alerts” and tick your app: Radarbot, Blitzer.de or CamSam (CamSam on Android only). From then on, “Speed camera alerts” opens it. It usually goes through its store page first: tap “Open” there. Speed camera alerts are banned in Germany, France and Switzerland: turn them off there.",
   "Abrir mis navegadores": "Open my sat navs",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "Your phone shows the ones you have installed and you choose one.",
 });

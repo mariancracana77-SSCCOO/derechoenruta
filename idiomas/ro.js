@@ -4516,6 +4516,11 @@ registraHerramientas("ro", {
   "Mapas de Apple": "Hărți Apple",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Apasă pe una pe care o ai instalată și se deschide cu destinația pusă.",
   "Otro navegador": "Altă aplicație de navigație",
+  "Radar activo": "Radar activ",
+  "Avisador de radares": "Avertizor de radare",
+  "Elige tu avisador de radares.": "Alege-ți avertizorul de radare.",
+  "Un botón para tu avisador de radares": "Un buton pentru avertizorul tău de radare",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "În Acasă, la «Aplicațiile mele», apasă «Radar activ» și bifează avertizorul tău: Radarbot, Blitzer.de sau CamSam (CamSam, doar pe Android). De atunci, «Radar activ» îl deschide. De obicei trece mai întâi prin pagina lui din magazin: acolo apasă «Deschide». Avertizările despre radare sunt interzise în Germania, Franța și Elveția: oprește-le acolo.",
   "Abrir mis navegadores": "Deschide aplicațiile mele de navigație",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "Telefonul îți arată aplicațiile pe care le ai instalate și alegi una.",
 });

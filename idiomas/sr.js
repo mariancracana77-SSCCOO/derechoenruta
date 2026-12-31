@@ -4458,6 +4458,11 @@ registraHerramientas("sr", {
   "Mapas de Apple": "Apple mape",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Dodirni onu koju imaš instaliranu i otvoriće se sa unetim odredištem.",
   "Otro navegador": "Druga navigacija",
+  "Radar activo": "Upozorenje na radare",
+  "Avisador de radares": "Aplikacija za radare",
+  "Elige tu avisador de radares.": "Izaberi svoju aplikaciju za radare.",
+  "Un botón para tu avisador de radares": "Dugme za tvoju aplikaciju za radare",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "Na Početnoj, u «Moje aplikacije», dodirni «Upozorenje na radare» i označi svoju aplikaciju: Radarbot, Blitzer.de ili CamSam (CamSam samo na Androidu). Od tada je «Upozorenje na radare» otvara. Obično prvo prođe kroz njenu stranicu u prodavnici: tamo dodirni «Otvori». Upozorenja na radare su zabranjena u Nemačkoj, Francuskoj i Švajcarskoj: isključi ih tamo.",
   "Abrir mis navegadores": "Otvori moje navigacije",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "Telefon ti pokazuje one koje imaš instalirane i ti izabereš jednu.",
 });

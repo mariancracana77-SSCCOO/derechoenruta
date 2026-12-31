@@ -4456,6 +4456,11 @@ registraHerramientas("de", {
   "Mapas de Apple": "Apple Karten",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Tippe auf eine App, die du installiert hast: Sie öffnet sich mit dem eingetragenen Ziel.",
   "Otro navegador": "Anderes Navi",
+  "Radar activo": "Blitzerwarner",
+  "Avisador de radares": "Blitzerwarner",
+  "Elige tu avisador de radares.": "Wähle deinen Blitzerwarner.",
+  "Un botón para tu avisador de radares": "Ein Knopf für deinen Blitzerwarner",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "Tippe unter Start in «Meine Apps» auf «Blitzerwarner» und hake deine App an: Radarbot, Blitzer.de oder CamSam (CamSam nur auf Android). Ab dann öffnet «Blitzerwarner» sie. Meist geht es zuerst über ihre Store-Seite: Tippe dort auf «Öffnen». Blitzerwarnungen sind in Deutschland, Frankreich und der Schweiz verboten: Schalte sie dort aus.",
   "Abrir mis navegadores": "Meine Navis öffnen",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "Dein Handy zeigt dir die installierten Navis und du wählst eins aus.",
 });

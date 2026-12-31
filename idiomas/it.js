@@ -6544,6 +6544,11 @@ registraHerramientas("it", {
   "Mapas de Apple": "Mappe di Apple",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Tocca uno che hai installato e si apre con la destinazione già impostata.",
   "Otro navegador": "Altro navigatore",
+  "Radar activo": "Avviso autovelox",
+  "Avisador de radares": "Avvisatore di autovelox",
+  "Elige tu avisador de radares.": "Scegli il tuo avvisatore di autovelox.",
+  "Un botón para tu avisador de radares": "Un pulsante per il tuo avvisatore di autovelox",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "In Home, in «Le mie app», tocca «Avviso autovelox» e spunta il tuo avvisatore: Radarbot, Blitzer.de o CamSam (CamSam solo su Android). Da quel momento «Avviso autovelox» lo apre. Di solito passa prima dalla sua pagina nello store: lì tocca «Apri». Gli avvisi degli autovelox sono vietati in Germania, Francia e Svizzera: disattivali lì.",
   "Abrir mis navegadores": "Apri i miei navigatori",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "Il telefono ti mostra quelli che hai installato e ne scegli uno.",
 }, [[/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Prossimo passo: guarda dove fermarti prima delle $1"], [/^Siguiente paso: pausa de 45 min dentro de (.+)$/, "Prossimo passo: pausa di 45 min tra $1"], [/^Siguiente paso: tienes (\d+) documentos que caducan pronto$/, "Prossimo passo: hai $1 documenti che scadono presto"], [/^Te quedan (.+)$/, "Ti restano $1"], [/^Guardada: (.+)$/, "Salvato: $1"], [/^Versión (.+)$/, "Versione $1"]]);

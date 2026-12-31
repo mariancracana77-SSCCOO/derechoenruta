@@ -6540,6 +6540,11 @@ registraHerramientas("ca", {
   "Mapas de Apple": "Mapes d'Apple",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Toca'n un que tinguis instal·lat i s'obre amb la destinació posada.",
   "Otro navegador": "Un altre navegador GPS",
+  "Radar activo": "Radar actiu",
+  "Avisador de radares": "Avisador de radars",
+  "Elige tu avisador de radares.": "Tria el teu avisador de radars.",
+  "Un botón para tu avisador de radares": "Un botó per al teu avisador de radars",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "A Inici, a «Les meves aplicacions», toca «Radar actiu» i marca el teu avisador: Radarbot, Blitzer.de o CamSam (CamSam, només a Android). Des de llavors, «Radar actiu» l'obre. El normal és que passi abans per la seva pàgina de la botiga: allà toca «Obre». Els avisos de radars estan prohibits a Alemanya, França i Suïssa: apaga'ls allà.",
   "Abrir mis navegadores": "Obre els meus navegadors GPS",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "El mòbil t'ensenya els que tens instal·lats i en tries un.",
 }, [[/^Siguiente paso: mira dónde parar antes de las (.+)$/, "Següent pas: mira on parar abans de les $1"], [/^Siguiente paso: pausa de 45 min dentro de (.+)$/, "Següent pas: pausa de 45 min d'aquí a $1"], [/^Siguiente paso: tienes (\d+) documentos que caducan pronto$/, "Següent pas: tens $1 documents que caduquen aviat"], [/^Te quedan (.+)$/, "Et queden $1"], [/^Guardada: (.+)$/, "Desada: $1"], [/^Versión (.+)$/, "Versió $1"]]);

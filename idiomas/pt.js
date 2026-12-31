@@ -4465,6 +4465,11 @@ registraHerramientas("pt", {
   "Mapas de Apple": "Mapas da Apple",
   "Toca uno que tengas instalado y se abre con el destino puesto.": "Toca num que tenhas instalado e ele abre-se já com o destino.",
   "Otro navegador": "Outro navegador GPS",
+  "Radar activo": "Radar ativo",
+  "Avisador de radares": "Avisador de radares",
+  "Elige tu avisador de radares.": "Escolhe o teu avisador de radares.",
+  "Un botón para tu avisador de radares": "Um botão para o teu avisador de radares",
+  "En Inicio, en «Mis aplicaciones», toca «Radar activo» y marca tu avisador: Radarbot, Blitzer.de o CamSam (CamSam, solo en Android). Desde entonces, «Radar activo» lo abre. Lo normal es que pase antes por su página de la tienda: ahí toca «Abrir». Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.": "Em Início, em «As minhas aplicações», toca em «Radar ativo» e marca o teu avisador: Radarbot, Blitzer.de ou CamSam (CamSam, só em Android). A partir daí, «Radar ativo» abre-o. O normal é passar primeiro pela página dele na loja: aí toca em «Abrir». Os avisos de radares são proibidos na Alemanha, em França e na Suíça: desliga-os lá.",
   "Abrir mis navegadores": "Abrir os meus navegadores GPS",
   "Tu móvil te enseña los que tienes instalados y eliges uno.": "O teu telemóvel mostra os que tens instalados e escolhes um.",
 });

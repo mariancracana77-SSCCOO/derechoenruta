@@ -2,17 +2,20 @@
 // Una web no puede ver qué aplicaciones hay en el móvil: cada uno elige las suyas de una lista o añade otra con su enlace de Google Play o App Store.
 // Solo se guarda en este móvil, en una clave nueva: «ccoo-mis-apps» = { v: 1, lista: [{ k } de la lista | { n: nombre, p: paquete de Android, a: número de App Store }] }.
 // «Abrir mis navegadores» (v534): enlace «geo:» sin sitio; Android enseña los navegadores y mapas instalados y se elige uno, sin Google Play. Solo en Android.
+// «Radar activo» (v541, lo pidió el padre): un botón aparte para cada avisador de radares elegido (Blitzer.de, CamSam o Radarbot); sin ninguno, lleva a elegirlo. CamSam no está en App Store: solo sale en Android.
 // Abrir: Google Maps y Waze tienen su propio enlace y se abren directas. Las demás, en Android, con un enlace «intent:» (solo con el nombre del paquete, ya
 // comprobado): primero se pide como navegador («geo:», así se abre directa si lo admite); si la aplicación no se deja abrir así o no está, Chrome enseña su ficha de Google Play, con «Abrir» o «Instalar». En iPhone, su ficha de App Store.
 (() => {
   const caja = document.getElementById("ar-apps"); if (!caja) return;
   const KEY = "ccoo-mis-apps", MAX = 12;
   const T = (t, d) => { let s = typeof window.trRO === "function" ? window.trRO(t) : t; for (const k in d || {}) s = s.split("{" + k + "}").join(d[k]); return s; };
-  // i: icono, c: color, p: paquete en Google Play, a: número en App Store, r: avisa de radares
+  // i: icono, c: color, p: paquete en Google Play, a: número en App Store, r: avisa de radares, v: es un avisador de radares (va en «Radar activo»)
   const LISTA = {
     maps: { n: "Google Maps", i: "mapa", c: "#1b6e3c", p: "com.google.android.apps.maps", a: "585027354" },
     waze: { n: "Waze", i: "ruta", c: "#0b6b8f", p: "com.waze", a: "323229106", r: 1 },
-    radarbot: { n: "Radarbot", i: "campana", c: "#a3301c", p: "com.vialsoft.radarbot_free", a: "1099797635", r: 1 },
+    radarbot: { n: "Radarbot", i: "campana", c: "#a3301c", p: "com.vialsoft.radarbot_free", a: "1099797635", t: "Avisador de radares", r: 1, v: 1 },
+    blitzer: { n: "Blitzer.de", i: "campana", c: "#8a5a00", p: "de.blitzer", a: "393860580", t: "Avisador de radares", r: 1, v: 1 },
+    camsam: { n: "CamSam", i: "campana", c: "#2d6a35", p: "com.camsam", a: "", t: "Avisador de radares", r: 1, v: 1 },
     sygic: { n: "Sygic Truck", i: "volante", c: "#a01f3c", p: "com.sygic.truck", a: "992127700", t: "Para camión" },
     tomtom: { n: "TomTom GO Expert", i: "siguiente", c: "#30343c", p: "com.tomtom.gplay.navapp", a: "884963367", t: "Para camión", r: 1 },
     eurowag: { n: "Eurowag Navigation", i: "lugar", c: "#7a4a00", p: "com.roadlords.android", a: "6476389720", t: "Para camión", r: 1 },
@@ -37,12 +40,17 @@
   }
   const dibujo = (d) => `<span class="map-ic" style="--c:${d.c}">${icono(d.i)}</span>`;
   const RADAR = "Los avisos de radares están prohibidos en Alemania, Francia y Suiza: apágalos allí.";
+  const sale = (h) => /^https/.test(h) ? ` target="_blank" rel="noopener"` : "";
+  function radar(l) { // Radarbot, Blitzer.de y CamSam, con su propio botón
+    if (!l.length) return `<button type="button" class="map-nav map-rad" data-map="abre" aria-haspopup="dialog">${icono("campana")}<span><b>${esc(T("Radar activo"))}</b><small>${esc(T("Elige tu avisador de radares."))}</small></span></button>`;
+    return l.map(x => { const h = href(x); return `<a class="map-nav map-rad" href="${esc(h)}"${sale(h)}>${icono("campana")}<span><b>${esc(T("Radar activo"))}</b><small>${esc(T("Abrir {x}", { x: datos(x).n }))}</small></span></a>`; }).join("");
+  }
   function pinta() {
-    const l = lee();
+    const l = lee(), av = l.filter(x => datos(x).v), red = l.filter(x => !datos(x).v);
     caja.innerHTML = `<div class="map-cab"><h2 id="ar-apps-t">${esc(T("Mis aplicaciones"))}</h2>${l.length ? `<button type="button" class="map-elige" data-map="abre" aria-haspopup="dialog">${icono("ajustes", "p")}<span>${esc(T("Elegir"))}</span></button>` : ""}</div>` +
-      (l.length ? `<div class="map-red">${l.map(x => { const d = datos(x), h = href(x); return `<a href="${esc(h)}"${/^https/.test(h) ? ` target="_blank" rel="noopener"` : ""} aria-label="${esc(T("Abrir {x}", { x: d.n }))}">${dibujo(d)}<b translate="no">${esc(d.n)}</b></a>`; }).join("")}</div>${l.some(x => datos(x).r) ? `<p class="map-radar">${icono("alerta", "p")}<span>${esc(T(RADAR))}</span></p>` : ""}`
+      (l.length ? `${red.length ? `<div class="map-red">${red.map(x => { const d = datos(x), h = href(x); return `<a href="${esc(h)}"${sale(h)} aria-label="${esc(T("Abrir {x}", { x: d.n }))}">${dibujo(d)}<b translate="no">${esc(d.n)}</b></a>`; }).join("")}</div>` : ""}${radar(av)}${l.some(x => datos(x).r) ? `<p class="map-radar">${icono("alerta", "p")}<span>${esc(T(RADAR))}</span></p>` : ""}`
         : `<p class="map-vacio">${esc(T("Abre desde aquí tu navegador u otra aplicación de tu móvil."))}</p><button type="button" class="btn map-pon" data-map="abre" aria-haspopup="dialog">${icono("mas", "p")}<span>${esc(T("Elegir mis aplicaciones"))}</span></button>`) +
-      (GEO ? `<a class="map-nav" href="geo:0,0?q=">${icono("volante")}<span><b>${esc(T("Abrir mis navegadores"))}</b><small>${esc(T("Tu móvil te enseña los que tienes instalados y eliges uno."))}</small></span></a>` : "");
+      (GEO ? `<a class="map-nav" href="geo:0,0?q=">${icono("volante")}<span><b>${esc(T("Abrir mis navegadores"))}</b><small>${esc(T("Tu móvil te enseña los que tienes instalados y eliges uno."))}</small></span></a>` : "") + (l.length ? "" : radar(av));
   }
   let v = null;
   function cierra() { if (v) { v.remove(); v = null; pinta(); const b = caja.querySelector('[data-map="abre"]'); if (b) b.focus({ preventScroll: true }); } }
