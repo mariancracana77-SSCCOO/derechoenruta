@@ -1859,10 +1859,7 @@ body.ar #v-ganancias > .desc-cab { border-radius: 10px; color: #14300b;
 body.ar #v-ganancias > .desc-cab::after { display: none; }
 body.ar #v-ganancias > .desc-cab .titulo-vista { color: #14300b; }
 body.ar #v-ganancias > .desc-cab .ar-hic { background: #1b6340; color: #fff; }
-/* Aparcamientos: señal azul de aparcamiento con su poste */
-body.ar:not(.solo-restr) :is(#v-aparcar, #v-cerca) > h1.titulo-vista { overflow: visible; margin-bottom: 30px; border-radius: 12px; background: #1d5fb0; box-shadow: inset 0 0 0 5px #1d5fb0, inset 0 0 0 8px #fff; }
-body.ar:not(.solo-restr) :is(#v-aparcar, #v-cerca) > h1.titulo-vista::after { left: auto; right: 22%; top: 100%; bottom: auto; width: 12px; height: 18px; z-index: -1;
-  background: linear-gradient(90deg, #7d8996, #d4dbe2 45%, #7d8996); }
+/* Aparcamientos (en mi ruta y cerca de mí): tarjeta con dibujo, al final del archivo (v539 y v540) */
 /* Restricciones: señal redonda de prohibido (blanca con el borde rojo) */
 body.ar.solo-restr #v-aparcar > h1.titulo-vista { border-radius: 999px; color: #1a1914; padding-inline: 26px; background: #fff; box-shadow: inset 0 0 0 8px #c8102e, 0 2px 6px rgba(0, 0, 0, .2); }
 body.ar.solo-restr #v-aparcar > h1.titulo-vista::after { display: none; }
@@ -3914,3 +3911,8 @@ html body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista { --f: #2b2430; overf
   background: linear-gradient(0deg, var(--f), transparent) 0 89px / 100% 62px no-repeat, linear-gradient(var(--f), var(--f)) 0 150px / 100% 900px no-repeat, url("dib/inc-areadescanso.webp") center top -52px / 100% auto no-repeat, var(--f); }
 html body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista::after { display: none; }
 @media (min-width: 560px) { html body.ar:not(.solo-restr) #v-aparcar > h1.titulo-vista { background: linear-gradient(0deg, var(--f), transparent) 0 89px / 100% 62px no-repeat, linear-gradient(var(--f), var(--f)) 0 150px / 100% 900px no-repeat, linear-gradient(90deg, var(--f), transparent 60%) right top / 361px 150px no-repeat, url("dib/inc-areadescanso.webp") right top -52px / 360px auto no-repeat, var(--f); } }
+/* v540 (el padre: «un fondo parecido en Aparcamientos cerca de mí»; eligió la C): fila de camiones aparcados al atardecer (dib/ap-fila.webp, montada con cab-camion e inc-carretera) y el nombre debajo; misma tarjeta que «Aparcamientos en mi ruta». En pantallas anchas, el dibujo a la derecha. Igual en claro y en oscuro */
+html body.ar:not(.solo-restr) #v-cerca > h1.titulo-vista { --f: #17304c; overflow: hidden; margin-bottom: 16px; border-radius: 16px; min-height: 0; padding: 140px 16px 14px; align-items: center; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); box-shadow: 0 5px 14px rgba(10, 20, 40, .3);
+  background: linear-gradient(0deg, var(--f), transparent) 0 112px / 100% 39px no-repeat, linear-gradient(var(--f), var(--f)) 0 150px / 100% 900px no-repeat, url("dib/ap-fila.webp") left top min(0px, calc(150px - (100vw - 28px) * .4144)) / max(100%, 362px) auto no-repeat, var(--f); }
+html body.ar:not(.solo-restr) #v-cerca > h1.titulo-vista::after { display: none; }
+@media (min-width: 440px) { html body.ar:not(.solo-restr) #v-cerca > h1.titulo-vista { background: linear-gradient(0deg, var(--f), transparent) 0 112px / 100% 39px no-repeat, linear-gradient(var(--f), var(--f)) 0 150px / 100% 900px no-repeat, linear-gradient(90deg, var(--f), transparent 35%) right top / 363px 150px no-repeat, url("dib/ap-fila.webp") right top / 362px auto no-repeat, var(--f); } }

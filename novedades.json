@@ -1,6 +1,7 @@
 {
  "nota": "v307 (lo pidió Lorena, 7/12/2026): lo que ha cambiado en cada versión, explicado para su padre. Lo lee el panel (página «Qué ha cambiado»). Las fotos van en la carpeta novedades/. Añadir una entrada arriba con cada versión.",
  "versiones": [
+  {"v": 540, "fecha": "2026-12-31", "titulo": "«Aparcamientos cerca de mí» con fondo", "cambios": [{"que": "En «Aparcar», el título «Aparcamientos cerca de mí» lleva de fondo una fila de camiones aparcados al atardecer, a juego con «Aparcamientos en mi ruta»", "ver": "cerca"}]},
   {"v": 539, "fecha": "2026-12-31", "titulo": "La ruta, desde donde estás", "cambios": [{"que": "En «Aparcamientos en mi ruta» hay un botón nuevo, «Desde donde estoy ahora»: la ruta sale de donde estás sin escribir nada", "ver": "aparcar"}, {"que": "El título de «Aparcamientos en mi ruta» lleva de fondo un camión en un área de descanso, como las tarjetas de «Más»", "ver": "aparcar"}]},
   {"v": 538, "fecha": "2026-12-31", "titulo": "Obras y carriles cortados, en naranja", "cambios": [{"que": "En «Avisos» de tu ruta, «Carriles cortados, obras y retenciones» se ve como un botón naranja, igual que «Ver el tiempo en mi ruta»", "ver": "aparcar"}]},
   {"v": 537, "fecha": "2026-12-30", "titulo": "«Mis aplicaciones» con fondo", "cambios": [{"que": "En Inicio, la tarjeta «Mis aplicaciones» lleva un fondo de autopista al anochecer, a juego con las otras tarjetas", "ver": "inicio"}]},
