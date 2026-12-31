@@ -13,6 +13,7 @@ Web/app (PWA) gratuita y solo informativa para la plantilla de Calsina Carré: a
 ## Reglas del proyecto (no negociables)
 - **Usar siempre las herramientas, no hacerlo de cero** (lo pidió Lorena, 7/12/2026, «para siempre»): para diseño, dibujos, iconos, referencias o cualquier cosa, primero las herramientas y skills que haya (Figma `generate_vector_illustration`, Canva, Mobbin, skills de diseño, librerías ya alojadas…). Hacerlo a mano desde cero solo como ÚLTIMA opción, y diciéndolo.
 - **No publicar nada en GitHub sin que la usuaria lo confirme antes** (enseñar lo que cambia y esperar a «publica»).
+- **Siempre para iPhone y Android** (31/12/2026: «Siempre cuando haces algo hazlo tanto Android como iPhone»): cada cambio se hace y se prueba en los dos. Si en uno no se puede, decirlo y ofrecer lo más parecido.
 - Responder siempre en **español**, claro y sin tecnicismos innecesarios.
 - **Sin emojis** en la interfaz.
 - **Todo gratis**: nada de servicios de pago. IA = Google Gemini gratuito (no API de Claude).

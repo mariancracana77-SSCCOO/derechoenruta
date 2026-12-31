@@ -1928,6 +1928,9 @@ b.gan-fecha { cursor: default; }
 .apc-sitio label { display: grid; gap: 4px; font-weight: 700; margin-top: 6px; min-width: 0; }
 .apc-sitio input { width: 100%; }
 @media (max-width: 380px) { .apc-sitio { grid-template-columns: 1fr; gap: 0; } }
+.apc-aqui { width: 100%; min-height: 50px; margin: 8px 0 0; justify-content: center; }
+html body .apc-form .btn.sec.apc-aqui.puesto { background: #0e5fae; border-color: #0e5fae; color: #fff; }
+.apc-aqui-msg { margin: 6px 0 0; } .apc-aqui-msg:empty { display: none; }
 .apc-cp-ayuda { margin: 4px 0 0; }
 .apc-elegir { border: 2px solid var(--rojo); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: grid; gap: 8px; }
 .apc-elegir h3 { margin: 0; font-size: 1.1rem; }

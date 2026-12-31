@@ -358,6 +358,21 @@
       { enableHighAccuracy: false, timeout: 20000, maximumAge: 120000 });
   });
 
+  // v539 (el padre: «posibilidad de poner de donde estoy yo, no solo Desde»): vacía la salida (= donde estás) y pide ya la ubicación; si no se puede, deja lo que había
+  let AQUI = 0;
+  async function saleDeAqui() {
+    const d = $("apc-desde"), cp = $("apc-desde-cp"), m = $("apc-aqui-msg");
+    if ($("apc-aqui").classList.contains("puesto") && !d.value && !cp.value) return; // ya puesto o buscando: un segundo toque no borra lo que había
+    const antes = [d.value, cp.value, ELEGIDO.desde], yo = ++AQUI;
+    const dice = (t, err) => { m.textContent = t; m.classList.toggle("err", !!err); };
+    d.value = cp.value = ""; ELEGIDO.desde = null; $("apc-elegir").innerHTML = "";
+    d.placeholder = T("Tu ubicación"); $("apc-aqui").classList.add("puesto"); $("apc-aqui").setAttribute("aria-pressed", "true");
+    dice("Buscando dónde estás… Si el móvil te pregunta, toca «Permitir».");
+    try { await posicion(); if (yo === AQUI) dice("Listo: la ruta sale de donde estás ahora."); }
+    catch (e) { if (yo !== AQUI) return; [d.value, cp.value, ELEGIDO.desde] = antes; quitaAqui(); dice(e.message, true); }
+  }
+  function quitaAqui() { AQUI++; $("apc-aqui").classList.remove("puesto"); $("apc-aqui").setAttribute("aria-pressed", "false"); $("apc-aqui-msg").textContent = ""; $("apc-desde").placeholder = T("Vacío = donde estás ahora"); }
+
   async function buscaRuta() {
     leeFormulario();
     if (!AJ.hasta && !AJ.cpHasta) { estado("Escribe adónde vas.", true); $("apc-hasta").focus(); return; }
@@ -1746,7 +1761,8 @@
     pintaMios();
     $("v-aparcar").addEventListener("click", (e) => { const b = e.target.closest("[data-apc-vista]"); if (b) ponVista(b.dataset.apcVista); });
     // Si cambia el sitio o el código postal, lo elegido antes ya no vale
-    [["apc-desde", "desde"], ["apc-desde-cp", "desde"], ["apc-hasta", "hasta"], ["apc-hasta-cp", "hasta"]].forEach(([id, k]) => $(id).addEventListener("input", () => { ELEGIDO[k] = null; $("apc-elegir").innerHTML = ""; }));
+    [["apc-desde", "desde"], ["apc-desde-cp", "desde"], ["apc-hasta", "hasta"], ["apc-hasta-cp", "hasta"]].forEach(([id, k]) => $(id).addEventListener("input", () => { ELEGIDO[k] = null; $("apc-elegir").innerHTML = ""; if (k === "desde") quitaAqui(); }));
+    $("apc-aqui").onclick = saleDeAqui;
     $("apc-form").onsubmit = (e) => { e.preventDefault(); buscaRuta(); };
     $("apc-sin-destino").onclick = () => empiezaViaje(true);
     $("apc-ultima").onclick = abreUltima;
