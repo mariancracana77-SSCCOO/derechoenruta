@@ -402,6 +402,8 @@
     finally { $("apc-buscar").disabled = false; }
   }
 
+  // v542: «Poner en mi ruta» desde el buscador de sitios: el destino con sus coordenadas, y el conductor revisa y calcula con el botón de siempre
+  window.Aparcar = { destino(x) { $("apc-hasta").value = String(x.nombre || "").slice(0, 80); $("apc-hasta-cp").value = ""; ELEGIDO.hasta = { lat: +x.lat, lon: +x.lon, nombre: String(x.nombre || "").slice(0, 80) }; $("apc-elegir").innerHTML = ""; } };
   // Varios pueblos con el mismo nombre (lo pidió el padre: con el código postal sale el exacto; si no, se pregunta)
   let ELEGIDO = { desde: null, hasta: null };
   function pintaElegir(e) {

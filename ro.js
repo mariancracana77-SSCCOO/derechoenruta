@@ -709,7 +709,7 @@
   window.trRO = (s, v) => { const t = window.RO_T(s, v); return t == null ? huecos(s, v) : t; };
 
   // ---------- Lo que ya está en pantalla: se cambia en el sitio y se devuelve al volver al español ----------
-  const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-cerca", "#v-registro", "#v-normativa", "#v-foro",
+  const RAICES = ["#dw", ".dw-ver", "#ar-barra", "#ar-nav", "#v-inicio .ar-inicio", "#v-mas", "#ar-volver", "#arriba", "#v-micalendario", "#v-descansos", "#v-ganancias", "#v-aparcar", "#v-cerca", "#v-sitios", "#v-registro", "#v-normativa", "#v-foro",
     "#v-hoy", "#hoy-marca", "#v-ensenar", "#v-galibos", "#v-ferry", "#v-seguro", "#v-pruebas", "#v-sancion", "#v-asistente", "#aviso-privacidad", ".apc-mal-velo",
     ".saltar", "#miga", "#sin-red", "#banda-novedad", "#tirar", "#toast", "#subpest-caja", "#dw-pie", "#dw-cab", "#barra-acciones", ".barra-deshacer", ".seguridad-caja", ".modal-velo", "#banda-version", "#v-preguntas", "#v-info", "#v-guia", "#v-diccionario", "#v-conversor", "#v-carga", "#v-ejes", "#v-muelles", "#v-misdocs", "#v-mercadillo", "#v-companeros"]; // v490: Dudas, Nosotros, ventanas y avisos, y lo que faltaba de estas herramientas
   // v472: las que tenían el texto escrito sin T() · v301: también el texto fijo de las 4 pantallas principales
