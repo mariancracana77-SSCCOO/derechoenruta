@@ -85,6 +85,9 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 545
+- Se quita «Radar activo» de Inicio (lo pidió el padre: los avisadores los abre desde la pantalla del móvil). Quedan «Mis aplicaciones» y «Abrir mis navegadores», como en la 540. Lo que cada uno tenía puesto no se borra.
+
 ## Versión 544
 - «Radar activo»: botón «Cambiar» para elegir la aplicación (Blitzer.de, Blitzer.de PRO, CamSam y CamSam PLUS en Android, Coyote, SocialDrive, TomTom, Radarbot, Waze… u otra con su enlace). La nueva sustituye a la de antes. En iPhone, además, el atajo «Radar» (aplicación Atajos) la abre sin pasar por App Store. Se guarda en la clave nueva «ccoo-radar».
 
