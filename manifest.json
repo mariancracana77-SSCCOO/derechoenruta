@@ -1,6 +1,6 @@
 {
   "name": "Derecho en Ruta",
-  "short_name": "Derecho en Ruta",
+  "short_name": "DeR",
   "description": "Herramientas para los conductores de Calsina Carré: descansos, incentivos, registro, documentos y más",
   "id": "./index.html",
   "start_url": "./",

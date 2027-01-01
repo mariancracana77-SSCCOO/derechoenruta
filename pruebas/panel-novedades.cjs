@@ -16,7 +16,7 @@ let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m);
     const n = await p.locator("#nov-lista details.nov-v").count();
     ok(n === 10, tema + ": salen las 10 últimas (" + n + ")");
     const t0 = await p.locator("#nov-lista details.nov-v summary").first().innerText();
-    ok(t0.includes(data[0].titulo) && /diciembre/.test(t0) && t0.includes(String(data[0].v)), tema + ": la primera es la más reciente, con su fecha y versión (" + t0.replace(/\n/g, " | ") + ")");
+    ok(t0.includes(data[0].titulo) && t0.includes(new Date(data[0].fecha + "T12:00").toLocaleDateString("es", { month: "long" })) && t0.includes(String(data[0].v)), tema + ": la primera es la más reciente, con su fecha y versión (" + t0.replace(/\n/g, " | ") + ")");
     const mas = p.locator("#nov-mas"); ok(await mas.count() === 1 && /Ver más \((\d+)\)/.test(await mas.innerText()), tema + ": hay «Ver más»");
     await p.screenshot({ path: OUT + "/novedades-" + tema + ".png" });
     await p.locator("#nov-lista details.nov-v summary").nth(3).click(); await mas.click(); await p.waitForTimeout(300);
