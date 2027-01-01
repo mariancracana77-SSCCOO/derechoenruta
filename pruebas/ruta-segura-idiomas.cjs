@@ -3,7 +3,7 @@
 const { chromium } = require("playwright"), fs = require("fs");
 const MOCK = fs.readFileSync(__dirname + "/mock-supabase.js", "utf8"), BASE = process.env.BASE || "http://localhost:8806/";
 let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m); if (!c) mal++; };
-const ESP = { en: ["Weather, notices and checks", "Weather"], de: ["Wetter, Hinweise und Kontrollen", "Wetter"], pt: ["Tempo, avisos e controlos", "Tempo"], ro: ["Vreme, anunțuri și controale", "Vreme"], sr: ["Vreme, obaveštenja i kontrole", "Vreme"], fr: ["Météo, alertes et contrôles", "Météo"], it: ["Meteo, avvisi e controlli", "Meteo"], ca: ["Temps, avisos i controls", "Temps"], pl: ["Pogoda, alerty i kontrole", "Pogoda"] };
+const ESP = { en: ["Weather, notices, checks and thefts", "Weather"], de: ["Wetter, Hinweise, Kontrollen und Diebstähle", "Wetter"], pt: ["Tempo, avisos, controlos e roubos", "Tempo"], ro: ["Vreme, anunțuri, controale și furturi", "Vreme"], sr: ["Vreme, obaveštenja, kontrole i krađe", "Vreme"], fr: ["Météo, alertes, contrôles et vols", "Météo"], it: ["Meteo, avvisi, controlli e furti", "Meteo"], ca: ["Temps, avisos, controls i robatoris", "Temps"], pl: ["Pogoda, alerty, kontrole i kradzieże", "Pogoda"] };
 (async () => {
   const b = await chromium.launch();
   for (const [l, [tit, tab]] of Object.entries(ESP)) {

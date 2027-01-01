@@ -321,9 +321,10 @@
   function tarjeta(x, faltaKm, llegada) {
     const cuando = llegada || new Date();
     const e = estadoTarjeta(x, cuando), [ec, et, ei] = EST_TXT[e] || EST_TXT.nose;
+    const rb = !x.mio && window.Robos ? window.Robos.tarjeta(x, nombre(x)) : { franja: "", pie: "" }; // v549: robos (robos.js)
     const extras = [x.soloAparc ? "Solo aparcamiento" : "", x.camion ? "Para camiones" : "", x.vigilado ? "Vigilado" : "", x.duchas ? "Duchas" : "", x.aseos ? "Aseos" : "", x.comida ? "Bar o restaurante" : "", x.desvio > 0.6 ? `A ${kmTxt(x.desvio)} km de la ruta` : ""].filter(Boolean);
     return `<li class="apc est-${ec}${e === "no" ? " cerrado" : ""}">
-      <div class="apc-cab"><span class="apc-est">${icono(ei, "p")}${esc(et)}</span><span class="apc-dist"><b>${kmTxt(faltaKm)}</b> km</span></div>
+      ${rb.franja}<div class="apc-cab"><span class="apc-est">${icono(ei, "p")}${esc(et)}</span><span class="apc-dist"><b>${kmTxt(faltaKm)}</b> km</span></div>
       <b class="apc-nom">${esc(nombre(x))}</b>
       ${llegada ? `<span class="apc-llega">${icono("reloj", "p")}Llegas a las ${hora(llegada)}</span>` : ""}
       <div class="apc-hor">${horaTxt(x, e)}</div>
@@ -335,6 +336,7 @@
       ${confirmaTxt(x) ? `<div class="apc-confirma">${icono("check", "p")}${esc(confirmaTxt(x))}</div>` : ""}
       ${llevarHref(x) ? `<a class="btn apc-llevar" href="${esc(llevarHref(x))}">${icono("lugar", "p")}Llevarme aquí</a>` : ""}
       ${mapsHref(x) ? `<a class="btn apc-llevar apc-maps" href="${esc(mapsHref(x))}" target="_blank" rel="noopener">${icono("lugar", "p")}Abrir en Google Maps</a>` : ""}
+      ${rb.pie}
       ${x.mio ? accionesMio(x.osm) : (VISTOS.set(x.osm, x), `<details class="apc-mas-acc"><summary>${icono("editar", "p")}<span>Opinar o avisar de un error</span>${icono("der", "p")}</summary><div class="apc-opina"><button type="button" class="btn sec${yaConfirmado(x.osm) ? " apc-conf-ya" : ""}" data-confirma="${esc(x.osm)}">${yaConfirmado(x.osm) ? `${icono("check", "p")}Lo has confirmado · quitar` : "Lo confirmo: está bien"}</button><button type="button" class="btn sec" data-servicios="${esc(x.osm)}">Decir qué tiene</button></div><button type="button" class="btn-txt apc-mal" data-mal="${esc(x.osm)}">¿Algo está mal en este aparcamiento?</button></details>`)}
     </li>`;
   }
@@ -1674,6 +1676,7 @@
 
   // Repinta con lo último (al llegar un aviso nuevo)
   function repinta() { if (VIAJE?.ultima) enMarcha(VIAJE.ultima); else pintaTodos(); }
+  window.apcEnRuta = () => EN_RUTA.filter(x => !x.mio).map(x => ({ osm: x.osm, lat: x.lat, lon: x.lon, nombre: nombre(x), km: x.kmRuta })); // v549: para «Avisar de un robo» (robos.js)
   function buscaEn(osm) { return EN_RUTA.find(x => x.osm === osm) || CERCA.find(x => x.osm === osm); }
   const YA = {}; // lo que ya ha avisado este móvil (para no repetir por error)
   async function avisar(osm, tipo) {

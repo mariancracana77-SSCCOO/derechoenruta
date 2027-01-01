@@ -85,6 +85,12 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 549
+- Pestaña «Robos» en la ruta, junto a «Tiempo», «Avisos» y «Controles y fronteras»: mapa, lista y «Avisar de un robo» (archivo nuevo `robos.js`).
+- En cada tarjeta de aparcamiento, franja roja si ha habido robos (ámbar si solo hay un aviso sin confirmar) y botón «Aquí me han robado».
+- Sitios que han salido en las noticias, con su enlace, y avisos de los conductores por separado, sin nombre ni teléfono; caducan a los 90 días. SQL en `herramientas/sql/robos-v549.sql`.
+- Panel: en «Aparcamientos de los conductores», ocultar avisos falsos y añadir o cambiar los de las noticias.
+
 ## Versión 548
 - Al instalar la app, debajo del icono pone «DeR» en lugar de «Derecho en Ruta» (lo pidió el padre; Android e iPhone). El icono no cambia, y dentro de la app el nombre sigue entero. Quien ya la tiene: Android lo cambia solo al cabo de unos días; en iPhone se queda el nombre antiguo.
 

@@ -66,7 +66,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(await p.evaluate(() => { const r = { tramos: [{ via: "AP-7" }, { via: "A9" }] }, f = (x, d) => window.avisoEnRuta({ fuente: "bison-peaje", lat: 43, lon: 3, ...x }, r, [], () => d), d = (x) => window.avisoEnRuta({ fuente: "dgt", lat: 43, lon: 3 }, r, [], () => x);
       const largo = { fuente: "bison-peaje", via: "A9", lat: 43, lon: 3, lat2: 45, lon2: 3 }; window.avisoEnRuta(largo, r, [], () => 0.1);
       return f({ via: "A9" }, 0.3) && !f({ via: "A61" }, 0.01) && !f({ via: "A9" }, 0.6) && d(0.07) && !d(0.3) && largo.lat2 === null; }), tema + ": autopistas de peaje de Francia: solo las de la ruta");
-    { const cajas = await p.locator("[data-rs-tab]").evaluateAll((l) => l.map((x) => { const c = x.getBoundingClientRect(); return [c.width, c.height, c.top, !!x.querySelector("svg"), x.scrollWidth <= x.clientWidth + 1]; })); ok(cajas.length === 3 && cajas.every((c) => c[1] >= 70 && c[2] === cajas[0][2] && c[3] && c[4]), tema + ": tres botones grandes en una fila, con dibujo"); }
+    { const cajas = await p.locator("[data-rs-tab]").evaluateAll((l) => l.map((x) => { const c = x.getBoundingClientRect(); return [c.width, c.height, c.top, !!x.querySelector("svg"), x.scrollWidth <= x.clientWidth + 1]; })); ok(cajas.length === 4 && cajas[0][2] === cajas[1][2] && cajas[2][2] === cajas[3][2] && cajas.every((c) => c[1] >= 70 && c[3] && c[4]), tema + ": cuatro botones grandes, de dos en dos, con dibujo"); }
     { await p.click('[data-salto="rs-enruta"]'); ok(await p.locator("#rs-avisos").isVisible(), tema + ": «Accidentes y cortes», arriba, abre los avisos"); }
     // avisos al móvil
     await p.click("[data-rs-tab=tiempo]");

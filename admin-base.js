@@ -337,6 +337,25 @@ SECCIONES.mercadillo = {
 // v108: avisos de los conductores de que un aparcamiento está mal. «Aplicado» se cumple en todos los móviles:
 // «ya no existe» y «no se puede con camión» lo quitan, «otras plazas» cambia las plazas y «otra cosa» enseña la nota como aviso de la sección.
 const TIPO_MAL = [["no_existe", "Ya no existe o está cerrado para siempre"], ["no_camiones", "No se puede aparcar con camión"], ["plazas", "Tiene otras plazas"], ["otro", "Otra cosa"]];
+// v549: robos en aparcamientos que han salido en las noticias (tabla robos_zonas). Los avisos de los conductores van aparte (pintaPropuestas): solo se ocultan o se vuelven a enseñar.
+const TIPOS_ROBO = [["gasoil", "Gasoil"], ["lona", "Lona rajada"], ["carga", "Carga"]];
+SECCIONES.robos = {
+  nombre: "Robos que salen en las noticias", icono: "alerta", tabla: "robos_zonas", orden: ["fecha", false], uno: "sitio", nuevo: "Añadir sitio", lista: "aviso", campoColor: "_", oculta: true, sinBorrar: true, volver: "propuestas",
+  intro: "", tituloDe: (x) => [x.via, x.nombre].filter(Boolean).join(" · ") || "Sitio",
+  campos: [
+    { k: "nombre", l: "Nombre del área o aparcamiento", t: "text", req: true, ph: "Ej: El Mèdol" },
+    { fila: [{ k: "via", l: "Carretera y kilómetro", t: "text", opc: true, ph: "Ej: AP-7 km 236" }, { k: "pais", l: "País (dos letras)", t: "text", opc: true, ph: "Ej: ES" }] },
+    { fila: [{ k: "lat", l: "Latitud", t: "number", dec: true, paso: "any" }, { k: "lon", l: "Longitud", t: "number", dec: true, paso: "any" }] },
+    { checks: [{ k: "gasoil", l: "Robaron gasoil", def: false }, { k: "lona", l: "Rajaron la lona", def: false }, { k: "carga", l: "Robaron carga", def: false }] },
+    { k: "fecha", l: "Día del último robo", t: "date", req: true, ayuda: "A los 18 meses deja de salir solo." },
+    { k: "fuente", l: "Quién lo publica", t: "text", req: true, ph: "Ej: Diari de Tarragona" },
+    { k: "url", l: "Enlace a la noticia", t: "url", req: true, ph: "https://…", ayuda: "Pon solo noticias o páginas de la policía que hayas leído." },
+    { k: "url2", l: "Otra noticia", t: "url", opc: true, ph: "https://…" },
+    { checks: [{ k: "exacta", l: "La noticia dice el aparcamiento exacto (si no, sale solo en la ruta, como zona)", def: true }, { k: "visible", l: "Se ve en la app (desmárcalo para ocultarlo sin borrarlo)", def: true }] },
+  ],
+  previa: (x) => `<div class="panel calc"><div class="resultado-calc"><span class="rc-tit">${esc([x.via, x.nombre].filter(Boolean).join(" · ") || "Sitio")}</span><span class="rc-num"><small>${esc(TIPOS_ROBO.filter(([k]) => x[k]).map(([, t]) => t).join(" · "))}</small></span>${Number.isFinite(+x.lat) && +x.lat ? `<a class="btn sec" href="${esc(mapaOSM(x))}" target="_blank" rel="noopener">${icono("lugar", "p")}Ver dónde está</a>` : ""}</div></div>`,
+  extracto: (x) => x.fuente, chips: (x) => [x.visible === false ? "Oculto" : null, TIPOS_ROBO.filter(([k]) => x[k]).map(([, t]) => t).join(" · "), x.pais], fechas: (x) => [x.fecha, null],
+};
 const ESTADO_MAL = [["pendiente", "Por revisar"], ["aplicado", "Aplicado: se corrige para todos"], ["descartado", "Descartado: no se hace nada"]];
 SECCIONES.correcciones = {
   nombre: "Avisos de aparcamientos", icono: "alerta", tabla: "aparcamientos_correcciones", orden: ["id", false], uno: "aviso", nuevo: "Añadir aviso", lista: "aviso", campoColor: "_", oculta: true, volver: "propuestas",

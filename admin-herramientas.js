@@ -6,7 +6,7 @@
 const NOMBRE_TABLA = { comunicados: "el aviso", eventos: "la fecha", convenio_secciones: "el apartado del convenio", actas: "el acta", documentos: "el documento",
   preguntas: "la pregunta frecuente", plantillas: "la plantilla", delegados: "el delegado", enlaces: "el enlace", apartados: "el apartado de la web",
   publicaciones: "la publicación", opciones: "la opción de lista", calc_permisos: "el permiso de la calculadora", calc_categorias: "el precio de horas extra",
-  avisos_recurrentes: "el aviso que se repite", buzon: "el mensaje del buzón", paginas: "el texto", calc_ajustes: "el ajuste de la calculadora", admins: "el administrador", restricciones: "el país de restricciones para camiones", dr_normativa: "la norma importante", tarifas_conductor: "el importe de «Mis incentivos»", peajes_paises: "el precio de peaje de un país", multas_paises: "la multa de un país", aparcamientos_compas: "el aparcamiento propuesto", aparcamientos_correcciones: "el aviso de un aparcamiento", prohibiciones_camion: "la prohibición de circular", normas_pais: "la norma de un país" };
+  avisos_recurrentes: "el aviso que se repite", buzon: "el mensaje del buzón", paginas: "el texto", calc_ajustes: "el ajuste de la calculadora", admins: "el administrador", robos_zonas: "el sitio con robos", restricciones: "el país de restricciones para camiones", dr_normativa: "la norma importante", tarifas_conductor: "el importe de «Mis incentivos»", peajes_paises: "el precio de peaje de un país", multas_paises: "la multa de un país", aparcamientos_compas: "el aparcamiento propuesto", aparcamientos_correcciones: "el aviso de un aparcamiento", prohibiciones_camion: "la prohibición de circular", normas_pais: "la norma de un país" };
 const VERBO = { crear: "creó", cambiar: "cambió", borrar: "borró" };
 const BOTON_DESHACER = { borrar: "Recuperar", cambiar: "Volver a como estaba", crear: "Deshacer (quitarlo)" };
 const CAMPOS_NOMBRE = { titulo: "Título", contenido: "Texto", categoria: "Categoría", urgente: "Urgente", fijado: "Fijado", adjuntos: "Archivos", fecha: "Fecha", hora: "Hora", hora_fin: "Hora de fin",
@@ -39,7 +39,7 @@ async function pintaHistorial() {
         <small class="fecha-txt">${esc(haceTxt(h.cuando))} · ${new Date(h.cuando).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small>
         ${cambios.length ? `<details class="detalle-cambio"><summary>Ver qué cambió (${cambios.length})</summary><ul>${cambios.map(c => `<li><b>${esc(CAMPOS_NOMBRE[c] || c)}:</b> <del>${esc(valorTxt(h.antes?.[c]))}</del> → <ins>${esc(valorTxt(h.despues?.[c]))}</ins></li>`).join("")}</ul></details>` : ""}
       </div>
-      <button class="btn ${h.accion === "borrar" ? "" : "sec"} peq" data-deshacer="${h.id}">${icono(h.accion === "borrar" ? "subir" : "izq", "p")}${BOTON_DESHACER[h.accion]}</button>
+      ${h.tabla === "robos_zonas" ? "" : `<button class="btn ${h.accion === "borrar" ? "" : "sec"} peq" data-deshacer="${h.id}">${icono(h.accion === "borrar" ? "subir" : "izq", "p")}${BOTON_DESHACER[h.accion]}</button>`}
     </article>`;
   }).join("") + (data.length > FILTRO_HIST.max ? `<button class="btn sec ver-mas" id="h-mas">Ver más</button>` : "")
     : `<div class="panel vacio">${icono("reloj")}Todavía no hay cambios apuntados.</div>`;
@@ -378,7 +378,14 @@ async function pintaPropuestas() {
     <div id="lista-propuestas"><p class="fecha-txt">Cargando…</p></div>
     <h2 class="titulo-bloque" style="margin-top:28px">Avisos de aparcamientos que están mal</h2>
     <p class="fecha-txt">Desde cualquier aparcamiento, los conductores pueden avisar de que ya no existe, de que no se puede con camión, de que tiene otras plazas o de otra cosa. Si lo pones en «Aplicado», se corrige en el mapa de todos.</p>
-    <div id="lista-correcciones"><p class="fecha-txt">Cargando…</p></div>`;
+    <div id="lista-correcciones"><p class="fecha-txt">Cargando…</p></div>
+    <h2 class="titulo-bloque" style="margin-top:28px">Robos que avisan los conductores</h2>
+    <p class="fecha-txt">Salen enseguida en la app, sin nombre de quien lo manda, y se quitan solos a los 90 días. Si alguno es mentira, toca «Ocultar».</p>
+    <div id="lista-robos-avisos"><p class="fecha-txt">Cargando…</p></div>
+    <div class="sec-cab" style="margin-top:28px"><div><h2 class="titulo-bloque">Robos que salen en las noticias</h2><p>Cada uno con su enlace. Tócalo para cambiarlo u ocultarlo.</p></div><button class="btn sec" data-nuevo-robo>${icono("mas", "p")}Añadir sitio</button></div>
+    <div id="lista-robos"><p class="fecha-txt">Cargando…</p></div>`;
+  $("zona").querySelector("[data-nuevo-robo]").onclick = () => abrirEditor("robos");
+  pintaRobosPanel();
   $("zona").querySelector("[data-nuevo]").onclick = () => abrirEditor("compas");
   try { await cargarDatos("compas"); } catch (e) { $("lista-propuestas").innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(e.message)}</p>`; return; }
   const l = datos.compas, grupo = (est, tit) => { const g = l.filter(x => x.estado === est); return g.length ? `<h2 class="titulo-bloque">${esc(tit)} (${g.length})</h2><div class="lista-adm">${g.map(x => itemHTML("compas", x)).join("")}</div>` : ""; };
@@ -391,6 +398,24 @@ async function pintaPropuestas() {
   try { await cargarDatos("correcciones"); } catch (e) { z.innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(e.message)}</p>`; return; }
   const c = datos.correcciones, g2 = (est, tit) => { const g = c.filter(x => x.estado === est); return g.length ? `<h3 class="titulo-bloque">${esc(tit)} (${g.length})</h3><div class="lista-adm">${g.map(x => itemHTML("correcciones", x)).join("")}</div>` : ""; };
   z.innerHTML = c.length ? g2("pendiente", "Por revisar") + g2("aplicado", "Aplicados: corregidos para todos") + g2("descartado", "Descartados") : `<div class="panel vacio">${icono("alerta")}Nadie ha avisado de ningún aparcamiento.</div>`;
+  enlazarItems(z);
+}
+
+// v549: los robos. De los avisos de conductores el panel solo puede cambiar si se ven o no (así está también en la base de datos)
+async function pintaRobosPanel() {
+  const a = $("lista-robos-avisos"), z = $("lista-robos"); if (!a || !z) return;
+  const { data, error } = await sb.from("robos_avisos").select("id, osm, nombre, cerca, lat, lon, gasoil, lona, carga, dia, estado").order("dia", { ascending: false }).limit(300);
+  if (error) a.innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(error.message)}</p>`;
+  else {
+    a.innerHTML = (data || []).length ? `<div class="lista-adm">${data.map(x => `<div class="panel robo-adm"><b>${esc(x.nombre || (x.cerca ? "Cerca de " + x.cerca : "Sitio sin nombre"))}</b><p class="fecha-txt">${esc(TIPOS_ROBO.filter(([k]) => x[k]).map(([, t]) => t).join(" · "))} · ${esc(x.dia.split("-").reverse().join("/"))}${x.estado === "oculto" ? " · <b>Oculto: no sale</b>" : ""}</p><div class="botones"><button type="button" class="btn sec peq" data-robo-estado="${x.id}" data-pone="${x.estado === "oculto" ? "activo" : "oculto"}">${x.estado === "oculto" ? "Volver a enseñar" : "Ocultar"}</button><a class="btn sec peq" href="${esc(mapaOSM(x))}" target="_blank" rel="noopener">Ver dónde está</a></div></div>`).join("")}</div>` : `<div class="panel vacio">${icono("alerta")}Ningún conductor ha avisado de un robo.</div>`;
+    a.querySelectorAll("[data-robo-estado]").forEach(b => b.onclick = async () => {
+      b.disabled = true; const { error: e } = await sb.from("robos_avisos").update({ estado: b.dataset.pone }).eq("id", +b.dataset.roboEstado);
+      if (e) { b.disabled = false; b.textContent = "No se ha podido. Prueba otra vez"; return; }
+      pintaRobosPanel();
+    });
+  }
+  try { await cargarDatos("robos"); } catch (e) { z.innerHTML = `<p class="msg err">No se ha podido cargar: ${esc(e.message)}</p>`; return; }
+  z.innerHTML = datos.robos.length ? `<div class="lista-adm">${datos.robos.map(x => itemHTML("robos", x)).join("")}</div>` : `<div class="panel vacio">${icono("alerta")}Todavía no hay ninguno.</div>`;
   enlazarItems(z);
 }
 

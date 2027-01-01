@@ -922,3 +922,6 @@ details.pet-item > summary:focus-visible { outline: 3px solid var(--rojo-ic, var
 .mer-cod-lista .check input { flex: none; margin-top: 2px; }
 .mer-cod-lista small { display: block; font-weight: 400; color: var(--suave); }
 .mer-cod-num { font-size: 2rem; font-weight: 800; letter-spacing: .12em; margin: 12px 0 4px; user-select: all; }
+
+/* v549: avisos de robos de los conductores */
+.robo-adm { padding: 14px 16px; margin: 0; } .robo-adm p { margin: 4px 0 10px; }

@@ -61,7 +61,7 @@ function abrirEditor(k, orig = null, preset = {}) {
   $("ed-modo").className = orig ? "editando" : "";
   $("ed-titulo").textContent = orig ? ((s.tituloDe ? s.tituloDe(orig) : orig.titulo) || "Sin título") : "Sin título todavía";
   $("ed-borrar").innerHTML = icono("borrar", "p") + "<span>Borrar</span>";
-  $("ed-borrar").classList.toggle("oculto", !orig);
+  $("ed-borrar").classList.toggle("oculto", !orig || !!SECCIONES[ED.k].sinBorrar);
   $("ed-duplicar").classList.toggle("oculto", !orig || k === "documentos");
   $("ed-duplicar").innerHTML = icono("copia", "p") + "<span>Duplicar</span>";
   $("ed-guardar").disabled = false; msg("ed-msg", ""); // el texto del botón lo pone actualizarPrevia (dice si va a avisar)

@@ -251,6 +251,7 @@
       document.head.appendChild(js);
     }));
   }
+  window.rsCargaLeaflet = cargaLeaflet; // v549: el mapa de «Robos» (robos.js) usa el mismo
   // Los puntos de la línea de la ruta entre dos posiciones (para pintar el tramo siguiendo la carretera, no en recta)
   function tramoEnRuta(fina, a, b) {
     const cerca = (p) => { let m = 1e9, k = 0; fina.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], (q[1] - p[1]) * Math.cos(p[0] * Math.PI / 180)); if (d < m) { m = d; k = i; } }); return k; };
@@ -461,6 +462,12 @@
     else if (s && sin) s.textContent = T("Cortes: ninguno");
   }
   window.pintaCobRestr = pintaCobRestr;
+  // v549 (Lorena: «Haz la pestaña Robos»): lo pinta robos.js; aquí, el número de la pestaña y cuándo se enseña
+  function pintaRobos() {
+    const v = $("rs-enruta"), b = v && v.querySelector('[data-rs-tab="robos"]'), r = leeRuta()?.r; if (!b || !window.Robos) return;
+    const n = window.Robos.cuantos(r), m = b.querySelector(".rs-num"); if (m) m.remove(); if (n) b.insertAdjacentHTML("beforeend", `<b class="rs-num">${n}</b>`);
+    if (TAB === "robos") window.Robos.pintaRuta($("rs-robos-res"), r);
+  }
   function pinta() {
     const v = $("rs-enruta"); if (!v) return;
     const r = leeRuta()?.r, graves = AV && AV.lista ? AV.lista.filter((x) => GRAVE.includes(x.tipo)).length : 0, bAv = v.querySelector('[data-rs-tab="avisos"]');
@@ -468,7 +475,8 @@
     { const s = document.querySelector('#apc-ruta [data-salto="rs-enruta"]'); if (s && r && AV && !graves && !cobertura(r).incompleto) s.textContent = T("Accidentes y cortes: ninguno"); } // «ninguno» solo si se han podido mirar todos los países de la ruta
     pintaCobRestr();
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });
-    $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-controles").hidden = TAB !== "controles";
+    $("rs-tiempo").hidden = TAB !== "tiempo"; $("rs-avisos").hidden = TAB !== "avisos"; $("rs-controles").hidden = TAB !== "controles"; $("rs-robos").hidden = TAB !== "robos";
+    pintaRobos();
     $("rs-msg").textContent = MSG; $("rs-ver").disabled = CARGANDO || !r;
     pintaAvisos(); pintaControles(); pintaVacSalida();
     const out = $("rs-res");
@@ -486,7 +494,7 @@
     if (!$("rs-enruta")) return;
     if (window.MapaOffline && $("rs-mapaoff")) { window.MapaOffline.pinta($("rs-mapaoff")); addEventListener("dr-mapa", () => window.MapaOffline.pinta($("rs-mapaoff"))); } // v408: mapa sin internet
     $("rs-ver").addEventListener("click", consulta);
-    $("rs-enruta").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "controles") cargaRadares(); } });
+    $("rs-enruta").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "controles") cargaRadares(); if (TAB === "robos") window.Robos?.carga(); } });
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
     $("rs-avisos").addEventListener("click", (e) => {
       const b = e.target.closest("[data-rs-av]"); if (!b) return;
@@ -506,6 +514,7 @@
     addEventListener("mi-vacaciones", () => pinta());
     addEventListener("mi-idioma", async () => { const i = typeof miIdioma === "function" ? miIdioma() : ""; if (i && window.cargaIdioma) await window.cargaIdioma(i); pinta(); });
     addEventListener("apc-ruta", otraRuta);
+    addEventListener("mi-robos", pintaRobos);
     addEventListener("apc-salida", () => { ponSalida(); RES = null; MSG = ""; pinta(); }); // «Salgo a las», arriba
     if (leeRuta()) otraRuta();
     pinta();
