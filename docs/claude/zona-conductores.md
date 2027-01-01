@@ -179,3 +179,6 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - Todas las filas de `#gan-dia` llevan marco, marcadas o no. La etiqueta de zona no se repite en las filas del grupo GB-CG-MA (`zh` en `ganancias.js`); en Nacional e Internacional sí sale (la pidió el padre).
 - v518: «Km Catalunya» (`kmCat`) no lleva dibujo (`ANIM_FAM` vacío) ni el azul de lo marcado: franja de la senyera y `--cat-fondo`, igual con km o sin ellos.
 - v521: al apuntar algo en «Día» o «Km» se usa `pintaQuieta(el, foco)` (`ganancias.js`), no `pinta()` a secas: repinta y deja la tarjeta tocada en el mismo sitio, porque los totales y avisos de arriba cambian de alto. Los `focus()` van con `preventScroll`. Prueba: `pruebas/incentivos-quieto.cjs`.
+
+## v550: robos en los mapas de aparcamientos (Lorena, 1/1/2027)
+- `window.Robos.enMapa(caja, m)` (`robos.js`), que llama `pintaMapa` y `muestraZona` (`aparcar.js`). `m.pins`/`m.pinsZona` = `{x, mk}` de lo pintado; `m.rb` = `{ruta, desdeKm}` o `{yo, radio}` (100 km en «Aparcar» y en el viaje sin destino, 30 en el sitio buscado). Pone `.rb-tri` en el pin, los sitios que no coinciden con un pin (capa `m.robos`) y el pie `.rb-mapa-pie` tras el mapa. Se pone al día con `mi-robos` si cambia la lista o el idioma. «Otras rutas» (`limpio` sin `cerca`) no lo lleva. Prueba: `robos-mapa.cjs`.

@@ -94,8 +94,8 @@
 
   // ---------- Pestaña «Robos» de la ruta ----------
   function enRuta(r) {
-    const v = vivas(); if (!v || !r) return null;
-    const fina = r.fina || r.puntos, sitios = [];
+    if (!r) return null;
+    const fina = r.fina || r.puntos;
     const cerca = (la, lo) => { // distancia a la línea de la ruta
       const k = Math.cos(la * Math.PI / 180) * 111.2, m = 111.2; let d = 1e9;
       for (let i = 1; i < fina.length; i++) {
@@ -106,14 +106,20 @@
       return d;
     };
     const kmDe = (la, lo) => { let m = 1e9, k = 0; r.puntos.forEach((q) => { const d = km(la, lo, q[0], q[1]); if (d < m) { m = d; k = +q[2] || 0; } }); return k; };
-    v.zonas.forEach((z) => { if (cerca(z.lat, z.lon) <= (z.exacta ? 2 : 5)) sitios.push({ lat: z.lat, lon: z.lon, nombre: [z.via, z.nombre].filter(Boolean).join(" · "), pais: z.pais, exacta: z.exacta, zonas: [z], avisos: [] }); });
+    const sitios = junta((la, lo, exacta) => cerca(la, lo) <= (exacta ? 2 : 5), T("Un sitio de tu ruta")); if (!sitios) return null;
+    return sitios.map((s) => ({ ...s, km: kmDe(s.lat, s.lon) })).sort((a, b) => a.km - b.km);
+  }
+  // Los sitios con robos que caben (noticias y avisos del mismo sitio, juntos); null si aún no ha llegado la lista
+  function junta(cabe, sinNombre) { // «sinNombre»: cómo se llama un aviso del que no se sabe ni el nombre ni el pueblo
+    const v = vivas(), sitios = []; if (!v) return null;
+    v.zonas.forEach((z) => { if (cabe(z.lat, z.lon, z.exacta)) sitios.push({ lat: z.lat, lon: z.lon, nombre: [z.via, z.nombre].filter(Boolean).join(" · "), pais: z.pais, exacta: z.exacta, zonas: [z], avisos: [] }); });
     v.avisos.forEach((a) => {
       const ya = sitios.find((s) => s.exacta && km(s.lat, s.lon, a.lat, a.lon) <= CERCA); if (ya) { ya.avisos.push(a); return; }
-      if (cerca(a.lat, a.lon) > 2) return;
+      if (!cabe(a.lat, a.lon, true)) return;
       const c = window.Ciudades && window.Ciudades.cercana ? window.Ciudades.cercana(a.lat, a.lon) : null;
-      sitios.push({ lat: a.lat, lon: a.lon, nombre: a.nombre || ((a.cerca || (c && c.nombre)) ? T("Cerca de {sitio}", { sitio: a.cerca || c.nombre }) : T("Un sitio de tu ruta")), exacta: true, zonas: [], avisos: [a] });
+      sitios.push({ lat: a.lat, lon: a.lon, nombre: a.nombre || ((a.cerca || (c && c.nombre)) ? T("Cerca de {sitio}", { sitio: a.cerca || c.nombre }) : sinNombre), exacta: true, zonas: [], avisos: [a] });
     });
-    return sitios.map((s) => ({ ...s, km: kmDe(s.lat, s.lon) })).sort((a, b) => a.km - b.km);
+    return sitios;
   }
   const color = (s) => tiposDe(s)[0] || "gasoil";
   const itemHTML = (s, i) => { const t = tiposDe(s), mio = s.avisos.find((a) => mios()[a.lugar]); return `<li class="rb-item${seguro(s) ? "" : " duda"}"><span class="rb-med ${color(s)}">${IC[color(s)]}</span><div>
@@ -158,12 +164,55 @@
       L.DomEvent.disableClickPropagation(b); L.DomEvent.on(b, "click", () => caja.classList.contains("completa") ? caja._cierraGrande() : grande(true)); return b; } });
     new G().addTo(m);
     L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(m);
-    l.slice().reverse().forEach((s) => { const c = color(s);
-      if (!s.exacta) L.circle([s.lat, s.lon], { radius: 4000, color: "#b3121f", weight: 2, dashArray: "6 6", fillOpacity: .15 }).addTo(m);
-      L.marker([s.lat, s.lon], { title: s.nombre, alt: s.nombre, icon: L.divIcon({ className: "rb-pin " + c + (seguro(s) ? "" : " duda"), html: IC[c], iconSize: [38, 38], iconAnchor: [19, 19] }) })
-        .bindPopup(`<div class="rb-globo"><b translate="no">${esc(s.nombre)}</b><span>${tiposDe(s).map((x) => esc(T(NOM[x]))).join(" · ")}</span><div class="rb-pils">${pildoras(s)}</div></div>`, { maxWidth: Math.min(270, innerWidth - 70) }).addTo(m); });
+    l.slice().reverse().forEach((s) => punto(L, s, m));
     encuadra(); setTimeout(() => { if (MAPA === m) { m.invalidateSize(); encuadra(); } }, 90);
   }
+
+  // Un sitio con robos en un mapa: su dibujo, el círculo si la noticia no dice el sitio exacto, y la ventanita
+  function punto(L, s, donde) {
+    const c = color(s);
+    if (!s.exacta) L.circle([s.lat, s.lon], { radius: 4000, color: "#b3121f", weight: 2, dashArray: "6 6", fillOpacity: .15, interactive: false }).addTo(donde);
+    L.marker([s.lat, s.lon], { title: s.nombre, alt: s.nombre, zIndexOffset: 250, icon: L.divIcon({ className: "rb-pin " + c + (seguro(s) ? "" : " duda"), html: IC[c], iconSize: [38, 38], iconAnchor: [19, 19] }) })
+      .bindPopup(`<div class="rb-globo"><b translate="no">${esc(s.nombre)}</b><span>${tiposDe(s).map((x) => esc(T(NOM[x]))).join(" · ")}</span>${s.exacta ? "" : `<small>${esc(T("La noticia no dice el sitio exacto"))}</small>`}<div class="rb-pils">${pildoras(s)}</div></div>`, { maxWidth: Math.min(270, innerWidth - 70) }).addTo(donde);
+  }
+
+  // ---------- Robos en los mapas de aparcamientos (v550, Lorena: «cuando abro el mapa quiero ver también los parkings que se roba») ----------
+  // aparcar.js llama a enMapa(caja, m) cada vez que pinta: m = {mapa, pins: [{x, mk}], rb: {ruta | yo, radio, desdeKm}}.
+  // El aparcamiento con robos lleva un triángulo; los sitios que no son ninguno de los pintados salen con su dibujo; debajo del mapa, cuántos hay.
+  const EN_MAPA = new Map(); // id del mapa → {caja, m, ver}
+  const muestra = (duda) => `<i class="rb-tri${duda ? " duda" : ""}">${AVISO}</i>`;
+  function enMapa(caja, m) {
+    const L = window.L, o = m.rb; if (!L) return;
+    EN_MAPA.set(caja.id, { caja, m, ver: VER, pide: !!PIDE });
+    const todos = [...(m.pins || []), ...(m.pinsZona || [])], pins = todos.filter((y) => !y.x.mio);
+    todos.forEach((y) => { if (y.x.mio) y.mk.setZIndexOffset(300); }); // los tuyos, por encima del dibujo del robo: que se puedan tocar
+    let claro = 0, duda = 0;
+    pins.forEach(({ x, mk }) => { // el triángulo, encima del número de plazas
+      const e = mk.getElement(); if (!e) return;
+      const s = deSitio(x.osm, +x.lat, +x.lon), hay = s && (s.zonas.length || s.avisos.length), si = hay && seguro(s);
+      e.querySelector(".rb-tri")?.remove(); e.classList.toggle("robo", !!hay); e.classList.toggle("robo-duda", !!hay && !si); mk.setZIndexOffset(hay ? 300 : 0);
+      if (e._tit == null) e._tit = e.title; e.title = e._tit + (hay ? ". " + T(si ? "Aquí han robado: {que}" : "Un aviso de robo sin confirmar: {que}", { que: que(s) }) : "");
+      if (hay) { e.insertAdjacentHTML("beforeend", muestra(!si)); si ? claro++ : duda++; }
+    });
+    if (m.robos) m.robos.clearLayers(); else m.robos = L.layerGroup().addTo(m.mapa);
+    let pie = caja.nextElementSibling; if (!pie || !pie.classList.contains("rb-mapa-pie")) pie = null;
+    if (!o) { pie?.remove(); return; }
+    if (!pie) { caja.insertAdjacentHTML("afterend", '<div class="rb-mapa-pie"></div>'); pie = caja.nextElementSibling; }
+    let l = o.ruta ? enRuta(o.ruta) : junta((la, lo) => km(o.yo[0], o.yo[1], la, lo) <= o.radio, T("Un sitio con robos"));
+    if (!l) { pie.innerHTML = PIDE || !FALLO ? `<p>${esc(T("Mirando los robos…"))}</p>` : `<p>${esc(T("No se han podido mirar los robos. Comprueba que tienes internet."))}</p><button type="button" class="btn sec peq" data-robo-otra>${esc(T("Probar otra vez"))}</button>`; return; }
+    if (o.desdeKm != null) l = l.filter((s) => s.km >= o.desdeKm);
+    const sueltos = l.filter((s) => !s.exacta || !pins.some(({ x }) => km(s.lat, s.lon, +x.lat, +x.lon) <= CERCA)), tipos = TIPOS.filter((t) => sueltos.some((s) => color(s) === t));
+    sueltos.slice().reverse().forEach((s) => punto(L, s, m.robos));
+    const n = l.length, cuenta = o.ruta ? (n === 1 ? T("1 sitio con robos en tu ruta") : n ? T("{n} sitios con robos en tu ruta", { n }) : T("Nadie ha avisado de robos en tu ruta."))
+      : n === 1 ? T("1 sitio con robos a menos de {km} km", { km: o.radio }) : n ? T("{n} sitios con robos a menos de {km} km", { n, km: o.radio }) : T("Nadie ha avisado de robos a menos de {km} km.", { km: o.radio });
+    const fuera = l.some((s) => !m.mapa.getBounds().contains([s.lat, s.lon]));
+    pie.innerHTML = `<b class="${n ? "hay" : ""}">${esc(cuenta)}</b>
+      ${claro || duda || tipos.length ? `<p class="rb-ley">${claro ? `<span>${muestra()}${esc(T("Aparcamiento donde han robado"))}</span>` : ""}${duda ? `<span>${muestra(true)}${esc(T("Un aviso de robo sin confirmar"))}</span>` : ""}${tipos.map((t) => `<span><i class="${t}"></i>${esc(T(NOM[t]))}</span>`).join("")}</p>` : ""}
+      ${fuera ? `<button type="button" class="btn sec peq rb-todos">${esc(T("Ver todos los robos en el mapa"))}</button>` : ""}
+      <small>${esc(T("Que un sitio no salga no quiere decir que sea seguro."))}</small>`;
+    pie.querySelector(".rb-todos")?.addEventListener("click", (e) => { m.mapa.closePopup(); m.mapa.fitBounds([...(o.yo ? [o.yo] : []), ...l.map((s) => [s.lat, s.lon])], { paddingTopLeft: [28, 64], paddingBottomRight: [28, 28], maxZoom: 13 }); e.target.remove(); caja.scrollIntoView({ block: "center" }); });
+  }
+  addEventListener("mi-robos", () => EN_MAPA.forEach((g, id) => { if (!g.caja.isConnected) EN_MAPA.delete(id); else if (g.ver !== VER || g.pide !== !!PIDE) enMapa(g.caja, g.m); })); // ha llegado la lista, ha cambiado o es otro idioma
 
   // ---------- Avisar ----------
   const isoDe = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -234,6 +283,6 @@
   addEventListener("online", () => { if (FALLO) carga(true); });
   addEventListener("mi-idioma", () => { VER++; repinta(); });
   const mira = () => { if (/^#?(aparcar|cerca)/.test(location.hash.slice(1))) carga(); };
-  window.Robos = { carga, tarjeta, enRuta, pintaRuta, cuantos: (r) => { const l = r && enRuta(r); return l ? l.length : 0; } };
+  window.Robos = { carga, tarjeta, enRuta, pintaRuta, enMapa, cuantos: (r) => { const l = r && enRuta(r); return l ? l.length : 0; } };
   mira(); if (window.RUTA_APC) carga();
 })();

@@ -3959,3 +3959,12 @@ body.ar #rs-robos .rb-avisar { display: flex; justify-content: center; align-ite
 :root[data-theme="dark"] .apc-mal-form label.rb-op:has(:checked) { background: #173457; border-color: #8ab4f8; color: #e3eeff; box-shadow: inset 0 0 0 1px #8ab4f8; } :root[data-theme="dark"] .rb-op:has(:checked) .icono { color: #e3eeff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rb-pil.prensa { background: #1f3350; color: #cfe2ff; } :root:not([data-theme="light"]) .rb-item { border-color: #d2545e; } :root:not([data-theme="light"]) .rb-item.duda { border-color: #c98a1b; }
   :root:not([data-theme="light"]) .apc-mal-form label.rb-op:has(:checked) { background: #173457; border-color: #8ab4f8; color: #e3eeff; box-shadow: inset 0 0 0 1px #8ab4f8; } :root:not([data-theme="light"]) .rb-op:has(:checked) .icono { color: #e3eeff; } }
+/* v550 (Lorena: «cuando abro el mapa quiero ver también los parkings que se roba»): triángulo en el aparcamiento y recuento debajo del mapa */
+.rb-tri { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #b3121f; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.rb-tri.duda { background: #ffc24d; color: #2e1c00; } .rb-tri .icono { width: 13px !important; height: 13px !important; min-width: 0; color: inherit; stroke-width: 3; }
+.apc-pin .rb-tri { position: absolute; top: -9px; right: -9px; }
+.apc-pin.robo span { border-color: #b3121f; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0, 0, 0, .5); } .apc-pin.robo-duda span { border-color: #ffc24d; }
+.rb-mapa-pie { display: grid; justify-items: start; gap: 6px; margin: 10px 0 12px; } .rb-mapa-pie p { margin: 0; } .rb-mapa-pie b.hay { color: #b3121f; } .apc-mapa[hidden] + .rb-mapa-pie { display: none; }
+.rb-mapa-pie .rb-ley { gap: 6px 16px; } .rb-mapa-pie .rb-ley span { display: inline-flex; align-items: center; } .rb-mapa-pie .rb-ley i { flex: none; } .rb-mapa-pie .rb-ley .rb-tri { display: inline-grid; width: 22px; height: 22px; margin-right: 6px; }
+:root[data-theme="dark"] .rb-mapa-pie b.hay { color: #ff9aa3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rb-mapa-pie b.hay { color: #ff9aa3; } }

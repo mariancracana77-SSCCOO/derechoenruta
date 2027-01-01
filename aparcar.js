@@ -1146,12 +1146,12 @@
       m.ruta = L.polyline(linea(RUTA), { color: "#0e5fae", weight: 5, opacity: .85 }).addTo(m.mapa);
       m.rutaDe = RUTA;
     }
-    m.capa.clearLayers();
+    m.capa.clearLayers(); m.pins = [];
     for (const y of items) {
       const e = estadoA(y.x, opc.cerca ? new Date() : y.llega), cls = (e === "no" ? "no" : e === "nose" ? "nose" : "si") + (y.x.mio ? " mio" : "");
       const icon = L.divIcon({ className: "apc-pin " + cls, html: `<span>${y.x.plazas ? esc(String(y.x.plazas)) : "P"}</span>`, iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -16] });
-      L.marker([y.x.lat, y.x.lon], { icon, title: nombre(y.x) + (y.x.plazas ? `, ${y.x.plazas} plazas` : "") })
-        .bindPopup(`<ul class="apc-lista apc-popup">${tarjeta(y.x, y.falta ?? y.x.kmRuta, y.llega)}</ul>`, POPUP_OP()).addTo(m.capa);
+      m.pins.push({ x: y.x, mk: L.marker([y.x.lat, y.x.lon], { icon, title: nombre(y.x) + (y.x.plazas ? `, ${y.x.plazas} plazas` : "") })
+        .bindPopup(`<ul class="apc-lista apc-popup">${tarjeta(y.x, y.falta ?? y.x.kmRuta, y.llega)}</ul>`, POPUP_OP()).addTo(m.capa) });
     }
     for (const x of (conRuta && !opc.limpio && CORTES) || []) {
       if (opc.desdeKm != null && x.kmRuta < opc.desdeKm) continue;
@@ -1160,6 +1160,8 @@
         .bindPopup(`<ul class="apc-lista apc-popup">${corteHTML(x, opc.desdeKm != null ? x.kmRuta - opc.desdeKm : x.kmRuta)}</ul>`, POPUP_OP()).addTo(m.capa);
     }
     if (opc.yo) { if (m.yo) m.yo.setLatLng(opc.yo); else m.yo = L.circleMarker(opc.yo, { radius: 9, color: "#fff", weight: 3, fillColor: "#1E4F9C", fillOpacity: 1 }).bindTooltip("Estás aquí").addTo(m.mapa); }
+    // v550 (Lorena): los sitios con robos, también en el mapa (robos.js). En el de «Otras rutas» no: va limpio.
+    if (opc.cerca || !opc.limpio) { if (conRuta) m.rb = { ruta: RUTA, desdeKm: opc.desdeKm }; else if (opc.yo) m.rb = { yo: opc.yo, radio: 100 }; window.Robos?.enMapa(caja, m); }
     setTimeout(() => m.mapa.invalidateSize(), 60);
   }
   // Tu posición en el mapa «id» (no sale del móvil)
@@ -1183,13 +1185,15 @@
     m.ultZona = [la, lo, etiqueta];
     const L = window.L, lista = await cargaPaises(paisesDe([[la, lo]]));
     const cerca = lista.map(x => ({ x, d: km(la, lo, x.lat, x.lon) })).filter(y => y.d <= 30).sort((a, b) => a.d - b.d);
-    m.zona.clearLayers();
+    m.zona.clearLayers(); m.pinsZona = [];
     L.marker([la, lo], { icon: L.divIcon({ className: "apc-pin-sitio", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11] }), title: etiqueta }).bindTooltip(esc(etiqueta)).addTo(m.zona); // el nombre viene del buscador o del conductor: Leaflet lo mete como HTML
     for (const { x, d } of cerca) {
       const e = estadoA(x, new Date()), cls = (e === "no" ? "no" : e === "nose" ? "nose" : "si") + (x.mio ? " mio" : "");
-      L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "apc-pin " + cls, html: `<span>${x.plazas ? esc(String(x.plazas)) : "P"}</span>`, iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -16] }), title: nombre(x) })
-        .bindPopup(`<ul class="apc-lista apc-popup">${tarjeta(x, d, null)}</ul>`, POPUP_OP()).addTo(m.zona);
+      m.pinsZona.push({ x, mk: L.marker([x.lat, x.lon], { icon: L.divIcon({ className: "apc-pin " + cls, html: `<span>${x.plazas ? esc(String(x.plazas)) : "P"}</span>`, iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -16] }), title: nombre(x) })
+        .bindPopup(`<ul class="apc-lista apc-popup">${tarjeta(x, d, null)}</ul>`, POPUP_OP()).addTo(m.zona) });
     }
+    if (!m.rb?.ruta) m.rb = { yo: [la, lo], radio: 30 };
+    window.Robos?.enMapa(m.div, m);
     const c = document.querySelector(`.apc-busca-res[data-mapa="${id}"]`);
     if (c) c.innerHTML = `<p class="apc-nota">${cerca.length ? `${cerca.length === 1 ? "1 aparcamiento" : cerca.length + " aparcamientos"} a menos de 30 km de ${esc(etiqueta === "Estás aquí" ? "donde estás" : etiqueta)}. Tócalos en el mapa para ver sus datos.` : `No hay aparcamientos de camiones apuntados a menos de 30 km de ${esc(etiqueta === "Estás aquí" ? "donde estás" : etiqueta)}.`}</p>`;
   }
