@@ -124,14 +124,14 @@
   }
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", RAD = undefined, RAD_CLAVE = "", RAD_N = 10, RAD_ABIERTO = "", AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", RAD = undefined, RAD_CLAVE = "", RAD_N = 10, RAD_ABIERTO = "", AV_ABIERTO = "", AV_TODOS = false, PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { const u = window.RUTA_APC; return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
 
   const ponSalida = () => { const u = leeRuta(), s = $("rs-salida"); if (u && s) s.value = aLocal(Math.ceil((u.salida || Date.now()) / 900000) * 900000); };
   // Ruta nueva o ruta quitada: nada de la vieja
-  function otraRuta() { cierraMapas(); RAD_ABIERTO = ""; RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
+  function otraRuta() { cierraMapas(); RAD_ABIERTO = ""; RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; AV_TODOS = false; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
 
   async function cargaAvisos() {
     const u = leeRuta(); if (!u) return;
@@ -165,23 +165,9 @@
     } catch (_) { AV = null; }
     pinta();
   }
-  // Señales de tráfico por tipo de problema (dibujadas aquí, sin imágenes de fuera; el padre, 13/12/2026: «que sean originales y no soso»).
-  // Triángulo con borde rojo = peligro; círculo rojo = prohibición. Cada tipo con su dibujo y su color de fondo.
-  const TRI = (dentro, fondo = "#fff") => `<svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M28 5 L52 49 H4 Z" fill="${fondo}" stroke="#d6001c" stroke-width="5" stroke-linejoin="round"/>${dentro}</svg>`;
-  const CIRC = (dentro) => `<svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="23" fill="#fff" stroke="#d6001c" stroke-width="6"/>${dentro}</svg>`;
-  const COCHE = (x, y, giro = 0, esc = 1, c = "#15191e") => `<g transform="translate(${x} ${y}) rotate(${giro}) scale(${esc})"><path d="M-8 4 v-4 q0-1.5 1.5-1.8 l2-4.2 h9 l2 4.2 q1.5 .3 1.5 1.8 v4z" fill="${c}"/><rect x="-4.4" y="-4.6" width="3.8" height="2.8" fill="#fff"/><rect x="0.6" y="-4.6" width="3.8" height="2.8" fill="#fff"/><circle cx="-4.6" cy="4.6" r="2.3" fill="${c}"/><circle cx="4.6" cy="4.6" r="2.3" fill="${c}"/></g>`;
-  const ESTRELLA = (cx, cy, r1, r2, n = 8) => Array.from({ length: n * 2 }, (_, i) => { const r = i % 2 ? r2 : r1, an = Math.PI * i / n - Math.PI / 2; return (cx + r * Math.cos(an)).toFixed(1) + "," + (cy + r * Math.sin(an)).toFixed(1); }).join(" ");
-  const SIGNO = {
-    obras: TRI('<g fill="#15191e"><circle cx="22" cy="24" r="3.4"/><path d="M17 41 l3-13 h5 l3 9 h-4 l-1-4 -2 8z"/><path d="M33 40 l3-8 6 8z"/><path d="M26 29 l9 7" stroke="#15191e" stroke-width="2.4" stroke-linecap="round"/></g>', "#ffe9a8"),
-    accidente: TRI(`${COCHE(19.5, 42, -9, 1.05)}${COCHE(36.5, 42, 9, 1.05)}<polygon points="${ESTRELLA(28, 29, 8.5, 3.6)}" fill="#d6001c" stroke="#fff" stroke-width="1"/>`, "#ffd9d9"),
-    obstaculo: TRI('<path d="M17 43 l4-13 8-6 9 6 3 13z" fill="#15191e"/><path d="M24 31 l3 5 M33 33 l-3 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>', "#ffe0c2"),
-    retencion: TRI(`${COCHE(20.5, 40, 0, 1.05)}${COCHE(37, 40, 0, 1.05)}<path d="M20 30 h5 M31 30 h5" stroke="#d6001c" stroke-width="2.4" stroke-linecap="round"/>`, "#fff1b8"),
-    carril: TRI('<g fill="none" stroke="#15191e" stroke-width="2.6" stroke-linecap="round"><path d="M21 44 V27 M35 44 V27"/><path d="M28 44 v-3 M28 38 v-3 M28 32 v-3" stroke-width="2.2"/></g><path d="M23.4 31 l-1 0 m-1-0 M22.6 33 l9 9 M31.6 33 l-9 9" stroke="#d6001c" stroke-width="3.4" stroke-linecap="round" transform="translate(.9 -1.2)"/>', "#dff0ff"),
-    cortada: CIRC('<rect x="11" y="24" width="34" height="8" rx="1.5" fill="#d6001c"/>'),
-    sentido: CIRC('<path d="M28 41 V16 M19 25 l9-9 9 9" fill="none" stroke="#15191e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 42 L42 14" stroke="#d6001c" stroke-width="5" stroke-linecap="round"/>'),
-    restriccion: CIRC('<g fill="#15191e"><path d="M13 35 v-9 h12 v9z"/><path d="M26 35 v-6 l4-4 h7 v10z"/><circle cx="18" cy="37" r="3" stroke="#fff" stroke-width="1.4"/><circle cx="34" cy="37" r="3" stroke="#fff" stroke-width="1.4"/></g>'),
-    aviso: TRI('<path d="M28 20 v13" stroke="#15191e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="40" r="3" fill="#15191e"/>'),
-  };
+  // v555 (Lorena: «mejora la señal», nada de dibujos inventados): las señales oficiales españolas (Real Decreto 465/2025), de Wikimedia Commons, en senales/. Son de dominio público (art. 13 de la Ley de Propiedad Intelectual).
+  const SENAL = (f) => `<img src="senales/${f}.svg?v=${typeof VERSION_WEB !== "undefined" ? VERSION_WEB : ""}" alt="" draggable="false">`;
+  const SIGNO = { obras: SENAL("obras"), accidente: SENAL("accidente"), obstaculo: SENAL("peligro"), retencion: SENAL("retencion"), carril: SENAL("carril"), cortada: SENAL("prohibido"), sentido: SENAL("prohibido"), restriccion: SENAL("camiones"), aviso: SENAL("peligro") };
   // v551 (Lorena: «los números de eventos en amarillo, rojo solo los accidentes con retención» y «autopista cortada en rojo, siempre»): en rojo, las carreteras cortadas (o un sentido), los accidentes y la retención que hay junto a uno (misma carretera, a 10 km o menos); lo demás, en amarillo.
   // Las fuentes no dicen si un accidente tiene retención: por eso van en rojo todos los accidentes.
   const kmAv = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos(a.lat * Math.PI / 180)), viaAv = (x) => String(x.via || "").replace(/[\s-]/g, "").toUpperCase();
@@ -235,13 +221,28 @@
   const zona = (lat, lon) => { const c = window.Ciudades && window.Ciudades.cercana && window.Ciudades.cercana(+lat, +lon); return c ? (c.d <= 12 ? T("Cerca de {sitio}", { sitio: c.nombre }) : T("Zona de {sitio}", { sitio: c.nombre })) : ""; };
   const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
   const trozos = (t) => String(t || "").split(" · ").map((p) => T(p)).join(" · "); // «carril derecho · km 12 · Lyon»: cada trozo en su idioma; los nombres se quedan igual
-  const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
-    return `<li class="rs-aviso ${colorAv(x)}${GRAVE.includes(x.tipo) ? " grave" : ""}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
-    <span>${esc(zona(x.lat, x.lon) || T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${(() => { const t = zona(x.lat, x.lon) ? String(x.texto || "").replace(/\bkm\s*[\d.,]+(?:\s*[–-]\s*[\d.,]+)?\s*·?\s*/i, "").trim() : x.texto; return t && !zona(x.lat, x.lon).endsWith(t) ? " · " + esc(trozos(t)) : !zona(x.lat, x.lon) && t ? " · " + esc(trozos(t)) : ""; })()}</span>${zona(x.lat, x.lon) ? `<small>${esc(T("km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small>` : ""}
+  // v555 (Lorena, diseño C «La carretera»): la ruta de arriba abajo, con cada señal plantada en su kilómetro y el asfalto pintado donde está el problema.
+  // El nombre de la carretera, en su placa: azul las autopistas y autovías (A, AP), roja las nacionales (N) y blanca las demás.
+  const placa = (v) => v ? `<i class="rs-via ${/^(A|AP)[\s-]?\d/i.test(v) ? "az" : /^N[\s-]?[\dIVX]/i.test(v) ? "ro" : ""}" translate="no">${esc(v)}</i>` : "";
+  const avisoHTML = (x, i, l) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x), z = zona(x.lat, x.lon), antes = i ? l[i - 1].kmRuta : 0;
+    const t = String(x.texto || "").replace(z ? /\bkm\s*[\d.,]+(?:\s*[–-]\s*[\d.,]+)?\s*·?\s*/i : /^$/, "").trim(), resto = t && !(z && z.endsWith(t)) ? trozos(t) : "";
+    return `<li class="rs-aviso ${colorAv(x)} t-${esc(x.tipo)}" data-salto-km="${Math.min(4, Math.floor(Math.max(0, x.kmRuta - antes) / 15))}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-asfalto" aria-hidden="true"></span><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span>
+    <span class="rs-dice"><span class="rs-km"><b>km ${Math.round(x.kmRuta)}</b>${placa(x.via)}</span><b class="rs-que">${esc(T(TIPO_AV[x.tipo] || "Aviso"))}</b>
+    ${z ? `<span>${esc(z)}</span>` : ""}${resto ? `<span>${esc(resto)}</span>` : ""}
     ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}
-    <small class="rs-ver-mapa">${esc(abierto ? T("Ocultar el mapa") : T("Toca para ver el tramo en el mapa"))}</small></button>
+    ${abierto ? `<small class="rs-ver-mapa">${esc(T("Ocultar el mapa"))}</small>` : ""}</span></button>
     ${abierto ? `<div class="rs-mapa-caja"><div class="rs-mapa" id="rs-mapa" role="img" aria-label="${esc(T("Mapa del tramo afectado"))}"></div>
-      <p class="rs-mapa-pie" id="rs-mapa-pie">${esc(zona(x.lat, x.lon) ? (kt && kt[1] ? T("Tramo afectado: {zona} (del km {a} al {b})", { zona: zona(x.lat, x.lon), a: kt[0], b: kt[1] }) : T("Aviso: {zona}", { zona: zona(x.lat, x.lon) })) : (kt ? (kt[1] ? T("Tramo afectado: del km {a} al km {b}", { a: kt[0], b: kt[1] }) : T("Aviso en el km {a}", { a: kt[0] })) : ""))}</p></div>` : ""}</li>`; };
+      <p class="rs-mapa-pie" id="rs-mapa-pie">${esc(z ? (kt && kt[1] ? T("Tramo afectado: {zona} (del km {a} al {b})", { zona: z, a: kt[0], b: kt[1] }) : T("Aviso: {zona}", { zona: z })) : (kt ? (kt[1] ? T("Tramo afectado: del km {a} al km {b}", { a: kt[0], b: kt[1] }) : T("Aviso en el km {a}", { a: kt[0] })) : ""))}</p></div>` : ""}</li>`; };
+  // Con muchas obras, salen las 10 primeras; lo grave sale siempre, en su sitio
+  function carretera(lista, r) {
+    const orden = [...lista].sort((a, b) => a.kmRuta - b.kmRuta); let k = 0; const ver = orden.filter((x) => AV_TODOS || arribaAv(x) || x.id === AV_ABIERTO || ++k <= 10), faltan = orden.length - ver.length;
+    const pueblo = (q, c) => q && q.nombre ? `<p class="rs-pueblo ${c}"><span class="rs-asfalto" aria-hidden="true"></span><b translate="no">${esc(String(q.nombre).split(",")[0])}</b></p>` : "";
+    const corte = ver.findIndex((x, i) => orden[i] !== x), pon = corte < 0 ? ver.length : corte; // el botón, donde empiezan a faltar
+    const falta = faltan ? `<li class="rs-faltan"><span class="rs-asfalto" aria-hidden="true"></span><button type="button" class="btn claro" data-rs-todos>${esc(T("Ver todas las obras y retenciones ({n} más)", { n: faltan }))}</button></li>` : "";
+    const filas = ver.map(avisoHTML); filas.splice(pon, 0, falta);
+    return `<p class="rs-como">${esc(T("Tu ruta, de arriba abajo. Los kilómetros cuentan desde la salida. Toca una señal para verla en el mapa."))}</p>
+      <div class="rs-carretera">${pueblo(r.desde, "sale")}<ul class="rs-avisos">${filas.join("")}</ul>${pueblo(r.hasta, "llega")}</div>`;
+  }
   // ---------- Mapa del tramo (Leaflet alojado en lib/, mapa de OpenStreetMap: ambos ya permitidos) ----------
   let LEAFLET = null, MAPA = null;
   function cargaLeaflet() {
@@ -313,10 +314,9 @@
     if (!leeRuta()) { c.innerHTML = ""; return; }
     if (AV === undefined) { c.innerHTML = `<p>${esc(T("Mirando los avisos…"))}</p>`; return; }
     if (AV === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar los avisos. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
-    const graves = AV.lista.filter(arribaAv), otros = AV.lista.filter((x) => !arribaAv(x));
-    const cb = cobertura(leeRuta()?.r), mas = !!c.querySelector(".rs-mas")?.open; // v498 (Lorena): al abrir o cerrar un tramo, la lista de obras sigue abierta
-    c.innerHTML = `${avisoCobertura(cb)}${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(cb.incompleto ? T("En los datos que tengo no hay carreteras cortadas ni accidentes en tu ruta.") : T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
-      ${otros.length ? `<details class="rs-mas"${mas || otros.some((x) => x.id === AV_ABIERTO) ? " open" : ""}><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
+    const graves = AV.lista.filter(arribaAv), cb = cobertura(leeRuta()?.r);
+    c.innerHTML = `${avisoCobertura(cb)}${graves.length ? "" : `<p>${esc(cb.incompleto ? T("En los datos que tengo no hay carreteras cortadas ni accidentes en tu ruta.") : T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
+      ${AV.lista.length ? carretera(AV.lista, leeRuta().r) : ""}
       <p class="rs-pie">${esc(T("Datos oficiales: {fuentes}. Se renuevan cada 15 minutos.", { fuentes: window.FUENTES_AVISOS }))} ${esc(T("De otros países todavía no hay avisos de tráfico."))}
       ${AV.ult ? esc(T("Último dato: {h}.", { h: diaHora(AV.ult) })) : ""}</p>`;
     if (AV_ABIERTO) pintaMapaAviso(); // el mapa se vuelve a poner siempre que se repinta la lista (v500: antes se quedaba en blanco)
@@ -537,6 +537,7 @@
     $("rs-enruta").addEventListener("click", (e) => { const b = e.target.closest("[data-rs-tab]"); if (b) { TAB = b.dataset.rsTab; pinta(); if (TAB === "avisos") cargaAvisos(); if (TAB === "controles") cargaRadares(); if (TAB === "robos") window.Robos?.carga(); } });
     $("rs-res").addEventListener("click", (e) => { if (e.target.closest("#rs-push-pon")) ponPush(); else if (e.target.closest("#rs-push-quita")) quitaPush(); });
     $("rs-avisos").addEventListener("click", (e) => {
+      if (e.target.closest("[data-rs-todos]")) { const vistos = new Set([...document.querySelectorAll("#rs-avisos [data-rs-av]")].map((b) => b.dataset.rsAv)); AV_TODOS = true; pintaAvisos(); [...document.querySelectorAll("#rs-avisos [data-rs-av]")].find((b) => !vistos.has(b.dataset.rsAv))?.focus({ preventScroll: true }); return; }
       const b = e.target.closest("[data-rs-av]"); if (!b) return;
       // v393: al repintar la lista la pantalla saltaba arriba; se guarda dónde estaba el aviso tocado y se vuelve a ese sitio
       const id = b.dataset.rsAv, antes = b.getBoundingClientRect().top;

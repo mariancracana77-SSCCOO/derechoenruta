@@ -2944,19 +2944,10 @@ body.ar #apc-borra-caja .btn[data-borra="no"] { background: var(--tarjeta); }
 #rs-enruta .rojo { border-color: #c8102e; } #rs-enruta .rojo .rs-semaf { background: #d9263f; }
 #rs-enruta .rs-nivel { font-weight: 800; }
 #rs-enruta .rs-pie { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }
-#rs-enruta .rs-avisos { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
-#rs-enruta .rs-aviso { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 2px solid #c7ced6; background: var(--tarjeta); }
-#rs-enruta .rs-aviso.grave { border-color: #c8102e; }
 #rs-enruta .rs-mas { margin: 8px 0; }
 #rs-enruta .rs-mas > summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+#rs-enruta .rs-avisos { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
 /* v538 (el padre): «Carriles cortados, obras y retenciones», en naranja como el botón «Ver el tiempo en mi ruta» */
-#rs-enruta #rs-avisos .rs-mas > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 10px 18px; border-radius: 14px; background: var(--acc); color: #1a0f00; font-weight: 800; line-height: 1.25; list-style: none; overflow-wrap: anywhere; }
-#rs-enruta #rs-avisos .rs-mas > summary::-webkit-details-marker { display: none; }
-#rs-enruta #rs-avisos .rs-mas > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 2px 5px 0; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg); }
-#rs-enruta #rs-avisos .rs-mas[open] > summary::after { margin: 5px 2px 0 0; transform: rotate(225deg); }
-#rs-enruta #rs-avisos .rs-mas[open] > summary { margin-bottom: 10px; }
-#rs-enruta #rs-avisos .rs-mas > summary:active { transform: scale(.98); }
-#rs-enruta #rs-avisos .rs-mas > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 #rs-enruta .rs-push { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--linea); }
 #rs-enruta .rs-push h3 { margin: 0 0 8px; }
 #rs-enruta .rs-push .check { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
@@ -2992,7 +2983,6 @@ body.ar .ar-rsc .ar-rsc-cuerpo { position: static; }
 body.ar .ar-rsc .ar-gic, body.ar .ar-rsc .ar-gdato { position: relative; z-index: 1; }
 body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 /* Ruta segura: al tocar un aviso se ve el tramo en el mapa (el padre, 13/12/2026) */
-#rs-enruta .rs-aviso { padding: 0; overflow: hidden; }
 #rs-enruta .rs-aviso-b { all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; padding: 10px 12px; cursor: pointer; }
 #rs-enruta .rs-aviso-b:focus-visible { outline: 3px solid #1e4f9c; outline-offset: -3px; }
 #rs-enruta .rs-ver-mapa { color: #0a5f73; font-weight: 700; }
@@ -3004,14 +2994,8 @@ body.ar .ar-rsc .ar-rsc-cuerpo > .icono { top: auto; }
 #rs-enruta .rs-pin-aviso span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #c8102e; color: #fff; font: 800 1.25rem/1 var(--fa); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
 
 /* Ruta segura: señal de tráfico por tipo de problema, a la derecha de cada aviso y en el mapa */
-#rs-enruta .rs-aviso { border-left: 8px solid var(--tipo, #c7ced6); }
-#rs-enruta .rs-aviso.grave { border-color: var(--tipo, #c8102e); }
-#rs-enruta .rs-aviso-b { grid-template-columns: 1fr 64px; column-gap: 10px; align-items: center; }
-#rs-enruta .rs-aviso-b > :not(.rs-signo) { grid-column: 1; }
-#rs-enruta .rs-aviso-b .rs-signo { grid-column: 2; grid-row: 1 / span 4; width: 64px; height: 64px; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); transition: transform .18s; }
-#rs-enruta .rs-aviso-b .rs-signo svg { width: 100%; height: 100%; display: block; }
 @media (prefers-reduced-motion: no-preference) { #rs-enruta .rs-aviso-b:active .rs-signo { transform: scale(1.12) rotate(-4deg); } }
-.rs-pin-signo svg { width: 52px; height: 52px; display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
+.rs-pin-signo img { width: 52px; height: 52px; display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
 :is(#rs-enruta, #apc-sec-cortes) .rs-sindatos { display: grid; gap: 4px; margin: 0 0 12px; padding: 12px; border-radius: 12px; border: 2px solid #8a6d00; background: #fff4c2; color: #3a2e00; }
 :root[data-theme="dark"] :is(#rs-enruta, #apc-sec-cortes) .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(#rs-enruta, #apc-sec-cortes) .rs-sindatos { background: #3a3000; color: #ffe9a0; border-color: #c9a400; } }
@@ -3969,13 +3953,9 @@ body.ar #rs-robos .rb-avisar { display: flex; justify-content: center; align-ite
 :root[data-theme="dark"] .rb-mapa-pie b.hay { color: #ff9aa3; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rb-mapa-pie b.hay { color: #ff9aa3; } }
 /* v551 (Lorena): avisos de la ruta: en rojo los cortes, los accidentes y su retención; en amarillo lo demás. Y en la pestaña, cuántos hay de cada */
-#rs-enruta .rs-aviso.rojo { border-color: #c8102e; background: #fdecee; } #rs-enruta .rs-aviso.amar { border-color: #f2b600; background: #fff7da; }
-#rs-enruta #rs-avisos .rs-mas > summary { background: #ffc72c; color: #1f1700; }
 #rs-enruta .rs-tabs .rs-num.amar { background: #ffc72c; color: #1f1700; }
 body.ar #rs-enruta .rs-tabs .rs-nums { position: absolute; top: 6px; left: 6px; right: 6px; display: flex; } body.ar #rs-enruta .rs-tabs .rs-nums .rs-num { position: static; } body.ar #rs-enruta .rs-tabs .rs-nums .rs-num:last-child { margin-left: auto; } /* con dos, uno en cada esquina: no tapan el dibujo */
-:root[data-theme="dark"] #rs-enruta .rs-aviso.rojo { border-color: #ff5a6e; background: #351519; } :root[data-theme="dark"] #rs-enruta .rs-aviso.amar { background: #2e270f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rs-enruta .rs-aviso.rojo { border-color: #ff5a6e; background: #351519; } :root:not([data-theme="light"]) #rs-enruta .rs-aviso.amar { background: #2e270f; } }
-#rs-enruta .rs-tabs .con-corte > .icono { display: none; } #rs-enruta .rs-tabs .rs-corte { display: block; width: 36px; height: 36px; margin: -4px 0; } #rs-enruta .rs-tabs .rs-corte svg { display: block; width: 100%; height: 100%; }
+#rs-enruta .rs-tabs .con-corte > .icono { display: none; } #rs-enruta .rs-tabs .rs-corte { display: block; width: 36px; height: 36px; margin: -4px 0; } #rs-enruta .rs-tabs .rs-corte img { display: block; width: 100%; height: 100%; }
 html.mapa-completo .modal-velo { z-index: 2300; } /* v551 (Lorena): con un mapa a pantalla completa (2000), las ventanas («Aquí me han robado», «Otro navegador»…) se abrían detrás */
 /* v552 (Lorena): cada radar se toca y enseña en el mapa dónde está */
 #rs-controles .rs-ctl.rs-rad { display: block; padding: 0; }
@@ -3998,3 +3978,39 @@ html.mapa-completo .modal-velo { z-index: 2300; } /* v551 (Lorena): con un mapa 
 .mc-dia.mc-vac-sig { --af: min(.72rem, 3.7vw); min-height: calc(50px + var(--af)); padding-bottom: calc(4px + var(--af)); } .mc-dia.mc-vac-sig .vac-casa, .mc-dia.mc-vac-sig.mc-con-dib .mc-insig { bottom: calc(8px + var(--af)); }
 .mc-de-bot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .mc-de-bot .mc-btn { justify-content: center; min-height: 54px; padding: 8px 4px; font-size: 1.15rem; }
 .mc-de-bot .mc-btn[aria-pressed="true"] { background: #ffd24a; border-color: #b98900; color: #1b1b1b; } .mc-de-dia > .mc-btn { justify-self: start; } .mc-ley-toca { margin: 0 0 12px; }
+/* v554: cada año con sus fechas; el título del día tocado no queda debajo de la barra de arriba */
+.mc-de-anos p { flex-wrap: wrap; } .mc-de-anos small { flex: 1 1 100%; font-size: .95rem; line-height: 1.4; } .mc-de-anos .mc-de-q { font-weight: 700; }
+.mc-ley-dias .mc-l-sel { background: var(--mc-azul); border-color: var(--mc-azul); }
+#mc-detalle { scroll-margin: 90px 0 84px; }
+/* v555 (Lorena, diseño C): los avisos plantados en la carretera. Sin cajas: asfalto, señales oficiales y texto */
+#rs-enruta { --rv: clamp(40px, calc(40vw - 86px), 74px); --rs: clamp(52px, calc(32vw - 48px), 78px); }
+#rs-enruta .rs-como { margin: 0 0 12px; font-size: 1rem; line-height: 1.4; }
+#rs-enruta .rs-carretera { position: relative; padding: 0 0 2px; }
+#rs-enruta .rs-carretera::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--rv); background:
+  linear-gradient(#f3f3ef, #f3f3ef) 9% 0 / 3px 100% no-repeat, linear-gradient(#f3f3ef, #f3f3ef) 91% 0 / 3px 100% no-repeat,
+  repeating-linear-gradient(#f3f3ef 0 20px, transparent 20px 44px) 50% 0 / 4px 100% no-repeat,
+  linear-gradient(90deg, #4a4e52 0 9%, transparent 9% 18%, rgba(0, 0, 0, .2) 22% 28%, transparent 34%, rgba(0, 0, 0, .2) 38% 43%, transparent 47% 53%, rgba(0, 0, 0, .2) 58% 63%, transparent 67%, rgba(0, 0, 0, .2) 72% 78%, transparent 82% 91%, #4a4e52 91%), #3c4044; }
+#rs-enruta .rs-carretera .rs-avisos { display: block; margin: 0; }
+#rs-enruta .rs-carretera .rs-aviso, #rs-enruta .rs-carretera .rs-aviso.rojo, #rs-enruta .rs-carretera .rs-aviso.amar { display: block; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+#rs-enruta .rs-carretera .rs-aviso[data-salto-km="1"] { padding-top: 12px; } #rs-enruta .rs-carretera .rs-aviso[data-salto-km="2"] { padding-top: 24px; } #rs-enruta .rs-carretera .rs-aviso[data-salto-km="3"] { padding-top: 38px; } #rs-enruta .rs-carretera .rs-aviso[data-salto-km="4"] { padding-top: 54px; }
+#rs-enruta .rs-carretera .rs-aviso-b { position: relative; display: grid; grid-template-columns: var(--rv) var(--rs) minmax(0, 1fr); gap: 0 clamp(7px, 3vw, 12px); align-items: center; padding: 8px 0; min-height: 112px; }
+#rs-enruta .rs-carretera .rs-aviso-b > .rs-asfalto { grid-column: 1; grid-row: 1; align-self: stretch; position: relative; }
+#rs-enruta .rs-carretera .rs-aviso-b > .rs-dice { grid-column: 3; grid-row: 1; display: grid; gap: 1px; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+/* lo pintado en el asfalto: amarillo de obra a rayas, cola en amarillo o rojo, y el corte con su valla de lado a lado */
+#rs-enruta .rs-aviso .rs-asfalto::before { content: ""; position: absolute; left: calc(50% + 2px); right: calc(9% + 1px); top: 10px; bottom: 10px; background: repeating-linear-gradient(-45deg, #ffcd1c 0 5px, transparent 5px 13px); border: solid #ffcd1c; border-width: 3px 0 3px 3px; }
+#rs-enruta .rs-aviso.t-retencion .rs-asfalto::before { background: #ffcd1c; } #rs-enruta .rs-aviso.rojo .rs-asfalto::before { background: #d6001c; border-color: #d6001c; }
+#rs-enruta .rs-aviso.rojo.t-retencion .rs-asfalto::before { background: repeating-linear-gradient(#d6001c 0 15px, rgba(214, 0, 28, .45) 15px 21px); }
+#rs-enruta .rs-aviso.t-cortada .rs-asfalto::before, #rs-enruta .rs-aviso.t-sentido .rs-asfalto::before { left: -2px; right: -2px; top: calc(50% - 11px); bottom: auto; height: 22px; border: 2px solid #fff; background: repeating-linear-gradient(-60deg, #d6001c 0 11px, #fff 11px 22px); }
+#rs-enruta .rs-aviso.t-sentido .rs-asfalto::before { left: 50%; }
+#rs-enruta .rs-carretera .rs-aviso-b .rs-signo { grid-column: 2; grid-row: 1; width: var(--rs); height: auto; display: grid; justify-items: center; filter: none; }
+#rs-enruta .rs-aviso-b .rs-signo img { display: block; width: 100%; height: calc(var(--rs) * .88); object-fit: contain; }
+#rs-enruta .rs-aviso-b .rs-signo::after { content: ""; width: 5px; height: 24px; background: linear-gradient(90deg, #7e858a, #d5d9dc 45%, #7e858a); }
+#rs-enruta .rs-km { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; } #rs-enruta .rs-km b { font: 700 1.75rem/1.05 "Barlow Condensed", "Archivo", sans-serif; white-space: nowrap; }
+#rs-enruta .rs-via { padding: 2px 7px 1px; border: 2px solid #15191e; border-radius: 4px; background: #fff; color: #15191e; font: 700 1.1rem/1.1 "Barlow Condensed", "Archivo", sans-serif; }
+#rs-enruta .rs-via.az { border-color: #fff; background: #0b55b5; color: #fff; box-shadow: 0 0 0 1px #0b55b5; } #rs-enruta .rs-via.ro { border-color: #fff; background: #d6001c; color: #fff; box-shadow: 0 0 0 1px #d6001c; }
+#rs-enruta .rs-que { font-size: 1.15rem; line-height: 1.2; } #rs-enruta .rs-dice { hyphens: auto; -webkit-hyphens: auto; } #rs-enruta .rs-aviso.rojo .rs-que { color: #b8001a; }
+:root[data-theme="dark"] #rs-enruta .rs-aviso.rojo .rs-que { color: #ff8a93; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rs-enruta .rs-aviso.rojo .rs-que { color: #ff8a93; } }
+#rs-enruta .rs-carretera .rs-mapa-caja { position: relative; margin: 4px 0 12px; } #rs-enruta .rs-carretera .rs-mapa-pie { padding-left: calc(var(--rv) + 12px); } #rs-enruta .rs-carretera .rs-mapa { margin-left: 0; margin-right: 0; }
+/* la salida y el destino, con el cartel de entrada a un pueblo (S-500): blanco con borde rojo */
+#rs-enruta .rs-pueblo, #rs-enruta .rs-faltan { display: grid; grid-template-columns: var(--rv) minmax(0, 1fr); gap: 12px; align-items: center; margin: 0; padding: 12px 0; }
+#rs-enruta .rs-pueblo b { justify-self: start; max-width: 100%; box-sizing: border-box; padding: 5px 14px 4px; border: 4px solid #d6001c; border-radius: 7px; outline: 2px solid #fff; background: #fff; color: #15191e; font: 700 1.45rem/1.1 "Barlow Condensed", "Archivo", sans-serif; overflow-wrap: anywhere; }

@@ -85,6 +85,16 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 555
+- **«Avisos», nuevo diseño** (Lorena eligió «La carretera»): la ruta dibujada de arriba abajo, con cada aviso en su kilómetro, su señal y la placa de su carretera. En el asfalto se ve el tramo malo: a rayas amarillas las obras, en rojo los accidentes y su cola, y con una valla las carreteras cortadas. Arriba sale de dónde sales y abajo a dónde vas.
+- **Señales oficiales** en `senales/` (catálogo del Real Decreto 465/2025, de Wikimedia Commons, dominio público según el art. 13 de la Ley de Propiedad Intelectual), también en el mapa. Se quitan las dibujadas a mano.
+- Con más de 10 obras, salen las 10 primeras y el botón «Ver todas las obras y retenciones». Los accidentes y los cortes salen siempre.
+
+## Versión 554
+- **Vacaciones de dos años, más claro** (lo pidió Lorena): en «Apuntados, año por año», cada año dice sus fechas y cuántos días te quedan por poner, para que se vea qué días cuentan de cada uno.
+- **El pie del mes lo explica todo**: «Vacaciones de 2027», «Vacaciones de 2026» y, en azul, «El día que has tocado».
+- **Arreglado:** al tocar un día, la barra de arriba tapaba el título con la fecha.
+
 ## Versión 553
 - **Los días prestados del año que viene, a la vista** (lo pidió Lorena, diseño B): en «Mi calendario», los días de vacaciones que se descuentan del año siguiente llevan debajo una franja amarilla con ese año, y se explica al pie del mes. Los que se ponen del año pasado también la llevan.
 - **Poner tú el año de cada día** (lo pidió Lorena): al tocar un día de vacaciones salen los años en botones grandes, y debajo, cuántos días llevas de cada uno. Lo que pones a mano manda y no cambia los demás días de ese periodo.

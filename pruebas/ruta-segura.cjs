@@ -88,7 +88,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     const tx = await p.locator("#rs-avisos").innerText();
     ok(/Accidente/.test(tx) && /AP-7/.test(tx) && /Figueres/.test(tx), tema + ": Avisos enseña el accidente que está en la ruta");
     ok(!/no debe salir/.test(tx), tema + ": no enseña lo que está en otra carretera");
-    ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales: DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
+    ok(/Obras/.test(tx) && !/obras y retenciones \(/.test(tx) && /Girona[^]*Accidente[^]*Obras/i.test(tx) && /Datos oficiales: DGT/.test(tx) && /Último dato/.test(tx), tema + ": v555, accidente y obras en el orden de la ruta, con la fuente y la hora del último dato");
     ok(await p.locator("#rs-avisos .rs-aviso.rojo").count() === 1 && await p.locator("#rs-avisos .rs-aviso.amar").count() === 1, tema + ": v551, el accidente en rojo y las obras en amarillo");
     // al tocar el aviso, el tramo en el mapa (de dónde a dónde)
     // v393: al abrir el mapa la pantalla no salta: el aviso tocado se queda donde estaba
@@ -112,14 +112,12 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(!g2.lleno && !g2.html && /Pantalla completa/.test(g2.b) && !g3.lleno && !g3.html, tema + ": «Cerrar mapa» y Esc lo cierran y sigue el aviso abierto");
     await p.click("#rs-mapa .apc-grande-btn"); await p.waitForTimeout(200); await p.evaluate(() => dispatchEvent(new Event("mi-idioma"))); await p.waitForTimeout(400); const g4 = await g(); await p.keyboard.press("Escape"); await p.waitForTimeout(600);
     ok(g4.lleno && await p.locator("#rs-mapa.leaflet-container path.rs-tramo").count() === 1 && !(await g()).html, tema + ": si se repinta con el mapa en grande, sigue en grande y al cerrarlo el mapa no queda en blanco");
-    // v498 (Lorena): dentro de «Carriles cortados, obras y retenciones», abrir y cerrar un tramo no cierra la lista ni mueve la tarjeta
-    await p.click(".rs-mas > summary"); await p.waitForTimeout(200);
-    const dentroMas = async () => { const h = await p.evaluate(() => { const b = document.querySelector(".rs-mas [data-rs-av]"); return { a: b.closest("details").open, x: b.getAttribute("aria-expanded"), t: b.getBoundingClientRect().top, v: b.checkVisibility() }; }); return h; };
-    await p.click(".rs-mas [data-rs-av]"); await p.waitForTimeout(1200); const m1 = await dentroMas();
-    ok(m1.a && m1.v && m1.x === "true" && m1.t > 0 && await p.locator(".rs-mas #rs-mapa").count() === 1, tema + ": al ver un tramo de la lista de obras, la lista sigue abierta con su mapa");
-    await p.click(".rs-mas [data-rs-av]"); await p.waitForTimeout(900); const m2 = await dentroMas();
-    ok(m2.a && m2.v && m2.x === "false" && Math.abs(m2.t - m1.t) < 5, tema + ": al ocultarlo, la lista sigue abierta y la tarjeta no se mueve (" + Math.round(m1.t) + " → " + Math.round(m2.t) + ")");
-    await p.click(".rs-mas > summary"); await p.waitForTimeout(100);
+    // v555: en la carretera, abrir y cerrar el tramo de una obra no mueve la fila
+    const obra = async () => p.evaluate(() => { const b = document.querySelector(".rs-aviso.t-obras [data-rs-av]"); return { x: b.getAttribute("aria-expanded"), t: b.getBoundingClientRect().top, v: b.checkVisibility() }; });
+    await p.click(".rs-aviso.t-obras [data-rs-av]"); await p.waitForTimeout(1200); const m1 = await obra();
+    ok(m1.v && m1.x === "true" && m1.t > 0 && await p.locator(".rs-aviso.t-obras #rs-mapa").count() === 1, tema + ": al tocar una obra, su mapa sale debajo de ella");
+    await p.click(".rs-aviso.t-obras [data-rs-av]"); await p.waitForTimeout(900); const m2 = await obra();
+    ok(m2.v && m2.x === "false" && Math.abs(m2.t - m1.t) < 5, tema + ": al ocultarlo, la fila no se mueve (" + Math.round(m1.t) + " → " + Math.round(m2.t) + ")");
     // v499 (Lorena): «Controles y fronteras» en lugar de «Cámaras»
     await p.click("[data-rs-tab=controles]"); await p.waitForTimeout(800);
     const tc = await p.locator("#rs-controles").innerText();

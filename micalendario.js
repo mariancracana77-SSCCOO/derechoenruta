@@ -275,7 +275,7 @@
     for (const f in de) { const suyo = +f.slice(0, 4);
       if (de[f] === y) { if (f <= hoy) hechos++; else luego++; if (suyo < y) antes++; } // antes: de este año, cogidos ya el año pasado
       else if (suyo === y) { if (de[f] < y) viejo++; else prest++; } } // viejo: cogidos este año y eran del pasado · prest: de este año, y cuentan del que viene
-    return { ...a, ano: y, hechos, luego, antes, viejo, prest, por, faltan: Math.max(0, a.n - hechos), demas: Math.max(0, hechos + luego - a.n) };
+    return { ...a, ano: y, hechos, luego, antes, viejo, prest, por, de, faltan: Math.max(0, a.n - hechos), demas: Math.max(0, hechos + luego - a.n) };
   }
   window.MisVacaciones = cuentaVac;
   // v508 (Lorena: «que no cuente los días de fin de semana, descuenta los laborables, no los naturales»): ¿ese día gasta vacaciones? Los sábados, domingos y festivos, no.
@@ -338,12 +338,12 @@
     $("mc-mes").textContent = MESES[m].charAt(0).toUpperCase() + MESES[m].slice(1) + " " + y;
     const ini = new Date(y, m, 1), desfase = (ini.getDay() + 6) % 7;
     // v553 (Lorena, diseño B): los días de vacaciones que se descuentan de otro año (del siguiente o del pasado) llevan una franja amarilla con ese año
-    const deA = reparteVac().de, sig = (f) => deA[f] && deA[f] !== +f.slice(0, 4) ? deA[f] : 0; let sigs = [];
+    const deA = reparteVac().de, sig = (f) => deA[f] && deA[f] !== +f.slice(0, 4) ? deA[f] : 0; let sigs = [], suyos = [];
     let h = DIAS.map(d => `<span class="mc-dsem" aria-hidden="true">${d}</span>`).join("");
     for (let i = 0; i < 42; i++) {
       const d = new Date(y, m, 1 - desfase + i), f = iso(d);
       if (i >= 35 && d.getMonth() !== m) break;
-      const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [], ev = enVac(f, mio), va = ev && window.VacacionGasta(f), li = !va && mio.libres.includes(dow), pr = va ? sig(f) : 0; if (pr && !sigs.includes(pr)) sigs.push(pr);
+      const fe = fest[f], r = rec[f] || 0, s = sin[f], dow = d.getDay(), fx = fuera[f] || [], ev = enVac(f, mio), va = ev && window.VacacionGasta(f), li = !va && mio.libres.includes(dow), pr = va ? sig(f) : 0; if (pr && !sigs.includes(pr)) sigs.push(pr); if (va && !pr && d.getMonth() === m && !suyos.includes(+f.slice(0, 4))) suyos.push(+f.slice(0, 4));
       const ce = (cel[f] || []).filter(x => x.tipo === "c"), es = fe ? estilo(fe) : null, c0 = ce[0];
       const lbl = d.getDate() + mesF(d.getMonth()) + (fe ? ", " + L("Festivo") + ": " + L(fe) : "") + (pr ? ", " + Lv("Vacaciones de {a}", { a: pr }) : va ? ", " + window.Vacaciones.txt() : "") + (li ? ", " + X("día libre", "zi liberă") : "") + (fx.length ? ", " + fx.map(x => nomPais(x.p) + ": " + nomFest(x)).join(", ") : "") + (ce.length ? ", " + ce.map(x => nomFest(x)).join(", ") : "") + (s ? XE(", fecha del sindicato", ", data sindicatului", ", union date", ", Gewerkschaftstermin", ", data do sindicato", ", datum sindikata", ", date du syndicat", ", data del sindacato", ", data del sindicat", ", termin związku zawodowego") : "") + (r ? ", " + r + (EN() ? (IDI() === "de" ? (r === 1 ? " Erinnerung" : " Erinnerungen") : IDI() === "pt" ? (r === 1 ? " lembrete" : " lembretes") : IDI() === "sr" ? (r === 1 ? " podsetnik" : " podsetnika") : IDI() === "ca" ? (r === 1 ? " recordatori" : " recordatoris") : IDI() === "pl" ? (r === 1 ? " przypomnienie" : r % 10 > 1 && r % 10 < 5 && (r % 100 < 12 || r % 100 > 14) ? " przypomnienia" : " przypomnień") : IDI() === "fr" ? (r === 1 ? " rappel" : " rappels") : IDI() === "it" ? " promemoria" : (r === 1 ? " reminder" : " reminders")) : (r === 1 ? " recordatorio" : " recordatorios")) : "");
       h += `<button type="button" class="mc-dia${fx.length ? " mc-hay-fuera" : ""}${d.getMonth() !== m ? " fuera" : ""}${f === hoy ? " hoy" : ""}${f === sel ? " sel" : ""}${fe ? " fest fiesta" : dow === 0 && !ver ? " fest" : ""}${ev && !va && !fe && dow % 6 === 0 ? " mc-finde" : ""}${va ? " mc-vac" : ""}${pr ? " mc-vac-sig" : ""}${li ? " mc-libre" : ""}${/-(12-2[45]|01-0[16]|12-31)$/.test(f) ? " mc-dia-nav" : ""}${!fe && c0 ? " mc-cel" : ""}${fe || c0 ? " mc-con-dib mc-f-" + (fe ? es[0] : c0.ic) : ""}" data-mc-dia="${f}" aria-pressed="${f === sel}" aria-label="${ES(lbl)}">
@@ -351,7 +351,7 @@
     }
     $("mc-dias").innerHTML = h;
     if (!$("mc-ley-vac")) $("mc-dias").insertAdjacentHTML("afterend", `<div id="mc-ley-vac"></div>`);
-    $("mc-ley-vac").innerHTML = h.includes("vac-casa") || h.includes("mc-finde") ? `<ul class="vac-ley mc-ley mc-ley-dias"><li>${CASA(true)}${ES(window.Vacaciones.txt())}</li>${sigs.sort().map((a) => `<li class="mc-l-sig">${CASA(true)}<span class="mc-vac-a" aria-hidden="true">${a}</span>${ES(Lv("Vacaciones de {a}", { a }))}</li>`).join("")}${h.includes("mc-finde") ? `<li><i class="mc-l-finde" aria-hidden="true"></i>${ES(L("Fin de semana en vacaciones: no se descuenta"))}</li>` : ""}</ul>${h.includes("vac-casa") ? `<p class="mc-nota mc-ley-toca">${ES(L("Toca un día de vacaciones para poner tú de qué año es."))}</p>` : ""}` : ""; // v508 (Lorena: «que las vacaciones y los fines de semana entre vacaciones se vean diferentes, no todos»)
+    $("mc-ley-vac").innerHTML = h.includes("vac-casa") || h.includes("mc-finde") ? `<ul class="vac-ley mc-ley mc-ley-dias">${(sigs.length && suyos.length ? suyos.map((a) => [Lv("Vacaciones de {a}", { a }), sigs.includes(a) ? a : 0]) : [[window.Vacaciones.txt(), 0]]).map(([t, a]) => `<li${a ? ' class="mc-l-sig"' : ""}>${CASA(true)}${a ? `<span class="mc-vac-a" aria-hidden="true">${a}</span>` : ""}${ES(t)}</li>`).join("")}${sigs.filter((a) => !suyos.includes(a)).sort().map((a) => `<li class="mc-l-sig">${CASA(true)}<span class="mc-vac-a" aria-hidden="true">${a}</span>${ES(Lv("Vacaciones de {a}", { a }))}</li>`).join("")}${h.includes("mc-finde") ? `<li><i class="mc-l-finde" aria-hidden="true"></i>${ES(L("Fin de semana en vacaciones: no se descuenta"))}</li>` : ""}${sel !== hoy && /class="mc-dia[^"]* sel[ "]/.test(h) ? `<li><i class="mc-l-sel" aria-hidden="true"></i>${ES(L("El día que has tocado"))}</li>` : ""}</ul>${h.includes("vac-casa") ? `<p class="mc-nota mc-ley-toca">${ES(L("Toca un día de vacaciones para poner tú de qué año es."))}</p>` : ""}` : ""; // v508 (Lorena: «que las vacaciones y los fines de semana entre vacaciones se vean diferentes, no todos»)
     pintaDia(fest, sin, fuera, cel);
     pintaProx(fest, fuera, cel);
     pintaPaises(elegidos);
@@ -459,11 +459,19 @@
     const res = [...new Set(l.map((f) => r.de[f]))].sort().map((a) => l.length === 1 ? nom(a) : Lv("Año {a}: {n}", { a, n: l.filter((f) => r.de[f] === a).length }).replace(/ /g, "\u00a0")).join(" · ");
     return `<div class="mc-de"><label for="mc-de${s}">${ES(L(pregunta))}</label><select id="mc-de${s}" data-mc-de="${ES(d)}|${ES(h)}"><option value="0"${v === 0 ? " selected" : ""}>${ES(L("Que lo cuente la app"))}</option>${v < 0 ? `<option value="-1" selected disabled>${ES(L("Repartidos entre varios años"))}</option>` : ""}${anos.map((a) => `<option value="${a}"${v === a ? " selected" : ""}>${ES(nom(a))}</option>`).join("")}</select><b class="mc-de-r">${ES(res)}</b></div>`;
   }
+  // v554 (Lorena): cada año con sus fechas y lo que queda, para que se vea qué días cuentan de cada uno (los del 4 y 5 de enero de 2026 no son los 2 de 2027)
+  function filaAno(a, de, n) {
+    const l = Object.keys(de).sort(), t = [], us = leeAno().u, me = (f) => String(MESES[+f.slice(5, 7) - 1]).slice(0, 3) + (+f.slice(0, 4) === a ? "" : " " + f.slice(0, 4)); let u = null;
+    const pega = (x, y) => { for (let f = sumaD(x, 1); f < y; f = sumaD(f, 1)) if (gasta(f, us)) return false; return true; }; // solo se juntan si en medio no hay ningún día que se trabaje
+    l.forEach((f) => { if (de[f] !== a) { u = null; return; } if (u && pega(u[1], f)) u[1] = f; else t.push(u = [f, f]); });
+    const k = l.filter((f) => de[f] === a).length;
+    return `<p><span>${a}</span><b>${ES(Lv("{k} de {n} días", { k, n }))}</b><small>${t.map(([x, y]) => ES((x === y ? "" : +x.slice(8) + (me(x) === me(y) ? "" : " " + me(x)) + "–") + +y.slice(8) + " " + me(y)).replace(/ /g, "\u00a0")).join(" · ")}</small><small class="mc-de-q">${ES(Lv("Te quedan por poner: {n}", { n: Math.max(0, n - k) }))}</small></p>`;
+  }
   // v553 (Lorena: «tocar el día y poner yo si es del 26 o del 27»): un día, con botones grandes de año y la cuenta de cada año debajo
   function deAnoDia(f) {
     const r = reparteVac(), a0 = +f.slice(0, 4), n = leeAno().n; if (!r.de[f]) return "";
     return `<div class="mc-de mc-de-dia"><b id="mc-de-dia-t">${ES(L("¿De qué año es este día?"))}</b><div class="mc-de-bot" role="group" aria-labelledby="mc-de-dia-t">${[a0 - 1, a0, a0 + 1].map((a) => `<button type="button" class="mc-btn" id="mc-de-dia-${a}" data-mc-de-dia="${a}" aria-pressed="${r.de[f] === a}">${r.de[f] === a ? ic("check", "p") : ""}${a}</button>`).join("")}</div>
-      ${r.man[f] ? btnV('data-mc-de-dia="0" id="mc-de-dia-0"', "", "Que lo cuente la app") : ""}<div class="mc-de-anos"><b>${ES(L("Apuntados, año por año"))}</b>${Object.keys(r.por).filter((a) => Math.abs(a - a0) <= 1).map((a) => `<p><span>${a}</span><b>${ES(Lv("{k} de {n} días", { k: r.por[a], n }))}</b></p>`).join("")}</div></div>`;
+      ${r.man[f] ? btnV('data-mc-de-dia="0" id="mc-de-dia-0"', "", "Que lo cuente la app") : ""}<div class="mc-de-anos"><b>${ES(L("Apuntados, año por año"))}</b>${Object.keys(r.por).filter((a) => Math.abs(a - a0) <= 1).map((a) => filaAno(+a, r.de, n)).join("")}</div></div>`;
   }
   // Pone a mano el año de un día. Los demás días de ese periodo se quedan como se veían (si no, al tocar uno cambiaría otro solo)
   function ponDeDia(f, a) {
@@ -503,7 +511,7 @@
     c.innerHTML = `<h2>${CASA(true)} ${ES(L("Mis vacaciones"))} ${q.ano}</h2>
       <div class="mc-ano-n"><p><b>${q.hechos}</b><span>${ES(L("días disfrutados"))}</span></p><p><b>${q.faltan}</b><span>${ES(L("días que te faltan"))}</span></p></div>
       ${Math.min(q.luego, q.faltan) ? `<p class="mc-nota">${ES(Lv("De los que te faltan, ya apuntados para más adelante: {n}", { n: Math.min(q.luego, q.faltan) }))}</p>` : ""}${q.demas ? `<p class="mc-nota mc-ano-mas"><b>${ES(Lv("Tienes apuntados días de más: {n}", { n: q.demas }))}</b></p>` : ""}
-      ${porque ? `<ul class="mc-de-por">${porque}</ul>` : ""}${filas.length > 1 || porque ? `<div class="mc-de-anos"><b>${ES(L("Apuntados, año por año"))}</b>${filas.map((a) => `<p><span>${a}</span><b>${ES(Lv("{k} de {n} días", { k: q.por[a], n: q.n }))}</b></p>`).join("")}</div>` : ""}
+      ${porque ? `<ul class="mc-de-por">${porque}</ul>` : ""}${filas.length > 1 || porque ? `<div class="mc-de-anos"><b>${ES(L("Apuntados, año por año"))}</b>${filas.map((a) => filaAno(a, q.de, q.n)).join("")}</div>` : ""}
       <p class="mc-acc">${btnV("data-mc-vac-pon", "mas", "Poner vacaciones")}${filas.length ? btnV("data-mc-vac-de", "calendario", "Decir de qué año son") : ""}</p>
       <details${abierto || aviso ? " open" : ""}><summary>${ES(L("Días que te tocan al año"))}: <b>${q.n} ${ES(L(q.u === "nat" ? "naturales" : "laborables"))}</b><i>${ES(L("Cambiar"))}</i></summary>
         <form class="mc-form" data-mc-ano autocomplete="off"><div class="mc-fila"><label for="mc-ano-d">${ES(L("Días de vacaciones al año, según tu convenio"))}</label><input id="mc-ano-d" name="n" type="number" inputmode="numeric" min="1" max="99" step="1" required value="${q.n}"></div>
