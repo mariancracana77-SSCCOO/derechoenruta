@@ -180,6 +180,13 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 - v518: «Km Catalunya» (`kmCat`) no lleva dibujo (`ANIM_FAM` vacío) ni el azul de lo marcado: franja de la senyera y `--cat-fondo`, igual con km o sin ellos.
 - v521: al apuntar algo en «Día» o «Km» se usa `pintaQuieta(el, foco)` (`ganancias.js`), no `pinta()` a secas: repinta y deja la tarjeta tocada en el mismo sitio, porque los totales y avisos de arriba cambian de alto. Los `focus()` van con `preventScroll`. Prueba: `pruebas/incentivos-quieto.cjs`.
 
+## v552: de qué año es cada día de vacaciones (Lorena, 2/1/2027)
+- `micalendario.js`: `reparteVac()` → {de: {día: año}, por: {año: n}, man}. Lo puesto a mano (clave nueva `ccoo-vacaciones-de`, {día: año}, como mucho un año de diferencia) cuenta primero; lo demás, a su año hasta `n` y lo que sobra al siguiente. `cuentaVac` (`window.MisVacaciones`) cuenta los del año en curso según ese reparto; añade `antes`, `viejo`, `prest` y `por`.
+- `deAno(d, h, …)`: el desplegable de cada periodo y del día tocado. `guardaMio` olvida lo puesto a mano en días que dejan de ser vacaciones. Prueba: `vacaciones-prestadas.cjs`.
+
+## v552: los radares en el mapa (Lorena, 2/1/2027)
+- `rutasegura.js`: `RAD_ABIERTO` (id, «todos» o nada), `cajaRadar`, `pintaMapaRadar` (`#rs-rad-mapa`). `mapaRuta(L, caja, acotar, alCerrar)` es la base común con el mapa de un aviso (mapa, calles y «Pantalla completa»). Con el mapa en grande no se repinta la lista (`REPINTA_R`). Salen los de toda la ruta aunque la lista enseñe 10.
+
 ## v551: avisos en rojo y amarillo (Lorena, 2/1/2027)
 - `rutasegura.js`: `colorAv(x)` da `rojo` (cortada, sentido, accidente, y retención en la misma carretera a 10 km o menos de uno) o `amar` (lo demás). Las fuentes no dicen si un accidente tiene retención; clases en `.rs-aviso` y dos números en la pestaña (`.rs-nums`); con un corte, `.rs-corte` (señal) en vez del triángulo. Sustituye los colores por tipo. `arribaAv` (`GRAVE` o rojo) decide qué va arriba y qué plegado.
 

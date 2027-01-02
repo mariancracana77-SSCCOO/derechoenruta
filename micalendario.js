@@ -242,7 +242,7 @@
   const leeMio = () => { try { const o = JSON.parse(localStorage.getItem(KEY_M) || "null") || {}; const okF = (x) => /^\d{4}-\d\d-\d\d$/.test(x);
     return { vac: Array.isArray(o.vac) ? juntaVac(o.vac.filter(v => v && okF(v.d) && okF(v.h) && v.d <= v.h)) : [], // los repetidos o seguidos, juntos (v488)
       libres: Array.isArray(o.libres) ? o.libres.filter(n => Number.isInteger(n) && n >= 0 && n <= 6) : [] }; } catch (_) { return { vac: [], libres: [] }; } };
-  const guardaMio = (o) => { try { localStorage.setItem(KEY_M, JSON.stringify(o)); setTimeout(() => dispatchEvent(new Event("mi-vacaciones")), 0); return true; } catch (_) { return false; } };
+  const guardaMio = (o) => { try { localStorage.setItem(KEY_M, JSON.stringify(o)); const de = leeDe(), q = Object.keys(de).filter((f) => enPer(f, o) < 0); if (q.length) { q.forEach((f) => delete de[f]); guardaDe(de); } setTimeout(() => dispatchEvent(new Event("mi-vacaciones")), 0); return true; } catch (_) { return false; } };
   const CASA = (muda) => window.Vacaciones ? window.Vacaciones.casa(muda) : "";
   const enPer = (f, mio) => mio.vac.findIndex(v => f >= v.d && f <= v.h);
   const enVac = (f, mio) => enPer(f, mio) >= 0 && !!(window.Vacaciones && window.Vacaciones.dia(f)); // v488: si ese día hay trabajo apuntado, manda el trabajo
@@ -256,13 +256,25 @@
   // Se cuentan los días apuntados en este calendario: disfrutados = hasta hoy; los que tienen trabajo apuntado no cuentan (manda el trabajo).
   const KEY_A = "ccoo-vacaciones-ano";
   const leeAno = () => { try { const o = JSON.parse(localStorage.getItem(KEY_A) || "null"); if (o && Number.isInteger(o.n) && o.n >= 1 && o.n <= 99) return { n: o.n, u: o.u === "nat" ? "nat" : "lab", puesto: true }; } catch (_) { /* los del convenio */ } return { n: 25, u: "lab", puesto: false }; };
+  // v552 (Lorena: «hago 25 y la empresa me presta 2 del año que viene para cerrar la semana»): de qué año se descuenta cada día. Lo que pasa de los días
+  // que te tocan en un año se descuenta del siguiente (prestado); y se puede decir a mano, por periodo o por día. Clave NUEVA «ccoo-vacaciones-de»
+  // {"AAAA-MM-DD": año}, solo lo puesto a mano y solo en este móvil. Las vacaciones guardadas no cambian de formato.
+  const KEY_D = "ccoo-vacaciones-de";
+  const leeDe = () => { const r = {}; try { const o = JSON.parse(localStorage.getItem(KEY_D) || "null") || {}; for (const f in o) if (/^\d{4}-\d\d-\d\d$/.test(f) && Number.isInteger(o[f]) && Math.abs(o[f] - +f.slice(0, 4)) <= 1) r[f] = o[f]; } catch (_) { /* nada puesto a mano */ } return r; };
+  const guardaDe = (o) => { try { if (Object.keys(o).length) localStorage.setItem(KEY_D, JSON.stringify(o)); else localStorage.removeItem(KEY_D); setTimeout(() => dispatchEvent(new Event("mi-vacaciones")), 0); return true; } catch (_) { return false; } };
+  function reparteVac() { // {de: {día: año}, por: {año: cuántos}}: solo los días que gastan vacaciones
+    const a = leeAno(), man = leeDe(), de = {}, por = {}, libres = [], suma = (f, y) => { de[f] = y; por[y] = (por[y] || 0) + 1; };
+    if (window.Vacaciones) for (const v of window.Vacaciones.lista()) for (const d = new Date(v.ini); +d < v.fin; d.setDate(d.getDate() + 1)) { const f = iso(d); if (gasta(f, a.u)) libres.push(f); }
+    libres.sort(); libres.forEach((f) => { if (man[f]) suma(f, man[f]); });
+    libres.forEach((f) => { if (man[f]) return; const y = +f.slice(0, 4); suma(f, (por[y] || 0) < a.n ? y : y + 1); });
+    return { de, por, man };
+  }
   function cuentaVac() {
-    const a = leeAno(), hoy = hoyISO(), y = +hoy.slice(0, 4), fe = festivos(y); let hechos = 0, luego = 0;
-    if (window.Vacaciones) for (const v of window.Vacaciones.lista()) for (const d = new Date(v.ini); +d < v.fin; d.setDate(d.getDate() + 1)) {
-      const f = iso(d); if (d.getFullYear() !== y || (a.u === "lab" && (d.getDay() % 6 === 0 || fe[f]))) continue;
-      if (f <= hoy) hechos++; else luego++;
-    }
-    return { ...a, ano: y, hechos, luego, faltan: Math.max(0, a.n - hechos), demas: Math.max(0, hechos + luego - a.n) };
+    const a = leeAno(), hoy = hoyISO(), y = +hoy.slice(0, 4), { de, por } = reparteVac(); let hechos = 0, luego = 0, antes = 0, viejo = 0, prest = 0;
+    for (const f in de) { const suyo = +f.slice(0, 4);
+      if (de[f] === y) { if (f <= hoy) hechos++; else luego++; if (suyo < y) antes++; } // antes: de este año, cogidos ya el año pasado
+      else if (suyo === y) { if (de[f] < y) viejo++; else prest++; } } // viejo: cogidos este año y eran del pasado · prest: de este año, y cuentan del que viene
+    return { ...a, ano: y, hechos, luego, antes, viejo, prest, por, faltan: Math.max(0, a.n - hechos), demas: Math.max(0, hechos + luego - a.n) };
   }
   window.MisVacaciones = cuentaVac;
   // v508 (Lorena: «que no cuente los días de fin de semana, descuenta los laborables, no los naturales»): ¿ese día gasta vacaciones? Los sábados, domingos y festivos, no.
@@ -354,7 +366,7 @@
     if (fe) { const e = estilo(fe); h += tarj(e[0], L(fe), X("Fiesta: no se trabaja", "Sărbătoare: nu se lucrează"), RO() ? e[2] : EN() ? L(e[1]) : e[1], "mc-ft-fest"); }
     ((cel || {})[sel] || []).forEach(x => { h += tarj(x.ic, nomFest(x), x.tipo === "r" ? X("En otra comunidad", "În altă regiune") : X("Se celebra, pero se trabaja", "Se sărbătorește, dar se lucrează"), RO() ? x.n_ro : EN() ? L(x.n_es) : x.n_es, x.tipo === "r" ? "mc-ft-reg" : "mc-ft-cel"); });
     const mioD = ver && ver !== "mio" ? { vac: [], libres: [] } : leeMio();
-    if (enVac(sel, mioD)) h += `<p class="mc-fest mc-mio-d mc-mio-vac">${CASA(true)}<span><b>${ES(X("Vacaciones", "Concediu"))}</b>${window.VacacionGasta(sel) ? "" : `<small>${ES(L("Este día no se descuenta de tus vacaciones."))}</small>`}</span></p>`;
+    if (enVac(sel, mioD)) h += `<p class="mc-fest mc-mio-d mc-mio-vac">${CASA(true)}<span><b>${ES(X("Vacaciones", "Concediu"))}</b>${window.VacacionGasta(sel) ? "" : `<small>${ES(L("Este día no se descuenta de tus vacaciones."))}</small>`}</span></p>${deAno(sel, sel, "-dia", "¿De qué año es este día?")}`;
     else if (enPer(sel, mioD) >= 0) h += `<p class="mc-fest mc-mio-d mc-mio-vac">${ic("reloj", "p")}<span>${ES(L("Este día tiene trabajo apuntado: cuenta como trabajo, no como vacaciones."))}</span></p>`;
     else if (mioD.libres.includes(d.getDay())) h += `<p class="mc-fest mc-mio-d mc-mio-libre">${ic("check", "p")}<span><b>${ES(X("Tu día libre fijo", "Zi liberă fixă"))}</b></span></p>`;
     if (!ver || ver === "mio") h += accVac(leeMio());
@@ -425,11 +437,24 @@
     if (con.length === n) return dice(L("Todos esos días tienen trabajo apuntado: no se ponen como vacaciones."));
     if (con.length && !si) { vacPreg = { d, h, i, con }; pintaMio(); V.querySelector("[data-mc-vac-fuera]")?.focus({ preventScroll: true }); return; }
     const trozos = []; dias.filter(f => !con.includes(f)).forEach(f => { const u = trozos[trozos.length - 1]; if (u && sumaD(u.h, 1) === f) u.h = f; else trozos.push({ d: f, h: f }); });
+    const de = leeDe(), q = i != null && m.vac[i] ? diasDe(m.vac[i].d, m.vac[i].h, reparteVac().de).map((f) => de[f]) : [], mismo = q.length && q.every((a) => a && a === q[0]) ? q[0] : 0; // si todo el periodo era de un año, lo que añadas también
     if (i != null) m.vac.splice(i, 1);
     m.vac = juntaVac([...m.vac, ...trozos]);
     if (m.vac.length > 100) return dice(X("Tienes demasiadas. Borra alguna antigua.", "Prea multe."));
     if (!guardaMio(m)) return dice(L("No se ha podido guardar en este móvil."));
+    if (mismo) { const o = leeDe(); trozos.forEach((t) => { for (let f = t.d; f <= t.h; f = sumaD(f, 1)) if (Math.abs(mismo - +f.slice(0, 4)) <= 1) o[f] = mismo; }); guardaDe(o); }
     vacPreg = vacEdita = diaVac = null; pinta(); const a = $("mc-vac-aviso"); if (a) a.textContent = L("Guardado.");
+  }
+  const Lv = (t, v) => typeof window.trRO === "function" ? window.trRO(t, v) : t.replace(/\{(\w+)\}/g, (m, k) => v[k]);
+  // v552: «¿De qué año son estos días?» para un periodo o un día: lo que ha contado la app y la opción de decirlo a mano
+  const diasDe = (d, h, de) => Object.keys(de).filter((f) => f >= d && f <= h);
+  function deAno(d, h, s, pregunta) {
+    const r = reparteVac(), l = diasDe(d, h, r.de); if (!l.length) return "";
+    const y = +hoyISO().slice(0, 4), puestos = [...new Set(l.map((f) => r.man[f] || 0))], v = puestos.length === 1 ? puestos[0] : -1, anos = [];
+    for (let a = +d.slice(0, 4) - 1; a <= +h.slice(0, 4) + 1; a++) if (l.every((f) => Math.abs(a - +f.slice(0, 4)) <= 1)) anos.push(a);
+    const nom = (a) => Lv(a === y - 1 ? "Del año pasado ({a})" : a === y ? "De este año ({a})" : a === y + 1 ? "Del año que viene ({a})" : "De {a}", { a });
+    const res = [...new Set(l.map((f) => r.de[f]))].sort().map((a) => l.length === 1 ? nom(a) : Lv("Año {a}: {n}", { a, n: l.filter((f) => r.de[f] === a).length }).replace(/ /g, "\u00a0")).join(" · ");
+    return `<div class="mc-de"><label for="mc-de${s}">${ES(L(pregunta))}</label><select id="mc-de${s}" data-mc-de="${ES(d)}|${ES(h)}"><option value="0"${v === 0 ? " selected" : ""}>${ES(L("Que lo cuente la app"))}</option>${v < 0 ? `<option value="-1" selected disabled>${ES(L("Repartidos entre varios años"))}</option>` : ""}${anos.map((a) => `<option value="${a}"${v === a ? " selected" : ""}>${ES(nom(a))}</option>`).join("")}</select><b class="mc-de-r">${ES(res)}</b></div>`;
   }
   const conTrab = (v) => window.Vacaciones ? window.Vacaciones.trabajos(v.d, v.h) : [];
   const cortos = (l) => l.slice(0, 6).map(f => +f.slice(8) + "/" + +f.slice(5, 7)).join(", ") + (l.length > 6 ? "…" : "");
@@ -443,7 +468,7 @@
     const fmt = (f) => { const d = deISO(f); return d.getDate() + mesF(d.getMonth()) + " " + d.getFullYear(); };
     c.innerHTML = `<details class="mc-paises mc-mio"${abierto ? " open" : ""}><summary><b>${ES(X("Mis vacaciones y días libres", "Concediul și zilele mele libere"))}</b> <small>${ES(m.vac.length || m.libres.length ? (m.vac.length ? m.vac.length + (ro ? (m.vac.length === 1 ? " perioadă de concediu" : " perioade de concediu") : EN() ? (IDI() === "de" ? (m.vac.length === 1 ? " Urlaubszeitraum" : " Urlaubszeiträume") : IDI() === "pt" ? (m.vac.length === 1 ? " período de férias" : " períodos de férias") : IDI() === "sr" ? (m.vac.length === 1 ? " period odmora" : " perioda odmora") : IDI() === "ca" ? (m.vac.length === 1 ? " període de vacances" : " períodes de vacances") : IDI() === "pl" ? ((v) => v === 1 ? " okres urlopu" : v % 10 > 1 && v % 10 < 5 && (v % 100 < 12 || v % 100 > 14) ? " okresy urlopu" : " okresów urlopu")(m.vac.length) : IDI() === "fr" ? (m.vac.length === 1 ? " période de congés" : " périodes de congés") : IDI() === "it" ? (m.vac.length === 1 ? " periodo di ferie" : " periodi di ferie") : (m.vac.length === 1 ? " holiday period" : " holiday periods")) : m.vac.length === 1 ? " periodo de vacaciones" : " periodos de vacaciones") : "") + (m.vac.length && m.libres.length ? " · " : "") + (m.libres.length ? (X("libres: ", "zile libere: ")) + DSEM_L.filter(x => m.libres.includes(x[0])).map(x => (X(x[1], x[2])).toLowerCase()).join(", ") : "") : (X("Apunta tus vacaciones y tus días libres", "Notează-ți concediul și zilele libere")))}</small></summary>
       <h3 class="mc-mio-t">${CASA(true)} ${ES(X("Vacaciones", "Concediu"))}</h3>
-      ${m.vac.length ? `<ul class="mc-lista">${m.vac.map((v, i) => `<li><span class="mc-txt">${ES(v.d === v.h ? fmt(v.d) : (XE("Del ", "De la ", "From ", "Vom ", "De ", "Od ", "Du ", "Dal ", "Del ", "Od ")) + fmt(v.d) + (XE(" al ", " până la ", " to ", " bis zum ", " a ", " do ", " au ", " al ", " al ", " do ")) + fmt(v.h))}${((q) => q.length ? `<small class="mc-vac-tr">${ES(L("Con trabajo apuntado, no cuentan:"))} ${ES(cortos(q))}</small>` : "")(conTrab(v))}<small class="mc-vac-cu">${descuenta(v.d, v.h)}</small></span>
+      ${m.vac.length ? `<ul class="mc-lista">${m.vac.map((v, i) => `<li><span class="mc-txt">${ES(v.d === v.h ? fmt(v.d) : (XE("Del ", "De la ", "From ", "Vom ", "De ", "Od ", "Du ", "Dal ", "Del ", "Od ")) + fmt(v.d) + (XE(" al ", " până la ", " to ", " bis zum ", " a ", " do ", " au ", " al ", " al ", " do ")) + fmt(v.h))}${((q) => q.length ? `<small class="mc-vac-tr">${ES(L("Con trabajo apuntado, no cuentan:"))} ${ES(cortos(q))}</small>` : "")(conTrab(v))}<small class="mc-vac-cu">${descuenta(v.d, v.h)}</small></span>${vacEdita === i || vacBorra === i ? "" : deAno(v.d, v.h, "-" + i, "¿De qué año son estos días?")}
         ${vacEdita === i ? `<form class="mc-form mc-vac-form" data-mc-vac-ed="${i}" autocomplete="off">${fechasVac(vacPreg ? vacPreg.d : v.d, vacPreg ? vacPreg.h : v.h, "-e")}${vacPreg && vacPreg.i === i ? pregVac() : `<span class="mc-acc"><button type="submit" class="mc-btn mc-guardar">${ic("check", "p")}${ES(L("Guardar cambios"))}</button>${btnV("data-mc-vac-cancela", "", "Cancelar")}</span>`}<p class="mc-aviso" id="mc-vac-aviso-e" role="status"></p></form>`
           : vacBorra === i ? `<span class="mc-seguro"><b>${ES(L("¿Seguro?"))}</b><button type="button" class="mc-btn mc-rojo" data-mc-vac-si="${i}">${ES(L("Sí, borrar"))}</button><button type="button" class="mc-btn" data-mc-vac-no>${ES(L("No"))}</button></span>`
           : `<span class="mc-acc">${btnV(`data-mc-vac-edita="${i}"`, "calendario", "Cambiar fechas")}<button type="button" class="mc-btn" data-mc-vac-borra="${i}">${ic("borrar", "p")}${ES(L("Borrar"))}</button></span>`}</li>`).join("")}</ul>` : ""}
@@ -456,16 +481,19 @@
   // v505: recuadro de arriba, «Mis vacaciones de este año»: lo disfrutado, lo que falta y cuántos días tocan
   function pintaAno(aviso) {
     const c = $("mc-ano"); if (!c) return;
-    const q = cuentaVac(), abierto = c.querySelector("details")?.open, Lv = (t, v) => typeof window.trRO === "function" ? window.trRO(t, v) : t.replace(/\{(\w+)\}/g, (m, k) => v[k]);
+    const q = cuentaVac(), abierto = c.querySelector("details")?.open;
+    const filas = [q.ano - 1, q.ano, q.ano + 1].filter((a) => q.por[a]), nota = (t, a, n) => n ? `<li>${ES(Lv(t, { ...a, n }))}</li>` : "";
+    const porque = nota("Días de {a} que ya cogiste en {b}, prestados: {n}", { a: q.ano, b: q.ano - 1 }, q.antes) + nota("Días cogidos en {b} que eran de {a}: {n}", { a: q.ano - 1, b: q.ano }, q.viejo) + nota("Días cogidos en {b} que cuentan de {a}, prestados: {n}", { a: q.ano + 1, b: q.ano }, q.prest);
     c.innerHTML = `<h2>${CASA(true)} ${ES(L("Mis vacaciones"))} ${q.ano}</h2>
       <div class="mc-ano-n"><p><b>${q.hechos}</b><span>${ES(L("días disfrutados"))}</span></p><p><b>${q.faltan}</b><span>${ES(L("días que te faltan"))}</span></p></div>
       ${Math.min(q.luego, q.faltan) ? `<p class="mc-nota">${ES(Lv("De los que te faltan, ya apuntados para más adelante: {n}", { n: Math.min(q.luego, q.faltan) }))}</p>` : ""}${q.demas ? `<p class="mc-nota mc-ano-mas"><b>${ES(Lv("Tienes apuntados días de más: {n}", { n: q.demas }))}</b></p>` : ""}
-      <p class="mc-acc">${btnV("data-mc-vac-pon", "mas", "Poner vacaciones")}</p>
+      ${porque ? `<ul class="mc-de-por">${porque}</ul>` : ""}${filas.length > 1 || porque ? `<div class="mc-de-anos"><b>${ES(L("Apuntados, año por año"))}</b>${filas.map((a) => `<p><span>${a}</span><b>${ES(Lv("{k} de {n} días", { k: q.por[a], n: q.n }))}</b></p>`).join("")}</div>` : ""}
+      <p class="mc-acc">${btnV("data-mc-vac-pon", "mas", "Poner vacaciones")}${filas.length ? btnV("data-mc-vac-de", "calendario", "Decir de qué año son") : ""}</p>
       <details${abierto || aviso ? " open" : ""}><summary>${ES(L("Días que te tocan al año"))}: <b>${q.n} ${ES(L(q.u === "nat" ? "naturales" : "laborables"))}</b><i>${ES(L("Cambiar"))}</i></summary>
         <form class="mc-form" data-mc-ano autocomplete="off"><div class="mc-fila"><label for="mc-ano-d">${ES(L("Días de vacaciones al año, según tu convenio"))}</label><input id="mc-ano-d" name="n" type="number" inputmode="numeric" min="1" max="99" step="1" required value="${q.n}"></div>
           <div class="mc-ano-u" role="radiogroup" aria-label="${ES(L("Cómo se cuentan"))}">${[["lab", "Laborables: de lunes a viernes, sin festivos"], ["nat", "Naturales: todos los días"]].map(([k, t]) => `<label class="mc-pchip"><input type="radio" name="u" value="${k}"${q.u === k ? " checked" : ""}>${ES(L(t))}</label>`).join("")}</div>
           <button type="submit" class="mc-btn mc-guardar">${ic("check", "p")}${ES(L("Guardar"))}</button><p class="mc-aviso" id="mc-ano-aviso" role="status">${ES(aviso || "")}</p></form>
-        <p class="mc-nota">${ES(L("El convenio de aquí dice 25 días laborables al año. Se cuentan los días que apuntas en este calendario; los que tienen trabajo apuntado, no. La fiesta de tu pueblo no se descuenta sola."))}</p></details>
+        <p class="mc-nota">${ES(L("El convenio de aquí dice 25 días laborables al año. Se cuentan los días que apuntas en este calendario; los que tienen trabajo apuntado, no. La fiesta de tu pueblo no se descuenta sola."))}</p><p class="mc-nota">${ES(L("Si en un año coges más días de los que te tocan, los que sobran se descuentan del año siguiente, como prestados. Si no es así, toca «Decir de qué año son»."))}</p></details>
       <a class="mc-btn mc-ccoo mc-ano-ccoo" href="${ES(WEB_CCOO.replace("#calendario", "#convenio"))}" target="_blank" rel="noopener"><img src="logo-ccoo.png" alt="" width="28" height="28"><span>${ES(L("Ver el convenio en la app de CCOO Calsina Carré"))}</span> ${ic("enlace", "p")}</a>`;
   }
   function pintaPaises(elegidos) {
@@ -477,6 +505,10 @@
   }
   V.addEventListener("input", (e) => { const f = e.target.closest?.(".mc-vac-form"), p = f && f.querySelector("[data-mc-vac-cu]"); if (p) p.innerHTML = descuenta(f.elements.d.value, f.elements.h.value); });
   V.addEventListener("change", (e) => {
+    const qa = e.target.closest("[data-mc-de]");
+    if (qa) { const [d, h] = qa.dataset.mcDe.split("|"), a = +qa.value, o = leeDe(), id = qa.id; if (a < 0) return;
+      diasDe(d, h, reparteVac().de).forEach((f) => { if (a) o[f] = a; else delete o[f]; });
+      const bien = guardaDe(o); pinta(); $(id)?.focus({ preventScroll: true }); if (!bien) { const av = $("mc-vac-aviso"); if (av) av.textContent = L("No se ha podido guardar en este móvil."); } return; }
     const lb = e.target.closest("[data-mc-libre]");
     if (lb) { const m = leeMio(), n = +lb.dataset.mcLibre; m.libres = m.libres.filter(x => x !== n); if (lb.checked) m.libres.push(n); guardaMio(m); pinta(); return; }
     const i = e.target.closest("[data-mc-pais]"); if (!i) return;
@@ -488,6 +520,8 @@
     const t = e.target.closest("button, a"); if (!t || !V.contains(t)) return;
     const limpia = () => { vacBorra = vacEdita = vacPreg = diaVac = null; };
     if (t.hasAttribute("data-mc-vac-pon")) { limpia(); veMio(); return; }
+    if (t.hasAttribute("data-mc-vac-de")) { limpia(); abreMio = true; pintaMio(); const l = [...V.querySelectorAll("#mc-mio [data-mc-de]")], y = hoyISO().slice(0, 4), q = l.find((x) => x.dataset.mcDe.split("|")[1] >= y) || l[l.length - 1]; // el primero que toca este año
+      requestAnimationFrame(() => q?.closest("li").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })); return; }
     if (t.dataset.mcVacEdita != null) { limpia(); vacEdita = +t.dataset.mcVacEdita; if (t.closest("#mc-detalle")) pinta(); veMio(); return; }
     if (t.hasAttribute("data-mc-vac-cancela")) { limpia(); pintaMio(); return; }
     if (t.hasAttribute("data-mc-vac-fuera")) { if (vacPreg) ponVac(vacPreg.d, vacPreg.h, vacPreg.i, true); return; }
@@ -537,7 +571,7 @@
   const alEntrar = () => { if (location.hash.replace("#", "") === "micalendario") { if (!V.querySelector("form:focus-within")) pinta(); if (irVac) { irVac = false; setTimeout(veMio, 350); } } };
   let irVac = false; document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-vac-ir]")) irVac = true; }); // «Cambiar mis vacaciones» de Descansos: abre la lista
   addEventListener("hashchange", alEntrar);
-  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P || e.key === KEY_M || e.key === KEY_A) { vacBorra = vacEdita = vacPreg = diaVac = null; pinta(); } });
+  addEventListener("storage", (e) => { if (e.key === KEY || e.key === KEY_P || e.key === KEY_M || e.key === KEY_A || e.key === KEY_D) { vacBorra = vacEdita = vacPreg = diaVac = null; pinta(); } });
   addEventListener("focus", alEntrar);
   addEventListener("mi-idioma", pinta); // v474: al cambiar de idioma o cuando acaba de llegar su archivo (meses y días)
   pinta(); setTimeout(pinta, 2500);

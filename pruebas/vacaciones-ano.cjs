@@ -26,7 +26,7 @@ const CASOS = [["390", 390, "light", ""], ["320-oscuro-letra", 320, "dark", "", 
       await p.fill("#mc-ano-d", "30"); await p.locator('#mc-ano input[value="nat"]').check(); await p.locator("#mc-ano [type=submit]").click(); await p.waitForTimeout(300);
       ok(await p.evaluate(() => localStorage.getItem("ccoo-vacaciones-ano")) === '{"n":30,"u":"nat"}' && /Guardado/.test(await p.locator("#mc-ano-aviso").innerText()), n + ": se guarda");
       ok(await tarj() === "12,18", n + ": en naturales, 12 y 18 " + await tarj());
-      await p.fill("#mc-ano-d", "5"); await p.locator("#mc-ano [type=submit]").click(); await p.waitForTimeout(300); ok(await tarj() === "12,0" && /días de más: 16/.test(await p.locator("#mc-ano").innerText()), n + ": si te pasas, lo dice");
+      await p.fill("#mc-ano-d", "5"); await p.locator("#mc-ano [type=submit]").click(); await p.waitForTimeout(300); ok(await tarj() === "5,0" && /cuentan de 2027, prestados: 16/.test(await p.locator("#mc-ano").innerText()), n + ": si te pasas, lo dice " + await tarj());
       ok(await p.evaluate(() => localStorage.getItem("ccoo-micalendario-mio")) === MIO, n + ": las vacaciones guardadas no cambian");
       await p.evaluate(() => { const t = +new Date("2026-08-05T08:00:00+02:00"); localStorage.setItem("ccoo-descansos", JSON.stringify({ lista: [], jornadas: [{ id: "a", ini: t, fin: t + 288e5 }] })); localStorage.removeItem("ccoo-vacaciones-ano"); });
       await p.goto(BASE + "index.html?r=1#inicio"); await p.waitForTimeout(2200); ok(await tarj() === "8,17", n + ": el día con trabajo no cuenta " + await tarj());

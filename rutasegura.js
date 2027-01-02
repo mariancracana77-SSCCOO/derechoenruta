@@ -124,14 +124,14 @@
   }
 
   // ---------- Pantalla ----------
-  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", RAD = undefined, RAD_CLAVE = "", RAD_N = 10, AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
+  let RES = null, TAB = "tiempo", CARGANDO = false, MSG = "", AV = undefined, AV_CLAVE = "", RAD = undefined, RAD_CLAVE = "", RAD_N = 10, RAD_ABIERTO = "", AV_ABIERTO = "", PUSH = ""; // PUSH: "" = sin pedir · "ok" = avisos pedidos para esta ruta // AV: undefined = sin cargar · null = no se pudo · { lista, ult }
   const leeRuta = () => { const u = window.RUTA_APC; return u && u.r && Array.isArray(u.r.puntos) && u.r.puntos.length > 1 ? u : null; };
   const aLocal = (ms) => { const d = new Date(ms), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()); };
   const NOM = ["Verde", "Naranja", "Rojo"], CLS = ["verde", "naranja", "rojo"];
 
   const ponSalida = () => { const u = leeRuta(), s = $("rs-salida"); if (u && s) s.value = aLocal(Math.ceil((u.salida || Date.now()) / 900000) * 900000); };
   // Ruta nueva o ruta quitada: nada de la vieja
-  function otraRuta() { $("rs-mapa")?._cierraGrande?.(); RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
+  function otraRuta() { cierraMapas(); RAD_ABIERTO = ""; RES = null; MSG = ""; PUSH = ""; TAB = "tiempo"; AV = undefined; AV_CLAVE = ""; AV_ABIERTO = ""; RAD = undefined; RAD_CLAVE = ""; ponSalida(); pinta(); if (leeRuta()) cargaAvisos(); }
 
   async function cargaAvisos() {
     const u = leeRuta(); if (!u) return;
@@ -263,25 +263,28 @@
     return [a, ...fina.slice(lo, hi + 1).map((q) => [q[0], q[1]]), b];
   }
   const kmLinea = (l) => { let t = 0; for (let i = 1; i < l.length; i++) { const dx = (l[i][1] - l[i - 1][1]) * Math.cos(l[i][0] * Math.PI / 180) * 111.32, dy = (l[i][0] - l[i - 1][0]) * 110.54; t += Math.hypot(dx, dy); } return t; };
+  // Mapa con su botón «Pantalla completa» (v500, Lorena): lo usan el de un aviso y el de los radares. «Cerrar mapa», Esc o cambiar de pantalla vuelven
+  function mapaRuta(L, caja, acotar, alCerrar) {
+    const tactil = matchMedia("(pointer: coarse)").matches, m = L.map(caja, { zoomControl: true, dragging: !tactil, tap: false, scrollWheelZoom: false });
+    const raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m); window.avisoMapaSinTeselas(raster, m);
+    const G = L.Control.extend({ options: { position: "topright" }, onAdd() {
+      const btn = L.DomUtil.create("button", "apc-yo-btn apc-grande-btn"); btn.type = "button";
+      const pon = (g) => { caja.classList.toggle("completa", g); document.documentElement.classList.toggle("mapa-completo", g); btn.innerHTML = `<span>${esc(g ? T("Cerrar mapa") : T("Pantalla completa"))}</span>`; btn.setAttribute("aria-pressed", String(g));
+        if (tactil) m.dragging[g ? "enable" : "disable"](); setTimeout(() => { if (caja.isConnected && m.getPane("mapPane")) { m.invalidateSize(); m.fitBounds(acotar(), { paddingTopLeft: [40, g ? 130 : 105], paddingBottomRight: [40, g ? 70 : 30], maxZoom: 14 }); } }, 80); };
+      btn.innerHTML = `<span>${esc(T("Pantalla completa"))}</span>`; btn.setAttribute("aria-pressed", "false");
+      L.DomEvent.disableClickPropagation(btn);
+      caja._cierraGrande = () => { if (!caja.classList.contains("completa")) return; pon(false); alCerrar(); };
+      L.DomEvent.on(btn, "click", () => caja.classList.contains("completa") ? caja._cierraGrande() : pon(true));
+      return btn; } });
+    new G().addTo(m);
+    return m;
+  }
   async function pintaMapaAviso() {
     const caja = $("rs-mapa"); if (!caja) return;
     const x = (AV && AV.lista || []).find((y) => y.id === AV_ABIERTO), r = leeRuta()?.r; if (!x || !r) return;
     let L; try { L = await cargaLeaflet(); } catch (_) { caja.innerHTML = `<p class="msg err">${esc(T("No se ha podido cargar el mapa. Comprueba que tienes internet."))}</p>`; return; }
     if (MAPA) { try { MAPA.remove(); } catch (_) { /* */ } MAPA = null; }
-    const tactil = matchMedia("(pointer: coarse)").matches; let acotar;
-    MAPA = L.map(caja, { zoomControl: true, dragging: !tactil, tap: false, scrollWheelZoom: false });
-    { const raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(MAPA); window.avisoMapaSinTeselas(raster, MAPA); }
-    // v500 (Lorena: «al ver mapa pon opción de pantalla completa»): el mismo botón que el mapa de Aparcar; «Cerrar mapa», Esc o cambiar de pantalla vuelven
-    { const m = MAPA, G = L.Control.extend({ options: { position: "topright" }, onAdd() {
-        const btn = L.DomUtil.create("button", "apc-yo-btn apc-grande-btn"); btn.type = "button";
-        const pon = (g) => { caja.classList.toggle("completa", g); document.documentElement.classList.toggle("mapa-completo", g); btn.innerHTML = `<span>${esc(g ? T("Cerrar mapa") : T("Pantalla completa"))}</span>`; btn.setAttribute("aria-pressed", String(g));
-          if (tactil) m.dragging[g ? "enable" : "disable"](); setTimeout(() => { if (MAPA === m) { m.invalidateSize(); m.fitBounds(acotar, { paddingTopLeft: [40, g ? 130 : 105], paddingBottomRight: [40, g ? 70 : 30], maxZoom: 14 }); } }, 80); };
-        btn.innerHTML = `<span>${esc(T("Pantalla completa"))}</span>`; btn.setAttribute("aria-pressed", "false");
-        L.DomEvent.disableClickPropagation(btn);
-        caja._cierraGrande = () => { if (!caja.classList.contains("completa")) return; pon(false); if (REPINTA) { REPINTA = false; pintaAvisos(); } $("rs-mapa")?.scrollIntoView({ block: "center" }); };
-        L.DomEvent.on(btn, "click", () => caja.classList.contains("completa") ? caja._cierraGrande() : pon(true));
-        return btn; } });
-      new G().addTo(MAPA); }
+    let acotar; MAPA = mapaRuta(L, caja, () => acotar, () => { if (REPINTA) { REPINTA = false; pintaAvisos(); } $("rs-mapa")?.scrollIntoView({ block: "center" }); });
     const fina = (r.fina || r.puntos.map((q) => [q[0], q[1]])).map((q) => [q[0], q[1]]);
     L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(MAPA);
     const a = [x.lat, x.lon], b = x.lat2 != null ? [x.lat2, x.lon2] : null;
@@ -300,9 +303,10 @@
     MAPA.fitBounds(acotar, { paddingTopLeft: [40, 105], paddingBottomRight: [40, 30], maxZoom: 14 }); // arriba, sitio para el botón
     setTimeout(() => MAPA && MAPA.invalidateSize(), 80);
   }
+  const cierraMapas = () => ["rs-mapa", "rs-rad-mapa"].forEach((i) => $(i)?._cierraGrande?.());
   let REPINTA = false; // llegan avisos nuevos con el mapa en grande: se pintan al cerrarlo, sin quitarte el mapa
-  addEventListener("keydown", (e) => { if (e.key === "Escape") $("rs-mapa")?._cierraGrande?.(); });
-  addEventListener("hashchange", () => $("rs-mapa")?._cierraGrande?.());
+  addEventListener("keydown", (e) => { if (e.key === "Escape") cierraMapas(); });
+  addEventListener("hashchange", () => cierraMapas());
   function pintaAvisos() {
     const c = $("rs-avisos-res"); if (!c) return;
     if (c.querySelector("#rs-mapa.completa")) { REPINTA = true; return; }
@@ -391,18 +395,45 @@
   }
   // v500 (Lorena): la bandera del país, pequeña, a la izquierda para que se lea siempre
   const fronteraHTML = ([cod, pais, que, url]) => `<a class="btn sec rs-frontera" href="${esc(url)}" target="_blank" rel="noopener"><i class="rs-fr-b b-${esc(cod.toLowerCase())}" aria-hidden="true"></i><span class="rs-fr-t"><b>${esc(T(pais))}</b><small>${esc(T(que))}</small></span></a>`;
+  // v552 (Lorena: «al tocar el aviso que me lleve al sitio en mapa»): cada radar se toca y enseña dónde está; «Ver todos» los pone juntos. RAD_ABIERTO: el id, «todos» o nada
+  const nombreRadar = (x) => T(TIPO_RADAR[x.tipo] || "Radar fijo") + (x.via ? " · " + x.via : ""), kmRadar = (x) => x.km != null ? "km " + kmBonito(x.km) + (x.km2 != null ? " – " + kmBonito(x.km2) : "") : "";
+  const cajaRadar = (pie) => `<div class="rs-mapa-caja"><div class="rs-mapa" id="rs-rad-mapa" role="group" aria-label="${esc(T("Mapa de los radares de tu ruta"))}"></div>${pie ? `<p class="rs-mapa-pie">${esc(pie)}</p>` : ""}</div>`;
+  let MAPA_R = null, REPINTA_R = false;
+  async function pintaMapaRadar() {
+    const caja = $("rs-rad-mapa"), r = leeRuta()?.r, x = (RAD || []).find((y) => y.id === RAD_ABIERTO); if (!caja || !r || !(RAD || []).length) return;
+    let L; try { L = await cargaLeaflet(); } catch (_) { caja.innerHTML = `<p class="msg err">${esc(T("No se ha podido cargar el mapa. Comprueba que tienes internet."))}</p>`; return; }
+    if (caja !== $("rs-rad-mapa") || caja._leaflet_id) return; // mientras cargaba se ha repintado la lista
+    if (MAPA_R) { try { MAPA_R.remove(); } catch (_) { /* */ } MAPA_R = null; }
+    let acotar; const m = MAPA_R = mapaRuta(L, caja, () => acotar, () => { if (REPINTA_R) { REPINTA_R = false; pintaControles(); } $("rs-rad-mapa")?.scrollIntoView({ block: "center" }); });
+    const fina = (r.fina || r.puntos).map((q) => [q[0], q[1]]), sitios = [];
+    L.polyline(fina, { color: "#0e5fae", weight: 5, opacity: .8 }).addTo(m);
+    RAD.forEach((y) => { const este = y === x, a = [+y.lat, +y.lon], b = y.lat2 != null ? [+y.lat2, +y.lon2] : null, lado = este ? 50 : 34; sitios.push(a); let sitio = a;
+      if (b) { // el tramo vigilado, siguiendo la carretera; si un extremo cae lejos de la ruta (la deja o entra a medias), en línea recta
+        const linea = distRuta(a[0], a[1], fina) < 1 && distRuta(b[0], b[1], fina) < 1 ? tramoEnRuta(fina, a, b) : [a, b]; L.polyline(linea, { color: "#c8102e", weight: este ? 9 : 6, opacity: .9, className: "rs-rad-tramo" }).addTo(m);
+        sitio = linea[Math.floor(linea.length / 2)]; sitios.push(b); if (este) acotar = L.latLngBounds(linea); }
+      else if (este) acotar = L.latLngBounds([a, a]);
+      L.marker(sitio, { title: nombreRadar(y), alt: nombreRadar(y), zIndexOffset: este ? 800 : 0, icon: L.divIcon({ className: "rs-rad-pin" + (este ? " este" : ""), html: icono("camara"), iconSize: [lado, lado], iconAnchor: [lado / 2, lado / 2] }) })
+        .bindPopup(`<div class="rs-rad-globo"><b>${esc(nombreRadar(y))}</b><span>${esc([kmRadar(y), zona(y.lat, y.lon)].filter(Boolean).join(" · "))}</span></div>`, { maxWidth: Math.min(260, innerWidth - 80), autoPanPaddingTopLeft: [20, 70] }).addTo(m); });
+    acotar = acotar || L.latLngBounds(sitios);
+    m.fitBounds(acotar, { paddingTopLeft: [40, 105], paddingBottomRight: [40, 30], maxZoom: 14 });
+    setTimeout(() => MAPA_R === m && m.invalidateSize(), 80);
+  }
   function radaresHTML(r) {
     const enEs = r.puntos.some((q) => paisAviso(q[0], q[1]) === "ES");
     if (!enEs) return `<p>${esc(T("Tu ruta no pasa por España. De otros países no se pueden enseñar radares."))}</p>`;
     if (RAD === undefined) return `<p>${esc(T("Buscando radares en tu ruta…"))}</p>`;
     if (RAD === null) return `<p class="msg err">${esc(T("No se han podido consultar los radares. Comprueba que tienes internet. No te enseño nada inventado."))}</p><button type="button" class="btn sec" id="rs-rad-otra">${esc(T("Probar otra vez"))}</button>`;
-    return `${RAD.length ? `<p>${esc(T("En tu ruta, por orden: {n}", { n: RAD.length }))}</p><ul class="rs-ctls">${RAD.slice(0, RAD_N).map((x) => `<li class="rs-ctl"><b>${esc(T(TIPO_RADAR[x.tipo] || "Radar fijo"))}${x.via ? " · " + esc(x.via) : ""}</b>
-        <span>${x.km != null ? "km " + esc(kmBonito(x.km)) + (x.km2 != null ? " – " + esc(kmBonito(x.km2)) : "") + " · " : ""}${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</span></li>`).join("")}</ul>
+    return `${RAD.length ? `<p>${esc(T("En tu ruta, por orden: {n}", { n: RAD.length }))}</p>
+      ${RAD.length > 1 ? `<button type="button" class="btn sec rs-rad-todos" data-rs-rad="todos" aria-expanded="${RAD_ABIERTO === "todos"}">${esc(RAD_ABIERTO === "todos" ? T("Ocultar el mapa") : T("Ver todos los radares en el mapa"))}</button>${RAD_ABIERTO === "todos" ? cajaRadar("") : ""}` : ""}
+      <ul class="rs-ctls">${RAD.slice(0, RAD_N).map((x) => { const ab = RAD_ABIERTO === x.id; return `<li class="rs-ctl rs-rad"><button type="button" class="rs-rad-b" data-rs-rad="${esc(x.id)}" aria-expanded="${ab}"><b>${esc(T(TIPO_RADAR[x.tipo] || "Radar fijo"))}${x.via ? ` · <span class="rs-rad-via">${esc(x.via)}</span>` : ""}</b>
+        <span>${kmRadar(x) ? esc(kmRadar(x)) + " · " : ""}${esc(T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</span>
+        <small class="rs-ver-mapa">${esc(ab ? T("Ocultar el mapa") : T("Toca para verlo en el mapa"))}</small></button>${ab ? cajaRadar([zona(x.lat, x.lon), kmRadar(x)].filter(Boolean).join(" · ")) : ""}</li>`; }).join("")}</ul>
       ${RAD.length > RAD_N ? `<button type="button" class="btn sec" id="rs-rad-mas">${esc(T("Ver más radares"))}</button>` : ""}` : `<p>${esc(T("En las listas oficiales no hay radares en tu ruta."))}</p>`}
       <p class="rs-pie">${esc(T("Listas públicas de la DGT (CC BY) y del Servei Català de Trànsit. Falta el País Vasco. Puede haber otros que no salgan, y alguno puede ser del sentido contrario."))}</p>`;
   }
   function pintaControles() {
     const c = $("rs-controles-res"), u = leeRuta(); if (!c) return;
+    if (c.querySelector("#rs-rad-mapa.completa")) { REPINTA_R = true; return; } // con el mapa en grande no se quita
     if (!u) { c.innerHTML = ""; return; }
     const hoy = aLocal(Date.now()).slice(0, 10), sem = CONTROLES.filter((x) => x[2] >= hoy), cam = sem.filter((x) => x[0] === "camion"), otras = sem.filter((x) => x[0] !== "camion"), abre = (s) => c.querySelector(s)?.open ? " open" : "";
     const enRuta = paisesFrontera(u.r), mias = FRONTERAS.filter((f) => enRuta.has(f[0])), resto = FRONTERAS.filter((f) => !enRuta.has(f[0]));
@@ -416,6 +447,7 @@
       <p class="rs-pie">${esc(T("Los botones abren la página de cada país, fuera de la app y en su idioma."))}</p></section>
       <h3>${esc(T("Radares en España"))}</h3>${radaresHTML(u.r)}
       <p class="rs-pie">${esc(T("Los controles de policía en directo no salen: ninguna fuente oficial los publica, y en Francia, Alemania y Suiza está prohibido llevar avisos de radares."))}</p>`;
+    if (RAD_ABIERTO && TAB === "controles") pintaMapaRadar();
   }
 
   async function consulta() {
@@ -515,7 +547,12 @@
       if (AV_ABIERTO) { const ve = () => { const li = $("rs-avisos").querySelector(".rs-aviso-b[aria-expanded='true']")?.closest("li"); if (li) { const r = li.getBoundingClientRect(), alto = innerHeight; if (r.top < 70 || r.top > alto * 0.5 || r.bottom > alto - 70) { window.scrollTo({ top: window.scrollY + r.top - 80, behavior: "auto" }); } } }; requestAnimationFrame(ve); setTimeout(ve, 150); setTimeout(ve, 600); }
     });
     $("rs-controles").addEventListener("click", (e) => {
-      if (e.target.closest("#rs-rad-mas")) { RAD_N += 20; pinta(); }
+      const b = e.target.closest("[data-rs-rad]");
+      if (b) { // como en «Avisos»: la lista no salta y el mapa queda a la vista
+        const id = b.dataset.rsRad, antes = b.getBoundingClientRect().top; RAD_ABIERTO = RAD_ABIERTO === id ? "" : id; pinta();
+        const nuevo = () => $("rs-controles").querySelector(`[data-rs-rad="${CSS.escape(id)}"]`), n = nuevo(); if (n) { n.focus({ preventScroll: true }); const d = n.getBoundingClientRect().top - antes; if (d) window.scrollBy(0, d); }
+        if (RAD_ABIERTO) { const ve = () => { const q = nuevo(), k = $("rs-rad-mapa"); if (!q || !k || k.classList.contains("completa")) return; const t = q.getBoundingClientRect().top; if (t < 70 || k.getBoundingClientRect().bottom > innerHeight - 90) window.scrollTo({ top: window.scrollY + t - 90, behavior: "auto" }); }; requestAnimationFrame(ve); setTimeout(ve, 150); setTimeout(ve, 600); }
+      } else if (e.target.closest("#rs-rad-mas")) { RAD_N += 20; pinta(); }
       else if (e.target.closest("#rs-rad-otra")) { RAD = undefined; RAD_CLAVE = ""; cargaRadares(); }
     });
     $("rs-salida").addEventListener("change", () => { RES = null; MSG = ""; pinta(); });
