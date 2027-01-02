@@ -182,7 +182,11 @@
     restriccion: CIRC('<g fill="#15191e"><path d="M13 35 v-9 h12 v9z"/><path d="M26 35 v-6 l4-4 h7 v10z"/><circle cx="18" cy="37" r="3" stroke="#fff" stroke-width="1.4"/><circle cx="34" cy="37" r="3" stroke="#fff" stroke-width="1.4"/></g>'),
     aviso: TRI('<path d="M28 20 v13" stroke="#15191e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="40" r="3" fill="#15191e"/>'),
   };
-  const COLOR_AV = { obras: "#e8a317", accidente: "#d6001c", obstaculo: "#e8650a", retencion: "#c9a400", carril: "#1e6fb8", cortada: "#d6001c", sentido: "#d6001c", restriccion: "#7a3fb0", aviso: "#5e646c" };
+  // v551 (Lorena: «los números de eventos en amarillo, rojo solo los accidentes con retención» y «autopista cortada en rojo, siempre»): en rojo, las carreteras cortadas (o un sentido), los accidentes y la retención que hay junto a uno (misma carretera, a 10 km o menos); lo demás, en amarillo.
+  // Las fuentes no dicen si un accidente tiene retención: por eso van en rojo todos los accidentes.
+  const kmAv = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos(a.lat * Math.PI / 180)), viaAv = (x) => String(x.via || "").replace(/[\s-]/g, "").toUpperCase();
+  const colorAv = (x) => (x.tipo === "accidente" || ROJO_AV.includes(x.tipo) || (x.tipo === "retencion" && viaAv(x) && ((AV && AV.lista) || []).some((y) => y.tipo === "accidente" && viaAv(y) === viaAv(x) && kmAv(x, y) <= 10)) ? "rojo" : "amar");
+  const arribaAv = (x) => GRAVE.includes(x.tipo) || colorAv(x) === "rojo"; // lo que sale sin desplegar
   // ---------- Cobertura de los avisos: por dónde pasa la ruta y de dónde NO hay datos (nunca decir «todo despejado» donde no se mira) ----------
   // Hay avisos de (v498): España (DGT, Servei Català de Trànsit y Gobierno Vasco), Francia, Alemania, Luxemburgo, Países Bajos, Bélgica (Flandes y Bruselas; Valonia no)
   // e Italia (solo la A22, Brennero–Módena). Los demás países, no. Contornos simplificados de Natural Earth (dominio público), en «lat lon»: error de unos 3 km, por eso se mira también un poco alrededor.
@@ -232,7 +236,7 @@
   const kmsTexto = (x) => { const m = String(x.texto || "").match(/km ([\d.,]+)(?:[–-]([\d.,]+))?/); return m ? [m[1], m[2] || ""] : null; };
   const trozos = (t) => String(t || "").split(" · ").map((p) => T(p)).join(" · "); // «carril derecho · km 12 · Lyon»: cada trozo en su idioma; los nombres se quedan igual
   const avisoHTML = (x) => { const abierto = AV_ABIERTO === x.id, kt = kmsTexto(x);
-    return `<li class="rs-aviso${GRAVE.includes(x.tipo) ? " grave" : ""}" style="--tipo:${COLOR_AV[x.tipo] || COLOR_AV.aviso}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
+    return `<li class="rs-aviso ${colorAv(x)}${GRAVE.includes(x.tipo) ? " grave" : ""}"><button type="button" class="rs-aviso-b" data-rs-av="${esc(x.id)}" aria-expanded="${abierto}"><span class="rs-signo" aria-hidden="true">${SIGNO[x.tipo] || SIGNO.aviso}</span><b>${esc(T(TIPO_AV[x.tipo] || "Aviso"))}${x.via ? " · " + esc(x.via) : ""}</b>
     <span>${esc(zona(x.lat, x.lon) || T("Hacia el km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}${(() => { const t = zona(x.lat, x.lon) ? String(x.texto || "").replace(/\bkm\s*[\d.,]+(?:\s*[–-]\s*[\d.,]+)?\s*·?\s*/i, "").trim() : x.texto; return t && !zona(x.lat, x.lon).endsWith(t) ? " · " + esc(trozos(t)) : !zona(x.lat, x.lon) && t ? " · " + esc(trozos(t)) : ""; })()}</span>${zona(x.lat, x.lon) ? `<small>${esc(T("km {km} de tu ruta", { km: Math.round(x.kmRuta) }))}</small>` : ""}
     ${x.fin ? `<small>${esc(T("Hasta el {f}", { f: new Date(x.fin).toLocaleString("es-ES", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) }))}</small>` : ""}
     <small class="rs-ver-mapa">${esc(abierto ? T("Ocultar el mapa") : T("Toca para ver el tramo en el mapa"))}</small></button>
@@ -305,7 +309,7 @@
     if (!leeRuta()) { c.innerHTML = ""; return; }
     if (AV === undefined) { c.innerHTML = `<p>${esc(T("Mirando los avisos…"))}</p>`; return; }
     if (AV === null) { c.innerHTML = `<p class="msg err">${esc(T("No se han podido consultar los avisos. Comprueba que tienes internet. No te enseño nada inventado."))}</p>`; return; }
-    const graves = AV.lista.filter((x) => GRAVE.includes(x.tipo)), otros = AV.lista.filter((x) => !GRAVE.includes(x.tipo));
+    const graves = AV.lista.filter(arribaAv), otros = AV.lista.filter((x) => !arribaAv(x));
     const cb = cobertura(leeRuta()?.r), mas = !!c.querySelector(".rs-mas")?.open; // v498 (Lorena): al abrir o cerrar un tramo, la lista de obras sigue abierta
     c.innerHTML = `${avisoCobertura(cb)}${graves.length ? `<ul class="rs-avisos">${graves.map(avisoHTML).join("")}</ul>` : `<p>${esc(cb.incompleto ? T("En los datos que tengo no hay carreteras cortadas ni accidentes en tu ruta.") : T("Ahora no hay carreteras cortadas ni accidentes en tu ruta."))}</p>`}
       ${otros.length ? `<details class="rs-mas"${mas || otros.some((x) => x.id === AV_ABIERTO) ? " open" : ""}><summary>${esc(T("Carriles cortados, obras y retenciones ({n})", { n: otros.length }))}</summary><ul class="rs-avisos">${otros.map(avisoHTML).join("")}</ul></details>` : ""}
@@ -385,7 +389,7 @@
     const hoy = aLocal(Date.now()).slice(0, 10), sal = ($("rs-salida").value || "").slice(0, 10), chapa = hoy >= a && hoy <= z ? "Ahora" : leeRuta() && sal >= a && sal <= z ? "El día de tu salida" : "";
     return `<li class="rs-ctl rs-sem${chapa ? " ya" : ""}"><b>${esc(T(NOM_CONTROL[tipo]))}</b><span>${esc(T("Del {a} al {b}", { a: fechaDe(a), b: fechaDe(z) }))}</span>${chapa ? `<i>${esc(T(chapa))}</i>` : ""}</li>`;
   }
-  // v500 (Lorena): la bandera del país de fondo; el texto, en una placa para que se lea siempre
+  // v500 (Lorena): la bandera del país, pequeña, a la izquierda para que se lea siempre
   const fronteraHTML = ([cod, pais, que, url]) => `<a class="btn sec rs-frontera" href="${esc(url)}" target="_blank" rel="noopener"><i class="rs-fr-b b-${esc(cod.toLowerCase())}" aria-hidden="true"></i><span class="rs-fr-t"><b>${esc(T(pais))}</b><small>${esc(T(que))}</small></span></a>`;
   function radaresHTML(r) {
     const enEs = r.puntos.some((q) => paisAviso(q[0], q[1]) === "ES");
@@ -471,7 +475,11 @@
   function pinta() {
     const v = $("rs-enruta"); if (!v) return;
     const r = leeRuta()?.r, graves = AV && AV.lista ? AV.lista.filter((x) => GRAVE.includes(x.tipo)).length : 0, bAv = v.querySelector('[data-rs-tab="avisos"]');
-    { const n = bAv.querySelector(".rs-num"); if (n) n.remove(); if (graves) bAv.insertAdjacentHTML("beforeend", `<b class="rs-num">${graves}</b>`); } // accidentes y cortes, a la vista
+    { const l = (AV && AV.lista) || [], rojos = l.filter((x) => colorAv(x) === "rojo").length, amar = l.length - rojos; bAv.querySelector(".rs-nums")?.remove(); // v551: cuántos hay, en rojo los cortes, los accidentes y su retención; en amarillo, los demás
+      if (l.length) bAv.insertAdjacentHTML("beforeend", `<span class="rs-nums">${amar ? `<b class="rs-num amar">${amar}</b>` : ""}${rojos ? `<b class="rs-num">${rojos}</b>` : ""}</span>`);
+      // con una autopista cortada, la señal de «prohibido el paso» al lado del número amarillo, en el sitio del triángulo
+      const corte = l.some((x) => ROJO_AV.includes(x.tipo)); bAv.querySelector(".rs-corte")?.remove(); bAv.classList.toggle("con-corte", corte);
+      if (corte) bAv.querySelector(".icono").insertAdjacentHTML("afterend", `<span class="rs-corte" role="img" aria-label="${esc(T("Carretera cortada"))}">${SIGNO.cortada}</span>`); }
     { const s = document.querySelector('#apc-ruta [data-salto="rs-enruta"]'); if (s && r && AV && !graves && !cobertura(r).incompleto) s.textContent = T("Accidentes y cortes: ninguno"); } // «ninguno» solo si se han podido mirar todos los países de la ruta
     pintaCobRestr();
     v.querySelectorAll("[data-rs-tab]").forEach((b) => { const on = b.dataset.rsTab === TAB; b.classList.toggle("activo", on); b.setAttribute("aria-selected", String(on)); });

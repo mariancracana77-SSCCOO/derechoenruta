@@ -277,7 +277,7 @@
     if (e.target.closest("[data-robo-otra]")) { const p = carga(true); repinta(); return p; }
     if (e.target.closest(".leaflet-container")) setTimeout(repinta, 80); // la ficha de un punto del mapa se hizo antes: se pone al día al abrirla
   });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") $("rb-mapa")?._cierraGrande?.(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector(".modal-velo")) $("rb-mapa")?._cierraGrande?.(); });
   addEventListener("hashchange", () => { $("rb-mapa")?._cierraGrande?.(); mira(); });
   addEventListener("apc-ruta", () => carga());
   addEventListener("online", () => { if (FALLO) carga(true); });

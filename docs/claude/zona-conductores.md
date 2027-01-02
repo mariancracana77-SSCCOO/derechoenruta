@@ -172,13 +172,16 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 ## v500: vacaciones sin contadores, mapa del aviso en grande y banderas (Lorena, 26/12/2026)
 - Vacaciones de hoy sin jornada ni trabajo en marcha: `vacHoyA` (`accion.js`: `pintaRegistro`, `pintaMiDia`, `pintaBarraMiDia`), `vacR` (`registro.js`: `reloj`; esconde `#rg-resumen` y `#rg-avisa`) y `vacHoy` (`descansos.js`: resumen, Diario, Semanal y la fila en curso). Las tres miran `window.Vacaciones.en()`. Las compensaciones no se paran por vacaciones: solo se quitan del resumen de arriba, su pestaña sigue igual. Cabina: clase `cb-vac`.
 - Mapa del tramo (`pintaMapaAviso` en `rutasegura.js`): botón `.apc-grande-btn`, clase `completa` y `html.mapa-completo`, como en Aparcar. Si llegan avisos con el mapa en grande, se pintan al cerrarlo (`REPINTA`).
-- Fronteras: `.rs-fr-b.b-xx` (bandera de fondo) y `.rs-fr-t` (placa del texto). Las de `styles.css` valen; en `accion.css` solo hay las propias de estas tarjetas (`.rs-fr-b.b-hr`, `.b-rs`, `.b-ua`), con el dibujo a la derecha para que el texto no lo tape. Un país nuevo en `FRONTERAS` necesita la suya.
+- Fronteras: `.rs-fr-b.b-xx` (desde la v551, bandera pequeña de 48×32 a la izquierda) y `.rs-fr-t` (el texto). Las de `styles.css` valen; en `accion.css` solo hay las propias de estas tarjetas (`.rs-fr-b.b-hr`, `.b-rs`, `.b-ua`). Un país nuevo en `FRONTERAS` necesita la suya.
 
 ## v517: tarjetas de Incentivos > Día (Lorena, 29/12/2026)
 - Por debajo de 600 px: rejilla «texto a todo el ancho» y una franja `ctrl arte imp`; con letra grande y 400 px o menos, en las de − y + el importe baja a su línea (`accion.css`, bloque v517). `--awc` es el ancho del dibujo por familia.
 - Todas las filas de `#gan-dia` llevan marco, marcadas o no. La etiqueta de zona no se repite en las filas del grupo GB-CG-MA (`zh` en `ganancias.js`); en Nacional e Internacional sí sale (la pidió el padre).
 - v518: «Km Catalunya» (`kmCat`) no lleva dibujo (`ANIM_FAM` vacío) ni el azul de lo marcado: franja de la senyera y `--cat-fondo`, igual con km o sin ellos.
 - v521: al apuntar algo en «Día» o «Km» se usa `pintaQuieta(el, foco)` (`ganancias.js`), no `pinta()` a secas: repinta y deja la tarjeta tocada en el mismo sitio, porque los totales y avisos de arriba cambian de alto. Los `focus()` van con `preventScroll`. Prueba: `pruebas/incentivos-quieto.cjs`.
+
+## v551: avisos en rojo y amarillo (Lorena, 2/1/2027)
+- `rutasegura.js`: `colorAv(x)` da `rojo` (cortada, sentido, accidente, y retención en la misma carretera a 10 km o menos de uno) o `amar` (lo demás). Las fuentes no dicen si un accidente tiene retención; clases en `.rs-aviso` y dos números en la pestaña (`.rs-nums`); con un corte, `.rs-corte` (señal) en vez del triángulo. Sustituye los colores por tipo. `arribaAv` (`GRAVE` o rojo) decide qué va arriba y qué plegado.
 
 ## v550: robos en los mapas de aparcamientos (Lorena, 1/1/2027)
 - `window.Robos.enMapa(caja, m)` (`robos.js`), que llama `pintaMapa` y `muestraZona` (`aparcar.js`). `m.pins`/`m.pinsZona` = `{x, mk}` de lo pintado; `m.rb` = `{ruta, desdeKm}` o `{yo, radio}` (100 km en «Aparcar» y en el viaje sin destino, 30 en el sitio buscado). Pone `.rb-tri` en el pin, los sitios que no coinciden con un pin (capa `m.robos`) y el pie `.rb-mapa-pie` tras el mapa. Se pone al día con `mi-robos` si cambia la lista o el idioma. «Otras rutas» (`limpio` sin `cerca`) no lo lleva. Prueba: `robos-mapa.cjs`.

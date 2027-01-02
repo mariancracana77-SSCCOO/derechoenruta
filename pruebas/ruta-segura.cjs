@@ -41,7 +41,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(JSON.stringify(cu) === JSON.stringify([0, 1, 2, 1, -1, 2, 2, 1, -1]), tema + ": semáforo y puntos (" + JSON.stringify(cu) + ")");
     ok(await p.locator("#rs-enruta").isVisible(), tema + ": la vista se ve");
     ok(await p.evaluate(() => location.hash) === "#aparcar" && /Girona → Lyon/.test(await p.locator("#apc-ruta .apc-res").innerText()) && await p.locator("#apc-ruta #rs-enruta").count() === 1, tema + ": el enlace viejo #rutasegura abre la última ruta en «Aparcamientos en mi ruta», con el tiempo, los avisos y las cámaras dentro");
-    ok(await p.locator("[data-rs-tab=avisos] .rs-num").innerText() === "1", tema + ": la pestaña «Avisos» dice cuántos graves hay");
+    ok(await p.locator("[data-rs-tab=avisos] .rs-num:not(.amar)").innerText() === "1" && await p.locator("[data-rs-tab=avisos] .rs-num.amar").innerText() === "1", tema + ": la pestaña «Avisos» dice cuántos hay en rojo y en amarillo");
     ok(await p.locator("#rs-mapaoff input").evaluateAll((x) => x.map((y) => y.value).join("|")) === "Girona|Lyon", tema + ": «Mapa sin internet» ya trae puesta la ruta");
     // v501 (Lorena): los aparcamientos, en una tarjeta que se abre y se cierra; sin «Dónde te toca parar»
     const pl = () => p.evaluate(() => [document.querySelector("#apc-pleg").open, document.querySelector("#apc-todos").checkVisibility()].join());
@@ -89,6 +89,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
     ok(/Accidente/.test(tx) && /AP-7/.test(tx) && /Figueres/.test(tx), tema + ": Avisos enseña el accidente que está en la ruta");
     ok(!/no debe salir/.test(tx), tema + ": no enseña lo que está en otra carretera");
     ok(/obras y retenciones \(1\)/.test(tx) && /Datos oficiales: DGT/.test(tx) && /Último dato/.test(tx), tema + ": las obras van plegadas, con la fuente y la hora del último dato");
+    ok(await p.locator("#rs-avisos .rs-aviso.rojo").count() === 1 && await p.locator("#rs-avisos .rs-aviso.amar").count() === 1, tema + ": v551, el accidente en rojo y las obras en amarillo");
     // al tocar el aviso, el tramo en el mapa (de dónde a dónde)
     // v393: al abrir el mapa la pantalla no salta: el aviso tocado se queda donde estaba
     await p.evaluate(() => { document.querySelector("[data-rs-av]").scrollIntoView({ block: "center" }); }); await p.waitForTimeout(300);
@@ -134,6 +135,7 @@ const pts = [[41.98, 2.82, 0, 0], [42.7, 2.9, 90, 60], [43.6, 3.9, 190, 150], [4
       ok(JSON.stringify(f) === JSON.stringify([true, false, false, true, false, true, false]), tema + ": qué radares cuentan como de la ruta (" + JSON.stringify(f) + ")"); }
     await p.click("#rs-ctl-front > summary"); await p.waitForTimeout(100); await p.evaluate(() => dispatchEvent(new Event("mi-vacaciones"))); await p.waitForTimeout(200);
     ok(await p.locator("#rs-ctl-front").evaluate((d) => d.open), tema + ": al repintar, lo desplegado sigue abierto");
+    ok(await p.locator("#rs-ctl-front .rs-frontera").evaluateAll((l) => l.every((a) => { const f = a.querySelector(".rs-fr-b").getBoundingClientRect(), t = a.querySelector(".rs-fr-t").getBoundingClientRect(); return f.width === 48 && f.height === 32 && (t.left >= f.right || t.top >= f.bottom); })), tema + ": cada frontera, con la bandera pequeña al lado del país y sin taparlo");
     await p.locator("#rs-enruta").screenshot({ path: OUT + "/rutasegura-controles-" + tema + ".png" });
     // sin internet
     await ctx.route("https://api.open-meteo.com/**", r => r.abort());

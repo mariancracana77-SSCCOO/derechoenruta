@@ -37,7 +37,13 @@ let mal = 0; const ok = (c, m) => { console.log((c ? "bien: " : "FALLA: ") + m);
     ok(/^3 sitios con robos en tu ruta/.test((await pr.innerText()).trim()), n + "ruta: cuenta los mismos que la pestaña «Robos»");
     ok(await p.locator(R + " .apc-pin.robo").count() + await p.locator(R + " .rb-pin").count() === 3, n + "ruta: los 3 en el mapa (" + await p.locator(R + " .apc-pin.robo").count() + " aparcamientos y " + await p.locator(R + " .rb-pin").count() + " sueltos)");
     ok(await lateral(p), n + "ruta: sin scroll lateral"); await foto(p, "apc-mapa", "ruta-" + f);
-    await p.evaluate(() => document.querySelector("#apc-mapa .apc-grande-btn").click()); await p.waitForTimeout(400); if (OUT) await p.screenshot({ path: `${OUT}/ruta-grande-${f}.png` }); await p.keyboard.press("Escape");
+    await p.evaluate(() => document.querySelector("#apc-mapa .apc-grande-btn").click()); await p.waitForTimeout(400); if (OUT) await p.screenshot({ path: `${OUT}/ruta-grande-${f}.png` });
+    // v551: con el mapa a pantalla completa, la ventana de «Aquí me han robado» sale encima y el mapa sigue detrás
+    await p.evaluate(() => document.querySelector("#apc-mapa .apc-pin.robo").click()); await p.waitForTimeout(700); await p.locator("#apc-mapa .leaflet-popup [data-robo]").click(); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => { const m = document.querySelector(".rb-form").getBoundingClientRect(), e = document.elementFromPoint(m.left + m.width / 2, m.top + 40); return !!e.closest(".rb-form"); }), n + "mapa en grande: la ventana de «Aquí me han robado» sale por encima"); if (OUT) await p.screenshot({ path: `${OUT}/grande-aviso-${f}.png` });
+    await p.locator(".rb-form [name=gasoil]").check(); await p.locator(".rb-envia").click(); await p.waitForTimeout(700); ok(/Aviso enviado/.test(await p.locator(".rb-form").innerText()), n + "mapa en grande: se envía el aviso"); await p.locator(".rb-form [data-no]").click();
+    ok(await p.locator("#apc-mapa.completa").count() === 1, n + "al cerrar la ventana, el mapa sigue en grande"); await p.keyboard.press("Escape");
+    ok(!await p.locator("#apc-mapa.completa").count(), n + "Escape cierra el mapa");
     ok(!await p.locator("#apc-mapa-rutas .rb-pin, #apc-mapa-rutas .rb-tri").count(), n + "el mapa de «Otras rutas» sigue limpio");
     ok(!p.errs.length, n + "sin errores " + p.errs.join(" | ")); await p.context().close();
   });

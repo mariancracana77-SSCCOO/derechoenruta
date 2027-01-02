@@ -1574,7 +1574,7 @@
     pintaMapa("apc-mapa-libre", [], { ruta: false });
   }
 
-  addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelector(".apc-mapa.completa")?._cierraGrande?.(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector(".modal-velo")) document.querySelector(".apc-mapa.completa")?._cierraGrande?.(); });
   addEventListener("hashchange", () => document.querySelector(".apc-mapa.completa")?._cierraGrande?.());
 
   function ponVista(v) {
