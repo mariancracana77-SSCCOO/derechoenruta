@@ -85,6 +85,10 @@ Si un móvil se queda con una versión vieja: Chrome → ⋮ → Configuración 
 Logo nuevo de Derecho en Ruta (diseño aprobado por Lorena, vault `Peticiones/Adjuntos/logo-derecho-en-ruta-2026-12-16/`, commit 51a15de): se sustituyen, con los MISMOS nombres de archivo (así no cambia ningún enlace ni el precache), `dr-icon-192/512`, `dr-icon-maskable-512`, `dr-apple-touch-icon`, `icon-192/512`, `icon-maskable-512`, `apple-touch-icon`, `favicon.ico`, `favicon-32` y `logo.png` (el del PDF de config.js). Los de 512 se cuantizan a 256 colores (de ~290 KB a ~40 KB, sin diferencia visible). No se usa el logo grande con texto (1 MB) en cabeceras ni PDF: la cabecera ya pone el icono + «Derecho en Ruta» en texto. Los iconos de la app ya instalada en el móvil solo cambian al reinstalar o cuando el sistema los refresca.
 
 
+## Versión 553
+- **Los días prestados del año que viene, a la vista** (lo pidió Lorena, diseño B): en «Mi calendario», los días de vacaciones que se descuentan del año siguiente llevan debajo una franja amarilla con ese año, y se explica al pie del mes. Los que se ponen del año pasado también la llevan.
+- **Poner tú el año de cada día** (lo pidió Lorena): al tocar un día de vacaciones salen los años en botones grandes, y debajo, cuántos días llevas de cada uno. Lo que pones a mano manda y no cambia los demás días de ese periodo.
+
 ## Versión 552
 - **Los radares, en el mapa** (lo pidió Lorena): en «Controles y fronteras», al tocar un radar se abre el mapa con el sitio donde está (o el tramo vigilado, en rojo). «Ver todos los radares en el mapa» enseña juntos los de la ruta; al tocar uno dice cuál es. Con «Pantalla completa», como los demás mapas.
 - **Vacaciones: de qué año es cada día** (lo pidió Lorena): si en un año se cogen más días de los que tocan, los que sobran se descuentan del siguiente, como prestados por la empresa. Y a mano, por periodo o por día: del año pasado, de este o del que viene. El recuadro «Mis vacaciones» explica de dónde sale la cuenta y enseña lo apuntado año por año. Clave nueva «ccoo-vacaciones-de»; las vacaciones guardadas no cambian.

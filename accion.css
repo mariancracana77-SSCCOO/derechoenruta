@@ -3992,3 +3992,9 @@ html.mapa-completo .modal-velo { z-index: 2300; } /* v551 (Lorena): con un mapa 
 .mc-de-r { color: #17743a; } :root[data-theme="dark"] .mc-de-r { color: #7fd69b; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mc-de-r { color: #7fd69b; } }
 .mc-de-por { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .mc-de-anos { margin: 12px 0; } .mc-de-anos p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 2px; border-bottom: 1px solid var(--linea, #c7ced6); } .mc-de-anos p b { font-variant-numeric: tabular-nums; }
+/* v553 (Lorena, diseño B): los días de vacaciones prestados del año que viene llevan debajo una franja amarilla con su año */
+.mc-vac-a { flex: none; padding: 4px 5px; border-radius: 6px; background: #ffd24a; color: #1b1b1b; font-size: .72rem; font-weight: 800; line-height: 1; }
+.mc-dia .mc-vac-a { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 3px 0; border-radius: 0 0 9px 9px; font-size: var(--af); white-space: nowrap; text-align: center; }
+.mc-dia.mc-vac-sig { --af: min(.72rem, 3.7vw); min-height: calc(50px + var(--af)); padding-bottom: calc(4px + var(--af)); } .mc-dia.mc-vac-sig .vac-casa, .mc-dia.mc-vac-sig.mc-con-dib .mc-insig { bottom: calc(8px + var(--af)); }
+.mc-de-bot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .mc-de-bot .mc-btn { justify-content: center; min-height: 54px; padding: 8px 4px; font-size: 1.15rem; }
+.mc-de-bot .mc-btn[aria-pressed="true"] { background: #ffd24a; border-color: #b98900; color: #1b1b1b; } .mc-de-dia > .mc-btn { justify-self: start; } .mc-ley-toca { margin: 0 0 12px; }

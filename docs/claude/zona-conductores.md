@@ -182,6 +182,7 @@ Vistas dentro del apartado `zona-conductores`. Lo apuntado por los conductores v
 
 ## v552: de qué año es cada día de vacaciones (Lorena, 2/1/2027)
 - `micalendario.js`: `reparteVac()` → {de: {día: año}, por: {año: n}, man}. Lo puesto a mano (clave nueva `ccoo-vacaciones-de`, {día: año}, como mucho un año de diferencia) cuenta primero; lo demás, a su año hasta `n` y lo que sobra al siguiente. `cuentaVac` (`window.MisVacaciones`) cuenta los del año en curso según ese reparto; añade `antes`, `viejo`, `prest` y `por`.
+- v553 (diseño B): en la cuadrícula del mes, los días con `de[f]` mayor que su año llevan `.mc-vac-sig` y la franja amarilla `.mc-vac-a` con el año; `sigs` los explica en `#mc-ley-vac`. Los del año pasado, igual con su año. Un día tocado: `deAnoDia(f)` (botones `data-mc-de-dia`) y `ponDeDia(f, a)`, que fija también los del mismo periodo que cambiarían solos. En `reparteVac()` lo puesto a mano en su propio año no quita sitio a los demás (puede salir «26 de 25»); lo pasado a otro año sí deja sitio.
 - `deAno(d, h, …)`: el desplegable de cada periodo y del día tocado. `guardaMio` olvida lo puesto a mano en días que dejan de ser vacaciones. Prueba: `vacaciones-prestadas.cjs`.
 
 ## v552: los radares en el mapa (Lorena, 2/1/2027)
